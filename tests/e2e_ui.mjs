@@ -91,20 +91,24 @@ try {
 
   // ホームの配置（計画 v3 §3.8）：最初の画面（390×844）に「今日の演習」「前回の続き」「復習待ち」「問題を探す」が入り、
   // ルートの吹き出しがそれらと下のタブバーに重ならない。高さも記録する
-  for (const scheme of ['light', 'dark']) {
-    const { ctx, page } = await openPage(browser, { scheme });
+  // 初めての人（記録なし）は「まず8問」と「問題を探す」を見る
+  for (let [scheme, first] of [['light', false], ['dark', false], ['light', true]]) {
+    const { ctx, page } = await openPage(browser, { scheme, seeded: !first });
     await page.goto(U + '#today'); await page.waitForTimeout(1000);
-    await page.evaluate(() => __lemma.open(['II-GEO-247'])); await page.waitForTimeout(900);
-    await page.click('#quit'); await page.waitForTimeout(300);
+    if (!first) {
+      await page.evaluate(() => __lemma.open(['II-GEO-247'])); await page.waitForTimeout(900);
+      await page.click('#quit'); await page.waitForTimeout(300);
+    }
     await page.reload(); await page.waitForSelector('#todaygo'); await page.waitForTimeout(1500);   // 再読み込み後の最初の画面（あいさつの吹き出しが出る）
-    const r = await page.evaluate(() => {
+    const r = await page.evaluate((first) => {
       const box = (sel) => { const e = document.querySelector(sel); if (!e) return null; const b = e.getBoundingClientRect(); return { sel, top: b.top, bottom: b.bottom, left: b.left, right: b.right }; };
-      const main = ['#todaygo', '#lvopen', '#resume', '#review', '#sq'].map(box);
+      const main = (first ? ['#firstgo', '#sq'] : ['#todaygo', '#lvopen', '#resume', '#review', '#sq']).map(box);
       const bub = document.querySelector('#bird.talk .bubble') ? box('#bird .bubble') : null;
       const tab = box('.tabbar');
       const hit = (a, b) => a && b && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
       return { main, bub, tab, overlap: bub ? main.filter(m => hit(m, bub)).map(m => m.sel).concat(hit(bub, tab) ? ['.tabbar'] : []) : [], inFold: main.every(m => m && m.bottom <= innerHeight - (tab ? tab.bottom - tab.top : 0)), height: document.documentElement.scrollHeight };
-    });
+    }, first);
+    if (first) scheme += '・初回';
     report.home = report.home || {}; report.home[scheme] = r;
     console.log(`ホーム ${scheme}：最初の画面に主な操作 ${r.inFold ? 'すべて入る' : '入らない'}・吹き出し ${r.bub ? '出ている' : '出ていない'}・重なり ${r.overlap.length ? r.overlap.join(' ') : 'なし'}・高さ ${r.height}px`);
     if (!r.inFold) bad(`ホーム ${scheme}：最初の画面に主な操作が入らない ${JSON.stringify(r.main.map(m => m && [m.sel, Math.round(m.bottom)]))}`);

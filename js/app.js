@@ -740,6 +740,16 @@ function renderToday() {
   const planText = planSummary(plan);
   const solved = (list) => list.filter(e => state.problems[e.id]).length;
   const row = (attrs, title, desc = '', count = '') => `<button class="c-row" ${attrs}><span class="c-row__body"><span class="c-row__title">${title}</span>${desc ? `<span class="c-row__desc">${desc}</span>` : ''}</span>${count ? `<span class="c-row__count">${count}</span>` : ''}<span class="c-row__chev" aria-hidden="true">›</span></button>`;
+  // 今日の演習のカード。初めての人は「まず8問」が主役なので、問題を探すの下に置く（最初の画面で吹き出しに隠れないように）
+  const todayCard = `
+      <section class="today-card${firstRun ? ' is-sub' : ''}" aria-label="今日の演習">
+        <button class="${firstRun ? 'hero alt' : 'hero'}" id="todaygo" ${plan.steps.length ? '' : 'disabled'}>
+          <b>今日の演習を始める</b>
+          <span>${planText || '今は出題できる問題がありません'}。分野を混ぜて出すので、どの解法を使うかを見抜く練習になります。</span>
+        </button>
+        <button class="lv-summary" id="lvopen" aria-haspopup="dialog"><span>出題の設定：<b>${levelsLabel(pr.levels)}・${pr.size}問</b></span><span class="lv-summary__go">変更 ›</span></button>
+      </section>
+`;
   view.innerHTML = `
     <div class="fade-in home">
       <h1 class="home-h1">今日</h1>
@@ -752,13 +762,7 @@ function renderToday() {
         <button class="hero" id="firstgo" style="margin-top:12px"><b>まず8問解いてみる</b><span>基礎〜入試基礎の問題を、分野を混ぜて出します。紙と鉛筆を用意してください。</span></button>
         <p class="muted small" style="margin:8px 0 0">慣れてきたら、「出題の設定」で難易度と問題数を変えられます。解法の一覧は「解法から選ぶ」から見られます。</p>
       </div>` : ''}
-      <section class="today-card${firstRun ? ' is-sub' : ''}" aria-label="今日の演習">
-        <button class="${firstRun ? 'hero alt' : 'hero'}" id="todaygo" ${plan.steps.length ? '' : 'disabled'}>
-          <b>今日の演習を始める</b>
-          <span>${planText || '今は出題できる問題がありません'}。分野を混ぜて出すので、どの解法を使うかを見抜く練習になります。</span>
-        </button>
-        <button class="lv-summary" id="lvopen" aria-haspopup="dialog"><span>出題の設定：<b>${levelsLabel(pr.levels)}・${pr.size}問</b></span><span class="lv-summary__go">変更 ›</span></button>
-      </section>
+      ${firstRun ? '' : todayCard}
       ${resume ? `<div class="resume-row">
         <button class="c-row resume" id="resume"><span class="c-row__body"><span class="c-row__title">前回の続き</span><span class="c-row__desc">全${resume.steps.length}問の ${resume.i + 1}問目から再開します</span></span><span class="c-row__chev" aria-hidden="true">›</span></button>
         <button class="linkbtn" id="dropresume">続きを破棄</button>
@@ -771,6 +775,7 @@ function renderToday() {
         <input type="search" id="sq" placeholder="問題を探す（番号・語。例：漸化式、III-DIF-374）" enterkeyhint="search" autocomplete="off" aria-label="問題を探す">
         <button class="btn" type="submit">検索</button>
       </form>
+      ${firstRun ? todayCard : ''}
       <div class="c-section"><h2 class="c-section__title">分野から選ぶ</h2><a class="c-section__more" href="#practice" id="pick">組み合わせて選ぶ ›</a></div>
       <div class="subj-grid">${subjectsWithFields().map(sub => {
         const list = pool({ fields: sub.fields.map(f => f.key), levels: pr.levels }), d = solved(list);
