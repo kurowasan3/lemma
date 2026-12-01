@@ -99,10 +99,18 @@ export async function pass2(page, items) {
     const loc = page.locator(`[data-ui-m="${it.key}"]`);
     if (!await loc.count()) continue;
     const vals = [];
-    const scrolls = it.flag === 'sticky-translucent' || it.flag === 'backdrop-filter' ? [0, 300] : [null];
+    // 下が透ける固定の帯の中の要素は、下地を変えるため2か所のスクロールで撮る（真ん中に出した位置と、そこから 300px 下）
+    const scrolls = it.flag === 'sticky-translucent' || it.flag === 'backdrop-filter' ? [null, 300] : [null];
     for (const dy of scrolls) {
       // 上の帯・下のタブバー（固定）に隠れないよう、画面の真ん中に出す
-      if (dy !== null) await page.evaluate((d) => scrollTo(0, d), dy); else await loc.evaluate(e => e.scrollIntoView({ block: 'center', inline: 'nearest' }));
+      if (dy !== null) await page.evaluate((d) => scrollBy(0, d), dy); else await loc.evaluate(e => e.scrollIntoView({ block: 'center', inline: 'nearest' }));
+      // ほかの要素（固定の帯・キーパッドなど）が上に重なっているときは撮らない。重なった物を背景と取り違えるため
+      const top = await loc.evaluate(e => {
+        const r = e.getBoundingClientRect();
+        const pts = [[0.5, 0.5], [0.2, 0.5], [0.8, 0.5]].map(([fx, fy]) => [r.left + r.width * fx, r.top + r.height * fy]);
+        return pts.every(([x, y]) => { const h = document.elementFromPoint(x, y); return h && (h === e || e.contains(h)); });
+      });
+      if (!top) continue;
       await loc.evaluate(e => e.setAttribute('data-ui-hide', ''));
       await page.waitForTimeout(30);
       // 枠線・内側の余白を除いた中身の箱（文字が描かれる所）。枠の色を背景と取り違えないため

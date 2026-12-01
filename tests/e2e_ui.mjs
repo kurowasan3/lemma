@@ -43,6 +43,7 @@ try {
       const borders = (await page.evaluate(inputBorders)).filter(b => b.ratio < 3);
       const r = {
         texts: rows.length, flagged: rows.filter(x => x.flag).length, pixelMeasured: Object.keys(px).length,
+        flaggedNoPixel: rows.filter(x => x.flag && x.pixel == null).length,
         exceptions: items.filter(x => x.kind === 'exception').length,
         fail: failRows.length, failDisabled: failRows.filter(x => x.disabled).length,
         failExamples: failRows.slice(0, 12).map(x => `${x.text}｜${x.tag}｜${x.final}（必要 ${x.need}${x.flag ? '・' + x.flag : ''}）`),
@@ -51,7 +52,7 @@ try {
         errors: page.errors.slice(0, 3),
       };
       report.screens[`${scheme}/${sc.id}`] = r;
-      console.log(`${scheme.padEnd(5)} ${sc.name.padEnd(8, '　')} 文字 ${String(r.texts).padStart(4)}・画素 ${String(r.pixelMeasured).padStart(3)}・例外 ${r.exceptions}｜不足 ${r.fail}（押せない ${r.failDisabled}）｜差0.3以上 ${diff.length}｜44px未満 ${r.tapUnder44}｜入力欄の枠3:1未満 ${r.inputBorderUnder3}`);
+      console.log(`${scheme.padEnd(5)} ${sc.name.padEnd(8, '　')} 文字 ${String(r.texts).padStart(4)}・画素 ${String(r.pixelMeasured).padStart(3)}・例外 ${r.exceptions}・画素で測れず計算のみ ${r.flaggedNoPixel}｜不足 ${r.fail}（押せない ${r.failDisabled}）｜差0.3以上 ${diff.length}｜44px未満 ${r.tapUnder44}｜入力欄の枠3:1未満 ${r.inputBorderUnder3}`);
       for (const e of r.failExamples) console.log('    ', e);
       for (const e of r.diff) console.log('     差', e);
       if (sc.main && r.fail) bad(`${scheme}/${sc.id}：コントラスト不足 ${r.fail}`);
