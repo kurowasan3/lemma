@@ -62,6 +62,8 @@ async function newPage({ state = null, raw = null, route = null, sw = false } = 
   return page;
 }
 const next = (page) => page.locator('button:has-text("次")').first().click();
+// 演習の上の段の「⋯」メニューの中の物（ブックマーク・問題の図・グラフ）を押す前に、メニューを開く
+const menu = async (P, sel) => { if (!(await P.locator(sel).first().isVisible()) && await P.locator('#pmenu-btn').count()) { await P.click('#pmenu-btn'); await P.waitForTimeout(150); } };
 
 try {
   // 1. 起動・今日・入力採点・判定がおかしい？・内蔵問題
@@ -83,15 +85,15 @@ try {
     const inputs = page.locator('#inputs input');
     const vals = ['1', '0', '-10', '0', '9', '-16', '-16<k<9'];
     for (let i = 0; i < vals.length; i++) await inputs.nth(i).fill(vals[i]);
-    await page.click('#judge'); await page.waitForTimeout(500);
+    await page.evaluate(() => document.activeElement?.blur?.()); await page.waitForTimeout(200); await page.click('#judge'); await page.waitForTimeout(500);
     ok((await page.locator('.verdict').innerText()).includes('完答'), 'I-EXP-001 を正しく答えて完答');
     await next(page); await page.waitForTimeout(600);
     await page.locator('#conf button').nth(1).click();
     await page.locator('#inputs input').nth(0).fill('(4,26)');
     await page.locator('#inputs input').nth(1).fill('(28,42),(10,59)');
-    await page.click('#judge'); await page.waitForTimeout(400);
+    await page.evaluate(() => document.activeElement?.blur?.()); await page.waitForTimeout(200); await page.click('#judge'); await page.waitForTimeout(400);
     ok((await page.locator('#feedback').innerText()).includes('1つ正解'), '一部だけ正しいと「2つのうち1つ正解」');
-    await page.click('#giveup'); await page.waitForTimeout(400);
+    await page.evaluate(() => document.activeElement?.blur?.()); await page.waitForTimeout(200); await page.click('#giveup'); await page.waitForTimeout(400);
     await page.locator('.dispute').first().click(); await page.waitForTimeout(300);
     ok((await page.locator('.verdict').innerText()).includes('完答'), '判定がおかしい？で完答に変わる');
     await next(page); await page.waitForTimeout(600);
@@ -139,8 +141,8 @@ try {
     const all = page.locator('#inputs input');
     const wrong = ['2', '0', '-10', '0', '9', '-16', '-16<k<9'];   // 1つ目だけ違う
     for (let i = 0; i < wrong.length; i++) await all.nth(i).fill(wrong[i]);
-    await page.click('#judge'); await page.waitForTimeout(300);
-    await page.click('#giveup'); await page.waitForTimeout(300);
+    await page.evaluate(() => document.activeElement?.blur?.()); await page.waitForTimeout(200); await page.click('#judge'); await page.waitForTimeout(300);
+    await page.evaluate(() => document.activeElement?.blur?.()); await page.waitForTimeout(200); await page.click('#giveup'); await page.waitForTimeout(300);
     const st = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')));
     ok(Object.keys(old.pstat).every(k => st.pstat[k]), 'v0.6 の復習状態がすべて残る');
     ok(st.practice.fields.join() === old.practice.fields.join(), '選んでいた分野が残る');
@@ -493,7 +495,7 @@ try {
     await A.locator('#conf button').nth(1).click();
     const inp = A.locator('#inputs input');
     await inp.nth(0).fill('x^2-8x+10'); await inp.nth(1).fill('4'); await inp.nth(2).fill('-3');
-    await A.click('#judge'); await A.waitForTimeout(500);
+    await A.evaluate(() => document.activeElement?.blur?.()); await A.waitForTimeout(200); await A.click('#judge'); await A.waitForTimeout(500);
     await A.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
     await A.waitForTimeout(1500);
     const srv = [...mock.rows.values()][0].state.log.map(l => l.p);
@@ -544,18 +546,18 @@ try {
     await G.evaluate("__lemma.open(['I-QF-109'])"); await G.waitForTimeout(1000);
     await G.locator('#conf button').nth(1).click();
     await G.locator('#inputs input').nth(0).fill('x^2-8x+10');
-    await G.click('[data-graph-sheet]'); await G.waitForTimeout(700);
+    await menu(G, '[data-graph-sheet]'); await G.click('[data-graph-sheet]'); await G.waitForTimeout(700);
     ok(await G.locator('.gsheet canvas').count() === 1, 'シート：問題の画面からグラフを開ける');
     await G.click('.gsheet .gmode button[data-m="complex"]'); await G.waitForTimeout(400);
     ok(await G.locator('.gsheet .gmode button.on').innerText() === '複素数平面', 'シート：モードを切り替えられる');
     await G.keyboard.press('Escape'); await G.waitForTimeout(300);
     ok(await G.locator('.gsheet').count() === 0, 'シート：Esc で閉じる');
     ok(await G.locator('#inputs input').nth(0).inputValue() === 'x^2-8x+10', 'シートを閉じても、入力中の答えが残る');
-    await G.click('[data-graph-sheet]'); await G.waitForTimeout(500);
+    await menu(G, '[data-graph-sheet]'); await G.click('[data-graph-sheet]'); await G.waitForTimeout(500);
     await G.click('.gsheet-close'); await G.waitForTimeout(300);
     const inp = G.locator('#inputs input');
     await inp.nth(1).fill('4'); await inp.nth(2).fill('-3');
-    await G.click('#judge'); await G.waitForTimeout(500);
+    await G.evaluate(() => document.activeElement?.blur?.()); await G.waitForTimeout(200); await G.click('#judge'); await G.waitForTimeout(500);
     ok(await G.locator('#inputs .is-ok').count() >= 1, 'シートを使ったあとも、そのまま採点できる');
     // 空間ベクトル（空間のモードの例 8〜11）
     await G.goto(U + '#graph'); await G.waitForTimeout(1000);
@@ -571,7 +573,7 @@ try {
     // 問題の図
     await G.goto(U + '#today'); await G.reload(); await G.waitForTimeout(1000);
     await G.evaluate("__lemma.open(['II-GEO-049'])"); await G.waitForTimeout(1000);
-    await G.click('[data-fig-sheet]'); await G.waitForTimeout(700);
+    await menu(G, '[data-fig-sheet]'); await G.click('[data-fig-sheet]'); await G.waitForTimeout(700);
     const figExprs = await G.$$eval('.gsheet .expr input', xs => xs.map(x => x.value));
     ok(JSON.stringify(figExprs) === JSON.stringify(['x^2+y^2=4', 'x^2+y^2-8x+6y+21=0']), '問題の図：問題文の2つの円');
     ok(await G.locator('.gsheet .gmode').count() === 0 && await G.locator('.gsheet .fig-note').count() === 1, '問題の図：自動で取り出した旨を表示（モード切替なし）');
@@ -585,11 +587,11 @@ try {
     await G.goto(U + '#today'); await G.reload(); await G.waitForTimeout(1000);
     await G.evaluate("__lemma.open(['C-CUR-148'])"); await G.waitForTimeout(1000);
     ok(await G.locator('[data-fig-sheet].locked').count() === 1, '答えになる図：最初は鍵がかかっている');
-    await G.click('[data-fig-sheet]'); await G.waitForTimeout(300);
+    await menu(G, '[data-fig-sheet]'); await G.click('[data-fig-sheet]'); await G.waitForTimeout(300);
     ok(await G.locator('.gsheet').count() === 0, '答えになる図：答え合わせの前は開かない');
     await G.locator('#conf button').nth(1).click();
     await G.click('#reveal'); await G.waitForTimeout(500);
-    await G.click('[data-fig-sheet]'); await G.waitForTimeout(600);
+    await menu(G, '[data-fig-sheet]'); await G.click('[data-fig-sheet]'); await G.waitForTimeout(600);
     ok(await G.locator('.gsheet canvas').count() === 1, '答えになる図：答え合わせのあとは開ける');
     await G.click('.gsheet-close'); await G.waitForTimeout(200);
     // 図示の問題：解説の中に「答えの図」を描く（答え合わせのあと）。「答」の枠には答えだけ
@@ -610,13 +612,13 @@ try {
     const P = await newPage();
     await P.goto(U + '#today'); await P.waitForTimeout(1500);
     await P.evaluate("__lemma.open(['I-EXP-001'])"); await P.waitForTimeout(1000);
-    await P.click('[data-bm="I-EXP-001"]'); await P.waitForTimeout(200);
+    await menu(P, '[data-bm="I-EXP-001"]'); await P.click('[data-bm="I-EXP-001"]'); await P.waitForTimeout(200);
     ok(await P.locator('[data-bm="I-EXP-001"].on').count() === 1, 'ブックマーク：問題画面で付けられる');
     await P.goto(U + '#today'); await P.reload(); await P.waitForTimeout(1500);   // 解いている途中のセットを閉じる
     ok((await P.locator('#bmset').innerText()).includes('1問'), 'ブックマーク：ホームに「ブックマークした問題 1問」');
     await P.click('#bmset'); await P.waitForTimeout(1000);
     ok(await P.locator('[data-bm="I-EXP-001"]').count() === 1, 'ブックマーク：そこから出題できる');
-    await P.click('[data-bm="I-EXP-001"]'); await P.waitForTimeout(200);
+    await menu(P, '[data-bm="I-EXP-001"]'); await P.click('[data-bm="I-EXP-001"]'); await P.waitForTimeout(200);
     const bm = await P.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).bookmarks['I-EXP-001']);
     ok(bm && bm.on === false && bm.t > 0, 'ブックマーク：外すと on:false の印が残る（同期でよみがえらない）');
     // バックアップの読み込み：形の違うファイルは断る・置き換えでファイルの記録になる

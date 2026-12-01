@@ -32,9 +32,12 @@ jobs:
         run: |
           pip install openpyxl jsonschema sympy antlr4-python3-runtime==4.11
           npm install --no-save --no-package-lock playwright @electric-sql/pglite
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
       - name: 検査（node tests/run.mjs --e2e）
         run: node tests/run.mjs --e2e
+      # 演習画面を WebKit（iPhone の Safari と同じ描画エンジン）でも動かす。本物の iOS Safari ではないので、実機の確認は別に要る
+      - name: 演習画面（WebKit）
+        run: node tests/e2e_player.mjs --browser webkit
       - name: 配信用 dist/ を作る
         run: python3 tools/build_dist.py dist
       - uses: actions/upload-artifact@v4

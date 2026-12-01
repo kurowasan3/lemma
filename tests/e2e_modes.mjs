@@ -35,7 +35,7 @@ for (const [j, k] of keys.entries()) {
 }
 for (const inp of await page.locator('#inputs input').all()) await inp.fill('1');
 await page.locator('#conf button').nth(1).click();
-await page.click('#judge'); await page.waitForTimeout(600);
+await page.evaluate(() => document.activeElement?.blur?.()); await page.waitForTimeout(200); await page.click('#judge'); await page.waitForTimeout(600);
 ok(await page.locator('#inputs .choice.right').count() === keys.length, '判定後：正解の選択肢に印');
 ok(await page.locator('#inputs .choice.wrong').count() === keys.length - 1, '判定後：選んだ誤答に印');
 ok(await page.locator('#judge').count() === 0, '選択式はやり直しなし');

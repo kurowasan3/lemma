@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.34.0';
+  --lemma-version: '0.35.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -1014,3 +1014,80 @@ body[data-tab="today"]:not(.immersive)::before { font-size: 16px; }
 /* ルートの吹き出し：出ているあいだは、ページの下の余白を吹き出しの高さだけ増やす（いちばん下の操作が隠れない） */
 body.bird-talk .view { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 28px + var(--bird-h, 0px)); }
 body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom) + 28px + var(--bird-h, 0px)); }
+
+/* ======================================================================
+   v0.35.0 演習：問題を読む・答える（計画 v3 §4.1、Phase 5a）
+   ====================================================================== */
+/* 問題を解いているあいだは上の「Lemma」帯を出さない（問題文を上に）。結果画面には出す */
+body.immersive:has(.player-top) { --appbar-h: 0px; }
+body.immersive:has(.player-top)::before { display: none; }
+body.immersive:has(.player-top) .view { padding-top: calc(env(safe-area-inset-top) + 8px); }
+
+/* 上の段：×・進み具合・★・n/N・⋯ */
+.player-top { gap: var(--sp-8); margin-bottom: var(--sp-4); min-height: var(--tap); }
+.player-top .icon-btn { width: var(--tap); height: var(--tap); flex: none; }
+.player-top .progress { flex: 1; }
+.player-top .count { font-size: var(--fs-13); color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bm-star { color: var(--warn-ink); font-size: var(--fs-15); }
+.pmenu { position: relative; flex: none; }
+.pmenu-panel {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; width: min(280px, calc(100vw - 32px));
+  display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-8);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-12); box-shadow: var(--shadow-2);
+}
+.pmenu-panel[hidden] { display: none; }
+.pmenu-panel > .chip, .pmenu-panel > button { display: flex; align-items: center; gap: var(--sp-8); min-height: var(--tap); width: 100%; margin: 0; padding: 0 var(--sp-12); border-radius: var(--r-8); font-size: var(--fs-15); text-align: left; }
+.pmenu-panel > span.chip { min-height: 32px; background: transparent; border: 0; color: var(--text-2); font-size: var(--fs-13); }
+.pmenu-panel .gbtn svg { width: 18px; height: 18px; }
+.pmenu-panel .chip.bm span { display: inline; }
+
+/* 分野・難易度・目安の1行（13px） */
+.pmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; margin: 0 0 var(--sp-8); font-size: var(--fs-13); color: var(--text-2); line-height: 1.6; }
+.pmeta .chip, .pmeta .chip.plain { background: none; border: 0; box-shadow: none; padding: 0; font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--text-2); }
+.pmeta .sep { color: var(--text-3); }
+.written .question, .fade-in > .question { margin-top: 0; }
+
+/* 下に固定するバー：自信の3択と「答え合わせ」（演習の列の中で sticky。fixed にしない） */
+.answer-bar {
+  position: sticky; bottom: 0; z-index: 6; margin: var(--sp-16) calc(-1 * var(--sp-16)) 0; padding: var(--sp-8) var(--sp-16) calc(env(safe-area-inset-bottom) + var(--sp-8));
+  background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 -4px 12px rgb(0 0 0 / .06);
+}
+.answer-bar #conf .label { margin: 0 0 var(--sp-4); font-size: var(--fs-13); color: var(--text-2); }
+.answer-bar #actions { margin-top: var(--sp-8); display: flex; gap: var(--sp-8); }
+.answer-bar #actions .btn { flex: 1; min-height: var(--tap); }
+.answer-bar #actions .btn.primary { flex: 1.4; }
+.answer-bar.is-done { position: static; box-shadow: none; border-top: 0; background: transparent; }
+.answer-bar.is-done #actions:empty { display: none; }
+.segment.conf button { min-height: var(--tap); }
+
+/* キーパッド：6列×3段（＋ギリシャ文字の4段目）。各キー 44px 以上 */
+.keypad { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.keypad button { min-width: 0; height: var(--tap); padding: 0; border-radius: var(--r-8); font-size: var(--fs-15); }
+.keypad button.wide { min-width: 0; font-size: var(--fs-13); }
+.keypad button.greek { font-family: var(--serif); font-style: italic; }
+/* 入試問題のキーパッドは、入力欄にフォーカスしているあいだだけ、画面（visualViewport）の下端に出す */
+.keypad.sticky { display: none; }
+body.kp-on .keypad.sticky {
+  display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; margin: 0;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); border-radius: 0; border: 0; border-top: 1px solid var(--line);
+  background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+body.kp-on .answer-bar { display: none; }
+body.kp-on.immersive .view { padding-bottom: calc(var(--kp-h, 160px) + 24px); }
+body.kp-on #bird { display: none; }
+#inputs .answer-input { scroll-margin-bottom: calc(var(--kp-h, 160px) + 16px); scroll-margin-top: 16px; }
+
+/* 演習画面の押せる物を 44px 以上に */
+.mini { min-height: var(--tap); }
+#inputs .answer-input { min-height: var(--tap); }
+.hint-list .hint { scroll-margin-bottom: 160px; }
+
+/* 吹き出し：演習中は下のバーの上に出す */
+body.immersive #bird { bottom: calc(var(--abar-h, 0px) + env(safe-area-inset-bottom) + 12px); }
+.answer-bar #actions .btn.ghost { flex: none; white-space: nowrap; padding: 0 var(--sp-12); }
+/* 演習中、話していないルートは見えないだけでなく押せないようにする（以前は透明のまま下の操作を奪っていた） */
+body.immersive #bird:not(.talk) { visibility: hidden; }
+/* 入力欄の枠（文字以外の 3:1）。正誤の色・フォーカスの色はそのまま */
+.written .field:not(.is-ok):not(.is-ng) .answer-input:not(:focus) { border-color: var(--line-strong); }
+.pmenu-panel .gbtn span, .pmenu-panel .gbtn .lbl { display: inline !important; }
+.pmenu-panel .chip.gbtn.fig.locked { opacity: 1; color: var(--text-2); border-style: dashed; }
