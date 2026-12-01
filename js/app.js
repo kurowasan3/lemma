@@ -28,7 +28,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.37.0';
+const VERSION = '0.38.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -365,6 +365,7 @@ function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 function route() {
   stopTimer();
   flushGraphSave();
+  keepSearchScroll();   // 検索の画面を離れる：スクロール位置を lemma.search.v1 に
   if (!ready) { view.innerHTML = '<p class="muted" style="padding:40px 4px">問題データを読み込んでいます…</p>'; return; }
   let tab = (location.hash || '#today').slice(1);
   let arg = '';
@@ -377,6 +378,7 @@ function route() {
   }
   $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab)));
   document.body.dataset.tab = tab;
+  if (tab !== 'search') search = null;
   clearGraphs();
   document.body.classList.remove('immersive', 'kp-on');
   window.scrollTo(0, 0);
@@ -823,7 +825,7 @@ function renderToday() {
   });
   $('#dropresume')?.addEventListener('click', () => { if (confirm('中断した演習の続きを破棄しますか？（解いた記録は残ります）')) { clearSavedSession(); renderToday(); } });
   $('#weakgo')?.addEventListener('click', () => go([weak.f.key]));
-  $('#sform').addEventListener('submit', (ev) => { ev.preventDefault(); const q = $('#sq').value.trim(); if (q) location.hash = '#search=' + encodeURIComponent(q); });
+  $('#sform').addEventListener('submit', (ev) => { ev.preventDefault(); const q = $('#sq').value.trim(); location.hash = '#search=' + encodeURIComponent(q); });
   $('#review')?.addEventListener('click', () => {
     const st = pickReview(state, { size: pr.size });
     if (st.length) startSession(st, { review: true, size: pr.size });
@@ -881,27 +883,53 @@ async function openCollection(id) {
   const steps = M_CAT.pickCollection(state, col, state.practice.size);
   startSession(steps, { collection: id, size: state.practice.size });
 }
-function resRow(e, note = '') {
-  const f = fieldByKey[e.f] || {};
-  return `<button class="res-row" data-pid="${esc(e.id)}">
-        <span class="nm">${e.th || esc(e.id)}${note ? `<span class="muted small note">${esc(note)}</span>` : ''}</span>
-        <span class="muted small"><span class="rid">${esc(e.id)}</span>　${esc(f.subject || '')}・${esc(f.name || '')}　<span class="chip lv${e.lv}">${LEVELS[e.lv]}</span>${valueChip(e)}${state.problems[e.id] ? '　✓ 解いた' : ''}${(e.tg || []).length ? '　' + e.tg.slice(0, 3).map(esc).join('・') : ''}</span>
-      </button>`;
-}
-function openIds(ids) {
+function openIds(ids, extra = null) {
   const ok = ids.filter(id => entryById.has(id)).slice(0, 50);
   if (!ok.length) { toast('リンクの問題が見つかりません'); route(); return; }
-  startSession(ok.map(pid => ({ kind: 'problem', pid })), { ids: ok, size: ok.length });
+  startSession(ok.map(pid => ({ kind: 'problem', pid })), { ids: ok, size: ok.length, ...(extra || {}) });
 }
-let searchShown = 30;
-// 検索結果の並べ方（関連度＝検索の順。同じ値どうしは関連度の順のまま）
+
+// ---------- 検索（Phase 6・計画 v3 §5） ----------
+// 検索の状態（語・科目・分野・難易度・学習状態・並べ方・表示件数・スクロール位置）は sessionStorage の lemma.search.v1 に1つで持つ。
+// そのタブのあいだだけ残り、学習記録（lemma.v2）の practice には書かない（practice の sfilter・sort が残っていても読まない）。
+// 戻すのは、保存した語と URL の語が同じときだけ（共有 URL・別の語・別のタブは初期値）
+const SSKEY = 'lemma.search.v1';
+const SHOWN0 = 30;
+// 並べ方（関連度＝検索の順。同じ値どうしは関連度の順のまま。語が空のときは分野・難易度・番号の順）
 const SORTS = { rel: '関連度', freq: '頻出度', easy: 'やさしい', hard: '難しい' };
-const sortKey = () => (SORTS[state.practice.sort] ? state.practice.sort : 'rel');
-// 学習状態での絞り込み：未着手・間違えた（最後の結果が完答でない）・復習待ち・ブックマーク
-const SFILTERS = { all: 'すべて', fresh: '未着手', wrong: '間違えた', due: '復習待ち', marked: 'ブックマーク' };
-const sfilterKey = () => (SFILTERS[state.practice.sfilter] ? state.practice.sfilter : 'all');
-function filterResults(res) {
-  const k = sfilterKey();
+// 学習状態：未着手・要復習（最後の記録の g < 3＝ヒントあり・自信なしで正解・選び直し・一部・解けず）・復習待ち・ブックマーク
+const SFILTERS = { all: 'すべて', fresh: '未着手', wrong: '要復習（ヒント・自信なしを含む）', due: '復習待ち', marked: 'ブックマーク' };
+const SFILTER_SHORT = { fresh: '未着手', wrong: '要復習', due: '復習待ち', marked: 'ブックマーク' };
+const ALL_LEVELS = () => Object.keys(LEVELS).map(Number);
+const searchInit = (q) => ({ q, subjects: [], fields: [], levels: ALL_LEVELS(), status: 'all', sort: 'rel', shown: SHOWN0, scrollY: 0 });
+function readSearch() { try { const d = JSON.parse(sessionStorage.getItem(SSKEY) || 'null'); return d && typeof d === 'object' ? d : null; } catch { return null; } }
+function writeSearch(st) { try { sessionStorage.setItem(SSKEY, JSON.stringify(st)); } catch { /* 保存できない環境では戻せないだけ */ } }
+// 保存した状態を点検して使う（知らない値は初期値に）
+function searchStateFor(q) {
+  const d = readSearch(), st = searchInit(q);
+  if (!d || d.q !== q) return st;
+  const subs = new Set(subjectsWithFields().map(x => x.name));
+  if (Array.isArray(d.subjects)) st.subjects = d.subjects.filter(x => subs.has(x));
+  if (Array.isArray(d.fields)) st.fields = d.fields.filter(k => fieldByKey[k]);
+  if (Array.isArray(d.levels)) { const ls = d.levels.map(Number).filter(k => LEVELS[k]); if (ls.length) st.levels = [...new Set(ls)].sort((a, b) => a - b); }
+  if (SFILTERS[d.status]) st.status = d.status;
+  if (SORTS[d.sort]) st.sort = d.sort;
+  if (Number.isInteger(d.shown) && d.shown >= SHOWN0) st.shown = Math.min(d.shown, 6000);
+  if (Number.isFinite(d.scrollY) && d.scrollY > 0) st.scrollY = d.scrollY;
+  return st;
+}
+let search = null;   // 表示している検索の状態（#search の画面のあいだだけ）
+// 画面を離れる・閉じるとき：スクロール位置を書く
+function keepSearchScroll() { if (search && document.body.dataset.tab === 'search' && $('#sres .results')) { search.scrollY = Math.round(window.scrollY); writeSearch(search); } }
+window.addEventListener('pagehide', keepSearchScroll);
+const allLevels = (st) => st.levels.length === ALL_LEVELS().length;
+function filterResults(res, st) {
+  // 科目ごとに：その科目の分野を選んでいれば選んだ分野だけ、選んでいなければ科目の全分野
+  if (st.subjects.length || st.fields.length) {
+    const fs = new Set(st.fields), withF = new Set(st.fields.map(k => fieldByKey[k].subject)), ss = new Set(st.subjects);
+    res = res.filter(e => { const sub = (fieldByKey[e.f] || {}).subject; return withF.has(sub) ? fs.has(e.f) : ss.has(sub); });
+  }
+  const k = st.status;
   if (k === 'all') return res;
   if (k === 'fresh') return res.filter(e => !state.problems[e.id]);
   if (k === 'marked') return res.filter(e => isMarked(e.id));
@@ -909,61 +937,187 @@ function filterResults(res) {
   const last = new Map(); for (const l of state.log) last.set(l.p, l);
   return res.filter(e => { const l = last.get(e.id); return l && l.g < 3; });
 }
-function sortResults(res) {
-  const k = sortKey(), v = (e) => (e && e.v) || 2;
-  const cmp = { freq: (a, b) => v(b) - v(a) || a.lv - b.lv, easy: (a, b) => a.lv - b.lv || v(b) - v(a), hard: (a, b) => b.lv - a.lv || v(b) - v(a) }[k];
+function sortResults(res, st) {
+  const v = (e) => (e && e.v) || 2;
+  const cmp = { freq: (a, b) => v(b) - v(a) || a.lv - b.lv, easy: (a, b) => a.lv - b.lv || v(b) - v(a), hard: (a, b) => b.lv - a.lv || v(b) - v(a) }[st.sort];
   return cmp ? res.map((e, i) => [e, i]).sort((a, b) => cmp(a[0], b[0]) || a[1] - b[1]).map(x => x[0]) : res;
 }
+// 付いている条件（チップ）。× で1つずつ外せる
+function searchChips(st) {
+  const out = [];
+  for (const sub of st.subjects) if (!st.fields.some(k => fieldByKey[k].subject === sub)) out.push({ k: 's:' + sub, label: subjLabel(sub) });
+  for (const k of st.fields) out.push({ k: 'f:' + k, label: fieldByKey[k].name });
+  if (!allLevels(st)) out.push({ k: 'lv', label: levelsLabel(st.levels) });
+  if (st.status !== 'all') out.push({ k: 'st', label: SFILTER_SHORT[st.status] });
+  if (st.sort !== 'rel') out.push({ k: 'so', label: SORTS[st.sort] + '順' });
+  return out;
+}
+function dropChip(st, k) {
+  if (k.startsWith('s:')) st.subjects = st.subjects.filter(x => x !== k.slice(2));
+  else if (k.startsWith('f:')) st.fields = st.fields.filter(x => x !== k.slice(2));   // 分野を外すと、その科目の全分野に戻る
+  else if (k === 'lv') st.levels = ALL_LEVELS();
+  else if (k === 'st') st.status = 'all';
+  else if (k === 'so') st.sort = 'rel';
+}
+const BANK = () => ENTRIES.filter(e => e.kind === 'bank');
+// 語が空のときの一覧の順：分野の順 → 難易度 → 番号
+function listOrder(res) {
+  const fi = new Map(FIELDS.map((f, i) => [f.key, i]));
+  return res.slice().sort((a, b) => (fi.get(a.f) ?? 99) - (fi.get(b.f) ?? 99) || a.lv - b.lv || a.id.localeCompare(b.id, 'en', { numeric: true }));
+}
+function resRow(e, note = '') {
+  const f = fieldByKey[e.f] || {};
+  const st = state.problems[e.id] ? '<span class="r-st ok">✓ 済</span>' : '';
+  const bm = isMarked(e.id) ? '<span class="r-st bm" aria-label="ブックマーク">★</span>' : '';
+  return `<button class="res-row" data-pid="${esc(e.id)}">
+        <span class="nm">${e.th || esc(e.id)}${note ? `<span class="muted small note">${esc(note)}</span>` : ''}</span>
+        <span class="r-meta"><span class="rid">${esc(e.id)}</span><span>${esc(subjLabel(f.subject || ''))}・${esc(f.name || '')}</span>${lvDots(e.lv)}${valueChip(e)}${st}${bm}</span>
+      </button>`;
+}
+const lvDots = (lv) => `<span class="chip lv${lv} r-lv" title="難易度">${LEVELS[lv]}</span>`;
 async function renderSearch(q) {
-  const pr = state.practice;
-  const bar = levelToolbar(pr, () => renderSearch(q));
-  view.innerHTML = `<div class="fade-in">
-    <div class="kicker">入試問題 ${ENTRIES.filter(e => e.kind === 'bank').length.toLocaleString('ja-JP')}問から探す</div>
-    <h1>検索</h1>
-    <form class="search" id="sform" role="search">
-      <input type="search" id="sq" value="${esc(q)}" placeholder="例：漸化式 確率、回転体、問題番号 III-DIF-374" enterkeyhint="search" autocomplete="off">
-      <button class="btn" type="submit">検索</button>
-    </form>
-    ${bar.html}
+  search = searchStateFor(q);
+  writeSearch(search);
+  const restoreY = search.scrollY;
+  view.innerHTML = `<div class="fade-in search-page">
+    <div class="s-head">
+      <form class="search" id="sform" role="search">
+        <input type="search" id="sq" value="${esc(q)}" placeholder="例：漸化式 確率、回転体、III-DIF-374" enterkeyhint="search" autocomplete="off" aria-label="検索の言葉">
+        <button class="btn" type="submit">検索</button>
+      </form>
+      <div class="s-filters" id="sfil"></div>
+    </div>
     <div id="sres"><p class="muted">探しています…</p></div>
   </div>`;
-  bar.bind();
-  $('#sform').addEventListener('submit', (ev) => { ev.preventDefault(); const v = $('#sq').value.trim(); searchShown = 30; location.hash = '#search=' + encodeURIComponent(v); });
-  const box = $('#sres');
-  if (!q) { box.innerHTML = '<p class="muted">テーマ・タグ・問題文の言葉で探せます。空白で区切ると、すべてを含む問題を探します。</p>'; return; }
-  let res;
-  try { res = await M_CAT.searchProblems(q, { levels: pr.levels }); }
-  catch (e) { box.innerHTML = `<p class="muted">検索の索引を読めませんでした（${esc(e.message)}）。</p>`; return; }
+  $('#sform').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const v = $('#sq').value.trim();
+    // 語を変えて探し直すときは、付けた条件をそのまま使う（件数とスクロールは初めから）
+    writeSearch({ ...search, q: v, shown: SHOWN0, scrollY: 0 });
+    if (v === q) { search = searchStateFor(q); window.scrollTo(0, 0); drawSearch(); return; }
+    search = null;   // 画面を移るときに古い状態でスクロール位置を書き戻さない
+    location.hash = '#search=' + encodeURIComponent(v);
+  });
+  await drawSearch({ restoreY });
+}
+// 条件を変えたとき：件数とスクロールを初めに戻して描き直す
+function searchChanged() { search.shown = SHOWN0; search.scrollY = 0; writeSearch(search); window.scrollTo(0, 0); drawSearch(); }
+async function drawSearch({ restoreY = 0 } = {}) {
+  const st = search, q = st.q, box = $('#sres');
+  if (!box) return;
+  const chips = searchChips(st);
+  $('#sfil').innerHTML = `<button class="c-btn c-btn--secondary s-open" id="sopen" aria-haspopup="dialog">絞り込み${chips.length ? ` <b class="s-n">${chips.length}</b>` : ''}</button>
+    ${chips.map(c => `<button class="s-chip" data-chip="${esc(c.k)}" aria-label="${esc(c.label)} を外す">${esc(c.label)}<span aria-hidden="true">×</span></button>`).join('')}
+    ${chips.length ? '<button class="linkbtn s-clear" id="sclear">すべて解除</button>' : ''}`;
+  $('#sopen').addEventListener('click', () => openSearchSheet());
+  $$('[data-chip]').forEach(b => b.addEventListener('click', () => { dropChip(st, b.dataset.chip); searchChanged(); }));
+  $('#sclear')?.addEventListener('click', () => { Object.assign(st, searchInit(q)); searchChanged(); });
+  let res, hiddenByLevel = 0;
+  if (q) {
+    try { res = await M_CAT.searchProblems(q, { levels: allLevels(st) ? null : st.levels }); }
+    catch (e) { box.innerHTML = `<p class="muted">検索の索引を読めませんでした（${esc(e.message)}）。</p>`; return; }
+    hiddenByLevel = res.hiddenByLevel || 0;
+  } else {
+    const ls = new Set(st.levels);
+    res = listOrder(BANK().filter(e => ls.has(e.lv)));
+  }
+  if (search !== st) return;   // 描いているあいだに別の検索に移った
   dataWarn();
-  const found = res.length, hiddenByLevel = res.hiddenByLevel || 0;
+  const found = res.length;
+  const exact = q ? M_CAT.exactIdHit(q) : null;
+  res = sortResults(filterResults(res, st), st);
   // 問題番号がそのまま一致した問題は，並べ方・絞り込みにかかわらず先頭に出す
-  const exact = M_CAT.exactIdHit(q);
-  res = sortResults(filterResults(res));
-  if (exact && found && !res.includes(exact)) res = [exact, ...res];
-  else if (exact && res.includes(exact)) res = [exact, ...res.filter(e => e !== exact)];
-  const hiddenNote = hiddenByLevel ? `<p class="small muted" style="margin:0 0 8px">選んでいない難易度に、ほかに ${hiddenByLevel}問あります（上の難易度ボタンで広げられます）。</p>` : '';
-  const tools = `<div class="sres-tools"><select id="sfilter" aria-label="絞り込み">${Object.entries(SFILTERS).map(([k, v]) => `<option value="${k}" ${sfilterKey() === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
-      <select id="ssort" aria-label="並べ方">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${sortKey() === k ? 'selected' : ''}>${v}順</option>`).join('')}</select></div>`;
-  const bindTools = () => {
-    $('#ssort').addEventListener('change', (ev) => { pr.sort = ev.target.value; save(); renderSearch(q); });
-    $('#sfilter').addEventListener('change', (ev) => { pr.sfilter = ev.target.value; save(); searchShown = 30; renderSearch(q); });
-  };
-  if (!found) { box.innerHTML = hiddenByLevel ? `<p class="muted">選んだ難易度では見つかりませんでした。ほかの難易度に ${hiddenByLevel}問あります。上の難易度ボタンで広げてください。</p>` : '<p class="muted">見つかりませんでした。言葉を短くしてみてください。</p>'; return; }
-  if (!res.length) { box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px"><p class="sub" style="margin:0">${found}問のうち「${SFILTERS[sfilterKey()]}」の問題はありません</p>${tools}</div>`; bindTools(); return; }
+  if (exact) res = [exact, ...res.filter(e => e !== exact)];
+  const total = BANK().length.toLocaleString('ja-JP');
+  const narrowed = chips.length || q;
+  const freshN = res.filter(e => !state.problems[e.id]).length;
+  const head = `<p class="s-count">入試問題 ${total}問${narrowed ? `から <b>${res.length.toLocaleString('ja-JP')}問</b>` : ''}${res.length && st.status !== 'fresh' ? `（未着手 ${freshN.toLocaleString('ja-JP')}問）` : ''}</p>`;
+  const exactRow = exact ? `<button class="c-row s-exact" id="sexact" data-pid="${esc(exact.id)}"><span class="c-row__body"><span class="c-row__title">${esc(exact.id)} を開く</span><span class="c-row__desc">${exact.th || ''}</span></span><span class="c-row__chev" aria-hidden="true">›</span></button>` : '';
+  const hiddenNote = hiddenByLevel ? `<p class="s-note">選んでいない難易度に、ほかに ${hiddenByLevel}問あります（「絞り込み」の難易度で広げられます）。</p>` : '';
+  if (!res.length) {
+    box.innerHTML = head + (found && narrowed ? `<p class="muted">この条件に合う問題はありません。条件を外してみてください。</p>`
+      : hiddenByLevel ? `<p class="muted">選んだ難易度では見つかりませんでした。ほかの難易度に ${hiddenByLevel}問あります。「絞り込み」の難易度で広げてください。</p>`
+      : '<p class="muted">見つかりませんでした。言葉を短くしてみてください。</p>');
+    return;
+  }
+  const size = state.practice.size;   // 演習の問題数だけは演習の設定を使う
   const fresh = res.filter(e => !state.problems[e.id]);
-  const pickIds = [...fresh, ...res.filter(e => state.problems[e.id])].slice(0, pr.size).map(e => e.id);
-  box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px"><p class="sub" style="margin:0">${sfilterKey() === 'all' ? `${res.length}問 見つかりました（未着手 ${fresh.length}問）` : `${found}問のうち「${SFILTERS[sfilterKey()]}」${res.length}問`}</p>
-      ${tools}</div>
-    <div class="btn-row" style="margin-top:0"><button class="btn primary" id="sgo">${pickIds.length}問 演習する</button><button class="btn ghost" id="sshare">リンクをコピー</button></div>
-    ${hiddenNote}${techHitsHTML(q)}
-    <div class="results">${res.slice(0, searchShown).map(e => resRow(e)).join('')}</div>
-    ${res.length > searchShown ? `<button class="btn ghost block" id="smore">さらに表示（残り ${res.length - searchShown}問）</button>` : ''}`;
+  const pickIds = [...fresh, ...res.filter(e => state.problems[e.id])].slice(0, size).map(e => e.id);
+  const shown = Math.min(st.shown, res.length);
+  box.innerHTML = `${head}${exactRow}${hiddenNote}${techHitsHTML(q)}
+    <div class="results">${res.slice(0, shown).map(e => resRow(e)).join('')}</div>
+    ${res.length > shown ? `<button class="btn ghost block" id="smore">さらに表示（残り ${(res.length - shown).toLocaleString('ja-JP')}問）</button>` : ''}
+    <button class="linkbtn s-share" id="sshare">この検索のリンクをコピー</button>
+    <div class="s-go"><button class="c-btn c-btn--primary c-btn--block" id="sgo">この条件で${pickIds.length}問を演習する</button></div>`;
   math(box);
-  $('#sgo').addEventListener('click', () => startSession(pickIds.map(pid => ({ kind: 'problem', pid })), { ids: pickIds, size: pickIds.length }));
-  bindTools();
+  const from = { from: 'search', q };
+  const leave = () => { st.scrollY = Math.round(window.scrollY); writeSearch(st); };
+  $('#sgo').addEventListener('click', () => { leave(); startSession(pickIds.map(pid => ({ kind: 'problem', pid })), { ids: pickIds, size: pickIds.length, ...from }); });
   $('#sshare').addEventListener('click', () => copyLink(shareURL('search=' + encodeURIComponent(q))));
-  $('#smore')?.addEventListener('click', () => { searchShown += 60; renderSearch(q); });
-  $$('.res-row', box).forEach(b => b.addEventListener('click', () => openIds([b.dataset.pid])));
+  $('#smore')?.addEventListener('click', () => { st.shown += 60; writeSearch(st); const y = window.scrollY; drawSearch().then(() => window.scrollTo(0, y)); });
+  $$('.res-row, #sexact', box).forEach(b => b.addEventListener('click', () => { leave(); openIds([b.dataset.pid], from); }));
+  // 戻ったとき：件数まで描いてから、位置を戻す（結果の高さを超えるときはいちばん下で止まる）
+  if (restoreY) requestAnimationFrame(() => window.scrollTo(0, Math.min(restoreY, document.documentElement.scrollHeight - innerHeight)));
+}
+// 絞り込みのシート：科目 → 分野・難易度・学習状態・並べ方。押すたびに結果へ反映する
+function openSearchSheet() {
+  const st = search, opener = document.activeElement;
+  const el = document.createElement('div');
+  el.className = 'c-sheet';
+  el.innerHTML = `<div class="c-sheet__box" role="dialog" aria-modal="true" aria-labelledby="ssheet-t">
+    <div class="sheet-head"><b id="ssheet-t">絞り込み</b><button class="c-btn c-btn--ghost" id="ssdone">閉じる</button></div>
+    <div class="sheet-body" id="ssheet"></div>
+    <div class="sheet-foot"><button class="c-btn c-btn--ghost" id="ssclear">すべて解除</button><button class="c-btn c-btn--primary" id="ssshow">表示する</button></div></div>`;
+  document.body.appendChild(el);
+  document.body.classList.add('sheet-open');
+  const subs = subjectsWithFields();
+  const count = async () => {
+    let res;
+    if (st.q) { try { res = await M_CAT.searchProblems(st.q, { levels: allLevels(st) ? null : st.levels }); } catch { return; } }
+    else { const ls = new Set(st.levels); res = BANK().filter(e => ls.has(e.lv)); }
+    const n = filterResults(res, st).length;
+    const b = $('#ssshow', el); if (b) b.textContent = `${n.toLocaleString('ja-JP')}問を表示`;
+  };
+  const draw = () => {
+    const fieldsOf = subs.filter(x => st.subjects.includes(x.name));
+    $('#ssheet', el).innerHTML = `
+      <p class="sheet-label">科目</p>
+      <div class="toggles s-subj">${subs.map(x => `<button class="tog ${(st.subjects.includes(x.name)) ? 'on' : ''}" data-ss="${esc(x.name)}" aria-pressed="${st.subjects.includes(x.name)}">${esc(subjLabel(x.name))}</button>`).join('')}</div>
+      ${fieldsOf.length ? `<p class="sheet-label">分野（選ばなければ科目の全分野）</p><div class="toggles s-fld">${fieldsOf.flatMap(x => x.fields).map(f => `<button class="tog ${(st.fields.includes(f.key)) ? 'on' : ''}" data-sf="${esc(f.key)}" aria-pressed="${st.fields.includes(f.key)}">${esc(f.name)}</button>`).join('')}</div>` : ''}
+      <p class="sheet-label">難易度</p>
+      <div class="toggles s-lv">${Object.entries(LEVELS).map(([k, v]) => `<button class="tog ${(st.levels.includes(+k)) ? 'on' : ''}" data-sl="${k}" aria-pressed="${st.levels.includes(+k)}">${v}</button>`).join('')}</div>
+      <p class="sheet-label">学習状態</p>
+      <div class="toggles s-stat">${Object.entries(SFILTERS).map(([k, v]) => `<button class="tog ${(st.status === k) ? 'on' : ''}" data-sst="${k}" aria-pressed="${st.status === k}">${v}</button>`).join('')}</div>
+      <p class="sheet-note">要復習：最後に解いたときに、ヒントを使った・自信なしで正解した・一部・解けずのどれかだった問題。</p>
+      <p class="sheet-label">並べ方</p>
+      <div class="toggles s-sort">${Object.entries(SORTS).map(([k, v]) => `<button class="tog ${(st.sort === k) ? 'on' : ''}" data-sso="${k}" aria-pressed="${st.sort === k}">${v}順</button>`).join('')}</div>`;
+    const upd = () => { st.shown = SHOWN0; st.scrollY = 0; writeSearch(st); draw(); count(); };
+    $$('[data-ss]', el).forEach(b => b.addEventListener('click', () => {
+      const s = b.dataset.ss;
+      if (st.subjects.includes(s)) { st.subjects = st.subjects.filter(x => x !== s); st.fields = st.fields.filter(k => fieldByKey[k].subject !== s); } else st.subjects.push(s);
+      upd();
+    }));
+    $$('[data-sf]', el).forEach(b => b.addEventListener('click', () => { const k = b.dataset.sf; st.fields = st.fields.includes(k) ? st.fields.filter(x => x !== k) : [...st.fields, k]; upd(); }));
+    $$('[data-sl]', el).forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.sl;
+      if (st.levels.includes(k) && st.levels.length === 1) { toast('難易度は1つ以上選んでください'); return; }
+      st.levels = (st.levels.includes(k) ? st.levels.filter(x => x !== k) : [...st.levels, k]).sort((a, b) => a - b); upd();
+    }));
+    $$('[data-sst]', el).forEach(b => b.addEventListener('click', () => { st.status = b.dataset.sst; upd(); }));
+    $$('[data-sso]', el).forEach(b => b.addEventListener('click', () => { st.sort = b.dataset.sso; upd(); }));
+  };
+  draw(); count();
+  const close = () => {
+    el.remove(); document.body.classList.remove('sheet-open'); document.removeEventListener('keydown', onKey);
+    if (search === st) { window.scrollTo(0, 0); drawSearch().then(() => { const o = $('#sopen'); if (o) o.focus(); else if (opener && document.contains(opener)) opener.focus(); }); }
+  };
+  const onKey = (ev) => { if (ev.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  el.addEventListener('click', (ev) => { if (ev.target === el) close(); });
+  $('#ssdone', el).addEventListener('click', close);
+  $('#ssshow', el).addEventListener('click', close);
+  $('#ssclear', el).addEventListener('click', () => { Object.assign(st, searchInit(st.q)); writeSearch(st); draw(); count(); });
+  $('[data-ss]', el)?.focus();
 }
 
 // 問題の本文を読み込めなかったとき：理由と「もう一度読み込む」「今日の学習へ戻る」（学習記録・中断した演習はそのまま）
@@ -1104,7 +1258,10 @@ function bindQuit() {
   bindPlayerMenu();
   $('#quit').addEventListener('click', () => {
     if (session.results.length && !confirm('中断しますか？ここまでの結果は保存されています。ホームの「前回の続き」から再開できます。')) return;
-    saveSession(); session = null; route();
+    const back = searchBack(session.cfg);
+    saveSession(); session = null;
+    // 検索から始めた演習は検索へ戻る（条件・件数・スクロールは lemma.search.v1 から）。それ以外はホーム
+    if (back && location.hash !== back) location.hash = back; else route();
   });
 }
 function nextStep() { lastActivity = Date.now(); stopTimer(); session.i++; saveSession(); clearGraphs(); window.scrollTo(0, 0); renderStep(); }
@@ -2018,8 +2175,11 @@ async function addSimilar(pid, btn) {
   const nx = $('#next'); if (nx) nx.textContent = '次へ（類題）';
 }
 
+// 検索から始めた演習（cfg.from = 'search'）の戻り先。前の版で保存した中断データ（from 無し）は null
+function searchBack(cfg) { return cfg && cfg.from === 'search' ? '#search=' + encodeURIComponent(typeof cfg.q === 'string' ? cfg.q : '') : null; }
 function renderSummary() {
   const r = session.results;
+  const back = searchBack(session.cfg);
   const solo = r.filter(x => x.grade >= 3).length;
   const withHint = r.filter(x => x.grade === 2).length;
   const missed = r.filter(x => x.grade === 1).length;
@@ -2046,18 +2206,20 @@ function renderSummary() {
       ${missTech.length ? `<h2>次に読むとよい解法</h2><p class="muted small" style="margin:-4px 0 6px">完答できなかった問題の主な解法です。要点と着眼点を確認してから類題に進むと、同じところでつまずきにくくなります。</p><div class="tech-list">${missTech.map(id => `<a class="tech-row" href="#tech=${esc(id)}"><span class="nm">${techText(techName(id))}</span><span class="muted small">›</span></a>`).join('')}</div>` : ''}
       <p class="sub" style="margin:14px 2px 0">今日 ${doneN} / ${goal}問${doneN >= goal ? '　今日の目標を達成しました。' : `　あと ${goal - doneN}問で今日の目標です。`}</p>
       <div class="btn-row">
-        <button class="btn${doneN < goal ? ' primary' : ''}" id="more">${session.cfg && session.cfg.today ? (doneN < goal ? '続けて今日の演習' : 'もう一度今日の演習') : '同じ条件でもう一度'}</button>
-        <button class="btn${doneN >= goal ? ' primary' : ''}" id="home">ホームへ</button>
+        ${back ? '<button class="btn primary" id="sback">検索に戻る</button>' : ''}
+        <button class="btn${doneN < goal && !back ? ' primary' : ''}" id="more">${session.cfg && session.cfg.today ? (doneN < goal ? '続けて今日の演習' : 'もう一度今日の演習') : '同じ条件でもう一度'}</button>
+        <button class="btn${doneN >= goal && !back ? ' primary' : ''}" id="home">ホームへ</button>
       </div>
     </div>`;
   math(view);
   play('finish');
   setTimeout(() => birdSay(birdMessage('summary', { solo, missed, n: r.length }), { sound: false }), 600);
   $('#home').addEventListener('click', () => { session = null; route(); });
+  $('#sback')?.addEventListener('click', () => { session = null; location.hash = back; });
   $('#more').addEventListener('click', () => {
     const cfg = session.cfg || { size: 8 };
     if (cfg.collection) { openCollection(cfg.collection); return; }
-    if (cfg.ids) { openIds(cfg.ids); return; }
+    if (cfg.ids) { openIds(cfg.ids, cfg.from === 'search' ? { from: 'search', q: cfg.q } : null); return; }
     const steps = cfg.today ? todayPlan({ levels: cfg.levels, size: cfg.size }, weakestField()).steps : cfg.review ? pickReview(state, cfg) : pickPractice(state, cfg);
     if (!steps.length) { toast('今は出題できる問題がありません'); return; }
     startSession(steps, cfg);

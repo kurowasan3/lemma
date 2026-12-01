@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.37.0';
+  --lemma-version: '0.38.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -628,7 +628,6 @@ details.howto ol { margin: 8px 0 0; padding-left: 1.2em; line-height: 1.8; }
 .trend .down { color: var(--bad-ink); font-weight: 700; }
 .sw-cols small { margin-left: 4px; font-size: 10.5px; color: var(--ink-3); }
 /* 検索の絞り込み・並べ方 */
-.sres-tools { display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* 解法カード（v0.17） */
 a.back { display: inline-block; margin: 2px 0 8px; font-size: 13.5px; color: var(--ink-3); text-decoration: none; }
@@ -1139,3 +1138,57 @@ body.immersive #bird:not(.talk) { visibility: hidden; }
 .slider input[type=number] { min-height: var(--tap); }
 .presets button { min-height: var(--tap); }
 
+
+/* ======================================================================
+   v0.38.0 Phase 6：検索（計画 v3 §5）
+   ====================================================================== */
+/* 検索欄と条件は上に固定。結果を早く出すため、見出しは置かない */
+.search-page .s-head {
+  position: sticky; top: calc(var(--appbar-h) + env(safe-area-inset-top)); z-index: 8;
+  margin: calc(-1 * var(--sp-12)) calc(-1 * var(--sp-16)) 0; padding: var(--sp-8) var(--sp-16) var(--sp-4);
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.search-page form.search { margin: 0; }
+.search-page form.search input { height: var(--tap); }
+.s-filters { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--sp-8); margin-top: var(--sp-8); overflow-x: auto; scrollbar-width: none; }
+.s-filters::-webkit-scrollbar { display: none; }
+.s-open { flex: none; min-height: var(--tap); padding: 0 var(--sp-12); font-size: var(--fs-13); }
+.s-open .s-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--primary); color: var(--primary-ink); font-size: var(--fs-13); }
+.s-chip {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--text); font-size: var(--fs-13); font-weight: var(--fw-semibold);
+}
+.s-chip span { color: var(--text-2); font-size: var(--fs-15); }
+.s-clear { flex: none; min-height: var(--tap); padding: 0 4px; font-size: var(--fs-13); }
+.s-count { margin: var(--sp-12) 0 var(--sp-8); font-size: var(--fs-13); color: var(--text-2); }
+.s-count b { color: var(--text); }
+.s-note { margin: 0 0 var(--sp-8); font-size: var(--fs-13); color: var(--text-2); }
+/* 番号が一致した問題：1タップで開く */
+button.c-row.s-exact { margin-bottom: var(--sp-8); border: 2px solid var(--primary); border-radius: var(--r-12); background: var(--surface); }
+.s-exact .c-row__title { color: var(--primary); font-weight: var(--fw-bold); }
+.s-exact .c-row__chev { color: var(--primary); font-size: 20px; }
+/* 結果の行：1行目テーマ 15px、2行目 番号・分野・難易度・頻出度・状態 13px（12px は使わない） */
+.search-page .results { margin-top: var(--sp-8); }
+.search-page .res-row, .tech-page .res-row { min-height: var(--tap); gap: 2px; padding: var(--sp-8) var(--sp-12); }
+.search-page .res-row .nm, .tech-page .res-row .nm { font-size: var(--fs-15); font-weight: var(--fw-semibold); line-height: 1.5; }
+.r-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-8); font-size: var(--fs-13); color: var(--text-2); }
+.r-meta .rid { font-size: var(--fs-13); }
+.r-meta .chip { transform: none; font-size: var(--fs-13); }
+.r-st { font-weight: var(--fw-semibold); }
+.r-st.ok { color: var(--ok-ink); }
+.r-st.bm { color: var(--warn-ink); }
+.s-share { display: block; min-height: var(--tap); margin: var(--sp-8) auto 0; font-size: var(--fs-13); }
+/* 「この条件でN問を演習する」：下に固定（タブバーの上） */
+.s-go {
+  position: sticky; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); z-index: 7;
+  margin: var(--sp-16) calc(-1 * var(--sp-16)) 0; padding: var(--sp-8) var(--sp-16);
+  background: color-mix(in srgb, var(--bg) 94%, transparent); border-top: 1px solid var(--line);
+}
+/* 絞り込みのシート */
+.c-sheet .toggles { display: flex; flex-wrap: wrap; gap: var(--sp-8); margin-bottom: var(--sp-16); }
+.c-sheet .toggles .tog { min-height: var(--tap); padding: 0 var(--sp-12); border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-size: var(--fs-13); font-weight: var(--fw-semibold); }
+.c-sheet .toggles .tog[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+.sheet-foot { display: flex; gap: var(--sp-8); padding: var(--sp-8) var(--sp-16) var(--sp-12); border-top: 1px solid var(--line); }
+.sheet-foot .c-btn--primary { flex: 1; }
+/* ルート（鳥）は「演習する」のバーの上に（バーの右端に重ねない） */
+body[data-tab="search"] #bird { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 72px); }
