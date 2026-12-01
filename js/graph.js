@@ -6,7 +6,7 @@
 import { parse, compile, splitRelation, freeVars } from './parser.js';
 import { analyzePlane, solveRoots, fmtComplex, fmtNum, holds as holdsEq } from './plane.js';
 
-export const FILE_VERSION = '0.36.0';
+export const FILE_VERSION = '0.37.0';
 export const COLORS = ['#2f6fdf', '#d9463b', '#2e9d5b', '#8e4fd6', '#e08a1e', '#1a9aa8'];
 const RESERVED = new Set(['x', 'y', 't', 'θ', 'r']);
 const TAU = Math.PI * 2;
@@ -165,6 +165,147 @@ export function analyzeFlat(srcs) {
   });
 }
 
+// ---------------------------------------------------------------- 関数のグラフの標本の取り方（G0。DOM を使わない）
+// evalAt(u)：独立変数 u での値。uOf(p)：画面の位置 p（独立変数の向き、px）→ u。pOf(u)：u → p。qOf(v)：値 v → 画面の位置 q（従属変数の向き、px）
+// n：独立変数の向きの画面の長さ、m：従属変数の向きの画面の長さ（px）
+// 戻り値：{ segs: [[ [p, q], … ], …]（つながった折れ線ごと）, marks: [{ px: p, py: q, open }], bands }
+//   ・線にする点は今までと同じく 1px ごと。1px を4つに分けた点と不等間隔の点は、振動の判定にだけ使う
+//   ・隣どうしの差が 2px を超えたら、二分法で「なめらかに急なだけ」か「跳び」かを確かめる。跳びなら線を切る（縦の線を引かない）
+//   ・値が無い所（定義域の外）との境目は、二分法で端まで詰める
+//   ・1px の中で増減が2回以上入れ替わる（速い振動）列は、細かく取り直して最小〜最大の縦の帯にする（うなりのような誤った形を出さない）
+//   ・跳びの位置が小数点以下 12桁までの「きりのよい数」c なら、f(c) の値で端の丸を決める（marks のとき）。決められなければ丸を付けない
+export const SAMPLE_SUB = 4;
+export function sampleCurve(evalAt, uOf, pOf, qOf, n, m, { marks = false } = {}) {
+  const lim = m * 4;
+  const clampQ = (q) => Math.max(-lim, Math.min(lim + m, q));
+  const fin = Number.isFinite;
+  const val = (u) => { let v; try { v = evalAt(u); } catch (e) { v = NaN; } return typeof v === 'number' ? v : NaN; };
+  const segs = [], mk = [];
+  let cur = null, bands = 0;
+  const put = (p, q) => { if (!cur) { cur = []; segs.push(cur); } cur.push([p, clampQ(q)]); };
+  const cut = () => { cur = null; };
+  const N = (n + 2) * SAMPLE_SUB;
+  const P = new Float64Array(N + 1), U = new Float64Array(N + 1), V = new Float64Array(N + 1);
+  for (let k = 0; k <= N; k++) { P[k] = -1 + k / SAMPLE_SUB; U[k] = uOf(P[k]); V[k] = val(U[k]); }
+  const Q = (v) => qOf(v);
+  // 二分法で近づいた点の列のうち、信じられる所まで：
+  //   ・画面の上で一方向に進んでいる（0.5px より大きい逆戻りがあれば、その手前まで）
+  //   ・いったん 0.5px 以内に落ち着いた（有限の極限に近づいた）あとで、また 0.5px より大きく動いたら、その手前まで
+  // 打ち消し合いで値が乱れる所（1/log(1+x)−1/x の x→0 など）で、誤った縦の線を引かないため
+  const trusted = (seq) => {
+    let dir = 0, last = 0, conv = false;
+    for (let i = 1; i < seq.length; i++) {
+      const d = Q(seq[i].v) - Q(seq[last].v);
+      if (Math.abs(d) <= 0.5) { conv = true; last = i; continue; }
+      const sd = Math.sign(d);
+      if (conv || (dir && sd !== dir)) return seq[last];
+      dir = sd; last = i;
+    }
+    return seq[seq.length - 1];
+  };
+  // 二分法：跳びか、なめらかか
+  const classify = (ua, va, ub, vb) => {
+    let l = ua, r = ub, vl = va, vr = vb;
+    const L = [{ u: ua, v: va }], R = [{ u: ub, v: vb }];
+    for (let it = 0; it < 64; it++) {
+      if (Math.abs(Q(vr) - Q(vl)) <= 0.5) return null;
+      const mid = l + (r - l) / 2;
+      if (!(mid > Math.min(l, r) && mid < Math.max(l, r))) break;   // 倍精度の刻みに届いた
+      const vm = val(mid);
+      if (!fin(vm)) return { hole: true, l, r, vl, vr, L: trusted(L), R: trusted(R) };
+      if (Math.abs(Q(vm) - Q(vl)) >= Math.abs(Q(vr) - Q(vm))) { r = mid; vr = vm; R.push({ u: mid, v: vm }); } else { l = mid; vl = vm; L.push({ u: mid, v: vm }); }
+    }
+    if (Math.abs(Q(vr) - Q(vl)) <= 0.5) return null;
+    const tl = trusted(L), tr = trusted(R);
+    return { l, r, vl, vr, L: tl, R: tr, clean: tl === L[L.length - 1] && tr === R[R.length - 1] };
+  };
+  // 定義域の端：値のある u0 と値の無い u1 の間を詰めて、値のある最後の点（信じられる所まで）
+  const edge = (u0, v0, u1) => {
+    let l = u0, r = u1;
+    const S = [{ u: u0, v: v0 }];
+    for (let it = 0; it < 64; it++) {
+      const mid = l + (r - l) / 2;
+      if (!(mid > Math.min(l, r) && mid < Math.max(l, r))) break;
+      const vm = val(mid);
+      if (fin(vm)) { l = mid; S.push({ u: mid, v: vm }); } else r = mid;
+    }
+    return trusted(S);
+  };
+  // きりのよい数（跳びの位置の候補）
+  const nice = (l, r) => {
+    const lo = Math.min(l, r), hi = Math.max(l, r);
+    for (let d = 0; d <= 12; d++) {
+      const f = 10 ** d, c = Math.round(((lo + hi) / 2) * f) / f;
+      if (c >= lo && c <= hi) return c;
+    }
+    return null;
+  };
+  const inView = (q) => q >= -2 && q <= m + 2;
+  // 速い振動の列
+  //   等間隔の点だけで調べると、周期が刻みに近い関数（sin(1000x) など）で見逃すので、列の中の不等間隔の 9点も加えて調べる
+  //   値が画面の外まで振れる列（tan の極の近く）は帯にしない（跳びとして扱う）
+  const IRR = [0.07, 0.19, 0.34, 0.41, 0.53, 0.66, 0.72, 0.85, 0.97];
+  const osc = new Uint8Array(n + 3);
+  for (let c = 0; c < n + 2; c++) {
+    const vs = [];
+    for (let k = c * SAMPLE_SUB; k <= (c + 1) * SAMPLE_SUB; k++) vs.push([P[k], V[k]]);
+    for (const t of IRR) vs.push([-1 + c + t, val(uOf(-1 + c + t))]);
+    vs.sort((x, y) => x[0] - y[0]);
+    let turns = 0, prevD = 0, lo = Infinity, hi = -Infinity, ok = true;
+    for (let i = 0; i < vs.length; i++) {
+      if (!fin(vs[i][1])) { ok = false; break; }
+      const q = Q(vs[i][1]); lo = Math.min(lo, q); hi = Math.max(hi, q);
+      if (i) { const d = Math.sign(vs[i][1] - vs[i - 1][1]); if (d && prevD && d !== prevD) turns++; if (d) prevD = d; }
+    }
+    if (ok && turns >= 2 && hi - lo > 2 && lo >= -m && hi <= 2 * m) osc[c] = 1;
+  }
+  // 線にする点は 1px ごと（今までと同じ点。なめらかな関数の描画は変えない）。細かい点は、振動の判定と跳び・端の二分法にだけ使う
+  for (let c = 0; c < n + 2; c++) {
+    const k = c * SAMPLE_SUB, k2 = k + SAMPLE_SUB;
+    if (osc[c]) {
+      bands++;
+      // 列の中を細かく取り直して、最小〜最大の縦の帯。等間隔に取ると周期と重なって山・谷を取りこぼすので、黄金比でずらした 96点で取る
+      let lo = Infinity, hi = -Infinity;
+      for (let j = 0; j < 96; j++) { const v = val(uOf(-1 + c + (j + ((j * 0.6180339887) % 1)) / 96)); if (fin(v)) { const q = Q(v); lo = Math.min(lo, q); hi = Math.max(hi, q); } }
+      const pm = -1 + c + 0.5;
+      const last = cur && cur[cur.length - 1];
+      if (last && Math.abs(last[1] - hi) < Math.abs(last[1] - lo)) { put(pm, hi); put(pm, lo); } else { put(pm, lo); put(pm, hi); }
+      continue;
+    }
+    const va = V[k], vb = V[k2];
+    const fa = fin(va), fb = fin(vb);
+    if (fa && !cur) put(P[k], Q(va));
+    if (fa && fb) {
+      if (Math.abs(Q(vb) - Q(va)) <= 2) { put(P[k2], Q(vb)); continue; }
+      const j = classify(U[k], va, U[k2], vb);
+      if (!j) { put(P[k2], Q(vb)); continue; }
+      // 跳び（または値の無い1点）：左の極限まで描いて切り、右の極限から描き始める（信じられる所まで）
+      const pl = pOf(j.L.u), pr = pOf(j.R.u), ql = Q(j.L.v), qr = Q(j.R.v);
+      put(pl, ql); cut();
+      if (marks && !j.hole && j.clean && inView(ql) && inView(qr)) {
+        const cx = nice(j.l, j.r);
+        if (cx !== null) {
+          const vc = val(cx), qc = Q(vc), pc = pOf(cx);
+          if (fin(vc) && Math.abs(qc - ql) <= 0.5) mk.push({ px: pc, py: ql, open: false }, { px: pc, py: qr, open: true });
+          else if (fin(vc) && Math.abs(qc - qr) <= 0.5) mk.push({ px: pc, py: ql, open: true }, { px: pc, py: qr, open: false });
+          else { mk.push({ px: pc, py: ql, open: true }, { px: pc, py: qr, open: true }); if (fin(vc) && inView(qc)) mk.push({ px: pc, py: qc, open: false }); }
+        }
+      }
+      put(pr, qr); put(P[k2], Q(vb));
+    } else if (fa && !fb) {
+      const e = edge(U[k], va, U[k2]);
+      put(pOf(e.u), Q(e.v)); cut();
+    } else if (!fa && fb) {
+      const e = edge(U[k2], vb, U[k]);
+      cut(); put(pOf(e.u), Q(e.v)); put(P[k2], Q(vb));
+    } else cut();
+  }
+  // 同じ位置の丸は1つに（閉じた丸を優先）
+  const seen = new Map();
+  for (const x of mk) { const key = `${Math.round(x.px * 2)},${Math.round(x.py * 2)}`; const y = seen.get(key); if (!y || (y.open && !x.open)) seen.set(key, x); }
+  return { segs, marks: [...seen.values()], bands };
+}
+
 export class Graph {
   constructor(host, opts = {}) {
     this.host = host;
@@ -173,6 +314,8 @@ export class Graph {
     host.classList.add('graph-host');
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'graph-canvas';
+    this.canvas.setAttribute('role', 'img');
+    this.canvas.setAttribute('aria-label', 'グラフ');
     host.appendChild(this.canvas);
     this.ctx = this.canvas.getContext('2d');
     this.W = 0; this.H = 0;
@@ -192,7 +335,15 @@ export class Graph {
     this.resize();
   }
 
-  destroy() { this.ro.disconnect(); }
+  // 後片付け（何回呼んでもよい）：大きさの監視・予約した描画を止め、指の捕捉を外す。そのあとの描画の依頼は何もしない
+  destroy() {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.ro.disconnect();
+    if (this.raf) { cancelAnimationFrame(this.raf); this.raf = null; }
+    for (const id of this.ptrs.keys()) { try { if (this.canvas.hasPointerCapture?.(id)) this.canvas.releasePointerCapture(id); } catch (e) { /* 外れていてもよい */ } }
+    this.ptrs.clear(); this.pinch = null;
+  }
 
   resize() {
     const r = this.host.getBoundingClientRect();
@@ -249,6 +400,7 @@ export class Graph {
         return { ...it, color, a: r.a, error: r.error };
       });
     }
+    this.describe();
     this.lastDefs = this.lastDefs || {};
     for (const [k, v] of Object.entries(defs)) {
       if (!(k in this.params) || this.lastDefs[k] !== v) this.params[k] = v; // 「a=2」を書き換えたら反映
@@ -257,6 +409,13 @@ export class Graph {
     for (const k of this.paramNames()) if (!(k in this.params)) this.params[k] = 1;
     this.draw();
     return this.items;
+  }
+
+  // 読み上げ用の名前：表示している式の一覧（canvas は role="img"）
+  describe() {
+    const shown = this.items.filter(it => !it.hidden && String(it.src || '').trim()).map(it => String(it.src).trim());
+    const name = this.mode === 'complex' ? '複素数平面' : 'グラフ';
+    this.canvas.setAttribute('aria-label', shown.length ? `${name}：${shown.slice(0, 8).join('、')}${shown.length > 8 ? ` ほか${shown.length - 8}個` : ''}` : `${name}（式なし）`);
   }
 
   paramNames() {
@@ -376,7 +535,7 @@ export class Graph {
   }
 
   requestDraw() {
-    if (this.raf) return;
+    if (this.raf || this.destroyed) return;
     this.raf = requestAnimationFrame(() => { this.raf = null; this.draw(); });
   }
 
@@ -387,6 +546,7 @@ export class Graph {
   }
 
   draw() {
+    if (this.destroyed) return;
     const { ctx, W, H } = this;
     if (W < 2) return;
     const col = {
@@ -460,36 +620,33 @@ export class Graph {
     ctx.setLineDash([]);
   }
 
-  pathFx(f, s) {
+  // 陽関数 y=f(x)：sampleCurve（下）で、跳び・定義域の端・速い振動を正しく描く。marks：跳びの端の丸（白丸・黒丸）
+  pathFx(f, s, marks = false) {
     const { ctx, W, H } = this;
+    const r = sampleCurve((x) => { s.x = x; return f(s); }, (px) => this.wx(px), (x) => this.sx(x), (y) => this.sy(y), W, H, { marks });
     ctx.beginPath();
-    let pen = false, prevY = null;
-    const lim = H * 4;
-    for (let px = -1; px <= W + 1; px += 1) {
-      s.x = this.wx(px);
-      const y = f(s);
-      if (!Number.isFinite(y)) { pen = false; prevY = null; continue; }
-      const py = this.sy(y);
-      const cl = Math.max(-lim, Math.min(lim + H, py));
-      if (pen && prevY !== null && Math.abs(py - prevY) > H * 1.5) pen = false; // 漸近線での縦線を防ぐ
-      if (pen) ctx.lineTo(px, cl); else { ctx.moveTo(px, cl); pen = true; }
-      prevY = py;
-    }
+    for (const seg of r.segs) seg.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+    return r;
   }
 
-  pathFy(f, s) {
+  // 陰に x=g(y)：縦の向きに同じ取り方（画面の座標を入れ替える）
+  pathFy(f, s, marks = false) {
     const { ctx, W, H } = this;
+    const r = sampleCurve((y) => { s.y = y; return f(s); }, (py) => this.wy(py), (y) => this.sy(y), (x) => this.sx(x), H, W, { marks });
     ctx.beginPath();
-    let pen = false, prevX = null;
-    for (let py = -1; py <= H + 1; py += 1) {
-      s.y = this.wy(py);
-      const x = f(s);
-      if (!Number.isFinite(x)) { pen = false; prevX = null; continue; }
-      const px = this.sx(x);
-      if (pen && prevX !== null && Math.abs(px - prevX) > W * 1.5) pen = false;
-      const cl = Math.max(-W * 4, Math.min(W * 5, px));
-      if (pen) ctx.lineTo(cl, py); else { ctx.moveTo(cl, py); pen = true; }
-      prevX = px;
+    for (const seg of r.segs) seg.forEach(([py, px], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+    r.marks = r.marks.map(m => ({ ...m, px: m.py, py: m.px }));
+    return r;
+  }
+
+  // 跳びの端の丸：閉じた端（その点の値）は塗った丸、開いた端は地の色で塗って縁だけ
+  drawMarks(marks, color) {
+    const { ctx } = this;
+    const bg = this.css('--g-bg', '#fff');
+    for (const m of marks) {
+      ctx.beginPath(); ctx.arc(m.px, m.py, 3.6, 0, TAU);
+      ctx.fillStyle = m.open ? bg : color; ctx.fill();
+      ctx.lineWidth = 1.8; ctx.strokeStyle = color; ctx.stroke();
     }
   }
 
@@ -565,8 +722,8 @@ export class Graph {
     const s = { ...this.params };
     const { ctx } = this;
     switch (a.kind) {
-      case 'fx': this.pathFx(a.f, s); this.strokePath(it.color); break;
-      case 'fy': this.pathFy(a.f, s); this.strokePath(it.color); break;
+      case 'fx': { const r = this.pathFx(a.f, s, true); this.strokePath(it.color); this.drawMarks(r.marks, it.color); break; }
+      case 'fy': { const r = this.pathFy(a.f, s, true); this.strokePath(it.color); this.drawMarks(r.marks, it.color); break; }
       case 'implicit': this.pathImplicit(a.g, s); this.strokePath(it.color); break;
       case 'region':
         this.fillRegion(a.conds, s, it.color);

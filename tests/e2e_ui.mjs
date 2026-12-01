@@ -61,6 +61,25 @@ try {
     }
   }
 
+  // G0：グラフの画面（平面・空間・複素数平面）。押せる物はすべて 44px 以上、文字のコントラスト不足 0（計算で測る）
+  report.graph = {};
+  for (const scheme of ['light', 'dark']) {
+    for (const m of ['2d', '3d', 'complex']) {
+      const { ctx, page } = await openPage(browser, { scheme });
+      await page.goto(U + '#graph'); await page.waitForTimeout(1000);
+      await page.click(`.gmode button[data-m="${m}"]`); await page.waitForTimeout(800);
+      const tap = await page.evaluate(tapTargets);
+      const items = await page.evaluate(pass1, { exceptions: EXCEPTIONS.map(x => x.sel) });
+      const low = items.filter(x => x.kind === 'text' && !x.flag && x.ratio < x.need);
+      report.graph[`${scheme}/${m}`] = { tapUnder44: tap.length, tapExamples: tap.slice(0, 6), contrastFail: low.length };
+      console.log(`${scheme.padEnd(5)} グラフ（${m}）｜44px未満 ${tap.length}｜コントラスト不足（計算）${low.length}`);
+      if (tap.length) bad(`${scheme}/graph-${m}：44px 未満の押せる物 ${tap.length}（${JSON.stringify(tap.slice(0, 3))}）`);
+      if (low.length) bad(`${scheme}/graph-${m}：コントラスト不足 ${low.length}（${low.slice(0, 3).map(x => x.text).join('・')}）`);
+      if (page.errors.length) bad(`${scheme}/graph-${m}：ページのエラー ${page.errors[0]}`);
+      await ctx.close();
+    }
+  }
+
   // フォーカスリング：Tab で順にたどり、フォーカスした物に見える印（outline 2px 以上、または box-shadow）があるか
   for (const sc of SCREENS.filter(s => ['home', 'problem', 'search', 'solution'].includes(s.id))) {
     const { ctx, page } = await openPage(browser);
