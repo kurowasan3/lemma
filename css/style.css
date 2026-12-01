@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.38.0';
+  --lemma-version: '0.39.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -265,17 +265,8 @@ textarea.explain:focus { border-color: var(--accent); }
 
 /* ---------- map ---------- */
 .unit { margin-bottom: 8px; }
-.card-row {
-  display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center;
-  width: 100%; text-align: left; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
-  background: var(--card); margin-bottom: 8px;
-}
-.card-row.locked { opacity: 0.5; }
-.card-row .nm { font-weight: 600; font-size: 15px; }
 .bar { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .bar > div { height: 100%; border-radius: 3px; }
-.st-new { color: var(--ink-3); background: transparent; border: 1px solid var(--line); }
-.st-due { background: var(--warn-soft); color: var(--warn-ink); }
 .st-learning { background: var(--accent-soft); color: var(--accent); }
 .st-solid { background: var(--good-soft); color: var(--good-ink); }
 
@@ -745,7 +736,7 @@ h2::before { content: ""; width: 4px; height: 1.1em; border-radius: 2px; backgro
 .kicker { color: var(--accent); font-weight: 800; }
 
 /* カード */
-.panel, .stat, .subj-block, .solution, .card-row, .mode, .drill-card, .tile, .res-row, .expr, .recall, .next-acts, .field.cases {
+.panel, .stat, .subj-block, .solution, .mode, .drill-card, .tile, .res-row, .expr, .recall, .next-acts, .field.cases {
   border-color: var(--line); box-shadow: var(--shadow-card);
 }
 .panel { border-radius: var(--radius); padding: 20px; }
@@ -1192,3 +1183,108 @@ button.c-row.s-exact { margin-bottom: var(--sp-8); border: 2px solid var(--prima
 .sheet-foot .c-btn--primary { flex: 1; }
 /* ルート（鳥）は「演習する」のバーの上に（バーの右端に重ねない） */
 body[data-tab="search"] #bird { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 72px); }
+
+/* ======================================================================
+   v0.39.0 Phase 7：定着度（計画 v3 §6.1）・設定（§6.2）・PC の配置（§6.3）
+   ====================================================================== */
+.rec-note { margin: var(--sp-8) 0 0; font-size: var(--fs-13); line-height: 1.7; color: var(--text-2); }
+.rec-empty { margin-top: var(--sp-16); }
+/* 4つの数 */
+.c4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-8); }
+.c4-i { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--sp-12) var(--sp-4); border-radius: var(--r-12); background: var(--surface); box-shadow: var(--shadow-1); }
+.c4-i b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; color: var(--text); }
+.c4-i span { font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--text-2); }
+.c4-full { box-shadow: inset 0 3px 0 var(--ok), var(--shadow-1); }
+.c4-part { box-shadow: inset 0 3px 0 var(--warn), var(--shadow-1); }
+.c4-none { box-shadow: inset 0 3px 0 var(--bad), var(--shadow-1); }
+.c4-fresh { box-shadow: inset 0 3px 0 var(--line-strong), var(--shadow-1); }
+/* 分野ごと：開くと難易度別 */
+.map-page h3.fsub { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-13); font-weight: var(--fw-bold); color: var(--text-2); }
+.frows { border-radius: var(--r-12); background: var(--surface); box-shadow: var(--shadow-1); overflow: hidden; }
+.frow + .frow { border-top: 1px solid var(--line); }
+.frow { display: block; }
+.frow > summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px var(--sp-8); width: 100%; min-height: var(--tap);
+  padding: var(--sp-8) var(--sp-16); cursor: pointer; list-style: none;
+}
+.frow > summary::-webkit-details-marker { display: none; }
+.frow > summary::after { content: "›"; grid-column: 3; grid-row: 1; color: var(--text-3); font-size: 20px; line-height: 1; transition: transform .15s; }
+.frow[open] > summary::after { transform: rotate(90deg); }
+.frow-nm { font-size: var(--fs-15); font-weight: var(--fw-semibold); color: var(--text); }
+.frow-n { grid-column: 2; grid-row: 1; font-size: var(--fs-13); color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.frow-n em { margin-left: 6px; font-style: normal; font-weight: var(--fw-semibold); color: var(--warn-ink); }
+.frow-bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.frow-bar i { display: block; height: 100%; background: var(--ok); }
+.frow[open] { background: var(--surface-2); }
+.frow-lv { width: calc(100% - 2 * var(--sp-16)); margin: 0 var(--sp-16) var(--sp-8); border-collapse: collapse; font-size: var(--fs-13); }
+.frow-lv th, .frow-lv td { padding: 6px 4px; text-align: left; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.frow-lv thead th { color: var(--text-2); font-weight: var(--fw-semibold); }
+.frow-lv tbody th { font-weight: var(--fw-semibold); color: var(--text); }
+.frow > .c-btn { width: calc(100% - 2 * var(--sp-16)); margin: 0 var(--sp-16) var(--sp-12); }
+/* 折りたたみ（得意・苦手と自信のズレ） */
+.fold { display: block; margin-top: var(--sp-24); border-radius: var(--r-12); background: var(--surface); box-shadow: var(--shadow-1); }
+.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8); min-height: 52px; padding: var(--sp-8) var(--sp-16); cursor: pointer; list-style: none; font-size: var(--fs-15); font-weight: var(--fw-bold); color: var(--text); }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary .fold-sub { font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--primary); white-space: nowrap; }
+.fold[open] > summary .fold-sub { visibility: hidden; }
+.fold > :not(summary) { margin-left: var(--sp-16); margin-right: var(--sp-16); }
+.fold > :last-child { margin-bottom: var(--sp-16); }
+.fold h3 { margin: var(--sp-16) var(--sp-16) var(--sp-8); font-size: var(--fs-15); }
+.fold .panel.strength { box-shadow: none; padding: 0; background: transparent; }
+/* 日ごとの履歴 */
+.hist { border-radius: var(--r-12); background: var(--surface); box-shadow: var(--shadow-1); overflow: hidden; }
+.hist > .c-btn { border-top: 1px solid var(--line); border-radius: 0; }
+.day { display: block; }
+.day + .day { border-top: 1px solid var(--line); }
+.day > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-12); min-height: var(--tap); padding: var(--sp-8) var(--sp-16); cursor: pointer; list-style: none; }
+.day > summary::-webkit-details-marker { display: none; }
+.day-d { font-size: var(--fs-15); font-weight: var(--fw-bold); color: var(--text); font-variant-numeric: tabular-nums; }
+.day-d em { margin-left: 6px; font-style: normal; font-size: var(--fs-13); color: var(--primary); }
+.day-n { font-size: var(--fs-13); color: var(--text-2); }
+.day-r { display: flex; gap: var(--sp-8); margin-left: auto; font-size: var(--fs-13); font-weight: var(--fw-semibold); }
+.r-full { color: var(--ok-ink); } .r-part { color: var(--warn-ink); } .r-none { color: var(--bad-ink); }
+.day[open] { background: var(--surface-2); }
+.day-body { padding: 0 var(--sp-16) var(--sp-12); }
+.day-body .rec-note { margin: 0 0 var(--sp-8); }
+.day-p { display: flex; flex-direction: column; gap: 2px; width: 100%; min-height: var(--tap); padding: var(--sp-8) var(--sp-12); margin-top: 6px; border: 1px solid var(--line); border-radius: var(--r-8); background: var(--surface); color: var(--text); text-align: left; font: inherit; }
+.day-p-nm { font-size: var(--fs-15); font-weight: var(--fw-semibold); }
+.day-p-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-8); font-size: var(--fs-13); color: var(--text-2); }
+.day-p-meta [class^="r-"] { font-weight: var(--fw-bold); }
+.day-flow { color: var(--text-2); }
+
+/* 設定：グループの見出しと、行を線で区切ったまとまり（中身・動きは今のまま） */
+.settings-page h2 { margin: var(--sp-24) 0 var(--sp-8); font-size: var(--fs-13); color: var(--text-2); }
+.settings-page h2::before { display: none; }
+.settings-page .panel { padding: var(--sp-4) var(--sp-16) var(--sp-12); border-radius: var(--r-12); box-shadow: var(--shadow-1); }
+.settings-page .panel > .setting { min-height: 52px; }
+.settings-page .panel > .setting:last-of-type { border-bottom: 0; }
+
+/* PC の配置（§6.3）：本文の列 720px と左の縦メニュー 200px が並ぶ幅から、下のタブバーを左の縦メニューにする。
+   幅の値は tools/pc_breakpoint.mjs の実測で決めた（PR に記録）。HTML は変えない。演習中（.immersive）はメニューを出さず1列 */
+/* 実測（Chromium・スクロールバーが幅を取らない環境）：すべての主な画面で満たす最小の幅は 968px。
+   スクロールバーが幅を取る環境（Windows の既定など。約 17px と推定・未計測）でも本文 720px と余白 24px を保つため、992px にした */
+@media (min-width: 992px) {
+  body:not(.immersive) { padding-left: 200px; }
+  .tabbar {
+    top: calc(var(--appbar-h) + env(safe-area-inset-top)); right: auto; bottom: 0; width: 200px; height: auto;
+    flex-direction: column; justify-content: flex-start; gap: 4px; padding: var(--sp-16) var(--sp-8);
+    border-top: 0; border-right: 1px solid var(--line); box-shadow: none;
+  }
+  .tabbar a { flex: none; flex-direction: row; justify-content: flex-start; gap: var(--sp-12); min-height: 48px; padding: 0 var(--sp-16); border-radius: var(--r-12); font-size: var(--fs-15); }
+  .tabbar a.on { background: var(--primary-soft); }
+  .tabbar a.on::before { top: 10px; bottom: 10px; left: 0; right: auto; width: 3px; height: auto; border-radius: 0 3px 3px 0; }
+  body:not(.immersive) .view { padding-bottom: 48px; }
+  body:not(.immersive) #bird { bottom: 16px; }
+  body[data-tab="search"]:not(.immersive) #bird { bottom: 88px; }
+  .s-go { bottom: 0; }
+  body:not(.immersive) .toast { bottom: 24px; left: calc(50% + 100px); }
+}
+/* 押せる範囲を 44px 以上に（見た目の大きさは変えない） */
+.settings-page .segment button { min-height: var(--tap); }
+.settings-page .switch { box-sizing: content-box; border: 7px solid transparent; background-clip: padding-box; margin-right: -7px; }
+.settings-page summary, details.checks > summary { display: flex; align-items: center; min-height: var(--tap); cursor: pointer; }
+.settings-page .refs a, .settings-page #acct a, .next-act > a.small { display: inline-flex; align-items: center; min-height: var(--tap); }
+/* display:flex にした summary は既定の三角が消えるので、開け閉めの印を自分で出す */
+.settings-page summary::before, details.checks > summary::before { content: "▸"; margin-right: 6px; color: var(--text-2); font-size: var(--fs-13); }
+.settings-page details[open] > summary::before, details.checks[open] > summary::before { content: "▾"; }
+.settings-page summary::-webkit-details-marker, details.checks > summary::-webkit-details-marker { display: none; }

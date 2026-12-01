@@ -19,6 +19,8 @@ import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX
 import { ICON, play, setSound, applyTheme, BIRD_SVG, BIRD_NAME, birdMessage } from './ui.js';
 import { renderDrillHome } from './drill.js';
 import { bigOps, formatSolution, solutionSections } from './solution.js';
+import * as M_REC from './records.js';
+import { resultOf, latestByProblem, fourCounts, dayHistory, RESULT_NAME } from './records.js';
 import * as M_SOL from './solution.js';
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
 import { review, retrievability, dayKey } from './scheduler.js';
@@ -28,7 +30,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.38.0';
+const VERSION = '0.39.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -647,9 +649,9 @@ function techStrengthHTML() {
     <div class="panel">
       ${touched ? `
       <div class="st-counts">${['mastered', 'learning', 'review', 'none'].map(k => `<div class="${STATUS_CLS[k]}"><b>${cnt[k]}</b><span>${STATUS[k]}</span></div>`).join('')}</div>
-      <table class="st-table"><thead><tr><th></th><th>習得</th><th>学習中</th><th>要復習</th><th>未学習</th></tr></thead><tbody>
+      <details class="checks st-groups"><summary>分類ごとの内訳</summary><table class="st-table"><thead><tr><th></th><th>習得</th><th>学習中</th><th>要復習</th><th>未学習</th></tr></thead><tbody>
         ${TECH.groups.map(g => { const ts = TECH.list.filter(t => t.group === g.id); const c = { mastered: 0, learning: 0, review: 0, none: 0 }; ts.forEach(t => c[cand.ms.get(t.id).status]++); return `<tr><th>${esc(g.name)}</th>${['mastered', 'learning', 'review', 'none'].map(k => `<td class="${c[k] && k !== 'none' ? STATUS_CLS[k] : 'muted'}">${c[k]}</td>`).join('')}</tr>`; }).join('')}
-      </tbody></table>
+      </tbody></table></details>
       ${cand.review.length ? `<h3>要復習の解法</h3><div class="tech-list">${cand.review.slice(0, 5).map(t => row(t, statusChip(cand.ms.get(t.id)))).join('')}</div>` : ''}
       ${cand.fresh.length ? `<h3>次に学ぶとよい解法</h3><p class="muted small" style="margin:0 0 4px">まだ学んでいない解法のうち、必須の前提を学び始めているもの（問題の多い順）。</p><div class="tech-list">${cand.fresh.slice(0, 3).map(t => row(t, `<span class="muted">${t.main.length}問</span>`)).join('')}</div>` : ''}
       ` : `<p class="muted" style="margin:0">解いた問題に結びつく解法ごとに、未学習・学習中・要復習・習得を判定します。</p>`}
@@ -2482,14 +2484,12 @@ function fieldStats(keys) {
   const set = new Set(keys);
   const list = ENTRIES.filter(e => set.has(e.f));
   const logs = state.log.filter(l => { const e = entryById.get(l.p); return e && set.has(e.f); });
-  // 各問題の最新の結果
-  const last = new Map();
-  for (const l of logs) last.set(l.p, l);
-  const latest = [...last.values()];
+  // 各問題の最新の結果。完答は定着度の4つの数と同じ数え方（sg 優先、無ければ g。records.js の resultOf）
+  const latest = [...latestByProblem(logs).values()];
   return {
     total: list.length,
     solved: list.filter(e => state.problems[e.id]).length,
-    full: latest.filter(l => l.g >= 3).length,
+    full: latest.filter(l => resultOf(l) === 'full').length,
     tried: latest.length,
     due: dueEntries(state, { fields: keys }).length,
   };
@@ -2543,7 +2543,7 @@ function radarSVG(items) {
     <text x="${cx + 4}" y="${cy - R * 0.5 + 3}" class="rt">50</text>
   </svg>`;
 }
-function strengthHTML() {
+function strengthHTML(withHead = true) {
   const subs = subjectsWithFields();
   const fs = FIELDS.map(f => ({ f, ...strength([f.key]) }));
   const judged = fs.filter(x => x.score != null).sort((a, b) => b.score - a.score);
@@ -2552,7 +2552,7 @@ function strengthHTML() {
   const radar = radarSVG(subs.map(s => ({ label: s.name, ...strength(s.fields.map(f => f.key)) })));
   const name = (x) => `${esc(SUBJ_SHORT[x.f.subject] || x.f.subject)}・${esc(x.f.name)}`;
   return `
-    <h2>得意・苦手</h2>
+    ${withHead ? '<h2>得意・苦手</h2>' : '<h3>得意・苦手</h3>'}
     <div class="panel strength">
       ${judged.length ? '' : `<p class="muted" style="margin:0 0 8px">1つの分野で${MIN_JUDGE}問以上解くと、その分野の得意・苦手が出ます（10問までは暫定）。</p>`}
       ${radar}
@@ -2580,51 +2580,122 @@ function trendHTML(now = Date.now()) {
 
 function renderMap() {
   if (!TECH) loadTechniques().then(t => { TECH = t; if (location.hash.startsWith('#map')) renderMap(); }).catch(() => {});
-  const withConf = state.log.filter(l => l.c);
-  NEXT_ACTS = nextActions();
-  const high = withConf.filter(l => l.c === 'high');
-  const low = withConf.filter(l => l.c === 'low');
-  const over = high.filter(l => !l.ok).length;
-  const under = low.filter(l => l.ok).length;
   const total = state.log.length;
+  const head = `<div class="kicker">${FIELDS.length}分野・${countLabel()}</div><h1>定着度</h1>`;
+  // 記録が0：4つの数・履歴などは出さず、まず今日の演習へ（計画 v3 §6.1）
+  if (!total) {
+    view.innerHTML = `<div class="fade-in map-page">${head}
+      <div class="panel rec-empty"><p style="margin:0 0 12px">まだ解答の記録がありません。今日の演習を解くと、ここに問題ごとの完答・一部・解けずの数と、日ごとの履歴が出ます。</p>
+        <a class="c-btn c-btn--primary c-btn--block" href="#today">まず今日の演習を</a></div></div>`;
+    return;
+  }
+  NEXT_ACTS = nextActions();
+  const few = total < 10;   // 10回未満：4つの数と履歴だけ（得意・苦手・解法の習熟・分野ごとは、記録がたまってから）
+  view.innerHTML = `<div class="fade-in map-page">${head}
+    ${nextActionsHTML()}
+    ${countsHTML()}
+    ${few ? '' : fieldsHTML()}
+    ${few ? '' : techStrengthHTML()}
+    ${few ? '' : judgeFoldHTML()}
+    <h2 id="hist-h">日ごとの履歴</h2>
+    <div id="hist" class="hist"></div>
+  </div>`;
+  drawHistory(dayHistory(state.log), 14);
+  $$('[data-fgo]').forEach(b => b.addEventListener('click', () => practiceField(b.dataset.fgo)));
+  $$('.strength .tile').forEach(b => b.addEventListener('click', () => practiceField(b.dataset.f)));
+}
+function practiceField(f) {
+  const rev = pickReview(state, { fields: [f], size: state.practice.size });
+  if (rev.length) { startSession(rev, { review: true, fields: [f], size: state.practice.size }); return; }
+  const cfg = { fields: [f], levels: state.practice.levels.slice(), size: state.practice.size };
+  const st = pickPractice(state, cfg);
+  if (st.length) startSession(st, cfg); else toast('この条件の問題はありません');
+}
+const nf = (x) => x.toLocaleString('ja-JP');
+const pctOf = (a, b) => (b ? Math.round(a / b * 100) + '%' : '—');
+// 4つの数（§6.1-2・§6.7.2）：出題できる全問題について、問題ごとの最後の結果
+function countsHTML() {
+  const c = fourCounts(state.log, ENTRIES.map(e => e.id), state.problems);
+  const box = (k, label) => `<div class="c4-i c4-${k}"><b>${nf(c[k])}</b><span>${label}</span></div>`;
+  return `<section class="rec-counts" aria-labelledby="c4-h">
+    <h2 id="c4-h">問題ごとの最後の結果</h2>
+    <div class="c4">${box('full', '完答')}${box('part', '一部')}${box('none', '解けず')}${box('fresh', '未着手')}</div>
+    ${c.other ? `<p class="rec-note">解いた記録はあるのに結果の記録が無い問題 ${nf(c.other)}問は、どれにも数えていません。</p>` : ''}
+    <p class="rec-note">出題できる ${countLabel()}を、問題ごとに最後に解いたときの判定（自動判定と自己採点を合わせた結果）で分けています。ヒントを使った完答・自信なしの完答も「完答」に数えます。解法の習熟と検索の「要復習」は、ヒントも自信なしもない完答だけを完答として扱うので、数が違うことがあります。</p>
+  </section>`;
+}
+// 分野ごと（§6.1-3）：完答率の棒と「解いた / 全体」。開くと難易度別
+function fieldsHTML() {
+  const last = latestByProblem(state.log);
+  const lvRow = (list, name) => {
+    const tried = list.filter(e => last.has(e.id)), full = tried.filter(e => resultOf(last.get(e.id)) === 'full').length;
+    return `<tr><th>${name}</th><td>${nf(list.filter(e => state.problems[e.id]).length)} / ${nf(list.length)}</td><td>${pctOf(full, tried.length)}</td></tr>`;
+  };
+  return `<h2>分野ごと</h2>
+    <p class="rec-note" style="margin-top:-4px">「解いた / 全体」と完答率（解いた問題のうち、最後の結果が完答の割合。棒も同じ）。押すと難易度別の数と、この分野の演習。</p>
+    ${subjectsWithFields().map(sub => `<h3 class="fsub">${esc(subjLabel(sub.name))}</h3><div class="frows">${sub.fields.map(f => {
+      const st = fieldStats([f.key]);
+      const rate = st.tried ? st.full / st.tried : 0;
+      const list = ENTRIES.filter(e => e.f === f.key);
+      const lvs = [...new Set(list.map(e => e.lv))].sort((x, y) => x - y);
+      return `<details class="frow" data-f="${esc(f.key)}"><summary>
+          <span class="frow-nm">${esc(f.name)}</span>
+          <span class="frow-n">${nf(st.solved)} / ${nf(st.total)}問・完答率 ${pctOf(st.full, st.tried)}${st.due ? `<em>復習待ち ${st.due}</em>` : ''}</span>
+          <span class="frow-bar" aria-hidden="true"><i style="width:${Math.round(rate * 100)}%"></i></span>
+        </summary>
+        <table class="frow-lv"><thead><tr><th>難易度</th><th>解いた / 全体</th><th>完答率</th></tr></thead><tbody>${lvs.map(k => lvRow(list.filter(e => e.lv === k), LEVELS[k])).join('')}</tbody></table>
+        <button class="c-btn c-btn--secondary c-btn--block" data-fgo="${esc(f.key)}">${st.due ? 'この分野の復習をする' : 'この分野を演習する'}</button>
+      </details>`;
+    }).join('')}</div>`).join('')}`;
+}
+// 得意・苦手と自信のズレ（§6.1-5）：判定の基準は今のまま。判定できる分野が無いときはレーダーを出さず1行だけ。どちらも折りたたみの中
+function judgeFoldHTML() {
+  const fs = FIELDS.map(f => ({ f, ...strength([f.key]) }));
+  const judged = fs.some(x => x.score != null);
+  const top = fs.reduce((a, b) => (b.n > a.n ? b : a), fs[0]);
+  const withConf = state.log.filter(l => l.c);
+  const high = withConf.filter(l => l.c === 'high'), low = withConf.filter(l => l.c === 'low');
+  const over = high.filter(l => !l.ok).length, under = low.filter(l => l.ok).length;
   const solo = state.log.filter(l => l.g >= 3).length;
-  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
-  view.innerHTML = `
-    <div class="fade-in">
-      <div class="kicker">${FIELDS.length}分野・${countLabel()}</div>
-      <h1>定着度</h1>
-      <p class="sub">分野ごとの進み具合と、最後に解いたときに完答できた割合です。</p>
-      ${(() => { const all = pool({ levels: state.practice.levels }); return `<p class="sub" id="solvedline">解いた問題 ${all.filter(e => state.problems[e.id]).length.toLocaleString('ja-JP')} / ${all.length.toLocaleString('ja-JP')}問（出題の設定の難易度：${levelsLabel(state.practice.levels)}）</p>`; })()}
-      ${nextActionsHTML()}
-      ${strengthHTML()}
-      ${techStrengthHTML()}
-      <h2>自信と結果のズレ</h2>
-      <div class="calib">
-        <div class="stat"><b>${pct(over, high.length)}</b><span>「確実」で完答できず（過信）</span></div>
-        <div class="stat"><b>${pct(under, low.length)}</b><span>「自信なし」で完答</span></div>
-      </div>
-      <p class="muted" style="margin:8px 2px 0">${total ? `これまで ${total}回解答、うち自力で完答 ${solo}回。` : 'まだ記録がありません。'}過信が多いときは、解き終えたら検算する習慣を。</p>
-      ${subjectsWithFields().map(sub => `
-        <h2>${esc(sub.name === '融合' ? '融合問題' : sub.name.replace('数', '数学'))}</h2>
-        ${sub.fields.map(f => {
-          const st = fieldStats([f.key]);
-          const rate = st.tried ? st.full / st.tried : 0;
-          return `<button class="card-row" data-f="${esc(f.key)}">
-            <span><span class="nm">${esc(f.name)}</span><br>
-              <span class="muted">解いた ${st.solved} / ${st.total}問・完答率 ${pct(st.full, st.tried)}${st.due ? `・復習待ち ${st.due}問` : ''}</span></span>
-            <span class="chip ${st.due ? 'st-due' : st.tried ? 'st-learning' : 'st-new'}">${st.due ? '復習' : st.tried ? '学習中' : '未着手'}</span>
-            <span class="bar"><div style="width:${Math.round(st.solved / Math.max(1, st.total) * 100)}%;background:${rate >= 0.7 ? 'var(--good)' : 'var(--accent)'}"></div></span>
-          </button>`;
-        }).join('')}`).join('')}
-    </div>`;
-  $$('.card-row, .tile').forEach(b => b.addEventListener('click', () => {
-    const f = b.dataset.f;
-    const rev = pickReview(state, { fields: [f], size: state.practice.size });
-    if (rev.length) { startSession(rev, { review: true, fields: [f], size: state.practice.size }); return; }
-    const cfg = { fields: [f], levels: state.practice.levels.slice(), size: state.practice.size };
-    const st = pickPractice(state, cfg);
-    if (st.length) startSession(st, cfg); else toast('この条件の問題はありません');
+  return `<details class="fold judge-fold"><summary><span>得意・苦手と、自信と結果のズレ</span><span class="fold-sub">${judged ? '開く' : `判定はあと${Math.max(1, MIN_JUDGE - (top ? top.n : 0))}問から`}</span></summary>
+    ${judged ? strengthHTML(false) : `<p class="rec-note">1つの分野で${MIN_JUDGE}問以上解くと、その分野の得意・苦手を判定します（10問までは暫定）。いちばん多く解いた分野（${top && top.n ? `${esc(top.f.name)}・${top.n}問` : 'まだありません'}）は、あと${Math.max(1, MIN_JUDGE - (top ? top.n : 0))}問です。</p>`}
+    <h3>自信と結果のズレ</h3>
+    <div class="calib">
+      <div class="stat"><b>${pctOf(over, high.length)}</b><span>「確実」で完答できず（過信）</span></div>
+      <div class="stat"><b>${pctOf(under, low.length)}</b><span>「自信なし」で完答</span></div>
+    </div>
+    <p class="muted" style="margin:8px 2px 0">これまで ${state.log.length}回解答、うち自力で完答 ${solo}回。過信が多いときは、解き終えたら検算する習慣を。</p>
+  </details>`;
+}
+// 日ごとの履歴（§6.1-6・§6.8）。集計は1回だけ作り、開いた日の一覧だけを組み立てる
+const WEEK = '日月火水木金土';
+function dayLabel(k) { const [y, m, d] = k.split('-').map(Number); return `${m}/${d}（${WEEK[new Date(y, m - 1, d).getDay()]}）`; }
+function drawHistory(days, shown) {
+  const box = $('#hist');
+  if (!box) return;
+  const today = dayKey(), yest = dayKey(Date.now() - 86400000);
+  box.innerHTML = `${days.slice(0, shown).map((d, i) => `<details class="day" data-i="${i}"><summary>
+      <span class="day-d">${dayLabel(d.day)}${d.day === today ? '<em>今日</em>' : d.day === yest ? '<em>昨日</em>' : ''}</span>
+      <span class="day-n">${d.n}回・${d.count}問</span>
+      <span class="day-r"><span class="r-full">完答 ${d.full}</span><span class="r-part">一部 ${d.part}</span><span class="r-none">解けず ${d.none}</span></span>
+    </summary><div class="day-body"></div></details>`).join('')}
+    ${days.length > shown ? `<button class="c-btn c-btn--ghost c-btn--block" id="histmore">さらに表示（残り ${days.length - shown}日）</button>` : ''}`;
+  $$('details.day', box).forEach(el => el.addEventListener('toggle', () => {
+    const body = $('.day-body', el);
+    if (!el.open || body.childElementCount) return;
+    const d = days[+el.dataset.i];
+    body.innerHTML = `<p class="rec-note">問題ごとに、その日の最後の結果。${d.n > d.count ? '同じ日に2回以上解いた問題は、回数と結果の流れも出します。' : ''}</p>` + d.problems.map(p => {
+      const e = entryById.get(p.p), f = e && fieldByKey[e.f];
+      const flow = p.results.length > 1 ? `<span class="day-flow">${p.results.length}回：${p.results.map(r => RESULT_NAME[r]).join(' → ')}</span>` : '';
+      const tech = p.logs.some(l => l.k === 't') ? '<span class="day-flow">解法の演習</span>' : '';
+      const inner = `<span class="day-p-nm">${e ? (e.th || esc(e.id)) : esc(p.p)}</span>
+        <span class="day-p-meta"><span class="rid">${esc(p.p)}</span>${f ? `<span>${esc(subjLabel(f.subject))}・${esc(f.name)}</span>` : '<span>今の問題データに無い問題</span>'}<span class="r-${p.last}">${RESULT_NAME[p.last]}</span>${flow}${tech}</span>`;
+      return e ? `<button class="day-p" data-pid="${esc(p.p)}">${inner}</button>` : `<div class="day-p">${inner}</div>`;
+    }).join('');
+    math(body);
+    $$('button.day-p', body).forEach(b => b.addEventListener('click', () => openIds([b.dataset.pid])));
   }));
+  $('#histmore')?.addEventListener('click', () => drawHistory(days, shown + 14));
 }
 
 // ---------- 分野を選ぶ ----------
@@ -2782,7 +2853,7 @@ function renderSettings() {
   const since = state.csvExportedAt || 0;
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
-    <div class="fade-in">
+    <div class="fade-in settings-page">
       <div class="kicker">v${VERSION}</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
@@ -2943,7 +3014,7 @@ loadCatalog().then((meta) => {
 // アップロード漏れの検出：各ファイルの版が app.js と一致するか
 function staleFiles() {
   const cssV = getComputedStyle(document.documentElement).getPropertyValue('--lemma-version').replace(/['"\s]/g, '');
-  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/solution.js': M_SOL.FILE_VERSION, 'css/style.css': cssV };
+  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/solution.js': M_SOL.FILE_VERSION, 'js/records.js': M_REC.FILE_VERSION, 'css/style.css': cssV };
   return Object.entries(list).filter(([, v]) => v !== VERSION).map(([k]) => k);
 }
 // 起動時の記録の読み込みで起きたこと（読めない・一部壊れていた・新しい版の記録）
