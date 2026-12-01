@@ -1089,7 +1089,12 @@ function watchAnswerBar() {
   abarObs?.disconnect();
   const bar = $('#nbar') || $('#abar');   // 答え合わせのあとは「次へ」のバー
   if (!bar || !window.ResizeObserver) { document.body.style.setProperty('--abar-h', '0px'); return; }
-  abarObs = new ResizeObserver(() => document.body.style.setProperty('--abar-h', (bar.classList.contains('is-done') || !document.body.contains(bar) ? 0 : Math.ceil(bar.getBoundingClientRect().height)) + 'px'));
+  // 書き換えは次のフレームで（ResizeObserver の中で文書の style を変えると、WebKit が「ResizeObserver loop」を出すことがある）
+  let raf = 0;
+  abarObs = new ResizeObserver(() => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => document.body.style.setProperty('--abar-h', (bar.classList.contains('is-done') || !document.body.contains(bar) ? 0 : Math.ceil(bar.getBoundingClientRect().height)) + 'px'));
+  });
   abarObs.observe(bar);
 }
 function bindQuit() {
