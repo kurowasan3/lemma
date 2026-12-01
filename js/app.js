@@ -26,7 +26,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.32.0';
+const VERSION = '0.33.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -245,6 +245,30 @@ function relTime(t) {
 }
 
 const view = $('#view');
+
+// 問題数の表記（計画 v3 §3.4）。「問題数」は出題できる全部（入試問題＋内蔵の練習問題）。内訳が要る所ではこれを使う
+function countLabel() {
+  const bank = ENTRIES.filter(e => e.kind === 'bank').length, builtin = ENTRIES.length - bank, n = (x) => x.toLocaleString('ja-JP');
+  return builtin && bank ? `${n(ENTRIES.length)}問（入試問題 ${n(bank)}・内蔵の練習問題 ${n(builtin)}）` : `${n(ENTRIES.length)}問`;
+}
+
+// 切り替えのボタン（難易度・自信・自己採点・想起・テーマ・選択肢など）は、見た目の「選んだ状態」（class="on"）と
+// aria-pressed を常にそろえる。各画面のコードは今のまま class だけを変え、ここで一か所で読み上げ用の状態に写す
+const PRESSABLE = '.toggles > button, .segment > button, .seg3 > button, .feel > button, button.choice, button.subj';
+function syncPressed(el) {
+  if (!(el instanceof Element)) return;
+  const set = (b) => { const v = String(b.classList.contains('on')); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); };
+  if (el.matches(PRESSABLE)) set(el);
+  el.querySelectorAll(PRESSABLE).forEach(set);
+}
+syncPressed(document.body);
+new MutationObserver((muts) => {
+  for (const m of muts) {
+    if (m.type === 'attributes') syncPressed(m.target);
+    else m.addedNodes.forEach(syncPressed);
+  }
+}).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+
 let activeGraphs = [];
 function clearGraphs() { activeGraphs.forEach(g => g.destroy()); activeGraphs = []; }
 
@@ -844,7 +868,7 @@ async function renderSearch(q) {
   const pr = state.practice;
   const bar = levelToolbar(pr, () => renderSearch(q));
   view.innerHTML = `<div class="fade-in">
-    <div class="kicker">問題を探す</div>
+    <div class="kicker">入試問題 ${ENTRIES.filter(e => e.kind === 'bank').length.toLocaleString('ja-JP')}問から探す</div>
     <h1>検索</h1>
     <form class="search" id="sform" role="search">
       <input type="search" id="sq" value="${esc(q)}" placeholder="例：漸化式 確率、回転体、問題番号 III-DIF-374" enterkeyhint="search" autocomplete="off">
@@ -2440,7 +2464,7 @@ function renderMap() {
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">${FIELDS.length}分野・${ENTRIES.length}問</div>
+      <div class="kicker">${FIELDS.length}分野・${countLabel()}</div>
       <h1>定着度</h1>
       <p class="sub">分野ごとの進み具合と、最後に解いたときに完答できた割合です。</p>
       ${nextActionsHTML()}
@@ -2576,8 +2600,8 @@ function integrityHTML() {
   const items = [...rep.errors.map(x => ['bad', x]), ...rep.warnings.map(x => ['', x])];
   const snaps = store.snapshots(), broken = store.brokenKeys(), use = store.usage();
   const kb = (n) => `${Math.round(n / 1024).toLocaleString('ja-JP')}KB`;
-  return `<details class="integrity" style="margin-top:10px"><summary class="muted small">記録の点検：${ne ? `<b style="color:var(--bad)">正しくない値 ${ne}件</b>` : '正しくない値はありません'}${nw ? `・注意 ${nw}件` : ''}（解答の記録 ${rep.stats.log}件）</summary>
-      ${items.length ? `<ul class="small" style="margin:6px 0;padding-left:1.1em">${items.map(([c, x]) => `<li${c ? ' style="color:var(--bad)"' : ''}>${esc(x.msg)}：${x.count}件（${esc(x.ids.slice(0, 5).join(', '))}${x.count > 5 ? ' ほか' : ''}）</li>`).join('')}</ul>
+  return `<details class="integrity" style="margin-top:10px"><summary class="muted small">記録の点検：${ne ? `<b style="color:var(--bad-ink)">正しくない値 ${ne}件</b>` : '正しくない値はありません'}${nw ? `・注意 ${nw}件` : ''}（解答の記録 ${rep.stats.log}件）</summary>
+      ${items.length ? `<ul class="small" style="margin:6px 0;padding-left:1.1em">${items.map(([c, x]) => `<li${c ? ' style="color:var(--bad-ink)"' : ''}>${esc(x.msg)}：${x.count}件（${esc(x.ids.slice(0, 5).join(', '))}${x.count > 5 ? ' ほか' : ''}）</li>`).join('')}</ul>
         <p class="muted small" style="margin:0">記録は自動では直しません（消える記録が出ないように）。今のデータに無い問題の記録は、そのまま残してあります。</p>` : ''}
       <p class="muted small" style="margin:4px 0 0">この端末に保存している量：記録 ${kb(use.main)}・控え ${kb(use.snaps)}${use.broken ? `・退避 ${kb(use.broken)}` : ''}（多くのブラウザの上限は約5MB）</p>
     </details>
@@ -2629,7 +2653,7 @@ function renderSettings() {
           <input type="file" id="imp" accept="application/json" hidden>
         </div>
         ${integrityHTML()}
-        <button class="btn ghost block" id="reset" style="margin-top:10px;color:var(--bad)">記録をすべて消す</button>
+        <button class="btn ghost block" id="reset" style="margin-top:10px;color:var(--bad-ink)">記録をすべて消す</button>
       </div>
       <h2>設計の根拠</h2>
       <div class="panel">
