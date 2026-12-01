@@ -62,7 +62,7 @@ try {
   await page.locator('#conf button').nth(1).click();
   const inp = page.locator('#inputs input');
   await inp.nth(0).fill('x^2-8x+10'); await inp.nth(1).fill('4'); await inp.nth(2).fill('-3');
-  await page.click('#judge'); await page.waitForTimeout(600);
+  await page.evaluate(() => document.activeElement?.blur?.()); await page.waitForTimeout(200); await page.click('#judge'); await page.waitForTimeout(600);
   ok(await page.locator('.katex').count() > 0, 'KaTeX で数式が出る');
   ok(await page.locator('#inputs .is-ok, .banner.ok, .ok').count() > 0, '採点できる');
   // グラフ（式を関数にする）

@@ -26,7 +26,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.34.0';
+const VERSION = '0.35.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -375,7 +375,7 @@ function route() {
   $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
-  document.body.classList.remove('immersive');
+  document.body.classList.remove('immersive', 'kp-on');
   window.scrollTo(0, 0);
   $('#bird')?.classList.remove('talk'); // 画面を移ったら吹き出しは閉じる
   if (tab === 'graph') return renderGraphPage();
@@ -1018,7 +1018,82 @@ function topBar() {
     <div class="progress"><div style="width:${Math.round(done / total * 100)}%"></div></div>
   </div>`;
 }
+// 演習の上の段（計画 v3 §4.1）：×・進み具合・n/N・⋯（ブックマーク・問題の図・グラフ・頻出度・採点方式・時間はメニューの中）。
+// その下に、分野・難易度・目安の1行。★ を付けた問題は上の段に ★ を出す
+function playerHead(e, { menu = '', clock = true } = {}) {
+  const done = session.i, total = session.steps.length;
+  const p = problemView(e);
+  const marked = isMarked(e.id);
+  return `<div class="player-top">
+      <button class="icon-btn" id="quit" aria-label="中断">×</button>
+      <div class="progress" role="progressbar" aria-label="進み具合" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><div style="width:${Math.round(done / total * 100)}%"></div></div>
+      <span class="bm-star" data-bmi="${esc(e.id)}" ${marked ? '' : 'hidden'} aria-label="ブックマーク済み">★</span>
+      <span class="count">${session.i + 1} / ${total}</span>
+      <div class="pmenu">
+        <button class="icon-btn" id="pmenu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="pmenu" aria-label="その他（ブックマーク・問題の図・グラフ・時間）">⋯</button>
+        <div class="pmenu-panel" id="pmenu" hidden>
+          ${bmButton(e.id)}${menu}${graphButton()}
+          ${e.kind === 'builtin' ? '' : valueChip(e)}
+          ${p.kind === 'written' ? `<span class="chip plain">${gradingLabel(e, p)}</span>` : '<span class="chip plain">自動判定</span>'}
+          ${clock ? '<span class="chip plain timer" id="clock" aria-label="経過時間">0:00</span>' : ''}
+        </div>
+      </div>
+    </div>
+    <p class="pmeta"><span class="chip">${esc(p.subject)}・${esc(p.fieldName)}</span><span class="sep" aria-hidden="true">・</span><span class="chip lv${p.level}">${p.levelName}</span>${p.minutes ? `<span class="sep" aria-hidden="true">・</span><span class="chip plain">目安 ${p.minutes}分</span>` : ''}</p>`;
+}
+function bindPlayerMenu() {
+  const btn = $('#pmenu-btn'), panel = $('#pmenu');
+  if (!btn) return;
+  const set = (open) => { panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+  btn.addEventListener('click', (ev) => { ev.stopPropagation(); set(panel.hidden); if (!panel.hidden) panel.querySelector('button')?.focus(); });
+  // 図・グラフを開いたらメニューは閉じる（ブックマークは押したことが見えるよう開いたまま）
+  panel.addEventListener('click', (ev) => { if (ev.target.closest('[data-graph-sheet], [data-fig-sheet]:not(.locked)')) set(false); });
+  const onDoc = (ev) => { if (!document.body.contains(btn)) { document.removeEventListener('click', onDoc); document.removeEventListener('keydown', onKey); return; } if (!panel.hidden && !panel.contains(ev.target)) set(false); };
+  const onKey = (ev) => { if (ev.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } };
+  document.addEventListener('click', onDoc);
+  document.addEventListener('keydown', onKey);
+}
+// ---------- キーパッドの出し入れ（入力欄にフォーカスしているあいだだけ。そのあいだは下の固定バーを隠す）
+// iOS ではキーボードが出ると position:fixed の要素がキーボードの裏に回ることがあるので、
+// visualViewport の下端に合わせて置く（resize・scroll のたびに直す）。レイアウトの確定を1フレーム待ってから入力欄を見える所へ
+let kpHideTimer = null;
+function keypadPlace() {
+  const kp = $('#kp');
+  if (!kp || !document.body.classList.contains('kp-on')) return;
+  const vv = window.visualViewport;
+  const off = vv ? Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)) : 0;
+  kp.style.bottom = off + 'px';
+  document.body.style.setProperty('--kp-h', Math.ceil(kp.getBoundingClientRect().height) + 'px');
+}
+function keypadShow(inp) {
+  clearTimeout(kpHideTimer);
+  if (!$('#kp')) return;
+  document.body.classList.add('kp-on');
+  keypadPlace();
+  requestAnimationFrame(() => { keypadPlace(); if (document.activeElement === inp) inp.scrollIntoView({ block: 'nearest' }); });
+}
+function keypadHideSoon() {
+  clearTimeout(kpHideTimer);
+  // 別の入力欄へ移るときは閉じない（blur のすぐ後に次の focus が来る）
+  kpHideTimer = setTimeout(() => { if (!document.activeElement || !document.activeElement.matches('#inputs input')) document.body.classList.remove('kp-on'); }, 120);
+}
+if (window.visualViewport) {
+  visualViewport.addEventListener('resize', () => requestAnimationFrame(keypadPlace));
+  visualViewport.addEventListener('scroll', () => requestAnimationFrame(keypadPlace));
+}
+// 下の固定バーの高さを --abar-h に写す（吹き出しをその上に出すため）
+let abarObs = null;
+function watchAnswerBar() {
+  abarObs?.disconnect();
+  const bar = $('#abar');
+  if (!bar || !window.ResizeObserver) { document.body.style.setProperty('--abar-h', '0px'); return; }
+  abarObs = new ResizeObserver(() => document.body.style.setProperty('--abar-h', (bar.classList.contains('is-done') || !document.body.contains(bar) ? 0 : Math.ceil(bar.getBoundingClientRect().height)) + 'px'));
+  abarObs.observe(bar);
+}
 function bindQuit() {
+  document.body.classList.remove('kp-on');
+  watchAnswerBar();
+  bindPlayerMenu();
   $('#quit').addEventListener('click', () => {
     if (session.results.length && !confirm('中断しますか？ここまでの結果は保存されています。ホームの「前回の続き」から再開できます。')) return;
     saveSession(); session = null; route();
@@ -1331,14 +1406,6 @@ function whyHTML() {
   const st = session && session.steps[session.i];
   return st && st.why ? `<p class="why">${esc(st.why)}</p>` : '';
 }
-function metaChips(e) {
-  const p = problemView(e);
-  return `<span class="chip">${esc(p.subject)}・${esc(p.fieldName)}</span>
-        <span class="chip lv${p.level}">${p.levelName}</span>
-        ${e.kind === 'builtin' ? '' : valueChip(e)}
-        ${p.minutes ? `<span class="chip plain">目安 ${p.minutes}分</span>` : ''}
-        ${p.kind === 'written' ? `<span class="chip plain">${gradingLabel(e, p)}</span>` : ''}`;
-}
 // ---------- ブックマーク：{ 問題ID: { on, t } }（外したときも on:false で残し、同期でよみがえらないようにする）
 function isMarked(id) { const b = (state.bookmarks || {})[id]; return !!(b && b.on); }
 function markedIds() {
@@ -1355,6 +1422,7 @@ document.addEventListener('click', (ev) => {
   state.bookmarks = { ...(state.bookmarks || {}), [id]: { on, t: Date.now() } };
   save(); play('tap');
   b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? '★' : '☆';
+  $$(`[data-bmi="${CSS.escape(id)}"]`).forEach(x => { x.hidden = !on; });
   toast(on ? 'ブックマークしました' : 'ブックマークを外しました');
 });
 
@@ -1425,11 +1493,7 @@ function renderProblem(step) {
 
   view.innerHTML = `
     <div class="fade-in">
-      ${topBar()}
-      <div class="meta">
-        ${metaChips(entry)}<span class="chip plain">自動判定</span>${bmButton(entry.id)}${graphButton()}
-        <span class="count">${session.i + 1} / ${session.steps.length}</span>
-      </div>
+      ${playerHead(entry, { clock: false })}
       ${whyHTML()}
       <div class="question">${rich(p.q)}</div>
       <div id="answer"></div>
@@ -1664,7 +1728,8 @@ const SELF = [
   { id: 'full', label: '完答', icon: 'full' },
 ];
 const CONF_ICON = { low: 'low', mid: 'mid', high: 'high' };
-const KEYS = ['^', '(', ')', '/', '√', 'π', 'e', 'sin', 'cos', 'log', ',', '<', '>', '≦', '≧', '±', '|'];
+// キーパッド（計画 v3 §4.1）：6列×3段。よく使うものを上の段に。最後の枠は「または」。答えにギリシャ文字がある問題だけ4段目に足す
+const KEYS = ['^', '(', ')', '/', '√', 'π', 'e', 'sin', 'cos', 'log', ',', '|', '<', '>', '≦', '≧', '±'];
 
 function labelHTML(label) {
   if (!label) return '';
@@ -1698,19 +1763,16 @@ function renderWritten(step, e) {
 
   view.innerHTML = `
     <div class="fade-in written">
-      ${topBar()}
-      <div class="meta">
-        ${metaChips(e)}
-        <span class="chip plain timer" id="clock">0:00</span>${bmButton(e.id)}${b.fg ? figButton(b.fg) : ''}${graphButton()}
-        <span class="count">${session.i + 1} / ${session.steps.length}</span>
-      </div>
+      ${playerHead(e, { menu: b.fg ? figButton(b.fg) : '' })}
       ${whyHTML()}
       <div class="question qhtml">${bigOps(b.q)}</div>
       ${spec ? inputNote + '<div id="inputs" class="inputs"></div>' : '<p class="muted pen">この問題は紙に解いてから、答え合わせで自己採点します。</p>'}
-      <div id="conf"><div class="label">${spec ? '判定の前に' : '答え合わせの前に'}：どのくらい自信がある？</div>
-        <div class="segment conf">${CONF.map(c => `<button data-c="${c.id}">${ICON[CONF_ICON[c.id]]}<span>${c.label}</span></button>`).join('')}</div></div>
-      <div class="btn-row" id="actions"></div>
       <div class="hint-list" id="hints"></div>
+      <div class="answer-bar" id="abar">
+        <div id="conf"><div class="label">${spec ? '判定の前に' : '答え合わせの前に'}：どのくらい自信がある？</div>
+          <div class="segment conf">${CONF.map(c => `<button data-c="${c.id}">${ICON[CONF_ICON[c.id]]}<span>${c.label}</span></button>`).join('')}</div></div>
+        <div class="btn-row" id="actions"></div>
+      </div>
       <div id="feedback"></div>
       <div class="pid muted">${esc(e.id)}</div>
     </div>`;
@@ -1735,14 +1797,14 @@ function renderWritten(step, e) {
       <div class="part">
         ${n ? `<div class="pn">(${esc(n)})</div>` : ''}
         <div class="pf">${ks.map(k => fieldHTML(k)).join('')}</div>
-      </div>`).join('') + (typedFields.length ? `<div class="keypad sticky" id="kp">${KEYS.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('')}${extraKeys()}</div>` : '');
+      </div>`).join('') + (typedFields.length ? `<div class="keypad sticky" id="kp" role="group" aria-label="記号の入力">${KEYS.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('')}${extraKeys()}</div>` : '');
     math(box);
     bindInputs();
   }
   function extraKeys() {
     const letters = new Set();
-    for (const x of typedFields) for (const ch of (x.f.src || '').match(/[α-ω]/g) || []) letters.add(ch);
-    return [...letters].map(k => `<button type="button" data-k="${k}">${k}</button>`).join('') + '<button type="button" data-k="または" class="wide">または</button>';
+    for (const x of typedFields) for (const ch of (x.f.src || '').match(/[α-ω]/g) || []) if (!KEYS.includes(ch)) letters.add(ch);   // π は KEYS にあるので重ねない
+    return '<button type="button" data-k="または" class="wide">または</button>' + [...letters].map(k => `<button type="button" data-k="${k}" class="greek">${k}</button>`).join('');
   }
   function fieldHTML(k) {
     const x = fields[k], f = x.f;
@@ -1812,7 +1874,8 @@ function renderWritten(step, e) {
     }));
     $$('#inputs input').forEach(inp => {
       const k = +inp.dataset.k, x = fields[k];
-      inp.addEventListener('focus', () => { focused = inp; });
+      inp.addEventListener('focus', () => { focused = inp; keypadShow(inp); });
+      inp.addEventListener('blur', () => keypadHideSoon());
       inp.addEventListener('input', () => {
         if (inp.dataset.row != null) x.rows[+inp.dataset.row][inp.dataset.part] = inp.value;
         else { x.text = inp.value; preview(k); }
@@ -1832,7 +1895,8 @@ function renderWritten(step, e) {
       drawInputs(); actions();
       const target = $(`#inputs [data-k="${k}"] input:not([readonly])`); target && target.focus();
     }));
-    $$('#kp button').forEach(btn => btn.addEventListener('mousedown', (ev) => ev.preventDefault()));
+    // キーを押してもフォーカスを入力欄に残す（キーパッドが閉じないように）
+    $$('#kp button').forEach(btn => { btn.addEventListener('mousedown', (ev) => ev.preventDefault()); btn.addEventListener('pointerdown', (ev) => ev.preventDefault()); });
     $$('#kp button').forEach(btn => btn.addEventListener('click', () => {
       const inp = focused && document.body.contains(focused) ? focused : $('#inputs input:not([readonly])');
       if (!inp || inp.readOnly) return;
@@ -1858,6 +1922,7 @@ function renderWritten(step, e) {
   }
   function actions() {
     const box = $('#actions');
+    $('#abar')?.classList.toggle('is-done', !!a.revealed);
     if (a.revealed) { box.innerHTML = ''; return; }
     const hintBtn = b.k && !a.hint ? `<button class="btn ghost" id="hint">${ICON.hint} ヒント：考え方</button>` : '';
     if (!spec) {
