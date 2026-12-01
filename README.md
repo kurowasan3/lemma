@@ -163,6 +163,14 @@ python3 tools/build_dist.py        # dist/ を作る（index.html・privacy.html
 - 配信してはいけないもの（`content/`・`tools/`・`.py`・`.md` など）が入っていたら、`build_dist.py` が失敗する
 - `node tests/e2e_dist.mjs`：dist を CSP つきで配信して、採点・グラフ・KaTeX が動くこと、`content/` などが取れないことを確かめる
 
+### 画面の見た目を変えるとき
+
+- 色・文字の大きさ・余白・角・影は `css/style.css` の先頭のトークン（`--bg`・`--text-2`・`--primary` など）で決める。ライトとダークは別の表。今の名前（`--paper`・`--ink`・`--accent` など）はトークンを指す別名
+- 文字の色に意味の色を使うときは `--ok-ink`・`--warn-ink`・`--bad-ink`（線・棒・枠は `--ok` など）。新しい部品は `.c-` で始める
+- `node tests/e2e_ui.mjs`：主な5画面 × ライト・ダークで、文字のコントラスト（背景の重なり・透明度を合成して計算し、決められない所は画素で測る）・フォーカスの印・切り替えの `aria-pressed` を測る。`--all` でほかの画面も。0件でも、読み上げ・拡大・色覚・実機の確認は別に要る
+- `node tools/ui_shots.mjs 前 --dir 前の版` と `node tools/ui_shots.mjs 後` で同じ手順の写真を撮り、`node tools/ui_shots.mjs --diff 前 後 差` で画素の差を出す（写真はリポジトリに入れない）
+- `node tools/css_unused.mjs`：定義の無い変数・使われていないらしいクラスの一覧（クラスは消す前に必ず目で確かめる）
+
 ### Cloudflare Pages に自動で配置する
 
 1. Cloudflare で Pages のプロジェクトを作る（Git 連携ではなく「Direct Upload」）。独自ドメインを付ける
@@ -224,7 +232,7 @@ content/              正規データ（LaTeX のまま。taxonomy.json＝分野
 data/                 アプリ用データ（content/ から tools/build_app_data.py で生成）
 docs/data-spec.md     データ仕様
 tools/                取り込み・変換・検査スクリプト（import_xlsx.py が入口）、schema/＝JSON Schema
-tests/                検査（run.mjs がまとめ役、plane.test.mjs＝複素数平面・ベクトルの式、figures.test.mjs＝問題の図、e2e.mjs＝ブラウザでの通し操作、e2e_dist.mjs＝配信用 dist を CSP つきで、golden/＝問題ID の台帳）
+tests/                検査（run.mjs がまとめ役、plane.test.mjs＝複素数平面・ベクトルの式、figures.test.mjs＝問題の図、e2e.mjs＝ブラウザでの通し操作、e2e_dist.mjs＝配信用 dist を CSP つきで、e2e_ui.mjs＝画面の測定（コントラスト・フォーカス・aria-pressed）、golden/＝問題ID の台帳）
 tools/build_dist.py   配信用の dist/ を作る（必要なファイルだけ＋_headers＋robots.txt）
 .github/workflows/    検査と Cloudflare Pages への配置
 docs/architecture/    Web サービス化の設計書（監査・DB・匿名性・収益化・移行計画）
