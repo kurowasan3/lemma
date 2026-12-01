@@ -50,6 +50,12 @@ let fail = 0, pass = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log('FAIL', msg); } };
 const browser = await chromium.launch();
 
+// 検索の絞り込みのシートで選ぶ（Phase 6）。sels はシートの中のボタン
+const sheetPick = async (page, ...sels) => {
+  await page.click('#sopen'); await page.waitForTimeout(300);
+  for (const x of sels) { await page.click('.c-sheet ' + x); await page.waitForTimeout(250); }
+  await page.click('#ssshow'); await page.waitForTimeout(1000);
+};
 async function newPage({ state = null, raw = null, route = null, sw = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true, serviceWorkers: sw ? 'allow' : 'block' });
   if (state || raw !== null) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('lemma.v2', s); } }, raw !== null ? raw : JSON.stringify(state));
@@ -234,12 +240,12 @@ try {
     ok((await page.locator('.conf-note.warn').count()) === 1, '確実なのに不正解のときは思い込みの確認を促す');
     // 検索の絞り込み：間違えた問題
     await page.click('#quit'); await page.waitForTimeout(600);
-    await page.goto(U + '#search=' + encodeURIComponent('a')); await page.waitForTimeout(1500);
-    await page.selectOption('#sfilter', 'wrong'); await page.waitForTimeout(1200);
+    await page.goto(U + '#search='); await page.waitForTimeout(1500);   // 語が空：全問の一覧から
+    await sheetPick(page, '[data-sst="wrong"]');
     const wrongIds = await page.$$eval('.res-row', els => els.map(x => x.dataset.pid));
     const wrongAll = await page.evaluate(() => { const m = new Map(); for (const l of JSON.parse(localStorage.getItem('lemma.v2')).log) m.set(l.p, l.g); return [...m].filter(([, g]) => g < 3).map(([p]) => p); });
-    ok(wrongAll.length >= 1 && wrongIds.every(id => wrongAll.includes(id)), `検索で「間違えた」に絞れる（${wrongIds.length}件）`);
-    await page.selectOption('#sfilter', 'all'); await page.waitForTimeout(800);
+    ok(wrongAll.length >= 1 && wrongIds.length >= 1 && wrongIds.every(id => wrongAll.includes(id)), `検索で「要復習」に絞れる（${wrongIds.length}件）`);
+    await sheetPick(page, '[data-sst="all"]');
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
   }
   // 5c. 解法カード（v0.17）：一覧・カード・カードから演習・解説から解法へ・検索で解法が出る・定着度の解法ごとの習熟
@@ -276,18 +282,21 @@ try {
     ok(await page.locator('.tech-hits .tech-row').count() >= 1, '検索で解法カードが出る');
     {
       // 難易度を基礎〜入試基礎に絞っても，問題番号で探せば入試発展の問題が出る。絞り込みで外れた数も示す
-      const pr0 = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).practice.levels);
-      for (const c of ['lv3', 'lv4', 'lv5']) await page.locator('.toolbar .tog.' + c).first().click();
-      await page.goto(U + '#search=' + encodeURIComponent('III-DIF-374')); await page.waitForTimeout(1200);
-      ok(await page.locator('.res-row[data-pid="III-DIF-374"]').count() === 1, '難易度を絞っていても問題番号の検索で出る');
-      await page.selectOption('#ssort', 'easy'); await page.waitForTimeout(800);
-      await page.goto(U + '#search=' + encodeURIComponent('漸化式')); await page.waitForTimeout(1200);
+      // 検索の難易度は検索の中だけ（practice.levels は変わらない）。語を変えて探し直しても条件は残る
+      const pr0 = await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('lemma.v2')).practice));
+      await sheetPick(page, '[data-sl="3"]', '[data-sl="4"]', '[data-sl="5"]');
+      const qsubmit = async (v) => { await page.fill('#sq', v); await page.press('#sq', 'Enter'); await page.waitForTimeout(1200); };
+      await qsubmit('III-DIF-374');
+      ok(await page.locator('.res-row[data-pid="III-DIF-374"]').count() === 1 && await page.locator('#sexact').count() === 1, '難易度を絞っていても問題番号の検索で出る（「開く」の行も）');
+      await sheetPick(page, '[data-sso="easy"]');
+      await qsubmit('漸化式');
       ok((await page.locator('#sres').innerText()).includes('選んでいない難易度に、ほかに'), '難易度で外れた問題の数を示す');
-      await page.goto(U + '#search=' + encodeURIComponent('B-SEQ-342 ')); await page.waitForTimeout(1200);
+      await qsubmit('B-SEQ-342 ');
       ok(await page.locator('.res-row').first().getAttribute('data-pid') === 'B-SEQ-342', '並べ方を変えても問題番号の一致が先頭');
-      for (const c of ['lv3', 'lv4', 'lv5']) await page.locator('.toolbar .tog.' + c).first().click();
-      await page.selectOption('#ssort', 'rel'); await page.waitForTimeout(500);
-      ok(JSON.stringify(await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).practice.levels)) === JSON.stringify(pr0), '難易度の選択を元に戻した');
+      ok((await page.locator('.s-chip').allInnerTexts()).some(t => t.includes('やさしい順')), '付いている条件がチップで出る');
+      await page.click('#sclear'); await page.waitForTimeout(800);
+      ok(await page.locator('.s-chip').count() === 0, '「すべて解除」で条件が外れる');
+      ok(await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('lemma.v2')).practice)) === pr0, '検索の操作で practice は変わらない');
     }
     await page.goto(U + '#tech=ivt-mvt'); await page.waitForTimeout(1200);
     ok((await page.locator('h1').innerText()).includes('平均値の定理') && page.url().endsWith('#tech=mvt'), '旧 ID のリンクは新しいカードへ');
@@ -338,11 +347,11 @@ try {
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
     await page.fill('#sq', '回転体'); await page.press('#sq', 'Enter'); await page.waitForTimeout(1500);
     const n = await page.locator('.res-row').count();
-    ok(n > 0 && (await page.locator('#sres').innerText()).includes('見つかりました'), `検索「回転体」で結果が出る（${n}件表示）`);
-    await page.selectOption('#ssort', 'freq'); await page.waitForTimeout(1200);
+    ok(n > 0 && /問から [\d,]+問/.test(await page.locator('.s-count').innerText()), `検索「回転体」で結果が出る（${n}件表示）`);
+    await sheetPick(page, '[data-sso="freq"]');
     const fr = await page.$$eval('.res-row .chip.val', els => els.map(x => ({ '高': 3, '中': 2, '低': 1 })[x.textContent.slice(-1)]));
     ok(fr.length > 1 && fr.every((v, i) => !i || fr[i - 1] >= v), `頻出度順に並べ替えられる（${fr.join('')}）`);
-    await page.selectOption('#ssort', 'hard'); await page.waitForTimeout(1200);
+    await sheetPick(page, '[data-sso="hard"]');
     const lv = await page.$$eval('.res-row .chip[class*="lv"]', els => els.map(x => +x.className.match(/lv(\d)/)[1]));
     ok(lv.length > 1 && lv.every((v, i) => !i || lv[i - 1] >= v), `難しい順に並べ替えられる（${lv.join('')}）`);
     await page.click('#sgo'); await page.waitForTimeout(1000);
