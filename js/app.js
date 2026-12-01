@@ -18,6 +18,8 @@ import { freshState, createStore, audit, repair, makeBackup, readBackup, restore
 import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX } from './answer.js';
 import { ICON, play, setSound, applyTheme, BIRD_SVG, BIRD_NAME, birdMessage } from './ui.js';
 import { renderDrillHome } from './drill.js';
+import { bigOps, formatSolution, solutionSections } from './solution.js';
+import * as M_SOL from './solution.js';
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
@@ -26,7 +28,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.35.0';
+const VERSION = '0.36.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -1085,9 +1087,14 @@ if (window.visualViewport) {
 let abarObs = null;
 function watchAnswerBar() {
   abarObs?.disconnect();
-  const bar = $('#abar');
+  const bar = $('#nbar') || $('#abar');   // 答え合わせのあとは「次へ」のバー
   if (!bar || !window.ResizeObserver) { document.body.style.setProperty('--abar-h', '0px'); return; }
-  abarObs = new ResizeObserver(() => document.body.style.setProperty('--abar-h', (bar.classList.contains('is-done') || !document.body.contains(bar) ? 0 : Math.ceil(bar.getBoundingClientRect().height)) + 'px'));
+  // 書き換えは次のフレームで（ResizeObserver の中で文書の style を変えると、WebKit が「ResizeObserver loop」を出すことがある）
+  let raf = 0;
+  abarObs = new ResizeObserver(() => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => document.body.style.setProperty('--abar-h', (bar.classList.contains('is-done') || !document.body.contains(bar) ? 0 : Math.ceil(bar.getBoundingClientRect().height)) + 'px'));
+  });
   abarObs.observe(bar);
 }
 function bindQuit() {
@@ -1145,190 +1152,6 @@ function mountAnswerFigures(root) {
       if (sl && g.paramNames && g.paramNames().length) renderSliders(sl, g);
     } catch (e) { /* 描けないときは mountGraph がメッセージを出す */ }
   });
-}
-
-// 解説を読みやすく：文の終わりで改行し、∫・Σ・lim を大きく表示する
-function bigOps(html) {
-  return html.replace(/\$([^$]+)\$/g, (m, body) => /\\(int|iint|sum|prod|lim)\b/.test(body) && !/\\displaystyle/.test(body) ? `$\\displaystyle ${body}$` : m);
-}
-function formatSolution(html) {
-  if (!html) return '';
-  const keep = [];
-  // 数式とタグを退避してから、文末の「．」「。」の後で改行
-  let t = html.replace(/\$[^$]*\$|\\\[[\s\S]*?\\\]|<[^>]+>/g, (m) => { keep.push(m); return `\u0000${keep.length - 1}\u0000`; });
-  t = t.replace(/([．。])(?=\s*[^\s<\u0000)）」』．。,，、]|\s*\u0000\d+\u0000\s*[^<\s])/g, '$1<br>');
-  t = t.replace(/\u0000(\d+)\u0000/g, (_, k) => keep[+k]);
-  // 数式の直後の句読点だけが次の行に送られないようにする
-  t = t.replace(/\$([^$]+)\$([．。，、])/g, (m, body, p) => `$${body}\\text{${p}}$`);
-  t = t.replace(/(<br>\s*){2,}/g, '<br>').replace(/<br>\s*(<\/?(div|ol|ul|li|table)\b)/g, '$1').replace(/<br>\s*$/, '');
-  return bigOps(t);
-}
-
-// 「答」の枠に入れるのは答えだけにする。太字（\boldsymbol）の答えを含む1文を，途中の計算（枠の上にふつうの文として出す）と
-// 答え（枠の中）に分ける。
-//   ・太字の数式より前に数式があれば，そこまでは計算として枠の外へ。前が短い言葉だけ（「よって最大値は」など）なら枠に残す
-//   ・太字と同じ数式の中に計算があるとき（$a+b=\frac12+\frac13=\boldsymbol{\frac56}$ など）は，その数式を（太字をはずして）枠の外に出し，
-//     枠には「左辺＝答え」（左辺が短い名前のときだけ）か答えだけを入れる
-const ANSWER_BOLD = /\\boldsymbol/;
-const MATH_SEG = /\$[^$]*\$|\\\[[\s\S]*?\\\]/g;
-function stripBold(tex) {
-  let out = '', i = 0;
-  while (i < tex.length) {
-    const k = tex.indexOf('\\boldsymbol', i);
-    if (k < 0) { out += tex.slice(i); break; }
-    out += tex.slice(i, k); let j = k + 11;
-    while (tex[j] === ' ') j++;
-    if (tex[j] !== '{') { i = j; continue; }
-    let d = 0, e = j;
-    for (; e < tex.length; e++) { if (tex[e] === '{') d++; else if (tex[e] === '}' && --d === 0) break; }
-    out += tex.slice(j + 1, e); i = e + 1;
-  }
-  return out;
-}
-// 数式の中の，入れ子の外にある「=」で分ける
-function topLevelEq(tex) {
-  const parts = []; let d = 0, last = 0;
-  for (let i = 0; i < tex.length; i++) {
-    const c = tex[i];
-    if (c === '{' || c === '(' || c === '[') d++;
-    else if (c === '}' || c === ')' || c === ']') d--;
-    else if (c === '=' && d === 0 && tex[i - 1] !== '\\') { parts.push(tex.slice(last, i)); last = i + 1; }
-  }
-  parts.push(tex.slice(last));
-  return parts;
-}
-// 左辺が「名前」と言える短い式か（S，V(l)，P_n，f(0)+f(1)，\mathrm{MQ} など。分数・積分などの計算を含まない）
-const simpleLHS = (t) => { const x = t.trim(); return !!x && x.length <= 24 && !/\\(d?frac|t?frac|int|sum|lim|cdot|times|log|sqrt|left|right|binom)\b/.test(x); };
-// 入れ子の外の「\\」（別行立ての数式の改行）で行に分ける
-function splitRows(tex) {
-  const rows = []; let d = 0, last = 0;
-  for (let i = 0; i < tex.length; i++) {
-    const c = tex[i];
-    if (c === '{') d++; else if (c === '}') d--;
-    else if (c === '\\' && tex[i + 1] === '\\' && d === 0) {
-      rows.push(tex.slice(last, i)); i++;
-      const m = tex.slice(i + 1).match(/^\s*\[[^\]]*\]/); if (m) i += m[0].length;
-      last = i + 1;
-    }
-  }
-  rows.push(tex.slice(last));
-  return rows.map(r => r.trim()).filter(Boolean);
-}
-const tidyEnd = (t) => t.replace(/(\\text\{[．。，、]\}|\\quad|\\qquad|[.,．，;\s])+$/, '');
-// 1つの式（行）から枠に入れる答えを取り出す。太字がなければ null（計算の行）。calc は「この行に計算が含まれる」
-function answerPiece(row) {
-  const k = row.indexOf('\\boldsymbol');
-  if (k < 0) return { piece: null, calc: true };
-  let calc = false, piece = row;
-  const before = row.slice(0, k);
-  if (before.trim()) {
-    const eq = topLevelEq(before);                         // 末尾が「=」なら最後は空
-    const lhs = eq.length >= 2 && !eq[eq.length - 1].trim() ? eq[0] : null;
-    if (!(lhs !== null && eq.length === 2 && simpleLHS(lhs))) {   // 同じ式の中に計算がある
-      calc = true;
-      piece = (lhs !== null && simpleLHS(lhs) ? lhs.trim() + '=' : '') + row.slice(k);
-    }
-  }
-  piece = tidyEnd(piece);
-  // 太字の中が「A=（計算）=答え」のときは，最初の左辺と最後の値だけを枠に（a=b=1 のような短い連なり・並べた答えはそのまま）
-  piece = piece.replace(/\\boldsymbol\s*\{([\s\S]*)\}$/, (all, inner) => {
-    const eqs = topLevelEq(inner);
-    if (eqs.length < 3 || /\\q?quad|\\text|[,;]/.test(inner) || eqs.slice(1, -1).every(x => /^[A-Za-z0-9_'{}\\ ]{1,8}$/.test(x.trim()))) return all;
-    calc = true;
-    return `\\boldsymbol{${eqs[0].trim()}=${eqs[eqs.length - 1].trim()}}`;
-  });
-  return { piece: balanceLR(tidyEnd(piece)), calc };
-}
-// 途中で切った式の \left・\right の数をそろえる（相手のないものは外す）
-function balanceLR(t) {
-  const L = (t.match(/\\left\b/g) || []).length, R = (t.match(/\\right\b/g) || []).length;
-  if (R > L) { let n = R - L; t = t.replace(/\\right\s*(\\[{}|]|\\[a-z]+|[)\]|.])/g, (m) => n-- > 0 ? '' : m); }
-  if (L > R) { let n = L - R; t = t.replace(/\\left\s*(\\[{}|]|\\[a-z]+|[(\[|.])/g, (m) => n-- > 0 ? '' : m); }
-  return t;
-}
-function splitAnswerLine(h) {
-  if (/\\text\s*\{[^}]*\$/.test(h)) return { pre: '', ans: h };   // \text{$x$ …} のように数式が入れ子：分けずにこれまでどおり
-  const segs = [...h.matchAll(MATH_SEG)];
-  const pieces = []; let clean = true;
-  for (const m of segs) {
-    const display = m[0].startsWith('\\[');
-    let body = display ? m[0].slice(2, -2) : m[0].slice(1, -1);
-    if (!body.includes('\\boldsymbol')) { clean = false; continue; }   // 太字のない数式＝途中の計算
-    if (display) {
-      clean = false;                                       // 別行立ての数式は枠の外に残し，枠には答えだけを1行で
-      body = body.replace(/\\(begin|end)\{(gathered|aligned|align\*?|gather\*?|split)\}/g, '');
-      if (/\\begin\{/.test(body)) return { pre: '', ans: h };            // cases・array など：分けずにこれまでどおり
-    }
-    const rows = display ? splitRows(body) : [body];
-    for (let row of rows) {
-      row = row.replace(/&amp;|&(?!(?:lt|gt|amp|quot|#\d+);)/g, '').trim();
-      const r = answerPiece(row);
-      if (r.calc) clean = false;
-      if (r.piece) pieces.push(r.piece);
-    }
-  }
-  const text = h.replace(MATH_SEG, '').replace(/<[^>]+>/g, '').trim();
-  if (text.length > 24) clean = false;                     // 長い説明の文も枠の外へ
-  if (clean || !pieces.length) return { pre: '', ans: h };
-  return { pre: h.replace(MATH_SEG, (m) => m.includes('\\boldsymbol') ? stripBold(m) : m), ans: pieces.map(x => `$${x}$`).join('，') };
-}
-
-// 解説を小問ごとの枠に分ける（見出しバー・別解の枠・点線の区切り・答の枠）。
-// 区切るのは入れ子の外の改行だけで、数式とタグの中では区切らない。
-function solutionSections(html) {
-  if (!html) return '';
-  const lines = []; let cur = '', depth = 0, sep = null;
-  const re = /\$[^$]*\$|\\\[[\s\S]*?\\\]|<br\b[^>]*>|<\/?([a-zA-Z]+)\b[^>]*>|[^$<\\]+|[\s\S]/g;
-  for (const m of html.matchAll(re)) {
-    const tok = m[0];
-    if (/^<br\b/i.test(tok) && depth === 0) { lines.push({ sep, html: cur }); cur = ''; sep = /class="p"/.test(tok) ? 'p' : 'br'; continue; }
-    const tag = m[1] && m[1].toLowerCase();
-    if (tag && /^(div|ol|ul|li|table|tr|td|span|details|p)$/.test(tag) && !tok.endsWith('/>')) depth += tok[1] === '/' ? -1 : 1;
-    cur += tok;
-  }
-  lines.push({ sep, html: cur });
-  const secs = []; let sec = null, next = 1;
-  for (const ln of lines) {
-    const t = ln.html.replace(/^\s+/, '');
-    // 小問の見出しは次の番号の (n) だけ（まとめの「(1)：…」などで区切らない）
-    let num = t.match(/^\((\d+)\)\s*/);
-    if (num && +num[1] !== next) num = null;
-    const alt = t.match(/^<b>\s*(別解[^<]*)<\/b>\s*[：:．.]?\s*/) || t.match(/^（(別解\d*)[：:]\s*/);
-    if (num || alt || !sec) {
-      if (num) next++;
-      const back = sec && sec.kind !== 'bekkai' ? sec : null;
-      sec = { head: num ? `(${num[1]})` : alt ? alt[1].trim() : '', kind: alt ? 'bekkai' : '', paren: !!(alt && t.startsWith('（')), lines: [] };
-      secs.push(sec);
-      if (num || alt) { ln.html = t.slice((num || alt)[0].length); ln.sep = null; }
-    }
-    if (ln.html.trim()) sec.lines.push(ln);
-    // 「（別解：…）」は閉じ括弧で枠を終え、続きは元の小問に戻す
-    if (sec.paren && /）\s*$/.test(ln.html)) {
-      ln.html = ln.html.replace(/）\s*$/, '');
-      sec.paren = false;
-      const prev = secs.slice(0, -1).reverse().find(x => x.kind !== 'bekkai');
-      sec = { head: '', kind: 'cont', lines: [], ofHead: prev ? prev.head : '' };
-      secs.push(sec);
-    }
-  }
-  const lineHTML = (h) => {
-    const a = h.replace(/^\s*(?:<b>)?答[：:](?:<\/b>)?\s*/, '');
-    const box = (x) => `<div class="ansrow"><span class="al">答</span><span class="aa">${x}</span></div>`;
-    if (a !== h) return box(a);
-    // 太字はふつう答えの印。ただし \boldsymbol u・\boldsymbol{v} のような1文字はベクトルの記号なので，それだけの文は答えにしない
-    if (!/\\boldsymbol/.test(h) || !ANSWER_BOLD.test(h.replace(/\\boldsymbol\s*(\{\s*[A-Za-z]\s*\}|[A-Za-z](?![A-Za-z]))/g, ''))) return h;
-    const { pre, ans } = splitAnswerLine(h);
-    return pre ? `${pre}${box(ans)}` : box(ans);
-  };
-  return secs.filter(x => x.lines.length || (x.head && x.kind !== 'cont')).map(x => {
-    let body = '';
-    x.lines.forEach((ln, i) => {
-      const h = lineHTML(ln.html), box = h.startsWith('<div class="ansrow">');
-      if (i) body += ln.sep === 'p' ? '<hr class="sdash">' : box || body.endsWith('</div>') ? '' : '<br>';
-      body += h;
-    });
-    return `<section class="solsec${x.kind ? ' ' + x.kind : ''}${x.head ? '' : ' nohead'}"${x.kind === 'bekkai' ? ' aria-label="別解"' : ''}>${x.head ? `<div class="sh">${x.head}</div>` : ''}<div class="sb">${body}</div></section>`;
-  }).join('');
 }
 
 // 大学で習う用語が出てきたら、高校の言葉で説明を添える
@@ -1404,7 +1227,7 @@ function valueChip(e) {
 // この問題を出した理由（今日の演習・解法カード・類題）。理由のない演習（分野・検索など）では出さない
 function whyHTML() {
   const st = session && session.steps[session.i];
-  return st && st.why ? `<p class="why">${esc(st.why)}</p>` : '';
+  return st && st.why ? `<p class="why" title="出題の理由：${esc(st.why)}">${esc(st.why)}</p>` : '';
 }
 // ---------- ブックマーク：{ 問題ID: { on, t } }（外したときも on:false で残し、同期でよみがえらないようにする）
 function isMarked(id) { const b = (state.bookmarks || {})[id]; return !!(b && b.on); }
@@ -1991,17 +1814,23 @@ function renderWritten(step, e) {
     const autoAll = autoRes.length && autoRes.every(r => r.ok);
     const answerKey = spec ? specAnswerHTML() : `<div class="ans qhtml">${b.a}</div>`;
     const needSelf = !spec || selfParts.length > 0;   // 自己採点がある＝先に解答・解説を見せてから聞く
+    // 階層：答え → 解法のカギ → 解説 → 振り返り（自己採点・想起・この問題の解法・類題）→ 下に固定の「次へ」
     fb.innerHTML = `
       ${spec && autoRes.length ? `<div id="autores">${autoBanner()}</div>` : ''}
-      <div class="solution anskey-box fade-in">
-        <div class="ansrow big"><span class="al">答</span><div class="aa">${answerKey}</div></div>
+      <section class="c-callout c-callout--answer ans-callout fade-in" aria-label="答え">
+        <span class="ans-tag">答</span><div class="aa">${answerKey}</div>
         ${spec ? `<details class="orig"><summary>問題管理表の答えの表記</summary><div class="qhtml">${b.a}</div></details>` : ''}
-      </div>
+      </section>
       ${spec && autoRes.some(r => !r.ok && !r.choice) ? '<p class="muted dispute-note">自分の答えも正しいはずなのに×のときは、欄の横の「判定がおかしい？」を押してください。記録に残り、テスト記録のCSVにも出ます。</p>' : ''}
-      ${needSelf ? solutionHTML() : ''}
-      ${needSelf ? `<div class="label">${spec ? `解答と見比べて、自己採点の小問（${selfParts.map(n => n ? `(${n})` : '').join('')}）はどうだった？` : '解答と見比べて、自分の答案はどうだった？'}</div>
-        <div class="segment self" id="self">${SELF.map(x => `<button data-g="${x.id}">${ICON[x.icon]}<span>${x.label}</span></button>`).join('')}</div>` : ''}
-      <div id="after"></div>`;
+      ${solutionHTML()}
+      <section class="review fade-in" id="review" aria-labelledby="review-h">
+        <h2 class="review-h" id="review-h">振り返り</h2>
+        ${needSelf ? `<div class="label">${spec ? `解答と見比べて、自己採点の小問（${selfParts.map(n => n ? `(${n})` : '').join('')}）はどうだった？` : '解答と見比べて、自分の答案はどうだった？'}</div>
+          <div class="segment self" id="self">${SELF.map(x => `<button data-g="${x.id}">${ICON[x.icon]}<span>${x.label}</span></button>`).join('')}</div>` : ''}
+        <div id="after"></div>
+        ${techChipsHTML(e.id)}
+        <div id="after2"></div>
+      </section>`;
     math(fb);
     mountAnswerFigures(fb);
     addDisputeButtons();
@@ -2010,12 +1839,11 @@ function renderWritten(step, e) {
   }
 
   function solutionHTML() {
-    return `<div class="solution fade-in" id="solbox">
-        <div class="title">解答・解説</div>
+    return `${b.k ? `<section class="c-callout c-callout--key key-callout fade-in" aria-label="解法のカギ"><span class="c-callout__label">解法のカギ</span><div class="qhtml">${b.k}</div></section>` : ''}
+      <div class="solution fade-in" id="solbox">
+        <div class="title">解説</div>
         <div class="qhtml sol">${solutionSections(formatSolution(b.s)) || '（解説なし）'}</div>
         ${b.af ? answerFigureHTML(b.af) : ''}
-        ${b.k ? `<div class="keypoint"><b>核となるアイデア</b>${b.k}</div>` : ''}
-        ${techChipsHTML(e.id)}
         ${e.th || e.tg ? `<div class="methods">${e.th ? `<span class="chip plain">${e.th}</span>` : ''}${(e.tg || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>` : ''}
         ${glossaryHTML(b.q + b.s + b.k)}
       </div>`;
@@ -2106,18 +1934,18 @@ function renderWritten(step, e) {
     const after = $('#after');
     after.innerHTML = `
       <div class="verdict v-${sg} fade-in">${ICON[sg]}<b>${SELF.find(x => x.id === sg).label}</b></div>
-      ${confNoteHTML(sg, a.conf, $('#solbox') ? '' : b.k)}
-      ${recallHTML(e.id)}
-      ${$('#solbox') ? '' : solutionHTML()}
+      ${confNoteHTML(sg, a.conf, '')}
+      ${recallHTML(e.id)}`;
+    $('#after2').innerHTML = `
+      ${similarTo(state, e.id, session.steps.map(st => st.pid), TECH && TECH.byProblem) ? `<button class="btn block" id="similar">類題を1問追加</button>` : ''}
       <div class="label">手応え（任意）</div>
       <div class="feel" id="feel">${FEEL.map(f => `<button data-k="${f.k}"><b>${f.k}</b><span>${f.label}</span></button>`).join('')}</div>
       <div class="label">${sg === 'full' ? 'この問題で最初に気づくべきことを1行で（任意）' : 'どこで詰まった？（任意）'}</div>
-      <textarea class="explain" id="explain" placeholder="${sg === 'full' ? '例：交点の x 座標を出して1/6公式' : '例：(2) の場合分けで a=1 を落とした'}"></textarea>
-      <div class="btn-row">
-        ${similarTo(state, e.id, session.steps.map(st => st.pid), TECH && TECH.byProblem) ? `<button class="btn" id="similar">類題を1問追加</button>` : ''}
-        <button class="btn primary" id="next">${session.i + 1 < session.steps.length ? '次へ' : '結果を見る'}</button>
-      </div>`;
-    math(after); mountAnswerFigures(after);
+      <textarea class="explain" id="explain" placeholder="${sg === 'full' ? '例：交点の x 座標を出して1/6公式' : '例：(2) の場合分けで a=1 を落とした'}"></textarea>`;
+    // 「次へ」は下に固定（演習の列の最後に置いて sticky。読み進めても画面の下に残る）
+    $('.written').insertAdjacentHTML('beforeend', `<div class="answer-bar next-bar" id="nbar"><button class="btn primary block" id="next">${session.i + 1 < session.steps.length ? '次へ' : '結果を見る'}</button></div>`);
+    watchAnswerBar();
+    math(after);
     $('#similar')?.addEventListener('click', (ev) => addSimilar(e.id, ev.currentTarget));
     bindRecall(e.id, sg);
     $$('#feel button').forEach(btn => btn.addEventListener('click', () => {
@@ -2140,7 +1968,7 @@ function renderWritten(step, e) {
 // 自信度と結果のずれへの一言：正解だが自信なし → 早めに復習／確実なのに解けず → 思い込みの確認
 function confNoteHTML(sg, conf, key) {
   if (sg === 'full' && conf === 'low') return `<p class="conf-note fade-in">自信がないまま正解しました。定着しきっていないので、早めに復習に出します。</p>`;
-  if (sg !== 'full' && conf === 'high') return `<div class="conf-note warn fade-in"><b>「確実」だったのに解けませんでした。</b>思い込みや見落としがなかったか、解説の「核となるアイデア」と照らし合わせてください。復習でも優先して出します。${key ? `<div class="keypoint">${key}</div>` : ''}</div>`;
+  if (sg !== 'full' && conf === 'high') return `<div class="conf-note warn fade-in"><b>「確実」だったのに解けませんでした。</b>思い込みや見落としがなかったか、「解法のカギ」と照らし合わせてください。復習でも優先して出します。${key ? `<div class="keypoint">${key}</div>` : ''}</div>`;
   return '';
 }
 // 解法の想起（任意の1タップ）：主な解法がある問題で、解法を知らされていない演習のときだけ聞く。
@@ -2912,7 +2740,8 @@ function renderSettings() {
 }
 
 // テスト・確認用：指定した問題IDでセットを始める（例：__lemma.open(['I-EXP-001'])）
-window.__lemma = { open: (ids) => startSession(ids.map(pid => ({ kind: 'problem', pid })), { size: ids.length }) };
+// why：「出題の理由」の行を出して開く（画面の測定用）
+window.__lemma = { open: (ids, why) => startSession(ids.map(pid => ({ kind: 'problem', pid, ...(why ? { why } : {}) })), { size: ids.length }) };
 
 // ---------- 起動 ----------
 applyTheme(state.settings.theme || 'auto');
@@ -2933,7 +2762,7 @@ loadCatalog().then((meta) => {
 // アップロード漏れの検出：各ファイルの版が app.js と一致するか
 function staleFiles() {
   const cssV = getComputedStyle(document.documentElement).getPropertyValue('--lemma-version').replace(/['"\s]/g, '');
-  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'css/style.css': cssV };
+  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/solution.js': M_SOL.FILE_VERSION, 'css/style.css': cssV };
   return Object.entries(list).filter(([, v]) => v !== VERSION).map(([k]) => k);
 }
 // 起動時の記録の読み込みで起きたこと（読めない・一部壊れていた・新しい版の記録）

@@ -56,6 +56,11 @@ export const SCREENS = [
     await p.goto(U + '#today'); await settle(p, 1000); await p.evaluate(() => __lemma.open(['II-GEO-247'])); await settle(p, 1200);
     await p.locator('#conf button').nth(1).click(); await p.click('#reveal'); await settle(p, 1400);
   } },
+  { id: 'after', name: '答え合わせのあと', main: true, go: async (p, U) => {
+    await p.goto(U + '#today'); await settle(p, 1000); await p.evaluate(() => __lemma.open(['II-GEO-247', 'A-COM-020'], '復習の時期')); await settle(p, 1200);
+    await p.locator('#conf button').nth(1).click(); await p.click('#reveal'); await settle(p, 900);
+    await p.locator('#self button').nth(2).click(); await settle(p, 900);
+  } },
   { id: 'search', name: '検索', main: true, go: async (p, U) => { await p.goto(U + '#search=漸化式'); await settle(p, 1400); } },
   { id: 'map', name: '定着度', main: true, go: async (p, U) => { await p.goto(U + '#map'); await settle(p, 1400); } },
   { id: 'summary', name: '結果', go: async (p, U) => {

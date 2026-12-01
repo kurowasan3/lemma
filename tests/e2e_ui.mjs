@@ -1,5 +1,5 @@
 // 画面の測定（計画 v3 §7.1・§7.5）
-//   node tests/e2e_ui.mjs                 主な5画面（今日・演習・解説・検索・定着度）× ライト・ダーク、390×844
+//   node tests/e2e_ui.mjs                 主な6画面（今日・演習・解説・答え合わせのあと・検索・定着度）× ライト・ダーク、390×844
 //   node tests/e2e_ui.mjs --all           ほかの画面も測る（数は出すが、合否には使わない）
 //   node tests/e2e_ui.mjs --json OUT.json 結果を書き出す（PR の前後の比較用）
 //   node tests/e2e_ui.mjs --dir DIR       別のフォルダ（前の版など）を測る
@@ -115,6 +115,33 @@ try {
     if (!r.bub) bad(`ホーム ${scheme}：あいさつの吹き出しが出ていない（重なりを測れない）`);
     if (r.overlap.length) bad(`ホーム ${scheme}：吹き出しが主な操作に重なる ${r.overlap}`);
     await ctx.close();
+  }
+
+  // 演習の位置（計画 v3 §4.5、Phase 5b）：「出題の理由」の行がある開き方でも問題文の始まりが y ≦ 110px（入力式・記述式・選択式）、
+  // 「答え合わせ」「判定」と、答え合わせのあとの「次へ」がスクロールせずに押せる。演習の測定の詳細は tests/e2e_player.mjs
+  report.player = {};
+  for (const [id, answer, label] of [['III-DIF-359', 'input', '入力式'], ['II-GEO-247', 'input', '記述式'], ['I-EXP-001', 'choice', '選択式']]) {
+    for (const why of [null, '要復習の解法「判別式による解の個数の判定と場合分け」の問題']) {
+      const { ctx, page } = await openPage(browser);
+      if (answer === 'choice') { await page.goto(U + '#settings'); await page.waitForTimeout(700); await page.click('#amode [data-m="choice"]'); await page.waitForTimeout(150); }
+      await page.goto(U + '#today'); await page.waitForTimeout(900);
+      await page.evaluate(([x, w]) => __lemma.open(x, w), [[id, 'A-COM-020'], why]); await page.waitForTimeout(1000);
+      await page.locator('#conf button').nth(1).click(); await page.waitForTimeout(150);
+      const m = await page.evaluate(() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; }; const q = r('.question'), b = r('#judge, #reveal'); return { q: q && Math.round(q.top), btn: b && [Math.round(b.top), Math.round(b.bottom)], ih: innerHeight }; });
+      let nx = null;
+      if (id === 'II-GEO-247') {
+        await page.click('#reveal'); await page.waitForTimeout(700); await page.locator('#self button').nth(2).click(); await page.waitForTimeout(500);
+        nx = await page.evaluate(() => { const b = document.querySelector('#next').getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom)]; });
+      }
+      const key = `${label}${why ? '・理由あり' : ''}`;
+      report.player[key] = { questionTop: m.q, button: m.btn, next: nx };
+      console.log(`演習の位置 ${key}：問題文の始まり y=${m.q}・答え合わせ／判定 y=${m.btn}${nx ? `・次へ y=${nx}` : ''}（画面 ${m.ih}）`);
+      if (!(m.q <= 110)) bad(`${key}：問題文の始まり y=${m.q}（≦110）`);
+      if (!m.btn || m.btn[0] < 0 || m.btn[1] > m.ih) bad(`${key}：答え合わせ／判定が表示領域の外 ${m.btn}`);
+      if (nx && (nx[0] < 0 || nx[1] > m.ih)) bad(`${key}：次へが表示領域の外 ${nx}`);
+      if (page.errors.length) bad(`${key}：ページのエラー ${page.errors[0]}`);
+      await ctx.close();
+    }
   }
 
   // 切り替えのボタンに aria-pressed（難易度・自信・自己採点・想起・テーマ）

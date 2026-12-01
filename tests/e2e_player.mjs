@@ -7,6 +7,8 @@
 //   ・キーパッド：320〜430px の幅で全キー 44×44px 以上・6列・間隔 4px 以上。π は重ならない。ギリシャ文字の問題では4段目
 //   ・入力欄を押す → キーパッドが出る（入力欄に重ならない・下の固定バーは隠れる）→ キーで入力できる → 外すと隠れて固定バーが戻る
 //   ・演習画面の 44px 未満のタップ領域が0
+//   ・（Phase 5b）「出題の理由」の行があっても問題文の始まりが y ≦ 110px。答え合わせのあと：答え → 解法のカギ → 解説 → 振り返りの順、
+//     「次へ」がスクロールせずに押せて、読み進めても画面の下に残る。答えの面が警告色でない（ライト・ダーク）。44px 未満0
 import { createRequire } from 'module';
 import { startServer, UI_STATE } from './ui_screens.mjs';
 import { tapTargets } from './ui_measure.mjs';
@@ -21,8 +23,8 @@ const browser = await engine.launch();
 let fail = 0, pass = 0;
 const ok = (c, msg) => { if (c) pass++; else { fail++; console.log('FAIL', msg); } };
 
-async function open(ids, { width = 390, height = 844, answer = 'input' } = {}) {
-  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, hasTouch: true, isMobile: name !== 'firefox', serviceWorkers: 'block', reducedMotion: 'reduce' });
+async function open(ids, { width = 390, height = 844, answer = 'input', why = null, scheme = 'light' } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, hasTouch: true, isMobile: name !== 'firefox', serviceWorkers: 'block', reducedMotion: 'reduce', colorScheme: scheme });
   const st = JSON.parse(UI_STATE); st.settings = { ...st.settings, answer, bird: false };
   await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('lemma.v2', s); } }, JSON.stringify(st));
   const page = await ctx.newPage();
@@ -30,7 +32,7 @@ async function open(ids, { width = 390, height = 844, answer = 'input' } = {}) {
   page.on('pageerror', e => page.errors.push(String(e)));
   page.on('dialog', d => d.accept());
   await page.goto(U + '#today'); await page.waitForSelector('#todaygo, #firstgo');
-  await page.evaluate((x) => __lemma.open(x), ids);
+  await page.evaluate(([x, w]) => __lemma.open(x, w), [ids, why]);
   await page.waitForSelector('.question'); await page.waitForTimeout(600);
   return { ctx, page };
 }
@@ -50,6 +52,77 @@ try {
     ok(small.length === 0, `${label}：44px 未満のタップ領域 ${small.length}（${small.slice(0, 4).map(x => `${x.t} ${x.w}×${x.h}`).join('・')}）`);
     ok(page.errors.length === 0, `${label}：ページのエラーなし ${page.errors}`);
     await ctx.close();
+  }
+
+  // 1b. 「出題の理由」の行がある開き方でも、問題文の始まりが y ≦ 110px（Phase 5b。5a の本番確認で y=112 だった）
+  //     理由は、今日の演習で出る中でいちばん長い形の文（1行に収め、長ければ末尾を省く）
+  const WHY = '要復習の解法「判別式による解の個数の判定と場合分け」の問題';
+  for (const [id, answer, label] of [['III-DIF-359', 'input', '入力式'], ['II-GEO-247', 'input', '記述式（自己採点）'], ['I-EXP-001', 'choice', '選択式']]) {
+    const { ctx, page } = await open([id], { answer, why: WHY });
+    const q = await rect(page, '.question'), w = await rect(page, '.why');
+    ok(w && w.h > 0, `${label}（理由の行あり）：理由の行が出る`);
+    ok(q && q.top <= 110, `${label}（理由の行あり）：問題文の始まり y=${q && Math.round(q.top)}（≦110）`);
+    ok(await page.locator('.why').getAttribute('title') === '出題の理由：' + WHY, `${label}（理由の行あり）：全文は title に`);
+    await ctx.close();
+  }
+  // 今日の演習から始める（本物の「出題の理由」）
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const st = JSON.parse(UI_STATE); st.settings = { ...st.settings, bird: false };
+    await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('lemma.v2', s); } }, JSON.stringify(st));
+    const page = await ctx.newPage();
+    await page.goto(U + '#today'); await page.waitForSelector('#todaygo');
+    await page.locator('#todaygo').tap(); await page.waitForSelector('.question'); await page.waitForTimeout(600);
+    const q = await rect(page, '.question'), why = await page.locator('.why').count() ? await page.locator('.why').innerText() : '';
+    ok(why.length > 0, `今日の演習：出題の理由の行が出る（${why}）`);
+    ok(q && q.top <= 110, `今日の演習（理由の行あり）：問題文の始まり y=${q && Math.round(q.top)}（≦110）`);
+    await ctx.close();
+  }
+
+  // 1c. 答え合わせのあと（Phase 5b）：「次へ」がスクロールせずに押せる・44px 未満0・答えの面が警告色でない
+  for (const scheme of ['light', 'dark']) {
+    for (const [id, answer, label] of [['II-GEO-247', 'input', '記述式（自己採点）'], ['I-EXP-001', 'input', '入力式（自動判定）'], ['I-EXP-001', 'choice', '選択式']]) {
+      const { ctx, page } = await open([id, 'A-COM-020'], { answer, scheme });
+      await page.locator('#conf button').nth(1).click();
+      if (await page.locator('#reveal').count()) await page.locator('#reveal').click();
+      else {   // I-EXP-001：入力欄には正しい答え（tests/e2e.mjs と同じ）、選択肢の欄は最初の選択肢を選ぶ
+        const vals = ['1', '0', '-10', '0', '9', '-16', '-16<k<9'];
+        const fs = await page.locator('#inputs .field').all();
+        for (let i = 0; i < fs.length; i++) {
+          if (await fs[i].locator('.choice').count()) await fs[i].locator('.choice').first().click();
+          else await fs[i].locator('input').first().fill(vals[i]);
+        }
+        await page.evaluate(() => document.activeElement?.blur?.()); await page.waitForTimeout(200); await page.locator('#judge').click();
+      }
+      await page.waitForTimeout(500);
+      if (await page.locator('#self button').count()) { await page.locator('#self button').nth(2).click(); await page.waitForTimeout(300); }
+      const tag = `${label}・${scheme}`;
+      const order = await page.evaluate(() => {
+        const q = (s) => document.querySelector(s);
+        const seq = ['.ans-callout', '#solbox', '#review'].map(q);
+        const k = q('.key-callout');
+        const after = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING));
+        return { ok: after(seq[0], seq[1]) && after(seq[1], seq[2]) && (!k || (after(seq[0], k) && after(k, seq[1]))), self: !q('#self') || after(q('#review'), q('#self')) || q('#review').contains(q('#self')) };
+      });
+      ok(order.ok && order.self, `${tag}：答え → 解法のカギ → 解説 → 振り返り の順`);
+      const nx = await rect(page, '#next'); const ih = await page.evaluate(() => innerHeight);
+      ok(nx && nx.top >= 0 && nx.bottom <= ih, `${tag}：「次へ」がスクロールせずに押せる（y=${nx && Math.round(nx.top)}〜${nx && Math.round(nx.bottom)}・画面 ${ih}）`);
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight / 2)); await page.waitForTimeout(150);
+      const nx2 = await rect(page, '#next');
+      ok(nx2 && nx2.bottom <= ih + 0.5 && nx2.top >= 0, `${tag}：解説を読み進めても「次へ」は画面の下に残る（y=${nx2 && Math.round(nx2.top)}）`);
+      const col = await page.evaluate(() => {
+        const cs = getComputedStyle(document.documentElement), bg = getComputedStyle(document.querySelector('.ans-callout')).backgroundColor;
+        const toRgb = (c) => { const d = document.createElement('div'); d.style.color = c; document.body.appendChild(d); const v = getComputedStyle(d).color; d.remove(); return v; };
+        return { bg, primarySoft: toRgb(cs.getPropertyValue('--primary-soft')), warn: [toRgb(cs.getPropertyValue('--warn-soft')), toRgb(cs.getPropertyValue('--bad-soft')), toRgb('#ffe6dc'), toRgb('#3a2620')] };
+      });
+      ok(col.bg === col.primarySoft && !col.warn.includes(col.bg), `${tag}：答えの面は主色の薄い面（${col.bg}）で、警告色でない`);
+      const small = await page.evaluate(tapTargets);
+      ok(small.length === 0, `${tag}：答え合わせのあとの 44px 未満のタップ領域 ${small.length}（${small.slice(0, 4).map(x => `${x.t} ${x.w}×${x.h}`).join('・')}）`);
+      await page.locator('#next').click(); await page.waitForTimeout(500);
+      ok(await page.locator('.player-top .count').innerText() === '2 / 2', `${tag}：「次へ」で次の問題へ`);
+      ok(page.errors.length === 0, `${tag}：ページのエラーなし ${page.errors}`);
+      await ctx.close();
+    }
   }
 
   // 2. キーパッドの大きさ（幅ごと）と出し入れ
