@@ -4,12 +4,13 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.33.0';
+  --lemma-version: '0.34.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
   --surface-2: #f6f8fb;       /* 入れ子・入力欄 */
   --line: #dbe2ea;
+  --line-strong: #7d8ea2;     /* 入力欄の枠など、形を枠だけで示す線（地・カードで 3:1 以上） */
   --text: #23344a;
   --text-2: #566a80;          /* 補助（地・カード・主色の薄い面で 4.5:1 以上） */
   --text-3: #5d6e83;          /* 12px の補助のみ（同じく 4.5:1 以上） */
@@ -59,7 +60,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d131c; --surface: #151e2b; --surface-2: #1c2737; --line: #263446;
+    --bg: #0d131c; --surface: #151e2b; --surface-2: #1c2737; --line: #263446; --line-strong: #66788f;
     --text: #e6edf6; --text-2: #a9b8ca; --text-3: #8e9fb4;
     --primary: #5aa2ff; --primary-deep: #2f75d6; --primary-soft: #1b2f4d; --primary-ink: #08111d;
     --ok: #4cc787; --ok-deep: #2f9a63; --ok-soft: #11291f; --ok-ink: #4cc787;
@@ -74,7 +75,7 @@
   }
 }
 :root[data-theme="dark"] {
-    --bg: #0d131c; --surface: #151e2b; --surface-2: #1c2737; --line: #263446;
+    --bg: #0d131c; --surface: #151e2b; --surface-2: #1c2737; --line: #263446; --line-strong: #66788f;
     --text: #e6edf6; --text-2: #a9b8ca; --text-3: #8e9fb4;
     --primary: #5aa2ff; --primary-deep: #2f75d6; --primary-soft: #1b2f4d; --primary-ink: #08111d;
     --ok: #4cc787; --ok-deep: #2f9a63; --ok-soft: #11291f; --ok-ink: #4cc787;
@@ -933,3 +934,83 @@ form.search input { border-width: 2px; border-radius: 8px; }
 
 @media (prefers-reduced-motion: reduce) { .c-sheet__box { animation: none; } }
 
+
+/* ======================================================================
+   v0.34.0 ホーム（計画 v3 §3）・難易度の点・出題の設定のシート・吹き出しの余白
+   ====================================================================== */
+/* 行（.c-row）を button・a で使うときの初期化 */
+button.c-row, a.c-row { width: 100%; border: 0; border-top: 1px solid var(--line); background: transparent; text-align: left; font: inherit; cursor: pointer; }
+.c-list > .c-row:first-child { border-top: 0; }
+.c-row:active { background: var(--primary-soft); }
+.c-row.is-empty .c-row__title { color: var(--text-2); font-weight: var(--fw-regular); }
+.c-row__chev { font-size: 20px; line-height: 1; }
+
+/* ホーム：見出しと要約の1行。上の「Lemma」帯はホームでは細くする */
+body[data-tab="today"]:not(.immersive) { --appbar-h: 40px; }
+body[data-tab="today"]:not(.immersive)::before { font-size: 16px; }
+.home-h1 { margin: 0 0 6px; }
+.home .goal { margin-bottom: var(--sp-16); }
+.goal-due { margin-left: 2px; color: var(--text-2); font-weight: var(--fw-regular); }
+.today-card { border-radius: var(--r-12); background: var(--surface); box-shadow: var(--shadow-1); overflow: hidden; }
+.today-card .hero { border-radius: var(--r-12) var(--r-12) 0 0; box-shadow: none; }
+.today-card .hero:active { box-shadow: none; transform: none; }
+.today-card.is-sub { margin-top: var(--sp-16); }
+.lv-summary {
+  width: 100%; min-height: var(--tap); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8);
+  padding: var(--sp-8) var(--sp-16); border: 0; background: var(--surface); color: var(--text-2); font-size: var(--fs-13); text-align: left;
+}
+.lv-summary b { color: var(--text); font-weight: var(--fw-semibold); }
+.lv-summary__go { color: var(--primary); font-weight: var(--fw-bold); white-space: nowrap; }
+.home .resume-row { margin: var(--sp-12) 0 0; display: flex; flex-direction: column; gap: 2px; }
+.home .resume-row .c-row.resume { border: 2px solid var(--primary); border-radius: var(--r-12); background: var(--surface); }
+.home .resume-row .c-row.resume .c-row__title { font-weight: var(--fw-bold); color: var(--primary); }
+.home .resume-row .linkbtn { align-self: flex-end; min-height: var(--tap); padding: 0 4px; font-size: var(--fs-13); color: var(--text-2); }
+.home-list { margin-top: var(--sp-12); }
+.home-search { margin-top: var(--sp-12); }
+.home-search input { min-height: var(--tap); border-color: var(--line-strong); }
+.home details.howto summary { padding: 10px 0; }
+.home-search .btn { min-height: var(--tap); }
+.home .c-section { margin-top: var(--sp-24); }
+.home h2.c-section__title::before { display: none; }
+.home h2.c-section__title { display: block; margin: 0; }
+
+/* 科目の格子（2列）。押すと科目の画面（#practice=科目） */
+.subj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); }
+.subj-cell {
+  display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px var(--sp-8); min-height: 56px;
+  padding: var(--sp-8) var(--sp-12); border-radius: var(--r-12); background: var(--surface); box-shadow: var(--shadow-1);
+  color: var(--text); text-decoration: none;
+}
+.subj-cell b { font-size: var(--fs-15); }
+.subj-cell .ct { font-size: var(--fs-12); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.subj-cell .bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.subj-cell .bar > div { height: 100%; background: var(--ok); }
+.subj-cell:active { background: var(--primary-soft); }
+.back-link { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--primary); text-decoration: none; }
+
+/* 出題の設定のシート */
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8); padding: var(--sp-8) var(--sp-16); border-bottom: 1px solid var(--line); }
+.sheet-head b { font-size: var(--fs-17); }
+.sheet-body { padding: var(--sp-12) var(--sp-16) var(--sp-24); overflow-y: auto; }
+.sheet-label { margin: 0 0 var(--sp-8); font-size: var(--fs-13); font-weight: var(--fw-bold); color: var(--text-2); }
+.sheet-note { margin: var(--sp-8) 0 0; font-size: var(--fs-13); color: var(--text-2); }
+.sheet-body .toolbar { margin: 0; align-items: flex-start; }
+.sheet-body .toolbar select { min-height: var(--tap); }
+
+/* 難易度：6色の枠をやめ、主色1色の点の数（●の数＝難しさ）と名前にする（計画 v3 §3.3） */
+#lv .tog[data-l] { min-height: var(--tap); padding: 0 9px; gap: 0; border: 1px solid var(--line); border-style: solid; background: var(--surface); color: var(--text-2); box-shadow: 0 2px 0 var(--line); }
+#lv .tog[data-l].on { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); box-shadow: 0 2px 0 color-mix(in srgb, var(--primary) 45%, var(--line)); }
+:is(.chip.lv0, .chip.lv1, .chip.lv2, .chip.lv3, .chip.lv4, .chip.lv5) { background: var(--surface-2); color: var(--text-2); box-shadow: none; border: 0; }
+:is(#lv .tog[data-l], .chip.lv0, .chip.lv1, .chip.lv2, .chip.lv3, .chip.lv4, .chip.lv5)::before {
+  color: var(--primary); font-size: 7px; letter-spacing: 0; margin-right: 4px; vertical-align: 1px;
+}
+:is(#lv .tog[data-l="0"], .chip.lv0)::before { content: '●○○○○○' / ''; }
+:is(#lv .tog[data-l="1"], .chip.lv1)::before { content: '●●○○○○' / ''; }
+:is(#lv .tog[data-l="2"], .chip.lv2)::before { content: '●●●○○○' / ''; }
+:is(#lv .tog[data-l="3"], .chip.lv3)::before { content: '●●●●○○' / ''; }
+:is(#lv .tog[data-l="4"], .chip.lv4)::before { content: '●●●●●○' / ''; }
+:is(#lv .tog[data-l="5"], .chip.lv5)::before { content: '●●●●●●' / ''; }
+
+/* ルートの吹き出し：出ているあいだは、ページの下の余白を吹き出しの高さだけ増やす（いちばん下の操作が隠れない） */
+body.bird-talk .view { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 28px + var(--bird-h, 0px)); }
+body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom) + 28px + var(--bird-h, 0px)); }

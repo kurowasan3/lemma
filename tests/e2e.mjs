@@ -68,8 +68,13 @@ try {
   {
     const page = await newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    ok(await page.locator('#lv').count() === 0 && (await page.locator('#lvopen').innerText()).includes('出題の設定'), 'ホームの難易度は「出題の設定」の行にまとめる');
+    await page.click('#lvopen'); await page.waitForTimeout(300);
+    ok(await page.locator('.c-sheet [role="dialog"]').count() === 1 && await page.evaluate(() => document.activeElement.closest('#lv') !== null), '出題の設定のシートが開き、フォーカスがシートの中へ');
     ok(await page.locator('#lv button').count() === 6, '難易度ボタンが6つ（基礎〜数学探究）');
     ok((await page.locator('#lv').innerText()).includes('数学探究') && (await page.locator('#lv').innerText()).includes('入試発展'), '新しい難易度名');
+    await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+    ok(await page.locator('.c-sheet').count() === 0 && await page.evaluate(() => document.activeElement.id) === 'lvopen', 'Esc でシートを閉じ、フォーカスが「出題の設定」に戻る');
     ok(await page.locator('.banner').count() === 0, '起動時に警告が出ない');
     await page.evaluate("__lemma.open(['I-EXP-001', 'A-INT-005', 'q01'])"); await page.waitForTimeout(800);
     ok((await page.locator('.chip').allInnerTexts()).some(t => t.includes('入力して採点')), '入力して採点のチップ');
@@ -100,7 +105,10 @@ try {
   {
     const page = await newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    await page.click('#lvopen'); await page.waitForTimeout(300);
     for (const k of ['1', '2', '3', '4', '5']) await page.click(`#lv button[data-l="${k}"]`);
+    ok((await page.locator('#lvopen').innerText()).includes('基礎・'), `シートで変えるとホームの要約も変わる（${await page.locator('#lvopen').innerText()}）`);
+    await page.click('#lvdone'); await page.waitForTimeout(200);
     await page.click('#todaygo'); await page.waitForTimeout(1200);
     ok((await page.locator('.chip').allInnerTexts()).includes('基礎'), '基礎だけ選ぶと基礎の問題が出る');
     await page.goto(U + '#drill'); await page.waitForTimeout(600);
@@ -185,7 +193,7 @@ try {
   {
     const page = await newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
-    ok((await page.locator('h1').innerText()).includes('今日の学習') && await page.locator('#todaygo').count() === 1, '今日の画面に「今日の演習を始める」');
+    ok((await page.locator('h1').innerText()).trim() === '今日' && await page.locator('#todaygo').count() === 1, '今日の画面に「今日の演習を始める」');
     ok(await page.locator('#resume').count() === 0, '中断した演習がなければ「前回の続き」は出ない');
     ok(await page.locator('.first-run #firstgo').count() === 1, '初めての利用では「まず8問解いてみる」');
     await page.click('#todaygo'); await page.waitForTimeout(1500);
@@ -316,7 +324,16 @@ try {
     const old = JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/state-v0.6.json'), 'utf8'));
     const page = await newPage({ state: old });
     await page.goto(U + '#today'); await page.waitForTimeout(1500);
-    ok(await page.locator('#sets .set-card').count() >= 3, '今日の画面に問題セット');
+    ok((await page.locator('#setslink').innerText()).includes('セット'), '今日の画面に問題セットの行（セットの数）');
+    await page.click('#setslink'); await page.waitForTimeout(1200);
+    ok(page.url().endsWith('#sets') && await page.locator('#sets .set-card').count() >= 3, '問題セットの一覧（#sets）');
+    await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    await page.click('.subj-cell[data-s="数II"]'); await page.waitForTimeout(800);
+    ok(page.url().endsWith('#practice=' + encodeURIComponent('数II')) && await page.locator('.unit-row').count() >= 5, 'ホームの科目の格子から、その科目の分野の一覧へ');
+    await page.locator('.unit-row').first().click(); await page.waitForTimeout(1200);
+    ok(await page.locator('#conf button').count() === 3, '分野を1つ押すとすぐ演習が始まる（以前のホームと同じ）');
+    await page.click('#quit'); await page.waitForTimeout(400);
+    await page.goto(U + '#today'); await page.waitForTimeout(1200);
     await page.fill('#sq', '回転体'); await page.press('#sq', 'Enter'); await page.waitForTimeout(1500);
     const n = await page.locator('.res-row').count();
     ok(n > 0 && (await page.locator('#sres').innerText()).includes('見つかりました'), `検索「回転体」で結果が出る（${n}件表示）`);
