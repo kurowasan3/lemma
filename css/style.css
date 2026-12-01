@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.35.0';
+  --lemma-version: '0.36.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -712,12 +712,10 @@ details.checks li.ok { color: var(--good-ink); }
 .ansrow { display: table; margin: 6px 0 8px; border: 1px solid var(--ans-line); border-collapse: collapse; line-height: 1.7; }
 .ansrow > .al { display: table-cell; width: 3em; padding: 0 6px; color: var(--ans-ink); background: var(--ans-bg); text-align: center; vertical-align: middle; border-right: 1px solid var(--ans-line); font-size: 13px; white-space: nowrap; }
 .ansrow > .aa { display: table-cell; padding: 3px 10px; }
-.ansrow.big { display: table; width: 100%; margin: 0; }
-.ansrow.big > .aa { padding: 6px 12px; }
-.solution.anskey-box { padding: 0; border: 0; background: none; }
-:root { --sec-head: #808080; --sec-sub: #dadada; --sec-line: #9a9a9a; --ans-line: coral; --ans-ink: #b23c12; --ans-bg: #ffe6dc; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sec-head: #5f636e; --sec-sub: #2c2f36; --sec-line: #5f636e; --ans-line: #d9785a; --ans-ink: #ff9b7d; --ans-bg: #3a2620; } }
-:root[data-theme="dark"] { --sec-head: #5f636e; --sec-sub: #2c2f36; --sec-line: #5f636e; --ans-line: #d9785a; --ans-ink: #ff9b7d; --ans-bg: #3a2620; }
+/* 「答」の枠は主色の薄い面（警告色の赤橙をやめた。正誤の緑・赤と見分ける）。ライト・ダークとも主色のトークンから作る */
+:root { --sec-head: #808080; --sec-sub: #dadada; --sec-line: #9a9a9a; --ans-line: color-mix(in srgb, var(--primary) 45%, var(--line)); --ans-ink: var(--primary); --ans-bg: var(--primary-soft); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sec-head: #5f636e; --sec-sub: #2c2f36; --sec-line: #5f636e; } }
+:root[data-theme="dark"] { --sec-head: #5f636e; --sec-sub: #2c2f36; --sec-line: #5f636e; }
 
 /* ======================================================================
    v0.30 デザイン：学習サービス風（紺の上部バー・白いカード・押し込める立体ボタン・太い進捗バー）
@@ -1091,3 +1089,40 @@ body.immersive #bird:not(.talk) { visibility: hidden; }
 .written .field:not(.is-ok):not(.is-ng) .answer-input:not(:focus) { border-color: var(--line-strong); }
 .pmenu-panel .gbtn span, .pmenu-panel .gbtn .lbl { display: inline !important; }
 .pmenu-panel .chip.gbtn.fig.locked { opacity: 1; color: var(--text-2); border-style: dashed; }
+
+/* ---------- v0.36.0 Phase 5b：答え合わせのあと（答え → 解法のカギ → 解説 → 振り返り → 下に固定の「次へ」） */
+.ans-callout { position: relative; margin-top: var(--sp-16); padding: var(--sp-12) var(--sp-16); }
+.ans-callout .ans-tag { display: inline-flex; align-items: center; justify-content: center; min-width: 2em; height: 22px; margin-bottom: var(--sp-8); padding: 0 var(--sp-8);
+  border-radius: 999px; background: var(--primary); color: var(--primary-ink); font-size: var(--fs-13); font-weight: var(--fw-bold); letter-spacing: .08em; }
+.ans-callout > .aa { font-size: 16px; line-height: 1.8; overflow-x: auto; }
+.ans-callout details.orig { margin-top: var(--sp-8); }
+.key-callout { margin-top: var(--sp-12); }
+.key-callout > .qhtml { font-size: var(--fs-15); line-height: 1.8; color: var(--text); }
+#solbox { margin-top: var(--sp-12); }
+#solbox > .title { font-size: var(--fs-15); font-weight: var(--fw-bold); color: var(--text); letter-spacing: .04em; margin-bottom: var(--sp-8); }
+/* 小問の見出し：(1)(2) を太字の見出しの帯に（灰色の地に白文字はコントラストが足りなかった） */
+.sol .solsec > .sh { color: var(--text); background: var(--surface-2); font-weight: var(--fw-bold); border-bottom: 1px solid var(--sec-line); }
+.review { margin-top: var(--sp-24); padding-top: var(--sp-16); border-top: 1px solid var(--line); }
+.review > h2.review-h { display: block; margin: 0 0 var(--sp-8); font-size: var(--fs-15); font-weight: var(--fw-bold); color: var(--text); letter-spacing: .04em; }
+.review > h2.review-h::before { display: none; }
+.review > .label:first-of-type { margin-top: var(--sp-8); }
+.review .tech-chips { margin-top: var(--sp-16); }
+.review #similar { margin-top: var(--sp-12); min-height: var(--tap); }
+.review .recall .seg3 .btn { min-height: var(--tap); }
+.review .feel button { min-height: var(--tap); }
+.review .tech-chips .chip.tech { min-height: var(--tap); display: inline-flex; align-items: center; }
+/* 「次へ」のバー：演習の列の最後に置き、sticky で画面の下に残す */
+.next-bar { margin-top: var(--sp-24); }
+.next-bar #next { min-height: var(--tap); }
+/* 出題の理由は1行に（長いときは末尾を省く。全文は title と読み上げで）。問題文の始まりを 110px 以内に */
+.player-top ~ .why { margin: -2px 0 var(--sp-4); line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 用語の説明は中立の面に（主色の薄い面は「答」だけに使う） */
+#solbox .glossary { background: var(--surface-2); border: 1px solid var(--line); }
+#solbox .glossary b { color: var(--text-2); }
+/* 答え合わせのあとの押せる物を 44px 以上に：答えの図の拡大・縮小・戻す、想起の問いの中の解法名（文中のリンクは行の高さを変えずに押せる範囲だけ広げる） */
+.afig .graph-tools button { width: var(--tap); height: var(--tap); }
+.recall p a { padding: 15px 0; }
+.ans-callout details.orig > summary { padding: 12px 0; }
+/* 振り返りの記入欄の枠（文字以外の 3:1） */
+.review textarea.explain:not(:focus) { border-color: var(--line-strong); }
