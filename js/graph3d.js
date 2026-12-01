@@ -6,7 +6,7 @@
 import { parse, compile, splitRelation, freeVars } from './parser.js';
 import { COLORS } from './graph.js';
 
-export const FILE_VERSION = '0.36.0';
+export const FILE_VERSION = '0.37.0';
 import { analyzePlane } from './plane.js';
 const RESERVED = new Set(['x', 'y', 'z', 't', 'u', 'v']);
 const TAU = Math.PI * 2;
@@ -110,6 +110,8 @@ export class Graph3D {
     host.classList.add('graph-host');
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'graph-canvas';
+    this.canvas.setAttribute('role', 'img');
+    this.canvas.setAttribute('aria-label', '空間のグラフ');
     host.appendChild(this.canvas);
     this.ctx = this.canvas.getContext('2d');
     this.W = 0; this.H = 0;
@@ -126,7 +128,15 @@ export class Graph3D {
     this.ro.observe(host);
     this.resize();
   }
-  destroy() { this.ro.disconnect(); }
+  // 後片付け（何回呼んでもよい）：大きさの監視・予約した描画を止め、指の捕捉を外す。そのあとの描画の依頼は何もしない
+  destroy() {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.ro.disconnect();
+    if (this.raf) { cancelAnimationFrame(this.raf); this.raf = null; }
+    for (const id of this.ptrs.keys()) { try { if (this.canvas.hasPointerCapture?.(id)) this.canvas.releasePointerCapture(id); } catch (e) { /* 外れていてもよい */ } }
+    this.ptrs.clear(); this.pinch = null;
+  }
   resize() {
     const r = this.host.getBoundingClientRect();
     const W = Math.max(1, Math.round(r.width)), H = Math.max(1, Math.round(r.height));
@@ -151,6 +161,8 @@ export class Graph3D {
     this.lastDefs = defs;
     for (const k of this.paramNames()) if (!(k in this.params)) this.params[k] = 1;
     this.geom = null;
+    const shown = this.items.filter(it => !it.hidden && String(it.src || '').trim()).map(it => String(it.src).trim());
+    this.canvas.setAttribute('aria-label', shown.length ? `空間のグラフ：${shown.slice(0, 8).join('、')}${shown.length > 8 ? ` ほか${shown.length - 8}個` : ''}` : '空間のグラフ（式なし）');
     this.draw();
     return this.items;
   }
@@ -204,7 +216,7 @@ export class Graph3D {
   }
   pinchD() { const [a, b] = [...this.ptrs.values()]; return Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)); }
   requestDraw() {
-    if (this.raf) return;
+    if (this.raf || this.destroyed) return;
     this.raf = requestAnimationFrame(() => { this.raf = null; this.draw(); });
   }
 
@@ -424,6 +436,7 @@ export class Graph3D {
   css(name, fb) { return getComputedStyle(this.host).getPropertyValue(name).trim() || fb; }
 
   draw() {
+    if (this.destroyed) return;
     const { ctx, W, H } = this;
     if (W < 2) return;
     if (!this.geom) this.build();

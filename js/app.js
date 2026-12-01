@@ -28,7 +28,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.36.0';
+const VERSION = '0.37.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -364,6 +364,7 @@ let timer = null;
 function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 function route() {
   stopTimer();
+  flushGraphSave();
   if (!ready) { view.innerHTML = '<p class="muted" style="padding:40px 4px">問題データを読み込んでいます…</p>'; return; }
   let tab = (location.hash || '#today').slice(1);
   let arg = '';
@@ -2143,6 +2144,14 @@ const GSYNTAX = {
 // グラフの作業場（式の一覧・スライダー・例・書き方）。グラフ画面と、問題を解きながら開くシートで共用
 // 戻り値の destroy() で、グラフを片付ける（シートを閉じるとき）
 // figure：問題の図（{ m: モード, e: [式], s: 'auto'|'manual' }）を渡すと、その式で開く（保存はしない。モードの切り替えもなし）
+// グラフの式の保存：入力のたびに学習記録の全体を書かないよう、0.5秒まとめる。
+// 画面を移る・閉じる・隠れるときは、待たずにすぐ書く（打った式を失わない）
+let graphSaveTimer = null;
+function saveGraphSoon() { clearTimeout(graphSaveTimer); graphSaveTimer = setTimeout(flushGraphSave, 500); }
+function flushGraphSave() { if (graphSaveTimer) { clearTimeout(graphSaveTimer); graphSaveTimer = null; save(); } }
+window.addEventListener('pagehide', flushGraphSave);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushGraphSave(); });
+
 function graphWorkspace(root, { compact = false, figure = null } = {}) {
   migrateVectorGraphs();
   const mode = gmodeOf(figure ? figure.m : state.graphMode);
@@ -2172,7 +2181,7 @@ function graphWorkspace(root, { compact = false, figure = null } = {}) {
       <div class="panel syntax">${GSYNTAX[mode]}</div>
       ${compact ? '</details>' : ''}`;
   let g;
-  const destroy = () => { if (g) { g.destroy(); activeGraphs = activeGraphs.filter(x => x !== g); g = null; } };
+  const destroy = () => { clearTimeout(errTimer); flushGraphSave(); if (g) { g.destroy(); activeGraphs = activeGraphs.filter(x => x !== g); g = null; } };
   $$('.gmode button', root).forEach(b => b.addEventListener('click', () => {
     if (b.dataset.m === mode) return;
     state.graphMode = b.dataset.m; save(); destroy();
@@ -2181,29 +2190,39 @@ function graphWorkspace(root, { compact = false, figure = null } = {}) {
   g = mountGraph($('.gp', root), [], { three: is3, mode: is3 ? undefined : (mode === '2d' ? 'xy' : mode) });
   let list = exprs.map(e => ({ src: e.src, hidden: !!e.hidden }));
   const el = $('.expr-list', root);
-  const apply = () => {
-    const items = g.setExpressions(list.map((e, i) => ({ src: e.src, hidden: e.hidden, color: COLORS[i % COLORS.length] })));
-    if (key) { state[key] = list; save(); }
-    $$('.expr', el).forEach((row, i) => {
+  // 誤りの文は、打ち終わるまで（0.6秒）待ってから出す（打っている途中の式で毎回誤りを出さない）。直ったときはすぐ消す
+  let errTimer = null;
+  const showErrors = (items, now) => {
+    clearTimeout(errTimer);
+    const put = () => $$('.expr', el).forEach((row, i) => {
       const err = row.nextElementSibling;
       if (!err || !err.classList.contains('expr-err')) return;
-      const note = !items[i]?.error && g.noteOf ? g.noteOf(items[i]) : '';
-      err.textContent = items[i]?.error || note;
+      const note = !items[i]?.error && g && g.noteOf ? g.noteOf(items[i]) : '';
+      const msg = items[i]?.error || note;
+      if (!now && items[i]?.error && err.textContent !== msg) return;   // 新しい誤りは待ってから
+      err.textContent = msg;
       err.classList.toggle('note', !!note);
     });
+    put();
+    if (!now && items.some(it => it && it.error)) errTimer = setTimeout(() => { if (g) showErrors(items, true); }, 600);
+  };
+  const apply = (opts = {}) => {
+    const items = g.setExpressions(list.map((e, i) => ({ src: e.src, hidden: e.hidden, color: COLORS[i % COLORS.length] })));
+    if (key) { state[key] = list; saveGraphSoon(); }   // 保存は 0.5秒まとめる（1文字ごとに学習記録の全体を書かない）
+    showErrors(items, !opts.typing);
     renderSliders($('.gsl', root), g, apply);
   };
   const renderList = () => {
     el.innerHTML = list.map((e, i) => `
       <div class="expr" data-i="${i}">
-        <button class="dot ${e.hidden ? 'off' : ''}" style="border-color:${COLORS[i % COLORS.length]};background:${COLORS[i % COLORS.length]}" aria-label="表示切替"></button>
+        <button class="dot ${e.hidden ? 'off' : ''}" aria-pressed="${!e.hidden}" aria-label="式 ${i + 1} を表示"><span class="dot-i" style="border-color:${COLORS[i % COLORS.length]};background:${COLORS[i % COLORS.length]}"></span></button>
         <input value="${esc(e.src)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="式 ${i + 1}">
         <button class="del" aria-label="削除">×</button>
       </div><div class="expr-err"></div>`).join('');
     $$('.expr', el).forEach(row => {
       const i = +row.dataset.i;
-      $('input', row).addEventListener('input', (ev) => { list[i].src = ev.target.value; apply(); });
-      $('.dot', row).addEventListener('click', (ev) => { list[i].hidden = !list[i].hidden; ev.target.classList.toggle('off', list[i].hidden); apply(); });
+      $('input', row).addEventListener('input', (ev) => { list[i].src = ev.target.value; apply({ typing: true }); });
+      $('.dot', row).addEventListener('click', (ev) => { list[i].hidden = !list[i].hidden; ev.currentTarget.classList.toggle('off', list[i].hidden); ev.currentTarget.setAttribute('aria-pressed', String(!list[i].hidden)); apply(); });
       $('.del', row).addEventListener('click', () => { list.splice(i, 1); renderList(); apply(); });
     });
   };

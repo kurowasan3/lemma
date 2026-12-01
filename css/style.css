@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.36.0';
+  --lemma-version: '0.37.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -1121,8 +1121,21 @@ body.immersive #bird:not(.talk) { visibility: hidden; }
 #solbox .glossary { background: var(--surface-2); border: 1px solid var(--line); }
 #solbox .glossary b { color: var(--text-2); }
 /* 答え合わせのあとの押せる物を 44px 以上に：答えの図の拡大・縮小・戻す、想起の問いの中の解法名（文中のリンクは行の高さを変えずに押せる範囲だけ広げる） */
-.afig .graph-tools button { width: var(--tap); height: var(--tap); }
 .recall p a { padding: 15px 0; }
 .ans-callout details.orig > summary { padding: 12px 0; }
 /* 振り返りの記入欄の枠（文字以外の 3:1） */
 .review textarea.explain:not(:focus) { border-color: var(--line-strong); }
+
+/* ---------- v0.37.0 G0：グラフの押せる物を 44px 以上に（見た目の大きさは変えず、押せる範囲を広げる） */
+.graph-tools button { width: var(--tap); height: var(--tap); }
+.mode-switch.gmode button { min-height: var(--tap); }
+.expr { padding: 0 4px 0 0; gap: 4px; }
+.expr .dot { width: var(--tap); height: var(--tap); border: 0; border-radius: 0; background: transparent; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.expr .dot .dot-i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid; }
+.expr .dot.off .dot-i { background: transparent !important; }
+.expr input { min-height: var(--tap); }
+.expr .del { width: var(--tap); height: var(--tap); }
+.slider input[type=range] { height: var(--tap); }
+.slider input[type=number] { min-height: var(--tap); }
+.presets button { min-height: var(--tap); }
+

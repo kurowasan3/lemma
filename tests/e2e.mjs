@@ -538,9 +538,40 @@ try {
     await G.click('.gmode button[data-m="2d"]'); await G.waitForTimeout(300);
     await G.click('.gpre button[data-i="10"]'); await G.waitForTimeout(300);
     ok((await G.locator('.expr-err.note').allInnerTexts()).includes('= 4'), '平面のベクトル：内積 n·A の値を表示');
+    await G.waitForTimeout(600);   // 保存は 0.5秒まとめる（G0）
     const saved = await G.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).graphExprs.map(e => e.src));
     ok(saved.includes('n·(p-A)=0'), 'ベクトルの式も平面の式として保存される（同期の対象）');
     await G.click('.gmode button[data-m="2d"]'); await G.waitForTimeout(300);
+    // G0：式を打つたびには保存しない（0.5秒まとめる）・画面を離れるときは待たずに保存・離れたあとに描画の予約が走らない
+    await G.evaluate(() => {
+      window.__sv = 0; const o = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) { if (k === 'lemma.v2') window.__sv++; return o.call(this, k, v); };
+      window.__graphRafAfterLeave = 0; const r = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (cb) => { const fromGraph = /graph(3d)?\.js/.test(new Error().stack || ''); return r((t) => { if (fromGraph && !document.querySelector('.graph-canvas')) window.__graphRafAfterLeave++; cb(t); }); };
+    });
+    const ginp = G.locator('.expr input').first();
+    const gsrc0 = await ginp.inputValue();
+    await ginp.click(); await ginp.press('End');
+    const sv0 = await G.evaluate(() => __sv);
+    await ginp.pressSequentially('+0*1', { delay: 40 });
+    const sv1 = await G.evaluate(() => __sv);
+    ok(sv1 - sv0 === 0, `グラフ：1文字ごとには保存しない（4文字で ${sv1 - sv0} 回）`);
+    await G.waitForTimeout(800);
+    const sv2 = await G.evaluate(() => __sv);
+    ok(sv2 - sv1 === 1 && (await G.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).graphExprs[0].src)) === gsrc0 + '+0*1', `グラフ：打ち終えて 0.5秒で1回だけ保存（${sv2 - sv1} 回）`);
+    await G.evaluate(() => { const i = document.querySelector('.expr input'); i.value += '+0'; i.dispatchEvent(new Event('input', { bubbles: true })); location.hash = '#today'; });
+    await G.waitForTimeout(600);
+    ok((await G.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).graphExprs[0].src)) === gsrc0 + '+0*1+0', 'グラフ：0.5秒たつ前に画面を離れても、打った式は保存される');
+    ok((await G.evaluate(() => __graphRafAfterLeave)) === 0, 'グラフ：画面を離れたあとに、グラフの描画の予約が走らない');
+    await G.goto(U + '#graph'); await G.waitForTimeout(800);
+    const dot = G.locator('.expr .dot').first();
+    const pr0 = await dot.getAttribute('aria-pressed');
+    await dot.click(); await G.waitForTimeout(200);
+    const pr1 = await dot.getAttribute('aria-pressed');
+    await dot.click(); await G.waitForTimeout(200);
+    ok(pr0 === 'true' && pr1 === 'false' && (await dot.getAttribute('aria-pressed')) === 'true', `グラフ：式の表示ボタンの aria-pressed が切り替わる（${pr0}→${pr1}）`);
+    ok(/^グラフ：/.test(await G.locator('.gp canvas').first().getAttribute('aria-label') || '') && (await G.locator('.gp canvas').first().getAttribute('role')) === 'img', 'グラフ：canvas に role="img" と式の名前');
+    await ginp.fill(gsrc0); await G.waitForTimeout(700);
     // 問題を解きながら：シートを開いて閉じても、入力中の答え・経過時間はそのまま
     await G.goto(U + '#today'); await G.waitForTimeout(800);
     await G.evaluate("__lemma.open(['I-QF-109'])"); await G.waitForTimeout(1000);
