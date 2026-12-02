@@ -9,7 +9,7 @@
 
 入れるもの：index.html・privacy.html・terms.html・manifest.webmanifest・sw.js・css/・js/・vendor/・icons/・data/*.json・data/b/*.json
 足すもの　：_headers（セキュリティヘッダー。Cloudflare Pages・Netlify の書式）・robots.txt（検索・収集ツールに読ませない）
-確かめること：sw.js の FILES がすべて揃っている、data/index.json の全問の本文がちょうど1つずつある（塊のハッシュも一致・前の形のファイルが残っていない）、配信してはいけないものが無い。
+確かめること：sw.js の FILES がすべて揃っている、js/ の下の .js がすべて FILES にある、版（VERSION・FILE_VERSION・--lemma-version・sw.js）が揃っている、data/index.json の全問の本文がちょうど1つずつある（塊のハッシュも一致・前の形のファイルが残っていない）、配信してはいけないものが無い。
 """
 import json
 import re
@@ -93,6 +93,32 @@ def build(out):
     return check(out)
 
 
+def version_problems(out):
+    """版がすべて揃っているか：js/app.js の VERSION・各 .js の FILE_VERSION・css/style.css の --lemma-version・sw.js の VERSION（lemma-v…）。"""
+    out = Path(out)
+    bad = []
+    m = re.search(r"^const VERSION = '([^']+)';", (out / 'js' / 'app.js').read_text(encoding='utf-8'), re.M)
+    if not m:
+        return ['js/app.js に VERSION が無い']
+    v = m.group(1)
+    for p in sorted((out / 'js').rglob('*.js')):
+        rel = p.relative_to(out).as_posix()
+        if rel == 'js/app.js':
+            continue
+        f = re.search(r"export const FILE_VERSION = '([^']+)';", p.read_text(encoding='utf-8'))
+        if not f:
+            bad.append(f'{rel} に FILE_VERSION が無い')
+        elif f.group(1) != v:
+            bad.append(f'{rel} の FILE_VERSION {f.group(1)} が js/app.js の {v} と違う')
+    c = re.search(r"--lemma-version:\s*'([^']+)'", (out / 'css' / 'style.css').read_text(encoding='utf-8'))
+    if not c or c.group(1) != v:
+        bad.append(f'css/style.css の --lemma-version {c.group(1) if c else "（無い）"} が {v} と違う')
+    w = re.search(r"const VERSION = 'lemma-v([^']+)';", (out / 'sw.js').read_text(encoding='utf-8'))
+    if not w or w.group(1) != v:
+        bad.append(f'sw.js の VERSION {w.group(1) if w else "（無い）"} が {v} と違う')
+    return bad
+
+
 def check(out):
     out = Path(out)
     bad = []
@@ -101,6 +127,13 @@ def check(out):
     for f in files:
         if f != './' and not (out / f).exists():
             bad.append(f'sw.js の FILES にある {f} が dist に無い')
+    # js/ の下のすべての .js が FILES にあること（オフラインで、読み込んだときに無いファイルを作らない。S2a 工程4）
+    listed = set(files)
+    for p in sorted((out / 'js').rglob('*.js')):
+        rel = p.relative_to(out).as_posix()
+        if rel not in listed:
+            bad.append(f'{rel} が sw.js の FILES に無い')
+    bad += version_problems(out)
     # 一覧の全問の本文が dist にちょうど1つずつあり，塊のハッシュが一覧と合うこと（開発環境では動くのに dist に欠ける，を防ぐ）
     _, _, errs = BA.load_bodies_checked(out / 'data')
     bad += [f'dist/data：{x}' for x in errs]

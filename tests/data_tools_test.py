@@ -3,6 +3,7 @@
 壊したデータを作って，compare_data・check_answers・build_dist・validate_new・load_bodies_checked が
 「一部だけを見て成功」しないこと，塊の配置の違いを中身の変更と誤認しないことを確かめる。"""
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -188,6 +189,28 @@ ok(any('前の形の本文ファイルが残っている' in x for x in e), 'bui
 edit_body(DIST / 'data', 'III-DIF-374', 'q', lambda v: v + 'X', rehash=False)
 e = BD.check(DIST)['problems']
 ok(any('ハッシュ' in x for x in e), 'build_dist の検査：ハッシュの合わない塊を見つける')
+
+ok(BD.build(DIST)['problems'] == [], 'build_dist：作り直せば問題なし')
+# js/ の下の .js が sw.js の FILES に無い（S2a 工程4：動的に読み込むファイルを FILES に入れ忘れる）
+extra = DIST / 'js' / 'solid' / 'extra.js'
+extra.write_text("export const FILE_VERSION = '" + re.search(r"^const VERSION = '([^']+)'", (ROOT / 'js' / 'app.js').read_text(encoding='utf-8'), re.M).group(1) + "';\n", encoding='utf-8')
+e = BD.check(DIST)['problems']
+ok(e == ['js/solid/extra.js が sw.js の FILES に無い'], f'build_dist の検査：FILES に無い js/solid/extra.js を見つける（{e}）')
+extra.unlink()
+# 版が1つだけ違う
+gp = DIST / 'js' / 'solid' / 'geom.js'
+g0 = gp.read_text(encoding='utf-8')
+gp.write_text(re.sub(r"FILE_VERSION = '[^']+'", "FILE_VERSION = '0.0.1'", g0, count=1), encoding='utf-8')
+e = BD.check(DIST)['problems']
+ok(len(e) == 1 and 'js/solid/geom.js の FILE_VERSION 0.0.1' in e[0], f'build_dist の検査：版の違う js/solid/geom.js を見つける（{e}）')
+gp.write_text(g0, encoding='utf-8')
+cp = DIST / 'css' / 'style.css'
+c0 = cp.read_text(encoding='utf-8')
+cp.write_text(c0.replace("--lemma-version: '", "--lemma-version: '9", 1), encoding='utf-8')
+e = BD.check(DIST)['problems']
+ok(len(e) == 1 and 'css/style.css の --lemma-version' in e[0], f'build_dist の検査：--lemma-version の違いを見つける（{e}）')
+cp.write_text(c0, encoding='utf-8')
+ok(BD.check(DIST)['problems'] == [], 'build_dist の検査：元に戻せば問題なし（js・版）')
 
 # ---------- validate_new：data/ が欠けていれば既存との照合をせずに中止 ----------
 new_item = TMP / 'new.json'
