@@ -243,7 +243,7 @@ function mockCtx(w, h) {
   const st = { strokeStyle: '', fillStyle: '', lineWidth: 1, globalAlpha: 1, font: '', textAlign: '', textBaseline: '', lineCap: '', lineJoin: '' };
   const ctx = { canvas: { width: w, height: h }, calls };
   for (const k of Object.keys(st)) Object.defineProperty(ctx, k, { get: () => st[k], set: (v) => { st[k] = v; calls.push(['set', k, v]); } });
-  for (const m of ['save', 'restore', 'beginPath', 'closePath', 'moveTo', 'lineTo', 'stroke', 'fill', 'arc', 'fillText', 'clearRect', 'setTransform']) ctx[m] = (...a) => calls.push([m, ...a]);
+  for (const m of ['save', 'restore', 'beginPath', 'closePath', 'moveTo', 'lineTo', 'stroke', 'fill', 'arc', 'fillText', 'strokeText', 'clearRect', 'setTransform']) ctx[m] = (...a) => calls.push([m, ...a]);
   ctx.setLineDash = (d) => calls.push(['setLineDash', d.slice()]);
   return ctx;
 }

@@ -71,6 +71,7 @@ export const SCREENS = [
   { id: 'techs', name: '解法', go: async (p, U) => { await p.goto(U + '#techs'); await settle(p, 1400); } },
   { id: 'settings', name: '設定', go: async (p, U) => { await p.goto(U + '#settings'); await settle(p, 1200); } },
   { id: 'graph', name: 'グラフ', go: async (p, U) => { await p.goto(U + '#graph'); await settle(p, 1400); } },
+  { id: 'solid', name: '立体の切断', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await settle(p, 900); } },
   { id: 'drill', name: '計算', go: async (p, U) => { await p.goto(U + '#drill'); await settle(p, 1200); } },
 ];
 export { quit };

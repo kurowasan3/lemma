@@ -5,7 +5,7 @@
 //     proj：{ u, v（画面の横・縦の向き）, c:[x,y,z]（画面の中心に来る点）, scale（1 あたりの CSS px）, width, height（CSS px）, dpr }
 //     theme：{ text, text3, primary, primarySoft, bg, font }（CSS の変数の値。明るい・暗いの両方に従う）
 //   大きさが 0 の canvas には何もしない（隠れている間・配置の前）
-export const FILE_VERSION = '0.42.0';
+export const FILE_VERSION = '0.43.0';
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
@@ -74,8 +74,10 @@ export function drawScene(ctx, list, geo, proj, theme) {
       let dx = p[0] - mid[0], dy = p[1] - mid[1];
       const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
       ctx.font = `600 14px ${theme.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = theme.text;
-      ctx.fillText(geo.names[i] || String(i), p[0] + dx * 13, p[1] + dy * 13);
+      // 地の色の縁取り（断面の線と重なっても読めるように）
+      const t = geo.names[i] || String(i), x = p[0] + dx * 13, y = p[1] + dy * 13;
+      ctx.lineWidth = 4; ctx.strokeStyle = theme.bg; ctx.setLineDash([]); ctx.strokeText(t, x, y);
+      ctx.fillStyle = theme.text; ctx.fillText(t, x, y);
     }
     ctx.restore();
   }
