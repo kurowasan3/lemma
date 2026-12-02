@@ -6,6 +6,7 @@ import { chromium, webkit } from 'playwright';
 import { startServer } from './ui_screens.mjs';
 import * as G from '../js/solid/geom.js';
 import { CUBE } from '../js/solid/shapes.js';
+import * as SC from '../js/solid/scene.js';
 import { bitsOf } from './solid_oracle.mjs';
 
 const name = process.argv.includes('--browser') ? process.argv[process.argv.indexOf('--browser') + 1] : 'chromium';
@@ -32,14 +33,20 @@ for (const d of [0.01, 1 - 0.01, 0.01 * 3, 3 - 0.03]) for (const dd of [d, d * (
   cases.push({ plane, state: r.state, ids: r.ids.join(' '), sign: r.sign.join(), area: r.area === null ? null : bitsOf(r.area).toString() });
 }
 const tableBits = G.SIN_TABLE.map(x => bitsOf(x).toString());
+// 描く物の一覧（工程2）：視線と断面のいくつかの組の結果（計画 §9.3 の T-V4 の準備）
+const views = [[0, 1, 0], [-2, 3, -2], [0, 10, -5], [1, 10, -5], [-1, 0, 0], [3, -5, 7]].map(w => w.map(x => x / 16));
+const scenes = [];
+for (const plane of [{ kind: 'int', m: [1, 0, -1], d: 0 }, { kind: 'int', m: [1, 1, 1], d: 1.5 }, { kind: 'int', m: [1, 1, 1], d: 0 }, { kind: 'float', n: G.planeDir(60, 45).n, snap: 3 }]) for (const w of views) {
+  scenes.push({ plane, w, list: JSON.stringify(SC.buildDisplayList(cube, G.section(cube, plane), w)) });
+}
 
 try {
   const ctx = await browser.newContext({ serviceWorkers: 'block' });
   const page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push(String(e)));
   await page.goto(srv.url + 'privacy.html');
-  const res = await page.evaluate(async ({ cases, tableBits }) => {
-    const G = await import('/js/solid/geom.js'), O = await import('/tests/solid_oracle.mjs'), S = await import('/js/solid/shapes.js');
+  const res = await page.evaluate(async ({ cases, tableBits, scenes }) => {
+    const G = await import('/js/solid/geom.js'), O = await import('/tests/solid_oracle.mjs'), S = await import('/js/solid/shapes.js'), SC = await import('/js/solid/scene.js');
     const out = { ua: navigator.userAgent };
     // 表のビット
     out.tableSame = G.SIN_TABLE.every((x, k) => O.bitsOf(x).toString() === tableBits[k]);
@@ -70,12 +77,15 @@ try {
     out.diff = diff.slice(0, 5); out.diffN = diff.length; out.cases = cases.length;
     // 段2を通った頂点の数（φ=45° などで本当に段2を通っていること）
     out.stage2 = cases.filter(c => c.stage && c.stage.includes('2')).length;
+    out.sceneDiff = scenes.filter(x => JSON.stringify(SC.buildDisplayList(cube, G.section(cube, x.plane), x.w)) !== x.list).length;
+    out.scenes = scenes.length;
     return out;
-  }, { cases, tableBits });
+  }, { cases, tableBits, scenes });
   console.log(`  ${name}：${res.ua}`);
   ok(res.tableSame, `${name}：三角関数の表のビットが Node と同じ`);
   ok(res.eft.bad === 0, `${name}：TwoProduct・TwoSum・展開 ${res.eft.n} 件がすべて BigInt と一致`);
   ok(res.diffN === 0 && res.stage2 > 0, `${name}：境目の ${res.cases} 例（段2を通る例 ${res.stage2}）の種類・識別子・符号・段・面積のビットが Node と同じ ${JSON.stringify(res.diff)}`);
+  ok(res.sceneDiff === 0, `${name}：描く物の一覧（${res.scenes} 組の断面と視線）が Node と同じ`);
   ok(errs.length === 0, `${name}：ページのエラーなし ${errs}`);
   await ctx.close();
 }
