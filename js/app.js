@@ -30,7 +30,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.41.0';
+const VERSION = '0.42.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -378,7 +378,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab === 'solid' ? 'graph' : tab)));
   document.body.dataset.tab = tab;
   if (tab !== 'search') search = null;
   clearGraphs();
@@ -386,6 +386,7 @@ function route() {
   window.scrollTo(0, 0);
   $('#bird')?.classList.remove('talk'); // 画面を移ったら吹き出しは閉じる
   if (tab === 'graph') return renderGraphPage();
+  if (tab === 'solid') return renderSolidPage();
   if (tab === 'map') return renderMap();
   if (tab === 'settings') return renderSettings();
   if (tab === 'practice') return renderPractice(arg);
@@ -2327,9 +2328,7 @@ function graphWorkspace(root, { compact = false, figure = null } = {}) {
   const modeName = (GMODES.find(([m]) => m === mode) || [, ''])[1];
   root.innerHTML = `
       ${figure ? `<p class="muted fig-note">${figure.s === 'manual' ? '' : '問題文から自動で取り出した式です。'}${modeName}のグラフ。文字はスライダーで動かせます。式を足したり直したりしても、ここでの変更は保存されません。</p>`
-        : `<div class="segment mode-switch gmode">
-        ${GMODES.map(([m, label]) => `<button data-m="${m}" class="${m === mode ? 'on' : ''}">${label}</button>`).join('')}
-      </div>`}
+        : gmodeSwitch(mode, !compact)}
       <div class="gp"></div>
       <div class="expr-list"></div>
       <div class="btn-row" style="margin-top:10px">
@@ -2346,7 +2345,8 @@ function graphWorkspace(root, { compact = false, figure = null } = {}) {
       ${compact ? '</details>' : ''}`;
   let g;
   const destroy = () => { clearTimeout(errTimer); flushGraphSave(); if (g) { g.destroy(); activeGraphs = activeGraphs.filter(x => x !== g); g = null; } };
-  $$('.gmode button', root).forEach(b => b.addEventListener('click', () => {
+  $('.gmode button[data-solid]', root)?.addEventListener('click', () => { location.hash = '#solid'; });
+  $$('.gmode button[data-m]', root).forEach(b => b.addEventListener('click', () => {
     if (b.dataset.m === mode) return;
     state.graphMode = b.dataset.m; save(); destroy();
     api.inner = graphWorkspace(root, { compact });
@@ -2434,6 +2434,40 @@ function migrateVectorGraphs() {
 function renderGraphPage() {
   view.innerHTML = '<div class="graph-page fade-in" id="gwrap"></div>';
   graphWorkspace($('#gwrap'));
+}
+// グラフの種類の切り替え。グラフの画面では4つ目に「立体の切断」（#solid へ移るだけで、state.graphMode には入れない）
+function gmodeSwitch(mode, withSolid) {
+  return `<div class="segment mode-switch gmode${withSolid ? ' gmode4' : ''}">
+        ${GMODES.map(([m, label]) => `<button data-m="${m}" class="${m === mode ? 'on' : ''}">${label}</button>`).join('')}
+        ${withSolid ? `<button data-solid class="${mode === 'solid' ? 'on' : ''}">立体の切断</button>` : ''}
+      </div>`;
+}
+
+// ---------- 立体の切断（S2a）。js/solid/ は開いたときに読み込む。何も保存しない
+let solidReq = 0;
+function renderSolidPage() {
+  const req = ++solidReq;
+  view.innerHTML = `<div class="graph-page solid-page fade-in">${gmodeSwitch('solid', true)}<div class="solid-host"><p class="muted">立体の切断を読み込んでいます…</p></div></div>`;
+  // 平面・空間・複素数平面へ戻る（そのときだけ、選んだ種類を保存する。今と同じなら書かない）
+  $$('.solid-page .gmode button[data-m]').forEach(b => b.addEventListener('click', () => {
+    if (state.graphMode !== b.dataset.m) { state.graphMode = b.dataset.m; save(); }
+    location.hash = '#graph';
+  }));
+  import('./solid/view.js').then((M) => {
+    // 読み込みのあいだに別の画面へ移った・もう一度開き直した → 何も作らない
+    if (location.hash !== '#solid' || req !== solidReq) return;
+    const stale = Object.entries(M.FILE_VERSIONS || { 'js/solid/view.js': M.FILE_VERSION }).filter(([, v]) => v !== VERSION).map(([k]) => k);
+    if (stale.length) showBanner(`<b>古いファイルが混ざっています（v${VERSION}）</b>${esc(stale.join('・'))} が更新されていません。ページを再読み込みしてください。`);
+    const host = $('.solid-page .solid-host');
+    if (!host) return;
+    const v = M.mountSolid(host);
+    activeGraphs.push(v);
+  }).catch((e) => {
+    if (location.hash !== '#solid' || req !== solidReq) return;
+    console.error({ code: 'E_SOLID_LOAD', info: String(e) });
+    const host = $('.solid-page .solid-host');
+    if (host) host.innerHTML = '<p class="solid-err" role="alert">立体の切断を読み込めませんでした。通信を確かめて、ページを再読み込みしてください。</p>';
+  });
 }
 
 // ---------- 問題を解きながらグラフを開く（下から出るシート。問題の画面はそのまま残る）

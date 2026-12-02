@@ -41,6 +41,8 @@ jobs:
       # 立体の切断（S2a）：誤差の無い変換（TwoProduct・TwoSum）が WebKit でも厳密で、表のビット・符号の境目の結果が Node と同じか（S3 の実際の振る舞い）
       - name: 立体の切断の計算（WebKit）
         run: node tests/e2e_solid_eft.mjs --browser webkit
+      - name: 立体の切断の画面（WebKit）
+        run: node tests/e2e_solid_view.mjs --browser webkit
       - name: 配信用 dist/ を作る
         run: python3 tools/build_dist.py dist
       - uses: actions/upload-artifact@v4

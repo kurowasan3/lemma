@@ -6,8 +6,8 @@
 // 面の向き（§9.3）：前面 n_f·w < 0、背面 > 0、真横 = 0（geom.js の dotSign で厳密に）
 // 辺の線の種類（隣り合う2面の組）：前面を含む → 実線、背面と背面・背面と真横 → 破線、真横と真横 → 描かない（承認 A5、style 'none'）
 // 種類 B の輪郭（元の辺と一致）は、元の辺の規則で層4か7に入れ、同じ辺を層2・6には入れない（二重に描かない。§9.2）
-import { dotSign } from './geom.js';
-export const FILE_VERSION = '0.41.0';
+import { dotSign, DOMAIN } from './geom.js';
+export const FILE_VERSION = '0.42.0';
 
 export const LAYER = Object.freeze({ HIDDEN_EDGE: 2, FILL: 3, DASHED: 4, VISIBLE_EDGE: 6, SOLID: 7, LABEL: 8 });
 
@@ -95,4 +95,36 @@ export function checkInvariants(solid, sec, res) {
   if (!want || fills !== want[0] || outs !== want[1] || marks !== want[2]) bad.push(`${st}：塗り ${fills}・輪郭 ${outs}・点の印 ${marks}`);
   if (L.filter(x => x.kind === 'label').length !== solid.V.length) bad.push('頂点の名前の数');
   return bad;
+}
+
+// ---------------------------------------------------------------------------
+// 視点（承認 A4）：角度は 2⁻²⁰ ラジアン刻み、仰ぎ角（pitch）は ±89°。
+//   yaw：鉛直の軸まわり、pitch：正で上から見下ろす。平行投影：画面の x = p·u、y = p·v（上向き）、w は画面の奥向き（u・v・w は正規直交）
+//   w の成分のうち |w_c| < 2⁻²⁴ は 0 にする（dotSign の定義域：0 または 2⁻²⁴ 以上）。
+//   〔制約〕刻みの角度は π/2 の倍数にちょうどは来ないので、cos の値は 0 にならず 2⁻²⁴ より小さくなることがある。その成分は 0 として扱う（真横の面）
+export const ANGLE_STEP = 2 ** -20;
+export const quantize = (a) => Math.round(a / ANGLE_STEP) * ANGLE_STEP;
+export const PITCH_MAX = quantize(89 * Math.PI / 180);
+const TWO_PI_Q = quantize(2 * Math.PI);
+// yaw を [−π, π) 付近に戻す（刻みの整数のまま引くので、刻みの格子から外れない）
+export function wrapYaw(y) {
+  let q = quantize(y);
+  while (q >= Math.PI) q -= TWO_PI_Q;
+  while (q < -Math.PI) q += TWO_PI_Q;
+  return q;
+}
+export function viewBasis(yaw, pitch) {
+  const y = wrapYaw(yaw), p = Math.max(-PITCH_MAX, Math.min(PITCH_MAX, quantize(pitch)));
+  const sy = Math.sin(y), cy = Math.cos(y), sp = Math.sin(p), cp = Math.cos(p);
+  const raw = [-sy * cp, cy * cp, -sp];
+  const w = raw.map(x => (Math.abs(x) < DOMAIN.WMIN ? 0 : x));
+  return { yaw: y, pitch: p, u: [cy, sy, 0], v: [-sy * sp, cy * sp, cp], w, raw };
+}
+// 向き n（長さは問わない）の平面を正面から見る視点：w = −n/|n|（n の側から見る）。pitch は ±89° に収める
+export function faceOnView(n) {
+  const L = Math.hypot(n[0], n[1], n[2]);
+  const x = n[0] / L, y = n[1] / L, z = n[2] / L;
+  const pitch = Math.asin(Math.max(-1, Math.min(1, z)));
+  const yaw = Math.abs(x) < 1e-12 && Math.abs(y) < 1e-12 ? 0 : Math.atan2(x, -y);
+  return { yaw: wrapYaw(yaw), pitch: Math.max(-PITCH_MAX, Math.min(PITCH_MAX, quantize(pitch))) };
 }
