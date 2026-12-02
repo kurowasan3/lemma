@@ -7,9 +7,9 @@
 // 辺の線の種類（隣り合う2面の組）：前面を含む → 実線、背面と背面・背面と真横 → 破線、真横と真横 → 描かない（承認 A5、style 'none'）
 // 種類 B の輪郭（元の辺と一致）は、元の辺の規則で層4か7に入れ、同じ辺を層2・6には入れない（二重に描かない。§9.2）
 import { dotSign, DOMAIN } from './geom.js';
-export const FILE_VERSION = '0.43.0';
+export const FILE_VERSION = '0.44.0';
 
-export const LAYER = Object.freeze({ HIDDEN_EDGE: 2, FILL: 3, DASHED: 4, VISIBLE_EDGE: 6, SOLID: 7, LABEL: 8 });
+export const LAYER = Object.freeze({ AXIS: 1, HIDDEN_EDGE: 2, FILL: 3, DASHED: 4, VISIBLE_EDGE: 6, SOLID: 7, LABEL: 8 });
 
 // 面の向き：'front' | 'back' | 'side'。視線が定義域の外なら null（dotSign が console.error を出す）
 export function faceSides(solid, w) {
@@ -28,7 +28,28 @@ export function edgeStyle(a, b) {
   return 'dashed';
 }
 
-export function buildDisplayList(solid, sec, w) {
+// 座標軸（補助の線。座標平面の拡張）：層1 に、立体の外の部分だけ。隠れた線の判定はしない（承認済み）。
+//   軸 c の直線 t·e_c と立体（凸）の共通部分 [t0, t1] は、各面の N·x ≤ h（N は外向きの整数の法線、h = N·頂点）から N_c·t ≤ h で決まる。
+//   その外側 [tmin, t0]・[t1, tmax] を描く（立方体では軸の中の部分が辺 AB・AD・AE と重なるので、二重に描かない）
+export function axisSpans(solid) {
+  const V = solid.V, ext = Math.max(...[0, 1, 2].map(c => Math.max(...V.map(p => p[c])) - Math.min(...V.map(p => p[c])))) || 1;
+  return [0, 1, 2].map(c => {
+    let t0 = -Infinity, t1 = Infinity;
+    solid.F.forEach((f, fi) => {
+      const N = solid.normals[fi], h = dot3(N, V[f[0]]), a = N[c];
+      if (a > 0) t1 = Math.min(t1, h / a);
+      else if (a < 0) t0 = Math.max(t0, h / a);
+      else if (h < 0) { t0 = Infinity; t1 = -Infinity; }   // 0 ≤ h が成り立たない：軸は立体を通らない
+    });
+    const vmax = Math.max(0, ...V.map(p => p[c])), vmin = Math.min(0, ...V.map(p => p[c]));
+    const tmin = Math.min(vmin, t0 > t1 ? 0 : t0) - 0.35 * ext, tmax = Math.max(vmax, t0 > t1 ? 0 : t1) + 0.45 * ext;
+    const spans = t0 > t1 ? [[tmin, tmax]] : [[tmin, t0], [t1, tmax]].filter(([a, b]) => b > a);
+    return { axis: c, spans, tip: tmax };
+  });
+}
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+export function buildDisplayList(solid, sec, w, opts = {}) {
   const faces = faceSides(solid, w);
   if (!faces) return { ok: false, code: 'E_VIEW_DOMAIN' };
   const list = [], usedEdges = new Set();
@@ -61,8 +82,12 @@ export function buildDisplayList(solid, sec, w) {
     list.push({ layer: style === 'solid' ? LAYER.VISIBLE_EDGE : LAYER.HIDDEN_EDGE, kind: 'edge', key: k, style });
   }
   for (let i = 0; i < solid.V.length; i++) list.push({ layer: LAYER.LABEL, kind: 'label', key: `v:${i}`, style: 'text' });
+  if (opts.axes) {
+    for (const a of axisSpans(solid)) list.push({ layer: LAYER.AXIS, kind: 'axis', key: 'xyz'[a.axis], axis: a.axis, spans: a.spans.map(x => x.slice()), tip: a.tip, style: 'aux' });
+    list.push({ layer: LAYER.LABEL, kind: 'origin', key: 'O', style: 'text' });
+  }
   // 層の順（同じ層の中は種類・鍵の順で決まった並びに）
-  const kindOrder = { fill: 0, edge: 1, outline: 2, marker: 3, label: 4 };
+  const kindOrder = { axis: 0, fill: 0, edge: 1, outline: 2, marker: 3, label: 4, origin: 5 };
   list.sort((x, y) => x.layer - y.layer || kindOrder[x.kind] - kindOrder[y.kind] || (x.key < y.key ? -1 : x.key > y.key ? 1 : 0));
   return { ok: true, list, faces };
 }
@@ -94,6 +119,16 @@ export function checkInvariants(solid, sec, res) {
   const want = { polygon: [1, sec.vertexCount, 0], face: [1, sec.vertexCount, 0], segment: [0, 1, 0], point: [0, 0, 1], empty: [0, 0, 0], undetermined: [0, 0, 0] }[st];
   if (!want || fills !== want[0] || outs !== want[1] || marks !== want[2]) bad.push(`${st}：塗り ${fills}・輪郭 ${outs}・点の印 ${marks}`);
   if (L.filter(x => x.kind === 'label').length !== solid.V.length) bad.push('頂点の名前の数');
+  // 座標軸：0 本か 3 本、層1 だけ、原点の名前は軸があるときだけ1つ。描く区間は立体の外（区間の中ほどの点が、ある面の外側にある）
+  const ax = L.filter(x => x.kind === 'axis'), og = L.filter(x => x.kind === 'origin').length;
+  if (!(ax.length === 0 || ax.length === 3) || og !== (ax.length ? 1 : 0)) bad.push(`座標軸 ${ax.length} 本・原点 ${og}`);
+  for (const a of ax) {
+    if (a.layer !== LAYER.AXIS) bad.push(`座標軸の層：${a.key}`);
+    for (const [t0, t1] of a.spans) {
+      const p = [0, 0, 0]; p[a.axis] = (t0 + t1) / 2;
+      if (!solid.F.some((f, fi) => dot3(solid.normals[fi], p) > dot3(solid.normals[fi], solid.V[f[0]]))) bad.push(`座標軸 ${a.key} の区間 [${t0}, ${t1}] が立体の中`);
+    }
+  }
   return bad;
 }
 

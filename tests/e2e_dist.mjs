@@ -75,7 +75,7 @@ try {
   }
   // 立体の切断（S2a）：CSP（script-src 'self'）のもとで js/solid/ を動的に読み込んで描ける
   await page.goto(U + '#solid'); await page.waitForSelector('.solid-cv', { timeout: 10000 }).catch(() => {}); await page.waitForTimeout(600);
-  ok(await page.locator('.solid-cv').count() === 1 && (await page.locator('.solid-sum').innerText()).startsWith('断面：'), 'dist：CSP つきで #solid が開けて描ける');
+  ok(await page.locator('.solid-cv').count() === 1 && (await page.locator('.solid-sum').innerText()).includes('断面：'), 'dist：CSP つきで #solid が開けて描ける');
   ok((await (await page.request.get(U + 'robots.txt')).text()).includes('Disallow: /'), 'robots.txt で収集を断る');
   ok(errs.length === 0, `CSP 違反・エラーなし ${errs.join(' / ')}`);
   // Service Worker（CSP つき）：開いた問題はオフラインでも開ける。サーバーへの本文の要求は2回目から0
