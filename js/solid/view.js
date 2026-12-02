@@ -8,12 +8,29 @@ import * as G from './geom.js';
 import * as SC from './scene.js';
 import * as R from './render.js';
 import * as SH from './shapes.js';
-export const FILE_VERSION = '0.45.0';
+export const FILE_VERSION = '0.46.0';
 // app.js の版の確認用（読み込んだ立体のファイルすべて）
 export const FILE_VERSIONS = { 'js/solid/view.js': FILE_VERSION, 'js/solid/geom.js': G.FILE_VERSION, 'js/solid/scene.js': SC.FILE_VERSION, 'js/solid/render.js': R.FILE_VERSION, 'js/solid/shapes.js': SH.FILE_VERSION };
 
 export const DEFAULT_VIEW = Object.freeze({ yaw: SC.quantize(30 * Math.PI / 180), pitch: SC.quantize(25 * Math.PI / 180), zoom: 1 });
+// 平面の初めの状態：z = 一定で、立体の高さの真ん中（立方体 0.5・直方体 2・三角柱 1）
 export const DEFAULT_PLANE = Object.freeze({ theta: 0, phi: 0, d: 0.5, snap: null });
+export function defaultPlane(solid) {
+  const z = solid.V.map(p => p[2]);
+  return { theta: 0, phi: 0, d: (Math.min(...z) + Math.max(...z)) / 2, snap: null };
+}
+// 座標の向きの説明：原点にある頂点と、そこから各軸の正の向きに辺で結ばれた頂点（無ければ null）
+export function axesText(solid) {
+  const o = solid.V.findIndex(v => v[0] === 0 && v[1] === 0 && v[2] === 0);
+  if (o < 0) return '';
+  const nb = solid.edges.filter(e => e.a === o || e.b === o).map(e => (e.a === o ? e.b : e.a));
+  const parts = [0, 1, 2].map(c => {
+    const j = nb.find(i => solid.V[i][c] > 0 && solid.V[i].every((x, cc) => cc === c || x === 0));
+    return j === undefined ? null : `${solid.names[o]}${solid.names[j]} が ${'xyz'[c]} 軸`;
+  });
+  if (parts.some(x => !x)) return '';
+  return `座標は頂点 ${solid.names[o]} が原点 O で、${parts.join('、')}の向きです。`;
+}
 const SNAP = 0.005, NEAR = 0.01;   // 頂点への吸い付き（位置の幅の 0.5%）・「頂点の近く」と書く範囲（1%）
 const ZMIN = 0.3, ZMAX = 5;
 
@@ -38,10 +55,16 @@ export function planeOf(fr, ps) {
   const base = fr.dir.kind === 'int' ? { kind: 'int', m: fr.dir.m.slice() } : { kind: 'float', n: fr.dir.n.slice() };
   return ps.snap !== null ? { ...base, snap: ps.snap } : { ...base, d: ps.d };
 }
-// 位置の d を決めたときの吸い付き
+// 位置の d を決めたときの吸い付き（傾いた平面：幅の 0.5% 以内）
 export function withSnap(fr, d) {
   const nv = nearestVertex(fr, d);
   return nv.rel <= SNAP ? { d: fr.h[nv.k], snap: nv.k } : { d, snap: null };
+}
+// 座標平面での吸い付き：頂点の座標との差が 0.005（0.01 刻みの半分）以内。頂点の座標は整数なので、刻みの点では頂点とちょうど同じ値だけが吸い付く
+export const COORD_SNAP = 0.005;
+export function withSnapCoord(fr, d) {
+  const nv = nearestVertex(fr, d);
+  return nv.k >= 0 && Math.abs(fr.h[nv.k] - d) <= COORD_SNAP ? { d: fr.h[nv.k], snap: nv.k } : { d, snap: null };
 }
 // 表裏の反転：θ → 180−θ、φ → φ+180、d → −d（法線がちょうど −1 倍になる。表の対称性による）
 export function flipPlane(ps) {
@@ -67,13 +90,13 @@ export function coordRange(fr, ax) {
 export function coordPlane(fr, ax, k) {
   const { kmin, kmax } = coordRange(fr, ax);
   k = Math.max(kmin, Math.min(kmax, Math.round(k)));
-  return withSnap(fr, ax.sign * (k / 100));
+  return withSnapCoord(fr, ax.sign * (k / 100));
 }
 // 打ち込んだ座標 c（範囲の外は端に収める。0.01 刻みには丸めない）
 export function coordPlaneTyped(fr, ax, c) {
   const { kmin, kmax } = coordRange(fr, ax);
   c = Math.max(kmin / 100, Math.min(kmax / 100, c));
-  return withSnap(fr, ax.sign * c);
+  return withSnapCoord(fr, ax.sign * c);
 }
 // 数の表示：小数4桁まで。表示した値が中身（float）と違う（丸めた）ときだけ「≈」
 //   k/100 は「k/100 に最も近い float」なので、4桁の文字列を読み戻すと同じ float になり、≈ は付かない
@@ -143,7 +166,9 @@ export function createSolidView(root, deps = {}) {
   const RO = deps.ResizeObserver === undefined ? globalThis.ResizeObserver : deps.ResizeObserver;
   const now = deps.now || (() => performance.now());
   const mm = deps.matchMedia === undefined ? globalThis.matchMedia : deps.matchMedia;
-  const solid = G.loadSolid(shapes[0]);
+  // 検査に合格した立体だけを出す（不合格の立体は loadSolid が構造のある console.error を出す）
+  const solids = shapes.map(sh => G.loadSolid(sh)).filter(Boolean);
+  let solid = solids[0] || null;
   let destroyed = false;
   const offs = [];
   const listen = (t, type, fn, opt) => { t.addEventListener(type, fn, opt); offs.push(() => t.removeEventListener(type, fn, opt)); };
@@ -153,6 +178,7 @@ export function createSolidView(root, deps = {}) {
   }
   root.innerHTML = `
     <h2 class="solid-title">${esc(solid.name)}の切断</h2>
+    ${solids.length > 1 ? `<div class="segment solid-shape" role="group" aria-label="立体">${solids.map((x, i) => `<button type="button" data-shape="${esc(x.id)}" aria-pressed="${i === 0}" class="${i === 0 ? 'on' : ''}">${esc(x.name)}</button>`).join('')}</div>` : ''}
     <div class="solid-wrap"><canvas class="solid-cv" role="img" aria-label=""></canvas></div>
     <p class="solid-sum" aria-live="polite"></p>
     <div class="btn-row solid-vbtn">
@@ -175,17 +201,24 @@ export function createSolidView(root, deps = {}) {
       <button type="button" class="btn" data-p="flip">表裏を反転</button>
       <button type="button" class="btn" data-p="reset">平面を戻す</button>
     </div>
-    <p class="muted solid-help">1本指（マウス）で回転、2本指・ホイールで拡大縮小、2回たたくと視点を戻します。傾きは真上（0度）からの角度、向きは水平な面での方角です。座標は頂点 A が原点 O で、AB が x 軸、AD が y 軸、AE が z 軸の向きです。</p>`;
+    <p class="muted solid-help">1本指（マウス）で回転、2本指・ホイールで拡大縮小、2回たたくと視点を戻します。傾きは真上（0度）からの角度、向きは水平な面での方角です。<span class="solid-axes-text"></span></p>`;
   const $ = (s) => root.querySelector(s);
   const cv = $('.solid-cv'), wrap = $('.solid-wrap'), sumEl = $('.solid-sum');
   const ctx = cv.getContext('2d');
   const row = (k) => root.querySelector(`.solid-row[data-k="${k}"]`);
-  const center = [0, 1, 2].map(c => solid.V.reduce((s, p) => s + p[c], 0) / solid.V.length);
-  const radius = Math.max(...solid.V.map(p => Math.hypot(p[0] - center[0], p[1] - center[1], p[2] - center[2])));
+  let center = null, radius = 1;
+  const measure = () => {
+    center = [0, 1, 2].map(c => solid.V.reduce((s, p) => s + p[c], 0) / solid.V.length);
+    radius = Math.max(...solid.V.map(p => Math.hypot(p[0] - center[0], p[1] - center[1], p[2] - center[2])));
+    $('.solid-title').textContent = `${solid.name}の切断`;
+    $('.solid-axes-text').textContent = axesText(solid);
+    for (const b of root.querySelectorAll('.solid-shape button')) { const on = b.dataset.shape === solid.id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
+  };
+  measure();
 
   let view = { ...DEFAULT_VIEW };
   let showAxes = false;
-  let ps = { ...DEFAULT_PLANE };
+  let ps = defaultPlane(solid);
   let size = { w: 0, h: 0, dpr: 1 };
   let frame = 0;
   let last = null;   // 最後に描いた結果（テスト用）
@@ -313,10 +346,20 @@ export function createSolidView(root, deps = {}) {
     listen(btn, 'click', (e) => { if (e.detail === 0) fn(); });
     timers.add({ stop });
   }
+  // 立体の切り替え：平面はその立体の初めの状態、視点の角度はそのまま・大きさは「全体を表示」。保存しない
+  const setShape = (id) => {
+    const next = solids.find(x => x.id === id);
+    if (!next || next === solid) return;
+    solid = next; measure();
+    ps = defaultPlane(solid);
+    view = { ...view, zoom: 1 };
+    update();
+  };
+  if (root.querySelector('.solid-shape')) listen($('.solid-shape'), 'click', (e) => { const b = e.target.closest('button[data-shape]'); if (b) setShape(b.dataset.shape); });
   listen($('.solid-coord'), 'click', (e) => { const b = e.target.closest('button[data-ax]'); if (b) setPreset(b.dataset.ax); });
   listen($('.solid-pbtn'), 'click', (e) => {
     const b = e.target.closest('button[data-p]'); if (!b) return;
-    ps = b.dataset.p === 'flip' ? flipPlane(ps) : { ...DEFAULT_PLANE };
+    ps = b.dataset.p === 'flip' ? flipPlane(ps) : defaultPlane(solid);
     update();
   });
 
@@ -393,7 +436,8 @@ export function createSolidView(root, deps = {}) {
     },
     get destroyed() { return destroyed; },
     // テスト・確かめ用
-    get state() { return { view: { ...view }, plane: { ...ps }, axes: showAxes }; },
+    get state() { return { view: { ...view }, plane: { ...ps }, axes: showAxes, shape: solid.id }; },
+    setShape,
     get last() { return last; },
     get listeners() { return offs.length; },
     setPlane(p) { ps = { ...ps, ...p }; update(); },

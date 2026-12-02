@@ -310,6 +310,28 @@ const TH = { text: '#23344a', text3: '#5d6e83', primary: '#1c6eca', primarySoft:
   ok(lt.calls.filter(c => c[0] === 'fillText' && c[1] === 'z').length === 1, '軸が視線と平行でも名前は描く（矢印は描かない）');
 }
 
+// ---------- S2b：直方体・三角柱の初めの平面・座標の向きの説明・座標平面の吸い付き（0.005）
+{
+  const { CUBOID, PRISM } = await import('../js/solid/shapes.js');
+  const cuboid = G.loadSolid(CUBOID), prism = G.loadSolid(PRISM);
+  ok(JSON.stringify([cube, cuboid, prism].map(x => V.defaultPlane(x).d)) === '[0.5,2,1]', '初めの平面：立方体 z = 0.5・直方体 z = 2・三角柱 z = 1');
+  ok(V.axesText(prism) === '座標は頂点 A が原点 O で、AB が x 軸、AC が y 軸、AD が z 軸の向きです。' && V.axesText(cuboid).includes('AD が y 軸'), '座標の向きの説明は立体の辺から作る');
+  let bad = 0;
+  for (const [x, th, ph, kmin, kmax, top] of [[cuboid, 0, 0, -20, 420, 4], [cuboid, 90, 0, -10, 210, 2], [cuboid, 90, 90, -15, 315, 3], [cuboid, 180, 0, -20, 420, 4], [prism, 0, 0, -10, 210, 2], [prism, 90, 0, -10, 210, 2]]) {
+    const fr = V.planeFrame(x, th, ph), ax = V.axisOf(fr), r = V.coordRange(fr, ax);
+    if (r.kmin !== kmin || r.kmax !== kmax) { bad++; if (VERBOSE) console.log(r); }
+    const c = (k) => V.coordPlane(fr, ax, k), t = (v) => V.coordPlaneTyped(fr, ax, v);
+    // 刻みの点：頂点の座標とちょうど同じ値だけ吸い付く（0.01・top−0.01 は吸い付かない。幅の 0.5% が 0.01 を超えても）
+    if (c(1).snap !== null || c(top * 100 - 1).snap !== null || c(0).snap === null || c(top * 100).snap === null) bad++;
+    for (let k = kmin; k <= kmax; k++) { const p = c(k); if ((p.snap !== null) !== (k === 0 || k === top * 100)) bad++; }
+    if (t(0.004).snap === null || t(0.006).snap !== null || t(top - 0.004).snap === null || t(top - 0.006).snap !== null) bad++;
+  }
+  ok(bad === 0, `座標平面の吸い付きは頂点の座標との差 0.005 以内（直方体・三角柱の 6 方向、範囲の中の刻みの点をすべて。違い ${bad}）`);
+  // 傾いた平面は今までどおり幅の 0.5%
+  const fr = V.planeFrame(cuboid, 54, 45), sn = V.withSnap(fr, fr.h[6] - 0.004 * fr.W);
+  ok(sn.snap === 6 && V.withSnap(fr, fr.h[6] - 0.006 * fr.W).snap === null, '傾いた平面の吸い付きは幅の 0.5%（直方体）');
+}
+
 console.error = realErr;
 console.log(`solid_view: ${pass} OK, ${fail} FAIL（${((Date.now() - T0) / 1000).toFixed(1)}秒）`);
 process.exit(fail ? 1 : 0);
