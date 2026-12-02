@@ -326,7 +326,11 @@ try {
       ok(panel.includes('浮かばなかったが完答') && panel.includes('違う文脈：') && !/転用できた|応用力が身について/.test(panel), `解法カードに想起の内訳と転用の段階（${recallTech}）`);
     }
     await page.goto(U + '#map'); await page.waitForTimeout(1500);
-    ok((await page.locator('#view').innerText()).includes('解法の習熟') && await page.locator('.st-counts').count() === 1, '定着度に解法の習熟（状態ごとの数）');
+    {
+      const n = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).log.length);
+      if (n < 10) ok(await page.locator('.st-counts').count() === 0 && await page.locator('.c4').count() === 1 && await page.locator('#hist details.day').count() >= 1, `記録が10回未満（${n}回）：4つの数と履歴だけ（解法の習熟は出さない）`);
+      else ok((await page.locator('#view').innerText()).includes('解法の習熟') && await page.locator('.st-counts').count() === 1, '定着度に解法の習熟（状態ごとの数）');
+    }
     ok(await page.locator('.next-acts .next-act').count() >= 1 && (await page.locator('.next-acts').innerText()).includes('保留'), '記録が少ないうちは「次にやること」で判定を保留と伝える');
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
   }
@@ -363,6 +367,7 @@ try {
     await page.goto(U + '#map'); await page.waitForTimeout(800);
     const fields = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).fields.length;
     ok(await page.locator('.strength svg.radar').count() === 1 && await page.locator('.strength .tile').count() === fields, `得意・苦手の図（レーダー＋${fields}分野のタイル）`);
+    await page.click('.judge-fold > summary'); await page.waitForTimeout(300);
     await page.locator('.strength .tile').first().click(); await page.waitForTimeout(1000);
     ok(await page.locator('#conf button').count() === 3, 'タイルをタップするとその分野の演習');
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);

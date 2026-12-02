@@ -1,5 +1,5 @@
 // 解説の表示の組み立て（DOM を使わない純粋な関数。tools/solution_stats.mjs からも読む）
-export const FILE_VERSION = '0.38.0';
+export const FILE_VERSION = '0.39.0';
 
 // 解説を読みやすく：文の終わりで改行し、∫・Σ・lim を大きく表示する
 export function bigOps(html) {
