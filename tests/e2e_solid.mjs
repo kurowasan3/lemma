@@ -1,11 +1,17 @@
-// 立体の切断（S2a 工程3）の画面の通し操作：グラフの画面からの入口（4つ目の「立体の切断」・#solid・鳥を隠す・タブ）、
-// 描画（canvas に描かれる・大きさ 0 で落ちない）、平面の操作（± の押し続け・数の入力・目盛り・吸い付き・反転・戻す）、
-// 視点の操作（ドラッグ・ホイール・3つのボタン）、後片付け（destroy：listener・rAF・ResizeObserver・pointer capture・timer、2回目）、
-// 読み込みの途中で画面を移ったとき何も作らない、検査に不合格の立体の表示、操作のあいだ保存を書かない（D1〜D4 の本番は工程5）
-//   node tests/e2e_solid_view.mjs [--browser webkit]
+// 立体の切断（S2a）の画面の通し操作（S2a 実装計画 v3 §13.2・§13.3・§15.1 工程3・工程5）
+//   node tests/e2e_solid.mjs [--browser webkit]
+// 工程3：入口（4つ目の「立体の切断」・#solid・鳥を隠す・タブ）、描画、平面の操作（± の押し続け・数の入力・目盛り・吸い付き・説明の文・反転・戻す）、
+//        視点の操作（ドラッグ・ホイール・3つのボタン）、読み込みの途中で画面を移ったとき何も作らない、後片付け（destroy）、検査に不合格の立体
+// 工程5：データの保護 D1〜D4（区間の書き込み0回・localStorage と sessionStorage の全キーと値の前後一致）、押せる物 44px・コントラスト（明るい・暗い）、
+//        オフライン（Service Worker）、立体のデータを壊したファイルを配信したとき「この立体は表示できません」、
+//        T-V4（このエンジンでの刻みの視点の一覧が Node と同じ）、1フレームの描画時間（このエンジン・この機械での参考値）
 import { chromium, webkit } from 'playwright';
 import { startServer, openPage } from './ui_screens.mjs';
-import { installGuard, mark, callsIn } from './storage_guard.mjs';
+import { installGuard, mark, callsIn, snapshot, sameSnapshot } from './storage_guard.mjs';
+import { EXCEPTIONS, pass1, tapTargets } from './ui_measure.mjs';
+import * as G from '../js/solid/geom.js';
+import * as SC from '../js/solid/scene.js';
+import { CUBE } from '../js/solid/shapes.js';
 
 const name = process.argv.includes('--browser') ? process.argv[process.argv.indexOf('--browser') + 1] : 'chromium';
 const engine = { chromium, webkit }[name];
@@ -13,7 +19,8 @@ const srv = await startServer();
 const U = srv.url;
 const browser = await engine.launch();
 let pass = 0, fail = 0;
-const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
+const VERBOSE = process.argv.includes('--verbose');
+const ok = (c, m) => { if (c) { pass++; if (VERBOSE) console.log('  ok', m); } else { fail++; console.log('FAIL', m); } };
 const wait = (p, ms = 600) => p.waitForTimeout(ms);
 const sum = (page) => page.locator('.solid-sum').innerText();
 const num = (page, k) => page.locator(`.solid-row[data-k="${k}"] .sv-num`).inputValue();
@@ -194,8 +201,162 @@ try {
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
     await ctx.close();
   }
+
+  // ======================= 工程5 =======================
+  // 立体の画面での一通りの操作（D1〜D4 で同じものを使う）
+  const operate = async (page) => {
+    await page.click('.solid-row[data-k="theta"] .sv-step[data-s="1"]');
+    const tin = page.locator('.solid-row[data-k="theta"] .sv-num'); await tin.fill('40'); await tin.press('Enter');
+    await page.evaluate(() => { const r = document.querySelector('.solid-row[data-k="pos"] input[type=range]'); r.value = '300'; r.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.click('.solid-pbtn [data-p="flip"]');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const cb = await page.locator('.solid-cv').boundingBox();
+    await page.mouse.move(cb.x + cb.width / 2, cb.y + cb.height / 2); await page.mouse.down();
+    await page.mouse.move(cb.x + cb.width / 2 + 60, cb.y + cb.height / 2 - 20, { steps: 4 }); await page.mouse.up();
+    await page.mouse.wheel(0, -200);
+    await page.click('.solid-vbtn [data-v="face"]'); await page.click('.solid-pbtn [data-p="reset"]');
+    await wait(page, 300);
+  };
+  // 書き込みが 1 秒止まるまで待つ（グラフの画面の 0.5 秒後の保存などが済むのを待つ。計画 §12.3 の D3 の前提）
+  const quiet = (page) => page.evaluate(() => new Promise((res) => {
+    let n = window.__storageLog.length, q = 0;
+    const t = setInterval(() => { if (window.__storageLog.length === n) q += 100; else { n = window.__storageLog.length; q = 0; } if (q >= 1000) { clearInterval(t); res(); } }, 100);
+  }));
+  const writesIn = async (page, m) => (await callsIn(page, m)).filter(c => c.op !== 'get');
+  // ---------- D1〜D4：データの保護（何も保存しない）
+  {
+    const { ctx, page } = await openPage(browser);
+    await installGuard(ctx);
+    // D1：今日の画面 → 立体の切断 → 操作 → 今日の画面
+    await page.goto(U + '#today'); await wait(page, 1200); await quiet(page);
+    let s0 = await snapshot(page);
+    await mark(page, 'D1');
+    await page.evaluate(() => { location.hash = '#solid'; }); await page.waitForSelector('.solid-cv'); await wait(page, 300);
+    await operate(page);
+    await page.click('.tabbar a[data-tab="today"]'); await wait(page, 800);
+    await mark(page, null);
+    let w = await writesIn(page, 'D1'), d = sameSnapshot(s0, await snapshot(page));
+    ok(w.length === 0 && d.length === 0, `D1：#today → #solid → 操作 → #today で書き込み 0 回・全キーと値が一致（${JSON.stringify(w.map(c => [c.key, c.hash]))}・${d}）`);
+    // D2：演習中（時計が動いている）→ 立体の切断 → 操作 → 今日（演習の続き）
+    await page.evaluate(() => __lemma.open(['A-COM-020', 'I-EXP-005'])); await wait(page, 1500); await quiet(page);
+    s0 = await snapshot(page);
+    ok(!!s0.local['lemma.session.v1'], 'D2：演習の中断の記録（lemma.session.v1）がある状態から');
+    await mark(page, 'D2');
+    await page.evaluate(() => { location.hash = '#solid'; }); await page.waitForSelector('.solid-cv'); await wait(page, 300);
+    await operate(page);
+    await page.click('.tabbar a[data-tab="today"]'); await wait(page, 1000);
+    await mark(page, null);
+    w = await writesIn(page, 'D2'); d = sameSnapshot(s0, await snapshot(page));
+    ok(w.length === 0 && d.length === 0, `D2：演習中に #solid へ行って戻っても書き込み 0 回・全キーと値が一致（${JSON.stringify(w.map(c => [c.key, c.hash]))}・${d}）`);
+    await page.click('#quit').catch(() => {}); await wait(page, 500);
+    // D3：グラフの画面（保存が済むのを待つ）→「立体の切断」→ 操作 →「平面」は押さずに下のタブでグラフへ
+    await page.goto(U + '#graph'); await wait(page, 1200); await quiet(page);
+    s0 = await snapshot(page);
+    await mark(page, 'D3');
+    await page.click('.gmode button[data-solid]'); await page.waitForSelector('.solid-cv'); await wait(page, 300);
+    await operate(page);
+    await page.click('.tabbar a[data-tab="graph"]'); await wait(page, 1000);
+    await page.click('.tabbar a[data-tab="today"]'); await wait(page, 800);
+    await mark(page, null);
+    w = await writesIn(page, 'D3'); d = sameSnapshot(s0, await snapshot(page));
+    ok(w.length === 0 && d.length === 0, `D3：#graph → 立体の切断 → 操作 → #graph → #today で書き込み 0 回・全キーと値が一致（${JSON.stringify(w.map(c => [c.key, c.hash]))}・${d}）`);
+    // D4：#solid を直接開く・再読み込み・タブを隠す（visibilitychange）・離れる（pagehide）
+    await page.goto(U + '#solid'); await page.waitForSelector('.solid-cv'); await wait(page, 600); await quiet(page);
+    s0 = await snapshot(page);
+    await mark(page, 'D4');
+    await operate(page);
+    await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); delete document.visibilityState; window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: false })); });
+    await wait(page, 300);
+    await mark(page, null);
+    w = await writesIn(page, 'D4'); d = sameSnapshot(s0, await snapshot(page));
+    ok(w.length === 0 && d.length === 0, `D4：#solid を直接開いて操作・visibilitychange・pagehide で書き込み 0 回・全キーと値が一致（${JSON.stringify(w.map(c => [c.key, c.hash]))}・${d}）`);
+    await page.reload(); await page.waitForSelector('.solid-cv'); await wait(page, 600);
+    const s1 = await snapshot(page);
+    ok(sameSnapshot(s0, s1).length === 0 && await sum(page) === '断面：四角形　面積 1（小数）', 'D4：再読み込みすると平面・視点は初めの状態（何も保存していない）で、記録は同じ');
+    ok(page.errors.length === 0, `D1〜D4：ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
+  // ---------- 押せる物 44px・コントラスト（明るい・暗い。位置の目盛りの文字は aria-hidden でも測る）
+  for (const scheme of ['light', 'dark']) {
+    const { ctx, page } = await openPage(browser, { scheme });
+    await page.goto(U + '#solid'); await page.waitForSelector('.solid-cv'); await wait(page, 800);
+    const tap = await page.evaluate(tapTargets);
+    const items = await page.evaluate(pass1, { exceptions: EXCEPTIONS.filter(x => !x.sel.startsWith('[aria-hidden')).map(x => x.sel) });
+    const low = items.filter(x => x.kind === 'text' && !x.flag && x.ratio < x.need);
+    const ticks = items.filter(x => x.kind === 'text' && /^[A-H]{4}$/.test((x.text || '').trim()));
+    ok(tap.length === 0, `${scheme}：#solid の押せる物はすべて 44px 以上（未満 ${JSON.stringify(tap.slice(0, 4))}）`);
+    ok(low.length === 0, `${scheme}：#solid の文字のコントラスト不足 0（${low.slice(0, 3).map(x => `${x.text}:${x.ratio}`).join('・')}）`);
+    ok(ticks.length === 2 && ticks.every(x => x.ratio >= 4.5), `${scheme}：位置の目盛りの文字 ${ticks.map(x => x.ratio).join('・')}（4.5 以上）`);
+    ok(page.errors.length === 0, `${scheme}：ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
+  // ---------- オフライン：Service Worker が入ったあと、通信を切って #solid を開く
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'allow' });
+    const page = await ctx.newPage(); page.errors = []; page.on('pageerror', e => page.errors.push(String(e)));
+    await page.goto(U + '#today');
+    await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 20000 }).catch(() => {});
+    await page.waitForFunction(async () => { const ks = await caches.keys(); for (const k of ks) { const c = await caches.open(k); if (await c.match('js/solid/view.js') || await c.match(new URL('js/solid/view.js', location.href).href)) return true; } return false; }, null, { timeout: 20000 }).catch(() => {});
+    const cached = await page.evaluate(async () => { const out = []; for (const k of await caches.keys()) { const c = await caches.open(k); for (const f of ['geom', 'scene', 'shapes', 'render', 'view']) if (await c.match(new URL(`js/solid/${f}.js`, location.href).href)) out.push(f); } return out; });
+    ok(cached.length === 5, `Service Worker のキャッシュに js/solid/ の5つ（${cached}）`);
+    await ctx.setOffline(true);
+    await page.goto(U + '#solid').catch(() => {}); await page.reload().catch(() => {}); await wait(page, 1500);
+    ok(await page.locator('.solid-cv').count() === 1 && await sum(page) === '断面：四角形　面積 1（小数）', 'オフラインでも #solid が開けて描ける');
+    ok(page.errors.length === 0, `オフライン：ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
+  // ---------- 立体のデータを壊したファイルが配信されたとき（検査に不合格 →「この立体は表示できません」と構造のある console.error）
+  {
+    const { ctx, page } = await openPage(browser);
+    const cerr = []; page.on('console', m => { if (m.type() === 'error') cerr.push(m.text()); });
+    await page.route('**/js/solid/shapes.js', async (route) => {
+      const r = await route.fetch(); let body = await r.text();
+      body = body.replace('[0, 0, 0], [1, 0, 0]', '[0, 0, 0], [0, 0, 0]');   // A と B を同じ位置に（検査で落ちる）
+      await route.fulfill({ response: r, body });
+    });
+    await page.goto(U + '#solid'); await wait(page, 1500);
+    ok((await page.locator('.solid-host').innerText()).trim() === 'この立体は表示できません' && await page.locator('.solid-cv').count() === 0, '壊れた立体：「この立体は表示できません」と出し、描かない');
+    ok(cerr.some(t => /code/.test(t) || /Object/.test(t)), `壊れた立体：console.error を出す（${cerr.slice(0, 2)}）`);
+    const structured = await page.evaluate(async () => { const G = await import('/js/solid/geom.js'); const S = await import('/js/solid/shapes.js'); const r = G.validate(S.CUBE); return r.ok ? null : r.error; });
+    ok(structured && typeof structured.code === 'string' && typeof structured.check === 'string', `壊れた立体：誤りは { code, check, info } の形（${JSON.stringify(structured)}）`);
+    ok(await page.locator('.gmode button').count() === 4, '壊れた立体でも、グラフの種類の切り替えは使える');
+    await ctx.close();
+  }
+  // ---------- T-V4：このエンジンでの刻みの視点の一覧が Node と同じ（w のビットが違っても、符号から決まる一覧は同じ）
+  {
+    const cube = G.loadSolid(CUBE);
+    const views = [];
+    for (let i = 0; i < 48; i++) views.push([SC.quantize(-Math.PI + i * 0.1309), SC.quantize(-1.5 + (i % 12) * 0.27)]);
+    for (const c of [0, Math.PI / 2, -Math.PI / 2, Math.PI]) for (const k of [-2, -1, 0, 1, 2]) views.push([SC.quantize(c) + k * SC.ANGLE_STEP, 0], [SC.quantize(c) + k * SC.ANGLE_STEP, SC.PITCH_MAX]);
+    const planes = [{ kind: 'int', m: [1, 1, 1], d: 1.5 }, { kind: 'int', m: [1, 0, -1], d: 0 }, { kind: 'float', n: G.planeDir(60, 45).n, d: 0.9 }, { kind: 'int', m: [1, 1, 1], snap: 6 }, { kind: 'int', m: [0, 0, 1], snap: 0 }];
+    const nodeOut = [];
+    for (const pl of planes) { const sec = G.section(cube, pl); for (const [y, p] of views) { const vb = SC.viewBasis(y, p); nodeOut.push({ w: vb.w.map(x => x.toString()), list: JSON.stringify(SC.buildDisplayList(cube, sec, vb.w)) }); } }
+    const { ctx, page } = await openPage(browser, { seeded: false });
+    await page.goto(U + 'privacy.html');
+    const r = await page.evaluate(async ({ views, planes, nodeOut }) => {
+      const G = await import('/js/solid/geom.js'), SC = await import('/js/solid/scene.js'), S = await import('/js/solid/shapes.js');
+      const cube = G.loadSolid(S.CUBE); let i = 0, listDiff = 0, wDiff = 0;
+      for (const pl of planes) { const sec = G.section(cube, pl); for (const [y, p] of views) { const vb = SC.viewBasis(y, p); const o = nodeOut[i++]; if (JSON.stringify(SC.buildDisplayList(cube, sec, vb.w)) !== o.list) listDiff++; if (vb.w.some((x, c) => x.toString() !== o.w[c])) wDiff++; } }
+      return { n: i, listDiff, wDiff };
+    }, { views, planes, nodeOut });
+    ok(r.listDiff === 0, `T-V4（${name}）：${r.n} 組（5 断面 × ${views.length} 視点）の一覧が Node と同じ（違い ${r.listDiff}。w の値が Node と違った組 ${r.wDiff}）`);
+    // 1フレームの描画時間（参考値。ヘッドレスのこの機械。実機では測っていない）
+    const ft = await page.evaluate(async () => {
+      const V = await import('/js/solid/view.js');
+      const host = document.createElement('div'); host.style.cssText = 'width:390px'; document.body.prepend(host);
+      const v = V.createSolidView(host); v.setPlane({ theta: 54, phi: 45, d: 1.2, snap: null });
+      const ts = [];
+      for (let k = 0; k < 300; k++) { v.setView(0.3 + k * 0.01, 0.4); const t0 = performance.now(); v.drawNow(); ts.push(performance.now() - t0); }
+      v.destroy(); ts.sort((a, b) => a - b);
+      return { med: ts[150], p95: ts[285], max: ts[299] };
+    });
+    console.log(`  1フレームの描画（${name}・ヘッドレス・参考）：中央値 ${ft.med.toFixed(3)} ms・95% ${ft.p95.toFixed(3)} ms・最大 ${ft.max.toFixed(3)} ms`);
+    ok(ft.p95 < 16, `1フレームの描画の 95% 点が 16 ms 未満（${ft.p95.toFixed(3)} ms。ヘッドレスでの参考値）`);
+    ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
 } catch (e) { fail++; console.log('FAIL 例外', e); }
 await browser.close();
 srv.close();
-console.log(`e2e_solid_view（${name}）: ${pass} OK, ${fail} FAIL`);
+console.log(`e2e_solid（${name}）: ${pass} OK, ${fail} FAIL`);
 process.exit(fail ? 1 : 0);
