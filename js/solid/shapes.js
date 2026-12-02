@@ -1,6 +1,6 @@
 // 立体の切断（S2a）の立体のデータ。座標は整数（検査 V2）、面は外から見て反時計回り。
 // 立方体：下の面 ABCD・上の面 EFGH、A の真上が E（S1・v3 §C-0、計画 §2.2）。1辺 1
-export const FILE_VERSION = '0.40.0';
+export const FILE_VERSION = '0.41.0';
 
 export const CUBE = Object.freeze({
   id: 'cube',
