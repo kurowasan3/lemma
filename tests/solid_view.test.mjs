@@ -215,13 +215,15 @@ const TH = { text: '#23344a', text3: '#5d6e83', primary: '#1c6eca', primarySoft:
   ok(flipsOk === flips, `表裏の反転で法線がちょうど −1 倍・2回で元に戻る（${flips} 組）`);
   const ps0 = { ...V.DEFAULT_PLANE };
   const sec0 = G.section(cube, V.planeOf(V.planeFrame(cube, 0, 0), ps0));
-  ok(V.summaryOf(cube, sec0, V.planeFrame(cube, 0, 0), ps0) === '断面：四角形　面積 1（小数）', '平面を戻した状態の説明：四角形・面積 1');
+  ok(V.summaryOf(cube, sec0, V.planeFrame(cube, 0, 0), ps0) === '平面：z = 0.5　断面：四角形　面積 1（小数）', '平面を戻した状態の説明：平面の式・四角形・面積 1');
   const s1 = { theta: 45, phi: 0, d: 0, snap: 0 }, f1 = V.planeFrame(cube, 45, 0), sc1 = G.section(cube, V.planeOf(f1, s1));
-  ok(V.summaryOf(cube, sc1, f1, s1) === '断面：線分（辺 AD）。頂点 A を通る', `線分の説明：${V.summaryOf(cube, sc1, f1, s1)}`);
+  ok(V.summaryOf(cube, sc1, f1, s1) === '平面：x + z = 0　断面：線分（辺 AD）', `線分の説明（辺と重なるので「頂点を通る」は付けない）：${V.summaryOf(cube, sc1, f1, s1)}`);
   const se = { theta: 0, phi: 0, d: 1.04, snap: null }, sce = G.section(cube, V.planeOf(fr, se));
-  ok(V.summaryOf(cube, sce, fr, se) === '断面なし（平面が立体と交わりません）', '断面なしの説明');
+  ok(V.summaryOf(cube, sce, fr, se) === '平面：z = 1.04　断面なし（平面が立体と交わりません）', '断面なしの説明');
   const sn2 = { theta: 0, phi: 0, d: 0.992, snap: null }, scn = G.section(cube, V.planeOf(fr, sn2));
-  ok(V.summaryOf(cube, scn, fr, sn2).endsWith('。頂点 E の近く'), `1% 以内は「近く」：${V.summaryOf(cube, scn, fr, sn2)}`);
+  ok(V.summaryOf(cube, scn, fr, sn2) === '平面：z = 0.992　断面：四角形　面積 1（小数）', `座標平面では「近く」を書かない：${V.summaryOf(cube, scn, fr, sn2)}`);
+  const frn = V.planeFrame(cube, 54, 45), sn3 = { theta: 54, phi: 45, d: frn.h[6] - 0.008 * frn.W, snap: null }, scn3 = G.section(cube, V.planeOf(frn, sn3));
+  ok(V.summaryOf(cube, scn3, frn, sn3).endsWith('。頂点 G の近く'), `ほかの向きでは 1% 以内は「近く」：${V.summaryOf(cube, scn3, frn, sn3)}`);
   // 断面を正面から：w が −n の向き（pitch の上限の内側）
   let faceBad = 0;
   for (const [th, ph] of [[0, 0], [45, 45], [60, 200], [90, 30], [120, 300], [179, 10], [180, 0]]) {
@@ -231,6 +233,81 @@ const TH = { text: '#23344a', text3: '#5d6e83', primary: '#1c6eca', primarySoft:
     if (!(Math.abs(f.pitch) <= SC.PITCH_MAX)) faceBad++;
   }
   ok(faceBad === 0, '断面を正面から：視線が平面の法線と一致（真上・真下は ±89° まで）');
+}
+
+// ---------- 座標平面（x = 一定・y = 一定・z = 一定）
+{
+  // 数の表示と「≈」：0.01 刻みの値（k/100、−5〜105 と負の向き）は丸めにならず ≈ を付けない
+  let fmtBad = 0;
+  for (let k = -105; k <= 105; k++) { const f = V.fmtNum(k / 100); if (f.approx || f.text !== (k < 0 ? '−' + String(-k / 100) : String(k / 100))) fmtBad++; }
+  ok(fmtBad === 0, `k/100（k = −105〜105）はそのまま表示し ≈ を付けない（違い ${fmtBad}）`);
+  const F = (v) => { const f = V.fmtNum(v); return (f.approx ? '≈' : '=') + f.text; };
+  ok(F(1 / 3) === '≈0.3333' && F(0.1 + 0.2) === '≈0.3' && F(0.3) === '=0.3' && F(-0) === '=0' && F(-0.05) === '=−0.05' && F(1.5) === '=1.5' && F(0.12345) === '≈0.1235' && F(0.00004) === '≈0',
+    `丸めたときだけ ≈（1/3 ${F(1 / 3)}・0.1+0.2 ${F(0.1 + 0.2)}・0.3 ${F(0.3)}・−0 ${F(-0)}・0.12345 ${F(0.12345)}）`);
+  // 平面の式
+  const eq = (th, ph, d) => V.equationOf(V.planeFrame(cube, th, ph), { d, snap: null });
+  const want = [[90, 0, 0.25, 'x = 0.25'], [90, 180, -0.25, 'x = 0.25'], [90, 90, 0.7, 'y = 0.7'], [90, 270, -0.7, 'y = 0.7'], [0, 0, 0.5, 'z = 0.5'], [180, 0, -0.5, 'z = 0.5'],
+    [180, 0, 0.05, 'z = −0.05'], [54, 45, 1, null], [45, 0, 1, 'x + z = 1'], [135, 180, -1, 'x + z = 1'], [90, 45, 1.5, 'x + y = 1.5'], [90, 315, 0, 'x − y = 0'], [45, 90, 1 / 3, 'y + z ≈ 0.3333']];
+  const eqBad = want.filter(([th, ph, d, w]) => eq(th, ph, d) !== w);
+  ok(eqBad.length === 0, `平面の式（先頭の係数を正に・軸は「x = 値」・小数の法線は式なし）${JSON.stringify(eqBad.map(x => [x[3], eq(x[0], x[1], x[2])]))}`);
+  // 座標の範囲・端に収める・吸い付き（0.5% 以内）
+  let rangeBad = 0;
+  for (const [th, ph] of [[90, 0], [90, 180], [90, 90], [90, 270], [0, 0], [180, 0]]) {
+    const fr = V.planeFrame(cube, th, ph), ax = V.axisOf(fr), r = V.coordRange(fr, ax);
+    if (r.kmin !== -5 || r.kmax !== 105) rangeBad++;
+    const c = (k) => ax.sign * V.coordPlane(fr, ax, k).d, sn = (k) => V.coordPlane(fr, ax, k).snap;
+    if (c(200) !== 1.05 || c(-50) !== -0.05 || c(37) !== 0.37 || sn(37) !== null) rangeBad++;
+    if (sn(0) === null || c(0) !== 0 || sn(100) === null || c(100) !== 1 || sn(1) !== null || sn(99) !== null) rangeBad++;
+    const ty = (v) => V.coordPlaneTyped(fr, ax, v);
+    if (ty(0.004).snap === null || ax.sign * ty(0.004).d !== 0 || ty(0.006).snap !== null || ax.sign * ty(0.006).d !== 0.006 || ax.sign * ty(2).d !== 1.05 || ax.sign * ty(-3).d !== -0.05 || ax.sign * ty(0.996).d !== 1 || ty(0.994).snap !== null) rangeBad++;
+  }
+  ok(rangeBad === 0, `座標の範囲は −0.05〜1.05（k −5〜105）。範囲の外は端に、0・1 の近く（0.004・0.996）は頂点に吸い付き、0.006・0.994・0.01 は吸い付かない。ちょうど 0.5% の境目は float の比べ方による（6 方向、違い ${rangeBad}）`);
+  // 座標平面の断面：整数の法線で、0 < c < 1 の 99 個の値すべてで正方形（面積がちょうど 1）
+  let secBad = 0, nInt = 0;
+  for (const name of ['x', 'y', 'z']) {
+    const [th, ph] = V.COORD_PRESETS[name], fr = V.planeFrame(cube, th, ph), ax = V.axisOf(fr);
+    if (ax.name !== name || ax.sign !== 1) secBad++;
+    for (let k = 1; k < 100; k++) {
+      const ps = V.coordPlane(fr, ax, k), pl = V.planeOf(fr, ps), sec = G.section(cube, pl);
+      if (pl.kind === 'int') nInt++;
+      if (sec.state !== 'polygon' || sec.area !== 1 || sec.vertexCount !== 4 || sec.stage.some(x => x !== 0)) secBad++;
+      if (V.summaryOf(cube, sec, fr, ps) !== `平面：${name} = ${k / 100}　断面：四角形　面積 1（小数）`) secBad++;
+    }
+  }
+  ok(secBad === 0 && nInt === 297, `x・y・z = k/100（k = 1〜99）：整数の法線（${nInt}）で、断面は面積ちょうど 1 の四角形・符号はすべて段0（厳密）・説明の文（違い ${secBad}）`);
+  // 吸い付いて面と重なるとき：「頂点を通る」は付けない。点のときは付ける
+  const frz = V.planeFrame(cube, 0, 0), z0 = V.coordPlane(frz, V.axisOf(frz), 0);
+  ok(V.summaryOf(cube, G.section(cube, V.planeOf(frz, z0)), frz, z0) === '平面：z = 0　断面：面 ABCD と重なる　面積 1（小数）', `z = 0：${V.summaryOf(cube, G.section(cube, V.planeOf(frz, z0)), frz, z0)}`);
+  const frf = V.planeFrame(cube, 180, 0), z1 = V.coordPlane(frf, V.axisOf(frf), 100);
+  ok(V.summaryOf(cube, G.section(cube, V.planeOf(frf, z1)), frf, z1) === '平面：z = 1　断面：面 EFGH と重なる　面積 1（小数）', '表裏を反転しても z = 1 と書く');
+  const frp = V.planeFrame(cube, 54, 45), pp = V.withSnap(frp, frp.h[0]);
+  ok(V.summaryOf(cube, G.section(cube, V.planeOf(frp, pp)), frp, pp) === '断面：点（頂点 A）。頂点 A を通る', '小数の法線・点の断面：式は付けず「頂点を通る」は付ける');
+  // 座標軸：層1・3本・立体の外だけ（立方体では [−0.35, 0] と [1, 1.45]）・原点 O
+  const spans = SC.axisSpans(cube);
+  ok(JSON.stringify(spans.map(a => a.spans)) === JSON.stringify([[[-0.35, 0], [1, 1.45]], [[-0.35, 0], [1, 1.45]], [[-0.35, 0], [1, 1.45]]]), `立方体の座標軸の区間 ${JSON.stringify(spans.map(a => a.spans))}`);
+  let axBad = 0, axN = 0;
+  for (const pl of [{ kind: 'int', m: [0, 0, 1], d: 0.5 }, { kind: 'int', m: [1, 1, 1], d: 1.5 }, { kind: 'int', m: [1, 1, 1], snap: 6 }, { kind: 'float', n: G.planeDir(60, 45).n, d: 0.9 }, { kind: 'int', m: [0, 0, 1], d: 5 }]) {
+    const sec = G.section(cube, pl);
+    for (const [y, p] of [[0.5, 0.4], [0, 0], [Math.PI / 2, 0], [-2, -1.5], [3, 1.6], [0.2, SC.PITCH_MAX]]) {
+      const w = SC.viewBasis(y, p).w, a = SC.buildDisplayList(cube, sec, w, { axes: true }), b = SC.buildDisplayList(cube, sec, w);
+      axN++;
+      const bad = SC.checkInvariants(cube, sec, a);
+      // 軸を足しても、ほかの物（層2〜8）は軸なしと同じ並び
+      const rest = a.list.filter(x => x.kind !== 'axis' && x.kind !== 'origin');
+      if (bad.length || JSON.stringify(rest) !== JSON.stringify(b.list) || a.list.filter(x => x.kind === 'axis').length !== 3 || a.list[0].kind !== 'axis') { axBad++; if (VERBOSE) console.log(bad); }
+    }
+  }
+  ok(axBad === 0, `座標軸を足した一覧（${axN} 件）：不変条件が守られ、軸は先頭（層1）、ほかの物は軸なしと同じ`);
+  // 描画：軸は最初に --text-3 で描き、x・y・z と O の文字がある
+  const sec = G.section(cube, { kind: 'int', m: [0, 0, 1], d: 0.5 }), vb = SC.viewBasis(0.5, 0.4), res = SC.buildDisplayList(cube, sec, vb.w, { axes: true });
+  const lg = drawLog(res.list, vb.w, sec);
+  const texts = lg.calls.filter(c => c[0] === 'fillText').map(c => c[1]);
+  ok(['x', 'y', 'z', 'O'].every(t => texts.includes(t)) && texts.length === 12, `軸の名前と原点（${texts.join('')}）`);
+  ok(lg.strokes.length && lg.strokes[0].color === TH.text3 && lg.strokes.slice(0, 6).every(s => s.color === TH.text3 && s.dash.length === 0), '軸は最初に --text-3 の実線で描く（6 区間）');
+  ok(lg.calls.filter(c => c[0] === 'set' && /Style$/.test(c[1])).every(c => Object.values(TH).includes(c[2])), '軸を足しても色は theme の値だけ');
+  // 軸が視線と平行（真上から z 軸）でも描ける
+  const top = [0, 0, -1], lt = drawLog(SC.buildDisplayList(cube, sec, top, { axes: true }).list, top, sec);
+  ok(lt.calls.filter(c => c[0] === 'fillText' && c[1] === 'z').length === 1, '軸が視線と平行でも名前は描く（矢印は描かない）');
 }
 
 console.error = realErr;

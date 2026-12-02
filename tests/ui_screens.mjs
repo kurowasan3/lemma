@@ -73,5 +73,7 @@ export const SCREENS = [
   { id: 'graph', name: 'グラフ', go: async (p, U) => { await p.goto(U + '#graph'); await settle(p, 1400); } },
   { id: 'solid', name: '立体の切断', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await settle(p, 900); } },
   { id: 'drill', name: '計算', go: async (p, U) => { await p.goto(U + '#drill'); await settle(p, 1200); } },
+  // 末尾に足す（前の画面の番号をずらさない）：座標平面 x = 一定・座標軸を表示
+  { id: 'solid_axes', name: '立体の切断（座標軸・x = 一定）', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await p.click('.solid-vbtn [data-v="axes"]'); await p.click('.solid-coord [data-ax="x"]'); await p.click('.solid-row[data-k="pos"] .sv-step[data-s="-1"]'); await settle(p, 600); } },
 ];
 export { quit };

@@ -51,7 +51,7 @@ try {
     ok(await page.locator('.tabbar a.on').getAttribute('data-tab') === 'graph', '下のタブは「グラフ」のまま');
     ok(await page.locator('.gmode button[data-solid]').getAttribute('aria-pressed') === 'true', '「立体の切断」が押された状態');
     ok(await page.locator('.solid-cv').count() === 1 && await page.locator('.solid-cv').getAttribute('role') === 'img', 'canvas（role=img）が1つ');
-    ok(await sum(page) === '断面：四角形　面積 1（小数）', `初めの説明：${await sum(page)}`);
+    ok(await sum(page) === '平面：z = 0.5　断面：四角形　面積 1（小数）', `初めの説明：${await sum(page)}`);
     ok((await page.locator('.solid-cv').getAttribute('aria-label')).includes('断面：四角形'), 'canvas の aria-label に説明');
     ok(await inked(page) > 1000, 'canvas に描かれている');
     ok(await page.evaluate(() => getComputedStyle(document.querySelector('.solid-cv')).touchAction) === 'none', 'canvas は touch-action: none');
@@ -69,16 +69,16 @@ try {
     ok(await num(page, 'theta') === '0' && await num(page, 'phi') === '0' && await num(page, 'pos') === '0.5', '平面を戻す：傾き0・向き0・位置0.5');
     const ticks = await page.locator('.sv-ticks span').allInnerTexts();
     ok(ticks.join(' ') === 'ABCD EFGH', `位置の目盛り（${ticks.join(' ')}）`);
-    // 位置のスライダーを下の面の近くへ → 吸い付いて面と重なる
-    await page.evaluate(() => { const r = document.querySelector('.solid-row[data-k="pos"] input[type=range]'); r.value = '47'; r.dispatchEvent(new Event('input', { bubbles: true })); }); await wait(page, 300);
-    ok(await sum(page) === '断面：面 ABCD と重なる　面積 1（小数）。頂点 A を通る', `下の面に吸い付く：${await sum(page)}`);
-    // 数の入力：0.995（1% 以内・0.5% の外）→ 「頂点 E の近く」
+    // 初めは z = 一定（座標平面）。スライダーを z = 0 へ → 吸い付いて下の面と重なる（面と重なるので「頂点を通る」は付けない）
+    await page.evaluate(() => { const r = document.querySelector('.solid-row[data-k="pos"] input[type=range]'); r.value = '0'; r.dispatchEvent(new Event('input', { bubbles: true })); }); await wait(page, 300);
+    ok(await sum(page) === '平面：z = 0　断面：面 ABCD と重なる　面積 1（小数）', `下の面に吸い付く：${await sum(page)}`);
+    // 数の入力：z = 0.992（座標平面では「近く」を書かない）
     const pin = page.locator('.solid-row[data-k="pos"] .sv-num');
     await pin.fill('0.992'); await pin.press('Enter'); await page.locator('.solid-sum').click(); await wait(page, 300);
-    ok((await sum(page)).endsWith('。頂点 E の近く'), `数の入力と「近く」：${await sum(page)}`);
-    // 表裏の反転：同じ断面（傾き 180）
+    ok(await sum(page) === '平面：z = 0.992　断面：四角形　面積 1（小数）', `数の入力：${await sum(page)}`);
+    // 表裏の反転：同じ断面（傾き 180）。座標の表示は z = 0.5 のまま
     await page.click('.solid-pbtn [data-p="reset"]'); await page.click('.solid-pbtn [data-p="flip"]'); await wait(page, 300);
-    ok(await num(page, 'theta') === '180' && await num(page, 'pos') === '-0.5' && await sum(page) === '断面：四角形　面積 1（小数）', `表裏の反転：傾き180・位置−0.5・同じ断面（${await sum(page)}）`);
+    ok(await num(page, 'theta') === '180' && await num(page, 'pos') === '0.5' && await sum(page) === '平面：z = 0.5　断面：四角形　面積 1（小数）', `表裏の反転：傾き180・z = 0.5・同じ断面（${await sum(page)}）`);
     // 傾き 45・向き 0、位置を頂点 G へ → 線分
     await page.click('.solid-pbtn [data-p="reset"]');
     const tin = page.locator('.solid-row[data-k="theta"] .sv-num'); await tin.fill('54'); await tin.press('Enter');
@@ -119,7 +119,7 @@ try {
     ok(await page.locator('.solid-cv').count() === 0, '画面を移ると canvas が消える');
     // 平面へ戻る（グラフの種類はそのとき保存）
     await page.goto(U + '#solid'); await wait(page, 1200);
-    ok(await page.locator('.solid-cv').count() === 1 && await sum(page) === '断面：四角形　面積 1（小数）', '#solid を直接開ける（前の操作は残らない）');
+    ok(await page.locator('.solid-cv').count() === 1 && await sum(page) === '平面：z = 0.5　断面：四角形　面積 1（小数）', '#solid を直接開ける（前の操作は残らない）');
     await page.click('.gmode button[data-m="3d"]'); await wait(page, 1000);
     ok(new URL(page.url()).hash === '#graph' && await page.locator('.gmode button[data-m="3d"].on').count() === 1, '「空間」でグラフの画面の空間へ');
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
@@ -172,7 +172,7 @@ try {
       out.badText = bad.textContent.trim(); out.badErr = errs[0] && typeof errs[0] === 'object' && !!errs[0].code; v3.destroy();
       EventTarget.prototype.addEventListener = add; EventTarget.prototype.removeEventListener = rem;
       // 実際の pointer capture と押し続けの timer（本物の rAF・ResizeObserver）
-      const host2 = document.createElement('div'); host2.id = 'h2'; host2.style.cssText = 'width:360px;position:fixed;top:0;left:0;z-index:99;background:#fff'; document.body.prepend(host2);
+      const host2 = document.createElement('div'); host2.id = 'h2'; host2.style.cssText = 'width:360px;position:absolute;top:0;left:0;z-index:99;background:#fff'; document.body.prepend(host2);
       window.__v = V.createSolidView(host2);
       return out;
     });
@@ -192,6 +192,7 @@ try {
     ok(held >= 0 && after === false, `ドラッグの途中の destroy で pointer capture を外す（id ${held}）`);
     // 押し続けの途中の destroy：timer が止まる
     await page.evaluate(async () => { const V = await import('/js/solid/view.js'); document.querySelector('#h2').innerHTML = ''; window.__v = V.createSolidView(document.querySelector('#h2')); });
+    await page.locator('#h2 .solid-row[data-k="phi"] .sv-step[data-s="1"]').scrollIntoViewIfNeeded();
     const pb = await page.locator('#h2 .solid-row[data-k="phi"] .sv-step[data-s="1"]').boundingBox();
     await page.mouse.move(pb.x + pb.width / 2, pb.y + pb.height / 2); await page.mouse.down(); await wait(page, 700);
     const p1 = await page.evaluate(() => { window.__v.destroy(); return window.__v.state.plane.phi; });
@@ -199,6 +200,63 @@ try {
     const p2 = await page.evaluate(() => window.__v.state.plane.phi);
     ok(p1 >= 2 && p1 === p2, `押し続けの途中の destroy で timer が止まる（${p1} → ${p2}）`);
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
+
+  // ======================= 座標平面（feat/solid-coord） =======================
+  {
+    const { ctx, page } = await openPage(browser);
+    await installGuard(ctx);
+    await page.goto(U + '#solid'); await page.waitForSelector('.solid-cv'); await wait(page, 600);
+    await mark(page, 'coord');
+    const pressed = () => page.$$eval('.solid-coord button', bs => bs.map(b => b.dataset.ax + ':' + b.getAttribute('aria-pressed')).join(' '));
+    const lab = () => page.locator('.solid-row[data-k="pos"] label').innerText();
+    ok(await pressed() === 'x:false y:false z:true' && await lab() === 'z', `初めは z = 一定が選ばれ、位置の行の名前は z（${await pressed()}）`);
+    ok(await page.locator('.solid-row[data-k="pos"] input[type=range]').getAttribute('min') === '-5' && await page.locator('.solid-row[data-k="pos"] input[type=range]').getAttribute('max') === '105', 'z のスライダーは −5〜105（0.01 刻み）');
+    // x = 一定へ：位置の割合を保って 0.01 刻みに → x = 0.5
+    await page.click('.solid-coord [data-ax="x"]'); await wait(page, 300);
+    ok(await pressed() === 'x:true y:false z:false' && await lab() === 'x' && await num(page, 'theta') === '90' && await num(page, 'phi') === '0', `x = 一定：傾き90・向き0（${await pressed()}）`);
+    ok(await sum(page) === '平面：x = 0.5　断面：四角形　面積 1（小数）', `x = 0.5：${await sum(page)}`);
+    // ± は 0.01 ずつ
+    await page.click('.solid-row[data-k="pos"] .sv-step[data-s="1"]'); await wait(page, 200);
+    ok(await num(page, 'pos') === '0.51' && await sum(page) === '平面：x = 0.51　断面：四角形　面積 1（小数）', `＋ で x = 0.51（${await sum(page)}）`);
+    // スライダーの端・範囲の外の入力は端に収まる
+    const rg = (v) => page.evaluate((v) => { const r = document.querySelector('.solid-row[data-k="pos"] input[type=range]'); r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+    await rg('105'); await wait(page, 200);
+    ok(await num(page, 'pos') === '1.05' && (await sum(page)).startsWith('平面：x = 1.05　断面なし'), `スライダーの右端は x = 1.05（${await sum(page)}）`);
+    await page.click('.solid-row[data-k="pos"] .sv-step[data-s="1"]'); await wait(page, 200);
+    ok(await num(page, 'pos') === '1.05', '右端で ＋ を押しても 1.05 のまま');
+    const pin = page.locator('.solid-row[data-k="pos"] .sv-num');
+    await pin.fill('-3'); await pin.press('Enter'); await page.locator('.solid-sum').click(); await wait(page, 200);
+    ok(await num(page, 'pos') === '-0.05', `範囲の外の入力（−3）は −0.05 に（${await num(page, 'pos')}）`);
+    await pin.fill('0.996'); await pin.press('Enter'); await page.locator('.solid-sum').click(); await wait(page, 200);
+    ok(await num(page, 'pos') === '1' && await sum(page) === '平面：x = 1　断面：面 BCGF と重なる　面積 1（小数）', `0.996 は x = 1 に吸い付く（${await sum(page)}）`);
+    await pin.fill('0.3333'); await pin.press('Enter'); await page.locator('.solid-sum').click(); await wait(page, 200);
+    ok(await sum(page) === '平面：x = 0.3333　断面：四角形　面積 1（小数）', `打ち込んだ値はそのまま（0.01 刻みに丸めない）：${await sum(page)}`);
+    // y = 一定
+    await page.click('.solid-coord [data-ax="y"]'); await wait(page, 300);
+    ok(await pressed() === 'x:false y:true z:false' && (await sum(page)).startsWith('平面：y = 0.33　断面：四角形'), `y = 一定：割合を保ち 0.01 刻みに（${await sum(page)}）`);
+    // 傾きを動かすと座標平面でなくなる（式は整数の法線なら出る・小数なら出ない）
+    await page.click('.solid-row[data-k="theta"] .sv-step[data-s="-1"]'); await wait(page, 200);
+    ok(await pressed() === 'x:false y:false z:false' && await lab() === '位置' && !(await sum(page)).startsWith('平面：'), `傾き 89：座標平面でない・式なし（${await sum(page)}）`);
+    // 座標軸の表示
+    await page.click('.solid-coord [data-ax="z"]'); await wait(page, 300);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const h0 = await pixels(page);
+    const axb = page.locator('.solid-vbtn [data-v="axes"]');
+    ok(await axb.getAttribute('aria-pressed') === 'false', '座標軸は初め表示しない');
+    await axb.click(); await wait(page, 300); await page.evaluate(() => window.scrollTo(0, 0));
+    const h1 = await pixels(page);
+    ok(await axb.getAttribute('aria-pressed') === 'true' && h1 !== h0, '座標軸を表示すると描く物が増える');
+    await axb.click(); await wait(page, 300); await page.evaluate(() => window.scrollTo(0, 0));
+    ok(await axb.getAttribute('aria-pressed') === 'false' && await pixels(page) === h0, 'もう一度押すと元の絵');
+    await mark(page, null);
+    const w = (await callsIn(page, 'coord')).filter(c => c.op !== 'get');
+    ok(w.length === 0, `座標平面・座標軸の操作のあいだ保存を書かない（${JSON.stringify(w.map(c => c.key))}）`);
+    // 再読み込みで初めの状態（座標軸なし・z = 0.5）
+    await page.reload(); await page.waitForSelector('.solid-cv'); await wait(page, 500);
+    ok(await axb.getAttribute('aria-pressed') === 'false' && await sum(page) === '平面：z = 0.5　断面：四角形　面積 1（小数）', '再読み込みで初めの状態（何も保存しない）');
+    ok(page.errors.length === 0, `座標平面：ページのエラーなし ${page.errors}`);
     await ctx.close();
   }
 
@@ -272,7 +330,7 @@ try {
     ok(w.length === 0 && d.length === 0, `D4：#solid を直接開いて操作・visibilitychange・pagehide で書き込み 0 回・全キーと値が一致（${JSON.stringify(w.map(c => [c.key, c.hash]))}・${d}）`);
     await page.reload(); await page.waitForSelector('.solid-cv'); await wait(page, 600);
     const s1 = await snapshot(page);
-    ok(sameSnapshot(s0, s1).length === 0 && await sum(page) === '断面：四角形　面積 1（小数）', 'D4：再読み込みすると平面・視点は初めの状態（何も保存していない）で、記録は同じ');
+    ok(sameSnapshot(s0, s1).length === 0 && await sum(page) === '平面：z = 0.5　断面：四角形　面積 1（小数）', 'D4：再読み込みすると平面・視点は初めの状態（何も保存していない）で、記録は同じ');
     ok(page.errors.length === 0, `D1〜D4：ページのエラーなし ${page.errors}`);
     await ctx.close();
   }
@@ -304,7 +362,7 @@ try {
     ok(cached.length === 5, `Service Worker のキャッシュに js/solid/ の5つ（${cached}）`);
     await ctx.setOffline(true);
     await page.goto(U + '#solid').catch(() => {}); await page.reload().catch(() => {}); await wait(page, 1500);
-    ok(await page.locator('.solid-cv').count() === 1 && await sum(page) === '断面：四角形　面積 1（小数）', 'オフラインでも #solid が開けて描ける');
+    ok(await page.locator('.solid-cv').count() === 1 && await sum(page) === '平面：z = 0.5　断面：四角形　面積 1（小数）', 'オフラインでも #solid が開けて描ける');
     ok(page.errors.length === 0, `オフライン：ページのエラーなし ${page.errors}（取れなかった要求 ${JSON.stringify(failed)}）`);
     await ctx.close();
   }

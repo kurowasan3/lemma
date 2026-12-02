@@ -8,7 +8,7 @@ import * as G from './geom.js';
 import * as SC from './scene.js';
 import * as R from './render.js';
 import * as SH from './shapes.js';
-export const FILE_VERSION = '0.43.0';
+export const FILE_VERSION = '0.44.0';
 // app.js の版の確認用（読み込んだ立体のファイルすべて）
 export const FILE_VERSIONS = { 'js/solid/view.js': FILE_VERSION, 'js/solid/geom.js': G.FILE_VERSION, 'js/solid/scene.js': SC.FILE_VERSION, 'js/solid/render.js': R.FILE_VERSION, 'js/solid/shapes.js': SH.FILE_VERSION };
 
@@ -48,6 +48,52 @@ export function flipPlane(ps) {
   return { theta: 180 - ps.theta, phi: (ps.phi + 180) % 360, d: -ps.d, snap: ps.snap };
 }
 
+// ---------------------------------------------------------------------------
+// 座標平面（x = 一定・y = 一定・z = 一定）。法線は整数の方向（±1 の成分が1つ）なので、断面は厳密な道で計算される
+export const COORD_PRESETS = Object.freeze({ x: [90, 0], y: [90, 90], z: [0, 0] });   // 名前 → [傾き θ, 向き φ]
+export const COORD_STEP = 0.01;
+// 平面の向きが座標軸に垂直なら { name:'x'|'y'|'z', c:0|1|2, sign:±1 }（平面は sign·(座標) = d、つまり 座標 = sign·d）
+export function axisOf(fr) {
+  if (fr.dir.kind !== 'int') return null;
+  const nz = [0, 1, 2].filter(c => fr.dir.m[c] !== 0);
+  return nz.length === 1 ? { name: 'xyz'[nz[0]], c: nz[0], sign: fr.dir.m[nz[0]] } : null;
+}
+// 座標の値の範囲（位置の範囲を座標に直したもの）を 0.01 刻みの整数 k で。立方体なら −5〜105（−0.05〜1.05）
+export function coordRange(fr, ax) {
+  const a = ax.sign * fr.lo, b = ax.sign * fr.hi;
+  return { kmin: Math.round(Math.min(a, b) / COORD_STEP), kmax: Math.round(Math.max(a, b) / COORD_STEP) };
+}
+// 座標 k/100 から平面の位置（範囲の外は端に収め、頂点の 0.5% 以内なら吸い付く）
+export function coordPlane(fr, ax, k) {
+  const { kmin, kmax } = coordRange(fr, ax);
+  k = Math.max(kmin, Math.min(kmax, Math.round(k)));
+  return withSnap(fr, ax.sign * (k / 100));
+}
+// 打ち込んだ座標 c（範囲の外は端に収める。0.01 刻みには丸めない）
+export function coordPlaneTyped(fr, ax, c) {
+  const { kmin, kmax } = coordRange(fr, ax);
+  c = Math.max(kmin / 100, Math.min(kmax / 100, c));
+  return withSnap(fr, ax.sign * c);
+}
+// 数の表示：小数4桁まで。表示した値が中身（float）と違う（丸めた）ときだけ「≈」
+//   k/100 は「k/100 に最も近い float」なので、4桁の文字列を読み戻すと同じ float になり、≈ は付かない
+export function fmtNum(v) {
+  const r = Number(v.toFixed(4)) + 0;   // −0 → 0
+  const t = r < 0 ? `−${-r}` : String(r);
+  return { text: t, approx: r !== v && !(r === 0 && v === 0) };
+}
+// 平面の式。整数の法線なら式（先頭の係数を正にそろえる）、小数の法線なら null
+export function equationOf(fr, ps) {
+  if (fr.dir.kind !== 'int') return null;
+  let m = fr.dir.m.slice(), d = ps.d;
+  const first = m.find(x => x !== 0);
+  if (first < 0) { m = m.map(x => -x); d = -d; }
+  const terms = [];
+  m.forEach((a, c) => { if (a) terms.push((terms.length ? (a > 0 ? ' + ' : ' − ') : (a > 0 ? '' : '−')) + 'xyz'[c]); });
+  const f = fmtNum(d);
+  return `${terms.join('')} ${f.approx ? '≈' : '='} ${f.text}`;
+}
+
 // 面の名前：番号の最も小さい頂点から、隣の2頂点のうち番号の小さい方へ回る（立方体なら ABCD・EFGH・ABFE・BCGF・CDHG・ADHE）
 export function faceName(solid, f) {
   const F = solid.F[f], k = F.length, i0 = F.indexOf(Math.min(...F));
@@ -69,8 +115,11 @@ export function summaryOf(solid, sec, fr, ps) {
       s = sec.reason === 'N2_ZERO_EDGE' ? '断面を決められません（断面の頂点が重なっています）。位置か向きを少し動かしてください'
         : '断面を決められませんでした（内部の誤り）。位置か向きを少し動かしてください';
   }
-  if (ps.snap !== null) s += `。頂点 ${solid.names[ps.snap]} を通る`;
-  else {
+  const eq = equationOf(fr, ps);
+  if (eq) s = `平面：${eq}　${s}`;
+  // 面・辺と重なるときは「頂点を通る」を付けない（同じことのくり返しになる）
+  if (ps.snap !== null) { if (sec.state !== 'face' && sec.state !== 'segment') s += `。頂点 ${solid.names[ps.snap]} を通る`; }
+  else if (!axisOf(fr)) {   // 座標平面では座標の値が位置を表すので「近く」は書かない
     const nv = nearestVertex(fr, ps.d);
     if (nv.rel <= NEAR) s += `。頂点 ${solid.names[nv.k]} の近く`;
   }
@@ -110,6 +159,12 @@ export function createSolidView(root, deps = {}) {
       <button type="button" class="btn" data-v="reset">視点を戻す</button>
       <button type="button" class="btn" data-v="fit">全体を表示</button>
       <button type="button" class="btn" data-v="face">断面を正面から</button>
+      <button type="button" class="btn" data-v="axes" aria-pressed="false">座標軸を表示</button>
+    </div>
+    <div class="segment solid-coord" role="group" aria-label="座標平面">
+      <button type="button" data-ax="x" aria-pressed="false" aria-label="x = 一定の平面（yz 平面に平行）"><i>x</i> = 一定</button>
+      <button type="button" data-ax="y" aria-pressed="false" aria-label="y = 一定の平面（zx 平面に平行）"><i>y</i> = 一定</button>
+      <button type="button" data-ax="z" aria-pressed="false" aria-label="z = 一定の平面（xy 平面に平行）"><i>z</i> = 一定</button>
     </div>
     <div class="solid-ctl">
       ${ctlRow('pos', '位置', 0, 1000, 1, '')}
@@ -120,7 +175,7 @@ export function createSolidView(root, deps = {}) {
       <button type="button" class="btn" data-p="flip">表裏を反転</button>
       <button type="button" class="btn" data-p="reset">平面を戻す</button>
     </div>
-    <p class="muted solid-help">1本指（マウス）で回転、2本指・ホイールで拡大縮小、2回たたくと視点を戻します。傾きは真上（0度）からの角度、向きは水平な面での方角です。</p>`;
+    <p class="muted solid-help">1本指（マウス）で回転、2本指・ホイールで拡大縮小、2回たたくと視点を戻します。傾きは真上（0度）からの角度、向きは水平な面での方角です。座標は頂点 A が原点 O で、AB が x 軸、AD が y 軸、AE が z 軸の向きです。</p>`;
   const $ = (s) => root.querySelector(s);
   const cv = $('.solid-cv'), wrap = $('.solid-wrap'), sumEl = $('.solid-sum');
   const ctx = cv.getContext('2d');
@@ -129,6 +184,7 @@ export function createSolidView(root, deps = {}) {
   const radius = Math.max(...solid.V.map(p => Math.hypot(p[0] - center[0], p[1] - center[1], p[2] - center[2])));
 
   let view = { ...DEFAULT_VIEW };
+  let showAxes = false;
   let ps = { ...DEFAULT_PLANE };
   let size = { w: 0, h: 0, dpr: 1 };
   let frame = 0;
@@ -142,7 +198,7 @@ export function createSolidView(root, deps = {}) {
     const plane = planeOf(fr, ps);
     const sec = G.section(solid, plane);
     const vb = SC.viewBasis(view.yaw, view.pitch);
-    const res = SC.buildDisplayList(solid, sec, vb.w);
+    const res = SC.buildDisplayList(solid, sec, vb.w, { axes: showAxes });
     return { fr, plane, sec, vb, res, summary: summaryOf(solid, sec, fr, ps) };
   };
   const draw = () => {
@@ -161,17 +217,35 @@ export function createSolidView(root, deps = {}) {
 
   // 操作部品の表示を今の状態に合わせる
   const syncCtl = () => {
-    const fr = frameNow();
-    const t = Math.round((ps.d - fr.lo) / (fr.hi - fr.lo) * 1000);
+    const fr = frameNow(), ax = axisOf(fr);
     const set = (k, v, num) => { const r = row(k); r.querySelector('input[type=range]').value = String(v); const ni = r.querySelector('.sv-num'); if (document.activeElement !== ni) ni.value = String(num); };
-    set('pos', Math.max(0, Math.min(1000, t)), +ps.d.toFixed(4));
+    // 位置の行：座標平面のときは座標（0.01 刻み）、ほかは範囲の中の 0〜1000
+    const pr0 = row('pos'), rg = pr0.querySelector('input[type=range]'), lbl = ax ? ax.name : '位置';
+    pr0.querySelector('label').textContent = lbl;
+    pr0.querySelector('.sv-step[data-s="-1"]').setAttribute('aria-label', `${lbl}を減らす`);
+    pr0.querySelector('.sv-step[data-s="1"]').setAttribute('aria-label', `${lbl}を増やす`);
+    pr0.querySelector('.sv-num').setAttribute('aria-label', ax ? `${ax.name} 座標` : '位置');
+    pr0.classList.toggle('coord', !!ax);
+    if (ax) {
+      const { kmin, kmax } = coordRange(fr, ax), c = ax.sign * ps.d;
+      rg.min = String(kmin); rg.max = String(kmax);
+      set('pos', Math.max(kmin, Math.min(kmax, Math.round(c * 100))), Number(c.toFixed(4)) + 0);
+    } else {
+      rg.min = '0'; rg.max = '1000';
+      set('pos', Math.max(0, Math.min(1000, Math.round((ps.d - fr.lo) / (fr.hi - fr.lo) * 1000))), +ps.d.toFixed(4));
+    }
+    for (const b of root.querySelectorAll('.solid-coord button')) { const on = !!ax && ax.name === b.dataset.ax; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
+    const ab = root.querySelector('[data-v="axes"]'); ab.classList.toggle('on', showAxes); ab.setAttribute('aria-pressed', String(showAxes));
     set('theta', ps.theta, ps.theta);
     set('phi', ps.phi, ps.phi);
-    const pr = row('pos').querySelector('.sv-num'); pr.min = String(+fr.lo.toFixed(4)); pr.max = String(+fr.hi.toFixed(4));
+    const pr = row('pos').querySelector('.sv-num');
+    if (ax) { const { kmin, kmax } = coordRange(fr, ax); pr.min = String(kmin / 100); pr.max = String(kmax / 100); } else { pr.min = String(+fr.lo.toFixed(4)); pr.max = String(+fr.hi.toFixed(4)); }
     // 頂点の目盛り（同じ高さの頂点はまとめる）
     const groups = new Map();
     fr.h.forEach((x, k) => { const key = x.toFixed(9); if (!groups.has(key)) groups.set(key, { x, names: [] }); groups.get(key).names.push(solid.names[k]); });
-    row('pos').querySelector('.sv-ticks').innerHTML = [...groups.values()].map(g => `<span style="left:${((g.x - fr.lo) / (fr.hi - fr.lo) * 100).toFixed(3)}%">${esc(g.names.join(''))}</span>`).join('');
+    // 目盛りの位置はスライダーの値の向きに合わせる（座標平面で法線が負の向きなら、座標の向きは位置の向きと逆）
+    const frac = (h) => (ax ? (() => { const { kmin, kmax } = coordRange(fr, ax); return (ax.sign * h * 100 - kmin) / (kmax - kmin); })() : (h - fr.lo) / (fr.hi - fr.lo));
+    row('pos').querySelector('.sv-ticks').innerHTML = [...groups.values()].map(g => `<span style="left:${(frac(g.x) * 100).toFixed(3)}%">${esc(g.names.join(''))}</span>`).join('');
   };
   const update = () => { syncCtl(); request(); };
 
@@ -198,16 +272,33 @@ export function createSolidView(root, deps = {}) {
     Object.assign(ps, withSnap(fr, Math.max(fr.lo, Math.min(fr.hi, d))));
     update();
   };
+  const setCoordK = (k) => { const fr = frameNow(), ax = axisOf(fr); Object.assign(ps, coordPlane(fr, ax, k)); update(); };
+  const setCoordC = (c) => { const fr = frameNow(), ax = axisOf(fr); if (Number.isFinite(c)) Object.assign(ps, coordPlaneTyped(fr, ax, c)); update(); };
+  // 座標平面へ：傾きと向きを切り替え、範囲の中の割合を保った位置を 0.01 刻みに丸める
+  const setPreset = (name) => {
+    const cur = axisOf(frameNow());
+    if (cur && cur.name === name) return;
+    const [th, ph] = COORD_PRESETS[name];
+    setDir(th, ph);
+    const fr = frameNow(), ax = axisOf(fr);
+    Object.assign(ps, coordPlane(fr, ax, Math.round(ax.sign * ps.d * 100)));
+    update();
+  };
   const stepOf = {
-    pos: (s) => { const fr = frameNow(); setPosT(Math.round((ps.d - fr.lo) / (fr.hi - fr.lo) * 1000) + 10 * s); },
+    pos: (s) => {
+      const fr = frameNow(), ax = axisOf(fr);
+      if (ax) setCoordK(Math.round(ax.sign * ps.d * 100) + s);
+      else setPosT(Math.round((ps.d - fr.lo) / (fr.hi - fr.lo) * 1000) + 10 * s);
+    },
     theta: (s) => setDir(ps.theta + s, ps.phi),
     phi: (s) => setDir(ps.theta, ps.phi + s),
   };
   for (const k of ['pos', 'theta', 'phi']) {
     const r = row(k), range = r.querySelector('input[type=range]'), num = r.querySelector('.sv-num');
-    listen(range, 'input', () => (k === 'pos' ? setPosT(Number(range.value)) : k === 'theta' ? setDir(Number(range.value), ps.phi) : setDir(ps.theta, Number(range.value))));
-    listen(num, 'change', () => { const v = Number(num.value); if (k === 'pos') setPosD(v); else if (Number.isFinite(v)) (k === 'theta' ? setDir(v, ps.phi) : setDir(ps.theta, v)); else update(); });
+    listen(range, 'input', () => (k === 'pos' ? (axisOf(frameNow()) ? setCoordK(Number(range.value)) : setPosT(Number(range.value))) : k === 'theta' ? setDir(Number(range.value), ps.phi) : setDir(ps.theta, Number(range.value))));
+    listen(num, 'change', () => { const v = Number(num.value); if (k === 'pos') (axisOf(frameNow()) ? setCoordC(v) : setPosD(v)); else if (Number.isFinite(v)) (k === 'theta' ? setDir(v, ps.phi) : setDir(ps.theta, v)); else update(); });
     for (const b of r.querySelectorAll('.sv-step')) holdRepeat(b, () => stepOf[k](Number(b.dataset.s)));
+    listen(num, 'blur', syncCtl);   // 打ち込み中は書き換えないので、離れたときに今の値（端に収めた値など）へ合わせる
   }
   // 押し続けると繰り返す（0.4秒後から 0.08秒ごと）。キーボードの決定は click（detail 0）で1回
   function holdRepeat(btn, fn) {
@@ -222,6 +313,7 @@ export function createSolidView(root, deps = {}) {
     listen(btn, 'click', (e) => { if (e.detail === 0) fn(); });
     timers.add({ stop });
   }
+  listen($('.solid-coord'), 'click', (e) => { const b = e.target.closest('button[data-ax]'); if (b) setPreset(b.dataset.ax); });
   listen($('.solid-pbtn'), 'click', (e) => {
     const b = e.target.closest('button[data-p]'); if (!b) return;
     ps = b.dataset.p === 'flip' ? flipPlane(ps) : { ...DEFAULT_PLANE };
@@ -237,6 +329,7 @@ export function createSolidView(root, deps = {}) {
     const b = e.target.closest('button[data-v]'); if (!b) return;
     if (b.dataset.v === 'reset') setView(DEFAULT_VIEW.yaw, DEFAULT_VIEW.pitch, 1);
     else if (b.dataset.v === 'fit') setView(view.yaw, view.pitch, 1);
+    else if (b.dataset.v === 'axes') { showAxes = !showAxes; update(); }
     else { const f = SC.faceOnView(frameNow().n); setView(f.yaw, f.pitch); }
   });
   const pointers = new Map();
@@ -300,7 +393,7 @@ export function createSolidView(root, deps = {}) {
     },
     get destroyed() { return destroyed; },
     // テスト・確かめ用
-    get state() { return { view: { ...view }, plane: { ...ps } }; },
+    get state() { return { view: { ...view }, plane: { ...ps }, axes: showAxes }; },
     get last() { return last; },
     get listeners() { return offs.length; },
     setPlane(p) { ps = { ...ps, ...p }; update(); },

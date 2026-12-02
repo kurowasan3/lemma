@@ -5,7 +5,7 @@
 //     proj：{ u, v（画面の横・縦の向き）, c:[x,y,z]（画面の中心に来る点）, scale（1 あたりの CSS px）, width, height（CSS px）, dpr }
 //     theme：{ text, text3, primary, primarySoft, bg, font }（CSS の変数の値。明るい・暗いの両方に従う）
 //   大きさが 0 の canvas には何もしない（隠れている間・配置の前）
-export const FILE_VERSION = '0.43.0';
+export const FILE_VERSION = '0.44.0';
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
@@ -45,7 +45,30 @@ export function drawScene(ctx, list, geo, proj, theme) {
   };
   for (const it of list) {
     ctx.save();
-    if (it.kind === 'edge') {
+    if (it.kind === 'axis') {
+      // 層1：座標軸（補助の線。立体の外の部分だけ。矢印と名前）
+      const at = (t) => { const q = [0, 0, 0]; q[it.axis] = t; return P(q); };
+      for (const [t0, t1] of it.spans) line(at(t0), at(t1), theme.text3, 1.2, false);
+      const tip = at(it.tip), back = at(it.tip - 0.1);
+      let dx = tip[0] - back[0], dy = tip[1] - back[1];
+      const L = Math.hypot(dx, dy);
+      if (L > 1e-6) {   // 軸が視線とほぼ平行なら矢印は描かない
+        dx /= L; dy /= L;
+        ctx.fillStyle = theme.text3; ctx.beginPath();
+        ctx.moveTo(tip[0], tip[1]); ctx.lineTo(tip[0] - 9 * dx - 4 * dy, tip[1] - 9 * dy + 4 * dx); ctx.lineTo(tip[0] - 9 * dx + 4 * dy, tip[1] - 9 * dy - 4 * dx); ctx.closePath(); ctx.fill();
+      } else { dx = 0.7; dy = -0.7; }
+      ctx.font = `italic 600 15px ${theme.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4; ctx.strokeStyle = theme.bg; ctx.setLineDash([]); ctx.strokeText(it.key, tip[0] + dx * 13, tip[1] + dy * 13);
+      ctx.fillStyle = theme.text3; ctx.fillText(it.key, tip[0] + dx * 13, tip[1] + dy * 13);
+    } else if (it.kind === 'origin') {
+      // 層8：原点 O。原点にある頂点の名前と反対の側に置く
+      const p = P([0, 0, 0]), vi = geo.V.findIndex(v => v[0] === 0 && v[1] === 0 && v[2] === 0);
+      let dx = -0.6, dy = 0.8;
+      if (vi >= 0) { dx = -(sc[vi][0] - mid[0]); dy = -(sc[vi][1] - mid[1]); const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L; }
+      ctx.font = `600 14px ${theme.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4; ctx.strokeStyle = theme.bg; ctx.setLineDash([]); ctx.strokeText('O', p[0] + dx * 13, p[1] + dy * 13);
+      ctx.fillStyle = theme.text3; ctx.fillText('O', p[0] + dx * 13, p[1] + dy * 13);
+    } else if (it.kind === 'edge') {
       // 層2（隠れた辺：破線）・層6（見える辺：実線）。style 'none'（真横と真横、承認 A5）は描かない
       if (it.style !== 'none') {
         const [a, b] = it.key.split('-').map(Number);
