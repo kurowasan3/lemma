@@ -31,6 +31,11 @@ try {
     ok(btns.join('/') === '平面/空間/複素数平面/立体の切断', `グラフの種類の切り替えが4つ（${btns.join('/')}）`);
     ok(await page.evaluate(() => getComputedStyle(document.querySelector('.gmode')).gridTemplateColumns.split(' ').length) === 4, '4列で並ぶ');
     const before = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).graphMode ?? null);
+    // グラフの画面は開いたときに式の保存を 0.5秒後に予約する（今までの動き）。それが済んでから区間を始める（計画 §12.3 の D3 の前提と同じ）
+    await page.evaluate(() => new Promise((res) => {
+      let n = window.__storageLog.length, quiet = 0;
+      const t = setInterval(() => { if (window.__storageLog.length === n) quiet += 100; else { n = window.__storageLog.length; quiet = 0; } if (quiet >= 1000) { clearInterval(t); res(); } }, 100);
+    }));
     await mark(page, 'solid');
     await page.click('.gmode button[data-solid]'); await wait(page, 1200);
     ok(new URL(page.url()).hash === '#solid', '#solid へ移る');
@@ -100,7 +105,7 @@ try {
     // 保存を書かない（入ってから操作のあいだ）
     await mark(page, null);
     const w = (await callsIn(page, 'solid')).filter(c => c.op !== 'get');
-    ok(w.length === 0, `立体の画面の操作のあいだ保存を書かない（${JSON.stringify(w.map(c => c.key))}）`);
+    ok(w.length === 0, `立体の画面の操作のあいだ保存を書かない（${JSON.stringify(w.map(c => [c.key, c.hash, c.len]))}）`);
     ok(await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).graphMode ?? null) === before, 'state.graphMode は変わらない');
     // 画面を移ると片付く
     await page.click('.tabbar a[data-tab="today"]'); await wait(page, 800);
