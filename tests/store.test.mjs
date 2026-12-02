@@ -305,5 +305,46 @@ const codes = (rep) => [...rep.errors, ...rep.warnings].map(x => x.code);
   ok(S.stable(S.mergePstat(fm, { y: fresh }, flog)) === S.stable(fm) && S.stable(S.mergePstat(fm, { y: five }, flog)) === S.stable(fm), 'その結果をもう一度合わせても変わらない');
 }
 
+// ================================================================ U2（S2a 実装計画 v3 §12.3）：store.save の実際の振る舞い
+// U2-1：同じ状態をもう一度 save しても setItem・removeItem は0回（書き込みが起きない）
+// U2-2：内容を変えて save すると setItem は1回で、lemma.v2 の値は JSON.stringify(state) と同じ。load で同じ内容に戻る
+{
+  const mem = memStorage(), calls = [];
+  const counted = {
+    getItem: (k) => mem.getItem(k),
+    setItem: (k, v) => { calls.push(['set', k]); mem.setItem(k, v); },
+    removeItem: (k) => { calls.push(['remove', k]); mem.removeItem(k); },
+    key: (i) => mem.key(i),
+    get length() { return mem.length; },
+  };
+  // 読み込み直後の形（足りないキーを既定値で補った形）の状態を使う。v0.6 の記録をそのまま渡すと、load がキーを補うので文字列が変わる
+  const pre = memStorage(); pre.setItem(S.KEY, JSON.stringify(base));
+  const st0 = S.createStore(pre, { now: () => NOW }).load().state;
+  const store = S.createStore(counted, { now: () => NOW, app: 'u2' });
+  const ld = store.load();
+  ok(ld.status === 'new', `U2：空の保存先（${ld.status}）`);
+  const r1 = store.save(st0);
+  const writes1 = calls.filter(c => c[1] === S.KEY && c[0] === 'set').length;
+  ok(r1.ok && writes1 === 1 && mem.getItem(S.KEY) === JSON.stringify(st0), `U2-2（初めて）：setItem 1回で JSON.stringify(state) と同じ（${writes1}回）`);
+  calls.length = 0;
+  const r2 = store.save(clone(st0));
+  ok(r2.ok && calls.length === 0, `U2-1：同じ状態をもう一度 save → setItem・removeItem 0回（${JSON.stringify(calls)}）`);
+  const r3 = store.save(st0);
+  ok(r3.ok && calls.length === 0, 'U2-1：同じオブジェクトを3回目に save しても0回');
+  // 内容を変える
+  const st1 = clone(st0); st1.log.push({ p: st1.log[0].p, t: NOW + 1000, g: 3, sg: 'full' });
+  calls.length = 0;
+  const r4 = store.save(st1);
+  const sets = calls.filter(c => c[0] === 'set'), removes = calls.filter(c => c[0] === 'remove');
+  ok(r4.ok && sets.length === 1 && sets[0][1] === S.KEY && removes.length === 0, `U2-2：内容を変えると setItem 1回（キー ${S.KEY}）（${JSON.stringify(calls)}）`);
+  ok(mem.getItem(S.KEY) === JSON.stringify(st1), 'U2-2：保存した値は JSON.stringify(state) と同じ');
+  const again = S.createStore(counted, { now: () => NOW, app: 'u2b' }).load();
+  ok(again.status === 'ok' && JSON.stringify(again.state) === JSON.stringify(st1), `U2-2：load で同じ内容に戻る（${again.status}）`);
+  // 読み直した別の store でも、同じ状態の save は書かない
+  calls.length = 0;
+  const s2 = S.createStore(counted, { now: () => NOW, app: 'u2c' }); s2.load();
+  ok(s2.save(clone(st1)).ok && calls.length === 0, 'U2-1：読み込んだ直後に同じ状態を save しても0回');
+}
+
 console.log(`store.test: ${pass} 件 OK${fail ? `、${fail} 件失敗` : ''}`);
 process.exitCode = fail ? 1 : 0;
