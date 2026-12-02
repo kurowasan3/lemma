@@ -79,6 +79,24 @@ try {
     out.stage2 = cases.filter(c => c.stage && c.stage.includes('2')).length;
     out.sceneDiff = scenes.filter(x => JSON.stringify(SC.buildDisplayList(cube, G.section(cube, x.plane), x.w)) !== x.list).length;
     out.scenes = scenes.length;
+    // X2（工程3）：このエンジンの Math.sin・Math.cos で、刻みの視点の w の成分が定義域に入り、面の符号の列が単調
+    {
+      const St = SC.ANGLE_STEP, N = 1500;
+      let pts = 0, dom = 0, nonMono = 0, snaps = 0;
+      const sweeps = [];
+      for (const c0 of [0, Math.PI / 2, -Math.PI / 2, Math.PI]) for (const p of [0, SC.quantize(0.2), SC.quantize(-0.7), SC.PITCH_MAX, -SC.PITCH_MAX]) sweeps.push((k) => [SC.quantize(c0) + k * St, p]);
+      for (const y of [0, SC.quantize(Math.PI / 2), SC.quantize(0.6), SC.quantize(Math.PI)]) { sweeps.push((k) => [y, k * St]); sweeps.push((k) => [y, SC.PITCH_MAX - (k + N) * St]); sweeps.push((k) => [y, -SC.PITCH_MAX + (k + N) * St]); }
+      for (const at of sweeps) {
+        const seq = cube.normals.map(() => []);
+        for (let k = -N; k <= N; k++) {
+          const [y, p] = at(k), vb = SC.viewBasis(y, p); pts++;
+          for (let c = 0; c < 3; c++) { const a = Math.abs(vb.w[c]); if (!(a === 0 || (a >= 2 ** -24 && a <= 1))) dom++; if (vb.raw[c] !== 0 && Math.abs(vb.raw[c]) < 2 ** -24) snaps++; }
+          cube.normals.forEach((nf, f) => seq[f].push(G.dotSign(nf, vb.w)));
+        }
+        for (const s of seq) if (!(s.every((x, i) => !i || x >= s[i - 1]) || s.every((x, i) => !i || x <= s[i - 1]))) nonMono++;
+      }
+      out.x2 = { sweeps: sweeps.length, pts, dom, nonMono, snaps };
+    }
     return out;
   }, { cases, tableBits, scenes });
   console.log(`  ${name}：${res.ua}`);
@@ -86,6 +104,7 @@ try {
   ok(res.eft.bad === 0, `${name}：TwoProduct・TwoSum・展開 ${res.eft.n} 件がすべて BigInt と一致`);
   ok(res.diffN === 0 && res.stage2 > 0, `${name}：境目の ${res.cases} 例（段2を通る例 ${res.stage2}）の種類・識別子・符号・段・面積のビットが Node と同じ ${JSON.stringify(res.diff)}`);
   ok(res.sceneDiff === 0, `${name}：描く物の一覧（${res.scenes} 組の断面と視線）が Node と同じ`);
+  ok(res.x2.dom === 0 && res.x2.nonMono === 0, `${name}：X2 ${res.x2.sweeps} 本の掃引・${res.x2.pts} 視点で w は定義域の中、面の符号は単調（外 ${res.x2.dom}・行ったり来たり ${res.x2.nonMono}・0 にした成分 ${res.x2.snaps}）`);
   ok(errs.length === 0, `${name}：ページのエラーなし ${errs}`);
   await ctx.close();
 }

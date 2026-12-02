@@ -63,11 +63,12 @@ process.exit(ok ? 0 : 1);`]],
   ['立体の切断（S2a）：三角関数の表の独立検証 U1（BigInt の区間演算）', 'node', ['tests/solid_u1.mjs']],
   ['立体の切断（S2a）：検査・符号・断面・誤差の上限・数え上げ（凸包の方法と照合）', 'node', ['tests/solid.test.mjs']],
   ['立体の切断（S2a）：描く物の一覧（層・線の種類・二重に描かない）', 'node', ['tests/solid_scene.test.mjs']],
+  ['立体の切断（S2a）：視点の刻み X2・線の種類の変化 T-V1・6通りの組 T-V2・決定的 T-V3・描画', 'node', ['tests/solid_view.test.mjs']],
   ['複素数平面・ベクトルの式（plane.js）の単体テスト', 'node', ['tests/plane.test.mjs']],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['演習画面の配置とキーパッド（Chromium）', 'node', ['tests/e2e_player.mjs']], ['検索の遷移と復元・絞り込み（Phase 6）', 'node', ['tests/e2e_search.mjs']], ['定着度・日ごとの履歴・PC の配置（Phase 7）', 'node', ['tests/e2e_map.mjs']], ['立体の切断（S2a）：誤差の無い変換と境目（Chromium）', 'node', ['tests/e2e_solid_eft.mjs']], ['U2 の e2e の準備：保存の見張りと前提', 'node', ['tests/e2e_u2_prep.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['演習画面の配置とキーパッド（Chromium）', 'node', ['tests/e2e_player.mjs']], ['検索の遷移と復元・絞り込み（Phase 6）', 'node', ['tests/e2e_search.mjs']], ['定着度・日ごとの履歴・PC の配置（Phase 7）', 'node', ['tests/e2e_map.mjs']], ['立体の切断（S2a）：誤差の無い変換と境目（Chromium）', 'node', ['tests/e2e_solid_eft.mjs']], ['U2 の e2e の準備：保存の見張りと前提', 'node', ['tests/e2e_u2_prep.mjs']], ['立体の切断（S2a）：画面の入口・操作・後片付け（Chromium）', 'node', ['tests/e2e_solid_view.mjs']]);
 
 let failed = 0;
 for (const [name, cmd, args] of steps) {
