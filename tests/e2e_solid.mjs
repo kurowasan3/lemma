@@ -296,13 +296,16 @@ try {
     const page = await ctx.newPage(); page.errors = []; page.on('pageerror', e => page.errors.push(String(e)));
     await page.goto(U + '#today');
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 20000 }).catch(() => {});
+    // Service Worker が働いてからもう一度読み込む（最初の読み込みで取ったデータは Service Worker を通っていないのでキャッシュに無い。e2e_dist と同じ手順）
+    await page.reload(); await wait(page, 1500);
+    const failed = []; page.on('requestfailed', r => failed.push(r.url().replace(U, '')));
     await page.waitForFunction(async () => { const ks = await caches.keys(); for (const k of ks) { const c = await caches.open(k); if (await c.match('js/solid/view.js') || await c.match(new URL('js/solid/view.js', location.href).href)) return true; } return false; }, null, { timeout: 20000 }).catch(() => {});
     const cached = await page.evaluate(async () => { const out = []; for (const k of await caches.keys()) { const c = await caches.open(k); for (const f of ['geom', 'scene', 'shapes', 'render', 'view']) if (await c.match(new URL(`js/solid/${f}.js`, location.href).href)) out.push(f); } return out; });
     ok(cached.length === 5, `Service Worker のキャッシュに js/solid/ の5つ（${cached}）`);
     await ctx.setOffline(true);
     await page.goto(U + '#solid').catch(() => {}); await page.reload().catch(() => {}); await wait(page, 1500);
     ok(await page.locator('.solid-cv').count() === 1 && await sum(page) === '断面：四角形　面積 1（小数）', 'オフラインでも #solid が開けて描ける');
-    ok(page.errors.length === 0, `オフライン：ページのエラーなし ${page.errors}`);
+    ok(page.errors.length === 0, `オフライン：ページのエラーなし ${page.errors}（取れなかった要求 ${JSON.stringify(failed)}）`);
     await ctx.close();
   }
   // ---------- 立体のデータを壊したファイルが配信されたとき（検査に不合格 →「この立体は表示できません」と構造のある console.error）
