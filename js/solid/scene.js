@@ -7,7 +7,7 @@
 // 辺の線の種類（隣り合う2面の組）：前面を含む → 実線、背面と背面・背面と真横 → 破線、真横と真横 → 描かない（承認 A5、style 'none'）
 // 種類 B の輪郭（元の辺と一致）は、元の辺の規則で層4か7に入れ、同じ辺を層2・6には入れない（二重に描かない。§9.2）
 import { dotSign, DOMAIN } from './geom.js';
-export const FILE_VERSION = '0.44.0';
+export const FILE_VERSION = '0.45.0';
 
 export const LAYER = Object.freeze({ AXIS: 1, HIDDEN_EDGE: 2, FILL: 3, DASHED: 4, VISIBLE_EDGE: 6, SOLID: 7, LABEL: 8 });
 

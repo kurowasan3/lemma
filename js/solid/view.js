@@ -8,7 +8,7 @@ import * as G from './geom.js';
 import * as SC from './scene.js';
 import * as R from './render.js';
 import * as SH from './shapes.js';
-export const FILE_VERSION = '0.44.0';
+export const FILE_VERSION = '0.45.0';
 // app.js の版の確認用（読み込んだ立体のファイルすべて）
 export const FILE_VERSIONS = { 'js/solid/view.js': FILE_VERSION, 'js/solid/geom.js': G.FILE_VERSION, 'js/solid/scene.js': SC.FILE_VERSION, 'js/solid/render.js': R.FILE_VERSION, 'js/solid/shapes.js': SH.FILE_VERSION };
 
