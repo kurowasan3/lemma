@@ -8,9 +8,12 @@ import * as G from './geom.js';
 import * as SC from './scene.js';
 import * as R from './render.js';
 import * as SH from './shapes.js';
-export const FILE_VERSION = '0.46.0';
+import * as PF from './profile.js';
+import * as PN from './panel.js';
+import * as EX from './exact.js';
+export const FILE_VERSION = '0.47.0';
 // app.js の版の確認用（読み込んだ立体のファイルすべて）
-export const FILE_VERSIONS = { 'js/solid/view.js': FILE_VERSION, 'js/solid/geom.js': G.FILE_VERSION, 'js/solid/scene.js': SC.FILE_VERSION, 'js/solid/render.js': R.FILE_VERSION, 'js/solid/shapes.js': SH.FILE_VERSION };
+export const FILE_VERSIONS = { 'js/solid/view.js': FILE_VERSION, 'js/solid/geom.js': G.FILE_VERSION, 'js/solid/scene.js': SC.FILE_VERSION, 'js/solid/render.js': R.FILE_VERSION, 'js/solid/shapes.js': SH.FILE_VERSION, 'js/solid/profile.js': PF.FILE_VERSION, 'js/solid/panel.js': PN.FILE_VERSION, 'js/solid/exact.js': EX.FILE_VERSION };
 
 export const DEFAULT_VIEW = Object.freeze({ yaw: SC.quantize(30 * Math.PI / 180), pitch: SC.quantize(25 * Math.PI / 180), zoom: 1 });
 // 平面の初めの状態：z = 一定で、立体の高さの真ん中（立方体 0.5・直方体 2・三角柱 1）
@@ -201,9 +204,21 @@ export function createSolidView(root, deps = {}) {
       <button type="button" class="btn" data-p="flip">表裏を反転</button>
       <button type="button" class="btn" data-p="reset">平面を戻す</button>
     </div>
+    <section class="solid-panel" aria-label="断面図と断面積">
+      <h3 class="solid-ph">断面図と断面積 <span class="solid-badge">厳密</span></h3>
+      <p class="muted solid-pnote" hidden>座標平面（x・y・z = 一定）のときに、断面図と断面積 S(t) のグラフを出します。</p>
+      <div class="solid-pgrid">
+        <div class="solid-pbox"><div class="solid-pwrap"><canvas class="solid-sv" role="img" aria-label=""></canvas></div><p class="solid-pts"></p></div>
+        <div class="solid-pbox"><div class="solid-pwrap"><canvas class="solid-sg" role="img" aria-label=""></canvas></div><div class="solid-ptext"></div></div>
+      </div>
+    </section>
     <p class="muted solid-help">1本指（マウス）で回転、2本指・ホイールで拡大縮小、2回たたくと視点を戻します。傾きは真上（0度）からの角度、向きは水平な面での方角です。<span class="solid-axes-text"></span></p>`;
   const $ = (s) => root.querySelector(s);
   const cv = $('.solid-cv'), wrap = $('.solid-wrap'), sumEl = $('.solid-sum');
+  const svCv = $('.solid-sv'), sgCv = $('.solid-sg'), svCtx = svCv.getContext('2d'), sgCtx = sgCv.getContext('2d');
+  let psize = { w: 0, h: 0, dpr: 1 };
+  const profiles = new Map();   // 立体の id・軸 → axisProfile（変わらないので作り置く）
+  const profileOf = (c) => { const k = `${solid.id}:${c}`; if (!profiles.has(k)) { const p = PF.axisProfile(solid, c); if (!p.ok) console.error({ code: p.error.code, shape: solid.name, axis: 'xyz'[c], info: p.error }); profiles.set(k, p); } return profiles.get(k); };
   const ctx = cv.getContext('2d');
   const row = (k) => root.querySelector(`.solid-row[data-k="${k}"]`);
   let center = null, radius = 1;
@@ -244,7 +259,45 @@ export function createSolidView(root, deps = {}) {
     if (!r.res.ok) return;
     const pts = new Map(r.sec.ids.map((id, i) => [id, r.sec.points[i]]));
     const scale = (Math.min(size.w, size.h) / 2) * 0.78 / radius * view.zoom;
-    R.drawScene(ctx, r.res.list, { V: solid.V, names: solid.names, pts }, { u: r.vb.u, v: r.vb.v, c: center, scale, width: size.w, height: size.h, dpr: size.dpr }, R.themeFrom(root));
+    const theme = R.themeFrom(root);
+    R.drawScene(ctx, r.res.list, { V: solid.V, names: solid.names, pts }, { u: r.vb.u, v: r.vb.v, c: center, scale, width: size.w, height: size.h, dpr: size.dpr }, theme);
+    drawPanel(r.fr, theme);
+  };
+  // 断面図と S(t)（座標平面のときだけ）
+  const drawPanel = (fr, theme) => {
+    const ax = axisOf(fr), grid = $('.solid-pgrid'), note = $('.solid-pnote'), badge = $('.solid-badge');
+    grid.hidden = !ax; note.hidden = !!ax; badge.hidden = !ax;
+    if (!ax) { last.panel = null; return; }
+    const c = ax.c, tNum = ax.sign * ps.d, prof = profileOf(c);
+    // t の有理数：画面に出した10進の値（小数4桁まで）。表せなければ float の値そのもの（表示は小数）
+    const shown = EX.frFromShown(tNum), t = shown || EX.frFromDyadic(tNum);
+    const sd = PF.exactSection(solid, c, t, tNum);
+    const [un, vn] = PF.axisNames(c), [ui, vi] = PF.PLANE_AXES[c];
+    const bb = (i) => { const xs = solid.V.map(p => p[i]), lo = Math.min(...xs), hi = Math.max(...xs), m = Math.max(0.5, (hi - lo) * 0.15); return [lo - m, hi + m]; };
+    const nameOf = (id) => (id[0] === 'v' ? solid.names[Number(id.slice(2))] : '');
+    const fmt = (f) => (shown ? f.text() : `≈${+f.toNumber().toFixed(4)}`);   // t が小数4桁で書けないときは小数で（厳密な表示はしない）
+    PN.drawSectionView(svCtx, sd, { width: psize.w, height: psize.h, dpr: psize.dpr, box: [bb(ui), bb(vi)], names: [un, vn], labels: sd.ids.map(nameOf) }, theme);
+    const lo = prof.breaks[0], hi = prof.breaks[prof.breaks.length - 1], m = Math.max(0.5, (hi - lo) * 0.12);
+    PN.drawProfile(sgCtx, prof, tNum, { width: psize.w, height: psize.h, dpr: psize.dpr, range: [lo - m, hi + m], name: 't' }, theme);
+    // 文：点の座標・S(t) の式・S(t) の値・∫
+    const ptsText = sd.ids.length
+      ? `断面の点（${un}, ${vn}）：` + sd.ids.map((id, i) => { const nm = id[0] === 'v' ? `頂点 ${nameOf(id)}` : `辺 ${id.slice(2).split('-').map(k => solid.names[k]).join('')} 上`; return `${nm} (${fmt(sd.uv[i][0])}, ${fmt(sd.uv[i][1])})`; }).join('、')
+      : '断面なし（平面が立体と交わりません）';
+    $('.solid-pts').textContent = ptsText;
+    const pc = prof.ok ? PF.pieceAt(prof, t) : null;
+    const sNow = prof.ok ? PF.sAt(prof, t) : null;
+    const piecesText = prof.ok ? prof.pieces.map(q => `S(t) = ${PF.quadText(q.coef)}（${q.a} ≤ t ≤ ${q.b}）`).join('<br>') : '';
+    const lines = prof.ok ? [
+      `<p class="solid-sfx">平面 ${ax.name} = t の断面積 ${pc ? `S(t) = ${PF.quadText(pc.coef)}（${pc.a} ≤ t ≤ ${pc.b}）` : 'S(t) = 0（立体の外）'}</p>`,
+      `<p>S(${fmt(t)}) = ${fmt(sNow)}${sd.state === 'face' ? '（面と重なる。面の面積）' : ''}</p>`,
+      `<p>体積 ∫ S(t) dt（${lo}〜${hi}）= ${prof.volume.text()}</p>`,
+      `<p>平面より ${ax.name} の小さい側 ∫ S(t) dt（${lo}〜${fmt(t)}）= ${fmt(PF.integralTo(prof, t))}</p>`,
+      prof.pieces.length > 1 ? `<p class="muted">区間ごと：<br>${piecesText}</p>` : '',
+    ] : ['<p class="solid-err">断面積の式を決められませんでした（内部の誤り）</p>'];
+    $('.solid-ptext').innerHTML = lines.join('');
+    svCv.setAttribute('aria-label', `断面図（${un}, ${vn}）。${ptsText}`);
+    sgCv.setAttribute('aria-label', `断面積 S(t) のグラフ。${pc ? `S(t) = ${PF.quadText(pc.coef)}` : 'S(t) = 0'}、今の t = ${fmt(t)}`);
+    last.panel = { axis: ax.name, t: t.toString(), exactT: !!shown, state: sd.state, uv: sd.uv.map(p => p.map(f => f.toString())), S: sNow && sNow.toString(), volume: prof.ok ? prof.volume.toString() : null, below: prof.ok ? PF.integralTo(prof, t).toString() : null, pieces: prof.ok ? prof.pieces.map(q => [q.a, q.b, PF.quadText(q.coef)]) : null };
   };
   const request = () => { if (!destroyed && !frame) frame = raf(draw); };
 
@@ -412,10 +465,13 @@ export function createSolidView(root, deps = {}) {
     size = { w: Math.round(r.width), h: Math.round(r.height), dpr };
     cv.width = Math.round(size.w * dpr); cv.height = Math.round(size.h * dpr);
     cv.style.width = size.w + 'px'; cv.style.height = size.h + 'px';
+    const pw = $('.solid-pwrap').getBoundingClientRect();
+    psize = { w: Math.round(pw.width), h: Math.round(pw.height), dpr };
+    for (const c of [svCv, sgCv]) { c.width = Math.round(psize.w * dpr); c.height = Math.round(psize.h * dpr); }   // 大きさは CSS（枠いっぱい）。ここで style を変えると大きさの監視が回り続ける
     request();
   };
   let ro = null;
-  if (RO) { ro = new RO(resize); ro.observe(wrap); }
+  if (RO) { ro = new RO(resize); ro.observe(wrap); ro.observe($('.solid-pwrap')); }
   resize();
   // 明るい・暗いの切り替え（設定の「自動」のとき）に描き直す
   if (mm) { const q = mm('(prefers-color-scheme: dark)'); if (q && q.addEventListener) listen(q, 'change', request); }
