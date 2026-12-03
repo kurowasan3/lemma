@@ -7,7 +7,7 @@
 //   決めていないので、16ulp で足りるかは〔未検証〕。式の中の小数（0.1 など）は、float の値の前後 1ulp も含める。
 //   断面の平面の2つの座標は P1 と同じ（x = t は (y, z)、y = t は (x, z)、z = t は (x, y)）。何も保存しない
 import { parse, splitRelation, compile, freeVars } from '../parser.js';
-export const FILE_VERSION = '0.50.0';
+export const FILE_VERSION = '0.51.0';
 
 export const MAX_PARTS = 4;          // カンマで区切った条件の数（1つの条件は「a <= b」か「a <= b <= c」）
 export const DEFAULT_BOX = 3;        // 計算の範囲 |x|,|y|,|z| ≤ B
@@ -168,6 +168,18 @@ function probesMissed(sol, c, t, probes, B, NV) {
 
 // ---------------------------------------------------------------------------------------------
 // 方法 A：断面積の値
+// Gauss–Kronrod 15 点（7 点の Gauss を含む。QUADPACK qk15 の節点と重み。K15 は 22 次まで、G7 は 13 次まで厳密：tests で確かめる）
+const XGK = [0.991455371120812639206854697526329, 0.949107912342758524526189684047851, 0.864864423359769072789712788640926, 0.741531185599394439863864773280788, 0.586087235467691130294144845693013, 0.405845151377397166906606412076961, 0.207784955007898467600689403773245, 0];
+const WGK = [0.022935322010529224963732008058970, 0.063092092629978553290700663189204, 0.104790010322250183839876322541518, 0.140653259715525918745189590510238, 0.169004726639267902826583426598550, 0.190350578064785409913256402421014, 0.204432940075298892414161999234649, 0.209482141084727828012999174891714];
+const WG7 = [0.129484966168869693270611432679082, 0.279705391489276667901467771423780, 0.381830050505118944950369775488975, 0.417959183673469387755102040816327];
+export const GK15 = Object.freeze({ XGK, WGK, WG7 });
+// [a, b] で f を、cos の置き換え（端の √ の形をなめらかに）＋ Gauss–Kronrod 15 点で：{ k（15 点の値）, g（7 点の値） }
+function gkCos(f, a, b) {
+  const h = (b - a) / 2, F = (x) => { const th = Math.PI * (x + 1) / 2; return f(a + (b - a) * (1 - Math.cos(th)) / 2) * Math.sin(th); };
+  let k = WGK[7] * F(0), g = WG7[3] * F(0);
+  for (let i = 0; i < 7; i++) { const s2 = F(XGK[i]) + F(-XGK[i]); k += WGK[i] * s2; if (i % 2 === 1) g += WG7[(i - 1) / 2] * s2; }
+  return { k: k * h * Math.PI / 2, g: g * h * Math.PI / 2 };
+}
 const GL = {};
 function gauss(n) {
   if (GL[n]) return GL[n];
@@ -193,22 +205,24 @@ function quadCos(f, a, b, n) {
 }
 // 1本の線（u 固定）の上で条件をみたす区間：[{ lo, hi, aLo, aHi }]（a は端で効いている条件の番号、範囲の端は −1）
 //   hints：格子のほかに調べる v（ほかの線で見つけた区間の真ん中。細い部分の端の近くで、区間が格子の間に入っても見つけられるように）
-function lineIntervals(sol, c, t, u, B, NV, hints = null) {
+function lineIntervals(sol, c, t, u, B, NV, hints = null, vw = null) {
   const [ui, vi] = PA[c], p = { x: 0, y: 0, z: 0 };
   p[AX[c]] = t; p[AX[ui]] = u;
   const at = (v) => { p[AX[vi]] = v; let best = Infinity, arg = -1; for (let i = 0; i < sol.conds.length; i++) { const g = sol.conds[i].f(p); if (!(g >= best)) { best = g; arg = i; } } return [best, arg]; };
   const inside = (v) => at(v)[0] >= 0;
   const root = (a, b) => { const sa = inside(a); for (let k = 0; k < 64 && Math.abs(b - a) > 1e-14 * (1 + Math.abs(a)); k++) { const m = (a + b) / 2; if (inside(m) === sa) a = m; else b = m; } return (a + b) / 2; };
-  let vs = []; for (let k = 0; k <= NV; k++) vs.push(-B + 2 * B * k / NV);
-  if (hints && hints.length) vs = [...new Set(vs.concat(hints.filter(h => h > -B && h < B)))].sort((a, b) => a - b);
-  const out = []; let cur = null, prevV = -B;
+  // vw：v を調べる窓 [v0, v1]（立体を囲む箱を少し広げたもの。窓の端は立体の外なので、範囲の端の扱いは要らない）。無ければ [−B, B]
+  const V0 = vw ? vw[0] : -B, V1 = vw ? vw[1] : B;
+  let vs = []; for (let k = 0; k <= NV; k++) vs.push(V0 + (V1 - V0) * k / NV);
+  if (hints && hints.length) vs = [...new Set(vs.concat(hints.filter(h => h > V0 && h < V1)))].sort((a, b) => a - b);
+  const out = []; let cur = null, prevV = V0;
   for (let k = 0; k < vs.length; k++) {
     const v = vs[k], ins = inside(v);
-    if (ins && !cur) cur = k === 0 ? { lo: -B, aLo: -1 } : { lo: root(v, prevV), aLo: null };
+    if (ins && !cur) cur = k === 0 ? { lo: V0, aLo: -1 } : { lo: root(v, prevV), aLo: null };
     if (!ins && cur) { cur.hi = root(prevV, v); cur.aHi = null; out.push(cur); cur = null; }
     prevV = v;
   }
-  if (cur) { cur.hi = B; cur.aHi = -1; out.push(cur); }
+  if (cur) { cur.hi = V1; cur.aHi = -1; out.push(cur); }
   // 端で効いている条件：端のすぐ外で負になる条件のうち番号の小さいもの（0 で接しているだけの条件は数えない。
   //   例：z = 0 の平面で 0 <= z はどこでも 0 なので、どちらを選ぶかが揺れて形の変わり目を作ってしまう）
   const activeAt = (vOut) => { p[AX[vi]] = vOut; for (let i = 0; i < sol.conds.length; i++) { const g = sol.conds[i].f(p); if (!(g >= 0)) return i; } return at(vOut)[1]; };
@@ -224,21 +238,23 @@ const lenOf = (iv) => iv.reduce((s, x) => s + x.hi - x.lo, 0);
 //   extraU：格子のほかに調べる u（方法 B の区画の中心。格子の間に入る細い部分を見つけるため）
 //   cells：方法 B の「全部が外」でない区画 [u0,u1,v0,v1]。u の格子の隣どうしがどちらも空なのに、その間に区画がある所は、
 //          間を細かく調べ、区画の v の範囲も標本にする（格子の間に入る細い部分のため）
-export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extraU = null, cells = null, seedV = null } = {}) {
-  const B = box;
+//   win：[[u0, u1], [v0, v1]]（立体を囲む箱を少し広げたもの）。格子をこの中だけに置く（同じ本数で細かくなる）。窓の端は立体の外であること
+//   shapeOnly：値（u についての積分）を求めず、断面の形（shape）と、断面があるか（value は 1 か 0）だけを返す（体積で切る所を探すため）
+export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extraU = null, cells = null, seedV = null, win = null, shapeOnly = false } = {}) {
+  const B = box, U0 = win ? win[0][0] : -B, U1 = win ? win[0][1] : B, vw = win ? win[1] : null;
   // 1回目：格子の線で区間を探し、その真ん中を hints に集める（重なりを除いて最大 64 個）
   const hintSet = new Set(seedV || []);
-  let ugrid = []; for (let k = 0; k <= NU; k++) ugrid.push(-B + 2 * B * k / NU);
-  if (extraU && extraU.length) ugrid = [...new Set(ugrid.concat(extraU.filter(u => u > -B && u < B)))].sort((a, b) => a - b);
+  let ugrid = []; for (let k = 0; k <= NU; k++) ugrid.push(U0 + (U1 - U0) * k / NU);
+  if (extraU && extraU.length) ugrid = [...new Set(ugrid.concat(extraU.filter(u => u > U0 && u < U1)))].sort((a, b) => a - b);
   const first = [];
   // 方法 B の区画（全部が外でないもの）の v の端と中心を、その u の線の標本に足す
   const cellsArr = cells || [];
   const cellV = (u) => { const out = []; for (const q of cellsArr) if (q[0] <= u && u <= q[1]) out.push(q[2], (q[2] + q[3]) / 2, q[3]); return out; };
   const seed = seedV && seedV.length ? [...hintSet] : [];
-  for (const u of ugrid) { const iv = lineIntervals(sol, c, t, u, B, NV, seed.concat(cellV(u))); first.push(iv); for (const x of iv) hintSet.add(+((x.lo + x.hi) / 2).toPrecision(12)); }
+  for (const u of ugrid) { const iv = lineIntervals(sol, c, t, u, B, NV, seed.concat(cellV(u)), vw); first.push(iv); for (const x of iv) hintSet.add(+((x.lo + x.hi) / 2).toPrecision(12)); }
   const hints = [...hintSet].sort((a, b) => a - b);
   const H = hints.length > 64 ? hints.filter((_, i) => i % Math.ceil(hints.length / 64) === 0) : hints;
-  const line = (u, more = null) => lineIntervals(sol, c, t, u, B, NV, H.concat(more || [], cellV(u)));
+  const line = (u, more = null) => lineIntervals(sol, c, t, u, B, NV, H.concat(more || [], cellV(u)), vw);
   // 区間の中の9点（両端を含む）。端に向かって細くなる部分は、たいてい前の区間の中に縮んでいくので、その中を標本にする
   //   両端は 1e-6 だけ内側（求めた端は二分法の誤差で外にはみ出していることがある）
   const FR = [1e-6, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1 - 1e-6];
@@ -265,14 +281,14 @@ export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extr
         const u = us[k] + (us[k + 1] - us[k]) * j / 16, vh = [];
         for (const q of cs) if (q[0] <= u && u <= q[1]) for (let m = 0; m <= 8; m++) vh.push(q[2] + (q[3] - q[2]) * m / 8);
         if (!vh.length) continue;
-        const iv = lineIntervals(sol, c, t, u, B, NV, H.concat(vh));
+        const iv = lineIntervals(sol, c, t, u, B, NV, H.concat(vh), vw);
         if (iv.length) { add.push(u); found.push(...mids(iv)); }
       }
     }
-    if (add.length) return areaValue(sol, c, t, { box, NV, NU, extraU: ugrid.concat(add), cells: null, seedV: [...hintSet, ...found, ...cellsArr.flatMap(q => [q[2], (q[2] + q[3]) / 2, q[3]])] });
+    if (add.length) return areaValue(sol, c, t, { box, NV, NU, extraU: ugrid.concat(add), cells: null, seedV: [...hintSet, ...found, ...cellsArr.flatMap(q => [q[2], (q[2] + q[3]) / 2, q[3]])], win, shapeOnly });
   }
   // 形の変わり目：隣の格子で形が違えば二分して探す。1つの格子の間に変わり目が2つ以上あっても、二分の途中で分かれれば全部見つける
-  const cuts = [{ pos: -B, ia: [], ib: [] }];
+  const cuts = [{ pos: U0, ia: [], ib: [] }];
   //   二分の途中の線では、両側の線の区間の真ん中も標本にする（端に向かって細くなる部分を追いかけて、端を見失わないように）
   const findCuts = (a, ia, b, ib, d) => {
     if (b - a <= 1e-14 * (1 + Math.abs(a)) || d > 60) { cuts.push({ pos: (a + b) / 2, ia, ib }); return; }
@@ -281,25 +297,41 @@ export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extr
     if (sm !== sigOf(ib)) findCuts(m, im, b, ib, d + 1);
   };
   for (let k = 1; k <= NG; k++) if (sig[k] !== sig[k - 1]) findCuts(us[k - 1], ivs[k - 1], us[k], ivs[k], 0);
-  cuts.push({ pos: B, ia: [], ib: [] });
+  cuts.push({ pos: U1, ia: [], ib: [] });
+  // 断面の形（体積で t を切る所を探すため）：u の部分ごとの、両端で効いている条件の並び。とても細い部分（幅が範囲の 1e-6 未満）は入れず、
+  //   続けて同じものは1つにまとめる（細い部分が見つかったり見落としたりで、形の判定が揺れないように）
+  const wmin = 2e-6 * B, keys = [];
+  for (let k = 0; k + 1 < cuts.length; k++) {
+    if (cuts[k + 1].pos - cuts[k].pos < wmin) continue;
+    const sg = sigOf(cuts[k].ib);
+    if (sg !== '' && keys[keys.length - 1] !== sg) keys.push(sg);
+  }
+  const shape = keys.join('/');
+  if (shapeOnly) return { value: ivs.some(iv => iv.length) || cuts.some(q => q.ia.length || q.ib.length) ? 1 : 0, est: 0, pieces: cuts.length - 1, touches, shape };
   let value = 0, diff = 0, f = null;
-  // 各部分を適応的に：12 点と 24 点の差が幅に比べて大きければ二分する（端の近くの急な形に寄せる）。深さ 10 まで
-  const adapt = (a, b, d) => {
-    const q12 = quadCos(f, a, b, 12), q24 = quadCos(f, a, b, 24), e = Math.abs(q24 - q12);
-    if (e > 1e-11 * (b - a) * (1 + 2 * B) && d < 10) { const m = (a + b) / 2; adapt(a, m, d + 1); adapt(m, b, d + 1); return; }
-    value += q24; diff += e;
+  // 各部分を適応的に：Gauss–Kronrod 15 点（cos の置き換え）で、部分全体の値と半分ずつの和の差が幅に比べて大きければ二分する
+  //   （端の近くの急な形に寄せる）。深さ 10 まで。v0.51.0 で 12 点と 24 点の比べ方から替えた（12 点の側の誤差が大きく、必要以上に
+  //   二分していた。体積の t の積分と同じ理由）
+  const K = (a, b) => gkCos(f, a, b).k;
+  const adapt = (a, b, whole, d) => {
+    const m = (a + b) / 2, l = K(a, m), r = K(m, b), e = Math.abs(l + r - whole);
+    if (e > 1e-11 * (b - a) * (1 + 2 * B) && d < 10) { adapt(a, m, l, d + 1); adapt(m, b, r, d + 1); return; }
+    value += l + r; diff += e;
   };
   for (let k = 0; k + 1 < cuts.length; k++) {
     const a = cuts[k].pos, b = cuts[k + 1].pos;
     if (b - a < 1e-13) continue;
+    // 両側の変わり目のすぐ内側の線がどちらも空の部分は、形が変わらないので空（積まない）。変わり目の無い部分（端）は片側だけで見る
+    const leftEmpty = k === 0 ? null : sigOf(cuts[k].ib) === '', rightEmpty = k + 2 === cuts.length ? null : sigOf(cuts[k + 1].ia) === '';
+    if ((leftEmpty !== false && rightEmpty !== false) && (leftEmpty || rightEmpty)) continue;
     // この部分の中の線の標本：両端の変わり目のすぐ内側の線の区間と、部分の中の格子の線の区間の真ん中
     const hp = mids(cuts[k].ib).concat(mids(cuts[k + 1].ia));
     for (let j = 0; j <= NG; j++) if (us[j] > a && us[j] < b) hp.push(...mids(ivs[j]));
     f = (u) => lenOf(line(u, hp));
-    adapt(a, b, 0);
+    adapt(a, b, K(a, b), 0);
   }
   // 見積もり：2つの値の差の 2 倍 ＋ 根の求め方の許し（相対 1e-12。区間の端は 1e-14 まで詰めている）。上限の保証ではない（〔実験〕で確かめる）
-  return { value, est: 2 * diff + 1e-12 * (1 + Math.abs(value)), pieces: cuts.length - 1, touches };
+  return { value, est: 2 * diff + 1e-12 * (1 + Math.abs(value)), pieces: cuts.length - 1, touches, shape };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -321,58 +353,143 @@ export function sectionArea(sol, c, t, opts = {}) {
   }
   return { value: status === 'range-only' ? null : a.value, est: status === 'range-only' ? null : a.est, lo: b.lo, hi: b.hi, status, touches: a.touches || b.touches, probes: b.probes.length, missed };
 }
-// 体積：値は S(t)（方法 A）の t についての適応的な積分。範囲は t を 64 枚に切り、各枚で t を区間にした 4分木の範囲の和
+export const KINK_MAX = 24;          // 形の変わり目で切る数の上限（超えたら切らずに、今までどおり二分だけで積む）
+export const KINK_EVALS = 400;       // 変わり目を探すのに使ってよい S(t) の回数（超えたら同じく切らない）
+// 体積：値は S(t)（方法 A）の t についての積分。範囲は t を 64 枚に切り、各枚で t を区間にした 4分木の範囲の和
+//   v0.51.0：(1) t は立体を囲む箱（solidBounds。外側の箱）の中だけを調べる。(2) S > 0 の境目に加えて、断面の形（areaValue の shape）が
+//   変わる t でも切る（S(t) の折れ目。例：球と円柱の z = √3、3つの円柱の t = ±1/√2）。二分は幅が範囲の 1e-9 まで。
+//   (3) 各部分を Gauss–Kronrod 15 点で。全体と半分ずつの和の差が 1e-9·max(1, |値|) より大きければ二分する（深さ 6 まで）
 export function volume(sol, c, opts = {}) {
-  const box = opts.box || DEFAULT_BOX, B = box, tol = opts.tol || 1e-7;
-  let value = 0, est = 0, evals = 0, touches = false;
-  // 各 t で、方法 B（深さ 7）の区画の中心を u の格子に足す（格子の間に入る細い部分を見落とさないように）
-  //   値が 0 なのに範囲の上が正（細い部分を見落としたかもしれない）・値が範囲の外のときは、sectionArea（深さ 10・細かくし直し）で求め直す。
-  //   それでも値が出ないか 0 のままなら、見落としたかもしれない分（gap：範囲の上、または範囲の半分）を誤差の見積もりに足す
+  const box = opts.box || DEFAULT_BOX, B = box;
+  let value = 0, est = 0, evals = 0, keyEvals = 0, touches = false, kinkEvals = 0;
+  const NG = opts.grid || 40;   // 断面の格子の本数（窓の中。v0.50.0 までは [−B, B] に 64 本）
+  const sb = solidBounds(sol, { box });
+  if (sb.touches) touches = true;
+  // 範囲（方法 B）：t の枚は立体を囲む箱の t の範囲の中だけ（外は点が無いと区間演算で言えているので 0）
+  const range = (t0, t1) => {
+    const NS = opts.slabs || 64; let lo = 0, hi = 0;
+    for (let k = 0; k < NS; k++) {
+      const a = t0 + (t1 - t0) * k / NS, b = t0 + (t1 - t0) * (k + 1) / NS;
+      const r = areaBounds(sol, c, [a, b], { box, depth: opts.depth || 8 });
+      lo += r.lo * (b - a); hi += r.hi * (b - a);
+      if (r.touches) touches = true;
+    }
+    return { lo, hi };
+  };
+  if (!sb.bb) return { value: 0, est: 0, lo: 0, hi: 0, status: 'ok', touches: false, evals: 0, kinks: 0 };
+  const [T0, T1] = sb.bb[c], span = Math.max(T1 - T0, 1e-9);
+  // 断面の格子を置く窓：立体を囲む箱の u・v の範囲を、両側へ幅の 2%（と 1e-6）広げたもの（端は立体の外）
+  //   ただし計算の範囲 [−B, B] の外には出さない（範囲からはみ出す立体では、範囲の中の部分だけを数える。端の線は「端に触れる」になる）
+  const win = PA[c].map(i => { const [a, b] = sb.bb[i], m = 0.02 * (b - a) + 1e-6; return [Math.max(-B, a - m), Math.min(B, b + m)]; });
+  // S(t)：方法 B（深さ 7）の区画を u の格子に足した方法 A。値が 0 なのに範囲の上が正・値が範囲の外のときは sectionArea で求め直し、
+  //   それでも値が出ないか 0 のままなら、見落としたかもしれない分（gap）を誤差の見積もりに足す。shape は断面の形
   const memo = new Map();
   const S = (t) => {
     if (memo.has(t)) return memo.get(t);
     evals++;
     const pb = areaBounds(sol, c, [t, t], { box, depth: 7, probes: true });
-    let r = areaValue(sol, c, t, { box, NV: 64, NU: 64, extraU: pb.candU, cells: pb.leaves }), gap = 0;
+    const tolr = 1e-9 * (1 + pb.hi), bad = (v) => (v === 0 && pb.hi > 0) || v < pb.lo - tolr || v > pb.hi + tolr;
+    let r = areaValue(sol, c, t, { box, NV: NG, NU: NG, cells: pb.leaves, win }), gap = 0;
+    // 見つからない（値 0 なのに範囲の上が正）・範囲の外のときは、方法 B の区画の u も格子に足してもう一度（v0.50.0 と同じ。小さな断面のため）
+    if (bad(r.value)) r = areaValue(sol, c, t, { box, NV: NG, NU: NG, extraU: pb.candU, cells: pb.leaves, win });
+    const shape = r.value > 0 ? r.shape : '';
     if (r.touches || pb.touches) touches = true;
-    const tolr = 1e-9 * (1 + pb.hi);
-    if ((r.value === 0 && pb.hi > 0) || r.value < pb.lo - tolr || r.value > pb.hi + tolr) {
+    if (bad(r.value)) {
       const s2 = sectionArea(sol, c, t, { box });
       if (s2.value === null) r = { value: (s2.lo + s2.hi) / 2 }, gap = (s2.hi - s2.lo) / 2;
       else { r = { value: s2.value }; gap = s2.value === 0 ? s2.hi : 0; }
     }
-    const out = { value: r.value, gap };
+    const out = { value: r.value, gap, shape };
     memo.set(t, out);
     return out;
   };
-  // t の範囲（S > 0 の所）：96 等分で探して二分
-  const ts = [], pos = [];
-  // t の範囲を探すときは、求め直し（sectionArea）をしない軽い計算で（範囲の外の近くでは「値 0・範囲の上が正」が続いて重くなるため）
-  const cheapMemo = new Map();
-  const Sc = (t) => { if (cheapMemo.has(t)) return cheapMemo.get(t); const pb = areaBounds(sol, c, [t, t], { box, depth: 7, probes: true }); const v = areaValue(sol, c, t, { box, NV: 64, NU: 64, extraU: pb.candU, cells: pb.leaves }).value; if (pb.touches) touches = true; cheapMemo.set(t, v); return v; };
-  for (let k = 0; k <= 96; k++) { const t = -B + 2 * B * k / 96; ts.push(t); pos.push(Sc(t) > 0); }
-  const cuts = [-B];
-  for (let k = 1; k <= 96; k++) if (pos[k] !== pos[k - 1]) { let a = ts[k - 1], b = ts[k]; for (let j = 0; j < 50; j++) { const m = (a + b) / 2; if ((Sc(m) > 0) === pos[k - 1]) a = m; else b = m; } cuts.push((a + b) / 2); }
-  cuts.push(B);
-  const rec = (a, b, d) => {
-    const s12 = quadCos((t) => S(t).value, a, b, 12), s24 = quadCos((t) => S(t).value, a, b, 24), diff = Math.abs(s24 - s12);
-    if (diff > tol && d < 5) { const m = (a + b) / 2; rec(a, m, d + 1); rec(m, b, d + 1); return; }
-    value += s24; est += 2 * diff + quadCos((t) => S(t).gap, a, b, 24);
+  // 切る所を探すための軽い S：値は求めず、断面があるか（value 1/0）と形（shape）だけ。求め直し（sectionArea）もしない
+  const kmemo = new Map();
+  const Sk = (t) => {
+    if (memo.has(t) && kmemo.has(t)) { const m = memo.get(t); return { value: m.value > 0 ? 1 : 0, shape: m.shape, sure0: kmemo.get(t).sure0 }; }
+    if (kmemo.has(t)) return kmemo.get(t);
+    keyEvals++;
+    const pb = areaBounds(sol, c, [t, t], { box, depth: 7, probes: true });
+    let r = areaValue(sol, c, t, { box, NV: NG, NU: NG, cells: pb.leaves, win, shapeOnly: true });
+    if (r.value === 0 && pb.hi > 0) r = areaValue(sol, c, t, { box, NV: NG, NU: NG, extraU: pb.candU, cells: pb.leaves, win, shapeOnly: true });
+    if (r.touches || pb.touches) touches = true;
+    const out = { value: r.value, shape: r.value > 0 ? r.shape : '', sure0: pb.hi === 0 };   // sure0：方法 B で空と言える
+    kmemo.set(t, out);
+    return out;
   };
-  for (let k = 0; k + 1 < cuts.length; k++) { const m = (cuts[k] + cuts[k + 1]) / 2; if (Sc(m) > 0) rec(cuts[k], cuts[k + 1], 0); }
-  if (pos[0] || pos[96]) touches = true;
-  // 範囲
-  const NS = opts.slabs || 64;
-  let lo = 0, hi = 0;
-  for (let k = 0; k < NS; k++) {
-    const t0 = -B + 2 * B * k / NS, t1 = -B + 2 * B * (k + 1) / NS;
-    const r = areaBounds(sol, c, [t0, t1], { box, depth: opts.depth || 8 });
-    lo += r.lo * (t1 - t0); hi += r.hi * (t1 - t0);
-    if (r.touches) touches = true;
+  // 箱の t の範囲（少し広げた）を 64 等分して、S > 0 の境目と形の変わり目を探す
+  const NT = 64, a0 = Math.max(-B, T0 - 0.01 * span), b0 = Math.min(B, T1 + 0.01 * span), ts = [], st = [];
+  for (let k = 0; k <= NT; k++) { const t = a0 + (b0 - a0) * k / NT; ts.push(t); st.push(Sk(t)); }
+  // 両側に S > 0 の点がある「0 の並び」のうち、方法 B で空と言えない点を含むものは、小さな断面を見落としただけとみなして S > 0 に数える
+  //   （切らない。切ると、cos の置き換えで部分の端に集まる節点が小さな断面の所ばかりを調べ、求め直しが続いて遅く不正確になる。
+  //   例：z ≤ sin(40x)。立体の外側の端（両側に正の点が無い）はそのまま切る）
+  const pos = st.map(q => q.value > 0);
+  for (let i = 1; i < NT; i++) {
+    if (pos[i] || !pos[i - 1]) continue;
+    let j = i; while (j <= NT && !pos[j]) j++;
+    if (j <= NT && st.slice(i, j).some(q => !q.sure0)) for (let k = i; k < j; k++) pos[k] = true;
+    i = j;
   }
+  // 二分の幅：形の変わり目は幅の 1e-9（S は続いていることが多く、ずれの影響は2次）。S > 0 の境目は 1e-12（S が跳ぶことがあり、ずれ × 跳びが誤差になる）
+  const W = 1e-9 * span, WE = 1e-12 * span;
+  const cuts = [];
+  for (let k = 1; k <= NT; k++) {
+    if (pos[k] === pos[k - 1]) continue;
+    let a = ts[k - 1], b = ts[k]; const pa = pos[k - 1];
+    while (b - a > WE) { const m = (a + b) / 2; if ((Sk(m).value > 0) === pa) a = m; else b = m; }
+    cuts.push((a + b) / 2);
+  }
+  // 形の変わり目（両側とも S > 0 の所）。安全弁：探すのに使う S(t) の回数と、切る数に上限
+  const kinks = []; let kinkOver = false;
+  const kinkMax = opts.kinkMax ?? KINK_MAX, kinkBudget = opts.kinkEvals ?? KINK_EVALS;
+  const findK = (a, ka, b, kb) => {
+    if (kinkOver) return;
+    if (b - a <= W) { kinks.push((a + b) / 2); if (kinks.length > kinkMax) kinkOver = true; return; }
+    const before = keyEvals, m = (a + b) / 2, sm = Sk(m), km = sm.value > 0 ? sm.shape : '';
+    kinkEvals += keyEvals - before; if (kinkEvals > kinkBudget) { kinkOver = true; return; }
+    if (km === '') return;   // 間に S = 0 の所（S > 0 の境目として別に切る）
+    if (km !== ka) findK(a, ka, m, km);
+    if (km !== kb) findK(m, km, b, kb);
+  };
+  for (let k = 1; k <= NT; k++) {
+    const ka = st[k - 1].value > 0 ? st[k - 1].shape : '', kb = st[k].value > 0 ? st[k].shape : '';
+    if (ka !== '' && kb !== '' && ka !== kb) findK(ts[k - 1], ka, ts[k], kb);
+  }
+  // 1e-4·幅より近い変わり目は1つにまとめる（例：3つの円柱の t = 0 では、真ん中の細い部分が判定の幅を出入りして、0 の両側に2つ出る）
+  if (!kinkOver) {
+    kinks.sort((x, y) => x - y);
+    const merged = [];
+    for (const q of kinks) { if (merged.length && q - merged[merged.length - 1].hi < 1e-4 * span) merged[merged.length - 1].hi = q; else merged.push({ lo: q, hi: q }); }
+    cuts.push(...merged.map(m => (m.lo + m.hi) / 2));
+  }
+  const edges = [a0, ...cuts.sort((x, y) => x - y), b0];
+  if (opts.debug) opts.debug.edges = edges.slice();
+  // 各部分を Gauss–Kronrod 15 点で。誤差は「部分全体の 15 点」と「半分ずつの 15 点の和」の差で見る（15 点と 7 点の差は、
+  //   cos の置き換えのもとで 7 点の側の誤差が大きく、15 点の値の誤差を大きく見積もりすぎるため：試作で、球の S(t) で 15 点は 1e-15 まで
+  //   合っているのに 15 点と 7 点の差は 5e-6 だった）。差が 1e-9·max(1, |値|) を超えたら半分ずつ同じように調べる（深さ 6 まで）
+  const tol = opts.tol || 1e-9;
+  const K = (a, b) => gkCos((t) => S(t).value, a, b).k;
+  //   求め直しても値が出なかった点（gap > 0：範囲の真ん中を値にしている）があると、差はその揺れより小さくならない。
+  //   差が gap の 2 倍以下なら、細かくしても良くならないので二分しない（その分は gap として誤差の見積もりに入れる）。深さ 6 まで
+  const rec = (a, b, whole, d) => {
+    const m = (a + b) / 2, l = K(a, m), r = K(m, b), diff = Math.abs(l + r - whole);
+    const gp = gkCos((t) => S(t).gap, a, m).k + gkCos((t) => S(t).gap, m, b).k;
+    if (diff > tol * Math.max(1, Math.abs(l + r)) && diff > 2 * gp && d < 6) { rec(a, m, l, d + 1); rec(m, b, r, d + 1); return; }
+    value += l + r; est += diff + gp;
+    if (opts.debug) opts.debug.push({ a, b, d, v: l + r, diff });
+  };
+  // 空の部分は積まない。空と言うのは、中の調べた点（64 等分の点）と 1/4・1/2・3/4 の点の S がどれも 0 のとき
+  //   （1点だけで決めると、断面が1点でだけ消える所（例：z ≤ sin(8x) の sin = −1）をまたぐ部分を落とす）
+  const emptyPiece = (a, b) => ts.every((t, k) => !(t > a && t < b) || !pos[k]) && [0.25, 0.5, 0.75].every(f => Sk(a + (b - a) * f).value <= 0);
+  for (let k = 0; k + 1 < edges.length; k++) {
+    const a = edges[k], b = edges[k + 1];
+    if (b - a <= 0 || emptyPiece(a, b)) continue;
+    rec(a, b, K(a, b), 0);
+  }
+  const { lo, hi } = range(T0, T1);
   est += 1e-12 * (1 + Math.abs(value));
   const inRange = value >= lo - 1e-9 * (1 + hi) && value <= hi + 1e-9 * (1 + hi);
-  return { value: inRange ? value : null, est: inRange ? est : null, lo, hi, status: inRange ? 'ok' : 'range-only', touches, evals };
+  return { value: inRange ? value : null, est: inRange ? est : null, lo, hi, status: inRange ? 'ok' : 'range-only', touches, evals, keyEvals, cuts: cuts.length, kinkFallback: kinkOver };
 }
 
 // ---------------------------------------------------------------------------------------------

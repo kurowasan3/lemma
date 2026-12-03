@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.50.0';
+  --lemma-version: '0.51.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -275,6 +275,13 @@ textarea.explain:focus { border-color: var(--accent); }
 .solid-more summary { min-height: var(--tap); display: flex; align-items: center; font-size: var(--fs-15); font-weight: var(--fw-semibold); color: var(--primary); cursor: pointer; }
 .solid-more p { margin: 4px 2px 0; font-size: var(--fs-15); color: var(--text); font-variant-numeric: tabular-nums; }
 .solid-ineq { margin-top: 4px; display: grid; gap: 6px; }
+/* 典型例の選択：不等式のラベルと同じ行（スマホでスライダーを 1画面に収めるため） */
+.iq-top { display: flex; align-items: center; gap: 8px; }
+.iq-top .iq-label { flex: 1 1 auto; min-width: 0; }
+.iq-preset { flex: 0 1 13em; min-width: 0; max-width: 60%; min-height: var(--tap); padding: 0 8px; font: inherit; font-size: var(--fs-13); color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.iq-note { color: var(--text-2); font-size: var(--fs-13); margin: 0; }
+.iq-exact { font-weight: 600; }
+@media (min-width: 900px) { .solid-host .iq-est2 { display: none; } }
 .solid-iqopt { margin: 0 0 12px; display: grid; gap: 8px; }
 .solid-ineq + .solid-iqopt { margin-top: 8px; }
 .iq-label, .iq-boxlabel { font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--text-2); }
@@ -290,6 +297,8 @@ textarea.explain:focus { border-color: var(--accent); }
   .solid-page .solid-host { display: flex; flex-direction: column; }
   .solid-host > .solid-title { display: none; }
   .solid-host > .solid-ineq { order: 1; margin: 0 0 6px; gap: 4px; }
+  /* 断面図の下の S(t) の行は、スライダーの下の要約と同じなので出さない（典型例の選択の分の高さ。誤差の見積もりは「詳しく」に） */
+  .solid-host .solid-ptext { display: none; }
   .solid-host .solid-ptext .iq-head { display: none; }
   .solid-host > .solid-wrap { order: 2; height: 34dvh; }
   .solid-host > .solid-panel { order: 3; margin-top: 8px; }

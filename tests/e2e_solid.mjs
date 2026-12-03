@@ -29,7 +29,7 @@ const pixels = (page) => page.evaluate(() => { const c = document.querySelector(
 const setRange = (page, v) => page.evaluate((v) => { const r = document.querySelector('.solid-row[data-k="pos"] input[type=range]'); r.value = String(v); r.dispatchEvent(new Event('input', { bubbles: true })); }, v);
 const typePos = async (page, v) => { const pin = page.locator('.solid-row[data-k="pos"] .sv-num'); await pin.fill(String(v)); await pin.press('Enter'); await page.locator('.solid-sum').click(); await wait(page, 250); };
 const draw = async (page, src, box) => { await page.locator('.iq-src').fill(src); if (box !== undefined) await page.locator('.iq-box').fill(String(box)); await page.click('.iq-go'); await wait(page, 400); };
-const volumeDone = (page) => page.waitForFunction(() => document.querySelector('.solid-more').textContent.includes('体積 ∫'), null, { timeout: 90000 });
+const volumeDone = (page) => page.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('.solid-more').textContent), null, { timeout: 90000 });
 
 try {
   // ---------- 入口：グラフの画面の4つ目。初めの状態と平面・視点の操作
@@ -253,8 +253,10 @@ try {
     // 体積は Worker が計算し終えると出る（くさび 2/3）
     ok((await more(page)).includes('必ず含む範囲：'), '「詳しく」に断面積の必ず含む範囲');
     await volumeDone(page);
-    const m = (await more(page)).match(/体積 ∫ S\(t\) dt ≈ ([\d.]+)（数値）・範囲（粗い）([\d.]+)〜([\d.]+)/);
-    ok(m && Math.abs(Number(m[1]) - 2 / 3) < 1e-5 && Number(m[2]) <= 2 / 3 && 2 / 3 <= Number(m[3]), `くさびの体積 ${m && m[1]}（2/3）・範囲（粗い）${m && m[2]}〜${m && m[3]} が 2/3 を含む`);
+    // 初めのくさびは典型例と同じなので、式で求めた値（2/3）と数値の確かめを並べる
+    ok((await more(page)).includes('体積 = 2/3 ≈ 0.666667（式で求めた値。典型例「円柱を斜めの平面で切った立体」）') && await page.locator('.iq-preset').inputValue() === 'wedge', '初めのくさび：典型例が選ばれた状態で、体積 = 2/3（式で求めた値）');
+    const m = (await more(page)).match(/数値の確かめ：∫ S\(t\) dt ≈ ([\d.]+)（数値）・範囲（粗い）([\d.]+)〜([\d.]+)/);
+    ok(m && Math.abs(Number(m[1]) - 2 / 3) < 1e-5 && Number(m[2]) <= 2 / 3 && 2 / 3 <= Number(m[3]), `くさびの数値の確かめ ${m && m[1]}（2/3）・範囲（粗い）${m && m[2]}〜${m && m[3]} が 2/3 を含む`);
     ok(await page.locator('.iq-warn').isHidden(), 'くさび・範囲 3：端に触れない');
     // 読めない入力：理由を出し、前の立体のまま
     for (const [src, want] of [['x^2+y^2<=1, 0<=z<=x, z<=1, y<=1, x>=-1', '条件は 4 つまで'], ['x^2+q<=1', '使える文字は x・y・z だけ'], ['x^2+y^2=1', '「=」は使えません'], ['x^2+y^2', '不等号がありません']]) {
@@ -272,6 +274,20 @@ try {
     await volumeDone(page);
     ok((await more(page)).includes('体積 ∫ S(t) dt ≈ 1（数値）') && (await page.locator('.solid-sg').getAttribute('aria-label')).includes('41/41 点'), `x 軸に変えても S(t) のグラフ 41 点と体積が届く（${await page.locator('.solid-sg').getAttribute('aria-label')}）`);
     await page.click('.solid-coord [data-ax="z"]'); await wait(page, 300);
+    // 典型例：選ぶと式・範囲・最初の軸が入る。URL は書き換えない。入力を1文字でも変えると、選択と「式で求めた値」が消える
+    const hash0 = new URL(page.url()).hash;
+    await page.selectOption('.iq-preset', 'rot-sin'); await wait(page, 500);
+    ok(await page.locator('.iq-src').inputValue() === 'y^2+z^2<=sin(x)^2, 0<=x<=pi' && await page.locator('.iq-box').inputValue() === '4' && (await sum(page)).startsWith('平面：x = 1.57　') && new URL(page.url()).hash === hash0, `典型例「回転体」：式・範囲 4・x 軸が入る（${await sum(page)}）・URL はそのまま（${hash0}）`);
+    ok((await more(page)).includes('体積 = π²/2 ≈ 4.9348（式で求めた値。典型例「回転体（y = sin x を x 軸のまわりに）」）'), '回転体：体積 = π²/2（式で求めた値）');
+    await volumeDone(page);
+    const mr = (await more(page)).match(/数値の確かめ：∫ S\(t\) dt ≈ ([\d.]+)（数値）/);
+    ok(mr && Math.abs(Number(mr[1]) - Math.PI ** 2 / 2) < 1e-5, `回転体の数値の確かめ ${mr && mr[1]}（π²/2 = 4.9348）`);
+    await page.locator('.iq-src').press('End'); await page.locator('.iq-src').type(' ');
+    await wait(page, 200);
+    ok(await page.locator('.iq-preset').inputValue() === '' && !(await more(page)).includes('式で求めた値') && (await more(page)).includes('体積 ∫ S(t) dt ≈'), '1文字（空白）足すと、すぐに典型例の選択と「式で求めた値」が消え、数値だけになる');
+    await page.locator('.iq-src').fill('y^2+z^2<=sin(x)^2, 0<=x<=pi'); await page.locator('.iq-box').fill('5'); await page.locator('.iq-box').dispatchEvent('input'); await wait(page, 200);
+    ok(await page.locator('.iq-preset').inputValue() === '' && !(await more(page)).includes('式で求めた値'), '範囲だけ違っても（5）典型例とはみなさない');
+    await page.locator('.iq-box').fill('3');
     // 端に触れる：上下に限りのない円柱 → 注意
     await draw(page, 'x^2+y^2<=1');
     ok(await page.locator('.iq-warn').isVisible() && (await page.locator('.iq-warn').textContent()).includes('|x|, |y|, |z| ≤ 3'), `円柱（z の範囲なし）：端に触れる注意（${await page.locator('.iq-warn').textContent()}）`);
@@ -306,6 +322,41 @@ try {
     await ctx.close();
   }
 
+  // ---------- #solid=<名前>：典型例で開く（開いたときに一度だけ読む。画面の操作では URL を書き換えない。保存しない）
+  {
+    const { ctx, page } = await openPage(browser);
+    await installGuard(ctx);
+    await page.goto(U + '#today'); await wait(page, 1000);
+    await mark(page, 'url');
+    await page.goto(U + '#solid=cone'); await page.waitForSelector('.solid-cv'); await wait(page, 600);
+    ok(await page.locator('.iq-src').inputValue() === 'x^2+y^2<=(1-z)^2, 0<=z<=1' && await page.locator('.iq-preset').inputValue() === 'cone' && (await sum(page)).startsWith('平面：z = 0.5　'), `#solid=cone：円錐・z 軸で開く（${await sum(page)}）`);
+    ok((await more(page)).includes('体積 = π/3 ≈ 1.0472（式で求めた値。典型例「円錐」）') && await page.locator('.iq-note').isHidden(), '円錐：体積 = π/3（式で求めた値）');
+    ok(await page.locator('.tabbar a.on').getAttribute('data-tab') === 'graph' && await page.locator('.gmode button[data-solid]').getAttribute('aria-pressed') === 'true', '#solid=cone でも下のタブは「グラフ」、「空間の断面」が押された状態');
+    // 操作しても URL はそのまま
+    await page.click('.solid-coord [data-ax="x"]'); await typePos(page, 0.3); await page.selectOption('.iq-preset', 'sphere'); await wait(page, 300);
+    ok(new URL(page.url()).hash === '#solid=cone', `操作しても URL は #solid=cone のまま（${new URL(page.url()).hash}）`);
+    // 別の名前へ移る：開き直す
+    await page.evaluate(() => { location.hash = '#solid=octahedron'; }); await wait(page, 1200);
+    ok(await page.locator('.iq-preset').inputValue() === 'octahedron' && await page.locator('.solid-cv').count() === 1, '#solid=octahedron へ移ると正八面体で開き直す（canvas は1つ）');
+    // 再読み込み：URL の典型例で開く（操作の結果は残らない）
+    await page.selectOption('.iq-preset', 'cyl2'); await wait(page, 300);
+    await page.reload(); await page.waitForSelector('.solid-cv'); await wait(page, 600);
+    ok(await page.locator('.iq-preset').inputValue() === 'octahedron', '再読み込みでは URL の典型例（正八面体）で開く（選び直した 2つの円柱は残らない）');
+    // 無い名前：くさびで開いて知らせる
+    await page.goto(U + '#solid=nothing'); await page.waitForSelector('.solid-cv'); await wait(page, 600);
+    ok(await page.locator('.iq-src').inputValue() === 'x^2+y^2<=1, 0<=z<=x' && await page.locator('.iq-note').isVisible() && (await page.locator('.iq-note').textContent()) === '典型例「nothing」は見つかりません。初めの立体（くさび）で開きました。', `無い名前：くさびで開いて知らせる（${await page.locator('.iq-note').textContent()}）`);
+    await page.selectOption('.iq-preset', 'sphere'); await wait(page, 300);
+    ok(await page.locator('.iq-note').isHidden(), '典型例を選ぶと知らせは消える');
+    // 名前に記号：画面に出すだけ（HTML にしない）
+    await page.goto(U + '#solid=' + encodeURIComponent('<b>x</b>')); await page.waitForSelector('.solid-cv'); await wait(page, 500);
+    ok((await page.locator('.iq-note').textContent()).includes('「<b>x</b>」') && await page.locator('.iq-note b').count() === 0, '名前に HTML を書いても文字として出す');
+    await mark(page, null);
+    const w = (await callsIn(page, 'url')).filter(c => c.op !== 'get');
+    ok(w.length === 0, `#solid=<名前> で開く・操作のあいだ保存を書かない（${JSON.stringify(w.map(c => c.key))}）`);
+    ok(page.errors.length === 0, `#solid=<名前>：ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
+
   // ======================= データの保護 =======================
   // 一通りの操作（D1〜D4 で同じものを使う）
   const operate = async (page) => {
@@ -323,6 +374,7 @@ try {
     await page.locator('.iq-src').fill('x^2+y^2+z^2<=1'); await page.locator('.iq-src').press('Enter');
     await page.locator('.iq-box').fill('4'); await page.locator('.iq-box').dispatchEvent('change');
     await page.locator('.iq-src').fill('x^2+q<=1'); await page.click('.iq-go');
+    await page.selectOption('.iq-preset', 'cyl3');
     await page.click('.solid-coord [data-ax="y"]');
     await page.evaluate(() => { document.querySelector('.solid-more').open = !document.querySelector('.solid-more').open; });
     await wait(page, 300);

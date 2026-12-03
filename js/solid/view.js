@@ -1,7 +1,7 @@
 // 空間の断面の画面（v0.50.0 から「式で入力」だけ）。x・y・z の不等式で表す立体を、座標平面 x = t・y = t・z = t で切る。
 //   3次元の図（視点の操作：回転・拡大、視点を戻す・全体を表示・断面を正面から・座標軸の表示）、断面図、S(t) のグラフ、
 //   断面積・体積の数値と範囲。何も保存しない（入力した式も保存しない）。
-//   mountSolid(root)                 → { destroy }（app.js から）
+//   mountSolid(root, { preset })     → { destroy }（app.js から。preset：#solid=<名前> の名前。開いたときに一度だけ読む）
 //   createSolidView(root, deps)      → { destroy, … }（テストでは raf・ResizeObserver・Worker などを差し替える）
 // 後片付け（destroy）：rAF の取り消し・ResizeObserver の disconnect・Worker の停止・自分で付けた listener を外す・
 //   pointer capture の解放・押し続けの timer を止める。2回目の destroy は何もしない
@@ -9,9 +9,10 @@ import * as CAM from './camera.js';
 import * as R from './render.js';
 import * as PN from './panel.js';
 import * as IQ from './ineq.js';
-export const FILE_VERSION = '0.50.0';
+import * as PR from './presets.js';
+export const FILE_VERSION = '0.51.0';
 // app.js の版の確認用（読み込んだ立体のファイルすべて）。ineq-worker.js は Worker が読む（版は build_dist の検査で揃える）
-export const FILE_VERSIONS = { 'js/solid/view.js': FILE_VERSION, 'js/solid/camera.js': CAM.FILE_VERSION, 'js/solid/render.js': R.FILE_VERSION, 'js/solid/panel.js': PN.FILE_VERSION, 'js/solid/ineq.js': IQ.FILE_VERSION };
+export const FILE_VERSIONS = { 'js/solid/view.js': FILE_VERSION, 'js/solid/camera.js': CAM.FILE_VERSION, 'js/solid/render.js': R.FILE_VERSION, 'js/solid/panel.js': PN.FILE_VERSION, 'js/solid/ineq.js': IQ.FILE_VERSION, 'js/solid/presets.js': PR.FILE_VERSION };
 export const DEFAULT_INEQ = 'x^2+y^2<=1, 0<=z<=x';
 const IQ_SLICES = 7, IQ_SAMPLES = 41;
 const fmt6 = (v) => String(+v.toPrecision(6));
@@ -74,13 +75,15 @@ export function createSolidView(root, deps = {}) {
   root.innerHTML = `
     <h2 class="solid-title">空間の断面</h2>
     <div class="solid-ineq">
-      <label class="iq-label" for="iq-src">立体を表す不等式（x・y・z、4 つまで）</label>
+      <div class="iq-top"><label class="iq-label" for="iq-src">不等式（x・y・z、4 つまで）</label>
+        <select class="iq-preset" aria-label="典型例を選ぶ"><option value="">典型例</option>${PR.PRESETS.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>
       <div class="iq-line"><input id="iq-src" class="iq-src" type="text" inputmode="text" autocomplete="off" spellcheck="false"><button type="button" class="btn iq-go">描く</button></div>
       <p class="iq-err" role="alert" hidden></p>
     </div>
     <div class="solid-iqopt">
       <div class="iq-line"><label for="iq-box" class="iq-boxlabel">計算の範囲 |x|, |y|, |z| ≤</label><input id="iq-box" class="iq-box sv-num" type="number" min="1" max="20" step="0.5"></div>
       <p class="iq-warn" role="status" hidden></p>
+      <p class="iq-note" role="status" hidden></p>
       <p class="muted iq-help">不等式はカンマで区切ります。例：x^2+y^2+z^2&lt;=1（球）、x^2+y^2&lt;=1, x^2+z^2&lt;=1（2つの円柱）、y^2+z^2&lt;=sin(x)^2, 0&lt;=x&lt;=pi（回転体）、0&lt;=x&lt;=1, 0&lt;=y&lt;=1, 0&lt;=z&lt;=1（立方体）。使える関数は sqrt・abs・sin・cos・exp。</p>
     </div>
     <div class="solid-wrap"><canvas class="solid-cv" role="img" aria-label=""></canvas></div>
@@ -239,10 +242,16 @@ export function createSolidView(root, deps = {}) {
         : `<p>S(${tTxt}) ≈ ${fmt6(s.value)}（誤差の見積もり ${estText(s.est)} 程度）</p>`,
     ].join('');
     const v = iq.vol.get(c), doneN = samples.length;
+    // 式で求めた値：入力欄の式・範囲と、描いている立体が、どちらも典型例と完全に同じときだけ
+    const pre = PR.presetFor(iq.src, iq.box), exact = pre && $('.iq-src').value === pre.src && Number($('.iq-box').value) === pre.box ? pre : null;
     $('.solid-ptext2').innerHTML = [
+      // スマホでは断面図の下の S(t) の行を出さない（下の要約と同じ内容）ので、誤差の見積もりはここに出す（PC では出さない）
+      empty || s.status === 'range-only' ? '' : `<p class="iq-est2">S(${tTxt}) の誤差の見積もり ${estText(s.est)} 程度</p>`,
       `<p>必ず含む範囲：${fmt6(s.lo)} ≤ S(${tTxt}) ≤ ${fmt6(s.hi)}（区間演算）</p>`,
-      v === undefined || v === null ? `<p class="iq-pending">体積：計算しています…（S(t) のグラフ ${doneN}/${IQ_SAMPLES} 点）</p>`
+      exact ? `<p class="iq-exact">体積 = ${esc(exact.volume.text)} ≈ ${fmt6(exact.volume.value)}（式で求めた値。典型例「${esc(exact.name)}」）</p>` : '',
+      v === undefined || v === null ? `<p class="iq-pending">体積${exact ? 'の数値の確かめ' : ''}：計算しています…（S(t) のグラフ ${doneN}/${IQ_SAMPLES} 点）</p>`
         : v.status === 'range-only' ? `<p>体積 ∫ S(t) dt は ${fmt6(v.lo)}〜${fmt6(v.hi)} の中（範囲。粗い）</p>`
+        : exact ? `<p>数値の確かめ：∫ S(t) dt ≈ ${fmt6(v.value)}（数値）・範囲（粗い）${fmt6(v.lo)}〜${fmt6(v.hi)}</p>`
         : `<p>体積 ∫ S(t) dt ≈ ${fmt6(v.value)}（数値）・範囲（粗い）${fmt6(v.lo)}〜${fmt6(v.hi)}</p>`,
       `<p class="muted">数値の値は誤差の見積もりつき（上限の保証ではない）。「必ず含む範囲」は区間演算による。</p>`,
     ].join('');
@@ -251,7 +260,7 @@ export function createSolidView(root, deps = {}) {
     if (touches) w.textContent = `立体が計算の範囲（|x|, |y|, |z| ≤ ${iq.box}）の端に触れています。端で切り取られているかもしれません。範囲を広げてください。`;
     svCv.setAttribute('aria-label', `断面図（${un}, ${vn}）。${sTxt}`);
     sgCv.setAttribute('aria-label', `断面積 S(t) のグラフ（数値、${doneN}/${IQ_SAMPLES} 点）。今の t = ${tTxt}`);
-    last = { axis: 'xyz'[c], t, status: s.status, value: s.value, lo: s.lo, hi: s.hi, touches: !!touches, samples: doneN, axes: showAxes, volume: v ? { value: v.value, lo: v.lo, hi: v.hi, status: v.status } : null };
+    last = { axis: 'xyz'[c], t, status: s.status, value: s.value, lo: s.lo, hi: s.hi, touches: !!touches, samples: doneN, axes: showAxes, volume: v ? { value: v.value, lo: v.lo, hi: v.hi, status: v.status } : null, exact: exact ? exact.id : null };
   };
   const request = () => { if (!destroyed && !frame) frame = raf(draw); };
 
@@ -297,18 +306,26 @@ export function createSolidView(root, deps = {}) {
     listen(btn, 'click', (e) => { if (e.detail === 0) fn(); });
     timers.add({ stop });
   }
-  // 「描く」：入力を読み直す。範囲は 1〜20。読めたら軸はそのまま、位置は箱の真ん中、大きさは「全体を表示」
-  const applyIneq = () => {
+  // 「描く」：入力を読み直す。範囲は 1〜20。読めたら軸はそのまま（典型例を選んだときはその軸）、位置は箱の真ん中、大きさは「全体を表示」
+  const syncPreset = () => { const p = PR.presetFor($('.iq-src').value, Number($('.iq-box').value)); $('.iq-preset').value = p ? p.id : ''; };
+  const applyIneq = (axis = null) => {
     const src = $('.iq-src').value, box = Math.max(1, Math.min(20, Number($('.iq-box').value) || IQ.DEFAULT_BOX));
     const okLoad = loadIneq(src, box);
     const er = $('.iq-err'); er.hidden = okLoad; er.textContent = okLoad ? '' : iq.err;
     $('.iq-box').value = String(iq.box);
-    if (okLoad) { measure(); pl = { c: pl.c, t: midCoord(bbNow(), pl.c) }; view = { ...view, zoom: 1 }; }
+    if (okLoad) { measure(); const c = axis ? 'xyz'.indexOf(axis) : pl.c; pl = { c, t: midCoord(bbNow(), c) }; view = { ...view, zoom: 1 }; }
+    syncPreset();
     update();
   };
-  listen($('.iq-go'), 'click', applyIneq);
+  // 典型例：式・範囲・最初の軸を入れて描く（URL は書き換えない。何も保存しない）
+  const usePreset = (p) => { $('.iq-src').value = p.src; $('.iq-box').value = String(p.box); $('.iq-note').hidden = true; applyIneq(p.axis); };
+  listen($('.iq-preset'), 'change', () => { const p = PR.presetById($('.iq-preset').value); if (p) usePreset(p); });
+  // 入力欄を1文字でも変えたら、典型例の選択と「式で求めた値」を外す（描き直すまでの間も）
+  listen($('.iq-src'), 'input', () => { syncPreset(); request(); });
+  listen($('.iq-box'), 'input', () => { syncPreset(); request(); });
+  listen($('.iq-go'), 'click', () => applyIneq());
   listen($('.iq-src'), 'keydown', (e) => { if (e.key === 'Enter') applyIneq(); });
-  listen($('.iq-box'), 'change', applyIneq);
+  listen($('.iq-box'), 'change', () => applyIneq());
   listen($('.solid-coord'), 'click', (e) => { const b = e.target.closest('button[data-ax]'); if (b) setAxis(b.dataset.ax); });
   // 平面を戻す：z = 一定で、箱の高さの真ん中
   listen($('.solid-pbtn'), 'click', (e) => { if (e.target.closest('button[data-p="reset"]')) { pl = { c: 2, t: midCoord(bbNow(), 2) }; update(); } });
@@ -367,11 +384,16 @@ export function createSolidView(root, deps = {}) {
     for (const c of [svCv, sgCv]) { c.width = Math.round(psize.w * dpr); c.height = Math.round(psize.h * dpr); }   // 大きさは CSS（枠いっぱい）。ここで style を変えると大きさの監視が回り続ける
     request();
   };
-  // 初めの立体（くさび）を読む
+  // 初めの立体：#solid=<名前> の典型例（無い名前なら、くさびで開いて知らせる）。無ければくさび
+  const first = deps.preset ? PR.presetById(deps.preset) : null;
+  if (first) { iq.src = first.src; iq.box = first.box; }
   loadIneq(iq.src, iq.box);
   $('.iq-src').value = iq.src; $('.iq-box').value = String(iq.box);
+  syncPreset();
   measure();
-  pl = { c: 2, t: midCoord(bbNow(), 2) };
+  const c0 = first ? 'xyz'.indexOf(first.axis) : 2;
+  pl = { c: c0, t: midCoord(bbNow(), c0) };
+  if (deps.preset && !first) { const n = $('.iq-note'); n.hidden = false; n.textContent = `典型例「${deps.preset}」は見つかりません。初めの立体（くさび）で開きました。`; }
   let ro = null;
   if (RO) { ro = new RO(resize); ro.observe(wrap); ro.observe($('.solid-pwrap')); }
   resize();
@@ -395,7 +417,7 @@ export function createSolidView(root, deps = {}) {
     },
     get destroyed() { return destroyed; },
     // テスト・確かめ用
-    get state() { return { view: { ...view }, plane: { axis: 'xyz'[pl.c], t: pl.t }, axes: showAxes, ineq: { src: iq.src, box: iq.box } }; },
+    get state() { return { view: { ...view }, plane: { axis: 'xyz'[pl.c], t: pl.t }, axes: showAxes, ineq: { src: iq.src, box: iq.box }, preset: $('.iq-preset').value || null }; },
     get last() { return last; },
     get listeners() { return offs.length; },
     setPlane(p) { pl = { ...pl, ...p }; update(); },
@@ -404,4 +426,4 @@ export function createSolidView(root, deps = {}) {
   };
 }
 
-export function mountSolid(root) { return createSolidView(root); }
+export function mountSolid(root, opts = {}) { return createSolidView(root, { preset: opts.preset || null }); }
