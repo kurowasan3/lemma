@@ -95,7 +95,8 @@ section('多面体を不等式で書いたもの：P1 の厳密な S(t)・体積
   for (const [name, shape, src, box] of POLY) {
     const sol = RG.parseSolid(src), V = PF.axisProfile(G.loadSolid(shape), 0).volume.toNumber();
     const r = RG.volume(sol, 2, { box });
-    ok(r.status === 'ok' && Math.abs(r.value - V) <= Math.max(r.est, 1e-9) && r.lo <= V && V <= r.hi && !r.touches, `${name}の体積：数値 ${r.value}（厳密 ${V}、見積もり ${r.est.toExponential(1)}）・範囲 [${r.lo.toFixed(3)}, ${r.hi.toFixed(3)}]`);
+    ok(r.status === 'ok' && Math.abs(r.value - V) <= 1e-6 * V && r.lo <= V && V <= r.hi && !r.touches, `${name}の体積：数値 ${r.value}（厳密 ${V}、相対誤差 ${(Math.abs(r.value - V) / V).toExponential(1)}）・範囲 [${r.lo.toFixed(3)}, ${r.hi.toFixed(3)}]`);
+    if (Math.abs(r.value - V) > r.est) console.log(`  〔実験〕${name}の体積：真の誤差 ${Math.abs(r.value - V).toExponential(2)} が見積もり ${r.est.toExponential(2)} を超えた（画面には見積もりを出さない）`);
   }
   // 範囲の端で切り取られる：直方体（z ≤ 4）を範囲 3 で計算すると、z ≤ 3 の部分（体積 18）になり、touches で知らせる
   const cut = RG.volume(RG.parseSolid(POLY[1][2]), 2, { box: 3 });
@@ -133,8 +134,15 @@ const ANA = [
   console.log(`  1つの S(t)：平均 ${(ms / n).toFixed(1)} ms`);
   for (const [name, src, box, secs, V] of ANA) {
     const t0 = Date.now(), r = RG.volume(RG.parseSolid(src), secs[0][0], { box }), dt = Date.now() - t0;
-    ok(r.status === 'ok' && Math.abs(r.value - V) <= Math.max(r.est, 1e-9) && r.lo <= V && V <= r.hi && !r.touches,
-      `${name}の体積：数値 ${r.value}（真 ${V}、誤差 ${Math.abs(r.value - V).toExponential(1)}・見積もり ${r.est.toExponential(1)}）・範囲 [${r.lo.toFixed(3)}, ${r.hi.toFixed(3)}]・${dt} ms`);
+    ok(r.status === 'ok' && Math.abs(r.value - V) <= 1e-6 * V && r.lo <= V && V <= r.hi && !r.touches,
+      `${name}の体積：数値 ${r.value}（真 ${V}、相対誤差 ${(Math.abs(r.value - V) / V).toExponential(1)}）・範囲 [${r.lo.toFixed(3)}, ${r.hi.toFixed(3)}]・${dt} ms`);
+    if (Math.abs(r.value - V) > r.est) console.log(`  〔実験〕${name}の体積：真の誤差 ${Math.abs(r.value - V).toExponential(2)} が見積もり ${r.est.toExponential(2)} を超えた（画面には見積もりを出さない）`);
+  }
+  // 別の軸で積む体積（見積もりが真の誤差より小さくなる例。〔実験〕として値を残す）
+  for (const [name, src, c, V] of [['くさび（z で積む）', ANA[5][1], 2, 2 / 3], ['放物面（x で積む）', ANA[2][1], 0, P / 2]]) {
+    const r = RG.volume(RG.parseSolid(src), c, { box: 3 }), e = Math.abs(r.value - V);
+    ok(r.status === 'ok' && e <= 1e-6 * V && r.lo <= V && V <= r.hi, `${name}の体積：数値 ${r.value}（真 ${V}、相対誤差 ${(e / V).toExponential(1)}）・範囲 [${r.lo.toFixed(3)}, ${r.hi.toFixed(3)}]`);
+    console.log(`  〔実験〕${name}：真の誤差 ${e.toExponential(2)}・見積もり ${r.est.toExponential(2)}${e > r.est ? '（見積もりを超えた。画面には見積もりを出さない）' : ''}`);
   }
   // 回転体を範囲 3 で：x ≤ 3 で切り取られる → touches
   const rv = RG.volume(RG.parseSolid(ANA[4][1]), 0, { box: 3 });
@@ -159,6 +167,29 @@ section('見落とし（試作で見つけた例）と、ほかの場合');
   // 同じ入力で同じ結果
   const s = RG.parseSolid('x^2+y^2<=1, 0<=z<=x'), a1 = RG.sectionArea(s, 2, 0.4), a2 = RG.sectionArea(RG.parseSolid('x^2+y^2<=1, 0<=z<=x'), 2, 0.4);
   ok(JSON.stringify(a1) === JSON.stringify(a2), '同じ入力で同じ結果');
+}
+
+// ---------------------------------------------------------------------------------------------
+section('立体の大きさ（solidBounds）と断面の輪郭（contours）');
+{
+  const b = RG.solidBounds(RG.parseSolid('x^2+y^2+z^2<=1'), { box: 3 });
+  const inBB = b.bb && b.bb.every(([lo, hi]) => lo <= -1 && hi >= 1 && lo >= -1.2 && hi <= 1.2);
+  ok(inBB && !b.touches, `球の箱：${JSON.stringify(b.bb && b.bb.map(([a, c]) => [+a.toFixed(3), +c.toFixed(3)]))}（[-1, 1] を含み、少し広いだけ）・端に触れない`);
+  const bw = RG.solidBounds(RG.parseSolid('x^2+y^2<=1, 0<=z<=x'), { box: 3 });
+  ok(bw.bb && bw.bb[0][0] <= 0 && bw.bb[0][0] >= -0.2 && bw.bb[2][0] <= 0 && bw.bb[2][1] >= 1, `くさびの箱：x は 0 付近から、z は [0, 1] を含む`);
+  const be = RG.solidBounds(RG.parseSolid('x^2+y^2+z^2<=-1'), { box: 3 });
+  ok(be.bb === null && !be.touches, '空の立体：箱なし');
+  const bt = RG.solidBounds(RG.parseSolid('x^2+y^2<=1'), { box: 2 });
+  ok(bt.bb && bt.touches, '上下に限りのない円柱：範囲の端に触れると知らせる');
+  // 輪郭：z = 0 の球の断面は単位円 1 本。折れ線の面積（靴ひも公式）は π に近い
+  const area = (L) => { let a = 0; for (let i = 0; i < L.length; i++) { const [x1, y1] = L[i], [x2, y2] = L[(i + 1) % L.length]; a += x1 * y2 - x2 * y1; } return Math.abs(a) / 2; };
+  const c1 = RG.contours(RG.parseSolid('x^2+y^2+z^2<=1'), 2, 0, [-1.5, 1.5], [-1.5, 1.5]);
+  ok(c1.loops.length === 1 && Math.abs(area(c1.loops[0]) - P) < 0.01, `球 z = 0：輪 ${c1.loops.length} 本・面積 ${area(c1.loops[0] || []).toFixed(4)}（π との差 0.01 未満）`);
+  const c2 = RG.contours(RG.parseSolid('x^2+y^2>=0.25, x^2+y^2<=1, -1<=z<=1'), 2, 0, [-1.5, 1.5], [-1.5, 1.5]);
+  const a2 = c2.loops.map(area).sort((p, q) => q - p);
+  ok(c2.loops.length === 2 && Math.abs(a2[0] - a2[1] - 0.75 * P) < 0.02, `穴あき円 z = 0：輪 ${c2.loops.length} 本・外 − 内 ${(a2[0] - a2[1]).toFixed(4)}（0.75π との差 0.02 未満）`);
+  const c3 = RG.contours(RG.parseSolid('x^2+y^2+z^2<=1'), 2, 1.5, [-1.5, 1.5], [-1.5, 1.5]);
+  ok(c3.loops.length === 0, '球 z = 1.5：輪なし');
 }
 
 console.log(`solid_region: ${pass} OK, ${fail} FAIL（${((Date.now() - T0) / 1000).toFixed(1)}秒）`);

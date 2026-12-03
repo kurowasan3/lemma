@@ -1,4 +1,4 @@
-// 立体の切断（S2a）の画面の通し操作（S2a 実装計画 v3 §13.2・§13.3・§15.1 工程3・工程5）
+// 空間の断面（S2a・P1・P2b）の画面の通し操作（S2a 実装計画 v3 §13.2・§13.3・§15.1 工程3・工程5）
 //   node tests/e2e_solid.mjs [--browser webkit]
 // 工程3：入口（4つ目の「立体の切断」・#solid・鳥を隠す・タブ）、描画、平面の操作（± の押し続け・数の入力・目盛り・吸い付き・説明の文・反転・戻す）、
 //        視点の操作（ドラッグ・ホイール・3つのボタン）、読み込みの途中で画面を移ったとき何も作らない、後片付け（destroy）、検査に不合格の立体
@@ -35,7 +35,7 @@ try {
     await installGuard(ctx);
     await page.goto(U + '#graph'); await wait(page, 1200);
     const btns = await page.locator('.gmode button').allInnerTexts();
-    ok(btns.join('/') === '平面/空間/複素数平面/立体の切断', `グラフの種類の切り替えが4つ（${btns.join('/')}）`);
+    ok(btns.join('/') === '平面/空間/複素数平面/空間の断面', `グラフの種類の切り替えが4つ（${btns.join('/')}）`);
     ok(await page.evaluate(() => getComputedStyle(document.querySelector('.gmode')).gridTemplateColumns.split(' ').length) === 4, '4列で並ぶ');
     const before = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).graphMode ?? null);
     // グラフの画面は開いたときに式の保存を 0.5秒後に予約する（今までの動き）。それが済んでから区間を始める（計画 §12.3 の D3 の前提と同じ）
@@ -49,7 +49,7 @@ try {
     ok(await page.evaluate(() => document.body.dataset.tab) === 'solid', 'body の data-tab が solid');
     ok(await page.evaluate(() => getComputedStyle(document.querySelector('#bird')).opacity) === '0', '鳥を隠す');
     ok(await page.locator('.tabbar a.on').getAttribute('data-tab') === 'graph', '下のタブは「グラフ」のまま');
-    ok(await page.locator('.gmode button[data-solid]').getAttribute('aria-pressed') === 'true', '「立体の切断」が押された状態');
+    ok(await page.locator('.gmode button[data-solid]').getAttribute('aria-pressed') === 'true', '「空間の断面」が押された状態');
     ok(await page.locator('.solid-cv').count() === 1 && await page.locator('.solid-cv').getAttribute('role') === 'img', 'canvas（role=img）が1つ');
     ok(await sum(page) === '平面：z = 0.5　断面：四角形　面積 1（小数）', `初めの説明：${await sum(page)}`);
     ok((await page.locator('.solid-cv').getAttribute('aria-label')).includes('断面：四角形'), 'canvas の aria-label に説明');
@@ -276,6 +276,11 @@ try {
     // S2b：立体の切り替え（直方体・三角柱・立方体へ戻す）
     await page.click('.solid-shape [data-shape="cuboid"]'); await page.click('.solid-coord [data-ax="x"]');
     await page.click('.solid-shape [data-shape="prism"]'); await page.click('.solid-vbtn [data-v="axes"]');
+    // P2b：式で入力（入力・Enter・範囲の変更・位置）。Worker の計算の途中で立方体へ戻す
+    await page.click('.solid-shape [data-shape="ineq"]'); await wait(page, 300);
+    await page.locator('.iq-src').fill('x^2+y^2+z^2<=1'); await page.locator('.iq-src').press('Enter');
+    await page.locator('.iq-box').fill('4'); await page.locator('.iq-box').dispatchEvent('change');
+    await page.evaluate(() => { const r = document.querySelector('.solid-row[data-k="pos"] input[type=range]'); r.value = String(Number(r.min) + 10); r.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.click('.solid-shape [data-shape="cube"]');
     await wait(page, 300);
   };
@@ -349,6 +354,16 @@ try {
     ok(tap.length === 0, `${scheme}：#solid の押せる物はすべて 44px 以上（未満 ${JSON.stringify(tap.slice(0, 4))}）`);
     ok(low.length === 0, `${scheme}：#solid の文字のコントラスト不足 0（${low.slice(0, 3).map(x => `${x.text}:${x.ratio}`).join('・')}）`);
     ok(ticks.length === 2 && ticks.every(x => x.ratio >= 4.5), `${scheme}：位置の目盛りの文字 ${ticks.map(x => x.ratio).join('・')}（4.5 以上）`);
+    // 式で入力（注意・誤りの文を出し、「詳しく」を開いた状態）
+    await page.click('.solid-shape [data-shape="ineq"]'); await wait(page, 300);
+    await page.locator('.iq-src').fill('x^2+y^2<=1'); await page.click('.iq-go'); await wait(page, 300);
+    await page.evaluate(() => { document.querySelector('.solid-more').open = true; });
+    await page.locator('.iq-src').fill('x^2+q<=1'); await page.click('.iq-go'); await wait(page, 400);
+    const tapI = await page.evaluate(tapTargets);
+    const lowI = (await page.evaluate(pass1, { exceptions: EXCEPTIONS.filter(x => !x.sel.startsWith('[aria-hidden')).map(x => x.sel) })).filter(x => x.kind === 'text' && !x.flag && x.ratio < x.need);
+    ok(await page.locator('.iq-err').isVisible() && await page.locator('.iq-warn').isVisible(), `${scheme}：式で入力の誤り・注意の文が出ている`);
+    ok(tapI.length === 0, `${scheme}：式で入力でも押せる物はすべて 44px 以上（未満 ${JSON.stringify(tapI.slice(0, 4))}）`);
+    ok(lowI.length === 0, `${scheme}：式で入力の文字のコントラスト不足 0（${lowI.slice(0, 3).map(x => `${x.text}:${x.ratio}`).join('・')}）`);
     ok(page.errors.length === 0, `${scheme}：ページのエラーなし ${page.errors}`);
     await ctx.close();
   }
@@ -382,7 +397,7 @@ try {
     await page.goto(U + '#solid'); await wait(page, 1500);
     if (label === '立方体だけ壊れた') {
       const names = await page.locator('.solid-shape button').allInnerTexts();
-      ok(names.join('/') === '直方体/三角柱' && await page.locator('.solid-cv').count() === 1 && (await page.locator('.solid-title').innerText()) === '直方体の切断', `${label}：立方体はボタンに出さず、直方体で表示（${names.join('/')}）`);
+      ok(names.join('/') === '直方体/三角柱/式で入力' && await page.locator('.solid-cv').count() === 1 && (await page.locator('.solid-title').textContent()) === '空間の断面：直方体', `${label}：立方体はボタンに出さず、直方体で表示（${names.join('/')}）`);
       ok(cerr.length === 1, `${label}：console.error が1つ（${cerr.length}）`);
     } else {
       ok((await page.locator('.solid-host').innerText()).trim() === 'この立体は表示できません' && await page.locator('.solid-cv').count() === 0, `${label}：「この立体は表示できません」と出し、描かない`);
@@ -399,8 +414,9 @@ try {
     await installGuard(ctx);
     await page.goto(U + '#solid'); await page.waitForSelector('.solid-cv'); await wait(page, 600);
     await mark(page, 'p1');
-    const pt = () => page.locator('.solid-ptext').innerText();
-    const pts = () => page.locator('.solid-pts').innerText();
+    // 「詳しく」はスマホでは閉じているので、文は textContent で読む（行の区切りは p ごとに改行を入れる）
+    const pt = () => page.evaluate(() => [...document.querySelectorAll('.solid-ptext p, .solid-ptext2 p')].map(p => p.textContent).join('\n'));
+    const pts = () => page.locator('.solid-pts').textContent();
     const inkOf = (sel) => page.evaluate((sel) => { const c = document.querySelector(sel); if (!c.width) return 0; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; }, sel);
     ok(await page.locator('.solid-pgrid').isVisible() && await page.locator('.solid-badge').innerText() === '厳密', '座標平面（初めの z = 0.5）では断面図と S(t) を出し、「厳密」と書く');
     const t0 = await pt();
@@ -442,14 +458,14 @@ try {
     await page.goto(U + '#solid'); await page.waitForSelector('.solid-cv'); await wait(page, 600);
     await mark(page, 's2b');
     const shp = () => page.$$eval('.solid-shape button', bs => bs.map(b => b.innerText + ':' + b.getAttribute('aria-pressed')).join(' '));
-    ok(await shp() === '立方体:true 直方体:false 三角柱:false', `初めは立方体（${await shp()}）`);
+    ok(await shp() === '立方体:true 直方体:false 三角柱:false 式で入力:false', `初めは立方体（${await shp()}）`);
     // 視点を回して拡大してから切り替える：角度はそのまま、大きさは全体を表示
     await page.evaluate(() => window.scrollTo(0, 0));
     const cb = await page.locator('.solid-cv').boundingBox();
     await page.mouse.move(cb.x + cb.width / 2, cb.y + cb.height / 2); await page.mouse.wheel(0, -400); await wait(page, 200);
     await page.click('.solid-row[data-k="pos"] .sv-step[data-s="1"]'); await wait(page, 200);
     await page.click('.solid-shape [data-shape="cuboid"]'); await wait(page, 400);
-    ok(await shp() === '立方体:false 直方体:true 三角柱:false' && (await page.locator('.solid-title').innerText()) === '直方体の切断', '直方体に切り替わる');
+    ok(await shp() === '立方体:false 直方体:true 三角柱:false 式で入力:false' && (await page.locator('.solid-title').textContent()) === '空間の断面：直方体', '直方体に切り替わる');
     ok(await sum(page) === '平面：z = 2　断面：四角形　面積 6（小数）', `直方体の初めの平面は z = 2（${await sum(page)}）`);
     const r1 = await page.locator('.solid-row[data-k="pos"] input[type=range]');
     ok(await r1.getAttribute('min') === '-20' && await r1.getAttribute('max') === '420', `直方体の z のスライダーは −0.2〜4.2（${await r1.getAttribute('min')}〜${await r1.getAttribute('max')}）`);
@@ -470,7 +486,7 @@ try {
     ok((await sum(page)).startsWith('平面：y = ') && (await sum(page)).includes('面積 8（小数）'), `直方体・y = 一定の断面は 2×4（${await sum(page)}）`);
     // 三角柱
     await page.click('.solid-shape [data-shape="prism"]'); await wait(page, 400);
-    ok(await shp() === '立方体:false 直方体:false 三角柱:true' && await sum(page) === '平面：z = 1　断面：三角形　面積 2（小数）', `三角柱の初めの平面は z = 1（${await sum(page)}）`);
+    ok(await shp() === '立方体:false 直方体:false 三角柱:true 式で入力:false' && await sum(page) === '平面：z = 1　断面：三角形　面積 2（小数）', `三角柱の初めの平面は z = 1（${await sum(page)}）`);
     ok((await page.locator('.sv-ticks span').allInnerTexts()).join(' ') === 'ABC DEF', '三角柱の目盛り');
     ok((await page.locator('.solid-help').innerText()).includes('AB が x 軸、AC が y 軸、AD が z 軸'), '三角柱の座標の向きの説明');
     await page.click('.solid-coord [data-ax="x"]'); await page.locator('.solid-row[data-k="pos"] .sv-num').fill('1'); await page.locator('.solid-row[data-k="pos"] .sv-num').press('Enter'); await page.locator('.solid-sum').click(); await wait(page, 200);
@@ -486,8 +502,72 @@ try {
     const w = (await callsIn(page, 's2b')).filter(c => c.op !== 'get');
     ok(w.length === 0, `立体の切り替えのあいだ保存を書かない（${JSON.stringify(w.map(c => c.key))}）`);
     await page.reload(); await page.waitForSelector('.solid-cv'); await wait(page, 500);
-    ok(await shp() === '立方体:true 直方体:false 三角柱:false', '再読み込みで立方体に戻る（何も保存しない）');
+    ok(await shp() === '立方体:true 直方体:false 三角柱:false 式で入力:false', '再読み込みで立方体に戻る（何も保存しない）');
     ok(page.errors.length === 0, `S2b：ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
+  // ---------- 空間の断面 P2b：式で入力（不等式で表す立体。数値の S(t)・体積は Worker）
+  {
+    const { ctx, page } = await openPage(browser);
+    await installGuard(ctx);
+    await page.goto(U + '#solid'); await page.waitForSelector('.solid-cv'); await wait(page, 600);
+    await mark(page, 'p2b');
+    const shp = () => page.$$eval('.solid-shape button', bs => bs.map(b => b.innerText + ':' + b.getAttribute('aria-pressed')).join(' '));
+    const more = () => page.locator('.solid-more').textContent();
+    await page.click('.solid-shape [data-shape="ineq"]'); await wait(page, 400);
+    ok(await shp() === '立方体:false 直方体:false 三角柱:false 式で入力:true' && (await page.locator('.solid-title').textContent()) === '空間の断面：式で入力', `「式で入力」に切り替わる（${await shp()}）`);
+    ok(await page.locator('.iq-src').inputValue() === 'x^2+y^2<=1, 0<=z<=x' && await page.locator('.iq-box').inputValue() === '3', '初めの入力はくさび・範囲 3');
+    ok((await page.locator('.solid-badge').textContent()) === '数値', '印は「数値」');
+    const s0 = await sum(page);
+    ok(/^平面：z = 0\.\d+　断面積 S ≈ \d+\.\d+（数値）$/.test(s0), `初めの平面は z = 箱の高さの真ん中・断面積は数値（${s0}）`);
+    // 体積は Worker が計算し終えると出る（くさび 2/3）
+    await page.waitForFunction(() => document.querySelector('.solid-more').textContent.includes('体積 ∫'), null, { timeout: 60000 });
+    const m = (await more()).match(/体積 ∫ S\(t\) dt ≈ ([\d.]+)（数値）・範囲（粗い）([\d.]+)〜([\d.]+)/);
+    ok(m && Math.abs(Number(m[1]) - 2 / 3) < 1e-5 && Number(m[2]) <= 2 / 3 && 2 / 3 <= Number(m[3]), `くさびの体積 ${m && m[1]}（2/3）・範囲（粗い）${m && m[2]}〜${m && m[3]} が 2/3 を含む`);
+    ok((await more()).includes('必ず含む範囲：'), '「詳しく」に断面積の必ず含む範囲');
+    ok(await page.locator('.iq-warn').isHidden(), 'くさび・範囲 3：端に触れない');
+    // 位置を動かすと断面積が変わる
+    await page.locator('.solid-row[data-k="pos"] .sv-num').fill('0.9'); await page.locator('.solid-row[data-k="pos"] .sv-num').press('Enter'); await page.locator('.solid-sum').click(); await wait(page, 300);
+    ok((await sum(page)).startsWith('平面：z = 0.9　断面積 S ≈ ') && await sum(page) !== s0, `z = 0.9 の断面（${await sum(page)}）`);
+    // x = t に切り替え：くさびの x 断面は三角形 S(t) = 2t√(1−t²)。t = 0.5 → √3/2
+    await page.click('.solid-coord [data-ax="x"]'); await wait(page, 300);
+    await page.locator('.solid-row[data-k="pos"] .sv-num').fill('0.5'); await page.locator('.solid-row[data-k="pos"] .sv-num').press('Enter'); await page.locator('.solid-sum').click(); await wait(page, 300);
+    const sx = (await sum(page)).match(/^平面：x = 0\.5　断面積 S ≈ ([\d.]+)（数値）$/);
+    ok(sx && Math.abs(Number(sx[1]) - Math.sqrt(3) / 2) < 2e-6, `x = 0.5 の断面積 ${sx && sx[1]}（√3/2 = 0.866025）`);
+    // 読めない入力：理由を出し、前の立体のまま
+    for (const [src, want] of [['x^2+y^2<=1, 0<=z<=x, z<=1, y<=1, x>=-1', '条件は 4 つまで'], ['x^2+q<=1', '使える文字は x・y・z だけ'], ['x^2+y^2=1', '「=」は使えません'], ['x^2+y^2', '不等号がありません']]) {
+      await page.locator('.iq-src').fill(src); await page.click('.iq-go'); await wait(page, 200);
+      const e = await page.locator('.iq-err').textContent();
+      ok(await page.locator('.iq-err').isVisible() && e.includes(want) && (await sum(page)).startsWith('平面：x = 0.5　断面積 S ≈ '), `「${src}」→ 理由「${e}」・前の立体のまま`);
+    }
+    // 端に触れる：上下に限りのない円柱 → 注意。範囲を広げても触れたまま
+    await page.locator('.iq-src').fill('x^2+y^2<=1'); await page.click('.iq-go'); await wait(page, 400);
+    ok(await page.locator('.iq-err').isHidden() && await page.locator('.iq-warn').isVisible() && (await page.locator('.iq-warn').textContent()).includes('|x|, |y|, |z| ≤ 3'), `円柱（z の範囲なし）：端に触れる注意（${await page.locator('.iq-warn').textContent()}）`);
+    // 回転体（0 ≤ x ≤ π）：範囲 3 では x ≤ 3 で切れて注意 → 範囲 4 で注意が消える
+    await page.locator('.iq-src').fill('y^2+z^2<=sin(x)^2, 0<=x<=pi'); await page.click('.iq-go'); await wait(page, 400);
+    ok(await page.locator('.iq-warn').isVisible(), '回転体・範囲 3：端に触れる注意');
+    await page.locator('.iq-box').fill('4'); await page.locator('.iq-box').dispatchEvent('change'); await wait(page, 400);
+    ok(await page.locator('.iq-warn').isHidden() && await page.locator('.iq-box').inputValue() === '4', '回転体・範囲 4：注意が消える');
+    await page.locator('.iq-box').fill('99'); await page.locator('.iq-box').dispatchEvent('change'); await wait(page, 300);
+    ok(await page.locator('.iq-box').inputValue() === '20', '範囲は 20 まで');
+    await page.locator('.iq-box').fill('4'); await page.locator('.iq-box').dispatchEvent('change'); await wait(page, 300);
+    // スマホの並び（390×844）：3D → 断面図と S(t) の横並び（各 150px）→ 位置のスライダー（下端 760 以下）
+    const lay = await page.evaluate(() => {
+      const r = (q) => document.querySelector(q).getBoundingClientRect();
+      window.scrollTo(0, 0);
+      const pw = document.querySelectorAll('.solid-pwrap'), cv = r('.solid-wrap'), a = pw[0].getBoundingClientRect(), b = pw[1].getBoundingClientRect(), sl = r('.solid-row[data-k="pos"]');
+      return { cvB: cv.bottom, aT: a.top, aH: a.height, bH: b.height, sameRow: Math.abs(a.top - b.top) < 1, side: a.right <= b.left + 1, slB: sl.bottom, slT: sl.top, aB: a.bottom };
+    });
+    ok(lay.sameRow && lay.side && Math.abs(lay.aH - 150) < 2 && Math.abs(lay.bH - 150) < 2 && lay.aT >= lay.cvB - 1 && lay.slT >= lay.aB - 1 && lay.slB <= 760, `スマホの並び：${JSON.stringify(lay)}`);
+    // 立方体へ戻すと厳密に戻る
+    await page.click('.solid-shape [data-shape="cube"]'); await wait(page, 300);
+    ok(await sum(page) === '平面：z = 0.5　断面：四角形　面積 1（小数）' && (await page.locator('.solid-badge').textContent()) === '厳密', '立方体に戻すと厳密な表示');
+    await mark(page, null);
+    const w = (await callsIn(page, 'p2b')).filter(c => c.op !== 'get');
+    ok(w.length === 0, `式で入力のあいだ保存を書かない（${JSON.stringify(w.map(c => c.key))}）`);
+    await page.reload(); await page.waitForSelector('.solid-cv'); await wait(page, 500);
+    ok(await shp() === '立方体:true 直方体:false 三角柱:false 式で入力:false', '再読み込みで立方体に戻る（入力も保存しない）');
+    ok(page.errors.length === 0, `P2b：ページのエラーなし ${page.errors}`);
     await ctx.close();
   }
   // ---------- T-V4：このエンジンでの刻みの視点の一覧が Node と同じ（w のビットが違っても、符号から決まる一覧は同じ）
