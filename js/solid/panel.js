@@ -2,7 +2,7 @@
 //   drawSectionView(ctx, sd, opts, theme)：sd は exactSection の結果。opts：{ width, height, dpr, box:[[umin,umax],[vmin,vmax]], names:[u名, v名], labels:[点の名前…] }
 //   drawProfile(ctx, prof, t, opts, theme)：prof は axisProfile の結果、t は今の座標（number）。opts：{ width, height, dpr, range:[t0, t1], name }
 //   大きさが 0 の canvas には何もしない
-export const FILE_VERSION = '0.47.0';
+export const FILE_VERSION = '0.48.0';
 
 function begin(ctx, o) {
   const cv = ctx.canvas;

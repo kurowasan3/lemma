@@ -11,7 +11,7 @@ import * as SH from './shapes.js';
 import * as PF from './profile.js';
 import * as PN from './panel.js';
 import * as EX from './exact.js';
-export const FILE_VERSION = '0.47.0';
+export const FILE_VERSION = '0.48.0';
 // app.js の版の確認用（読み込んだ立体のファイルすべて）
 export const FILE_VERSIONS = { 'js/solid/view.js': FILE_VERSION, 'js/solid/geom.js': G.FILE_VERSION, 'js/solid/scene.js': SC.FILE_VERSION, 'js/solid/render.js': R.FILE_VERSION, 'js/solid/shapes.js': SH.FILE_VERSION, 'js/solid/profile.js': PF.FILE_VERSION, 'js/solid/panel.js': PN.FILE_VERSION, 'js/solid/exact.js': EX.FILE_VERSION };
 
