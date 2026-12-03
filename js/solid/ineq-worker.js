@@ -2,7 +2,7 @@
 //   受け取る：{ id, src, box, c, ts:[t…] }。返す：{ id, kind:'sample', k, value, lo, hi } を点ごと、最後に { id, kind:'volume', value, lo, hi, status, touches }
 //   何も保存しない
 import * as IQ from './ineq.js';
-export const FILE_VERSION = '0.49.0';
+export const FILE_VERSION = '0.50.0';
 
 self.onmessage = (e) => {
   const { id, src, box, c, ts } = e.data;

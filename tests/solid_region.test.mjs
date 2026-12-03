@@ -1,15 +1,12 @@
-// 空間の断面 P2a：不等式で表す立体の数値の S(t)・体積（js/solid/ineq.js）
+// 空間の断面：不等式で表す立体の数値の S(t)・体積（js/solid/ineq.js）
 //   node tests/solid_region.test.mjs [--quick] [--verbose]
-// 照合の相手：P1 の多面体の厳密な S(t)・体積（js/solid/profile.js。BigInt の有理数）と、手で求めた式（球・2つの円柱・放物面・円錐・回転体・くさび）。
+// 照合の相手：手で求めた式。多面体（立方体・直方体・三角柱を不等式で書いたもの。S(t) は区間ごとに定数か1次式）と、
+//   曲面の立体（球・2つの円柱・放物面・円錐・回転体・くさび）。v0.49.0 までは多面体の相手に P1 の厳密な計算（profile.js）を使っていたが、
+//   固定の立体をやめたので（v0.50.0）、同じ値を手で書いた式に置き換えた。
 // 確かめること：方法 B の範囲が真の値を含む（どの例でも）、方法 A の真の誤差が見積もり以下、試作で見つかった見落とし（小さな球・細い輪）と
 //   範囲の端での切り取りを見つけられる、読み込みの誤りの文、区間演算が点の値を含む（乱数）、同じ入力で同じ結果
 import * as RG from '../js/solid/ineq.js';
-import * as G from '../js/solid/geom.js';
-import * as PF from '../js/solid/profile.js';
-import { Fr } from '../js/solid/exact.js';
-import { CUBE, CUBOID, PRISM } from '../js/solid/shapes.js';
 import { parse, compile } from '../js/parser.js';
-import * as O from './solid_oracle.mjs';
 
 const QUICK = process.argv.includes('--quick'), VERBOSE = process.argv.includes('--verbose');
 const T0 = Date.now();
@@ -17,6 +14,8 @@ let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; if (VERBOSE) console.log('  ok ' + m); } else { fail++; console.log('  FAIL ' + m); } };
 const section = (t) => console.log('— ' + t);
 const P = Math.PI;
+// 決まった種の乱数（mulberry32）
+const rng = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 
 // ---------------------------------------------------------------------------------------------
 section('読み込み（parseSolid）');
@@ -34,7 +33,7 @@ section('読み込み（parseSolid）');
 // ---------------------------------------------------------------------------------------------
 section('区間演算が点の値を含む（乱数。式 × 箱 × 点）');
 {
-  const R = O.rng(31);
+  const R = rng(31);
   const atoms = ['x', 'y', 'z', '2', '0.3', 'pi', 'e'];
   const gen = (d) => {
     if (d <= 0 || R() < 0.25) return atoms[Math.floor(R() * atoms.length)];
@@ -63,23 +62,25 @@ section('区間演算が点の値を含む（乱数。式 × 箱 × 点）');
 }
 
 // ---------------------------------------------------------------------------------------------
-// 多面体（P1 の厳密な値）を不等式で書いたもの
+// 多面体を不等式で書いたもの。S(t) は手で求めた式：[a, b] の中は f(t)、外は 0（端の点では、立体は閉じているので面の面積）
+//   立方体 [0,1]³：どの軸も 1。直方体 [0,2]×[0,3]×[0,4]：x 12・y 8・z 6。
+//   三角柱 x ≥ 0, y ≥ 0, x + y ≤ 2, 0 ≤ z ≤ 2：z = t は直角二等辺三角形で 2、x = t は y ∈ [0, 2−t]・z ∈ [0, 2] の長方形で 2(2−t)（y も同じ）
 const POLY = [
-  ['立方体', CUBE, '0<=x<=1, 0<=y<=1, 0<=z<=1', 3],
-  ['直方体', CUBOID, '0<=x<=2, 0<=y<=3, 0<=z<=4', 4.5],
-  ['三角柱', PRISM, 'x>=0, y>=0, x+y<=2, 0<=z<=2', 3],
+  ['立方体', '0<=x<=1, 0<=y<=1, 0<=z<=1', 3, [[0, 1, () => 1], [0, 1, () => 1], [0, 1, () => 1]], 1],
+  ['直方体', '0<=x<=2, 0<=y<=3, 0<=z<=4', 4.5, [[0, 2, () => 12], [0, 3, () => 8], [0, 4, () => 6]], 24],
+  ['三角柱', 'x>=0, y>=0, x+y<=2, 0<=z<=2', 3, [[0, 2, (t) => 2 * (2 - t)], [0, 2, (t) => 2 * (2 - t)], [0, 2, () => 2]], 4],
 ];
-section('多面体を不等式で書いたもの：P1 の厳密な S(t)・体積と照合');
+section('多面体を不等式で書いたもの：手で求めた S(t)・体積と照合');
 {
   let n = 0, rangeBad = 0, errBad = 0, overEst = 0, maxErr = 0, statusBad = 0, first = '';
-  for (const [name, shape, src, box] of POLY) {
-    const sol = RG.parseSolid(src), exact = G.loadSolid(shape);
+  for (const [name, src, box, prof] of POLY) {
+    const sol = RG.parseSolid(src);
     for (let c = 0; c < 3; c++) {
-      const prof = PF.axisProfile(exact, c), lo = prof.breaks[0], hi = prof.breaks[prof.breaks.length - 1];
+      const [lo, hi, f] = prof[c];
       const ks = []; for (let k = Math.round((lo - 0.3) * 100); k <= Math.round((hi + 0.3) * 100); k += QUICK ? 37 : 13) ks.push(k);
-      for (const b of prof.breaks) ks.push(b * 100);
+      ks.push(lo * 100, hi * 100);
       for (const k of ks) {
-        const t = k / 100, ex = PF.sAt(prof, new Fr(BigInt(k), 100n)).toNumber();
+        const t = k / 100, ex = t >= lo && t <= hi ? f(t) : 0;
         const r = RG.sectionArea(sol, c, t, { box });
         n++;
         if (!(r.lo <= ex && ex <= r.hi)) { rangeBad++; if (!first) first = `${name} ${'xyz'[c]}=${t}：範囲 [${r.lo}, ${r.hi}]・厳密 ${ex}`; }
@@ -92,16 +93,16 @@ section('多面体を不等式で書いたもの：P1 の厳密な S(t)・体積
   }
   ok(rangeBad === 0, `${n} 点で、方法 B の範囲が厳密な S(t) を含む（外 ${rangeBad}）${first}`);
   ok(statusBad === 0 && errBad === 0 && overEst === 0, `方法 A：真の誤差の最大 ${maxErr.toExponential(2)}・見積もりを超えた ${overEst}・ok でない ${statusBad}`);
-  for (const [name, shape, src, box] of POLY) {
-    const sol = RG.parseSolid(src), V = PF.axisProfile(G.loadSolid(shape), 0).volume.toNumber();
+  for (const [name, src, box, , V] of POLY) {
+    const sol = RG.parseSolid(src);
     const r = RG.volume(sol, 2, { box });
     ok(r.status === 'ok' && Math.abs(r.value - V) <= 1e-6 * V && r.lo <= V && V <= r.hi && !r.touches, `${name}の体積：数値 ${r.value}（厳密 ${V}、相対誤差 ${(Math.abs(r.value - V) / V).toExponential(1)}）・範囲 [${r.lo.toFixed(3)}, ${r.hi.toFixed(3)}]`);
     if (Math.abs(r.value - V) > r.est) console.log(`  〔実験〕${name}の体積：真の誤差 ${Math.abs(r.value - V).toExponential(2)} が見積もり ${r.est.toExponential(2)} を超えた（画面には見積もりを出さない）`);
   }
   // 範囲の端で切り取られる：直方体（z ≤ 4）を範囲 3 で計算すると、z ≤ 3 の部分（体積 18）になり、touches で知らせる
-  const cut = RG.volume(RG.parseSolid(POLY[1][2]), 2, { box: 3 });
+  const cut = RG.volume(RG.parseSolid(POLY[1][1]), 2, { box: 3 });
   ok(cut.touches && Math.abs(cut.value - 18) < 1e-9, `直方体を範囲 3 で：体積 ${cut.value}（範囲の中の部分 18）・端に触れる ${cut.touches}`);
-  const cs = RG.sectionArea(RG.parseSolid(POLY[1][2]), 0, 1, { box: 3 });
+  const cs = RG.sectionArea(RG.parseSolid(POLY[1][1]), 0, 1, { box: 3 });
   ok(cs.touches, '直方体を範囲 3 で：x = 1 の断面も端に触れると知らせる');
 }
 
@@ -173,8 +174,14 @@ section('見落とし（試作で見つけた例）と、ほかの場合');
 section('立体の大きさ（solidBounds）と断面の輪郭（contours）');
 {
   const b = RG.solidBounds(RG.parseSolid('x^2+y^2+z^2<=1'), { box: 3 });
-  const inBB = b.bb && b.bb.every(([lo, hi]) => lo <= -1 && hi >= 1 && lo >= -1.2 && hi <= 1.2);
-  ok(inBB && !b.touches, `球の箱：${JSON.stringify(b.bb && b.bb.map(([a, c]) => [+a.toFixed(3), +c.toFixed(3)]))}（[-1, 1] を含み、少し広いだけ）・端に触れない`);
+  const inBB = b.bb && b.bb.every(([lo, hi]) => lo <= -1 && hi >= 1 && lo >= -1.001 && hi <= 1.001);
+  ok(inBB && !b.touches, `球の箱：${JSON.stringify(b.bb && b.bb.map(([a, c]) => [+a.toFixed(5), +c.toFixed(5)]))}（[-1, 1] を含み、外へ 0.001 以内）・端に触れない`);
+  // 面ごとに詰める（v0.50.0）：外側の箱のまま、範囲の 1/1000 程度まで
+  for (const [src, box, want] of [['0<=x<=1, 0<=y<=1, 0<=z<=1', 3, [[0, 1], [0, 1], [0, 1]]], ['(x-0.03)^2+(y-0.03)^2+(z-0.03)^2<=0.0004', 3, [[0.01, 0.05], [0.01, 0.05], [0.01, 0.05]]], ['y^2+z^2<=sin(x)^2, 0<=x<=pi', 4, [[0, P], [-1, 1], [-1, 1]]], ['x^2+y^2+z^2<=1', 20, [[-1, 1], [-1, 1], [-1, 1]]]]) {
+    const t0 = Date.now(), r = RG.solidBounds(RG.parseSolid(src), { box }), dt = Date.now() - t0, tol = 2 * box / 2 ** 15;
+    const good = r.bb && r.bb.every(([lo, hi], k) => lo <= want[k][0] && hi >= want[k][1] && want[k][0] - lo <= tol && hi - want[k][1] <= tol);
+    ok(good && !r.touches, `「${src}」範囲 ${box} の箱 ${JSON.stringify(r.bb && r.bb.map(([a, c]) => [+a.toFixed(5), +c.toFixed(5)]))}：真の箱を含み、外へ ${tol.toExponential(1)} 以内・${dt} ms`);
+  }
   const bw = RG.solidBounds(RG.parseSolid('x^2+y^2<=1, 0<=z<=x'), { box: 3 });
   ok(bw.bb && bw.bb[0][0] <= 0 && bw.bb[0][0] >= -0.2 && bw.bb[2][0] <= 0 && bw.bb[2][1] >= 1, `くさびの箱：x は 0 付近から、z は [0, 1] を含む`);
   const be = RG.solidBounds(RG.parseSolid('x^2+y^2+z^2<=-1'), { box: 3 });

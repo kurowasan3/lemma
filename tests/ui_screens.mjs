@@ -71,14 +71,12 @@ export const SCREENS = [
   { id: 'techs', name: '解法', go: async (p, U) => { await p.goto(U + '#techs'); await settle(p, 1400); } },
   { id: 'settings', name: '設定', go: async (p, U) => { await p.goto(U + '#settings'); await settle(p, 1200); } },
   { id: 'graph', name: 'グラフ', go: async (p, U) => { await p.goto(U + '#graph'); await settle(p, 1400); } },
-  { id: 'solid', name: '空間の断面', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await settle(p, 900); } },
+  { id: 'solid', name: '空間の断面（くさび・z = 一定）', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await p.waitForFunction(() => document.querySelector('.solid-more').textContent.includes('体積 ∫'), null, { timeout: 90000 }); await settle(p, 900); } },
   { id: 'drill', name: '計算', go: async (p, U) => { await p.goto(U + '#drill'); await settle(p, 1200); } },
-  // 末尾に足す（前の画面の番号をずらさない）：座標平面 x = 一定・座標軸を表示
-  { id: 'solid_axes', name: '空間の断面（座標軸・x = 一定）', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await p.click('.solid-vbtn [data-v="axes"]'); await p.click('.solid-coord [data-ax="x"]'); await p.click('.solid-row[data-k="pos"] .sv-step[data-s="-1"]'); await settle(p, 600); } },
-  // S2b：直方体・三角柱（末尾に足す）
-  { id: 'solid_cuboid', name: '空間の断面（直方体）', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await p.click('.solid-shape [data-shape="cuboid"]'); await settle(p, 600); } },
-  { id: 'solid_prism', name: '空間の断面（三角柱）', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await p.click('.solid-shape [data-shape="prism"]'); await settle(p, 600); } },
-  // P2b：不等式で表す立体（末尾に足す）。S(t) のグラフと体積は Worker が計算し終わるまで待つ
-  { id: 'solid_ineq', name: '空間の断面（式で入力）', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await p.click('.solid-shape [data-shape="ineq"]'); await p.waitForFunction(() => document.querySelector('.solid-more').textContent.includes('体積 ∫'), null, { timeout: 60000 }); await settle(p, 600); } },
+  // 空間の断面（v0.50.0 から式で入力だけ）。前の画面の番号をずらさないよう、14〜17 は置き換えた
+  { id: 'solid_axes', name: '空間の断面（座標軸を隠す・x = 一定）', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await p.click('.solid-vbtn [data-v="axes"]'); await p.click('.solid-coord [data-ax="x"]'); await p.click('.solid-row[data-k="pos"] .sv-step[data-s="-1"]'); await p.waitForFunction(() => document.querySelector('.solid-more').textContent.includes('体積 ∫'), null, { timeout: 90000 }); await settle(p, 600); } },
+  { id: 'solid_cube', name: '空間の断面（立方体を式で）', go: async (p, U) => { const d = async (p, src, box) => { await p.locator('.iq-src').fill(src); if (box) await p.locator('.iq-box').fill(String(box)); await p.click('.iq-go'); }; await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await d(p, '0<=x<=1, 0<=y<=1, 0<=z<=1'); await p.waitForFunction(() => document.querySelector('.solid-more').textContent.includes('体積 ∫'), null, { timeout: 90000 }); await settle(p, 600); } },
+  { id: 'solid_err', name: '空間の断面（端の注意・読めない式）', go: async (p, U) => { const d = async (p, src, box) => { await p.locator('.iq-src').fill(src); if (box) await p.locator('.iq-box').fill(String(box)); await p.click('.iq-go'); }; await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await d(p, 'x^2+y^2<=1'); await d(p, 'x^2+q<=1'); await settle(p, 600); } },
+  { id: 'solid_rot', name: '空間の断面（回転体・範囲 4・x = 一定）', go: async (p, U) => { const d = async (p, src, box) => { await p.locator('.iq-src').fill(src); if (box) await p.locator('.iq-box').fill(String(box)); await p.click('.iq-go'); }; await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await d(p, 'y^2+z^2<=sin(x)^2, 0<=x<=pi', 4); await p.click('.solid-coord [data-ax="x"]'); await p.waitForFunction(() => document.querySelector('.solid-more').textContent.includes('体積 ∫'), null, { timeout: 90000 }); await settle(p, 600); } },
 ];
 export { quit };

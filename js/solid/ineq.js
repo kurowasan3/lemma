@@ -7,7 +7,7 @@
 //   決めていないので、16ulp で足りるかは〔未検証〕。式の中の小数（0.1 など）は、float の値の前後 1ulp も含める。
 //   断面の平面の2つの座標は P1 と同じ（x = t は (y, z)、y = t は (x, z)、z = t は (x, y)）。何も保存しない
 import { parse, splitRelation, compile, freeVars } from '../parser.js';
-export const FILE_VERSION = '0.49.0';
+export const FILE_VERSION = '0.50.0';
 
 export const MAX_PARTS = 4;          // カンマで区切った条件の数（1つの条件は「a <= b」か「a <= b <= c」）
 export const DEFAULT_BOX = 3;        // 計算の範囲 |x|,|y|,|z| ≤ B
@@ -395,7 +395,33 @@ export function solidBounds(sol, { box = DEFAULT_BOX, depth = 6 } = {}) {
     for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], L[k]); hi[k] = Math.max(hi[k], H[k]); if (L[k] <= -B || H[k] >= B) touches = true; }
   };
   rec(-B, B, -B, B, -B, B, 0);
-  return any ? { bb: [0, 1, 2].map(k => [lo[k], hi[k]]), touches } : { bb: null, touches: false };
+  if (!any) return { bb: null, touches: false };
+  // 面ごとに詰める（分枝限定法）：その向きで最も外の「点があるかもしれない」箱を、深さ depth+10 まで細かく分けて探す。
+  //   区間演算で「点が無い」と言えた箱だけを捨てるので、詰めたあとも外側の箱であることは変わらない（v0.50.0。前は葉の大きさ 2B/2^depth の粗さ）
+  const DMAX = depth + 10;
+  const side = (k, dir) => {   // dir = −1：最小、+1：最大
+    let best = dir < 0 ? Infinity : -Infinity;
+    const better = (v) => (dir < 0 ? v < best : v > best);
+    const go = (L, H, d) => {
+      const edge = dir < 0 ? L[k] : H[k];
+      if (!better(edge)) return;
+      // 今の最良より外の部分だけを調べる（内側は、もう答えを変えない）。外の部分に点が無いと言えれば、この箱ごと捨てる
+      if (dir < 0 && H[k] > best) { H = H.slice(); H[k] = best; }
+      if (dir > 0 && L[k] < best) { L = L.slice(); L[k] = best; }
+      const env = { x: [L[0], H[0]], y: [L[1], H[1]], z: [L[2], H[2]] };
+      let allIn = true;
+      for (const cd of sol.conds) { const r = cd.iv(env); if (r[1] < 0) return; if (!(r[0] >= 0)) allIn = false; }
+      if (allIn || d >= DMAX) { best = edge; return; }
+      const M = [0, 1, 2].map(i => (L[i] + H[i]) / 2), kids = [];
+      for (let m = 0; m < 8; m++) { const l = [0, 1, 2].map(i => ((m >> i) & 1 ? M[i] : L[i])), h = [0, 1, 2].map(i => ((m >> i) & 1 ? H[i] : M[i])); kids.push([l, h]); }
+      kids.sort((a, b) => (dir < 0 ? a[0][k] - b[0][k] : b[1][k] - a[1][k]));   // 外側の子から
+      for (const [l, h] of kids) go(l, h, d + 1);
+    };
+    go([-B, -B, -B], [B, B, B], 0);
+    return best;
+  };
+  const bb = [0, 1, 2].map(k => [Math.max(lo[k], side(k, -1)), Math.min(hi[k], side(k, 1))]);
+  return { bb, touches };
 }
 // 断面の境界の線（マーチングスクエア → つなげた折れ線）。uR・vR は調べる範囲、N は格子の数
 //   返り値：{ loops:[[[u,v]…]…]（閉じた線は最初と最後が同じ点）, cells:[[u0,v0,u1,v1]…]（4隅とも中の格子。塗りの目安）}
