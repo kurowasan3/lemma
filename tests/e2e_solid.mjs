@@ -75,6 +75,14 @@ try {
     await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await page.mouse.down(); await wait(page, 1000); await page.mouse.up();
     const q1 = Number(await posNum(page)); await wait(page, 500); const q2 = Number(await posNum(page));
     ok(z0 + 0.01 - q1 >= 0.04 && q1 === q2, `押し続けで減り（${q1}）、離すと止まる（${q2}）`);
+    // 押している間にボタンの位置が動いても（文が1行増えるなど）、離すまで続く（pointer を捕まえる。CI の字体で見つかった）
+    const qa = Number(await posNum(page));
+    await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await page.mouse.down(); await wait(page, 150);
+    await page.evaluate(() => { const d = document.createElement('div'); d.id = 'shift'; d.style.height = '60px'; document.querySelector('.solid-ctl').before(d); });
+    await wait(page, 900);
+    await page.mouse.up(); await wait(page, 100); const qb = Number(await posNum(page)); await wait(page, 500); const qc = Number(await posNum(page));
+    await page.evaluate(() => document.querySelector('#shift').remove());
+    ok(qa - qb >= 0.04 && qb === qc, `押している間にボタンが 60px 動いても続き（${qa} → ${qb}）、離すと止まる（${qc}）`);
     // 範囲：くさびの z は [0, 1] を少し広げた範囲。スライダーの端・範囲の外の入力は端に収まる
     const rmin = Number(await page.locator('.solid-row[data-k="pos"] input[type=range]').getAttribute('min')), rmax = Number(await page.locator('.solid-row[data-k="pos"] input[type=range]').getAttribute('max'));
     ok(rmin === -5 && rmax === 105, `くさびの z は [0, 1]。スライダーは 5% 広げた −0.05〜1.05（${rmin}〜${rmax}、0.01 刻み）`);

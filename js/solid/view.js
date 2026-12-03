@@ -280,16 +280,20 @@ export function createSolidView(root, deps = {}) {
   listen(num, 'change', () => setTyped(Number(num.value)));
   listen(num, 'blur', syncCtl);   // 打ち込み中は書き換えないので、離れたときに今の値（端に収めた値など）へ合わせる
   for (const b of row.querySelectorAll('.sv-step')) holdRepeat(b, () => setK(Math.round(pl.t * 100) + Number(b.dataset.s)));
-  // 押し続けると繰り返す（0.4秒後から 0.08秒ごと）。キーボードの決定は click（detail 0）で1回
+  // 押し続けると繰り返す（0.4秒後から 0.08秒ごと）。キーボードの決定は click（detail 0）で1回。
+  //   押したときに pointer を捕まえる：文の長さが変わってボタンの位置が動いても（字体によっては1行増える）、離すまで続ける。
+  //   v0.49.0 までは pointerleave でも止めていたので、位置が動くと1歩で止まった（CI の字体で見つかった）
   function holdRepeat(btn, fn) {
     let t1 = null, t2 = null;
     const stop = () => { if (t1) { clearTimeout(t1); timers.delete(t1); t1 = null; } if (t2) { clearInterval(t2); timers.delete(t2); t2 = null; } };
     listen(btn, 'pointerdown', (e) => {
       if (e.button !== 0) return;
+      try { btn.setPointerCapture(e.pointerId); captured.set(e.pointerId, btn); } catch { /* 取れなくても動く */ }
       stop(); fn();
       t1 = setTimeout(() => { timers.delete(t1); t1 = null; t2 = setInterval(fn, 80); timers.add(t2); }, 400); timers.add(t1);
     });
-    for (const ty of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) listen(btn, ty, stop);
+    const end = (e) => { stop(); if (e && captured.get(e.pointerId) === btn) { try { btn.releasePointerCapture(e.pointerId); } catch { /* 既に外れている */ } captured.delete(e.pointerId); } };
+    for (const ty of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) listen(btn, ty, end);
     listen(btn, 'click', (e) => { if (e.detail === 0) fn(); });
     timers.add({ stop });
   }
