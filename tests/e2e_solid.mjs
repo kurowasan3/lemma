@@ -220,15 +220,18 @@ try {
     ok(held >= 0 && after === false, `ドラッグの途中の destroy で pointer capture を外す（id ${held}）`);
     // 押し続けの途中の destroy：timer が止まる
     await page.evaluate(async () => { const V = await import('/js/solid/view.js'); document.querySelector('#h2').innerHTML = ''; window.__v = V.createSolidView(document.querySelector('#h2')); });
+    // 初めの描画（断面積・輪郭は画面の流れで計算する）が済んでから押す。遅い機械では、描画のあいだ timer が待たされる
+    await page.waitForFunction(() => window.__v.last !== null, null, { timeout: 20000 }); await wait(page, 300);
     const stepBtn = page.locator('#h2 .solid-row[data-k="pos"] .sv-step[data-s="1"]');
     await stepBtn.scrollIntoViewIfNeeded();
     const pb = await stepBtn.boundingBox();
     const t0 = await page.evaluate(() => window.__v.state.plane.t);
-    await page.mouse.move(pb.x + pb.width / 2, pb.y + pb.height / 2); await page.mouse.down(); await wait(page, 700);
+    await page.mouse.move(pb.x + pb.width / 2, pb.y + pb.height / 2); await page.mouse.down();
+    await page.waitForFunction((t0) => window.__v.state.plane.t - t0 >= 0.025, t0, { timeout: 20000 }).catch(() => {});
     const p1 = await page.evaluate(() => { window.__v.destroy(); return window.__v.state.plane.t; });
     await wait(page, 600); await page.mouse.up();
     const p2 = await page.evaluate(() => window.__v.state.plane.t);
-    ok(p1 - t0 >= 0.02 && p1 === p2, `押し続けの途中の destroy で timer が止まる（${t0} → ${p1} → ${p2}）`);
+    ok(p1 - t0 >= 0.025 && p1 === p2, `押し続けで繰り返し、途中の destroy で timer が止まる（${t0} → ${p1} → ${p2}）`);
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
     await ctx.close();
   }

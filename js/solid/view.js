@@ -74,14 +74,14 @@ export function createSolidView(root, deps = {}) {
   root.innerHTML = `
     <h2 class="solid-title">空間の断面</h2>
     <div class="solid-ineq">
-      <label class="iq-label" for="iq-src">立体を表す不等式（カンマで区切って 4 つまで。文字は x・y・z）</label>
+      <label class="iq-label" for="iq-src">立体を表す不等式（x・y・z、4 つまで）</label>
       <div class="iq-line"><input id="iq-src" class="iq-src" type="text" inputmode="text" autocomplete="off" spellcheck="false"><button type="button" class="btn iq-go">描く</button></div>
       <p class="iq-err" role="alert" hidden></p>
     </div>
     <div class="solid-iqopt">
       <div class="iq-line"><label for="iq-box" class="iq-boxlabel">計算の範囲 |x|, |y|, |z| ≤</label><input id="iq-box" class="iq-box sv-num" type="number" min="1" max="20" step="0.5"></div>
       <p class="iq-warn" role="status" hidden></p>
-      <p class="muted iq-help">例：x^2+y^2+z^2&lt;=1（球）、x^2+y^2&lt;=1, x^2+z^2&lt;=1（2つの円柱）、y^2+z^2&lt;=sin(x)^2, 0&lt;=x&lt;=pi（回転体）、0&lt;=x&lt;=1, 0&lt;=y&lt;=1, 0&lt;=z&lt;=1（立方体）。使える関数は sqrt・abs・sin・cos・exp。</p>
+      <p class="muted iq-help">不等式はカンマで区切ります。例：x^2+y^2+z^2&lt;=1（球）、x^2+y^2&lt;=1, x^2+z^2&lt;=1（2つの円柱）、y^2+z^2&lt;=sin(x)^2, 0&lt;=x&lt;=pi（回転体）、0&lt;=x&lt;=1, 0&lt;=y&lt;=1, 0&lt;=z&lt;=1（立方体）。使える関数は sqrt・abs・sin・cos・exp。</p>
     </div>
     <div class="solid-wrap"><canvas class="solid-cv" role="img" aria-label=""></canvas></div>
     <p class="solid-sum" aria-live="polite"></p>
