@@ -30,7 +30,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.48.0';
+const VERSION = '0.49.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -2435,19 +2435,19 @@ function renderGraphPage() {
   view.innerHTML = '<div class="graph-page fade-in" id="gwrap"></div>';
   graphWorkspace($('#gwrap'));
 }
-// グラフの種類の切り替え。グラフの画面では4つ目に「立体の切断」（#solid へ移るだけで、state.graphMode には入れない）
+// グラフの種類の切り替え。グラフの画面では4つ目に「空間の断面」（#solid へ移るだけで、state.graphMode には入れない）
 function gmodeSwitch(mode, withSolid) {
   return `<div class="segment mode-switch gmode${withSolid ? ' gmode4' : ''}">
         ${GMODES.map(([m, label]) => `<button data-m="${m}" class="${m === mode ? 'on' : ''}">${label}</button>`).join('')}
-        ${withSolid ? `<button data-solid class="${mode === 'solid' ? 'on' : ''}">立体の切断</button>` : ''}
+        ${withSolid ? `<button data-solid class="${mode === 'solid' ? 'on' : ''}">空間の断面</button>` : ''}
       </div>`;
 }
 
-// ---------- 立体の切断（S2a）。js/solid/ は開いたときに読み込む。何も保存しない
+// ---------- 空間の断面（S2a）。js/solid/ は開いたときに読み込む。何も保存しない
 let solidReq = 0;
 function renderSolidPage() {
   const req = ++solidReq;
-  view.innerHTML = `<div class="graph-page solid-page fade-in">${gmodeSwitch('solid', true)}<div class="solid-host"><p class="muted">立体の切断を読み込んでいます…</p></div></div>`;
+  view.innerHTML = `<div class="graph-page solid-page fade-in">${gmodeSwitch('solid', true)}<div class="solid-host"><p class="muted">空間の断面を読み込んでいます…</p></div></div>`;
   // 平面・空間・複素数平面へ戻る（そのときだけ、選んだ種類を保存する。今と同じなら書かない）
   $$('.solid-page .gmode button[data-m]').forEach(b => b.addEventListener('click', () => {
     if (state.graphMode !== b.dataset.m) { state.graphMode = b.dataset.m; save(); }
@@ -2466,7 +2466,7 @@ function renderSolidPage() {
     if (location.hash !== '#solid' || req !== solidReq) return;
     console.error({ code: 'E_SOLID_LOAD', info: String(e) });
     const host = $('.solid-page .solid-host');
-    if (host) host.innerHTML = '<p class="solid-err" role="alert">立体の切断を読み込めませんでした。通信を確かめて、ページを再読み込みしてください。</p>';
+    if (host) host.innerHTML = '<p class="solid-err" role="alert">空間の断面を読み込めませんでした。通信を確かめて、ページを再読み込みしてください。</p>';
   });
 }
 

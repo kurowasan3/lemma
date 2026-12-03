@@ -5,7 +5,7 @@
 //   断面の点の順番（輪）は geom.section（整数の法線の道：符号は厳密）から取り、座標は有理数で計算し直す
 import * as G from './geom.js';
 import { Fr, F0, frFromDyadic } from './exact.js';
-export const FILE_VERSION = '0.48.0';
+export const FILE_VERSION = '0.49.0';
 
 // 断面図の2つの座標（承認：x = t は (y, z)、y = t は (x, z)、z = t は (x, y)）
 export const PLANE_AXES = Object.freeze([[1, 2], [0, 2], [0, 1]]);

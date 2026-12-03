@@ -532,7 +532,7 @@ try {
     await G.evaluate(() => { const s = JSON.parse(localStorage.getItem('lemma.v2') || '{}'); s.graphMode = 'vector'; s.graphVExprs = [{ src: 'Q=(3,3)' }]; localStorage.setItem('lemma.v2', JSON.stringify(s)); });
     await G.reload(); await G.goto(U + '#graph'); await G.waitForTimeout(1200);
     ok(await G.locator('.gmode button[data-m]').count() === 3, 'グラフ：平面・空間・複素数平面の3モード');
-    ok((await G.locator('.gmode button').allInnerTexts()).join() === '平面,空間,複素数平面,立体の切断', 'グラフ：モードの名前（4つ目は立体の切断への入口。S2a）');
+    ok((await G.locator('.gmode button').allInnerTexts()).join() === '平面,空間,複素数平面,空間の断面', 'グラフ：モードの名前（4つ目は空間の断面への入口）');
     ok(await G.locator('.gmode button.on').innerText() === '平面', '旧版のベクトルモードは平面で開く');
     const mig = await G.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')));
     ok(mig.graphExprs.some(e => e.src === 'Q=(3,3)') && !(mig.graphVExprs && mig.graphVExprs.length), '旧版のベクトルの式は平面の式へ移る');

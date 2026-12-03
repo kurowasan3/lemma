@@ -7,7 +7,7 @@
 //   決めていないので、16ulp で足りるかは〔未検証〕。式の中の小数（0.1 など）は、float の値の前後 1ulp も含める。
 //   断面の平面の2つの座標は P1 と同じ（x = t は (y, z)、y = t は (x, z)、z = t は (x, y)）。何も保存しない
 import { parse, splitRelation, compile, freeVars } from '../parser.js';
-export const FILE_VERSION = '0.48.0';
+export const FILE_VERSION = '0.49.0';
 
 export const MAX_PARTS = 4;          // カンマで区切った条件の数（1つの条件は「a <= b」か「a <= b <= c」）
 export const DEFAULT_BOX = 3;        // 計算の範囲 |x|,|y|,|z| ≤ B
@@ -132,7 +132,7 @@ export function ival(a, env) {
 //   probes（t が1点のときだけ）：中の区画の中心と、境目の区画のうち中心が中にある所（方法 A の見落としを調べる点）
 export function areaBounds(sol, c, tI, { box = DEFAULT_BOX, depth = 10, probes = false } = {}) {
   let inside = 0, boundary = 0, cells = 0, touches = false;
-  const pr = [];
+  const pr = [], cand = new Set(), leaves = [];
   const centerIn = (u, v) => { const p = { x: 0, y: 0, z: 0 }; p[AX[c]] = tI[0]; p[AX[PA[c][0]]] = u; p[AX[PA[c][1]]] = v; return sol.conds.every(cd => cd.f(p) >= 0); };
   const B = box, env = {}, [ui, vi] = PA[c];
   const rec = (u0, u1, v0, v1, d) => {
@@ -146,14 +146,15 @@ export function areaBounds(sol, c, tI, { box = DEFAULT_BOX, depth = 10, probes =
     }
     const A = (u1 - u0) * (v1 - v0);
     if (u0 <= -B || u1 >= B || v0 <= -B || v1 >= B) { if (allIn || d >= depth) touches = true; }
-    if (allIn) { inside += A; if (probes) pr.push([(u0 + u1) / 2, (v0 + v1) / 2]); return; }
-    if (d >= depth) { boundary += A; if (probes && centerIn((u0 + u1) / 2, (v0 + v1) / 2)) pr.push([(u0 + u1) / 2, (v0 + v1) / 2]); return; }
+    if (allIn) { inside += A; if (probes) { pr.push([(u0 + u1) / 2, (v0 + v1) / 2]); cand.add(u0); cand.add((u0 + u1) / 2); cand.add(u1); leaves.push([u0, u1, v0, v1]); } return; }
+    if (d >= depth) { boundary += A; if (probes) { if (centerIn((u0 + u1) / 2, (v0 + v1) / 2)) pr.push([(u0 + u1) / 2, (v0 + v1) / 2]); cand.add(u0); cand.add((u0 + u1) / 2); cand.add(u1); leaves.push([u0, u1, v0, v1]); } return; }
     const um = (u0 + u1) / 2, vm = (v0 + v1) / 2;
     rec(u0, um, v0, vm, d + 1); rec(um, u1, v0, vm, d + 1); rec(u0, um, vm, v1, d + 1); rec(um, u1, vm, v1, d + 1);
   };
   rec(-B, B, -B, B, 0);
   if (tI[0] <= -B || tI[1] >= B) touches = touches || inside + boundary > 0;
-  return { lo: inside, hi: inside + boundary, cells, touches, probes: pr };
+  // candU：中か境目の区画の左端・中心・右端の u（方法 A の u の格子に足す。格子の間に入る細い部分のため）
+  return { lo: inside, hi: inside + boundary, cells, touches, probes: pr, candU: [...cand], leaves };
 }
 // 方法 A が見る区間が、点 (u, v) を含むか（u の線を A と同じ方法で調べる）
 function probesMissed(sol, c, t, probes, B, NV) {
@@ -208,32 +209,80 @@ function lineIntervals(sol, c, t, u, B, NV, hints = null) {
     prevV = v;
   }
   if (cur) { cur.hi = B; cur.aHi = -1; out.push(cur); }
-  for (const it of out) { if (it.aLo === null) it.aLo = at(it.lo)[1]; if (it.aHi === null) it.aHi = at(it.hi)[1]; }
+  // 端で効いている条件：端のすぐ外で負になる条件のうち番号の小さいもの（0 で接しているだけの条件は数えない。
+  //   例：z = 0 の平面で 0 <= z はどこでも 0 なので、どちらを選ぶかが揺れて形の変わり目を作ってしまう）
+  const activeAt = (vOut) => { p[AX[vi]] = vOut; for (let i = 0; i < sol.conds.length; i++) { const g = sol.conds[i].f(p); if (!(g >= 0)) return i; } return at(vOut)[1]; };
+  for (const it of out) {
+    const w = Math.max(1e-12, (it.hi - it.lo) * 1e-9);
+    if (it.aLo === null) it.aLo = activeAt(it.lo - w);
+    if (it.aHi === null) it.aHi = activeAt(it.hi + w);
+  }
   return out;
 }
 const sigOf = (iv) => iv.map(x => `${x.aLo}:${x.aHi}`).join('|');
 const lenOf = (iv) => iv.reduce((s, x) => s + x.hi - x.lo, 0);
-export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96 } = {}) {
+//   extraU：格子のほかに調べる u（方法 B の区画の中心。格子の間に入る細い部分を見つけるため）
+//   cells：方法 B の「全部が外」でない区画 [u0,u1,v0,v1]。u の格子の隣どうしがどちらも空なのに、その間に区画がある所は、
+//          間を細かく調べ、区画の v の範囲も標本にする（格子の間に入る細い部分のため）
+export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extraU = null, cells = null, seedV = null } = {}) {
   const B = box;
   // 1回目：格子の線で区間を探し、その真ん中を hints に集める（重なりを除いて最大 64 個）
-  const hintSet = new Set();
+  const hintSet = new Set(seedV || []);
+  let ugrid = []; for (let k = 0; k <= NU; k++) ugrid.push(-B + 2 * B * k / NU);
+  if (extraU && extraU.length) ugrid = [...new Set(ugrid.concat(extraU.filter(u => u > -B && u < B)))].sort((a, b) => a - b);
   const first = [];
-  for (let k = 0; k <= NU; k++) { const u = -B + 2 * B * k / NU, iv = lineIntervals(sol, c, t, u, B, NV); first.push(iv); for (const x of iv) hintSet.add(+((x.lo + x.hi) / 2).toPrecision(12)); }
+  // 方法 B の区画（全部が外でないもの）の v の端と中心を、その u の線の標本に足す
+  const cellsArr = cells || [];
+  const cellV = (u) => { const out = []; for (const q of cellsArr) if (q[0] <= u && u <= q[1]) out.push(q[2], (q[2] + q[3]) / 2, q[3]); return out; };
+  const seed = seedV && seedV.length ? [...hintSet] : [];
+  for (const u of ugrid) { const iv = lineIntervals(sol, c, t, u, B, NV, seed.concat(cellV(u))); first.push(iv); for (const x of iv) hintSet.add(+((x.lo + x.hi) / 2).toPrecision(12)); }
   const hints = [...hintSet].sort((a, b) => a - b);
   const H = hints.length > 64 ? hints.filter((_, i) => i % Math.ceil(hints.length / 64) === 0) : hints;
-  const line = (u) => lineIntervals(sol, c, t, u, B, NV, H);
-  const us = [], sig = [];
+  const line = (u, more = null) => lineIntervals(sol, c, t, u, B, NV, H.concat(more || [], cellV(u)));
+  // 区間の中の9点（両端を含む）。端に向かって細くなる部分は、たいてい前の区間の中に縮んでいくので、その中を標本にする
+  //   両端は 1e-6 だけ内側（求めた端は二分法の誤差で外にはみ出していることがある）
+  const FR = [1e-6, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1 - 1e-6];
+  const mids = (iv) => iv.flatMap(x => FR.map(f => x.lo + (x.hi - x.lo) * f));
+  const us = [], sig = [], ivs = [];
   let touches = false;
-  for (let k = 0; k <= NU; k++) { const u = -B + 2 * B * k / NU, iv = H.length ? line(u) : first[k]; us.push(u); sig.push(sigOf(iv)); if (iv.some(x => x.aLo === -1 || x.aHi === -1) || ((k === 0 || k === NU) && iv.length)) touches = true; }
-  const cuts = [-B];
-  for (let k = 1; k <= NU; k++) if (sig[k] !== sig[k - 1]) {
-    let a = us[k - 1], b = us[k];
-    for (let j = 0; j < 60 && b - a > 1e-14; j++) { const m = (a + b) / 2; if (sigOf(line(m)) === sig[k - 1]) a = m; else b = m; }
-    cuts.push((a + b) / 2);
+  const NG = ugrid.length - 1;
+  for (let k = 0; k <= NG; k++) { const u = ugrid[k], iv = H.length ? line(u) : first[k]; us.push(u); sig.push(sigOf(iv)); ivs.push(iv); if (iv.some(x => x.aLo === -1 || x.aHi === -1) || ((k === 0 || k === NG) && iv.length)) touches = true; }
+  // 隣の線で見つけた区間の中を標本にして、空と出た線を調べ直す（前へ・後ろへ。端に向かって細くなる部分を格子の線で見落とさないように）
+  for (const dir of [1, -1]) {
+    for (let k = dir > 0 ? 1 : NG - 1; dir > 0 ? k <= NG : k >= 0; k += dir) {
+      if (ivs[k].length || !ivs[k - dir].length) continue;
+      const iv = line(us[k], mids(ivs[k - dir]));
+      if (iv.length) { ivs[k] = iv; sig[k] = sigOf(iv); if (iv.some(x => x.aLo === -1 || x.aHi === -1) || ((k === 0 || k === NG) && iv.length)) touches = true; }
+    }
   }
-  cuts.push(B);
-  let value = 0, diff = 0;
-  const f = (u) => lenOf(line(u));
+  if (cells && cells.length) {
+    const add = [], found = [];
+    for (let k = 0; k < NG; k++) {
+      if (sig[k] !== '' || sig[k + 1] !== '') continue;
+      const cs = cells.filter(q => q[1] > us[k] && q[0] < us[k + 1]);
+      if (!cs.length) continue;
+      for (let j = 1; j < 16; j++) {
+        const u = us[k] + (us[k + 1] - us[k]) * j / 16, vh = [];
+        for (const q of cs) if (q[0] <= u && u <= q[1]) for (let m = 0; m <= 8; m++) vh.push(q[2] + (q[3] - q[2]) * m / 8);
+        if (!vh.length) continue;
+        const iv = lineIntervals(sol, c, t, u, B, NV, H.concat(vh));
+        if (iv.length) { add.push(u); found.push(...mids(iv)); }
+      }
+    }
+    if (add.length) return areaValue(sol, c, t, { box, NV, NU, extraU: ugrid.concat(add), cells: null, seedV: [...hintSet, ...found, ...cellsArr.flatMap(q => [q[2], (q[2] + q[3]) / 2, q[3]])] });
+  }
+  // 形の変わり目：隣の格子で形が違えば二分して探す。1つの格子の間に変わり目が2つ以上あっても、二分の途中で分かれれば全部見つける
+  const cuts = [{ pos: -B, ia: [], ib: [] }];
+  //   二分の途中の線では、両側の線の区間の真ん中も標本にする（端に向かって細くなる部分を追いかけて、端を見失わないように）
+  const findCuts = (a, ia, b, ib, d) => {
+    if (b - a <= 1e-14 * (1 + Math.abs(a)) || d > 60) { cuts.push({ pos: (a + b) / 2, ia, ib }); return; }
+    const m = (a + b) / 2, im = line(m, mids(ia).concat(mids(ib))), sm = sigOf(im);
+    if (sm !== sigOf(ia)) findCuts(a, ia, m, im, d + 1);
+    if (sm !== sigOf(ib)) findCuts(m, im, b, ib, d + 1);
+  };
+  for (let k = 1; k <= NG; k++) if (sig[k] !== sig[k - 1]) findCuts(us[k - 1], ivs[k - 1], us[k], ivs[k], 0);
+  cuts.push({ pos: B, ia: [], ib: [] });
+  let value = 0, diff = 0, f = null;
   // 各部分を適応的に：12 点と 24 点の差が幅に比べて大きければ二分する（端の近くの急な形に寄せる）。深さ 10 まで
   const adapt = (a, b, d) => {
     const q12 = quadCos(f, a, b, 12), q24 = quadCos(f, a, b, 24), e = Math.abs(q24 - q12);
@@ -241,10 +290,12 @@ export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96 } = {
     value += q24; diff += e;
   };
   for (let k = 0; k + 1 < cuts.length; k++) {
-    const a = cuts[k], b = cuts[k + 1];
+    const a = cuts[k].pos, b = cuts[k + 1].pos;
     if (b - a < 1e-13) continue;
-    const mid = sig[Math.min(NU, Math.max(0, Math.round(((a + b) / 2 + B) / (2 * B) * NU)))];
-    if (mid === '' && f((a + b) / 2) === 0) continue;   // 外の部分
+    // この部分の中の線の標本：両端の変わり目のすぐ内側の線の区間と、部分の中の格子の線の区間の真ん中
+    const hp = mids(cuts[k].ib).concat(mids(cuts[k + 1].ia));
+    for (let j = 0; j <= NG; j++) if (us[j] > a && us[j] < b) hp.push(...mids(ivs[j]));
+    f = (u) => lenOf(line(u, hp));
     adapt(a, b, 0);
   }
   // 見積もり：2つの値の差の 2 倍 ＋ 根の求め方の許し（相対 1e-12。区間の端は 1e-14 まで詰めている）。上限の保証ではない（〔実験〕で確かめる）
@@ -259,11 +310,12 @@ export function sectionArea(sol, c, t, opts = {}) {
   const box = opts.box || DEFAULT_BOX;
   const b = areaBounds(sol, c, [t, t], { box, depth: opts.depth || 10, probes: true });
   const inRange = (v) => v >= b.lo - 1e-9 * (1 + b.hi) && v <= b.hi + 1e-9 * (1 + b.hi);
-  let a = areaValue(sol, c, t, { box });
+  const extraU = b.candU, cells = b.leaves;
+  let a = areaValue(sol, c, t, { box, extraU, cells });
   let missed = probesMissed(sol, c, t, b.probes, box, 96);
   let status = 'ok';
   if (!inRange(a.value) || missed) {
-    a = areaValue(sol, c, t, { box, NV: 768, NU: 768 });
+    a = areaValue(sol, c, t, { box, NV: 768, NU: 768, extraU, cells });
     missed = probesMissed(sol, c, t, b.probes, box, 768);
     status = inRange(a.value) && !missed ? 'refined' : 'range-only';
   }
@@ -273,19 +325,41 @@ export function sectionArea(sol, c, t, opts = {}) {
 export function volume(sol, c, opts = {}) {
   const box = opts.box || DEFAULT_BOX, B = box, tol = opts.tol || 1e-7;
   let value = 0, est = 0, evals = 0, touches = false;
-  const S = (t) => { evals++; const r = areaValue(sol, c, t, { box, NV: 64, NU: 64 }); if (r.touches) touches = true; return r; };
+  // 各 t で、方法 B（深さ 7）の区画の中心を u の格子に足す（格子の間に入る細い部分を見落とさないように）
+  //   値が 0 なのに範囲の上が正（細い部分を見落としたかもしれない）・値が範囲の外のときは、sectionArea（深さ 10・細かくし直し）で求め直す。
+  //   それでも値が出ないか 0 のままなら、見落としたかもしれない分（gap：範囲の上、または範囲の半分）を誤差の見積もりに足す
+  const memo = new Map();
+  const S = (t) => {
+    if (memo.has(t)) return memo.get(t);
+    evals++;
+    const pb = areaBounds(sol, c, [t, t], { box, depth: 7, probes: true });
+    let r = areaValue(sol, c, t, { box, NV: 64, NU: 64, extraU: pb.candU, cells: pb.leaves }), gap = 0;
+    if (r.touches || pb.touches) touches = true;
+    const tolr = 1e-9 * (1 + pb.hi);
+    if ((r.value === 0 && pb.hi > 0) || r.value < pb.lo - tolr || r.value > pb.hi + tolr) {
+      const s2 = sectionArea(sol, c, t, { box });
+      if (s2.value === null) r = { value: (s2.lo + s2.hi) / 2 }, gap = (s2.hi - s2.lo) / 2;
+      else { r = { value: s2.value }; gap = s2.value === 0 ? s2.hi : 0; }
+    }
+    const out = { value: r.value, gap };
+    memo.set(t, out);
+    return out;
+  };
   // t の範囲（S > 0 の所）：96 等分で探して二分
   const ts = [], pos = [];
-  for (let k = 0; k <= 96; k++) { const t = -B + 2 * B * k / 96; ts.push(t); pos.push(S(t).value > 0); }
+  // t の範囲を探すときは、求め直し（sectionArea）をしない軽い計算で（範囲の外の近くでは「値 0・範囲の上が正」が続いて重くなるため）
+  const cheapMemo = new Map();
+  const Sc = (t) => { if (cheapMemo.has(t)) return cheapMemo.get(t); const pb = areaBounds(sol, c, [t, t], { box, depth: 7, probes: true }); const v = areaValue(sol, c, t, { box, NV: 64, NU: 64, extraU: pb.candU, cells: pb.leaves }).value; if (pb.touches) touches = true; cheapMemo.set(t, v); return v; };
+  for (let k = 0; k <= 96; k++) { const t = -B + 2 * B * k / 96; ts.push(t); pos.push(Sc(t) > 0); }
   const cuts = [-B];
-  for (let k = 1; k <= 96; k++) if (pos[k] !== pos[k - 1]) { let a = ts[k - 1], b = ts[k]; for (let j = 0; j < 50; j++) { const m = (a + b) / 2; if ((S(m).value > 0) === pos[k - 1]) a = m; else b = m; } cuts.push((a + b) / 2); }
+  for (let k = 1; k <= 96; k++) if (pos[k] !== pos[k - 1]) { let a = ts[k - 1], b = ts[k]; for (let j = 0; j < 50; j++) { const m = (a + b) / 2; if ((Sc(m) > 0) === pos[k - 1]) a = m; else b = m; } cuts.push((a + b) / 2); }
   cuts.push(B);
   const rec = (a, b, d) => {
     const s12 = quadCos((t) => S(t).value, a, b, 12), s24 = quadCos((t) => S(t).value, a, b, 24), diff = Math.abs(s24 - s12);
     if (diff > tol && d < 5) { const m = (a + b) / 2; rec(a, m, d + 1); rec(m, b, d + 1); return; }
-    value += s24; est += diff;
+    value += s24; est += 2 * diff + quadCos((t) => S(t).gap, a, b, 24);
   };
-  for (let k = 0; k + 1 < cuts.length; k++) { const m = (cuts[k] + cuts[k + 1]) / 2; if (S(m).value > 0) rec(cuts[k], cuts[k + 1], 0); }
+  for (let k = 0; k + 1 < cuts.length; k++) { const m = (cuts[k] + cuts[k + 1]) / 2; if (Sc(m) > 0) rec(cuts[k], cuts[k + 1], 0); }
   if (pos[0] || pos[96]) touches = true;
   // 範囲
   const NS = opts.slabs || 64;
@@ -296,6 +370,73 @@ export function volume(sol, c, opts = {}) {
     lo += r.lo * (t1 - t0); hi += r.hi * (t1 - t0);
     if (r.touches) touches = true;
   }
+  est += 1e-12 * (1 + Math.abs(value));
   const inRange = value >= lo - 1e-9 * (1 + hi) && value <= hi + 1e-9 * (1 + hi);
   return { value: inRange ? value : null, est: inRange ? est : null, lo, hi, status: inRange ? 'ok' : 'range-only', touches, evals };
+}
+
+// ---------------------------------------------------------------------------------------------
+// 画面のための形（P2b）。表示に使うだけで、面積・体積の値には使わない
+// 立体の外接する箱（区間演算の 8分木で「全部が外」でない区画を集める。外側に広め＝必ず立体を含む）。立体が空なら null
+export function solidBounds(sol, { box = DEFAULT_BOX, depth = 6 } = {}) {
+  const B = box, lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  let touches = false, any = false;
+  const rec = (x0, x1, y0, y1, z0, z1, d) => {
+    const env = { x: [x0, x1], y: [y0, y1], z: [z0, z1] };
+    let allIn = true;
+    for (const cd of sol.conds) { const r = cd.iv(env); if (r[1] < 0) return; if (!(r[0] >= 0)) allIn = false; }
+    if (!allIn && d < depth) {
+      const xm = (x0 + x1) / 2, ym = (y0 + y1) / 2, zm = (z0 + z1) / 2;
+      for (const [a, b] of [[x0, xm], [xm, x1]]) for (const [c, e] of [[y0, ym], [ym, y1]]) for (const [f, g] of [[z0, zm], [zm, z1]]) rec(a, b, c, e, f, g, d + 1);
+      return;
+    }
+    any = true;
+    const L = [x0, y0, z0], H = [x1, y1, z1];
+    for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], L[k]); hi[k] = Math.max(hi[k], H[k]); if (L[k] <= -B || H[k] >= B) touches = true; }
+  };
+  rec(-B, B, -B, B, -B, B, 0);
+  return any ? { bb: [0, 1, 2].map(k => [lo[k], hi[k]]), touches } : { bb: null, touches: false };
+}
+// 断面の境界の線（マーチングスクエア → つなげた折れ線）。uR・vR は調べる範囲、N は格子の数
+//   返り値：{ loops:[[[u,v]…]…]（閉じた線は最初と最後が同じ点）, cells:[[u0,v0,u1,v1]…]（4隅とも中の格子。塗りの目安）}
+export function contours(sol, c, t, uR, vR, N = 96) {
+  const [ui, vi] = PA[c], p = { x: 0, y: 0, z: 0 };
+  p[AX[c]] = t;
+  const m = (u, v) => { p[AX[ui]] = u; p[AX[vi]] = v; let b = Infinity; for (const cd of sol.conds) { const g = cd.f(p); if (!(g >= b)) b = g; } return Number.isNaN(b) ? -1 : b; };
+  const U = (i) => uR[0] + (uR[1] - uR[0]) * i / N, V = (j) => vR[0] + (vR[1] - vR[0]) * j / N;
+  const f = []; for (let j = 0; j <= N; j++) { const row = new Float64Array(N + 1); for (let i = 0; i <= N; i++) row[i] = m(U(i), V(j)); f.push(row); }
+  const segs = [];
+  const ept = (i0, j0, i1, j1) => { const a = f[j0][i0], b = f[j1][i1], s = a / (a - b); return [U(i0) + (U(i1) - U(i0)) * s, V(j0) + (V(j1) - V(j0)) * s, `${Math.min(i0, i1)},${Math.min(j0, j1)},${i0 === i1 ? 'v' : 'h'}`]; };
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const q = [f[j][i] >= 0, f[j][i + 1] >= 0, f[j + 1][i + 1] >= 0, f[j + 1][i] >= 0];
+    const E = [[i, j, i + 1, j], [i + 1, j, i + 1, j + 1], [i + 1, j + 1, i, j + 1], [i, j + 1, i, j]];
+    const cut = []; for (let e = 0; e < 4; e++) { const a = e, b = (e + 1) % 4; if (q[a] !== q[b]) cut.push(e); }
+    if (cut.length === 2) segs.push([ept(...E[cut[0]]), ept(...E[cut[1]])]);
+    else if (cut.length === 4) {   // 鞍：中心の値で分け方を決める
+      const ctr = m((U(i) + U(i + 1)) / 2, (V(j) + V(j + 1)) / 2) >= 0;
+      const pairs = ctr === q[0] ? [[0, 1], [2, 3]] : [[3, 0], [1, 2]];
+      for (const [x, y] of pairs) segs.push([ept(...E[cut[x]]), ept(...E[cut[y]])]);
+    }
+  }
+  // 辺の上の点（格子の辺の名前）でつなぐ
+  const adj = new Map();
+  segs.forEach((s, k) => { for (const e of [0, 1]) { const key = s[e][2]; if (!adj.has(key)) adj.set(key, []); adj.get(key).push(k); } });
+  const used = new Uint8Array(segs.length), loops = [];
+  for (let k = 0; k < segs.length; k++) {
+    if (used[k]) continue;
+    used[k] = 1;
+    const line = [segs[k][0], segs[k][1]];
+    for (const dir of [1, 0]) {   // 後ろへ、次に前へ伸ばす
+      for (;;) {
+        const endPt = dir ? line[line.length - 1] : line[0];
+        const nx = (adj.get(endPt[2]) || []).find(x => !used[x]);
+        if (nx === undefined) break;
+        used[nx] = 1;
+        const s = segs[nx], other = s[0][2] === endPt[2] ? s[1] : s[0];
+        if (dir) line.push(other); else line.unshift(other);
+      }
+    }
+    loops.push(line.map(q => [q[0], q[1]]));
+  }
+  return { loops };
 }
