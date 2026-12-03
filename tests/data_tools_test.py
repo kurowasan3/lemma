@@ -198,11 +198,11 @@ e = BD.check(DIST)['problems']
 ok(e == ['js/solid/extra.js が sw.js の FILES に無い'], f'build_dist の検査：FILES に無い js/solid/extra.js を見つける（{e}）')
 extra.unlink()
 # 版が1つだけ違う
-gp = DIST / 'js' / 'solid' / 'geom.js'
+gp = DIST / 'js' / 'solid' / 'camera.js'
 g0 = gp.read_text(encoding='utf-8')
 gp.write_text(re.sub(r"FILE_VERSION = '[^']+'", "FILE_VERSION = '0.0.1'", g0, count=1), encoding='utf-8')
 e = BD.check(DIST)['problems']
-ok(len(e) == 1 and 'js/solid/geom.js の FILE_VERSION 0.0.1' in e[0], f'build_dist の検査：版の違う js/solid/geom.js を見つける（{e}）')
+ok(len(e) == 1 and 'js/solid/camera.js の FILE_VERSION 0.0.1' in e[0], f'build_dist の検査：版の違う js/solid/camera.js を見つける（{e}）')
 gp.write_text(g0, encoding='utf-8')
 cp = DIST / 'css' / 'style.css'
 c0 = cp.read_text(encoding='utf-8')
