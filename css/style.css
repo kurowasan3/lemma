@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.46.0';
+  --lemma-version: '0.47.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -264,6 +264,16 @@ textarea.explain:focus { border-color: var(--accent); }
 .solid-help { font-size: var(--fs-13); margin-top: 12px; }
 .solid-coord { margin-top: 14px; }
 .solid-shape { margin: 4px 0 10px; }
+.solid-panel { margin-top: 18px; }
+.solid-ph { display: flex; align-items: center; gap: 8px; font-size: var(--fs-15); margin: 0 0 8px; }
+.solid-badge { font-size: var(--fs-12); font-weight: var(--fw-semibold); color: var(--primary); border: 1px solid var(--primary); border-radius: 999px; padding: 1px 8px; }
+.solid-pgrid { display: grid; gap: 12px; }
+.solid-pgrid[hidden] { display: none; }
+.solid-pwrap { position: relative; height: 230px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-12); overflow: hidden; }
+.solid-pwrap canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.solid-pts, .solid-ptext p { margin: 6px 2px 0; font-size: var(--fs-15); color: var(--text); font-variant-numeric: tabular-nums; }
+.solid-ptext .solid-sfx { font-weight: var(--fw-semibold); }
+@media (min-width: 900px) { .solid-pgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .solid-shape button { min-height: var(--tap); }
 .solid-coord button { min-height: var(--tap); }
 .solid-coord button i, .solid-row.coord label { font-family: "KaTeX_Math", var(--serif); font-style: italic; font-size: 17px; }

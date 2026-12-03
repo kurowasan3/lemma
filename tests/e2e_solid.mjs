@@ -393,6 +393,48 @@ try {
     ok(await page.locator('.gmode button').count() === 4, `${label}：グラフの種類の切り替えは使える`);
     await ctx.close();
   }
+  // ---------- 空間の断面 P1：断面図と S(t)（座標平面のときだけ。厳密な値）
+  {
+    const { ctx, page } = await openPage(browser);
+    await installGuard(ctx);
+    await page.goto(U + '#solid'); await page.waitForSelector('.solid-cv'); await wait(page, 600);
+    await mark(page, 'p1');
+    const pt = () => page.locator('.solid-ptext').innerText();
+    const pts = () => page.locator('.solid-pts').innerText();
+    const inkOf = (sel) => page.evaluate((sel) => { const c = document.querySelector(sel); if (!c.width) return 0; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; }, sel);
+    ok(await page.locator('.solid-pgrid').isVisible() && await page.locator('.solid-badge').innerText() === '厳密', '座標平面（初めの z = 0.5）では断面図と S(t) を出し、「厳密」と書く');
+    const t0 = await pt();
+    ok(t0.includes('平面 z = t の断面積 S(t) = 1（0 ≤ t ≤ 1）') && t0.includes('S(0.5) = 1') && t0.includes('体積 ∫ S(t) dt（0〜1）= 1') && t0.includes('∫ S(t) dt（0〜0.5）= 0.5'), `立方体・z = 0.5：${t0.replace(/\n/g, ' / ')}`);
+    ok(await pts() === '断面の点（x, y）：辺 AE 上 (0, 0)、辺 BF 上 (1, 0)、辺 CG 上 (1, 1)、辺 DH 上 (0, 1)', `断面の点：${await pts()}`);
+    ok(await inkOf('.solid-sv') > 500 && await inkOf('.solid-sg') > 500, '断面図と S(t) のグラフが描かれている');
+    ok((await page.locator('.solid-sv').getAttribute('aria-label')).startsWith('断面図（x, y）') && (await page.locator('.solid-sg').getAttribute('aria-label')).includes('S(t) = 1'), '2つの canvas の aria-label');
+    // 三角柱・x = 0.99
+    await page.click('.solid-shape [data-shape="prism"]'); await page.click('.solid-coord [data-ax="x"]'); await page.click('.solid-row[data-k="pos"] .sv-step[data-s="-1"]'); await wait(page, 300);
+    const t1 = await pt();
+    ok(t1.includes('平面 x = t の断面積 S(t) = −2t + 4（0 ≤ t ≤ 2）') && t1.includes('S(0.99) = 2.02') && t1.includes('= 4') && t1.includes('∫ S(t) dt（0〜0.99）= 2.9799'), `三角柱・x = 0.99：${t1.replace(/\n/g, ' / ')}`);
+    ok(await pts() === '断面の点（y, z）：辺 AB 上 (0, 0)、辺 BC 上 (1.01, 0)、辺 EF 上 (1.01, 2)、辺 DE 上 (0, 2)', `三角柱・x = 0.99 の点：${await pts()}`);
+    // 打ち込んだ 1/3 に近い値（小数4桁）：分数で厳密に
+    const pin = page.locator('.solid-row[data-k="pos"] .sv-num');
+    await pin.fill('0.3333'); await pin.press('Enter'); await page.locator('.solid-sum').click(); await wait(page, 200);
+    ok((await pt()).includes('S(0.3333) = 3.3334'), `x = 0.3333：${(await pt()).split('\n')[2]}`);
+    // 頂点を通る：x = 0 は面 ACFD（S は面の面積 4）
+    await pin.fill('0'); await pin.press('Enter'); await page.locator('.solid-sum').click(); await wait(page, 200);
+    ok((await pt()).includes('S(0) = 4（面と重なる。面の面積）') && (await pts()).startsWith('断面の点（y, z）：頂点 '), `x = 0：${(await pt()).split('\n')[2]}・${await pts()}`);
+    // 立体の外
+    await pin.fill('2.05'); await pin.press('Enter'); await page.locator('.solid-sum').click(); await wait(page, 200);
+    ok((await pt()).includes('S(t) = 0（立体の外）') && (await pts()) === '断面なし（平面が立体と交わりません）' && (await pt()).includes('（0〜2.05）= 4'), '立体の外：S = 0、∫ は体積');
+    // 直方体・y = 一定
+    await page.click('.solid-shape [data-shape="cuboid"]'); await page.click('.solid-coord [data-ax="y"]'); await wait(page, 300);
+    ok((await pt()).includes('平面 y = t の断面積 S(t) = 8（0 ≤ t ≤ 3）') && (await pt()).includes('= 24'), `直方体・y = 一定：${(await pt()).split('\n')[0]}`);
+    // 傾いた平面：断面図と S(t) は出さない
+    await page.click('.solid-row[data-k="theta"] .sv-step[data-s="-1"]'); await wait(page, 300);
+    ok(!(await page.locator('.solid-pgrid').isVisible()) && await page.locator('.solid-pnote').isVisible() && !(await page.locator('.solid-badge').isVisible()), '傾いた平面では断面図と S(t) を出さず、説明だけ');
+    await mark(page, null);
+    const w = (await callsIn(page, 'p1')).filter(c => c.op !== 'get');
+    ok(w.length === 0, `断面図と S(t) の操作のあいだ保存を書かない（${JSON.stringify(w.map(c => c.key))}）`);
+    ok(page.errors.length === 0, `P1：ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
   // ---------- S2b：立体の切り替え（立方体・直方体・三角柱）
   {
     const { ctx, page } = await openPage(browser);
@@ -473,9 +515,16 @@ try {
       const v = V.createSolidView(host); v.setPlane({ theta: 54, phi: 45, d: 1.2, snap: null });
       const ts = [];
       for (let k = 0; k < 300; k++) { v.setView(0.3 + k * 0.01, 0.4); const t0 = performance.now(); v.drawNow(); ts.push(performance.now() - t0); }
-      v.destroy(); ts.sort((a, b) => a - b);
-      return { med: ts[150], p95: ts[285], max: ts[299] };
+      ts.sort((a, b) => a - b);
+      // 座標平面（断面図と S(t) も描く）
+      v.setPlane({ theta: 0, phi: 0, d: 0.37, snap: null });
+      const tc = [];
+      for (let k = 0; k < 300; k++) { v.setView(0.3 + k * 0.01, 0.4); const t0 = performance.now(); v.drawNow(); tc.push(performance.now() - t0); }
+      v.destroy(); tc.sort((a, b) => a - b);
+      return { med: ts[150], p95: ts[285], max: ts[299], cmed: tc[150], cp95: tc[285], cmax: tc[299] };
     });
+    console.log(`  1フレームの描画（座標平面・断面図と S(t) を含む）：中央値 ${ft.cmed.toFixed(3)} ms・95% ${ft.cp95.toFixed(3)} ms・最大 ${ft.cmax.toFixed(3)} ms`);
+    ok(ft.cp95 < 16, `座標平面の1フレームの 95% 点が 16 ms 未満（${ft.cp95.toFixed(3)} ms）`);
     console.log(`  1フレームの描画（${name}・ヘッドレス・参考）：中央値 ${ft.med.toFixed(3)} ms・95% ${ft.p95.toFixed(3)} ms・最大 ${ft.max.toFixed(3)} ms`);
     ok(ft.p95 < 16, `1フレームの描画の 95% 点が 16 ms 未満（${ft.p95.toFixed(3)} ms。ヘッドレスでの参考値）`);
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
