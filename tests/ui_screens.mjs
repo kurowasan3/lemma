@@ -75,5 +75,8 @@ export const SCREENS = [
   { id: 'drill', name: '計算', go: async (p, U) => { await p.goto(U + '#drill'); await settle(p, 1200); } },
   // 末尾に足す（前の画面の番号をずらさない）：座標平面 x = 一定・座標軸を表示
   { id: 'solid_axes', name: '立体の切断（座標軸・x = 一定）', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await p.click('.solid-vbtn [data-v="axes"]'); await p.click('.solid-coord [data-ax="x"]'); await p.click('.solid-row[data-k="pos"] .sv-step[data-s="-1"]'); await settle(p, 600); } },
+  // S2b：直方体・三角柱（末尾に足す）
+  { id: 'solid_cuboid', name: '立体の切断（直方体）', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await p.click('.solid-shape [data-shape="cuboid"]'); await settle(p, 600); } },
+  { id: 'solid_prism', name: '立体の切断（三角柱）', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await p.click('.solid-shape [data-shape="prism"]'); await settle(p, 600); } },
 ];
 export { quit };

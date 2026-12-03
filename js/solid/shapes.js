@@ -1,6 +1,6 @@
 // 立体の切断（S2a・S2b）の立体のデータ。座標は整数（検査 V2）、面は外から見て反時計回り。
 // 立方体：下の面 ABCD・上の面 EFGH、A の真上が E（S1・v3 §C-0、計画 §2.2）。1辺 1
-export const FILE_VERSION = '0.45.0';
+export const FILE_VERSION = '0.46.0';
 
 export const CUBE = Object.freeze({
   id: 'cube',
@@ -48,7 +48,6 @@ export const PRISM = Object.freeze({
     [2, 0, 3, 5],   // 左 CADF（x=0）
   ],
 });
-// 画面に出す立体（S2b 工程1 では立方体だけ。直方体・三角柱は工程2 で画面に出す）
-export const SHAPES = Object.freeze([CUBE]);
-// 計算と検査が済んだ立体（工程1 のテストが使う）
-export const ALL_SHAPES = Object.freeze([CUBE, CUBOID, PRISM]);
+// 画面に出す立体（S2b 工程2 から直方体・三角柱も）。ALL_SHAPES は計算と検査が済んだ立体（工程1 のテストが使う）
+export const SHAPES = Object.freeze([CUBE, CUBOID, PRISM]);
+export const ALL_SHAPES = SHAPES;

@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.45.0';
+  --lemma-version: '0.46.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -263,6 +263,8 @@ textarea.explain:focus { border-color: var(--accent); }
 .sv-ticks span::before { content: ""; display: block; width: 1px; height: 4px; margin: 0 auto 1px; background: var(--text-3); }
 .solid-help { font-size: var(--fs-13); margin-top: 12px; }
 .solid-coord { margin-top: 14px; }
+.solid-shape { margin: 4px 0 10px; }
+.solid-shape button { min-height: var(--tap); }
 .solid-coord button { min-height: var(--tap); }
 .solid-coord button i, .solid-row.coord label { font-family: "KaTeX_Math", var(--serif); font-style: italic; font-size: 17px; }
 .solid-coord button i { font-size: 16px; margin-right: 2px; }
