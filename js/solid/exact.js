@@ -1,6 +1,6 @@
 // 立体の切断（空間の断面 P1）：BigInt の有理数。座標平面の断面の点・面積・S(t) の係数・積分を厳密に表す。
 //   tests/solid_oracle.mjs の Q とはコードを共有しない（照合の相手を独立に保つ）
-export const FILE_VERSION = '0.47.0';
+export const FILE_VERSION = '0.48.0';
 
 const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
 export class Fr {
