@@ -59,7 +59,12 @@ const near = (a, b, e = 1e-12) => Math.abs(a - b) <= e;
   ok(V.equationOf(2, 0.52) === 'z = 0.52' && V.equationOf(0, 0.12345) === 'x ≈ 0.1235', `平面の式（${V.equationOf(0, 0.12345)}）`);
   ok(JSON.stringify(V.axisNames(0)) === '["y","z"]' && JSON.stringify(V.axisNames(1)) === '["x","z"]' && JSON.stringify(V.axisNames(2)) === '["x","y"]', '断面図の座標：x = t → (y, z)、y = t → (x, z)、z = t → (x, y)');
   ok(V.DEFAULT_INEQ === 'x^2+y^2<=1, 0<=z<=x' && IQ.parseSolid(V.DEFAULT_INEQ).ok, '初めの式はくさびで、読める');
-  ok(Object.keys(V.FILE_VERSIONS).sort().join(',') === 'js/solid/camera.js,js/solid/ineq.js,js/solid/panel.js,js/solid/render.js,js/solid/view.js' && Object.values(V.FILE_VERSIONS).every(v => v === V.FILE_VERSION), `版の確認の対象は5つで、すべて同じ版（${V.FILE_VERSION}）`);
+  ok(Object.keys(V.FILE_VERSIONS).sort().join(',') === 'js/solid/camera.js,js/solid/ineq.js,js/solid/panel.js,js/solid/presets.js,js/solid/render.js,js/solid/view.js' && Object.values(V.FILE_VERSIONS).every(v => v === V.FILE_VERSION), `版の確認の対象は6つで、すべて同じ版（${V.FILE_VERSION}）`);
+  // 典型例：名前で引ける・式と範囲が完全に同じときだけ見つかる（1文字でも違えば無い）
+  const PR = await import('../js/solid/presets.js');
+  ok(PR.presetById('cyl2').src === 'x^2+y^2<=1, x^2+z^2<=1' && PR.presetById('nothing') === null, '典型例を名前で引ける（無い名前は null）');
+  ok(PR.presetFor('x^2+y^2<=1, x^2+z^2<=1', 3).id === 'cyl2' && PR.presetFor('x^2+y^2<=1, x^2+z^2<=1 ', 3) === null && PR.presetFor('x^2+y^2<=1, x^2+z^2<=1', 4) === null, '式と範囲が完全に同じときだけ典型例とみなす（空白1つ・範囲の違いで外れる）');
+  ok(PR.presetFor(V.DEFAULT_INEQ, 3).id === 'wedge', '初めの式（くさび）は典型例「円柱を斜めの平面で切った立体」と同じ');
 }
 
 // ---------- 描画（命令を記録する ctx）

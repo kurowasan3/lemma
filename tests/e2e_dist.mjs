@@ -76,7 +76,7 @@ try {
   // 空間の断面：CSP（script-src 'self'・worker-src 'self'）のもとで js/solid/ を動的に読み込んで描き、Worker で体積まで計算できる
   await page.goto(U + '#solid'); await page.waitForSelector('.solid-cv', { timeout: 10000 }).catch(() => {}); await page.waitForTimeout(600);
   ok(await page.locator('.solid-cv').count() === 1 && (await page.locator('.solid-sum').innerText()).includes('断面積 S ≈'), 'dist：CSP つきで #solid が開けて描ける');
-  const vol = await page.waitForFunction(() => document.querySelector('.solid-more').textContent.includes('体積 ∫'), null, { timeout: 90000 }).then(() => true).catch(() => false);
+  const vol = await page.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('.solid-more').textContent), null, { timeout: 90000 }).then(() => true).catch(() => false);
   ok(vol, 'dist：CSP つきで Worker が動き、体積まで出る');
   ok((await (await page.request.get(U + 'robots.txt')).text()).includes('Disallow: /'), 'robots.txt で収集を断る');
   ok(errs.length === 0, `CSP 違反・エラーなし ${errs.join(' / ')}`);

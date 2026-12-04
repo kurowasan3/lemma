@@ -30,7 +30,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.50.0';
+const VERSION = '0.51.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -386,7 +386,7 @@ function route() {
   window.scrollTo(0, 0);
   $('#bird')?.classList.remove('talk'); // 画面を移ったら吹き出しは閉じる
   if (tab === 'graph') return renderGraphPage();
-  if (tab === 'solid') return renderSolidPage();
+  if (tab === 'solid') return renderSolidPage(arg || null);
   if (tab === 'map') return renderMap();
   if (tab === 'settings') return renderSettings();
   if (tab === 'practice') return renderPractice(arg);
@@ -2443,10 +2443,12 @@ function gmodeSwitch(mode, withSolid) {
       </div>`;
 }
 
-// ---------- 空間の断面（S2a）。js/solid/ は開いたときに読み込む。何も保存しない
+// ---------- 空間の断面。js/solid/ は開いたときに読み込む。何も保存しない
+//   #solid=<名前>：典型例で開く（開いたときに一度だけ読む。画面の操作では URL を書き換えない）
 let solidReq = 0;
-function renderSolidPage() {
-  const req = ++solidReq;
+const onSolidHash = (h) => h === '#solid' || h.startsWith('#solid=');
+function renderSolidPage(preset = null) {
+  const req = ++solidReq, hash = location.hash;
   view.innerHTML = `<div class="graph-page solid-page fade-in">${gmodeSwitch('solid', true)}<div class="solid-host"><p class="muted">空間の断面を読み込んでいます…</p></div></div>`;
   // 平面・空間・複素数平面へ戻る（そのときだけ、選んだ種類を保存する。今と同じなら書かない）
   $$('.solid-page .gmode button[data-m]').forEach(b => b.addEventListener('click', () => {
@@ -2455,15 +2457,15 @@ function renderSolidPage() {
   }));
   import('./solid/view.js').then((M) => {
     // 読み込みのあいだに別の画面へ移った・もう一度開き直した → 何も作らない
-    if (location.hash !== '#solid' || req !== solidReq) return;
+    if (location.hash !== hash || !onSolidHash(hash) || req !== solidReq) return;
     const stale = Object.entries(M.FILE_VERSIONS || { 'js/solid/view.js': M.FILE_VERSION }).filter(([, v]) => v !== VERSION).map(([k]) => k);
     if (stale.length) showBanner(`<b>古いファイルが混ざっています（v${VERSION}）</b>${esc(stale.join('・'))} が更新されていません。ページを再読み込みしてください。`);
     const host = $('.solid-page .solid-host');
     if (!host) return;
-    const v = M.mountSolid(host);
+    const v = M.mountSolid(host, { preset });
     activeGraphs.push(v);
   }).catch((e) => {
-    if (location.hash !== '#solid' || req !== solidReq) return;
+    if (location.hash !== hash || !onSolidHash(hash) || req !== solidReq) return;
     console.error({ code: 'E_SOLID_LOAD', info: String(e) });
     const host = $('.solid-page .solid-host');
     if (host) host.innerHTML = '<p class="solid-err" role="alert">空間の断面を読み込めませんでした。通信を確かめて、ページを再読み込みしてください。</p>';

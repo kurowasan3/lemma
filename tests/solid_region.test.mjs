@@ -199,5 +199,54 @@ section('立体の大きさ（solidBounds）と断面の輪郭（contours）');
   ok(c3.loops.length === 0, '球 z = 1.5：輪なし');
 }
 
+// ---------------------------------------------------------------------------------------------
+section('体積の積分（v0.51.0）：Gauss–Kronrod 15 点・典型例 11 個 × 3 軸・形の変わり目の安全弁');
+{
+  // 節点と重み：K15 は 22 次まで、G7 は 13 次まで厳密（[−1, 1] の x^k）
+  const { XGK, WGK, WG7 } = RG.GK15;
+  let kOk = true, gOk = true;
+  for (let k = 0; k <= 22; k++) {
+    const ex = k % 2 ? 0 : 2 / (k + 1), f = (y) => y ** k;
+    let K = WGK[7] * f(0), G = WG7[3] * f(0);
+    for (let i = 0; i < 7; i++) { const s2 = f(XGK[i]) + f(-XGK[i]); K += WGK[i] * s2; if (i % 2 === 1) G += WG7[(i - 1) / 2] * s2; }
+    if (Math.abs(K - ex) > 1e-15) kOk = false;
+    if (k <= 13 && Math.abs(G - ex) > 1e-15) gOk = false;
+  }
+  ok(kOk && gOk, 'Gauss–Kronrod 15 点は 22 次まで、7 点の Gauss は 13 次まで厳密');
+  // 典型例：全軸で相対誤差 1e-6 以内・範囲が真の値を含む・時間（参考）
+  const { PRESETS } = await import('../js/solid/presets.js');
+  ok(PRESETS.length === 11 && new Set(PRESETS.map(p => p.id)).size === 11 && PRESETS.every(p => RG.parseSolid(p.src).ok && 'xyz'.includes(p.axis)), '典型例は 11 個（名前は重ならない、式が読める、軸は x・y・z）');
+  let worst = 0, slow = 0, bad = [];
+  for (const p of PRESETS) {
+    const sol = RG.parseSolid(p.src), V = p.volume.value;
+    for (let c = 0; c < 3; c++) {
+      if (QUICK && 'xyz'[c] !== p.axis) continue;
+      const t0 = Date.now(), r = RG.volume(sol, c, { box: p.box }), dt = Date.now() - t0;
+      const e = r.value === null ? Infinity : Math.abs(r.value - V) / V;
+      worst = Math.max(worst, e); slow = Math.max(slow, dt);
+      if (!(e <= 1e-6 && r.lo <= V && V <= r.hi && !r.touches && r.status === 'ok')) bad.push(`${p.id} ${'xyz'[c]}：相対誤差 ${e.toExponential(1)}・範囲 [${r.lo}, ${r.hi}]・端 ${r.touches}`);
+      if (VERBOSE) console.log(`    ${p.id} ${'xyz'[c]}：相対誤差 ${e.toExponential(1)}・${dt} ms・S ${r.evals}+${r.keyEvals}・切る所 ${r.cuts}`);
+    }
+  }
+  ok(bad.length === 0, `典型例 11 個 × ${QUICK ? '1' : '3'} 軸：相対誤差 1e-6 以内・範囲が真の値を含む・端に触れない（最大の相対誤差 ${worst.toExponential(1)}）${bad.join('｜')}`);
+  console.log(`  〔実験〕典型例の体積の計算時間：1つの軸で最大 ${(slow / 1000).toFixed(1)} 秒（この機械の node）`);
+  // 形の変わり目で切る：3つの円柱の z は t = ±1/√2 と 0 の近く（細い部分が判定の幅を出入りする所。1つにまとめる）
+  const c3 = RG.volume(RG.parseSolid(PRESETS[2].src), 2, { box: 3 });
+  ok(!c3.kinkFallback && c3.cuts === 5, `3つの円柱 z：切る所 ${c3.cuts}（立体の両端 2 ＋ 変わり目 ±1/√2 と 0 の近く 3）・安全弁は働かない`);
+  // 安全弁：変わり目を探す回数・切る数の上限を 0 にすると、切らずに二分だけで積む（それでも 1e-6 以内）
+  for (const o of [{ kinkEvals: 0 }, { kinkMax: 0 }]) {
+    const t0 = Date.now(), r = RG.volume(RG.parseSolid(PRESETS[2].src), 2, { box: 3, ...o }), dt = Date.now() - t0, V = PRESETS[2].volume.value;
+    ok(r.kinkFallback && Math.abs(r.value - V) / V <= 1e-6 && r.lo <= V && V <= r.hi, `安全弁 ${JSON.stringify(o)}：切らずに積む・相対誤差 ${(Math.abs(r.value - V) / V).toExponential(1)}・${dt} ms`);
+  }
+  // 薄い断面が多い立体（z ≤ sin(8x)：sin = −1 の近くで断面がとても薄い）。値は 1e-6 を超えることがある（〔制約〕）が、
+  //   見積もりは真の誤差より大きく、範囲は真の値を含む
+  if (!QUICK) {
+    const A = (s) => Math.PI - Math.acos(s) + s * Math.sqrt(1 - s * s);
+    let V = 0; const N = 400000; for (let i = 0; i < N; i++) { const t = -1 + 2 * (i + 0.5) / N; V += A(Math.sin(8 * t)) * 2 / N; }
+    const t0 = Date.now(), r = RG.volume(RG.parseSolid('y^2+z^2<=1, z<=sin(8*x), -1<=x<=1'), 0, { box: 3 }), dt = Date.now() - t0, e = Math.abs(r.value - V);
+    ok(e <= r.est && r.lo <= V && V <= r.hi, `z ≤ sin(8x)：相対誤差 ${(e / V).toExponential(1)}・見積もり ${(r.est / V).toExponential(1)}（見積もりのほうが大きい）・範囲が真の値を含む・${(dt / 1000).toFixed(1)} 秒`);
+  }
+}
+
 console.log(`solid_region: ${pass} OK, ${fail} FAIL（${((Date.now() - T0) / 1000).toFixed(1)}秒）`);
 process.exit(fail ? 1 : 0);
