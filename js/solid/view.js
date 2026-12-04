@@ -10,7 +10,7 @@ import * as R from './render.js';
 import * as PN from './panel.js';
 import * as IQ from './ineq.js';
 import * as PR from './presets.js';
-export const FILE_VERSION = '0.51.0';
+export const FILE_VERSION = '0.52.0';
 // app.js の版の確認用（読み込んだ立体のファイルすべて）。ineq-worker.js は Worker が読む（版は build_dist の検査で揃える）
 export const FILE_VERSIONS = { 'js/solid/view.js': FILE_VERSION, 'js/solid/camera.js': CAM.FILE_VERSION, 'js/solid/render.js': R.FILE_VERSION, 'js/solid/panel.js': PN.FILE_VERSION, 'js/solid/ineq.js': IQ.FILE_VERSION, 'js/solid/presets.js': PR.FILE_VERSION };
 export const DEFAULT_INEQ = 'x^2+y^2<=1, 0<=z<=x';
@@ -177,7 +177,7 @@ export function createSolidView(root, deps = {}) {
     const onResult = (m) => {
       if (destroyed || m.id !== jobId || gen !== iq.gen) return;
       if (m.kind === 'sample') Object.assign(P.samples[m.k], { value: m.value, lo: m.lo, hi: m.hi, done: true });
-      else if (m.kind === 'volume') { iq.vol.set(c, { value: m.value, lo: m.lo, hi: m.hi, status: m.status, touches: m.touches }); workerJob = null; }
+      else if (m.kind === 'volume') { iq.vol.set(c, { value: m.value, lo: m.lo, hi: m.hi, status: m.status, reason: m.reason || null, touches: m.touches }); workerJob = null; }
       request();
     };
     if (WorkerCtor) {
@@ -198,8 +198,8 @@ export function createSolidView(root, deps = {}) {
       if (destroyed || gen !== iq.gen) return;
       for (let j = 0; j < 2 && k < P.samples.length; j++, k++) { const r = IQ.sectionArea(iq.sol, c, P.samples[k].t, { box: iq.box }); onResult({ id: jobId, kind: 'sample', k, value: r.value, lo: r.lo, hi: r.hi }); }
       if (k < P.samples.length) { id = setTimeout(step, 0); timers.add(id); return; }
-      const v = IQ.volume(iq.sol, c, { box: iq.box });
-      onResult({ id: jobId, kind: 'volume', value: v.value, lo: v.lo, hi: v.hi, status: v.status, touches: v.touches });
+      const v = IQ.volume(iq.sol, c, { box: iq.box, maxMs: 30000 });
+      onResult({ id: jobId, kind: 'volume', value: v.value, lo: v.lo, hi: v.hi, status: v.status, reason: v.reason, touches: v.touches });
     };
     let id = setTimeout(step, 0); timers.add(id);
   }
@@ -250,6 +250,7 @@ export function createSolidView(root, deps = {}) {
       `<p>必ず含む範囲：${fmt6(s.lo)} ≤ S(${tTxt}) ≤ ${fmt6(s.hi)}（区間演算）</p>`,
       exact ? `<p class="iq-exact">体積 = ${esc(exact.volume.text)} ≈ ${fmt6(exact.volume.value)}（式で求めた値。典型例「${esc(exact.name)}」）</p>` : '',
       v === undefined || v === null ? `<p class="iq-pending">体積${exact ? 'の数値の確かめ' : ''}：計算しています…（S(t) のグラフ ${doneN}/${IQ_SAMPLES} 点）</p>`
+        : v.status === 'range-only' && v.reason === 'budget' ? `<p class="iq-budget">体積：計算が長くなったので、数値の値は打ち切りました（とても細い断面が多い立体など）。∫ S(t) dt は ${fmt6(v.lo)}〜${fmt6(v.hi)} の中（範囲。粗い）</p>`
         : v.status === 'range-only' ? `<p>体積 ∫ S(t) dt は ${fmt6(v.lo)}〜${fmt6(v.hi)} の中（範囲。粗い）</p>`
         : exact ? `<p>数値の確かめ：∫ S(t) dt ≈ ${fmt6(v.value)}（数値）・範囲（粗い）${fmt6(v.lo)}〜${fmt6(v.hi)}</p>`
         : `<p>体積 ∫ S(t) dt ≈ ${fmt6(v.value)}（数値）・範囲（粗い）${fmt6(v.lo)}〜${fmt6(v.hi)}</p>`,
@@ -260,7 +261,7 @@ export function createSolidView(root, deps = {}) {
     if (touches) w.textContent = `立体が計算の範囲（|x|, |y|, |z| ≤ ${iq.box}）の端に触れています。端で切り取られているかもしれません。範囲を広げてください。`;
     svCv.setAttribute('aria-label', `断面図（${un}, ${vn}）。${sTxt}`);
     sgCv.setAttribute('aria-label', `断面積 S(t) のグラフ（数値、${doneN}/${IQ_SAMPLES} 点）。今の t = ${tTxt}`);
-    last = { axis: 'xyz'[c], t, status: s.status, value: s.value, lo: s.lo, hi: s.hi, touches: !!touches, samples: doneN, axes: showAxes, volume: v ? { value: v.value, lo: v.lo, hi: v.hi, status: v.status } : null, exact: exact ? exact.id : null };
+    last = { axis: 'xyz'[c], t, status: s.status, value: s.value, lo: s.lo, hi: s.hi, touches: !!touches, samples: doneN, axes: showAxes, volume: v ? { value: v.value, lo: v.lo, hi: v.hi, status: v.status, reason: v.reason || null } : null, exact: exact ? exact.id : null };
   };
   const request = () => { if (!destroyed && !frame) frame = raf(draw); };
 
@@ -385,7 +386,8 @@ export function createSolidView(root, deps = {}) {
     request();
   };
   // 初めの立体：#solid=<名前> の典型例（無い名前なら、くさびで開いて知らせる）。無ければくさび
-  const first = deps.preset ? PR.presetById(deps.preset) : null;
+  //   deps.initial：{ src, box, axis }（問題の解説から開くとき。links.js）。典型例より先に使う
+  const first = deps.initial || (deps.preset ? PR.presetById(deps.preset) : null);
   if (first) { iq.src = first.src; iq.box = first.box; }
   loadIneq(iq.src, iq.box);
   $('.iq-src').value = iq.src; $('.iq-box').value = String(iq.box);
@@ -393,7 +395,7 @@ export function createSolidView(root, deps = {}) {
   measure();
   const c0 = first ? 'xyz'.indexOf(first.axis) : 2;
   pl = { c: c0, t: midCoord(bbNow(), c0) };
-  if (deps.preset && !first) { const n = $('.iq-note'); n.hidden = false; n.textContent = `典型例「${deps.preset}」は見つかりません。初めの立体（くさび）で開きました。`; }
+  if (deps.preset && !deps.initial && !first) { const n = $('.iq-note'); n.hidden = false; n.textContent = `典型例「${deps.preset}」は見つかりません。初めの立体（くさび）で開きました。`; }
   let ro = null;
   if (RO) { ro = new RO(resize); ro.observe(wrap); ro.observe($('.solid-pwrap')); }
   resize();

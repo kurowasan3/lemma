@@ -22,6 +22,7 @@ import { bigOps, formatSolution, solutionSections } from './solution.js';
 import * as M_REC from './records.js';
 import { resultOf, latestByProblem, fourCounts, dayHistory, RESULT_NAME } from './records.js';
 import * as M_SOL from './solution.js';
+import * as M_LINKS from './solid/links.js';
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
@@ -30,7 +31,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.51.0';
+const VERSION = '0.52.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -1994,6 +1995,7 @@ function renderWritten(step, e) {
       </section>`;
     math(fb);
     mountAnswerFigures(fb);
+    bindSolidLink(fb, e.id);
     addDisputeButtons();
     $$('#self button').forEach(btn => btn.addEventListener('click', () => grade(btn.dataset.g)));
     if (spec && !selfParts.length) grade(null);
@@ -2005,6 +2007,7 @@ function renderWritten(step, e) {
         <div class="title">解説</div>
         <div class="qhtml sol">${solutionSections(formatSolution(b.s)) || '（解説なし）'}</div>
         ${b.af ? answerFigureHTML(b.af) : ''}
+        ${solidLinkHTML(e.id)}
         ${e.th || e.tg ? `<div class="methods">${e.th ? `<span class="chip plain">${e.th}</span>` : ''}${(e.tg || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>` : ''}
         ${glossaryHTML(b.q + b.s + b.k)}
       </div>`;
@@ -2458,8 +2461,7 @@ function renderSolidPage(preset = null) {
   import('./solid/view.js').then((M) => {
     // 読み込みのあいだに別の画面へ移った・もう一度開き直した → 何も作らない
     if (location.hash !== hash || !onSolidHash(hash) || req !== solidReq) return;
-    const stale = Object.entries(M.FILE_VERSIONS || { 'js/solid/view.js': M.FILE_VERSION }).filter(([, v]) => v !== VERSION).map(([k]) => k);
-    if (stale.length) showBanner(`<b>古いファイルが混ざっています（v${VERSION}）</b>${esc(stale.join('・'))} が更新されていません。ページを再読み込みしてください。`);
+    checkSolidVersions(M);
     const host = $('.solid-page .solid-host');
     if (!host) return;
     const v = M.mountSolid(host, { preset });
@@ -2469,6 +2471,50 @@ function renderSolidPage(preset = null) {
     console.error({ code: 'E_SOLID_LOAD', info: String(e) });
     const host = $('.solid-page .solid-host');
     if (host) host.innerHTML = '<p class="solid-err" role="alert">空間の断面を読み込めませんでした。通信を確かめて、ページを再読み込みしてください。</p>';
+  });
+}
+
+function checkSolidVersions(M) {
+  const stale = Object.entries(M.FILE_VERSIONS || { 'js/solid/view.js': M.FILE_VERSION }).filter(([, v]) => v !== VERSION).map(([k]) => k);
+  if (stale.length) showBanner(`<b>古いファイルが混ざっています（v${VERSION}）</b>${esc(stale.join('・'))} が更新されていません。ページを再読み込みしてください。`);
+}
+
+// ---------- 問題の解説から空間の断面を開く（P3b。js/solid/links.js に載っている問題だけ。答え合わせのあとの解説の中にだけ出す）
+//   押すと解説の下にその場で開く（演習の画面からは移らない）。もう一度押すと閉じる（後片付け）。次の問題へ進むと clearGraphs で片付く。
+//   読み込みのあいだは二度押しても1つだけ。読み込みのあいだに次の問題へ進んだら何も作らない。何も保存しない
+function solidLinkHTML(id) {
+  const lk = M_LINKS.linkFor(id);
+  if (!lk) return '';
+  return `<div class="btn-row solid-link-row"><button type="button" class="btn solid-open" aria-expanded="false" aria-controls="solid-inline">${solidLinkLabel(lk, false)}</button></div>
+    <div id="solid-inline" class="solid-inline" hidden></div>`;
+}
+const solidLinkLabel = (lk, open) => `${open ? '空間の断面を閉じる' : '空間の断面で見る'}${lk.part ? `（${lk.part} の立体）` : ''}`;
+function bindSolidLink(root, id) {
+  const btn = root.querySelector('.solid-open'), host = root.querySelector('#solid-inline'), lk = M_LINKS.linkFor(id);
+  if (!btn || !host || !lk) return;
+  let view = null, loading = false;
+  const close = () => {
+    if (view) { view.destroy(); activeGraphs = activeGraphs.filter(x => x !== view); view = null; }
+    host.innerHTML = ''; host.hidden = true; host.classList.remove('solid-host');
+    btn.textContent = solidLinkLabel(lk, false); btn.setAttribute('aria-expanded', 'false');
+  };
+  btn.addEventListener('click', () => {
+    if (loading) return;
+    if (view) { close(); return; }
+    loading = true;
+    host.hidden = false; host.innerHTML = '<p class="muted">空間の断面を読み込んでいます…</p>';
+    import('./solid/view.js').then((M) => {
+      if (!host.isConnected) return;   // 読み込みのあいだに次の問題へ進んだ
+      checkSolidVersions(M);
+      host.innerHTML = ''; host.classList.add('solid-host');
+      view = M.createSolidView(host, { initial: { src: lk.src, box: lk.box, axis: lk.axis } });
+      activeGraphs.push(view);
+      btn.textContent = solidLinkLabel(lk, true); btn.setAttribute('aria-expanded', 'true');
+    }).catch((err) => {
+      if (!host.isConnected) return;
+      console.error({ code: 'E_SOLID_LOAD', info: String(err) });
+      host.innerHTML = '<p class="solid-err" role="alert">空間の断面を読み込めませんでした。通信を確かめて、もう一度押してください。</p>';
+    }).finally(() => { loading = false; });
   });
 }
 
@@ -3050,7 +3096,7 @@ loadCatalog().then((meta) => {
 // アップロード漏れの検出：各ファイルの版が app.js と一致するか
 function staleFiles() {
   const cssV = getComputedStyle(document.documentElement).getPropertyValue('--lemma-version').replace(/['"\s]/g, '');
-  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/solution.js': M_SOL.FILE_VERSION, 'js/records.js': M_REC.FILE_VERSION, 'css/style.css': cssV };
+  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/solution.js': M_SOL.FILE_VERSION, 'js/solid/links.js': M_LINKS.FILE_VERSION, 'js/records.js': M_REC.FILE_VERSION, 'css/style.css': cssV };
   return Object.entries(list).filter(([, v]) => v !== VERSION).map(([k]) => k);
 }
 // 起動時の記録の読み込みで起きたこと（読めない・一部壊れていた・新しい版の記録）
