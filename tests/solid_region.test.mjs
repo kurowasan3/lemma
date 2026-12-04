@@ -254,10 +254,11 @@ section('体積の計算の上限（安全弁・v0.52.0）');
   // 回数の上限：球で 10 回にすると、値は出さずに範囲だけ（reason 'budget'）。範囲は真の値を含む
   const V = 4 * P / 3, r = RG.volume(RG.parseSolid('x^2+y^2+z^2<=1'), 2, { box: 3, maxEvals: 10 });
   ok(r.status === 'range-only' && r.reason === 'budget' && r.value === null && r.lo <= V && V <= r.hi && r.evals + r.keyEvals <= 10, `回数の上限 10：範囲だけ ${r.lo.toFixed(3)}〜${r.hi.toFixed(3)}（真 ${V.toFixed(3)}）・S を求めた回数 ${r.evals + r.keyEvals}`);
-  // 時間の上限：角の細い断面ばかりで終わらなかった立体（III-INT-343）。5 秒で止まり、範囲は答えを含む
-  const V3 = 8 / 3 + 8 * Math.SQRT2 / 3 - 2 * P, t0 = Date.now();
-  const r3 = RG.volume(RG.parseSolid('z>=0, abs(x)+abs(y)<=sqrt(2)*(1-z/2), x^2+y^2>=1'), 2, { box: 3, maxMs: 5000 }), dt = Date.now() - t0;
-  ok(r3.status === 'range-only' && r3.reason === 'budget' && r3.lo <= V3 && V3 <= r3.hi && dt < 25000, `時間の上限 5 秒（III-INT-343）：${(dt / 1000).toFixed(1)} 秒で止まる・範囲 ${r3.lo.toFixed(3)}〜${r3.hi.toFixed(3)} が答え ${V3.toFixed(4)} を含む`);
+  // 時間の上限：5 秒で止まり、範囲は答えを含む。v0.54.0 で III-INT-343 は 4〜6 秒で求まるようになったので、まだ 20 秒ほどかかる
+  //   III-INT-567 の立体に替えた（CI の速い機械で 343 が上限の前に終わり、このテストが落ちた）
+  const V3 = 472 / 3, t0 = Date.now();
+  const r3 = RG.volume(RG.parseSolid('1<=abs(abs(x)-1)+abs(abs(y)-1)+abs(abs(z)-1)<=3'), 2, { box: 5, maxMs: 5000 }), dt = Date.now() - t0;
+  ok(r3.status === 'range-only' && r3.reason === 'budget' && r3.lo <= V3 && V3 <= r3.hi && dt < 25000, `時間の上限 5 秒（III-INT-567）：${(dt / 1000).toFixed(1)} 秒で止まる・範囲 ${r3.lo.toFixed(3)}〜${r3.hi.toFixed(3)} が答え ${V3.toFixed(4)} を含む`);
   // 終わる時刻を渡す（Worker の使い方）：もう過ぎていれば、すぐに範囲だけ
   const r4 = RG.volume(RG.parseSolid('x^2+y^2+z^2<=1'), 0, { box: 3, deadline: 0 });
   ok(r4.status === 'range-only' && r4.reason === 'budget' && r4.lo <= V && V <= r4.hi, '終わる時刻が過ぎていれば、すぐに範囲だけ');
@@ -291,13 +292,49 @@ section('P3c-1：細い断面・立体を囲む箱・計算の途中の時間（
   const outer = b2[0][0] <= 0 && b2[0][1] >= 2 && [1, 2].every(k => b2[k][0] <= -R && b2[k][1] >= R);
   const tight = b2[0][1] - b2[0][0] < 2.01 && [1, 2].every(k => b2[k][1] - b2[k][0] < 2 * R + 0.02);
   ok(outer && tight && d1 < 30000, `立体を囲む箱（III-INT-032）：外側の箱で余りが小さい（${JSON.stringify(b2.map(a => a.map(v => +v.toFixed(4))))}）・${(d1 / 1000).toFixed(1)} 秒`);
-  // 計算の途中の時間（III-INT-535 の立体：1回の断面積の計算が長い）。v0.52.0 では上限 90 秒に 227 秒かかった
-  const V5 = 2 * P / 3, t2 = Date.now(), r5 = RG.volume(RG.parseSolid('sqrt(x^2+y^2)+abs(z-y)<=1'), 2, { box: 3, maxMs: 2000 }), d2 = Date.now() - t2;
-  ok(r5.status === 'range-only' && r5.reason === 'budget' && r5.lo <= V5 && V5 <= r5.hi && d2 < 3000, `時間の上限 2 秒（III-INT-535）：${(d2 / 1000).toFixed(2)} 秒で止まる（超えるのは 1 秒まで）・範囲が答えを含む`);
+  // 計算の途中の時間：上限 2 秒を超えるのは 1 秒まで（v0.52.0 では III-INT-535 で上限 90 秒に 227 秒かかった）。v0.54.0 で 535 は
+  //   2〜3 秒で求まるので、まだ 20 秒ほどかかる III-INT-567 の立体に替えた（CI で 535 が上限の前に終わり、このテストが落ちた）
+  const V5 = 472 / 3, t2 = Date.now(), r5 = RG.volume(RG.parseSolid('1<=abs(abs(x)-1)+abs(abs(y)-1)+abs(abs(z)-1)<=3'), 2, { box: 5, maxMs: 2000 }), d2 = Date.now() - t2;
+  ok(r5.status === 'range-only' && r5.reason === 'budget' && r5.lo <= V5 && V5 <= r5.hi && d2 < 3000, `時間の上限 2 秒（III-INT-567）：${(d2 / 1000).toFixed(2)} 秒で止まる（超えるのは 1 秒まで）・範囲が答えを含む`);
   // 断面積に終わる時刻を渡す（Worker の点の計算）：過ぎたら値は出さず、方法 B の範囲だけ
-  const t3 = Date.now(), s3 = RG.sectionArea(RG.parseSolid('sqrt(x^2+y^2)+abs(z-y)<=1'), 2, 0.3, { box: 3, deadline: performance.now() + 50 }), d3 = Date.now() - t3;
-  ok(s3.status === 'range-only' && s3.reason === 'budget' && s3.value === null && s3.lo < s3.hi && d3 < 1050, `断面積の終わる時刻（50 ms）：${d3} ms で範囲だけ`);
+  //   （v0.54.0：1 回の断面積が速くなった 535 の代わりに、1 回 50 ms ほどかかる 567 の立体で、時刻は 5 ms 後に）
+  const t3 = Date.now(), s3 = RG.sectionArea(RG.parseSolid('1<=abs(abs(x)-1)+abs(abs(y)-1)+abs(abs(z)-1)<=3'), 2, -2.97, { box: 5, deadline: performance.now() + 5 }), d3 = Date.now() - t3;
+  ok(s3.status === 'range-only' && s3.reason === 'budget' && s3.value === null && s3.lo < s3.hi && d3 < 1005, `断面積の終わる時刻（5 ms）：${d3} ms で範囲だけ`);
   ok(RG.sectionArea(RG.parseSolid('x^2+y^2+z^2<=1'), 2, 0, { box: 3, deadline: performance.now() + 60000 }).status === 'ok', '時刻に余裕があれば、断面積はふつうに求める');
+}
+
+// ---------------------------------------------------------------------------------------------
+section('P3c-2：線の上の細い欠片・頂点の近く・abs の折れ目・形の判定・間の空の部分（v0.54.0）');
+{
+  // 体積と同じ断面の求め方（窓は立体を囲む箱を少し広げたもの・方法 B の区画を足す）
+  const S = (sol, c, t, box) => {
+    const sb = RG.solidBounds(sol, { box });
+    const win = [0, 1, 2].filter(i => i !== c).map(i => { const [a, b] = sb.bb[i], m = 0.02 * (b - a) + 1e-6; return [Math.max(-box, a - m), Math.min(box, b + m)]; });
+    const pb = RG.areaBounds(sol, c, [t, t], { box, depth: 7, probes: true });
+    return RG.areaValue(sol, c, t, { box, NV: 40, NU: 40, cells: pb.leaves, win });
+  };
+  // (A) 細い輪（III-INT-033、x = 3.1e-4 で幅 3e-4）：v0.53.1 は区間演算で探す回数の上限を使い切り、真の値の 38% しか出なかった
+  { const sol = RG.parseSolid('1<=y^2+z^2<=(1+sin(x))^2, 0<=x<=pi'), x = 3.1353e-4, ex = P * ((1 + Math.sin(x)) ** 2 - 1), r = S(sol, 0, x, 4);
+    ok(Math.abs(r.value - ex) / ex < 1e-9, `細い輪（III-INT-033、x = 3.1e-4）：相対誤差 ${(Math.abs(r.value - ex) / ex).toExponential(1)}`); }
+  // (B) 頂点の近く（III-INT-343、z = 0.0016）：正方形の辺と単位円の 2 つの交点が u の格子の同じすき間に入る。v0.53.1 は 5 つの部分しか
+  //   見つけられず、誤差 1.8e-4（見積もりは 2e-12 で気づけなかった）
+  { const sol = RG.parseSolid('z>=0, abs(x)+abs(y)<=sqrt(2)*(1-z/2), x^2+y^2>=1'), z = 0.001643488, a = Math.SQRT2 * (1 - z / 2), d = a / Math.SQRT2;
+    const ex = 2 * a * a - (P - 4 * (Math.acos(d) - d * Math.sqrt(1 - d * d))), r = S(sol, 2, z, 3);
+    ok(Math.abs(r.value - ex) / ex < 1e-9 && r.pieces >= 9, `頂点の近く（III-INT-343、z = 0.0016）：相対誤差 ${(Math.abs(r.value - ex) / ex).toExponential(1)}・部分 ${r.pieces}`); }
+  // (D) abs の折れ目（III-INT-567、z = −2.97）：断面の正確な面積 4(D(3 − w) − D(1 − w))、w = ||z| − 1|
+  { const D = (r) => (r <= 0 ? 0 : 2 * r * r - 2 * Math.max(0, r - 1) ** 2 + Math.max(0, r - 2) ** 2 / 2), z = -2.97, w = Math.abs(Math.abs(z) - 1);
+    const ex = 4 * (D(3 - w) - D(1 - w)), r = S(RG.parseSolid('1<=abs(abs(x)-1)+abs(abs(y)-1)+abs(abs(z)-1)<=3'), 2, z, 5);
+    ok(Math.abs(r.value - ex) / ex < 1e-12, `abs の折れ目（III-INT-567、z = −2.97）：相対誤差 ${(Math.abs(r.value - ex) / ex).toExponential(1)}（v0.53.1 は 8e-9 ほど）`); }
+  // (C) 形だけを求める計算（III-INT-535 の下端の近く）：v0.53.1 は変わり目の二分が止まらず、1 回に 20 秒かかった
+  { const sol = RG.parseSolid('sqrt(x^2+y^2)+abs(z-y)<=1'), t0 = Date.now();
+    const sb = RG.solidBounds(sol, { box: 3 }), win = [0, 1].map(i => { const [a, b] = sb.bb[i], m = 0.02 * (b - a) + 1e-6; return [Math.max(-3, a - m), Math.min(3, b + m)]; });
+    const pb = RG.areaBounds(sol, 2, [-0.9999999999958, -0.9999999999958], { box: 3, depth: 7, probes: true });
+    const r = RG.areaValue(sol, 2, -0.9999999999958, { box: 3, NV: 40, NU: 40, cells: pb.leaves, win, shapeOnly: true, extraU: pb.candU }), dt = Date.now() - t0;
+    ok(dt < 5000, `形だけの計算（III-INT-535、z = −1 + 4e-12）：${(dt / 1000).toFixed(2)} 秒・部分 ${r.pieces}`); }
+  // (E) 間の空の部分も形に入れる（III-INT-343 を x 軸で）：|x| < 1 の断面は円柱の帯で 2 つに分かれ、|x| > 1 では 1 つ。v0.53.1 は同じ形と
+  //   みなして x = ±1 の折れ目（S は √ の形）で切らず、相対誤差 2.7e-4 で「ok」になった
+  { const V = 8 / 3 + 8 * Math.SQRT2 / 3 - 2 * P, r = RG.volume(RG.parseSolid('z>=0, abs(x)+abs(y)<=sqrt(2)*(1-z/2), x^2+y^2>=1'), 0, { box: 3 }), e = Math.abs(r.value - V) / V;
+    ok(r.status === 'ok' && e < 1e-9, `間の空の部分（III-INT-343 を x 軸で）：相対誤差 ${e.toExponential(1)}`); }
 }
 
 console.log(`solid_region: ${pass} OK, ${fail} FAIL（${((Date.now() - T0) / 1000).toFixed(1)}秒）`);
