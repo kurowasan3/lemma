@@ -7,7 +7,7 @@
 //   決めていないので、16ulp で足りるかは〔未検証〕。式の中の小数（0.1 など）は、float の値の前後 1ulp も含める。
 //   断面の平面の2つの座標は P1 と同じ（x = t は (y, z)、y = t は (x, z)、z = t は (x, y)）。何も保存しない
 import { parse, splitRelation, compile, freeVars } from '../parser.js';
-export const FILE_VERSION = '0.53.1';
+export const FILE_VERSION = '0.54.0';
 
 export const MAX_PARTS = 4;          // カンマで区切った条件の数（1つの条件は「a <= b」か「a <= b <= c」）
 export const DEFAULT_BOX = 3;        // 計算の範囲 |x|,|y|,|z| ≤ B
@@ -49,7 +49,12 @@ export function parseSolid(src) {
     for (let i = 0; i < ops.length; i++) {
       const L = asts[i], R = asts[i + 1], ge = ops[i] === '>=' || ops[i] === '>';
       const fL = compile(L), fR = compile(R);
+      // abs の中身（v0.54.0）：線の区間の端で符号を見て、折れ目（例：菱形の頂点）を u の方向の形の変わり目に数える
+      const absArgs = [];
+      const walk = (n) => { if (!n || typeof n !== 'object') return; if (n.t === 'call' && n.f === 'abs') absArgs.push(compile(n.a)); walk(n.a); walk(n.b); };
+      walk(L); walk(R);
       conds.push({
+        br: absArgs,
         src: `${es[i]} ${ops[i]} ${es[i + 1]}`,
         f: ge ? (p) => fL(p) - fR(p) : (p) => fR(p) - fL(p),
         iv: ge ? (env) => isub(ival(L, env), ival(R, env)) : (env) => isub(ival(R, env), ival(L, env)),
@@ -87,7 +92,16 @@ const up = (x, k = 1) => (x === Infinity || Number.isNaN(x) ? x : x + Math.abs(x
 const I = (a, b, k = 1) => [dn(a, k), up(b, k)];
 const iadd = (a, b) => I(a[0] + b[0], a[1] + b[1]);
 const isub = (a, b) => I(a[0] - b[1], a[1] - b[0]);
-function imul(a, b) { const p = [a[0] * b[0], a[0] * b[1], a[1] * b[0], a[1] * b[1]].map(x => (Number.isNaN(x) ? 0 : x)); return I(Math.min(...p), Math.max(...p)); }
+// v0.54.0：配列を作らない形に（区間演算の中で最も多く呼ばれ、時間の 1 割ほどを使っていた）
+function imul(a, b) {
+  let p0 = a[0] * b[0], p1 = a[0] * b[1], p2 = a[1] * b[0], p3 = a[1] * b[1];
+  if (p0 !== p0) p0 = 0; if (p1 !== p1) p1 = 0; if (p2 !== p2) p2 = 0; if (p3 !== p3) p3 = 0;   // NaN（0 × ∞）は 0
+  let lo = p0, hi = p0;
+  if (p1 < lo) lo = p1; if (p1 > hi) hi = p1;
+  if (p2 < lo) lo = p2; if (p2 > hi) hi = p2;
+  if (p3 < lo) lo = p3; if (p3 > hi) hi = p3;
+  return I(lo, hi);
+}
 const idiv = (a, b) => (b[0] <= 0 && b[1] >= 0 ? [-Infinity, Infinity] : imul(a, I(1 / b[1], 1 / b[0])));
 function ipow(a, n) {
   if (n === 0) return [1, 1];
@@ -212,12 +226,29 @@ function quadCos(f, a, b, n) {
 // 1本の線（u 固定）の上で条件をみたす区間：[{ lo, hi, aLo, aHi }]（a は端で効いている条件の番号、範囲の端は −1）
 //   hints：格子のほかに調べる v（ほかの線で見つけた区間の真ん中。細い部分の端の近くで、区間が格子の間に入っても見つけられるように）
 //   probe（v0.53.0）：隣どうしの標本が同じ状態（どちらも外・どちらも中）でも、その間に反対の状態の点があり得るかを区間演算で調べ、
-//     あり得る所だけ二分して探す（線を細く横切る部分・細い穴を、標本の間に入って見落とさないように）。細い断面のときだけ（areaValue が決める）
+//     あり得る所だけ二分して探す（線を細く横切る部分・細い穴を、標本の間に入って見落とさないように）。
+//     v0.54.0：細い断面のときだけ探すのをやめ、いつも探す（太い断面の中の細い欠片を見落としていた。III-INT-343・262）。探す幅の下限を
+//     1e-4 から 1e-6 に、深さを 14 から 24 に。1回の断面積あたりの上限（2 万回）はなくした（使い切ると、残りの線で細い輪を見落とした。III-INT-033）
+//   区間の端の br（v0.54.0）：端で効いている条件の中の abs の中身の符号（'+'・'-' の並び。abs の無い条件は ''）
 export const PROBE_MAX = 200;     // 1本の線で区間演算を使う回数の上限
-export const PROBE_W = 1e-4;      // 探す幅の下限（窓の幅に対する割合）
-export const PROBE_TOTAL = 20000; // 1回の断面積（areaValue）で区間演算を使う回数の上限（探す幅より細い輪で、見つかったり見つからなかったりして
-                                  //   線の数がふくらみ、1回 0.3 秒が 47 秒になったため。使い切ったら、その断面ではもう探さない）
-function lineIntervals(sol, c, t, u, B, NV, hints = null, vw = null, probe = false) {
+export const PROBE_W = 1e-6;      // 探す幅の下限（窓の幅に対する割合）
+export const PROBE_DEPTH = 24;    // 1組の間を二分する深さの上限
+// 並んだ数の列 a（昇順・重なりなし）に、b のうち (lo, hi) の中のものを足して、昇順・重なりなしで返す（v0.54.0。Set と全体の並べ替えの代わり。結果は同じ）
+function vGrid(V0, V1, NV) { const vs = []; for (let k = 0; k <= NV; k++) vs.push(V0 + (V1 - V0) * k / NV); return vs; }
+function mergeSorted(a, b, lo, hi) {
+  const add = []; for (const x of b) if (x > lo && x < hi) add.push(x);
+  if (!add.length) return a;
+  add.sort((x, y) => x - y);
+  const out = []; let i = 0, j = 0;
+  while (i < a.length || j < add.length) {
+    const x = j >= add.length || (i < a.length && a[i] <= add[j]) ? a[i++] : add[j++];
+    if (!out.length || out[out.length - 1] !== x) out.push(x);
+  }
+  return out;
+}
+//   base（v0.54.0）：v の格子とヒントをすでに合わせた列（昇順・重なりなし・窓の中）。同じヒントで何本も調べるとき、合わせ直さないように。
+//     あれば、v の格子の代わりにこれから始めて hints だけを足す（標本の点は base が無いときと同じ）
+function lineIntervals(sol, c, t, u, B, NV, hints = null, vw = null, probe = false, base = null) {
   checkTime();
   const [ui, vi] = PA[c], p = { x: 0, y: 0, z: 0 };
   p[AX[c]] = t; p[AX[ui]] = u;
@@ -226,11 +257,11 @@ function lineIntervals(sol, c, t, u, B, NV, hints = null, vw = null, probe = fal
   const root = (a, b) => { const sa = inside(a); for (let k = 0; k < 64 && Math.abs(b - a) > 1e-14 * (1 + Math.abs(a)); k++) { const m = (a + b) / 2; if (inside(m) === sa) a = m; else b = m; } return (a + b) / 2; };
   // vw：v を調べる窓 [v0, v1]（立体を囲む箱を少し広げたもの。窓の端は立体の外なので、範囲の端の扱いは要らない）。無ければ [−B, B]
   const V0 = vw ? vw[0] : -B, V1 = vw ? vw[1] : B;
-  let vs = []; for (let k = 0; k <= NV; k++) vs.push(V0 + (V1 - V0) * k / NV);
-  if (hints && hints.length) vs = [...new Set(vs.concat(hints.filter(h => h > V0 && h < V1)))].sort((a, b) => a - b);
-  if (probe && probe.left > 0) {
+  let vs = base || vGrid(V0, V1, NV);
+  if (hints && hints.length) vs = mergeSorted(vs, hints, V0, V1);
+  if (probe) {
     const env = { x: [0, 0], y: [0, 0], z: [0, 0] }; env[AX[c]] = [t, t]; env[AX[ui]] = [u, u];
-    const w0 = PROBE_W * (V1 - V0), extra = []; const left0 = Math.min(PROBE_MAX, probe.left); let left = left0;
+    const w0 = PROBE_W * (V1 - V0), extra = []; let left = PROBE_MAX;
     // 区間 [a, b] の状態：−1 全部が外／1 全部が中／0 分からない
     const state = (a, b) => { env[AX[vi]] = [a, b]; let all = true; for (const cd of sol.conds) { const r = cd.iv(env); if (r[1] < 0) return -1; if (!(r[0] >= 0)) all = false; } return all ? 1 : 0; };
     const find = (a, b, want, d) => {   // want：探す状態（true 中・false 外）。見つけた点を extra に
@@ -239,7 +270,7 @@ function lineIntervals(sol, c, t, u, B, NV, hints = null, vw = null, probe = fal
       if ((want && st === -1) || (!want && st === 1)) return false;
       const m = (a + b) / 2;
       if (inside(m) === want) { extra.push(m); return true; }
-      if (b - a <= w0 || d >= 14) return false;
+      if (b - a <= w0 || d >= PROBE_DEPTH) return false;
       return find(a, m, want, d + 1) || find(m, b, want, d + 1);
     };
     // 同じ状態が続く標本の並び（番号 i..j）を区間演算でまとめて調べ、分からなければ番号で半分に。隣どうしの1組まで来たら find
@@ -254,8 +285,7 @@ function lineIntervals(sol, c, t, u, B, NV, hints = null, vw = null, probe = fal
       const m = (i + j) >> 1; run(i, m, want); run(m, j, want);
     };
     for (let i = 0; i < vs.length - 1;) { let j = i; while (j + 1 < vs.length && ins0[j + 1] === ins0[i]) j++; if (j > i) run(i, j, !ins0[i]); i = Math.max(j, i + 1); }
-    probe.left -= left0 - Math.max(0, left);
-    if (extra.length) vs = [...new Set(vs.concat(extra))].sort((a, b) => a - b);
+    if (extra.length) vs = mergeSorted(vs, extra, -Infinity, Infinity);
   }
   const out = []; let cur = null, prevV = V0;
   for (let k = 0; k < vs.length; k++) {
@@ -267,16 +297,50 @@ function lineIntervals(sol, c, t, u, B, NV, hints = null, vw = null, probe = fal
   if (cur) { cur.hi = V1; cur.aHi = -1; out.push(cur); }
   // 端で効いている条件：端のすぐ外で負になる条件のうち番号の小さいもの（0 で接しているだけの条件は数えない。
   //   例：z = 0 の平面で 0 <= z はどこでも 0 なので、どちらを選ぶかが揺れて形の変わり目を作ってしまう）
+  const brAt = (v, a) => { if (a < 0) return ''; const br = sol.conds[a].br; if (!br.length) return ''; p[AX[vi]] = v; let s = ''; for (const g of br) s += g(p) >= 0 ? '+' : '-'; return s; };
   const activeAt = (vOut) => { p[AX[vi]] = vOut; for (let i = 0; i < sol.conds.length; i++) { const g = sol.conds[i].f(p); if (!(g >= 0)) return i; } return at(vOut)[1]; };
   for (const it of out) {
     const w = Math.max(1e-12, (it.hi - it.lo) * 1e-9);
     if (it.aLo === null) it.aLo = activeAt(it.lo - w);
     if (it.aHi === null) it.aHi = activeAt(it.hi + w);
+    it.bLo = brAt(it.lo, it.aLo); it.bHi = brAt(it.hi, it.aHi);
   }
   return out;
 }
-const sigOf = (iv) => iv.map(x => `${x.aLo}:${x.aHi}`).join('|');
+// u の方向の形（境目を探すため）：端で効いている条件と、その条件の abs の中身の符号（v0.54.0。abs の折れ目でも切る。III-INT-567）
+const sigOf = (iv) => iv.map(x => (x.bLo || x.bHi ? `${x.aLo}:${x.aHi}:${x.bLo}:${x.bHi}` : `${x.aLo}:${x.aHi}`)).join('|');
+// t の方向の形（体積で切る所を探すため）：効いている条件だけ（abs の符号も入れると変わり目が多すぎ、探す上限に当たった）
+const keyOf = (iv) => iv.map(x => `${x.aLo}:${x.aHi}`).join('|');
 const lenOf = (iv) => iv.reduce((s, x) => s + x.hi - x.lo, 0);
+// 頂点があり得る u の範囲（v0.54.0）：2 つ以上の条件が区間演算で同時に「分からない」区画を、幅が (U1 − U0)·2^−VB_DEPTH になるまで分け、
+//   残った区画の u の範囲をまとめて返す。u の格子の同じすき間に変わり目が 2 つ入ると（円と辺がほとんど接する所など）、両隣の線の形が同じで
+//   境目を探し始めないので、この範囲に線を足す（III-INT-343・262）。始めは方法 B の区画（cells）から。無ければ窓全体から。
+//   調べる区画が VB_NODES を超えたら何も返さない（細い輪では 2 つの条件が輪の全体で「分からない」ので、範囲が広がりすぎる。輪は probe で見る）
+export const VB_DEPTH = 10, VB_NODES = 6000, VB_LINES = 4;
+export const FC_MAX = 10000;
+export const AD_MAX = 30000;   // 1 回の断面積で、u についての積分に使う線の数の上限（v0.54.0）   // 1 回の断面積で、形の変わり目を二分で探す線の数の上限（v0.54.0）
+function vertexBands(sol, c, t, U0, U1, V0, V1, cells) {
+  if (sol.conds.length < 2) return [];
+  const [ui, vi] = PA[c], env = {}; env[AX[c]] = [t, t];
+  const wmin = (U1 - U0) * 2 ** -VB_DEPTH, hits = []; let nodes = 0;
+  const rec = (u0, u1, v0, v1) => {
+    if (++nodes > VB_NODES) return;
+    env[AX[ui]] = [u0, u1]; env[AX[vi]] = [v0, v1];
+    let amb = 0;
+    for (const cd of sol.conds) { const r = cd.iv(env); if (r[1] < 0) return; if (!(r[0] >= 0)) amb++; }
+    if (amb < 2) return;
+    if (u1 - u0 <= wmin) { hits.push([u0, u1]); return; }
+    const um = (u0 + u1) / 2, vm = (v0 + v1) / 2;
+    rec(u0, um, v0, vm); rec(um, u1, v0, vm); rec(u0, um, vm, v1); rec(um, u1, vm, v1);
+  };
+  if (cells && cells.length) { for (const q of cells) { const a = Math.max(q[0], U0), b = Math.min(q[1], U1); if (a < b) rec(a, b, Math.max(q[2], V0), Math.min(q[3], V1)); } }
+  else rec(U0, U1, V0, V1);
+  if (nodes > VB_NODES || !hits.length) return [];
+  hits.sort((a, b) => a[0] - b[0]);
+  const bands = [];
+  for (const h of hits) { const last = bands[bands.length - 1]; if (last && h[0] <= last[1] + 1e-12) last[1] = Math.max(last[1], h[1]); else bands.push([h[0], h[1]]); }
+  return bands;
+}
 //   extraU：格子のほかに調べる u（方法 B の区画の中心。格子の間に入る細い部分を見つけるため）
 //   cells：方法 B の「全部が外」でない区画 [u0,u1,v0,v1]。u の格子の隣どうしがどちらも空なのに、その間に区画がある所は、
 //          間を細かく調べ、区画の v の範囲も標本にする（格子の間に入る細い部分のため）
@@ -287,22 +351,27 @@ export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extr
   // 1回目：格子の線で区間を探し、その真ん中を hints に集める（重なりを除いて最大 64 個）
   const hintSet = new Set(seedV || []);
   let ugrid = []; for (let k = 0; k <= NU; k++) ugrid.push(U0 + (U1 - U0) * k / NU);
-  if (extraU && extraU.length) ugrid = [...new Set(ugrid.concat(extraU.filter(u => u > U0 && u < U1)))].sort((a, b) => a - b);
+  if (extraU && extraU.length) ugrid = mergeSorted(ugrid, extraU, U0, U1);
+  // 頂点があり得る範囲に線を足す（範囲ごとに両端と 3 本。v0.54.0）
+  { const add = [];
+    for (const [a, b] of vertexBands(sol, c, t, U0, U1, vw ? vw[0] : -B, vw ? vw[1] : B, cells)) for (let k = 0; k <= VB_LINES; k++) add.push(a + (b - a) * k / VB_LINES);
+    if (add.length) ugrid = mergeSorted(ugrid, add, U0, U1); }
   const first = [];
   // 方法 B の区画（全部が外でないもの）の v の端と中心を、その u の線の標本に足す
   const cellsArr = cells || [];
   const cellV = (u) => { const out = []; for (const q of cellsArr) if (q[0] <= u && u <= q[1]) out.push(q[2], (q[2] + q[3]) / 2, q[3]); return out; };
   const seed = seedV && seedV.length ? [...hintSet] : [];
-  let probe = null;
-  const pass1 = () => { first.length = 0; for (const u of ugrid) { const iv = lineIntervals(sol, c, t, u, B, NV, seed.concat(cellV(u)), vw, probe); first.push(iv); for (const x of iv) hintSet.add(+((x.lo + x.hi) / 2).toPrecision(12)); } };
-  pass1();
-  // 細い断面（v0.53.0）：見つけた区間の長さの中央値が標本の間隔の 3 倍より短い（薄い輪・細い帯）か、何も見つからないのに
-  //   方法 B の区画があるときは、区間演算で間を探す（probe）ようにして、もう一度調べる。太い断面では探さない（時間のため）
-  { const Ls = first.flat().map(x => x.hi - x.lo).sort((a, b) => a - b), dv = (vw ? vw[1] - vw[0] : 2 * B) / NV;
-    if (Ls.length ? Ls[Ls.length >> 1] < 3 * dv : cellsArr.length > 0) { probe = { left: PROBE_TOTAL }; pass1(); } }
+  // 線ではいつも区間演算で間を探す（v0.54.0。v0.53.0 は細い断面のときだけ）
+  const probe = true;
+  for (const u of ugrid) { const iv = lineIntervals(sol, c, t, u, B, NV, seed.concat(cellV(u)), vw, probe); first.push(iv); for (const x of iv) hintSet.add(+((x.lo + x.hi) / 2).toPrecision(12)); }
   const hints = [...hintSet].sort((a, b) => a - b);
   const H = hints.length > 64 ? hints.filter((_, i) => i % Math.ceil(hints.length / 64) === 0) : hints;
-  const line = (u, more = null) => lineIntervals(sol, c, t, u, B, NV, H.concat(more || [], cellV(u)), vw, probe);
+  // 同じヒント（H と more）で調べる線は、v の格子とヒントを合わせた列を 1 度だけ作って使い回す（v0.54.0。積分の部分の中の線は、
+  //   どれも同じ more。合わせ直しが時間の 1〜2 割を使っていた）。最後に使った more だけを覚える
+  const VA = vw ? vw[0] : -B, VB = vw ? vw[1] : B, vg = vGrid(VA, VB, NV);
+  let lastMore, lastBase = null;
+  const baseOf = (more) => { if (lastBase && more === lastMore) return lastBase; lastMore = more; lastBase = mergeSorted(vg, H.concat(more || []), VA, VB); return lastBase; };
+  const line = (u, more = null) => lineIntervals(sol, c, t, u, B, NV, cellV(u), vw, probe, baseOf(more));
   // 区間の中の9点（両端を含む）。端に向かって細くなる部分は、たいてい前の区間の中に縮んでいくので、その中を標本にする
   //   両端は 1e-6 だけ内側（求めた端は二分法の誤差で外にはみ出していることがある）
   const FR = [1e-6, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1 - 1e-6];
@@ -336,10 +405,15 @@ export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extr
     if (add.length) return areaValue(sol, c, t, { box, NV, NU, extraU: ugrid.concat(add), cells: null, seedV: [...hintSet, ...found, ...cellsArr.flatMap(q => [q[2], (q[2] + q[3]) / 2, q[3]])], win, shapeOnly });
   }
   // 形の変わり目：隣の格子で形が違えば二分して探す。1つの格子の間に変わり目が2つ以上あっても、二分の途中で分かれれば全部見つける
-  const cuts = [{ pos: U0, ia: [], ib: [] }];
+  const cuts = [{ pos: U0, ia: [], ib: [] }], wcut = 2.5e-7 * B; let fcLines = 0;
   //   二分の途中の線では、両側の線の区間の真ん中も標本にする（端に向かって細くなる部分を追いかけて、端を見失わないように）
   const findCuts = (a, ia, b, ib, d) => {
-    if (b - a <= 1e-14 * (1 + Math.abs(a)) || d > 60) { cuts.push({ pos: (a + b) / 2, ia, ib }); return; }
+    // 形だけを求めるときは、形の判定に要る幅（wmin の 1/8）まで（v0.54.0。立体の端の近くの小さな断面で、変わり目が揺れて二分が
+    //   止まらず、1回に 20 秒かかった。III-INT-535）
+    //   安全弁（v0.54.0）：1 回の断面積で、変わり目を探す線は FC_MAX 本まで。超えたらその場の真ん中で切る（探す幅よりずっと細い輪で、
+    //   線ごとに見つかったり見つからなかったりして変わり目が増え続け、1 回に 22 万本・19 秒かかった。ふつうの立体では多くて 7542 本）
+    if (b - a <= (shapeOnly ? wcut : 1e-14 * (1 + Math.abs(a))) || d > 60 || fcLines >= FC_MAX) { cuts.push({ pos: (a + b) / 2, ia, ib }); return; }
+    fcLines++;
     const m = (a + b) / 2, im = line(m, mids(ia).concat(mids(ib))), sm = sigOf(im);
     if (sm !== sigOf(ia)) findCuts(a, ia, m, im, d + 1);
     if (sm !== sigOf(ib)) findCuts(m, im, b, ib, d + 1);
@@ -351,19 +425,25 @@ export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extr
   const wmin = 2e-6 * B, keys = [];
   for (let k = 0; k + 1 < cuts.length; k++) {
     if (cuts[k + 1].pos - cuts[k].pos < wmin) continue;
-    const sg = sigOf(cuts[k].ib);
-    if (sg !== '' && keys[keys.length - 1] !== sg) keys.push(sg);
+    const sg = keyOf(cuts[k].ib);
+    // 間の空の部分も形に入れる（v0.54.0）：v0.53.1 までは空の部分を飛ばしたので、「2 つに分かれた断面」と「1 つの断面」が同じ形になり、
+    //   その境の折れ目で切らなかった（例：四角錐から円柱をくり抜いた立体を x 軸で切ると t = ±1。S(t) は √ の形に折れ、相対誤差 2.7e-4 が出た）
+    if (sg === '') { if (keys.length && keys[keys.length - 1] !== '') keys.push(''); }
+    else if (keys[keys.length - 1] !== sg) keys.push(sg);
   }
+  while (keys.length && keys[keys.length - 1] === '') keys.pop();
   const shape = keys.join('/');
   if (shapeOnly) return { value: ivs.some(iv => iv.length) || cuts.some(q => q.ia.length || q.ib.length) ? 1 : 0, est: 0, pieces: cuts.length - 1, touches, shape };
-  let value = 0, diff = 0, f = null;
+  let value = 0, diff = 0, f = null, adLines = 0;
   // 各部分を適応的に：Gauss–Kronrod 15 点（cos の置き換え）で、部分全体の値と半分ずつの和の差が幅に比べて大きければ二分する
   //   （端の近くの急な形に寄せる）。深さ 10 まで。v0.51.0 で 12 点と 24 点の比べ方から替えた（12 点の側の誤差が大きく、必要以上に
   //   二分していた。体積の t の積分と同じ理由）
   const K = (a, b) => gkCos(f, a, b).k;
   const adapt = (a, b, whole, d) => {
     const m = (a + b) / 2, l = K(a, m), r = K(m, b), e = Math.abs(l + r - whole);
-    if (e > 1e-11 * (b - a) * (1 + 2 * B) && d < 10) { adapt(a, m, l, d + 1); adapt(m, b, r, d + 1); return; }
+    //   安全弁（v0.54.0）：1 回の断面積で積分に使う線は AD_MAX 本まで。超えたらそれ以上二分しない（探す幅よりずっと細い輪で、線ごとに
+    //   見つかったり見つからなかったりして差が小さくならず、1 回に 22 万本・17 秒かかった。ふつうの立体では多くて 9440 本）
+    if (e > 1e-11 * (b - a) * (1 + 2 * B) && d < 10 && adLines < AD_MAX) { adapt(a, m, l, d + 1); adapt(m, b, r, d + 1); return; }
     value += l + r; diff += e;
   };
   for (let k = 0; k + 1 < cuts.length; k++) {
@@ -375,7 +455,7 @@ export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extr
     // この部分の中の線の標本：両端の変わり目のすぐ内側の線の区間と、部分の中の格子の線の区間の真ん中
     const hp = mids(cuts[k].ib).concat(mids(cuts[k + 1].ia));
     for (let j = 0; j <= NG; j++) if (us[j] > a && us[j] < b) hp.push(...mids(ivs[j]));
-    f = (u) => lenOf(line(u, hp));
+    f = (u) => { adLines++; return lenOf(line(u, hp)); };
     adapt(a, b, K(a, b), 0);
   }
   // 見積もり：2つの値の差の 2 倍 ＋ 根の求め方の許し（相対 1e-12。区間の端は 1e-14 まで詰めている）。上限の保証ではない（〔実験〕で確かめる）
