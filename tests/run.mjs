@@ -1,6 +1,10 @@
 // Lemma の検査をまとめて実行する（GitHub Actions でも同じものを実行）
 //   node tests/run.mjs          データと単体テスト
 //   node tests/run.mjs --e2e    ブラウザでの通し操作も（Playwright が必要）
+//   --skip=a,b  名前（テストのファイル名。例 solid_region.test.mjs）が一致する工程をとばす
+//   --only=a,b  名前が一致する工程だけを実行する（GitHub Actions で、工程を並行するジョブに分けるため。.github/workflows/ci.yml）
+//   --list      工程の名前（ファイル名）を並べるだけ
+//   --skip・--only の名前がどの工程にも一致しないときは、書き間違いとして失敗にする（分けた工程が黙って抜けないように）
 // どれか1つでも失敗したら終了コード 1。
 import { spawnSync } from 'child_process';
 import fs from 'fs';
@@ -69,8 +73,18 @@ process.exit(ok ? 0 : 1);`]],
 ];
 if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['演習画面の配置とキーパッド（Chromium）', 'node', ['tests/e2e_player.mjs']], ['検索の遷移と復元・絞り込み（Phase 6）', 'node', ['tests/e2e_search.mjs']], ['定着度・日ごとの履歴・PC の配置（Phase 7）', 'node', ['tests/e2e_map.mjs']], ['U2 の e2e の準備：保存の見張りと前提', 'node', ['tests/e2e_u2_prep.mjs']], ['空間の断面：画面の操作・後片付け・データの保護 D1〜D4・44px とコントラスト・オフライン・読み込みの失敗・Worker（Chromium）', 'node', ['tests/e2e_solid.mjs']]);
 
+// 工程の名前：実行するファイル（tests/… や tools/… の最後の部分）。python -c などの式だけの工程は、表示名の頭
+const keyOf = ([name, , args]) => { const f = args.find(a => /\.(mjs|js|py)$/.test(a)); return f ? path.basename(f) : name; };
+const listArg = (k) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3).split(',').map(x => x.trim()).filter(Boolean) : null; };
+const skip = listArg('skip'), only = listArg('only');
+if (process.argv.includes('--list')) { for (const st of steps) console.log(keyOf(st)); process.exit(0); }
 let failed = 0;
-for (const [name, cmd, args] of steps) {
+for (const [k, names] of [['skip', skip], ['only', only]]) {
+  for (const n of names || []) if (!steps.some(st => keyOf(st) === n)) { console.log(`✗ --${k} の「${n}」に一致する工程がありません（書き間違い？ --list で確かめる）`); failed++; }
+}
+const run = steps.filter(st => (!only || only.includes(keyOf(st))) && !(skip || []).includes(keyOf(st)));
+if (skip || only) console.log(`${run.length} / ${steps.length} 工程を実行する（${only ? `--only=${only.join(',')}` : `--skip=${skip.join(',')}`}）`);
+for (const [name, cmd, args] of run) {
   const t0 = Date.now();
   const r = spawnSync(cmd, args, { cwd: root, encoding: 'utf8' });
   const ok = r.status === 0;
