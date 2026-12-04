@@ -7,7 +7,7 @@
 //   決めていないので、16ulp で足りるかは〔未検証〕。式の中の小数（0.1 など）は、float の値の前後 1ulp も含める。
 //   断面の平面の2つの座標は P1 と同じ（x = t は (y, z)、y = t は (x, z)、z = t は (x, y)）。何も保存しない
 import { parse, splitRelation, compile, freeVars } from '../parser.js';
-export const FILE_VERSION = '0.52.0';
+export const FILE_VERSION = '0.53.0';
 
 export const MAX_PARTS = 4;          // カンマで区切った条件の数（1つの条件は「a <= b」か「a <= b <= c」）
 export const DEFAULT_BOX = 3;        // 計算の範囲 |x|,|y|,|z| ≤ B
@@ -15,6 +15,12 @@ const VARS = new Set(['x', 'y', 'z']);
 const IV_FUNCS = new Set(['sqrt', 'abs', 'sin', 'cos', 'exp']);
 const PA = [[1, 2], [0, 2], [0, 1]];
 const AX = 'xyz';
+// 時間の上限（v0.53.0）：volume・sectionArea が deadline を受け取って動いている間だけ DL に入れ、線を1本調べるごとに確かめる。
+//   過ぎたら OVER_TIME を投げる（1回の断面積の計算が長いと、volume の上限を大きく超えることがあったため。90 秒に 227 秒）
+export const OVER_TIME = { overTime: true };
+const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+let DL = Infinity;
+const checkTime = () => { if (DL !== Infinity && now() > DL) throw OVER_TIME; };
 
 // ---------------------------------------------------------------------------------------------
 // 読み込み：{ ok, conds:[{ f(p) → g, iv(env) → [lo, hi] }], parts, error }（g ≥ 0 が「中」）
@@ -205,7 +211,14 @@ function quadCos(f, a, b, n) {
 }
 // 1本の線（u 固定）の上で条件をみたす区間：[{ lo, hi, aLo, aHi }]（a は端で効いている条件の番号、範囲の端は −1）
 //   hints：格子のほかに調べる v（ほかの線で見つけた区間の真ん中。細い部分の端の近くで、区間が格子の間に入っても見つけられるように）
-function lineIntervals(sol, c, t, u, B, NV, hints = null, vw = null) {
+//   probe（v0.53.0）：隣どうしの標本が同じ状態（どちらも外・どちらも中）でも、その間に反対の状態の点があり得るかを区間演算で調べ、
+//     あり得る所だけ二分して探す（線を細く横切る部分・細い穴を、標本の間に入って見落とさないように）。細い断面のときだけ（areaValue が決める）
+export const PROBE_MAX = 200;     // 1本の線で区間演算を使う回数の上限
+export const PROBE_W = 1e-4;      // 探す幅の下限（窓の幅に対する割合）
+export const PROBE_TOTAL = 20000; // 1回の断面積（areaValue）で区間演算を使う回数の上限（探す幅より細い輪で、見つかったり見つからなかったりして
+                                  //   線の数がふくらみ、1回 0.3 秒が 47 秒になったため。使い切ったら、その断面ではもう探さない）
+function lineIntervals(sol, c, t, u, B, NV, hints = null, vw = null, probe = false) {
+  checkTime();
   const [ui, vi] = PA[c], p = { x: 0, y: 0, z: 0 };
   p[AX[c]] = t; p[AX[ui]] = u;
   const at = (v) => { p[AX[vi]] = v; let best = Infinity, arg = -1; for (let i = 0; i < sol.conds.length; i++) { const g = sol.conds[i].f(p); if (!(g >= best)) { best = g; arg = i; } } return [best, arg]; };
@@ -215,6 +228,35 @@ function lineIntervals(sol, c, t, u, B, NV, hints = null, vw = null) {
   const V0 = vw ? vw[0] : -B, V1 = vw ? vw[1] : B;
   let vs = []; for (let k = 0; k <= NV; k++) vs.push(V0 + (V1 - V0) * k / NV);
   if (hints && hints.length) vs = [...new Set(vs.concat(hints.filter(h => h > V0 && h < V1)))].sort((a, b) => a - b);
+  if (probe && probe.left > 0) {
+    const env = { x: [0, 0], y: [0, 0], z: [0, 0] }; env[AX[c]] = [t, t]; env[AX[ui]] = [u, u];
+    const w0 = PROBE_W * (V1 - V0), extra = []; const left0 = Math.min(PROBE_MAX, probe.left); let left = left0;
+    // 区間 [a, b] の状態：−1 全部が外／1 全部が中／0 分からない
+    const state = (a, b) => { env[AX[vi]] = [a, b]; let all = true; for (const cd of sol.conds) { const r = cd.iv(env); if (r[1] < 0) return -1; if (!(r[0] >= 0)) all = false; } return all ? 1 : 0; };
+    const find = (a, b, want, d) => {   // want：探す状態（true 中・false 外）。見つけた点を extra に
+      if (--left < 0) return false;
+      const st = state(a, b);
+      if ((want && st === -1) || (!want && st === 1)) return false;
+      const m = (a + b) / 2;
+      if (inside(m) === want) { extra.push(m); return true; }
+      if (b - a <= w0 || d >= 14) return false;
+      return find(a, m, want, d + 1) || find(m, b, want, d + 1);
+    };
+    // 同じ状態が続く標本の並び（番号 i..j）を区間演算でまとめて調べ、分からなければ番号で半分に。隣どうしの1組まで来たら find
+    //   （1組ずつ調べると、区間演算の回数が線ごとに標本の数だけ要り、太い断面の多い立体で 2 倍近く遅くなったため）
+    const ins0 = vs.map(inside);
+    const run = (i, j, want) => {
+      if (left <= 0) return;
+      if (j - i === 1) { find(vs[i], vs[j], want, 0); return; }
+      left--;
+      const st = state(vs[i], vs[j]);
+      if ((want && st === -1) || (!want && st === 1)) return;
+      const m = (i + j) >> 1; run(i, m, want); run(m, j, want);
+    };
+    for (let i = 0; i < vs.length - 1;) { let j = i; while (j + 1 < vs.length && ins0[j + 1] === ins0[i]) j++; if (j > i) run(i, j, !ins0[i]); i = Math.max(j, i + 1); }
+    probe.left -= left0 - Math.max(0, left);
+    if (extra.length) vs = [...new Set(vs.concat(extra))].sort((a, b) => a - b);
+  }
   const out = []; let cur = null, prevV = V0;
   for (let k = 0; k < vs.length; k++) {
     const v = vs[k], ins = inside(v);
@@ -251,10 +293,16 @@ export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extr
   const cellsArr = cells || [];
   const cellV = (u) => { const out = []; for (const q of cellsArr) if (q[0] <= u && u <= q[1]) out.push(q[2], (q[2] + q[3]) / 2, q[3]); return out; };
   const seed = seedV && seedV.length ? [...hintSet] : [];
-  for (const u of ugrid) { const iv = lineIntervals(sol, c, t, u, B, NV, seed.concat(cellV(u)), vw); first.push(iv); for (const x of iv) hintSet.add(+((x.lo + x.hi) / 2).toPrecision(12)); }
+  let probe = null;
+  const pass1 = () => { first.length = 0; for (const u of ugrid) { const iv = lineIntervals(sol, c, t, u, B, NV, seed.concat(cellV(u)), vw, probe); first.push(iv); for (const x of iv) hintSet.add(+((x.lo + x.hi) / 2).toPrecision(12)); } };
+  pass1();
+  // 細い断面（v0.53.0）：見つけた区間の長さの中央値が標本の間隔の 3 倍より短い（薄い輪・細い帯）か、何も見つからないのに
+  //   方法 B の区画があるときは、区間演算で間を探す（probe）ようにして、もう一度調べる。太い断面では探さない（時間のため）
+  { const Ls = first.flat().map(x => x.hi - x.lo).sort((a, b) => a - b), dv = (vw ? vw[1] - vw[0] : 2 * B) / NV;
+    if (Ls.length ? Ls[Ls.length >> 1] < 3 * dv : cellsArr.length > 0) { probe = { left: PROBE_TOTAL }; pass1(); } }
   const hints = [...hintSet].sort((a, b) => a - b);
   const H = hints.length > 64 ? hints.filter((_, i) => i % Math.ceil(hints.length / 64) === 0) : hints;
-  const line = (u, more = null) => lineIntervals(sol, c, t, u, B, NV, H.concat(more || [], cellV(u)), vw);
+  const line = (u, more = null) => lineIntervals(sol, c, t, u, B, NV, H.concat(more || [], cellV(u)), vw, probe);
   // 区間の中の9点（両端を含む）。端に向かって細くなる部分は、たいてい前の区間の中に縮んでいくので、その中を標本にする
   //   両端は 1e-6 だけ内側（求めた端は二分法の誤差で外にはみ出していることがある）
   const FR = [1e-6, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1 - 1e-6];
@@ -338,7 +386,19 @@ export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extr
 // 合わせた結果（承認済みの出し方）
 //   status：'ok'（A の値が B の範囲の中）／'refined'（細かくして範囲の中に入った）／'range-only'（値は出さず範囲だけ）
 //   食い違いの調べ方（2つ）：A の値が B の範囲の外／B の区画の中心で「中」の点を、A の線の区間が含まない（細い部分の見落とし）
+//   deadline（v0.53.0）：performance.now() の時刻。過ぎたら値は出さず、方法 B の範囲だけを返す（status 'range-only'・reason 'budget'）
 export function sectionArea(sol, c, t, opts = {}) {
+  if (opts.deadline === undefined || DL !== Infinity) return sectionArea_(sol, c, t, opts);
+  DL = opts.deadline;
+  try { return sectionArea_(sol, c, t, opts); }
+  catch (e) {
+    if (e !== OVER_TIME) throw e;
+    DL = Infinity;
+    const b = areaBounds(sol, c, [t, t], { box: opts.box || DEFAULT_BOX, depth: 8 });
+    return { value: null, est: null, lo: b.lo, hi: b.hi, status: 'range-only', reason: 'budget', touches: b.touches };
+  } finally { DL = Infinity; }
+}
+function sectionArea_(sol, c, t, opts) {
   const box = opts.box || DEFAULT_BOX;
   const b = areaBounds(sol, c, [t, t], { box, depth: opts.depth || 10, probes: true });
   const inRange = (v) => v >= b.lo - 1e-9 * (1 + b.hi) && v <= b.hi + 1e-9 * (1 + b.hi);
@@ -363,7 +423,11 @@ export function volume(sol, c, opts = {}) {
   const box = opts.box || DEFAULT_BOX, B = box;
   let value = 0, est = 0, evals = 0, keyEvals = 0, touches = false, kinkEvals = 0;
   const NG = opts.grid || 40;   // 断面の格子の本数（窓の中。v0.50.0 までは [−B, B] に 64 本）
-  const sb = solidBounds(sol, { box });
+  // 終わりの時刻は、立体を囲む箱を求める前に決める（v0.53.0。箱にかかる時間も上限に含める）
+  const maxEvals = opts.maxEvals ?? 3000, deadline = opts.deadline ?? (now() + (opts.maxMs ?? 90000));
+  const DL0 = DL; DL = Math.min(DL, deadline);
+  let sb;
+  try { sb = solidBounds(sol, { box }); } finally { DL = DL0; }
   if (sb.touches) touches = true;
   // 範囲（方法 B）：t の枚は立体を囲む箱の t の範囲の中だけ（外は点が無いと区間演算で言えているので 0）
   const range = (t0, t1) => {
@@ -384,11 +448,11 @@ export function volume(sol, c, opts = {}) {
   // 安全弁（v0.52.0）：S(t) を求める回数（軽い計算も含む）と、終わりの時刻に上限。超えたら値の計算をやめ、範囲だけを返す
   //   （status 'range-only'・reason 'budget'）。とても細い断面ばかりの立体で、計算が終わらないことがあったため。
   //   maxEvals：既定 3000。deadline：performance.now() の時刻（既定は始めてから maxMs = 90 秒）
-  const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
-  const maxEvals = opts.maxEvals ?? 3000, deadline = opts.deadline ?? (now() + (opts.maxMs ?? 90000));
+  //   v0.53.0：1回の S(t) の計算の途中でも時刻を確かめる（DL）。値の計算をやめたあとの範囲（方法 B）は時刻を見ない
   const BUDGET = { budget: true };
   const spend = () => { if (evals + keyEvals >= maxEvals || now() > deadline) throw BUDGET; };
   let budgetHit = false, nCuts = 0, kinkFb = false;
+  DL = Math.min(DL, deadline);
   try {
   // S(t)：方法 B（深さ 7）の区画を u の格子に足した方法 A。値が 0 なのに範囲の上が正・値が範囲の外のときは sectionArea で求め直し、
   //   それでも値が出ないか 0 のままなら、見落としたかもしれない分（gap）を誤差の見積もりに足す。shape は断面の形
@@ -498,7 +562,7 @@ export function volume(sol, c, opts = {}) {
     if (b - a <= 0 || emptyPiece(a, b)) continue;
     rec(a, b, K(a, b), 0);
   }
-  } catch (e) { if (e !== BUDGET) throw e; budgetHit = true; }
+  } catch (e) { if (e !== BUDGET && e !== OVER_TIME) throw e; budgetHit = true; } finally { DL = DL0; }
   const { lo, hi } = range(T0, T1);
   if (budgetHit) return { value: null, est: null, lo, hi, status: 'range-only', reason: 'budget', touches, evals, keyEvals, cuts: nCuts, kinkFallback: kinkFb };
   est += 1e-12 * (1 + Math.abs(value));
@@ -509,6 +573,8 @@ export function volume(sol, c, opts = {}) {
 // ---------------------------------------------------------------------------------------------
 // 画面のための形（P2b）。表示に使うだけで、面積・体積の値には使わない
 // 立体の外接する箱（区間演算の 8分木で「全部が外」でない区画を集める。外側に広め＝必ず立体を含む）。立体が空なら null
+export const SB_NODES = 200000;     // 深さ優先で調べる箱の数の上限（1つの面ごと）
+export const SB_BEST = 200000;      // 上限を超えたあと、最良優先で調べる箱の数の上限
 export function solidBounds(sol, { box = DEFAULT_BOX, depth = 6 } = {}) {
   const B = box, lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
   let touches = false, any = false;
@@ -529,11 +595,17 @@ export function solidBounds(sol, { box = DEFAULT_BOX, depth = 6 } = {}) {
   if (!any) return { bb: null, touches: false };
   // 面ごとに詰める（分枝限定法）：その向きで最も外の「点があるかもしれない」箱を、深さ depth+10 まで細かく分けて探す。
   //   区間演算で「点が無い」と言えた箱だけを捨てるので、詰めたあとも外側の箱であることは変わらない（v0.50.0。前は葉の大きさ 2B/2^depth の粗さ）
+  //   v0.53.0：区間演算が粗い式（例：(x(x−2)²)² の形）で箱の数が増え、1つの面に 40 秒以上かかることがあったため、
+  //   深さ優先で調べる箱を SB_NODES までにする。超えた面だけ、最良優先（その向きで最も外の箱から）で調べ直す。最良優先は、
+  //   途中でやめても「今いちばん外の候補の端」が外側の端になる（残りの点はすべて候補の箱の中にある）。それも SB_BEST を超えたらそこでやめる。
+  //   上限に当たらない面は v0.52.0 と同じ結果。volume の終わりの時刻（DL）を過ぎたときも、同じようにそこでやめる
   const DMAX = depth + 10;
   const side = (k, dir) => {   // dir = −1：最小、+1：最大
-    let best = dir < 0 ? Infinity : -Infinity;
+    let best = dir < 0 ? Infinity : -Infinity, nodes = 0, over = false;
     const better = (v) => (dir < 0 ? v < best : v > best);
     const go = (L, H, d) => {
+      if (over) return;
+      if (++nodes > SB_NODES || ((nodes & 1023) === 0 && DL !== Infinity && now() > DL)) { over = true; return; }
       const edge = dir < 0 ? L[k] : H[k];
       if (!better(edge)) return;
       // 今の最良より外の部分だけを調べる（内側は、もう答えを変えない）。外の部分に点が無いと言えれば、この箱ごと捨てる
@@ -549,7 +621,26 @@ export function solidBounds(sol, { box = DEFAULT_BOX, depth = 6 } = {}) {
       for (const [l, h] of kids) go(l, h, d + 1);
     };
     go([-B, -B, -B], [B, B, B], 0);
-    return best;
+    return over ? bestFirst(k, dir) : best;
+  };
+  // 最良優先（2分ヒープ。鍵はその向きでの箱の端）。最初に取り出した「全部が中」か深さ DMAX の箱の端が答え
+  const bestFirst = (k, dir) => {
+    const key = (L, H) => (dir < 0 ? L[k] : -H[k]), heap = [];
+    const push = (n) => { heap.push(n); let i = heap.length - 1; while (i > 0) { const j = (i - 1) >> 1; if (heap[j].key <= n.key) break; heap[i] = heap[j]; i = j; } heap[i] = n; };
+    const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; const km = (x) => (x === i ? last.key : heap[x].key); if (l < heap.length && heap[l].key < km(m)) m = l; if (r < heap.length && heap[r].key < km(m)) m = r; if (m === i) break; heap[i] = heap[m]; i = m; } heap[i] = last; } return top; };
+    push({ L: [-B, -B, -B], H: [B, B, B], d: 0, key: key([-B, -B, -B], [B, B, B]) });
+    for (let n = 0; heap.length; n++) {
+      const { L, H, d } = pop(), edge = dir < 0 ? L[k] : H[k];
+      if (n >= SB_BEST || ((n & 1023) === 0 && DL !== Infinity && now() > DL)) return edge;   // 打ち切り（数・時刻）：残りの候補はすべてこの端より内側
+      const env = { x: [L[0], H[0]], y: [L[1], H[1]], z: [L[2], H[2]] };
+      let out = false, allIn = true;
+      for (const cd of sol.conds) { const r = cd.iv(env); if (r[1] < 0) { out = true; break; } if (!(r[0] >= 0)) allIn = false; }
+      if (out) continue;
+      if (allIn || d >= DMAX) return edge;
+      const M = [0, 1, 2].map(i => (L[i] + H[i]) / 2);
+      for (let m = 0; m < 8; m++) { const l = [0, 1, 2].map(i => ((m >> i) & 1 ? M[i] : L[i])), h = [0, 1, 2].map(i => ((m >> i) & 1 ? H[i] : M[i])); push({ L: l, H: h, d: d + 1, key: key(l, h) }); }
+    }
+    return dir < 0 ? Infinity : -Infinity;   // 候補が無い（この向きには点が無い）
   };
   const bb = [0, 1, 2].map(k => [Math.max(lo[k], side(k, -1)), Math.min(hi[k], side(k, 1))]);
   return { bb, touches };

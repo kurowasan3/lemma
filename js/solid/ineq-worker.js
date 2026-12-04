@@ -5,7 +5,7 @@
 //   体積は残りの時間で計算する（無ければすぐに範囲だけ。reason 'budget'）。とても細い断面ばかりの立体で終わらないことがあったため
 //   何も保存しない
 import * as IQ from './ineq.js';
-export const FILE_VERSION = '0.52.0';
+export const FILE_VERSION = '0.53.0';
 export const JOB_MS = 120000;
 
 self.onmessage = (e) => {
@@ -19,7 +19,7 @@ self.onmessage = (e) => {
       self.postMessage({ id, kind: 'sample', k, value: null, lo: b.lo, hi: b.hi, touches: b.touches });
       return;
     }
-    const r = IQ.sectionArea(sol, c, t, { box });
+    const r = IQ.sectionArea(sol, c, t, { box, deadline });   // v0.53.0：1点の計算の途中でも上限を見る
     self.postMessage({ id, kind: 'sample', k, value: r.value, lo: r.lo, hi: r.hi, touches: r.touches });
   });
   const v = IQ.volume(sol, c, { box, deadline });
