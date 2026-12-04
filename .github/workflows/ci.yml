@@ -1,6 +1,12 @@
 # 検査と配信
-#   push・プルリクエストのたびに node tests/run.mjs --e2e（データの監査・採点・同期・ブラウザでの通し操作・CSP つきの dist）を実行する。
-#   main への push で、検査が通ったら dist/（アプリ本体と data/ だけ）を Cloudflare Pages に配置する。
+#   push・プルリクエストのたびに node tests/run.mjs --e2e（データの監査・採点・同期・ブラウザでの通し操作・CSP つきの dist）と、
+#   WebKit での e2e を実行する。時間を短くするため、3つのジョブに分けて並行して動かす（v0.52.x。前は1つのジョブで約 25 分）：
+#     test     データ・単体テスト・Chromium の e2e（下の2つに回した工程を除く）と、配信用 dist/ の作成
+#     solid    空間の断面の e2e（Chromium）と、WebKit の e2e（演習画面・空間の断面）
+#     volume   空間の断面の体積の照合（node だけ。ブラウザは使わない）
+#   test の --skip と、solid・volume の --only には同じ一覧（env の SPLIT_SOLID・SPLIT_VOLUME）を使うので、工程が抜けることはない
+#   （名前がどの工程にも一致しないと run.mjs が失敗する）。手元では今までどおり node tests/run.mjs --e2e で全部を実行する。
+#   main への push で、3つとも通ったら dist/（アプリ本体と data/ だけ）を Cloudflare Pages に配置する。
 #   配置を有効にするには、リポジトリの Settings → Secrets and variables → Actions で次を登録する：
 #     Variables：CF_PAGES_PROJECT（Cloudflare Pages のプロジェクト名）
 #     Secrets  ：CLOUDFLARE_API_TOKEN（Pages の編集権限だけを付けたトークン）、CLOUDFLARE_ACCOUNT_ID
@@ -16,6 +22,10 @@ on:
 permissions:
   contents: read
 
+env:
+  SPLIT_SOLID: e2e_solid.mjs
+  SPLIT_VOLUME: solid_region.test.mjs,solid_links.test.mjs
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -29,18 +39,23 @@ jobs:
         with:
           node-version: '22'
       - name: 依存（Python・Playwright）
+        timeout-minutes: 10
         run: |
           pip install openpyxl jsonschema sympy antlr4-python3-runtime==4.11
           npm install --no-save --no-package-lock playwright @electric-sql/pglite
-          npx playwright install --with-deps chromium webkit
-      - name: 検査（node tests/run.mjs --e2e）
-        run: node tests/run.mjs --e2e
-      # 演習画面を WebKit（iPhone の Safari と同じ描画エンジン）でも動かす。本物の iOS Safari ではないので、実機の確認は別に要る
-      - name: 演習画面（WebKit）
-        run: node tests/e2e_player.mjs --browser webkit
-      # 空間の断面（式で入力）の画面・Worker・保存しないことを WebKit でも
-      - name: 空間の断面の画面（WebKit）
-        run: node tests/e2e_solid.mjs --browser webkit
+          echo "PW_VERSION=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_ENV"
+      - name: ブラウザ（キャッシュ）
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ env.PW_VERSION }}-chromium
+      - name: ブラウザ（Chromium）
+        timeout-minutes: 10
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then npx playwright install-deps chromium; else npx playwright install --with-deps chromium; fi
+      - name: 検査（node tests/run.mjs --e2e。solid・volume のジョブに回した工程を除く）
+        run: node tests/run.mjs --e2e --skip="$SPLIT_SOLID,$SPLIT_VOLUME"
       - name: 配信用 dist/ を作る
         run: python3 tools/build_dist.py dist
       - uses: actions/upload-artifact@v4
@@ -49,8 +64,51 @@ jobs:
           path: dist
           retention-days: 7
 
+  solid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 依存（Playwright）
+        timeout-minutes: 10
+        run: |
+          npm install --no-save --no-package-lock playwright
+          echo "PW_VERSION=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_ENV"
+      - name: ブラウザ（キャッシュ）
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ env.PW_VERSION }}-chromium-webkit
+      - name: ブラウザ（Chromium・WebKit）
+        timeout-minutes: 10
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then npx playwright install-deps chromium webkit; else npx playwright install --with-deps chromium webkit; fi
+      - name: 空間の断面の画面（Chromium）
+        run: node tests/run.mjs --e2e --only="$SPLIT_SOLID"
+      # 演習画面を WebKit（iPhone の Safari と同じ描画エンジン）でも動かす。本物の iOS Safari ではないので、実機の確認は別に要る
+      - name: 演習画面（WebKit）
+        run: node tests/e2e_player.mjs --browser webkit
+      # 空間の断面（式で入力）の画面・Worker・保存しないことを WebKit でも
+      - name: 空間の断面の画面（WebKit）
+        run: node tests/e2e_solid.mjs --browser webkit
+
+  volume:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 空間の断面の体積の照合（典型例・問題の答え・安全弁）
+        run: node tests/run.mjs --only="$SPLIT_VOLUME"
+
   deploy:
-    needs: test
+    needs: [test, solid, volume]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.CF_PAGES_PROJECT != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
