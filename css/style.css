@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.51.0';
+  --lemma-version: '0.52.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -281,6 +281,10 @@ textarea.explain:focus { border-color: var(--accent); }
 .iq-preset { flex: 0 1 13em; min-width: 0; max-width: 60%; min-height: var(--tap); padding: 0 8px; font: inherit; font-size: var(--fs-13); color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .iq-note { color: var(--text-2); font-size: var(--fs-13); margin: 0; }
 .iq-exact { font-weight: 600; }
+/* 問題の解説の中に開く空間の断面（P3b） */
+.solid-link-row { margin-top: 12px; }
+.solid-inline { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.solid-inline > .solid-title { display: none; }
 @media (min-width: 900px) { .solid-host .iq-est2 { display: none; } }
 .solid-iqopt { margin: 0 0 12px; display: grid; gap: 8px; }
 .solid-ineq + .solid-iqopt { margin-top: 8px; }

@@ -7,7 +7,7 @@
 //   決めていないので、16ulp で足りるかは〔未検証〕。式の中の小数（0.1 など）は、float の値の前後 1ulp も含める。
 //   断面の平面の2つの座標は P1 と同じ（x = t は (y, z)、y = t は (x, z)、z = t は (x, y)）。何も保存しない
 import { parse, splitRelation, compile, freeVars } from '../parser.js';
-export const FILE_VERSION = '0.51.0';
+export const FILE_VERSION = '0.52.0';
 
 export const MAX_PARTS = 4;          // カンマで区切った条件の数（1つの条件は「a <= b」か「a <= b <= c」）
 export const DEFAULT_BOX = 3;        // 計算の範囲 |x|,|y|,|z| ≤ B
@@ -381,11 +381,21 @@ export function volume(sol, c, opts = {}) {
   // 断面の格子を置く窓：立体を囲む箱の u・v の範囲を、両側へ幅の 2%（と 1e-6）広げたもの（端は立体の外）
   //   ただし計算の範囲 [−B, B] の外には出さない（範囲からはみ出す立体では、範囲の中の部分だけを数える。端の線は「端に触れる」になる）
   const win = PA[c].map(i => { const [a, b] = sb.bb[i], m = 0.02 * (b - a) + 1e-6; return [Math.max(-B, a - m), Math.min(B, b + m)]; });
+  // 安全弁（v0.52.0）：S(t) を求める回数（軽い計算も含む）と、終わりの時刻に上限。超えたら値の計算をやめ、範囲だけを返す
+  //   （status 'range-only'・reason 'budget'）。とても細い断面ばかりの立体で、計算が終わらないことがあったため。
+  //   maxEvals：既定 3000。deadline：performance.now() の時刻（既定は始めてから maxMs = 90 秒）
+  const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const maxEvals = opts.maxEvals ?? 3000, deadline = opts.deadline ?? (now() + (opts.maxMs ?? 90000));
+  const BUDGET = { budget: true };
+  const spend = () => { if (evals + keyEvals >= maxEvals || now() > deadline) throw BUDGET; };
+  let budgetHit = false, nCuts = 0, kinkFb = false;
+  try {
   // S(t)：方法 B（深さ 7）の区画を u の格子に足した方法 A。値が 0 なのに範囲の上が正・値が範囲の外のときは sectionArea で求め直し、
   //   それでも値が出ないか 0 のままなら、見落としたかもしれない分（gap）を誤差の見積もりに足す。shape は断面の形
   const memo = new Map();
   const S = (t) => {
     if (memo.has(t)) return memo.get(t);
+    spend();
     evals++;
     const pb = areaBounds(sol, c, [t, t], { box, depth: 7, probes: true });
     const tolr = 1e-9 * (1 + pb.hi), bad = (v) => (v === 0 && pb.hi > 0) || v < pb.lo - tolr || v > pb.hi + tolr;
@@ -408,6 +418,7 @@ export function volume(sol, c, opts = {}) {
   const Sk = (t) => {
     if (memo.has(t) && kmemo.has(t)) { const m = memo.get(t); return { value: m.value > 0 ? 1 : 0, shape: m.shape, sure0: kmemo.get(t).sure0 }; }
     if (kmemo.has(t)) return kmemo.get(t);
+    spend();
     keyEvals++;
     const pb = areaBounds(sol, c, [t, t], { box, depth: 7, probes: true });
     let r = areaValue(sol, c, t, { box, NV: NG, NU: NG, cells: pb.leaves, win, shapeOnly: true });
@@ -463,6 +474,7 @@ export function volume(sol, c, opts = {}) {
     cuts.push(...merged.map(m => (m.lo + m.hi) / 2));
   }
   const edges = [a0, ...cuts.sort((x, y) => x - y), b0];
+  nCuts = cuts.length; kinkFb = kinkOver;
   if (opts.debug) opts.debug.edges = edges.slice();
   // 各部分を Gauss–Kronrod 15 点で。誤差は「部分全体の 15 点」と「半分ずつの 15 点の和」の差で見る（15 点と 7 点の差は、
   //   cos の置き換えのもとで 7 点の側の誤差が大きく、15 点の値の誤差を大きく見積もりすぎるため：試作で、球の S(t) で 15 点は 1e-15 まで
@@ -486,10 +498,12 @@ export function volume(sol, c, opts = {}) {
     if (b - a <= 0 || emptyPiece(a, b)) continue;
     rec(a, b, K(a, b), 0);
   }
+  } catch (e) { if (e !== BUDGET) throw e; budgetHit = true; }
   const { lo, hi } = range(T0, T1);
+  if (budgetHit) return { value: null, est: null, lo, hi, status: 'range-only', reason: 'budget', touches, evals, keyEvals, cuts: nCuts, kinkFallback: kinkFb };
   est += 1e-12 * (1 + Math.abs(value));
   const inRange = value >= lo - 1e-9 * (1 + hi) && value <= hi + 1e-9 * (1 + hi);
-  return { value: inRange ? value : null, est: inRange ? est : null, lo, hi, status: inRange ? 'ok' : 'range-only', touches, evals, keyEvals, cuts: cuts.length, kinkFallback: kinkOver };
+  return { value: inRange ? value : null, est: inRange ? est : null, lo, hi, status: inRange ? 'ok' : 'range-only', reason: inRange ? null : 'out-of-range', touches, evals, keyEvals, cuts: nCuts, kinkFallback: kinkFb };
 }
 
 // ---------------------------------------------------------------------------------------------

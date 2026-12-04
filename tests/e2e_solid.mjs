@@ -357,6 +357,107 @@ try {
     await ctx.close();
   }
 
+  // ---------- P3b：問題の解説から開く（js/solid/links.js の問題だけ。答え合わせのあとにだけ。演習の画面の中に開き、次へで片付く）
+  {
+    const { ctx, page } = await openPage(browser);
+    await installGuard(ctx);
+    await page.goto(U + '#today'); await wait(page, 1200);
+    // 答え合わせまで進める（自己採点の問題は「答え合わせ」、入力の問題は 1 を入れて判定 →「解答を見る」）
+    const solve = async () => {
+      await page.locator('#conf button').nth(1).click();
+      if (await page.locator('#reveal').count()) await page.click('#reveal');
+      else {
+        const ins = page.locator('#inputs input');
+        for (let i = 0; i < await ins.count(); i++) await ins.nth(i).fill('1');
+        await page.evaluate(() => document.activeElement?.blur?.()); await wait(page, 200);
+        await page.click('#judge'); await wait(page, 400);
+        if (await page.locator('#giveup').count()) await page.click('#giveup');
+      }
+      await wait(page, 700);
+    };
+    const toNext = async () => { if (await page.locator('#self button').count()) { await page.locator('#self button[data-g="full"]').click(); await wait(page, 300); } await page.click('#next'); await wait(page, 1000); };
+    await page.evaluate("__lemma.open(['III-INT-041', 'III-INT-135', 'A-COM-020'])"); await wait(page, 1000);
+    ok(await page.locator('.solid-open').count() === 0, '解く前（答え合わせの前）は「空間の断面で見る」を出さない（解き方を先に見せない）');
+    await solve();
+    const btn = page.locator('.solid-open');
+    ok(await btn.count() === 1 && (await btn.innerText()) === '空間の断面で見る' && await btn.getAttribute('aria-expanded') === 'false' && await page.locator('#solid-inline').isHidden(), 'III-INT-041：解説の中に「空間の断面で見る」（閉じた状態）');
+    ok(await page.evaluate(() => { const b = document.querySelector('.solid-open'), sol = document.querySelector('#solbox'); return !!(sol && sol.contains(b)); }), 'ボタンは解説（#solbox）の中');
+    await mark(page, 'link');
+    // 二度押し：読み込みのあいだに押しても1つだけ
+    await page.evaluate(() => { const b = document.querySelector('.solid-open'); b.click(); b.click(); });
+    await page.waitForSelector('#solid-inline .solid-cv'); await wait(page, 800);
+    ok(await page.locator('#solid-inline .solid-cv').count() === 1 && await page.locator('.solid-cv').count() === 1, '二度押しても空間の断面は1つ');
+    ok(await page.locator('#solid-inline .iq-src').inputValue() === 'x^2+y^2<=1, x^2+z^2<=1' && await page.locator('#solid-inline .iq-preset').inputValue() === 'cyl2' && (await page.locator('#solid-inline .solid-sum').innerText()).startsWith('平面：x = 0　'), `2つの円柱・x 軸で開く（${await page.locator('#solid-inline .solid-sum').innerText()}）`);
+    ok((await btn.innerText()) === '空間の断面を閉じる' && await btn.getAttribute('aria-expanded') === 'true', 'ボタンは「空間の断面を閉じる」（aria-expanded true）');
+    ok(await page.evaluate(() => document.scrollingElement.scrollWidth) <= 390, `画面の幅からはみ出さない（${await page.evaluate(() => document.scrollingElement.scrollWidth)}）`);
+    await page.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('#solid-inline .solid-more').textContent), null, { timeout: 90000 });
+    ok((await page.locator('#solid-inline .solid-more').textContent()).includes('体積 = 16/3 ≈ 5.33333（式で求めた値。典型例「2つの円柱の共通部分」）'), '典型例と同じ立体なので「式で求めた値」16/3');
+    // 操作（位置・軸・座標軸）
+    await page.locator('#solid-inline .solid-row[data-k="pos"] .sv-step[data-s="1"]').click();
+    await page.locator('#solid-inline .solid-coord [data-ax="z"]').click(); await page.locator('#solid-inline [data-v="axes"]').click(); await wait(page, 300);
+    // 閉じる・もう一度開く
+    await btn.click(); await wait(page, 300);
+    ok(await page.locator('.solid-cv').count() === 0 && await page.locator('#solid-inline').isHidden() && (await btn.innerText()) === '空間の断面で見る', 'もう一度押すと閉じる（canvas が消える）');
+    await btn.click(); await page.waitForSelector('#solid-inline .solid-cv'); await wait(page, 500);
+    ok(await page.locator('.solid-cv').count() === 1 && (await page.locator('#solid-inline .solid-sum').innerText()).startsWith('平面：x = 0　'), '開き直すと初めの状態（前の操作は残らない）');
+    await mark(page, null);
+    const w = (await callsIn(page, 'link')).filter(c => c.op !== 'get');
+    ok(w.length === 0, `解説の中で開く・操作・閉じるあいだ保存を書かない（${JSON.stringify(w.map(c => c.key))}）`);
+    // 次の問題へ：片付く。III-INT-135 は (2) の立体
+    await toNext();
+    ok(await page.locator('.solid-cv').count() === 0 && await page.locator('.solid-open').count() === 0, '次の問題へ進むと片付く（canvas・ボタンが無い）');
+    await solve();
+    ok((await page.locator('.solid-open').innerText()) === '空間の断面で見る（(2) の立体）', `III-INT-135：小問を示す（${await page.locator('.solid-open').innerText()}）`);
+    await page.click('.solid-open'); await page.waitForSelector('#solid-inline .solid-cv'); await wait(page, 600);
+    ok(await page.locator('#solid-inline .iq-src').inputValue() === 'x^2+y^2<=1, 0<=z<=1, z<=(2*x+1)/3' && await page.locator('#solid-inline .iq-preset').inputValue() === '', 'III-INT-135：その立体の式で開き、典型例は選ばれない');
+    await page.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('#solid-inline .solid-more').textContent), null, { timeout: 90000 });
+    const m135 = (await page.locator('#solid-inline .solid-more').textContent()).match(/体積 ∫ S\(t\) dt ≈ ([\d.]+)（数値）/);
+    ok(m135 && Math.abs(Number(m135[1]) - (2 * Math.PI / 9 + Math.sqrt(3) / 4)) < 1e-5 && !(await page.locator('#solid-inline .solid-more').textContent()).includes('式で求めた値'), `III-INT-135：体積 ${m135 && m135[1]}（答え 2π/9+√3/4 = 1.13114）・「式で求めた値」は出さない`);
+    // 開いたまま次へ：片付く。載っていない問題にはボタンが無い
+    await toNext();
+    ok(await page.locator('.solid-cv').count() === 0, '開いたまま次の問題へ進んでも片付く');
+    await solve();
+    ok(await page.locator('#solbox').count() === 1 && await page.locator('.solid-open').count() === 0, 'A-COM-020（対応表に無い）：解説にボタンが無い');
+    // 読み込みのあいだに次へ進む：何も作らない
+    await page.evaluate("__lemma.open(['III-INT-443', 'A-COM-020'])"); await wait(page, 1000);
+    await solve();
+    await page.evaluate(() => { document.querySelector('.solid-open').click(); document.querySelector('#self button[data-g="full"]')?.click(); document.querySelector('#next')?.click(); });
+    await wait(page, 1500);
+    ok(await page.locator('.solid-cv').count() === 0, '読み込みのあいだに次の問題へ進んだら、空間の断面を作らない');
+    // 解説の中の空間の断面でも、押せる物 44px・文字のコントラスト（明るい）
+    await page.evaluate("__lemma.open(['III-INT-403'])"); await wait(page, 1000);
+    await solve();
+    await page.click('.solid-open'); await page.waitForSelector('#solid-inline .solid-cv'); await wait(page, 600);
+    await page.evaluate(() => { document.querySelector('#solid-inline .solid-more').open = true; });
+    const tap = await page.evaluate(() => [document.querySelector('.solid-open'), ...document.querySelectorAll('#solid-inline button, #solid-inline input, #solid-inline select, #solid-inline summary')]
+      .filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; })
+      .map(e => { const r = e.getBoundingClientRect(); return { t: (e.innerText || e.getAttribute('aria-label') || e.tagName).trim().slice(0, 16), w: Math.round(r.width), h: Math.round(r.height) }; })
+      .filter(x => x.w < 44 || x.h < 44));
+    const nTap = await page.evaluate(() => document.querySelectorAll('#solid-inline button, #solid-inline input, #solid-inline select').length);
+    const exc = { exceptions: EXCEPTIONS.filter(x => !x.sel.startsWith('[aria-hidden')).map(x => x.sel) };
+    const low = (await page.evaluate(pass1, exc)).filter(x => x.kind === 'text' && !x.flag && x.ratio < x.need);
+    ok(nTap > 15 && tap.length === 0, `解説の中の空間の断面：押せる物（${nTap} 個とボタン）はすべて 44px 以上（未満 ${JSON.stringify(tap.slice(0, 4))}）`);
+    ok(low.length === 0, `解説の中の空間の断面を開いた画面：文字のコントラスト不足 0（${low.slice(0, 3).map(x => `${x.text}:${x.ratio}`).join('・')}）`);
+    ok(page.errors.length === 0, `P3b：ページのエラーなし ${page.errors}`);
+    await ctx.close();
+    // 暗い表示：解説の中の空間の断面を開いた画面の文字のコントラスト
+    {
+      const { ctx: c2, page: p2 } = await openPage(browser, { scheme: 'dark' });
+      await p2.goto(U + '#today'); await wait(p2, 1200);
+      await p2.evaluate("__lemma.open(['III-INT-403'])"); await wait(p2, 1000);
+      await p2.locator('#conf button').nth(1).click();
+      if (await p2.locator('#reveal').count()) await p2.click('#reveal');
+      else { const ins = p2.locator('#inputs input'); for (let i = 0; i < await ins.count(); i++) await ins.nth(i).fill('1'); await p2.evaluate(() => document.activeElement?.blur?.()); await wait(p2, 200); await p2.click('#judge'); await wait(p2, 400); if (await p2.locator('#giveup').count()) await p2.click('#giveup'); }
+      await wait(p2, 700);
+      await p2.click('.solid-open'); await p2.waitForSelector('#solid-inline .solid-cv'); await wait(p2, 600);
+      await p2.evaluate(() => { document.querySelector('#solid-inline .solid-more').open = true; });
+      const lowD = (await p2.evaluate(pass1, { exceptions: EXCEPTIONS.filter(x => !x.sel.startsWith('[aria-hidden')).map(x => x.sel) })).filter(x => x.kind === 'text' && !x.flag && x.ratio < x.need);
+      ok(lowD.length === 0, `暗い表示：解説の中の空間の断面を開いた画面の文字のコントラスト不足 0（${lowD.slice(0, 3).map(x => `${x.text}:${x.ratio}`).join('・')}）`);
+      ok(p2.errors.length === 0, `暗い表示：ページのエラーなし ${p2.errors}`);
+      await c2.close();
+    }
+  }
+
   // ======================= データの保護 =======================
   // 一通りの操作（D1〜D4 で同じものを使う）
   const operate = async (page) => {

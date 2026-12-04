@@ -248,5 +248,23 @@ section('体積の積分（v0.51.0）：Gauss–Kronrod 15 点・典型例 11 �
   }
 }
 
+// ---------------------------------------------------------------------------------------------
+section('体積の計算の上限（安全弁・v0.52.0）');
+{
+  // 回数の上限：球で 10 回にすると、値は出さずに範囲だけ（reason 'budget'）。範囲は真の値を含む
+  const V = 4 * P / 3, r = RG.volume(RG.parseSolid('x^2+y^2+z^2<=1'), 2, { box: 3, maxEvals: 10 });
+  ok(r.status === 'range-only' && r.reason === 'budget' && r.value === null && r.lo <= V && V <= r.hi && r.evals + r.keyEvals <= 10, `回数の上限 10：範囲だけ ${r.lo.toFixed(3)}〜${r.hi.toFixed(3)}（真 ${V.toFixed(3)}）・S を求めた回数 ${r.evals + r.keyEvals}`);
+  // 時間の上限：角の細い断面ばかりで終わらなかった立体（III-INT-343）。5 秒で止まり、範囲は答えを含む
+  const V3 = 8 / 3 + 8 * Math.SQRT2 / 3 - 2 * P, t0 = Date.now();
+  const r3 = RG.volume(RG.parseSolid('z>=0, abs(x)+abs(y)<=sqrt(2)*(1-z/2), x^2+y^2>=1'), 2, { box: 3, maxMs: 5000 }), dt = Date.now() - t0;
+  ok(r3.status === 'range-only' && r3.reason === 'budget' && r3.lo <= V3 && V3 <= r3.hi && dt < 25000, `時間の上限 5 秒（III-INT-343）：${(dt / 1000).toFixed(1)} 秒で止まる・範囲 ${r3.lo.toFixed(3)}〜${r3.hi.toFixed(3)} が答え ${V3.toFixed(4)} を含む`);
+  // 終わる時刻を渡す（Worker の使い方）：もう過ぎていれば、すぐに範囲だけ
+  const r4 = RG.volume(RG.parseSolid('x^2+y^2+z^2<=1'), 0, { box: 3, deadline: 0 });
+  ok(r4.status === 'range-only' && r4.reason === 'budget' && r4.lo <= V && V <= r4.hi, '終わる時刻が過ぎていれば、すぐに範囲だけ');
+  // ふつうの立体は上限に届かない（既定：3000 回・90 秒）
+  const r5 = RG.volume(RG.parseSolid('x^2+y^2+z^2<=1'), 2, { box: 3 });
+  ok(r5.status === 'ok' && r5.reason === null && r5.evals + r5.keyEvals < 3000, `既定の上限ではふつうに終わる（S を求めた回数 ${r5.evals + r5.keyEvals}）`);
+}
+
 console.log(`solid_region: ${pass} OK, ${fail} FAIL（${((Date.now() - T0) / 1000).toFixed(1)}秒）`);
 process.exit(fail ? 1 : 0);
