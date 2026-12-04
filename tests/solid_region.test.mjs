@@ -266,5 +266,39 @@ section('体積の計算の上限（安全弁・v0.52.0）');
   ok(r5.status === 'ok' && r5.reason === null && r5.evals + r5.keyEvals < 3000, `既定の上限ではふつうに終わる（S を求めた回数 ${r5.evals + r5.keyEvals}）`);
 }
 
+// ---------------------------------------------------------------------------------------------
+section('P3c-1：細い断面・立体を囲む箱・計算の途中の時間（v0.53.0）');
+{
+  // 細い輪（III-INT-188 の立体、端の近く）：x²+(ρ−1/√3)² ≤ 4/3 の x = t の断面は、1 < |t| ≤ 2/√3 で幅の細い輪（面積 4π c √(4/3 − t²)）。
+  //   v0.52.0 までは標本の間に入って見落とし、x = −1.1547 で 35% 小さかった（見積もりは 3e-7 で、見落としに気づけなかった）
+  const sol = RG.parseSolid('x^2+(sqrt(y^2+z^2)-1/sqrt(3))^2<=4/3'), c = 1 / Math.sqrt(3);
+  const ex = (x) => { const w = Math.sqrt(4 / 3 - x * x); return Math.abs(x) > 1 ? 4 * P * c * w : P * (c + w) ** 2; };
+  const sb = RG.solidBounds(sol, { box: 3 });
+  const win = [1, 2].map(i => { const [a, b] = sb.bb[i], m = 0.02 * (b - a) + 1e-6; return [Math.max(-3, a - m), Math.min(3, b + m)]; });
+  let worst = 0;
+  for (const x of [-1.1547, -1.1545, -1.154, -1.15, -1.12, -0.5]) {
+    const pb = RG.areaBounds(sol, 0, [x, x], { box: 3, depth: 7, probes: true });
+    const r = RG.areaValue(sol, 0, x, { box: 3, NV: 40, NU: 40, cells: pb.leaves, win });
+    worst = Math.max(worst, Math.abs(r.value - ex(x)) / ex(x));
+  }
+  ok(worst < 1e-9, `細い輪の断面（III-INT-188、x = −1.1547 など 6 か所）：最大の相対誤差 ${worst.toExponential(1)}`);
+  // 回転放物面 x²+y² ≤ z ≤ 1 を x 軸で切る：端の近くの細い断面を見落として、v0.52.0 では体積が 3.3e-7 小さかった
+  const rp = RG.volume(RG.parseSolid('x^2+y^2<=z<=1'), 0, { box: 3 }), ep = Math.abs(rp.value - P / 2) / (P / 2);
+  ok(ep < 1e-9 && rp.status === 'ok', `回転放物面（x 軸）：相対誤差 ${ep.toExponential(1)}`);
+  // 立体を囲む箱（III-INT-032 の立体）：深さ優先の上限を超える面は最良優先で。外側の箱（x：[0, 2]、y・z：最大の半径 32/27 を含む）で、
+  //   幅の余りは小さい。v0.52.0 では 1 つの面に 40 秒以上かかった
+  const t1 = Date.now(), b2 = RG.solidBounds(RG.parseSolid('y^2+z^2<=(x*(x-2)^2)^2, 0<=x<=2'), { box: 3 }).bb, d1 = Date.now() - t1, R = 32 / 27;
+  const outer = b2[0][0] <= 0 && b2[0][1] >= 2 && [1, 2].every(k => b2[k][0] <= -R && b2[k][1] >= R);
+  const tight = b2[0][1] - b2[0][0] < 2.01 && [1, 2].every(k => b2[k][1] - b2[k][0] < 2 * R + 0.02);
+  ok(outer && tight && d1 < 30000, `立体を囲む箱（III-INT-032）：外側の箱で余りが小さい（${JSON.stringify(b2.map(a => a.map(v => +v.toFixed(4))))}）・${(d1 / 1000).toFixed(1)} 秒`);
+  // 計算の途中の時間（III-INT-535 の立体：1回の断面積の計算が長い）。v0.52.0 では上限 90 秒に 227 秒かかった
+  const V5 = 2 * P / 3, t2 = Date.now(), r5 = RG.volume(RG.parseSolid('sqrt(x^2+y^2)+abs(z-y)<=1'), 2, { box: 3, maxMs: 2000 }), d2 = Date.now() - t2;
+  ok(r5.status === 'range-only' && r5.reason === 'budget' && r5.lo <= V5 && V5 <= r5.hi && d2 < 3000, `時間の上限 2 秒（III-INT-535）：${(d2 / 1000).toFixed(2)} 秒で止まる（超えるのは 1 秒まで）・範囲が答えを含む`);
+  // 断面積に終わる時刻を渡す（Worker の点の計算）：過ぎたら値は出さず、方法 B の範囲だけ
+  const t3 = Date.now(), s3 = RG.sectionArea(RG.parseSolid('sqrt(x^2+y^2)+abs(z-y)<=1'), 2, 0.3, { box: 3, deadline: performance.now() + 50 }), d3 = Date.now() - t3;
+  ok(s3.status === 'range-only' && s3.reason === 'budget' && s3.value === null && s3.lo < s3.hi && d3 < 1050, `断面積の終わる時刻（50 ms）：${d3} ms で範囲だけ`);
+  ok(RG.sectionArea(RG.parseSolid('x^2+y^2+z^2<=1'), 2, 0, { box: 3, deadline: performance.now() + 60000 }).status === 'ok', '時刻に余裕があれば、断面積はふつうに求める');
+}
+
 console.log(`solid_region: ${pass} OK, ${fail} FAIL（${((Date.now() - T0) / 1000).toFixed(1)}秒）`);
 process.exit(fail ? 1 : 0);

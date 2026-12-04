@@ -2,7 +2,7 @@
 //   drawIneqSection(ctx, loops, opts, theme)：opts：{ width, height, dpr, box:[[umin,umax],[vmin,vmax]], names:[u名, v名], full }
 //   drawIneqProfile(ctx, samples, t, opts, theme)：opts：{ width, height, dpr, range:[t0, t1], name, current }
 //   大きさが 0 の canvas には何もしない
-export const FILE_VERSION = '0.52.0';
+export const FILE_VERSION = '0.53.0';
 
 function begin(ctx, o) {
   const cv = ctx.canvas;
