@@ -31,6 +31,7 @@ const EXPECT = {
   'III-INT-032': [128 * P / 105, '$\\frac{128\\pi}{105}$'],
   'III-INT-527': [5 * P / 16, '(1) $\\dfrac{5}{16}\\pi$　(2) $\\pi$'],
   'III-INT-188': [2 * P + 16 * s3 * P * P / 27, '(1) 2円 $x^2+\\left(y-\\dfrac1{\\sqrt3}\\right)^2=\\dfrac43$，$x^2+\\left(y+\\dfrac1{\\sqrt3}\\right)^2=\\dfrac43$ の内部の和集合（周を含む）　(2) $2\\pi+\\dfrac{16\\sqrt3}{27}\\pi^2$'],
+  'III-INT-064': [P * (10 + 9 * P) / 3, '$\\frac{\\pi(10+9\\pi)}3$'],
 };
 
 const golden = new Set(fs.readFileSync(new URL('./golden/ids.txt', import.meta.url), 'utf8').split('\n').map(s => s.trim()).filter(Boolean));
@@ -41,9 +42,9 @@ for (const f of fs.readdirSync(new URL('../content/problems/', import.meta.url))
 }
 
 const ids = Object.keys(LK.LINKS);
-ok(ids.length === 17 && ids.every(id => id in EXPECT) && Object.keys(EXPECT).every(id => ids.includes(id)), `載せた問題は 17 問で、テストの期待値と同じ組（${ids.length}）`);
+ok(ids.length === 18 && ids.every(id => id in EXPECT) && Object.keys(EXPECT).every(id => ids.includes(id)), `載せた問題は 18 問で、テストの期待値と同じ組（${ids.length}）`);
 ok(ids.every(id => golden.has(id)), `ID はすべて問題 ID の台帳にある（無いもの：${ids.filter(id => !golden.has(id))}）`);
-ok(LK.linkFor('A-COM-020') === null && LK.linkFor('III-INT-343') === null && ['064', '033', '535', '567', '262'].every(n => LK.linkFor('III-INT-' + n) === null) && LK.linkFor('nothing') === null, '載っていない問題は null（計算が終わらない 6 問（P3c-2 まで）も載せない）');
+ok(LK.linkFor('A-COM-020') === null && LK.linkFor('III-INT-343') === null && ['033', '535', '567', '262'].every(n => LK.linkFor('III-INT-' + n) === null) && LK.linkFor('nothing') === null, '載っていない問題は null（計算が終わらない 5 問（P3c-2 まで）も載せない）');
 let worst = 0, slow = 0;
 for (const id of ids) {
   const L = LK.LINKS[id], r = LK.linkFor(id), [V, tex] = EXPECT[id];
@@ -55,7 +56,7 @@ for (const id of ids) {
   worst = Math.max(worst, e); slow = Math.max(slow, dt);
   ok(e <= 1e-6 && v.lo <= V && V <= v.hi && !v.touches && v.status === 'ok', `${id}：体積 ${v.value}（答え ${V.toPrecision(10)}、相対誤差 ${e.toExponential(1)}）・範囲が含む・${(dt / 1000).toFixed(1)} 秒`);
 }
-console.log(`  〔実験〕対応表の 17 問：体積の最大の相対誤差 ${worst.toExponential(1)}・1問で最大 ${(slow / 1000).toFixed(1)} 秒（この機械の node）`);
+console.log(`  〔実験〕対応表の 18 問：体積の最大の相対誤差 ${worst.toExponential(1)}・1問で最大 ${(slow / 1000).toFixed(1)} 秒（この機械の node）`);
 // 典型例と完全に同じ式になるのは 041（2つの円柱）と 035（回転体）だけ（この2問だけ「式で求めた値」が出る）
 ok(ids.filter(id => { const r = LK.linkFor(id); return PR.presetFor(r.src, r.box); }).sort().join(',') === 'III-INT-035,III-INT-041', '典型例と完全に同じになるのは III-INT-035・041 だけ');
 
