@@ -6,7 +6,7 @@
 //   - 1 文字の名前は文字の定数（a〜w。e・t を除く）。「値」だけか「値~最小~最大」
 //   - 読めない所・直した所は notes に（画面が 1 行で知らせる）。式そのものが読めるかは画面が確かめる
 import { PARAM_LETTERS, paramNames } from './ineq.js';
-export const FILE_VERSION = '0.56.0';
+export const FILE_VERSION = '0.57.0';
 export const BOX_DEFAULT = 3, BOX_MIN = 1, BOX_MAX = 20;
 // 文字の定数の決まりの範囲（view.js の PARAM_DEFAULT と同じ値）。リンクを作るとき、これと違う範囲だけを書く
 export const PARAM_RANGE = Object.freeze({ min: 0.1, max: 3 });

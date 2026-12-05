@@ -4,6 +4,10 @@
 //   文字の定数（v0.55.0）：式に a〜w（e・t を除く）の文字があれば、t のスライダーの下に 1 文字 1 行のスライダーを出す（3 つまで）。
 //     動かしている間（input・± の押し続け）は軽い計算だけ（粗い箱・輪郭・3D の断面。視点の中心と大きさは動かし始めたときのまま）。
 //     離したとき（change・± を離したとき・数を打ち込んだとき）に、詰めた箱・断面積・S(t) のグラフ・体積（Worker）を計算し直す
+//   斜めの平面（v0.57.0・P4b-1）：「斜め」を選ぶと、法線 (a, b, c)（−9〜9 の整数）の平面 ax + by + cz = 一定 で切る。
+//     スライダーの t は原点から平面までの向きつきの距離（S(t) のグラフの横軸も t。∫ S(t) dt が体積）。
+//     今の断面積は別の Worker で（スライダーを止めて少したってから。古い計算はやめる）。S(t) のグラフはいつもの Worker で少しずつ。
+//     体積は向きによらないので、軸の向き（x・y・z）で計算した値を出す（計算済みならそれ、無ければ直前の軸で）。斜めでは積分しない
 //   mountSolid(root, { preset, link, share }) → { destroy }（app.js から。preset：#solid=<名前> の名前、link：#solid=src=… の元の文字列。
 //     どちらも開いたときに一度だけ読む。share(frag)：「この立体のリンクをコピー」で呼ぶ。無ければボタンを出さない）
 //   createSolidView(root, deps)      → { destroy, … }（テストでは raf・ResizeObserver・Worker などを差し替える）
@@ -15,7 +19,7 @@ import * as PN from './panel.js';
 import * as IQ from './ineq.js';
 import * as PR from './presets.js';
 import * as UL from './url.js';
-export const FILE_VERSION = '0.56.0';
+export const FILE_VERSION = '0.57.0';
 // app.js の版の確認用（読み込んだ立体のファイルすべて）。ineq-worker.js は Worker が読む（版は build_dist の検査で揃える）
 export const FILE_VERSIONS = { 'js/solid/view.js': FILE_VERSION, 'js/solid/camera.js': CAM.FILE_VERSION, 'js/solid/render.js': R.FILE_VERSION, 'js/solid/panel.js': PN.FILE_VERSION, 'js/solid/ineq.js': IQ.FILE_VERSION, 'js/solid/presets.js': PR.FILE_VERSION, 'js/solid/url.js': UL.FILE_VERSION };
 export const DEFAULT_INEQ = 'x^2+y^2<=1, 0<=z<=x';
@@ -23,6 +27,7 @@ export const DEFAULT_INEQ = 'x^2+y^2<=1, 0<=z<=x';
 export const PARAM_DEFAULT = Object.freeze({ value: 1, min: 0.1, max: 3 });
 export const PARAM_STEP = 0.01;
 const IQ_SLICES = 7, IQ_SAMPLES = 41;
+export const POINT_WAIT = 150;   // 斜めの平面：t が止まってから今の断面積を頼むまで（ミリ秒）
 const fmt6 = (v) => String(+v.toPrecision(6));
 const estText = (e) => (e > 0 ? `1e${Math.ceil(Math.log10(e))}` : '0');
 export const DEFAULT_VIEW = Object.freeze({ yaw: CAM.quantize(30 * Math.PI / 180), pitch: CAM.quantize(25 * Math.PI / 180), zoom: 1 });
@@ -59,6 +64,21 @@ export function fmtNum(v) {
   return { text: t, approx: r !== v && !(r === 0 && v === 0) };
 }
 export const equationOf = (c, t) => { const f = fmtNum(t); return `${'xyz'[c]} ${f.approx ? '≈' : '='} ${f.text}`; };
+// 斜めの平面（v0.57.0）：法線 n（整数）の平面 n·p = |n|·t の式（例「x + y + z ≈ 0.866（t = 0.5）」）
+export const DEFAULT_TILT = Object.freeze([1, 1, 1]);
+export function tiltLhs(n) {
+  let out = '';
+  n.forEach((k, i) => {
+    if (!k) return;
+    const a = Math.abs(k), term = `${a === 1 ? '' : a}${'xyz'[i]}`;
+    out += out ? (k < 0 ? ` − ${term}` : ` + ${term}`) : (k < 0 ? `−${term}` : term);
+  });
+  return out;
+}
+export function tiltEquation(n, t) {
+  const d = fmtNum(t * Math.hypot(...n)), tt = fmtNum(t);
+  return `${tiltLhs(n)} ${d.approx ? '≈' : '='} ${d.text}（t ${tt.approx ? '≈' : '='} ${tt.text}）`;
+}
 
 function ctlRow(key, label) {
   return `<div class="solid-row coord" data-k="${key}">
@@ -107,6 +127,12 @@ export function createSolidView(root, deps = {}) {
       <button type="button" data-ax="x" aria-pressed="false" aria-label="x = 一定の平面（yz 平面に平行）"><i>x</i> = 一定</button>
       <button type="button" data-ax="y" aria-pressed="false" aria-label="y = 一定の平面（zx 平面に平行）"><i>y</i> = 一定</button>
       <button type="button" data-ax="z" aria-pressed="false" aria-label="z = 一定の平面（xy 平面に平行）"><i>z</i> = 一定</button>
+      <button type="button" data-ax="n" aria-pressed="false" aria-label="斜めの平面（法線を決める）">斜め</button>
+    </div>
+    <div class="solid-tilt" role="group" aria-label="斜めの平面の法線" hidden>
+      <div class="iq-line"><span class="iq-tlabel">法線 (a, b, c)</span>${[0, 1, 2].map(i => `<input type="number" class="sv-num iq-tn" data-i="${i}" min="-${IQ.TILT_MAX}" max="${IQ.TILT_MAX}" step="1" inputmode="numeric" aria-label="法線の${'abc'[i]}（${'xyz'[i]} の係数）">`).join('')}</div>
+      <p class="iq-terr" role="alert" hidden></p>
+      <p class="muted iq-thelp">平面 ax + by + cz = 一定。a・b・c は −${IQ.TILT_MAX}〜${IQ.TILT_MAX} の整数。t は原点から平面までの距離（法線の向きが正）。体積は向きによらないので、軸の向きの計算の値を出します。</p>
     </div>
     <div class="solid-ctl">${ctlRow('pos', 'z')}</div>
     <div class="btn-row solid-pbtn">
@@ -133,11 +159,13 @@ export function createSolidView(root, deps = {}) {
 
   // 立体の状態。何も保存しない
   //   params：文字の定数の値、pspec：スライダーの範囲（{ min, max }）。light：文字の定数を動かしている間（軽い計算だけ）
-  const iq = { src: DEFAULT_INEQ, box: IQ.DEFAULT_BOX, sol: null, bounds: null, err: null, gen: 0, slices: new Map(), prof: new Map(), vol: new Map(), cur: null,
+  //   tilts・pts（v0.57.0）：斜めの平面の立体と粗い箱（法線ごと）・今の断面積（Worker で求めたもの。t ごと）
+  const iq = { src: DEFAULT_INEQ, box: IQ.DEFAULT_BOX, sol: null, bounds: null, err: null, gen: 0, slices: new Map(), prof: new Map(), vol: new Map(), cur: null, tilts: new Map(), pts: new Map(),
     params: {}, pspec: {}, names: [], light: false, heavy: 0 };
   let view = { ...DEFAULT_VIEW };
   let showAxes = true;
-  let pl = { c: 2, t: 0 };   // 平面：座標 c（0 x・1 y・2 z）= t
+  let pl = { c: 2, t: 0, tilt: null };   // 平面：座標 c（0 x・1 y・2 z）= t。tilt（v0.57.0）：斜めの平面の法線（そのとき t は距離、c は直前の軸）
+  let lastTilt = [...DEFAULT_TILT];
   let size = { w: 0, h: 0, dpr: 1 }, psize = { w: 0, h: 0, dpr: 1 };
   let frame = 0;
   let last = null;   // 最後に描いた結果（テスト用）
@@ -171,62 +199,124 @@ export function createSolidView(root, deps = {}) {
     iq.params = params; iq.pspec = pspec; iq.names = pn.names; iq.light = light;
     iq.bounds = IQ.solidBounds(sol, { box, coarse: light });
     if (!light) iq.heavy++;
-    iq.slices.clear(); iq.prof.clear(); iq.vol.clear(); iq.cur = null;
+    iq.slices.clear(); iq.prof.clear(); iq.vol.clear(); iq.cur = null; iq.tilts.clear(); iq.pts.clear();
     if (namesChanged) buildParams();
     return true;
   }
+  // 今の平面の座標（v0.57.0）：軸の向きなら元の立体・箱（c は軸）。斜めなら tiltSolid と、その座標の粗い箱（c = 2、key 'n1,1,1' など）
+  function tiltOf(n) {
+    const k = n.join(',');
+    if (!iq.tilts.has(k)) {
+      const sol = IQ.tiltSolid(iq.sol, n, iq.box);
+      iq.tilts.set(k, { sol, bounds: sol ? IQ.solidBounds(sol, { box: sol.tilt.box, coarse: true }) : { bb: null } });
+    }
+    return iq.tilts.get(k);
+  }
+  const G = () => {
+    if (pl.tilt && iq.sol) {
+      const T = tiltOf(pl.tilt);
+      return { key: 'n' + pl.tilt.join(','), sol: T.sol, c: 2, bb: T.bounds.bb, box: T.sol.tilt.box, E: T.sol.tilt.E, n: pl.tilt, names: ['u', 'v'] };
+    }
+    return { key: 'xyz'[pl.c], sol: iq.sol, c: pl.c, bb: bbNow(), box: iq.box, E: null, n: null, names: axisNames(pl.c) };
+  };
   // 平面の2つの座標の範囲（囲む箱を少し広げて）
-  const box2 = (c) => { const bb = bbNow() || BOX0; return PLANE_AXES[c].map(i => { const [a, b] = bb[i], m = Math.max(0.05, (b - a) * 0.06); return [a - m, b + m]; }); };
+  const box2 = (g) => { const bb = g.bb || BOX0; return PLANE_AXES[g.c].map(i => { const [a, b] = bb[i], m = Math.max(0.05, (b - a) * 0.06); return [a - m, b + m]; }); };
   // 今の t の断面（面積の値・範囲と境界の線）。t と立体が変わったときだけ計算し直す
-  //   文字の定数を動かしている間（light）は輪郭だけ（断面積は離したときに）
-  function current(c, t) {
-    const key = `${iq.gen}:${c}:${t}`;
-    if (iq.cur && iq.cur.key === key) return iq.cur;
-    const [uR, vR] = box2(c);
-    iq.cur = { key, t, sect: iq.light ? null : IQ.sectionArea(iq.sol, c, t, { box: iq.box }), loops: IQ.contours(iq.sol, c, t, uR, vR, 96).loops };
+  //   文字の定数を動かしている間（light）は輪郭だけ（断面積は離したときに）。斜めの平面の断面積は Worker（pointSect。届くまで null）
+  function current(g, t) {
+    const key = `${iq.gen}:${g.key}:${t}`;
+    if (iq.cur && iq.cur.key === key) { if (!iq.cur.sect && !iq.light && g.n) iq.cur.sect = iq.pts.get(key) || null; return iq.cur; }
+    const [uR, vR] = box2(g);
+    iq.cur = { key, t, sect: iq.light ? null : g.n ? pointSect(g, t, key) : IQ.sectionArea(g.sol, g.c, t, { box: g.box }), loops: IQ.contours(g.sol, g.c, t, uR, vR, 96).loops };
     return iq.cur;
   }
-  function slices(c) {
-    if (iq.slices.has(c)) return iq.slices.get(c);
-    const bb = bbNow(), [uR, vR] = box2(c), out = [];
-    for (let k = 0; k < IQ_SLICES; k++) { const t = bb[c][0] + (bb[c][1] - bb[c][0]) * (k + 0.5) / IQ_SLICES; out.push({ t, loops: IQ.contours(iq.sol, c, t, uR, vR, 72).loops }); }
-    iq.slices.set(c, out);
+  function slices(g) {
+    if (iq.slices.has(g.key)) return iq.slices.get(g.key);
+    const bb = g.bb, [uR, vR] = box2(g), out = [], c = g.c;
+    for (let k = 0; k < IQ_SLICES; k++) { const t = bb[c][0] + (bb[c][1] - bb[c][0]) * (k + 0.5) / IQ_SLICES; out.push({ t, loops: IQ.contours(g.sol, c, t, uR, vR, 72).loops }); }
+    iq.slices.set(g.key, out);
     return out;
+  }
+  // 斜めの平面の今の断面積（v0.57.0）：別の Worker で 1 点ずつ。t が POINT_WAIT ミリ秒変わらなかったら頼む。
+  //   前の点を計算中なら、その Worker をやめて新しく作る（最後の t を早く出すため）。Worker が無ければ画面の流れで計算する
+  let pworker = null, pBusy = null, pNext = null, pTimer = null;
+  function pointSect(g, t, key) {
+    if (iq.pts.has(key)) return iq.pts.get(key);
+    if (!WorkerCtor) { const r = IQ.sectionArea(g.sol, g.c, t, { box: g.box }); iq.pts.set(key, r); return r; }
+    pNext = { key, msg: { id: key, kind: 'point', src: iq.src, params: iq.params, box: iq.box, c: 2, t, tilt: g.n } };
+    if (pTimer) { clearTimeout(pTimer); timers.delete(pTimer); }
+    pTimer = setTimeout(() => { timers.delete(pTimer); pTimer = null; pumpPoint(); }, POINT_WAIT); timers.add(pTimer);
+    return null;
+  }
+  function pumpPoint() {
+    if (destroyed || !pNext) return;
+    const job = pNext; pNext = null;
+    if (pBusy === job.key) return;
+    if (pBusy && pworker) { pworker.terminate(); pworker = null; }
+    try {
+      if (!pworker) pworker = new WorkerCtor(new URL('./ineq-worker.js', import.meta.url), { type: 'module' });
+      pworker.onmessage = (e) => {
+        const m = e.data; pBusy = null;
+        if (destroyed) return;
+        if (m.kind === 'point') iq.pts.set(m.id, { value: m.value, est: m.est, lo: m.lo, hi: m.hi, status: m.status, reason: m.reason, touches: m.touches });
+        if (pNext) pumpPoint();
+        request();
+      };
+      pBusy = job.key;
+      pworker.postMessage(job.msg);
+    } catch (err) {   // Worker を作れない：画面の流れで
+      pworker = null; pBusy = null;
+      const T = tiltOf(job.msg.tilt); iq.pts.set(job.key, IQ.sectionArea(T.sol, 2, job.msg.t, { box: T.sol.tilt.box })); request();
+    }
   }
   // S(t) のグラフの点と体積は、Worker（画面とは別の流れ）で計算する（体積は数秒かかることがある）。
   //   立体・軸ごとにとっておく。新しい計算を始めるときは、前の計算を Worker ごとやめる。Worker が使えないときは、画面の流れで少しずつ計算する
   let worker = null, workerJob = null;
-  function jobs(c) {
-    if (iq.prof.has(c)) return;
-    const gen = iq.gen, jobId = `${gen}:${c}`;
-    const { kmin, kmax } = coordRange(bbNow(), c), a = kmin / 100, b = kmax / 100;
+  // 体積（v0.57.0）：軸の向きは、その軸で計算したもの。斜めの平面は、どれかの軸で計算済みならそれ（今の軸を先に）、無ければ今の軸 pl.c で
+  const volFor = (g) => {
+    if (!g.n) return { v: iq.vol.get(g.c), axis: g.c };
+    for (const a of [pl.c, 0, 1, 2]) { const v = iq.vol.get(a); if (v) return { v, axis: a }; }
+    return { v: iq.vol.get(pl.c), axis: pl.c };
+  };
+  // 途中でやめた仕事は、グラフの点と体積の「計算中」を消す（次にその軸・法線を見たときに計算し直す。v0.56.0 までは、軸を切り替えて
+  //   計算をやめたあと元の軸に戻ると、「計算しています…」のまま止まっていた）
+  const dropJob = (j) => { if (!j) return; iq.prof.delete(j.key); if (j.volC !== null && iq.vol.get(j.volC) === null) iq.vol.delete(j.volC); };
+  function jobs(g) {
+    if (iq.prof.has(g.key)) return;
+    // 前の計算をやめる（やめた仕事の「計算中」を消してから、体積を頼むかを決める）
+    if (WorkerCtor && worker && workerJob) { worker.terminate(); worker = null; dropJob(workerJob); workerJob = null; }
+    const gen = iq.gen, jobId = `${gen}:${g.key}`, c = g.c;
+    const { kmin, kmax } = coordRange(g.bb, c), a = kmin / 100, b = kmax / 100;
     const P = { samples: Array.from({ length: IQ_SAMPLES }, (_, k) => ({ t: a + (b - a) * k / (IQ_SAMPLES - 1), value: null, lo: 0, hi: 0, done: false })), range: [a, b] };
-    iq.prof.set(c, P); iq.vol.set(c, null);
+    const vf = volFor(g), volC = vf.v ? null : (iq.vol.has(vf.axis) ? null : vf.axis);   // 計算済み・計算中（ほかの仕事）なら頼まない
+    iq.prof.set(g.key, P); if (volC !== null) iq.vol.set(volC, null);
+    const job = { id: jobId, key: g.key, volC };
     const onResult = (m) => {
       if (destroyed || m.id !== jobId || gen !== iq.gen) return;
       if (m.kind === 'sample') Object.assign(P.samples[m.k], { value: m.value, lo: m.lo, hi: m.hi, done: true });
-      else if (m.kind === 'volume') { iq.vol.set(c, { value: m.value, lo: m.lo, hi: m.hi, status: m.status, reason: m.reason || null, touches: m.touches }); workerJob = null; }
+      else if (m.kind === 'volume') { iq.vol.set(volC, { value: m.value, lo: m.lo, hi: m.hi, status: m.status, reason: m.reason || null, touches: m.touches }); if (!g.n && workerJob === job) workerJob = null; }
+      else if (m.kind === 'done' || m.kind === 'error') { if (workerJob === job) workerJob = null; }
       request();
     };
     if (WorkerCtor) {
       try {
-        if (worker && workerJob) { worker.terminate(); worker = null; }   // 前の計算をやめる
         if (!worker) worker = new WorkerCtor(new URL('./ineq-worker.js', import.meta.url), { type: 'module' });
         // 受け取りは頼むたびに今の仕事へ付け替える（v0.49.0 では作ったときだけ付けていたので、Worker を使い回すと結果を捨てていた）
         worker.onmessage = (e) => onResult(e.data);
-        workerJob = jobId;
-        worker.postMessage({ id: jobId, src: iq.src, params: iq.params, box: iq.box, c, ts: P.samples.map(q => q.t) });
+        workerJob = job;
+        worker.postMessage({ id: jobId, src: iq.src, params: iq.params, box: iq.box, c: g.n ? pl.c : c, ts: P.samples.map(q => q.t), tilt: g.n, volC });
         return;
       } catch (e) { worker = null; }
     }
-    // Worker が無いとき：画面の流れで 2 点ずつ、最後に体積
+    // Worker が無いとき：画面の流れで 2 点ずつ、最後に体積（斜めの平面の体積は軸 volC の向きで）
     let k = 0;
     const step = () => {
       timers.delete(id);
       if (destroyed || gen !== iq.gen) return;
-      for (let j = 0; j < 2 && k < P.samples.length; j++, k++) { const r = IQ.sectionArea(iq.sol, c, P.samples[k].t, { box: iq.box }); onResult({ id: jobId, kind: 'sample', k, value: r.value, lo: r.lo, hi: r.hi }); }
+      for (let j = 0; j < 2 && k < P.samples.length; j++, k++) { const r = IQ.sectionArea(g.sol, c, P.samples[k].t, { box: g.box }); onResult({ id: jobId, kind: 'sample', k, value: r.value, lo: r.lo, hi: r.hi }); }
       if (k < P.samples.length) { id = setTimeout(step, 0); timers.add(id); return; }
-      const v = IQ.volume(iq.sol, c, { box: iq.box, maxMs: 30000 });
+      if (volC === null) { onResult({ id: jobId, kind: 'done' }); return; }
+      const v = IQ.volume(iq.sol, volC, { box: iq.box, maxMs: 30000 });
       onResult({ id: jobId, kind: 'volume', value: v.value, lo: v.lo, hi: v.hi, status: v.status, reason: v.reason, touches: v.touches });
     };
     let id = setTimeout(step, 0); timers.add(id);
@@ -236,9 +326,9 @@ export function createSolidView(root, deps = {}) {
   const draw = () => {
     frame = 0;
     if (destroyed) return;
-    const theme = R.themeFrom(root), { c, t } = pl, bb = bbNow();
-    const eq = equationOf(c, t);
-    if (!bb) {   // 立体が空
+    const theme = R.themeFrom(root), { t } = pl, g = G(), c = g.c, bb = bbNow();
+    const eq = g.n ? tiltEquation(g.n, t) : equationOf(c, t);
+    if (!bb || !g.bb) {   // 立体が空
       for (const [k, cx] of [[cv, ctx], [svCv, svCtx], [sgCv, sgCtx]]) clear(k, cx);
       sumEl.textContent = '立体がありません（条件をみたす点が見つかりません）';
       $('.solid-ptext').innerHTML = ''; $('.solid-ptext2').innerHTML = '';
@@ -247,94 +337,116 @@ export function createSolidView(root, deps = {}) {
       last = { empty: true };
       return;
     }
-    const cur = current(c, t), sl = slices(c);
-    if (iq.light) { drawLight(c, t, cur, sl, bb, eq); return; }
-    jobs(c);
+    const cur = current(g, t), sl = slices(g);
+    if (iq.light) { drawLight(g, t, cur, sl, bb, eq); return; }
+    jobs(g);
     const vb = CAM.viewBasis(view.yaw, view.pitch);
     const scale = (Math.min(size.w, size.h) / 2) * 0.78 / radius * view.zoom;
-    R.drawIneqScene(ctx, { c, bb, slices: sl, cur: { t, loops: cur.loops }, tRange: bb[c], axes: showAxes }, { u: vb.u, v: vb.v, c: center, scale, width: size.w, height: size.h, dpr: size.dpr }, theme);
-    const [uR, vR] = box2(c), [un, vn] = axisNames(c);
-    const s = cur.sect, empty = s.status !== 'range-only' && s.value === 0 && s.hi === 0;
-    PN.drawIneqSection(svCtx, cur.loops, { width: psize.w, height: psize.h, dpr: psize.dpr, box: [uR, vR], names: [un, vn], full: !empty }, theme);
-    const prof = iq.prof.get(c);
+    R.drawIneqScene(ctx, { c, bb, E: g.E, slices: sl, cur: { t, loops: cur.loops }, tRange: g.bb[c], axes: showAxes }, { u: vb.u, v: vb.v, c: center, scale, width: size.w, height: size.h, dpr: size.dpr }, theme);
+    const [uR, vR] = box2(g), [un, vn] = g.names;
+    // s：今の断面積。斜めの平面で Worker から届く前は null（計算中）
+    const s = cur.sect, pending = !s, empty = !pending && s.status !== 'range-only' && s.value === 0 && s.hi === 0;
+    PN.drawIneqSection(svCtx, cur.loops, { width: psize.w, height: psize.h, dpr: psize.dpr, box: [uR, vR], names: [un, vn], full: pending ? cur.loops.length > 0 : !empty }, theme);
+    const prof = iq.prof.get(g.key);
     const samples = prof ? prof.samples.filter(q => q.done) : [];
     PN.drawIneqProfile(sgCtx, samples, t, { width: psize.w, height: psize.h, dpr: psize.dpr, range: prof.range, name: 't', current: s }, theme);
     // 文
     const tTxt = fmtNum(t).text;
-    const sTxt = empty ? '断面なし' : s.status === 'range-only' ? `断面積 S は ${fmt6(s.lo)}〜${fmt6(s.hi)} の中（細い部分があるかもしれません）` : `断面積 S ≈ ${fmt6(s.value)}（数値）`;
+    const sTxt = pending ? '断面積：計算しています…' : empty ? '断面なし' : s.status === 'range-only' ? `断面積 S は ${fmt6(s.lo)}〜${fmt6(s.hi)} の中（細い部分があるかもしれません）` : `断面積 S ≈ ${fmt6(s.value)}（数値）`;
     sumEl.textContent = iq.names.length ? `平面：${eq}　${paramText()}　${sTxt}` : `平面：${eq}　${sTxt}`;
     cv.setAttribute('aria-label', `不等式で表す立体と平面。${sumEl.textContent}`);
     $('.solid-ptext').innerHTML = [
-      `<p class="solid-sfx iq-head">平面 ${'xyz'[c]} = t の断面積 S(t)（数値）</p>`,
-      empty ? `<p>S(${tTxt}) = 0（断面なし）</p>`
+      g.n ? `<p class="solid-sfx iq-head">斜めの平面 ${esc(tiltLhs(g.n))} = 一定 の断面積 S(t)（t は原点からの距離。数値）</p>` : `<p class="solid-sfx iq-head">平面 ${'xyz'[c]} = t の断面積 S(t)（数値）</p>`,
+      pending ? `<p class="iq-pending">S(${tTxt})：計算しています…</p>`
+        : empty ? `<p>S(${tTxt}) = 0（断面なし）</p>`
         : s.status === 'range-only' ? `<p>S(${tTxt}) は ${fmt6(s.lo)}〜${fmt6(s.hi)} の中。細い部分があるかもしれないので、数値の値は出しません</p>`
         : `<p>S(${tTxt}) ≈ ${fmt6(s.value)}（誤差の見積もり ${estText(s.est)} 程度）</p>`,
     ].join('');
-    const v = iq.vol.get(c), doneN = samples.length;
+    const vf = volFor(g), v = vf.v, doneN = samples.length;
+    // 斜めの平面：体積は軸の向きで計算した値（回転で変わらない）
+    const vNote = g.n ? `（${'xyz'[vf.axis]} = 一定 の断面で計算。切断面を傾けても体積は変わりません）` : '';
     // 式で求めた値：入力欄の式・範囲と、描いている立体が、どちらも典型例と完全に同じときだけ
     const pre = PR.presetFor(iq.src, iq.box), exact = pre && $('.iq-src').value === pre.src && Number($('.iq-box').value) === pre.box ? pre : null;
     $('.solid-ptext2').innerHTML = [
       // スマホでは断面図の下の S(t) の行を出さない（下の要約と同じ内容）ので、誤差の見積もりはここに出す（PC では出さない）
-      empty || s.status === 'range-only' ? '' : `<p class="iq-est2">S(${tTxt}) の誤差の見積もり ${estText(s.est)} 程度</p>`,
-      `<p>必ず含む範囲：${fmt6(s.lo)} ≤ S(${tTxt}) ≤ ${fmt6(s.hi)}（区間演算）</p>`,
+      pending || empty || s.status === 'range-only' ? '' : `<p class="iq-est2">S(${tTxt}) の誤差の見積もり ${estText(s.est)} 程度</p>`,
+      pending ? '' : `<p>必ず含む範囲：${fmt6(s.lo)} ≤ S(${tTxt}) ≤ ${fmt6(s.hi)}（区間演算）</p>`,
       exact ? `<p class="iq-exact">体積 = ${esc(exact.volume.text)} ≈ ${fmt6(exact.volume.value)}（式で求めた値。典型例「${esc(exact.name)}」）</p>` : '',
       v === undefined || v === null ? `<p class="iq-pending">体積${exact ? 'の数値の確かめ' : ''}：計算しています…（S(t) のグラフ ${doneN}/${IQ_SAMPLES} 点）</p>`
-        : v.status === 'range-only' && v.reason === 'budget' ? `<p class="iq-budget">体積：計算が長くなったので、数値の値は打ち切りました（とても細い断面が多い立体など）。∫ S(t) dt は ${fmt6(v.lo)}〜${fmt6(v.hi)} の中（範囲。粗い）</p>`
-        : v.status === 'range-only' ? `<p>体積 ∫ S(t) dt は ${fmt6(v.lo)}〜${fmt6(v.hi)} の中（範囲。粗い）</p>`
-        : exact ? `<p>数値の確かめ：∫ S(t) dt ≈ ${fmt6(v.value)}（数値）・範囲（粗い）${fmt6(v.lo)}〜${fmt6(v.hi)}</p>`
-        : `<p>体積 ∫ S(t) dt ≈ ${fmt6(v.value)}（数値）・範囲（粗い）${fmt6(v.lo)}〜${fmt6(v.hi)}</p>`,
+        : v.status === 'range-only' && v.reason === 'budget' ? `<p class="iq-budget">体積：計算が長くなったので、数値の値は打ち切りました（とても細い断面が多い立体など）。∫ S(t) dt は ${fmt6(v.lo)}〜${fmt6(v.hi)} の中（範囲。粗い）${vNote}</p>`
+        : v.status === 'range-only' ? `<p>体積 ∫ S(t) dt は ${fmt6(v.lo)}〜${fmt6(v.hi)} の中（範囲。粗い）${vNote}</p>`
+        : exact ? `<p>数値の確かめ：∫ S(t) dt ≈ ${fmt6(v.value)}（数値）・範囲（粗い）${fmt6(v.lo)}〜${fmt6(v.hi)}${vNote}</p>`
+        : `<p>体積 ∫ S(t) dt ≈ ${fmt6(v.value)}（数値）・範囲（粗い）${fmt6(v.lo)}〜${fmt6(v.hi)}${vNote}</p>`,
       `<p class="muted">数値の値は誤差の見積もりつき（上限の保証ではない）。「必ず含む範囲」は区間演算による。</p>`,
     ].join('');
-    const touches = s.touches || iq.bounds.touches || (v && v.touches);
+    const touches = (s && s.touches) || iq.bounds.touches || (v && v.touches);
     const w = $('.iq-warn'); w.hidden = !touches;
     if (touches) w.textContent = `立体が計算の範囲（|x|, |y|, |z| ≤ ${iq.box}）の端に触れています。端で切り取られているかもしれません。範囲を広げてください。`;
     svCv.setAttribute('aria-label', `断面図（${un}, ${vn}）。${sTxt}`);
     sgCv.setAttribute('aria-label', `断面積 S(t) のグラフ（数値、${doneN}/${IQ_SAMPLES} 点）。今の t = ${tTxt}`);
-    last = { axis: 'xyz'[c], t, light: false, params: { ...iq.params }, status: s.status, value: s.value, lo: s.lo, hi: s.hi, touches: !!touches, samples: doneN, axes: showAxes, volume: v ? { value: v.value, lo: v.lo, hi: v.hi, status: v.status, reason: v.reason || null } : null, exact: exact ? exact.id : null };
+    last = { axis: g.n ? 'n' : 'xyz'[c], tilt: g.n ? [...g.n] : null, t, light: false, params: { ...iq.params }, status: pending ? 'pending' : s.status, value: pending ? null : s.value, lo: pending ? null : s.lo, hi: pending ? null : s.hi, touches: !!touches, samples: doneN, axes: showAxes, volume: v ? { value: v.value, lo: v.lo, hi: v.hi, status: v.status, reason: v.reason || null, axis: 'xyz'[vf.axis] } : null, exact: exact ? exact.id : null };
   };
   // 文字の定数を動かしている間の絵と文：3D・断面図は描き、S(t) のグラフは軸だけ、数値は出さない
-  function drawLight(c, t, cur, sl, bb, eq) {
-    const theme = R.themeFrom(root), vb = CAM.viewBasis(view.yaw, view.pitch);
+  function drawLight(g, t, cur, sl, bb, eq) {
+    const theme = R.themeFrom(root), vb = CAM.viewBasis(view.yaw, view.pitch), c = g.c;
     const scale = (Math.min(size.w, size.h) / 2) * 0.78 / radius * view.zoom;
-    R.drawIneqScene(ctx, { c, bb, slices: sl, cur: { t, loops: cur.loops }, tRange: bb[c], axes: showAxes }, { u: vb.u, v: vb.v, c: center, scale, width: size.w, height: size.h, dpr: size.dpr }, theme);
-    const [uR, vR] = box2(c), [un, vn] = axisNames(c), { kmin, kmax } = coordRange(bb, c);
+    R.drawIneqScene(ctx, { c, bb, E: g.E, slices: sl, cur: { t, loops: cur.loops }, tRange: g.bb[c], axes: showAxes }, { u: vb.u, v: vb.v, c: center, scale, width: size.w, height: size.h, dpr: size.dpr }, theme);
+    const [uR, vR] = box2(g), [un, vn] = g.names, { kmin, kmax } = coordRange(g.bb, c);
     PN.drawIneqSection(svCtx, cur.loops, { width: psize.w, height: psize.h, dpr: psize.dpr, box: [uR, vR], names: [un, vn], full: cur.loops.length > 0 }, theme);
     PN.drawIneqProfile(sgCtx, [], t, { width: psize.w, height: psize.h, dpr: psize.dpr, range: [kmin / 100, kmax / 100], name: 't', current: null }, theme);
     const msg = '文字の定数を動かしています。離すと断面積と体積を計算します';
     sumEl.textContent = `平面：${eq}　${paramText()}　${msg}`;
     cv.setAttribute('aria-label', `不等式で表す立体と平面。${sumEl.textContent}`);
-    $('.solid-ptext').innerHTML = `<p class="solid-sfx iq-head">平面 ${'xyz'[c]} = t の断面積 S(t)（数値）</p><p class="iq-light">${esc(msg)}</p>`;
+    $('.solid-ptext').innerHTML = `<p class="solid-sfx iq-head">${g.n ? `斜めの平面 ${esc(tiltLhs(g.n))} = 一定 の断面積 S(t)（t は原点からの距離。数値）` : `平面 ${'xyz'[c]} = t の断面積 S(t)（数値）`}</p><p class="iq-light">${esc(msg)}</p>`;
     $('.solid-ptext2').innerHTML = `<p class="iq-pending">体積：${esc(msg)}</p>`;
     const w = $('.iq-warn'); w.hidden = !iq.bounds.touches;
     if (iq.bounds.touches) w.textContent = `立体が計算の範囲（|x|, |y|, |z| ≤ ${iq.box}）の端に触れています。端で切り取られているかもしれません。範囲を広げてください。`;
     svCv.setAttribute('aria-label', `断面図（${un}, ${vn}）。${msg}`);
     sgCv.setAttribute('aria-label', `断面積 S(t) のグラフ。${msg}`);
-    last = { axis: 'xyz'[c], t, light: true, params: { ...iq.params }, touches: !!iq.bounds.touches, axes: showAxes, volume: null, exact: null };
+    last = { axis: g.n ? 'n' : 'xyz'[c], tilt: g.n ? [...g.n] : null, t, light: true, params: { ...iq.params }, touches: !!iq.bounds.touches, axes: showAxes, volume: null, exact: null };
   }
   const paramText = () => iq.names.map(n => `${n} = ${fmtNum(iq.params[n]).text}`).join('、');
   const request = () => { if (!destroyed && !frame) frame = raf(draw); };
 
   // 操作部品の表示を今の状態に合わせる
   const syncCtl = () => {
-    const { c, t } = pl, name = 'xyz'[c], { kmin, kmax } = coordRange(bbNow(), c);
+    const { t } = pl, g = G(), name = g.n ? 't' : 'xyz'[g.c], { kmin, kmax } = coordRange(g.bb, g.c);
     row.querySelector('label').textContent = name;
     row.querySelector('.sv-step[data-s="-1"]').setAttribute('aria-label', `${name}を減らす`);
     row.querySelector('.sv-step[data-s="1"]').setAttribute('aria-label', `${name}を増やす`);
-    num.setAttribute('aria-label', `${name} 座標`);
+    num.setAttribute('aria-label', g.n ? '原点から平面までの距離 t' : `${name} 座標`);
     range.min = String(kmin); range.max = String(kmax);
     range.value = String(Math.max(kmin, Math.min(kmax, Math.round(t * 100))));
     num.min = String(kmin / 100); num.max = String(kmax / 100);
     if (document.activeElement !== num) num.value = String(Number(t.toFixed(4)) + 0);
-    for (const b of root.querySelectorAll('.solid-coord button')) { const on = b.dataset.ax === name; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
+    for (const b of root.querySelectorAll('.solid-coord button')) { const on = g.n ? b.dataset.ax === 'n' : b.dataset.ax === name; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
+    // 斜めの平面の法線の行（v0.57.0）
+    const tw = $('.solid-tilt'); tw.hidden = !pl.tilt;
+    for (const inp of root.querySelectorAll('.iq-tn')) if (document.activeElement !== inp) inp.value = String((pl.tilt || lastTilt)[Number(inp.dataset.i)]);
     const ab = $('[data-v="axes"]'); ab.classList.toggle('on', showAxes); ab.setAttribute('aria-pressed', String(showAxes));
   };
   const update = () => { syncCtl(); request(); };
 
   // 平面の操作
-  const setK = (k) => { pl.t = coordFromK(bbNow(), pl.c, k); update(); };
-  const setTyped = (v) => { if (Number.isFinite(v)) pl.t = coordTyped(bbNow(), pl.c, v); update(); };
-  // 軸の切り替え：新しい軸の箱の真ん中から
-  const setAxis = (name) => { const c = 'xyz'.indexOf(name); if (c < 0 || c === pl.c) return; pl = { c, t: midCoord(bbNow(), c) }; update(); };
+  const setK = (k) => { const g = G(); pl.t = coordFromK(g.bb, g.c, k); update(); };
+  const setTyped = (v) => { const g = G(); if (Number.isFinite(v)) pl.t = coordTyped(g.bb, g.c, v); update(); };
+  // 今の平面の座標の箱の真ん中へ（軸・法線を変えたとき）
+  const toMid = () => { const g = G(); pl.t = midCoord(g.bb, g.c); };
+  // 軸の切り替え：新しい軸の箱の真ん中から。「斜め」（v0.57.0）：前に使った法線（初めは (1, 1, 1)）で、箱の真ん中から
+  const setAxis = (name) => {
+    if (name === 'n') { if (pl.tilt) return; pl = { c: pl.c, t: 0, tilt: [...lastTilt] }; toMid(); update(); return; }
+    const c = 'xyz'.indexOf(name); if (c < 0 || (c === pl.c && !pl.tilt)) return;
+    pl = { c, t: midCoord(bbNow(), c), tilt: null }; update();
+  };
+  // 法線の入力（v0.57.0）：3 つとも −9〜9 の整数で、全部 0 でないとき。読めなければ理由を出し、前の法線のまま
+  const setTilt = () => {
+    const n = [...root.querySelectorAll('.iq-tn')].map(inp => (inp.value.trim() === '' ? NaN : Number(inp.value)));
+    const v = IQ.tiltNormal(n), er = $('.iq-terr');
+    er.hidden = !!v; er.textContent = v ? '' : `法線は −${IQ.TILT_MAX}〜${IQ.TILT_MAX} の整数 3 つにしてください（全部 0 は使えません）`;
+    if (!v || (pl.tilt && v.join() === pl.tilt.join())) { if (v) syncCtl(); return; }
+    lastTilt = v; pl = { ...pl, tilt: v }; toMid(); update();
+  };
+  for (const inp of root.querySelectorAll('.iq-tn')) { listen(inp, 'change', setTilt); listen(inp, 'keydown', (e) => { if (e.key === 'Enter') setTilt(); }); }
   listen(range, 'input', () => setK(Number(range.value)));
   listen(num, 'change', () => setTyped(Number(num.value)));
   listen(num, 'blur', syncCtl);   // 打ち込み中は書き換えないので、離れたときに今の値（端に収めた値など）へ合わせる
@@ -400,7 +512,7 @@ export function createSolidView(root, deps = {}) {
     iq.params = { ...iq.params, [n]: v };
     if (!loadIneq(iq.src, iq.box, { light })) { showErr(); return; }
     if (!light) measure();
-    pl = { ...pl, t: coordTyped(bbNow(), pl.c, pl.t) };
+    { const g = G(); pl = { ...pl, t: coordTyped(g.bb, g.c, pl.t) }; }
     syncParams(); update();
   }
   // 離したとき：詰めた箱・断面積・グラフ・体積（Worker）を計算し直す
@@ -408,7 +520,7 @@ export function createSolidView(root, deps = {}) {
     if (!iq.names.length) return;
     if (!loadIneq(iq.src, iq.box)) { showErr(); return; }
     measure();
-    pl = { ...pl, t: coordTyped(bbNow(), pl.c, pl.t) };
+    { const g = G(); pl = { ...pl, t: coordTyped(g.bb, g.c, pl.t) }; }
     syncParams(); update();
   }
   // 打ち込んだ値：スライダーの範囲の外なら範囲を広げる（0.01 刻みには丸めない）。すぐに重い計算
@@ -427,7 +539,8 @@ export function createSolidView(root, deps = {}) {
     const okLoad = loadIneq(src, box);
     const er = $('.iq-err'); er.hidden = okLoad; er.textContent = okLoad ? '' : iq.err;
     $('.iq-box').value = String(iq.box);
-    if (okLoad) { measure(); const c = axis ? 'xyz'.indexOf(axis) : pl.c; pl = { c, t: midCoord(bbNow(), c) }; view = { ...view, zoom: 1 }; }
+    // 典型例を選んだとき（axis）は軸の向きに。「描く」では今の向き（斜めなら法線）のまま（v0.57.0）
+    if (okLoad) { measure(); const c = axis ? 'xyz'.indexOf(axis) : pl.c; pl = { c, t: 0, tilt: axis ? null : pl.tilt }; toMid(); view = { ...view, zoom: 1 }; }
     syncPreset();
     update();
   };
@@ -443,8 +556,8 @@ export function createSolidView(root, deps = {}) {
   listen($('.iq-src'), 'keydown', (e) => { if (e.key === 'Enter') applyIneq(); });
   listen($('.iq-box'), 'change', () => applyIneq());
   listen($('.solid-coord'), 'click', (e) => { const b = e.target.closest('button[data-ax]'); if (b) setAxis(b.dataset.ax); });
-  // 平面を戻す：z = 一定で、箱の高さの真ん中
-  listen($('.solid-pbtn'), 'click', (e) => { if (e.target.closest('button[data-p="reset"]')) { pl = { c: 2, t: midCoord(bbNow(), 2) }; update(); } });
+  // 平面を戻す：z = 一定で、箱の高さの真ん中（斜めの平面もやめる）
+  listen($('.solid-pbtn'), 'click', (e) => { if (e.target.closest('button[data-p="reset"]')) { pl = { c: 2, t: midCoord(bbNow(), 2), tilt: null }; update(); } });
 
   // 視点の操作
   const setView = (yaw, pitch, zoom = view.zoom) => {
@@ -456,7 +569,7 @@ export function createSolidView(root, deps = {}) {
     if (b.dataset.v === 'reset') setView(DEFAULT_VIEW.yaw, DEFAULT_VIEW.pitch, 1);
     else if (b.dataset.v === 'fit') setView(view.yaw, view.pitch, 1);
     else if (b.dataset.v === 'axes') { showAxes = !showAxes; update(); }
-    else { const n = [0, 0, 0]; n[pl.c] = 1; const f = CAM.faceOnView(n); setView(f.yaw, f.pitch); }
+    else { const g = G(); let n = [0, 0, 0]; if (g.E) n = [...g.E[2]]; else n[pl.c] = 1; const f = CAM.faceOnView(n); setView(f.yaw, f.pitch); }
   });
   const pointers = new Map();
   let pinch = null, lastTap = null, moved = 0;
@@ -519,7 +632,7 @@ export function createSolidView(root, deps = {}) {
   syncPreset();
   measure();
   const c0 = first ? 'xyz'.indexOf(first.axis) : 2;
-  pl = { c: c0, t: midCoord(bbNow(), c0) };
+  pl = { c: c0, t: midCoord(bbNow(), c0), tilt: null };
   if (deps.preset && !deps.initial && !first) { const n = $('.iq-note'); n.hidden = false; n.textContent = `典型例「${deps.preset}」は見つかりません。初めの立体（くさび）で開きました。`; }
   let ro = null;
   if (RO) { ro = new RO(resize); ro.observe(wrap); ro.observe($('.solid-pwrap')); }
@@ -536,6 +649,7 @@ export function createSolidView(root, deps = {}) {
       if (frame) { caf(frame); frame = 0; }
       if (ro) { ro.disconnect(); ro = null; }
       if (worker) { worker.terminate(); worker = null; }
+      if (pworker) { pworker.terminate(); pworker = null; }
       for (const t of timers) { if (t && t.stop) t.stop(); else { clearTimeout(t); clearInterval(t); } }
       timers.clear();
       for (const [id, el] of captured) { try { el.releasePointerCapture(id); } catch { /* 既に外れている */ } }
@@ -545,7 +659,7 @@ export function createSolidView(root, deps = {}) {
     },
     get destroyed() { return destroyed; },
     // テスト・確かめ用
-    get state() { return { view: { ...view }, plane: { axis: 'xyz'[pl.c], t: pl.t }, axes: showAxes, ineq: { src: iq.src, box: iq.box }, params: { ...iq.params }, light: iq.light, heavy: iq.heavy, preset: $('.iq-preset').value || null }; },
+    get state() { return { view: { ...view }, plane: { axis: pl.tilt ? 'n' : 'xyz'[pl.c], t: pl.t, tilt: pl.tilt ? [...pl.tilt] : null }, axes: showAxes, ineq: { src: iq.src, box: iq.box }, params: { ...iq.params }, light: iq.light, heavy: iq.heavy, preset: $('.iq-preset').value || null }; },
     get last() { return last; },
     get listeners() { return offs.length + pOffs.length; },
     setParam(n, v, light = false) { if (light) setParam(n, v, true); else { iq.params = { ...iq.params, [n]: v }; commitParams(); } },

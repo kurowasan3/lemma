@@ -67,6 +67,14 @@ const near = (a, b, e = 1e-12) => Math.abs(a - b) <= e;
   ok(PR.presetFor(V.DEFAULT_INEQ, 3).id === 'wedge', '初めの式（くさび）は典型例「円柱を斜めの平面で切った立体」と同じ');
 }
 
+// ---------- 斜めの平面（v0.57.0・P4b-1）：式の表示・既定の法線
+{
+  ok(V.tiltLhs([1, 1, 1]) === 'x + y + z' && V.tiltLhs([1, -2, 0]) === 'x − 2y' && V.tiltLhs([0, 0, -1]) === '−z' && V.tiltLhs([-3, 0, 2]) === '−3x + 2z', `法線から式の左辺（${V.tiltLhs([-3, 0, 2])}）`);
+  ok(V.tiltEquation([1, 1, 1], 0.5) === 'x + y + z ≈ 0.866（t = 0.5）' && V.tiltEquation([0, 3, 4], 0.2) === '3y + 4z = 1（t = 0.2）', `斜めの平面の式：右辺は |n|·t（${V.tiltEquation([1, 1, 1], 0.5)}｜${V.tiltEquation([0, 3, 4], 0.2)}）`);
+  ok(JSON.stringify(V.DEFAULT_TILT) === '[1,1,1]' && Object.isFrozen(V.DEFAULT_TILT), '初めの法線は (1, 1, 1)');
+  ok(V.POINT_WAIT > 0 && V.POINT_WAIT <= 300, `今の断面積を Worker に頼むまで ${V.POINT_WAIT} ms`);
+}
+
 // ---------- 描画（命令を記録する ctx）
 {
   const proj = { u: [1, 0, 0], v: [0, 0, 1], c: [0, 0, 0], scale: 50, width: 300, height: 200, dpr: 1 };
@@ -100,6 +108,19 @@ const near = (a, b, e = 1e-12) => Math.abs(a - b) <= e;
   const g = rec(200, 150);
   PN.drawIneqProfile(g, [{ t: -1, value: 0, lo: 0, hi: 0 }, { t: 0, value: null, lo: 0.5, hi: 1 }, { t: 1, value: 0, lo: 0, hi: 0 }], 0, { width: 200, height: 150, dpr: 1, range: [-1, 1], name: 't', current: { value: null } }, TH);
   ok(g.calls.filter(x => x[0] === 'fillRect').length === 1, 'S(t) のグラフ：値が無い区間（1つ）だけ範囲の帯を塗る');
+}
+
+// ---------- 3次元の図の斜めの平面（v0.57.0）：E があれば (u, v, t) を U·u + V·v + n̂·t へ
+{
+  const proj = { u: [1, 0, 0], v: [0, 0, 1], c: [0, 0, 0], scale: 50, width: 300, height: 200, dpr: 1 };
+  const sol = IQ.parseSolid('x^2+y^2+z^2<=1'), bb = IQ.solidBounds(sol, { box: 3 }).bb;
+  const loop = [[0.3, 0.2], [0.1, -0.4], [0.3, 0.2]];
+  const draw = (data) => { const k = rec(300, 200); R.drawIneqScene(k, data, proj, TH); return k.calls.filter(x => x[0] === 'moveTo' || x[0] === 'lineTo').slice(-3); };
+  const F = IQ.tiltFrame([1, 2, 2]), t = 0.4;
+  const got = draw({ c: 2, bb, E: F.E, slices: [], cur: { t, loops: [loop] }, tRange: [-1, 1], axes: false });
+  const P = R.projector(proj);
+  const want = loop.map(([u, v]) => P([0, 1, 2].map(k => F.U[k] * u + F.V[k] * v + F.N[k] * t)));
+  ok(got.length === 3 && got.every((q, i) => near(q[1], want[i][0], 1e-9) && near(q[2], want[i][1], 1e-9)), '斜めの平面の断面の線は、元の座標の点 U·u + V·v + n̂·t を写した位置');
 }
 
 console.log(`solid_view: ${pass} OK, ${fail} NG`);
