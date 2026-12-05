@@ -23,7 +23,7 @@ section('読み込み（parseSolid）');
   const good = [['x^2+y^2+z^2<=1', 1], ['x^2+y^2<=1, 0<=z<=x', 3], ['0<=x<=1, 0<=y<=1, 0<=z<=1', 6], ['y^2+z^2<=sin(x)^2, 0<=x<=pi', 3], ['sqrt(x^2+y^2)<=1-z, z>=0', 2], ['abs(x)+abs(y)+abs(z)<=1', 1], ['exp(z)<=2+x', 1], ['x^2+y^2 ≤ 1, z ≥ 0, z ≤ 1', 3]];
   for (const [src, n] of good) { const r = RG.parseSolid(src); ok(r.ok && r.conds.length === n, `「${src}」：条件 ${r.ok ? r.conds.length : r.error}`); }
   const bad = [
-    ['', '条件を入れてください'], ['x^2+y^2=1', '「=」は使えません（立体は不等式で表します）'], ['x+a<=1', '使える文字は x・y・z だけです（「a」）'],
+    ['', '条件を入れてください'], ['x^2+y^2=1', '「=」は使えません（立体は不等式で表します）'], ['x+a<=1', '文字の定数「a」の値がありません'], ['x+t<=1', '「t」は使えません（t は断面の位置に使います。ほかの文字にしてください）'], ['x<=a+b+c+d', '文字の定数は 3 つまでです（「a・b・c・d」）'],
     ['log(x)<=1', '関数「log」はまだ使えません（使えるのは sqrt・abs・sin・cos・exp）'], ['x<=1, y<=1, z<=1, x>=0, y>=0', '条件は 4 つまでです（カンマで区切った数）'],
     ['x^0.5<=1', '累乗の指数は 0〜64 の整数にしてください（平方根は sqrt）'], ['x+y', '「x+y」に不等号がありません'], ['0<=x<=y<=1', '「0<=x<=y<=1」は不等号が多すぎます（a ≤ b ≤ c まで）'], ['x<=', '「x<=」の不等号の両側に式が必要です'],
   ];
@@ -335,6 +335,30 @@ section('P3c-2：線の上の細い欠片・頂点の近く・abs の折れ目�
   //   みなして x = ±1 の折れ目（S は √ の形）で切らず、相対誤差 2.7e-4 で「ok」になった
   { const V = 8 / 3 + 8 * Math.SQRT2 / 3 - 2 * P, r = RG.volume(RG.parseSolid('z>=0, abs(x)+abs(y)<=sqrt(2)*(1-z/2), x^2+y^2>=1'), 0, { box: 3 }), e = Math.abs(r.value - V) / V;
     ok(r.status === 'ok' && e < 1e-9, `間の空の部分（III-INT-343 を x 軸で）：相対誤差 ${e.toExponential(1)}`); }
+}
+
+// ---------------------------------------------------------------------------------------------
+section('P4a：文字の定数（v0.55.0）');
+{
+  ok(JSON.stringify(RG.paramNames('x^2+y^2<=r^2, 0<=z<=h')) === '{"names":["h","r"],"error":null}', '文字の定数をアルファベット順に（h・r）');
+  ok(RG.paramNames('x^2+y^2+z^2<=1').names.length === 0 && RG.paramNames('x^2<=pi*y').names.length === 0, '文字の無い式・π は定数ではない');
+  ok(RG.PARAM_LETTERS === 'abcdfghijklmnopqrsuvw' && !RG.PARAM_LETTERS.includes('e') && !RG.PARAM_LETTERS.includes('t') && RG.MAX_PARAMS === 3, '使える文字は a〜w（e・t を除く）・3 つまで');
+  ok(RG.paramNames('x<=e*a').names.join() === 'a' && RG.parseSolid('x^2+y^2<=e', {}).ok, 'e はネイピア数として読む（文字の定数ではない）');
+  ok(RG.parseSolid('x^2+y^2<=r^2', { h: 1 }).error === '文字の定数「r」の値がありません' && RG.parseSolid('x^2+y^2<=r^2', { r: NaN }).ok === false, '値の無い文字・数でない値は断る');
+  // 置き換えた式と、数を書き込んだ式で、断面積・体積・立体を囲む箱が同じ（ビットまで）
+  for (const [src, pv, lit] of [['x^2+y^2<=r^2, 0<=z<=h', { r: 0.7, h: 1.3 }, 'x^2+y^2<=0.7^2, 0<=z<=1.3'],
+    ['y^2+z^2<=x*exp(-2*x), a<=x<=a+1', { a: 0.16 }, 'y^2+z^2<=x*exp(-2*x), 0.16<=x<=0.16+1'],
+    ['x^2+y^2+z^2<=a^2, x^2+z^2>=b^2+y^2', { a: 2, b: -1 }, 'x^2+y^2+z^2<=2^2, x^2+z^2>=(-1)^2+y^2']]) {
+    const s1 = RG.parseSolid(src, pv), s2 = RG.parseSolid(lit);
+    const v1 = RG.volume(s1, 2, { box: 3 }), v2 = RG.volume(s2, 2, { box: 3 });
+    const b1 = JSON.stringify(RG.solidBounds(s1, { box: 3 })), b2 = JSON.stringify(RG.solidBounds(s2, { box: 3 }));
+    ok(s1.ok && v1.value === v2.value && v1.lo === v2.lo && v1.hi === v2.hi && b1 === b2 && Object.keys(pv).every(k => s1.params[k] === pv[k]) && Object.keys(s1.params).length === Object.keys(pv).length, `${src}（${JSON.stringify(pv)}）：数を書き込んだ式と体積・範囲・箱が同じ（${v1.value}）`);
+  }
+  // 粗い箱（動かしている間）：詰めた箱を含む外側の箱
+  for (const src of ['x^2+y^2<=1, 0<=z<=x', 'y^2+z^2<=(x*(x-2)^2)^2, 0<=x<=2', '1<=abs(abs(x)-1)+abs(abs(y)-1)+abs(abs(z)-1)<=3']) {
+    const sol = RG.parseSolid(src), box = 5, c = RG.solidBounds(sol, { box, coarse: true }), f = RG.solidBounds(sol, { box });
+    ok(c.coarse && c.bb.every(([a, b], k) => a <= f.bb[k][0] && f.bb[k][1] <= b), `粗い箱は詰めた箱を含む：${src}`);
+  }
 }
 
 console.log(`solid_region: ${pass} OK, ${fail} FAIL（${((Date.now() - T0) / 1000).toFixed(1)}秒）`);

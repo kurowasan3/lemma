@@ -29,6 +29,8 @@ const pixels = (page) => page.evaluate(() => { const c = document.querySelector(
 const setRange = (page, v) => page.evaluate((v) => { const r = document.querySelector('.solid-row[data-k="pos"] input[type=range]'); r.value = String(v); r.dispatchEvent(new Event('input', { bubbles: true })); }, v);
 const typePos = async (page, v) => { const pin = page.locator('.solid-row[data-k="pos"] .sv-num'); await pin.fill(String(v)); await pin.press('Enter'); await page.locator('.solid-sum').click(); await wait(page, 250); };
 const draw = async (page, src, box) => { await page.locator('.iq-src').fill(src); if (box !== undefined) await page.locator('.iq-box').fill(String(box)); await page.click('.iq-go'); await wait(page, 400); };
+// 文字の定数のスライダー：input だけ（動かしている間）。release なら change も（離したとき）
+const setParam = (page, n, v, release = false) => page.evaluate(([n, v, release]) => { const r = document.querySelector(`.solid-row[data-k="p-${n}"] input[type=range]`); r.value = String(v); r.dispatchEvent(new Event('input', { bubbles: true })); if (release) r.dispatchEvent(new Event('change', { bubbles: true })); }, [n, v, release]);
 const volumeDone = (page) => page.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('.solid-more').textContent), null, { timeout: 90000 });
 
 try {
@@ -259,7 +261,7 @@ try {
     ok(m && Math.abs(Number(m[1]) - 2 / 3) < 1e-5 && Number(m[2]) <= 2 / 3 && 2 / 3 <= Number(m[3]), `くさびの数値の確かめ ${m && m[1]}（2/3）・範囲（粗い）${m && m[2]}〜${m && m[3]} が 2/3 を含む`);
     ok(await page.locator('.iq-warn').isHidden(), 'くさび・範囲 3：端に触れない');
     // 読めない入力：理由を出し、前の立体のまま
-    for (const [src, want] of [['x^2+y^2<=1, 0<=z<=x, z<=1, y<=1, x>=-1', '条件は 4 つまで'], ['x^2+q<=1', '使える文字は x・y・z だけ'], ['x^2+y^2=1', '「=」は使えません'], ['x^2+y^2', '不等号がありません']]) {
+    for (const [src, want] of [['x^2+y^2<=1, 0<=z<=x, z<=1, y<=1, x>=-1', '条件は 4 つまで'], ['x^2+t<=1', '「t」は使えません'], ['x<=a+b+c+d', '文字の定数は 3 つまで'], ['x^2+y^2=1', '「=」は使えません'], ['x^2+y^2', '不等号がありません']]) {
       await draw(page, src);
       const e = await page.locator('.iq-err').textContent();
       ok(await page.locator('.iq-err').isVisible() && e.includes(want) && await sum(page) === s0, `「${src}」→ 理由「${e}」・前の立体のまま`);
@@ -319,6 +321,89 @@ try {
     await page.reload(); await page.waitForSelector('.solid-cv'); await wait(page, 500);
     ok(await page.locator('.iq-src').inputValue() === 'x^2+y^2<=1, 0<=z<=x' && await sum(page) === s0, '再読み込みでくさびに戻る（入力も保存しない）');
     ok(page.errors.length === 0, `式の入力：ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
+
+  // ---------- P4a：文字の定数のスライダー（v0.55.0。動かしている間は軽い計算だけ・離したら重い計算・保存しない）
+  {
+    const { ctx, page } = await openPage(browser);
+    await installGuard(ctx);
+    await page.goto(U + '#solid'); await page.waitForSelector('.solid-cv'); await wait(page, 800);
+    ok(await page.locator('.solid-params').isHidden(), '文字の無い式（くさび）では文字の定数の行を出さない');
+    await mark(page, 'param');
+    await draw(page, 'x^2+y^2<=r^2, 0<=z<=h');
+    const rows = await page.locator('.solid-params .solid-row').evaluateAll(es => es.map(e => [e.dataset.k, e.querySelector('label').textContent, e.querySelector('input[type=range]').min, e.querySelector('input[type=range]').max, e.querySelector('input[type=range]').value, e.querySelector('.sv-num').value]));
+    ok(JSON.stringify(rows) === JSON.stringify([['p-h', 'h', '10', '300', '100', '1'], ['p-r', 'r', '10', '300', '100', '1']]), `文字ごとに 1 行（アルファベット順・値 1・範囲 0.1〜3）：${JSON.stringify(rows)}`);
+    ok(await sum(page) === '平面：z = 0.5　h = 1、r = 1　断面積 S ≈ 3.14159（数値）', `要約に文字の値：${await sum(page)}`);
+    // 動かしている間：形だけ（断面積・体積は計算しない）
+    await setParam(page, 'r', 150); await wait(page, 300);
+    ok((await sum(page)).startsWith('平面：z = 0.5　h = 1、r = 1.5　文字の定数を動かしています') && (await more(page)).includes('体積：文字の定数を動かしています') && await inked(page) > 0, `動かしている間：${await sum(page)}`);
+    // 離したとき：断面積と体積
+    await setParam(page, 'r', 150, true); await wait(page, 400);
+    ok(await sum(page) === '平面：z = 0.5　h = 1、r = 1.5　断面積 S ≈ 7.06858（数値）', `離すと断面積：${await sum(page)}`);
+    await volumeDone(page);
+    const mv = (await more(page)).match(/体積 ∫ S\(t\) dt ≈ ([\d.]+)（数値）/);
+    ok(mv && Math.abs(Number(mv[1]) - Math.PI * 2.25) < 1e-5, `離すと体積 ${mv && mv[1]}（π·1.5²·1 = 7.06858）`);
+    // ±：1 回押して離すと 0.01 増えて計算し直す
+    await page.click('.solid-row[data-k="p-h"] .sv-step[data-s="1"]'); await wait(page, 400);
+    ok(await sum(page) === '平面：z = 0.5　h = 1.01、r = 1.5　断面積 S ≈ 7.06858（数値）', `± を 1 回押して離すと h = 1.01 で計算し直す：${await sum(page)}`);
+    // 範囲の外を打ち込む：スライダーの範囲を広げる。範囲 3 を超えるので端の注意
+    await page.locator('.solid-row[data-k="p-h"] .sv-num').fill('4'); await page.locator('.solid-row[data-k="p-h"] .sv-num').press('Enter'); await page.locator('.solid-sum').click(); await wait(page, 500);
+    const hr = await page.locator('.solid-row[data-k="p-h"] input[type=range]').evaluate(e => [e.max, e.value]);
+    ok(hr[0] === '400' && hr[1] === '400' && (await sum(page)).includes('h = 4') && await page.locator('.iq-warn').isVisible(), `範囲の外（4）を打ち込むとスライダーは 4 まで・端の注意（${hr}）`);
+    // スマホの並び：t のスライダーの下端 760 以下のまま、文字の定数の行はその下
+    await draw(page, 'x^2+y^2<=r^2, 0<=z<=h', 3);
+    const lay = await page.evaluate(() => { window.scrollTo(0, 0); const sl = document.querySelector('.solid-row[data-k="pos"]').getBoundingClientRect(), pr = document.querySelector('.solid-params').getBoundingClientRect(), rs = [...document.querySelectorAll('.solid-params .solid-row')].map(e => e.getBoundingClientRect().height); return { slB: Math.round(sl.bottom), prT: Math.round(pr.top), rows: rs.map(Math.round) }; });
+    ok(lay.slB <= 760 && lay.prT >= lay.slB - 1 && lay.rows.every(h => h >= 44), `スマホ：t のスライダーの下端 ${lay.slB}（760 以下）・文字の定数の行はその下（${lay.prT}）・行の高さ ${lay.rows}`);
+    // 文字が変わる：前と同じ文字は値を保つ。新しい文字は 1。文字が無くなれば行を消す
+    await draw(page, 'x^2+y^2+z^2<=r^2+a');
+    ok(JSON.stringify(await page.locator('.solid-params .solid-row').evaluateAll(es => es.map(e => [e.dataset.k, e.querySelector('.sv-num').value]))) === JSON.stringify([['p-a', '1'], ['p-r', '1.5']]), '文字が変わったら行を作り直す（前からある r は 1.5 のまま、新しい a は 1）');
+    await draw(page, 'x^2+y^2+z^2<=1');
+    ok(await page.locator('.solid-params').isHidden() && await page.locator('.solid-params .solid-row').count() === 0, '文字が無くなれば行を消す');
+    await mark(page, null);
+    const w = (await callsIn(page, 'param')).filter(c => c.op !== 'get');
+    ok(w.length === 0, `文字の定数を動かす・打ち込むあいだ保存を書かない（${JSON.stringify(w.map(c => c.key))}）`);
+    // 動かしている間は重い計算（詰めた箱・断面積・Worker）を呼ばない（createSolidView を直接。state.heavy は重い読み込みの回数）
+    const hv = await page.evaluate(async () => {
+      const V = await import('/js/solid/view.js');
+      const host = document.createElement('div'); host.id = 'hp'; host.style.cssText = 'width:360px;position:absolute;top:0;left:0;z-index:99;background:#fff'; document.body.prepend(host);
+      let posts = 0;
+      class FW { constructor() {} postMessage() { posts++; } terminate() {} }
+      const v = V.createSolidView(host, { Worker: FW, initial: { src: 'y^2+z^2<=r^2, abs(x)+abs(y)<=3/r', box: 7, axis: 'z', params: { r: { value: 1, min: 0.5, max: 1.73 } } } });
+      await new Promise(r => setTimeout(r, 300));
+      const h0 = v.state.heavy, p0 = posts, rg = host.querySelector('.solid-row[data-k="p-r"] input[type=range]');
+      const spec = [rg.min, rg.max, rg.value];
+      for (const k of [60, 80, 120, 150, 170]) { rg.value = String(k); rg.dispatchEvent(new Event('input', { bubbles: true })); await new Promise(r => setTimeout(r, 30)); }
+      const during = { heavy: v.state.heavy - h0, posts: posts - p0, light: v.state.light, r: v.state.params.r };
+      rg.dispatchEvent(new Event('change', { bubbles: true })); await new Promise(r => setTimeout(r, 300));
+      const after = { heavy: v.state.heavy - h0, posts: posts - p0, light: v.state.light };
+      const L = v.listeners; v.destroy(); const L2 = v.listeners; host.remove();
+      return { spec, during, after, L, L2 };
+    });
+    ok(JSON.stringify(hv.spec) === '["50","173","100"]', `解説から開くときの範囲（0.5〜1.73、値 1）：${hv.spec}`);
+    ok(hv.during.heavy === 0 && hv.during.posts === 0 && hv.during.light === true && hv.during.r === 1.7, `動かしている間（input 5 回）は重い計算 0 回・Worker に頼まない（${JSON.stringify(hv.during)}）`);
+    ok(hv.after.heavy === 1 && hv.after.posts === 1 && hv.after.light === false, `離すと重い計算 1 回・Worker に 1 回頼む（${JSON.stringify(hv.after)}）`);
+    ok(hv.L > 0 && hv.L2 === 0, `文字の定数の行の listener も destroy で外れる（${hv.L} → ${hv.L2}）`);
+    // 問題の解説から開く（app.js が links.js の params を渡す）：III-INT-097 は r の行（0.5〜1.73、値 1）で開き、体積 6π − 8/3
+    await page.goto(U + '#today'); await wait(page, 1200);
+    await page.evaluate("__lemma.open(['III-INT-097'])"); await wait(page, 1000);
+    await page.locator('#conf button').nth(1).click();
+    if (await page.locator('#reveal').count()) await page.click('#reveal');
+    else {
+      const ins = page.locator('#inputs input');
+      for (let i = 0; i < await ins.count(); i++) await ins.nth(i).fill('1');
+      await page.evaluate(() => document.activeElement?.blur?.()); await wait(page, 200);
+      await page.click('#judge'); await wait(page, 400);
+      if (await page.locator('#giveup').count()) await page.click('#giveup');
+    }
+    await wait(page, 700);
+    await page.click('.solid-open'); await page.waitForSelector('#solid-inline .solid-cv'); await wait(page, 600);
+    const r97 = await page.locator('#solid-inline .solid-row[data-k="p-r"] input[type=range]').evaluate(e => [e.min, e.max, e.value]);
+    ok(JSON.stringify(r97) === '["50","173","100"]' && (await page.locator('#solid-inline .solid-sum').innerText()).includes('r = 1'), `解説から開く III-INT-097：r の行（${r97}）`);
+    await page.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('#solid-inline .solid-more').textContent), null, { timeout: 90000 });
+    const m97 = (await page.locator('#solid-inline .solid-more').textContent()).match(/体積 ∫ S\(t\) dt ≈ ([\d.]+)（数値）/);
+    ok(m97 && Math.abs(Number(m97[1]) - (6 * Math.PI - 8 / 3)) < 1e-4, `解説から開く III-INT-097：体積 ${m97 && m97[1]}（6π − 8/3 = 16.1829）`);
+    ok(page.errors.length === 0, `文字の定数：ページのエラーなし ${page.errors}`);
     await ctx.close();
   }
 
@@ -474,7 +559,12 @@ try {
     // 式の入力（Enter・範囲の変更・読めない式）。Worker の計算の途中で次へ
     await page.locator('.iq-src').fill('x^2+y^2+z^2<=1'); await page.locator('.iq-src').press('Enter');
     await page.locator('.iq-box').fill('4'); await page.locator('.iq-box').dispatchEvent('change');
-    await page.locator('.iq-src').fill('x^2+q<=1'); await page.click('.iq-go');
+    // 文字の定数（v0.55.0）：スライダーを動かして離す・± を押す・数を打ち込む
+    await page.locator('.iq-src').fill('x^2+y^2<=r^2, 0<=z<=1'); await page.click('.iq-go');
+    await setParam(page, 'r', 150); await setParam(page, 'r', 120, true);
+    await page.click('.solid-row[data-k="p-r"] .sv-step[data-s="1"]');
+    await page.locator('.solid-row[data-k="p-r"] .sv-num').fill('2.5'); await page.locator('.solid-row[data-k="p-r"] .sv-num').press('Enter');
+    await page.locator('.iq-src').fill('x^2+t<=1'); await page.click('.iq-go');
     await page.selectOption('.iq-preset', 'cyl3');
     await page.click('.solid-coord [data-ax="y"]');
     await page.evaluate(() => { document.querySelector('.solid-more').open = !document.querySelector('.solid-more').open; });
@@ -551,12 +641,18 @@ try {
     ok(low.length === 0, `${scheme}：#solid の文字のコントラスト不足 0（${low.slice(0, 3).map(x => `${x.text}:${x.ratio}`).join('・')}）`);
     await draw(page, 'x^2+y^2<=1');
     await page.evaluate(() => { document.querySelector('.solid-more').open = true; });
-    await draw(page, 'x^2+q<=1');
+    await draw(page, 'x^2+t<=1');
     const tapI = await page.evaluate(tapTargets);
     const lowI = (await page.evaluate(pass1, exc)).filter(x => x.kind === 'text' && !x.flag && x.ratio < x.need);
     ok(await page.locator('.iq-err').isVisible() && await page.locator('.iq-warn').isVisible(), `${scheme}：誤り・注意の文が出ている`);
     ok(tapI.length === 0, `${scheme}：誤り・注意・「詳しく」を出しても押せる物はすべて 44px 以上（未満 ${JSON.stringify(tapI.slice(0, 4))}）`);
     ok(lowI.length === 0, `${scheme}：誤り・注意・「詳しく」の文字のコントラスト不足 0（${lowI.slice(0, 3).map(x => `${x.text}:${x.ratio}`).join('・')}）`);
+    // 文字の定数の行（v0.55.0）：動かしている間の文も含めて
+    await draw(page, 'x^2+y^2<=r^2, 0<=z<=h'); await setParam(page, 'r', 150); await wait(page, 300);
+    const tapP = await page.evaluate(tapTargets);
+    const lowP = (await page.evaluate(pass1, exc)).filter(x => x.kind === 'text' && !x.flag && x.ratio < x.need);
+    ok(await page.locator('.solid-params').isVisible() && tapP.length === 0, `${scheme}：文字の定数の行も押せる物はすべて 44px 以上（未満 ${JSON.stringify(tapP.slice(0, 4))}）`);
+    ok(lowP.length === 0, `${scheme}：文字の定数を動かしている間の文字のコントラスト不足 0（${lowP.slice(0, 3).map(x => `${x.text}:${x.ratio}`).join('・')}）`);
     ok(page.errors.length === 0, `${scheme}：ページのエラーなし ${page.errors}`);
     await ctx.close();
   }

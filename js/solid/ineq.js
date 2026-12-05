@@ -7,11 +7,47 @@
 //   決めていないので、16ulp で足りるかは〔未検証〕。式の中の小数（0.1 など）は、float の値の前後 1ulp も含める。
 //   断面の平面の2つの座標は P1 と同じ（x = t は (y, z)、y = t は (x, z)、z = t は (x, y)）。何も保存しない
 import { parse, splitRelation, compile, freeVars } from '../parser.js';
-export const FILE_VERSION = '0.54.0';
+export const FILE_VERSION = '0.55.0';
 
 export const MAX_PARTS = 4;          // カンマで区切った条件の数（1つの条件は「a <= b」か「a <= b <= c」）
 export const DEFAULT_BOX = 3;        // 計算の範囲 |x|,|y|,|z| ≤ B
 const VARS = new Set(['x', 'y', 'z']);
+// 文字の定数（v0.55.0）：1 文字の a〜w。e（ネイピア数）と t（断面の位置）は除く。1 つの式に 3 つまで。
+//   値は parseSolid(src, params) で受け取り、式を組み立てる前に数に置き換える（点の計算も区間演算もただの数として扱う）
+export const PARAM_LETTERS = 'abcdfghijklmnopqrsuvw';
+export const MAX_PARAMS = 3;
+const isParam = (v) => v.length === 1 && PARAM_LETTERS.includes(v);
+// 式に出てくる文字の定数（アルファベット順）。読めない・使えない文字があるときは error
+export function paramNames(src) {
+  const names = new Set();
+  for (const part of splitTop(String(src || '').trim())) {
+    const { parts: es } = splitRelation(part);
+    for (const e of es) {
+      if (!e) continue;
+      let a; try { a = parse(e); } catch (err) { return { names: [], error: `「${e}」を読めません：${err.message}` }; }
+      for (const v of freeVars(a)) {
+        if (VARS.has(v)) continue;
+        if (!isParam(v)) return { names: [], error: badLetter(v) };
+        names.add(v);
+      }
+    }
+  }
+  const out = [...names].sort();
+  if (out.length > MAX_PARAMS) return { names: out, error: `文字の定数は ${MAX_PARAMS} つまでです（「${out.join('・')}」）` };
+  return { names: out, error: null };
+}
+const badLetter = (v) => (v === 't' ? '「t」は使えません（t は断面の位置に使います。ほかの文字にしてください）'
+  : v === 'e' ? '「e」はネイピア数です（文字の定数には使えません）'
+  : `「${v}」は使えません（使える文字は x・y・z と、定数の a〜w の 1 文字。e・t は除く）`);
+// 文字の定数を数に置き換えた式（元の式は変えない）
+function substParams(a, params) {
+  if (!a || typeof a !== 'object') return a;
+  if (a.t === 'var' && !VARS.has(a.n)) return { t: 'num', v: params[a.n] };
+  const out = { ...a };
+  for (const k of ['a', 'b']) if (a[k]) out[k] = substParams(a[k], params);
+  if (a.items) out.items = a.items.map(x => substParams(x, params));
+  return out;
+}
 const IV_FUNCS = new Set(['sqrt', 'abs', 'sin', 'cos', 'exp']);
 const PA = [[1, 2], [0, 2], [0, 1]];
 const AX = 'xyz';
@@ -24,12 +60,15 @@ const checkTime = () => { if (DL !== Infinity && now() > DL) throw OVER_TIME; };
 
 // ---------------------------------------------------------------------------------------------
 // 読み込み：{ ok, conds:[{ f(p) → g, iv(env) → [lo, hi] }], parts, error }（g ≥ 0 が「中」）
-export function parseSolid(src) {
+//   params（v0.55.0）：{ a: 1.5, … }。式の文字の定数すべてに有限の値が要る
+export function parseSolid(src, params = null) {
   const fail = (msg) => ({ ok: false, error: msg, conds: [] });
   const text = String(src || '').trim();
   if (!text) return fail('条件を入れてください');
   const parts = splitTop(text);
   if (parts.length > MAX_PARTS) return fail(`条件は ${MAX_PARTS} つまでです（カンマで区切った数）`);
+  const pn = paramNames(text);   // 使えない文字・数の上限は、値の有無より先に知らせる
+  if (pn.error && !/^「.*」を読めません/.test(pn.error)) return fail(pn.error);
   const conds = [];
   for (const part of parts) {
     const { parts: es, ops } = splitRelation(part);
@@ -40,8 +79,12 @@ export function parseSolid(src) {
     for (const e of es) {
       if (!e) return fail(`「${part}」の不等号の両側に式が必要です`);
       let a; try { a = parse(e); } catch (err) { return fail(`「${e}」を読めません：${err.message}`); }
-      const bad = [...freeVars(a)].filter(v => !VARS.has(v));
-      if (bad.length) return fail(`使える文字は x・y・z だけです（「${bad.join('・')}」）`);
+      const others = [...freeVars(a)].filter(v => !VARS.has(v));
+      for (const v of others) {
+        if (!isParam(v)) return fail(badLetter(v));
+        if (!params || !Number.isFinite(params[v])) return fail(`文字の定数「${v}」の値がありません`);
+      }
+      if (others.length) a = substParams(a, params);
       const why = ivCheck(a);
       if (why) return fail(why);
       asts.push(a);
@@ -61,7 +104,7 @@ export function parseSolid(src) {
       });
     }
   }
-  return { ok: true, conds, parts };
+  return { ok: true, conds, parts, params: Object.fromEntries(pn.names.map(n => [n, params[n]])) };
 }
 // 入れ子の外のカンマで区切る
 function splitTop(s) {
@@ -655,7 +698,8 @@ export function volume(sol, c, opts = {}) {
 // 立体の外接する箱（区間演算の 8分木で「全部が外」でない区画を集める。外側に広め＝必ず立体を含む）。立体が空なら null
 export const SB_NODES = 200000;     // 深さ優先で調べる箱の数の上限（1つの面ごと）
 export const SB_BEST = 200000;      // 上限を超えたあと、最良優先で調べる箱の数の上限
-export function solidBounds(sol, { box = DEFAULT_BOX, depth = 6 } = {}) {
+//   coarse（v0.55.0）：8 分木の粗い箱だけ（面ごとに詰めない）。文字の定数のスライダーを動かしている間に使う（34 件で最大 54 ms）
+export function solidBounds(sol, { box = DEFAULT_BOX, depth = 6, coarse = false } = {}) {
   const B = box, lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
   let touches = false, any = false;
   const rec = (x0, x1, y0, y1, z0, z1, d) => {
@@ -673,6 +717,7 @@ export function solidBounds(sol, { box = DEFAULT_BOX, depth = 6 } = {}) {
   };
   rec(-B, B, -B, B, -B, B, 0);
   if (!any) return { bb: null, touches: false };
+  if (coarse) return { bb: [0, 1, 2].map(k => [lo[k], hi[k]]), touches, coarse: true };
   // 面ごとに詰める（分枝限定法）：その向きで最も外の「点があるかもしれない」箱を、深さ depth+10 まで細かく分けて探す。
   //   区間演算で「点が無い」と言えた箱だけを捨てるので、詰めたあとも外側の箱であることは変わらない（v0.50.0。前は葉の大きさ 2B/2^depth の粗さ）
   //   v0.53.0：区間演算が粗い式（例：(x(x−2)²)² の形）で箱の数が増え、1つの面に 40 秒以上かかることがあったため、
