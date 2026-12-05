@@ -3,10 +3,12 @@
 //   P3c-1 で足した 4 問は solid-section-p3c1.md・solid-link-064.md、P3c-2 の 5 問は solid-section-p3c2.md）。
 //   各行：問題 ID → { preset（典型例の名前） } または { src（不等式）, box（計算の範囲）, axis（最初に切る軸） }。
 //     part：小問ごとに立体が違う問題で、どの小問の立体か（ボタンに「（(2) の立体）」と出す）
+//     params（v0.55.0）：文字の定数ごとの { value（開いたときの値）, min, max（スライダーの範囲） }。範囲は問題文の条件に合わせる
+//       （開区間の端は 0.01 だけ内側に）。式の文字と params の文字はぴったり同じにする（テストで確かめる）
 //   tests/solid_links.test.mjs で、ID が問題 ID の台帳にあること・式が読めること・体積が問題の答えと 1e-6 以内で合うことを確かめる
 //   （期待する体積はテストの側に持つ）
 import { presetById } from './presets.js';
-export const FILE_VERSION = '0.54.0';
+export const FILE_VERSION = '0.55.0';
 
 export const LINKS = Object.freeze({
   // 2つの円柱 x²+y² ≤ 1, x²+z² ≤ 1 の共通部分。答 16/3（x = t の断面は正方形）
@@ -68,6 +70,42 @@ export const LINKS = Object.freeze({
   // 1 ≤ ||x|−1| + ||y|−1| + ||z|−1| ≤ 3 の立体 K（|x| ≤ 4 なので範囲 5）。(2) の体積 472/3
   //   （1 つの式の中の abs の折れ目（菱形の頂点）で切らず、断面積の誤差が体積の許容を超えて t の積分が終わらなかった）
   'III-INT-567': { src: '1<=abs(abs(x)-1)+abs(abs(y)-1)+abs(abs(z)-1)<=3', box: 5, axis: 'z', part: '(2)' },
+  // ---- P4a（v0.55.0）：文字の定数のある問題。スライダーの範囲は問題文の条件に合わせた（開区間の端は内側に）。
+  //   箱（box）は範囲のどの値でも立体が収まる大きさ。体積は tests/solid_links.test.mjs で、開いたときの値の答え（式）と比べる
+  // 曲線 y = √x e^{−x}（0 ≤ x ≤ a）を x 軸のまわりに回す → y²+z² ≤ x e^{−2x}, 0 ≤ x ≤ a。V(a) = π{1/4 − (2a+1)e^{−2a}/4}、
+  //   (1) V(1) = (π/4)(1 − 3/e²)。(2) は a → ∞ の極限なので、スライダーは 5 まで（x ≤ 5 なので範囲 6）
+  'III-INT-031': { src: 'y^2+z^2<=x*exp(-2*x), 0<=x<=a', box: 6, axis: 'x', params: { a: { value: 1, min: 0.1, max: 5 } } },
+  // C: y = √x e^{−x} と x 軸、x = a・x = a + 1（a > 0）で囲まれた部分を x 軸のまわりに回す。(2) の V(a) を最大にする a = 1/(e² − 1) ≈ 0.157
+  //   → 開いたときは a = 0.16。x ≤ a + 1 ≤ 5 なので範囲 6
+  'III-INT-046': { src: 'y^2+z^2<=x*exp(-2*x), a<=x<=a+1', box: 6, axis: 'x', part: '(2)', params: { a: { value: 0.16, min: 0.01, max: 4 } } },
+  // 円柱（中心軸 x 軸・半径 r）y²+z² ≤ r² と、正四角柱（中心軸 z 軸・xy 平面の切り口は 1 辺 3√2/r の正方形で対角線が x 軸・y 軸、
+  //   つまり |x|+|y| ≤ 3/r）の共通部分 K。0 < r ≤ √3。(2) V(r) = 6πr − (8/3)r³。r ≥ 0.5 で 3/r ≤ 6 なので範囲 7
+  'III-INT-097': { src: 'y^2+z^2<=r^2, abs(x)+abs(y)<=3/r', box: 7, axis: 'z', params: { r: { value: 1, min: 0.5, max: 1.73 } } },
+  // 円柱 y²+z² ≤ r² と正四角柱 |x|+|y| ≤ 1/r（0 < r ≤ 1）の共通部分 K。(2) V(r) = 2πr − (8/3)r³、(3) の最大は r = √π/2 ≈ 0.886
+  //   → 開いたときは r = 0.89。r ≥ 0.3 で 1/r ≤ 3.4 なので範囲 4
+  'III-INT-154': { src: 'y^2+z^2<=r^2, abs(x)+abs(y)<=1/r', box: 4, axis: 'z', params: { r: { value: 0.89, min: 0.3, max: 1 } } },
+  // 曲線 y = e^{−x²}、x 軸・y 軸・x = a で囲まれた図形を y 軸のまわりに回す回転体 A → x²+z² ≤ a², 0 ≤ y ≤ e^{−(x²+z²)}。
+  //   (1) V = π(1 − e^{−a²})。〔制約〕a が大きいと外側がとても薄く（a = 2.5 で相対誤差 1.8e-5）、スライダーは 2 まで
+  'III-INT-202': { src: 'x^2+z^2<=a^2, 0<=y<=exp(-(x^2+z^2))', box: 4, axis: 'y', part: '(1)', params: { a: { value: 1, min: 0.1, max: 2 } } },
+  // 曲線 y = 1/√x と x = 1・x = a（a > 1）・x 軸で囲まれた部分を x 軸のまわりに回す立体 F → y²+z² ≤ 1/x, 1 ≤ x ≤ a。
+  //   体積 π log a、(1) 2π log 2 のとき a = 4 → 開いたときは a = 4。x ≤ 6 なので範囲 7
+  'III-INT-231': { src: 'y^2+z^2<=1/x, 1<=x<=a', box: 7, axis: 'x', params: { a: { value: 4, min: 1.01, max: 6 } } },
+  // C: y = √x 上の 2 点 (a, √a)・(b, √b)（0 ≤ a < b）を結ぶ線分と C で囲まれた部分を x 軸のまわりに回す。線分は
+  //   y = (x + √(ab))/(√a + √b)（C より下）なので、((x+√(ab))/(√a+√b))² ≤ y²+z² ≤ x, a ≤ x ≤ b。(1) V = (π/6)(b − a)(√b − √a)²。
+  //   a ≥ b にすると立体は無い（画面は「立体がありません」）。x ≤ 4 なので範囲 5。
+  //   〔制約〕a と b を近づけるととても薄いレンズになり、時間がかかる（b = 4 で a = 3 は 40 秒、a = 3.9 は 90 秒で範囲だけ）。
+  //   a のスライダーは 2 まで（b = 4 で 20 秒ほど）。b を下げて近づけたときは同じことが起こる
+  'III-INT-562': { src: '((x+sqrt(a*b))/(sqrt(a)+sqrt(b)))^2<=y^2+z^2<=x, a<=x<=b', box: 5, axis: 'x', part: '(1)', params: { a: { value: 1, min: 0, max: 2 }, b: { value: 4, min: 0.1, max: 4 } } },
+  // 円柱 T（底面の半径 1・高さ 2、中心が原点）と球 B（半径 r）の共通部分 → x²+y² ≤ 1, |z| ≤ 1, x²+y²+z² ≤ r²。
+  //   (1) 1 ≤ r ≤ √2 のとき V(r) = (2π/3){3r² − 1 − 2(r² − 1)√(r² − 1)}。スライダーは (1) の範囲
+  'III-INT-652': { src: 'x^2+y^2<=1, abs(z)<=1, x^2+y^2+z^2<=r^2', box: 3, axis: 'z', part: '(1)', params: { r: { value: 1.2, min: 1, max: 1.41 } } },
+  // 球体 x²+y²+z² ≤ a² から x²+z² < b²+y² を除いた立体 K（a > b > 0）→ x²+y²+z² ≤ a², x²+z² ≥ b²+y²。
+  //   (1) h = √((a² − b²)/2)、体積 (8/3)πh³。b ≥ a にすると立体は無い。a ≤ 3 なので範囲 4
+  'III-INT-670': { src: 'x^2+y^2+z^2<=a^2, x^2+z^2>=b^2+y^2', box: 4, axis: 'y', part: '(1)', params: { a: { value: 2, min: 0.2, max: 3 }, b: { value: 1, min: 0.1, max: 2.9 } } },
+  // x, y, z ≥ 0、x + y + z ≤ k、x・y・z の最大と最小の差が 1 以下（|x−y| + |y−z| + |z−x| = 2(最大 − 最小) ≤ 2）の立体。
+  //   0 ≤ z ≤ k − x − y で z ≥ 0 と x+y+z ≤ k を 1 つにまとめた（条件は 4 つまで）。V(k)：k ≤ 1 で k³/6、1 < k < 2 で
+  //   k − 1 + (2 − k)³/6、k ≥ 2 で k − 1。開いたときは k = 1.5。x ≤ k ≤ 4 なので範囲 5
+  'III-INT-672': { src: '0<=z<=k-x-y, 0<=x, 0<=y, abs(x-y)+abs(y-z)+abs(z-x)<=2', box: 5, axis: 'z', params: { k: { value: 1.5, min: 0.1, max: 4 } } },
 });
 
 // 問題 ID → { src, box, axis, part, preset }（典型例は式・範囲・軸に直す）。無ければ null
@@ -75,5 +113,5 @@ export function linkFor(id) {
   const L = LINKS[id];
   if (!L) return null;
   if (L.preset) { const p = presetById(L.preset); return p ? { src: p.src, box: p.box, axis: p.axis, part: L.part || null, preset: p.id } : null; }
-  return { src: L.src, box: L.box, axis: L.axis, part: L.part || null, preset: null };
+  return { src: L.src, box: L.box, axis: L.axis, part: L.part || null, preset: null, params: L.params || null };
 }

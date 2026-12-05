@@ -31,7 +31,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.54.0';
+const VERSION = '0.55.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -2507,7 +2507,7 @@ function bindSolidLink(root, id) {
       if (!host.isConnected) return;   // 読み込みのあいだに次の問題へ進んだ
       checkSolidVersions(M);
       host.innerHTML = ''; host.classList.add('solid-host');
-      view = M.createSolidView(host, { initial: { src: lk.src, box: lk.box, axis: lk.axis } });
+      view = M.createSolidView(host, { initial: { src: lk.src, box: lk.box, axis: lk.axis, params: lk.params || null } });
       activeGraphs.push(view);
       btn.textContent = solidLinkLabel(lk, true); btn.setAttribute('aria-expanded', 'true');
     }).catch((err) => {

@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.54.0';
+  --lemma-version: '0.55.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -252,6 +252,10 @@ textarea.explain:focus { border-color: var(--accent); }
 .solid-cv:active { cursor: grabbing; }
 .solid-sum { margin: 10px 2px 0; font-size: var(--fs-15); font-weight: var(--fw-semibold); color: var(--text); min-height: 1.7em; }
 .solid-ctl { display: grid; gap: 6px; margin-top: 14px; }
+/* 文字の定数のスライダー（v0.55.0）：t のスライダーの下。式に文字が無いときは出さない */
+.solid-params { display: grid; gap: 6px; margin-top: 10px; }
+.solid-params[hidden] { display: none; }
+.solid-params .iq-phead { margin: 0; font-size: var(--fs-13); color: var(--text-2); }
 .solid-row { display: grid; grid-template-columns: 40px var(--tap) 1fr var(--tap) 76px; gap: 6px; align-items: center; }
 .solid-row label { font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--text-2); }
 .solid-row .sv-step { min-height: var(--tap); min-width: var(--tap); padding: 0; font-size: 18px; }
@@ -314,6 +318,7 @@ textarea.explain:focus { border-color: var(--accent); }
   .solid-host .solid-ptext p { font-size: var(--fs-13); margin: 2px 0 0; }
   .solid-host > .solid-ctl { display: contents; }
   .solid-host .solid-row[data-k="pos"] { order: 4; margin-top: 4px; }
+  .solid-host > .solid-params { order: 4; margin-top: 6px; }
   .solid-host > .solid-sum { order: 5; font-size: var(--fs-13); margin-top: 2px; }
   .solid-host > .solid-iqopt { order: 6; margin: 8px 0 0; }
   .solid-host > .solid-more { order: 6; }

@@ -12,6 +12,7 @@ const VERBOSE = process.argv.includes('--verbose');
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; if (VERBOSE) console.log('  ok ' + m); } else { fail++; console.log('  FAIL ' + m); } };
 const P = Math.PI, s2 = Math.SQRT2, s3 = Math.sqrt(3);
+const F31 = (x) => -(2 * x + 1) * Math.exp(-2 * x) / 4;   // ∫ x e^{−2x} dx（III-INT-031・046）
 // 問題 ID → [体積（答えの値）, 問題データの answer.tex（作ったときの文字の並び）]
 const EXPECT = {
   'III-INT-041': [16 / 3, '$\\frac{16}3$'],
@@ -37,6 +38,17 @@ const EXPECT = {
   'III-INT-343': [8 / 3 + 8 * s2 / 3 - 2 * P, '$\\dfrac83+\\dfrac{8\\sqrt2}3-2\\pi$'],
   'III-INT-535': [2 * P / 3, '(1) 証明　(2) $S(c)=\\dfrac43\\sqrt{1-c^2}$　(3) $V=\\dfrac23\\pi$，$W=\\dfrac29\\pi-\\dfrac{\\sqrt3}6$'],
   'III-INT-567': [472 / 3, '(1) $21$　(2) $\\dfrac{472}3$'],
+  // P4a（v0.55.0）：文字の定数のある問題は、開いたときの値での体積（答えの式に代入した値）
+  'III-INT-031': [P / 4 * (1 - 3 / Math.E ** 2), "(1) $\\frac\\pi4(1-\\frac3{e^2})$　(2) $\\frac\\pi4$"],
+  'III-INT-046': [P * (F31(1.16) - F31(0.16)), "(1) 極大値 $\\frac1{\\sqrt{2e}}$，変曲点 $x=\\frac{1+\\sqrt2}2$　(2) $a=\\frac1{e^2-1}$"],
+  'III-INT-097': [6 * P - 8 / 3, "(1) $\\frac{12}r\\sqrt{r^2-t^2}-2(r^2-t^2)$　(2) $V=6\\pi r-\\frac83r^3$，最大 $2\\pi\\sqrt{3\\pi}$"],
+  'III-INT-154': [2 * P * 0.89 - 8 / 3 * 0.89 ** 3, "(1) $\\dfrac{4\\sqrt{r^2-t^2}}r-2(r^2-t^2)$　(2) $2\\pi r-\\dfrac83r^3$　(3) $\\dfrac{2\\pi\\sqrt\\pi}3$"],
+  'III-INT-202': [P * (1 - 1 / Math.E), "(1) $\\pi(1-e^{-a^2})$　(2) 証明　(3) 証明　(4) $\\sqrt\\pi$"],
+  'III-INT-231': [2 * P * Math.log(2), "(1) $a=4$　(2) $\\dfrac{4\\pi}3-\\sqrt3$"],
+  'III-INT-562': [P / 2, "(1) $V(a,b)=\\dfrac\\pi6(b-a)(\\sqrt b-\\sqrt a)^2$　(2) $\\dfrac{\\pi}{24}$"],
+  'III-INT-652': [2 * P / 3 * (3 * 1.44 - 1 - 2 * 0.44 * Math.sqrt(0.44)), "(1) $V(r)=\\dfrac{2\\pi}{3}\\left\\{3r^2-1-2(r^2-1)\\sqrt{r^2-1}\\right\\}$　(2) $r=\\dfrac{2\\sqrt7-2}{3}$ のとき最小値 $\\dfrac{(56\\sqrt7-134)\\pi}{27}$"],
+  'III-INT-670': [8 / 3 * P * 1.5 ** 1.5, "(1) $h=\\sqrt{\\dfrac{a^2-b^2}2}$，体積 $\\dfrac83\\pi h^3$　(2) $t=2h\\cos80^\\circ$"],
+  'III-INT-672': [0.5 + 0.5 ** 3 / 6, "$0<k\\leqq1$ のとき $V(k)=\\dfrac{k^3}6$，$1<k<2$ のとき $V(k)=k-1+\\dfrac{(2-k)^3}6$，$k\\geqq2$ のとき $V(k)=k-1$"],
 };
 
 const golden = new Set(fs.readFileSync(new URL('./golden/ids.txt', import.meta.url), 'utf8').split('\n').map(s => s.trim()).filter(Boolean));
@@ -47,21 +59,26 @@ for (const f of fs.readdirSync(new URL('../content/problems/', import.meta.url))
 }
 
 const ids = Object.keys(LK.LINKS);
-ok(ids.length === 23 && ids.every(id => id in EXPECT) && Object.keys(EXPECT).every(id => ids.includes(id)), `載せた問題は 23 問で、テストの期待値と同じ組（${ids.length}）`);
+ok(ids.length === 33 && ids.every(id => id in EXPECT) && Object.keys(EXPECT).every(id => ids.includes(id)), `載せた問題は 33 問で、テストの期待値と同じ組（${ids.length}）`);
 ok(ids.every(id => golden.has(id)), `ID はすべて問題 ID の台帳にある（無いもの：${ids.filter(id => !golden.has(id))}）`);
 ok(LK.linkFor('A-COM-020') === null && LK.linkFor('nothing') === null, '載っていない問題は null');
 let worst = 0, slow = 0;
 for (const id of ids) {
   const L = LK.LINKS[id], r = LK.linkFor(id), [V, tex] = EXPECT[id];
-  ok(r && (L.preset ? PR.presetById(L.preset) !== null : true) && IQ.parseSolid(r.src).ok && 'xyz'.includes(r.axis) && r.box >= 1 && r.box <= 20, `${id}：${L.preset ? `典型例 ${L.preset}` : r.src}（範囲 ${r.box}・${r.axis} 軸）が読める`);
+  // 文字の定数（P4a）：式の文字と params の文字が同じ・開いたときの値が範囲の中・範囲が正しい向き
+  const pv = r.params ? Object.fromEntries(Object.entries(r.params).map(([k, o]) => [k, o.value])) : null;
+  const pn = IQ.paramNames(r.src);
+  ok(!pn.error && pn.names.join() === Object.keys(r.params || {}).sort().join() && Object.values(r.params || {}).every(o => o.min < o.max && o.min <= o.value && o.value <= o.max),
+    `${id}：文字の定数（${pn.names.join('・') || 'なし'}）と params が合う・開いたときの値が範囲の中`);
+  ok(r && (L.preset ? PR.presetById(L.preset) !== null : true) && IQ.parseSolid(r.src, pv).ok && 'xyz'.includes(r.axis) && r.box >= 1 && r.box <= 20, `${id}：${L.preset ? `典型例 ${L.preset}` : r.src}（範囲 ${r.box}・${r.axis} 軸）が読める`);
   ok(L.part === undefined || /^\(\d\)$/.test(L.part), `${id}：小問の書き方（${L.part || 'なし'}）`);
   ok(answers.get(id) === tex, `${id}：問題データの答えの並びが、期待値を作ったときと同じ`);
-  const t0 = Date.now(), v = IQ.volume(IQ.parseSolid(r.src), 'xyz'.indexOf(r.axis), { box: r.box }), dt = Date.now() - t0;
+  const t0 = Date.now(), v = IQ.volume(IQ.parseSolid(r.src, pv), 'xyz'.indexOf(r.axis), { box: r.box }), dt = Date.now() - t0;
   const e = v.value === null ? Infinity : Math.abs(v.value - V) / V;
   worst = Math.max(worst, e); slow = Math.max(slow, dt);
   ok(e <= 1e-6 && v.lo <= V && V <= v.hi && !v.touches && v.status === 'ok', `${id}：体積 ${v.value}（答え ${V.toPrecision(10)}、相対誤差 ${e.toExponential(1)}）・範囲が含む・${(dt / 1000).toFixed(1)} 秒`);
 }
-console.log(`  〔実験〕対応表の 23 問：体積の最大の相対誤差 ${worst.toExponential(1)}・1問で最大 ${(slow / 1000).toFixed(1)} 秒（この機械の node）`);
+console.log(`  〔実験〕対応表の 33 問：体積の最大の相対誤差 ${worst.toExponential(1)}・1問で最大 ${(slow / 1000).toFixed(1)} 秒（この機械の node）`);
 // 典型例と完全に同じ式になるのは 041（2つの円柱）と 035（回転体）だけ（この2問だけ「式で求めた値」が出る）
 ok(ids.filter(id => { const r = LK.linkFor(id); return PR.presetFor(r.src, r.box); }).sort().join(',') === 'III-INT-035,III-INT-041', '典型例と完全に同じになるのは III-INT-035・041 だけ');
 
