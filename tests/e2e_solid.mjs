@@ -480,21 +480,22 @@ try {
     await page.click('.solid-coord [data-ax="n"]');
     const tv = await page.locator('.iq-tn').evaluateAll(es => es.map(e => e.value));
     ok(await page.locator('.solid-tilt').isVisible() && JSON.stringify(tv) === '["1","1","1"]' && await page.locator('.solid-coord [data-ax="n"]').getAttribute('aria-pressed') === 'true', `「斜め」：法線の行（${tv}）`);
-    const sumS = () => page.waitForFunction(() => /断面積 S ≈|断面なし|の中（細い/.test(document.querySelector('.solid-sum').textContent), null, { timeout: 60000 });
-    await sumS();
+    // 要約が pre（平面の式の始め）で始まり、断面積が届いた（計算中でない）まで待つ。描き直しは次のフレームなので、前の要約で抜けないように
+    const sumS = (pre) => page.waitForFunction((pre) => { const t = document.querySelector('.solid-sum').textContent; return t.startsWith(pre) && /断面積 S ≈|断面なし|の中（細い/.test(t); }, pre, { timeout: 60000 }).catch(() => null);
+    await sumS('平面：x + y + z = 0');
     ok(await sum(page) === '平面：x + y + z = 0（t = 0）　断面積 S ≈ 3.14159（数値）', `球を x + y + z = 0 で：${await sum(page)}`);
     await volumeDone(page);
     const vt = (await more(page)).match(/数値の確かめ：∫ S\(t\) dt ≈ ([\d.]+)（数値）・範囲（粗い）[\d.]+〜[\d.]+（([xyz]) = 一定 の断面で計算。切断面を傾けても体積は変わりません）/);
     ok(vt && Math.abs(Number(vt[1]) - 4 * Math.PI / 3) < 1e-5 && vt[2] === 'z', `斜めの平面の体積は軸の向きの値と注記：${vt && vt[0]}`);
     // t を打ち込む：S = π(1 − t²)
-    await typePos(page, 0.5); await sumS();
+    await typePos(page, 0.5); await sumS('平面：x + y + z ≈ 0.866');
     ok(await sum(page) === '平面：x + y + z ≈ 0.866（t = 0.5）　断面積 S ≈ 2.35619（数値）', `t = 0.5：${await sum(page)}`);
     // S(t) のグラフ 41 点（Worker）
     await page.waitForFunction(() => /41\/41 点/.test(document.querySelector('.solid-sg').getAttribute('aria-label')), null, { timeout: 120000 });
     ok(await inked(page) > 0, 'S(t) のグラフ 41 点が届く・3D に描く');
     // 法線を (1, 2, 2) に：式が変わり、t は箱の真ん中から
     for (const [i, v] of [[1, '2'], [2, '2']]) { await page.locator(`.iq-tn[data-i="${i}"]`).fill(v); await page.locator(`.iq-tn[data-i="${i}"]`).press('Enter'); }
-    await sumS();
+    await sumS('平面：x + 2y + 2z');
     ok(/^平面：x \+ 2y \+ 2z [=≈] −?[\d.]+（t [=≈] −?[\d.]+）　断面積 S ≈ [\d.]+（数値）$/.test(await sum(page)) && await page.locator('.iq-terr').isHidden(), `法線 (1, 2, 2)：${await sum(page)}`);
     const t122 = Number(await posNum(page)), m122 = (await sum(page)).match(/断面積 S ≈ ([\d.]+)/);
     ok(Math.abs(Number(m122[1]) - Math.PI * (1 - t122 * t122)) < 1e-5, `法線 (1, 2, 2)・t = ${t122}：S = π(1 − t²)（${m122[1]}）`);
@@ -502,17 +503,18 @@ try {
     // 3 つを一度に 0 にして change（1 つずつ打つと、途中の (0, 2, 2) などが読めてしまう）
     await page.evaluate(() => { for (const e of document.querySelectorAll('.iq-tn')) e.value = '0'; document.querySelector('.iq-tn[data-i="2"]').dispatchEvent(new Event('change', { bubbles: true })); }); await wait(page, 300);
     ok(await page.locator('.iq-terr').isVisible() && (await sum(page)).startsWith('平面：x + 2y + 2z'), `法線 (0, 0, 0) は断る：${await page.locator('.iq-terr').textContent()}`);
-    await page.locator('.iq-tn[data-i="0"]').fill('1'); await page.locator('.iq-tn[data-i="1"]').fill('1'); await page.locator('.iq-tn[data-i="2"]').fill('1'); await page.locator('.iq-tn[data-i="2"]').press('Enter'); await sumS();
+    await page.evaluate(() => { for (const e of document.querySelectorAll('.iq-tn')) e.value = '1'; document.querySelector('.iq-tn[data-i="2"]').dispatchEvent(new Event('change', { bubbles: true })); });
+    await sumS('平面：x + y + z');
     // スマホ：斜めのときも t のスライダーの下端 760 以下・法線の欄は 44px 以上
     const lay = await page.evaluate(() => { window.scrollTo(0, 0); const sl = document.querySelector('.solid-row[data-k="pos"]').getBoundingClientRect(); return { slB: Math.round(sl.bottom), tn: [...document.querySelectorAll('.iq-tn')].map(e => Math.round(Math.min(e.getBoundingClientRect().height, e.getBoundingClientRect().width))) }; });
     ok(lay.slB <= 760 && lay.tn.every(h => h >= 44), `スマホ（斜め）：t のスライダーの下端 ${lay.slB}（760 以下）・法線の欄 ${lay.tn}`);
     // 軸に戻す：法線の行を隠し、軸の向き
-    await page.click('.solid-coord [data-ax="z"]'); await wait(page, 300);
+    await page.click('.solid-coord [data-ax="z"]'); await sumS('平面：z = 0');
     ok(await page.locator('.solid-tilt').isHidden() && (await sum(page)).startsWith('平面：z = 0　断面積 S ≈ 3.14159'), `z 軸に戻す：${await sum(page)}`);
     // 「斜め」をもう一度：前の法線（1, 1, 1）。「平面を戻す」で z 軸へ
-    await page.click('.solid-coord [data-ax="n"]'); await sumS();
-    ok((await sum(page)).startsWith('平面：x + y + z'), 'もう一度「斜め」：前に使った法線');
-    await page.click('.solid-pbtn [data-p="reset"]'); await wait(page, 300);
+    await page.click('.solid-coord [data-ax="n"]'); await sumS('平面：x + y + z');
+    ok((await sum(page)).startsWith('平面：x + y + z'), `もう一度「斜め」：前に使った法線（${await sum(page)}）`);
+    await page.click('.solid-pbtn [data-p="reset"]'); await sumS('平面：z = 0');
     ok(await page.locator('.solid-tilt').isHidden() && (await sum(page)).startsWith('平面：z = 0'), '「平面を戻す」で z = 一定へ');
     // 軸を切り替えて計算をやめ、元の軸に戻っても体積が届く（v0.56.0 までは「計算しています…」のまま）
     await page.selectOption('.iq-preset', 'cyl2'); await wait(page, 200);
