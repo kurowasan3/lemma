@@ -1,7 +1,7 @@
 // 学習記録（state.log）の集計（Phase 7・計画 v3 §6.7・§6.8）。DOM を使わない純粋な関数だけ。
 // 記録の形も意味も変えない。画面（app.js の定着度）と点検ツール（tools/log_stats.mjs）が同じ関数を使う。
 import { dayKey } from './scheduler.js';
-export const FILE_VERSION = '0.55.0';
+export const FILE_VERSION = '0.56.0';
 
 export const RESULTS = ['full', 'part', 'none'];
 export const RESULT_NAME = { full: '完答', part: '一部', none: '解けず' };

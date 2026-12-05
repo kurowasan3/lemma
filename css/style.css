@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.55.0';
+  --lemma-version: '0.56.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -255,6 +255,9 @@ textarea.explain:focus { border-color: var(--accent); }
 /* 文字の定数のスライダー（v0.55.0）：t のスライダーの下。式に文字が無いときは出さない */
 .solid-params { display: grid; gap: 6px; margin-top: 10px; }
 .solid-params[hidden] { display: none; }
+/* 「この立体のリンクをコピー」（v0.56.0）：コピーの関数を渡さないときは出さない */
+.iq-sharerow { margin-top: 8px; }
+.iq-sharerow[hidden] { display: none; }
 .solid-params .iq-phead { margin: 0; font-size: var(--fs-13); color: var(--text-2); }
 .solid-row { display: grid; grid-template-columns: 40px var(--tap) 1fr var(--tap) 76px; gap: 6px; align-items: center; }
 .solid-row label { font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--text-2); }

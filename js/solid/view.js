@@ -4,7 +4,8 @@
 //   文字の定数（v0.55.0）：式に a〜w（e・t を除く）の文字があれば、t のスライダーの下に 1 文字 1 行のスライダーを出す（3 つまで）。
 //     動かしている間（input・± の押し続け）は軽い計算だけ（粗い箱・輪郭・3D の断面。視点の中心と大きさは動かし始めたときのまま）。
 //     離したとき（change・± を離したとき・数を打ち込んだとき）に、詰めた箱・断面積・S(t) のグラフ・体積（Worker）を計算し直す
-//   mountSolid(root, { preset })     → { destroy }（app.js から。preset：#solid=<名前> の名前。開いたときに一度だけ読む）
+//   mountSolid(root, { preset, link, share }) → { destroy }（app.js から。preset：#solid=<名前> の名前、link：#solid=src=… の元の文字列。
+//     どちらも開いたときに一度だけ読む。share(frag)：「この立体のリンクをコピー」で呼ぶ。無ければボタンを出さない）
 //   createSolidView(root, deps)      → { destroy, … }（テストでは raf・ResizeObserver・Worker などを差し替える）
 // 後片付け（destroy）：rAF の取り消し・ResizeObserver の disconnect・Worker の停止・自分で付けた listener を外す・
 //   pointer capture の解放・押し続けの timer を止める。2回目の destroy は何もしない
@@ -13,9 +14,10 @@ import * as R from './render.js';
 import * as PN from './panel.js';
 import * as IQ from './ineq.js';
 import * as PR from './presets.js';
-export const FILE_VERSION = '0.55.0';
+import * as UL from './url.js';
+export const FILE_VERSION = '0.56.0';
 // app.js の版の確認用（読み込んだ立体のファイルすべて）。ineq-worker.js は Worker が読む（版は build_dist の検査で揃える）
-export const FILE_VERSIONS = { 'js/solid/view.js': FILE_VERSION, 'js/solid/camera.js': CAM.FILE_VERSION, 'js/solid/render.js': R.FILE_VERSION, 'js/solid/panel.js': PN.FILE_VERSION, 'js/solid/ineq.js': IQ.FILE_VERSION, 'js/solid/presets.js': PR.FILE_VERSION };
+export const FILE_VERSIONS = { 'js/solid/view.js': FILE_VERSION, 'js/solid/camera.js': CAM.FILE_VERSION, 'js/solid/render.js': R.FILE_VERSION, 'js/solid/panel.js': PN.FILE_VERSION, 'js/solid/ineq.js': IQ.FILE_VERSION, 'js/solid/presets.js': PR.FILE_VERSION, 'js/solid/url.js': UL.FILE_VERSION };
 export const DEFAULT_INEQ = 'x^2+y^2<=1, 0<=z<=x';
 // 文字の定数のスライダー：自分で式を入れたときは値 1・範囲 0.1〜3・刻み 0.01。範囲の外の値を打ち込んだら、スライダーの範囲を広げる
 export const PARAM_DEFAULT = Object.freeze({ value: 1, min: 0.1, max: 3 });
@@ -88,6 +90,7 @@ export function createSolidView(root, deps = {}) {
     </div>
     <div class="solid-iqopt">
       <div class="iq-line"><label for="iq-box" class="iq-boxlabel">計算の範囲 |x|, |y|, |z| ≤</label><input id="iq-box" class="iq-box sv-num" type="number" min="1" max="20" step="0.5"></div>
+      <div class="btn-row iq-sharerow"${deps.share ? '' : ' hidden'}><button type="button" class="btn iq-share">この立体のリンクをコピー</button></div>
       <p class="iq-warn" role="status" hidden></p>
       <p class="iq-note" role="status" hidden></p>
       <p class="muted iq-help">不等式はカンマで区切ります。例：x^2+y^2+z^2&lt;=1（球）、x^2+y^2&lt;=1, x^2+z^2&lt;=1（2つの円柱）、y^2+z^2&lt;=sin(x)^2, 0&lt;=x&lt;=pi（回転体）、0&lt;=x&lt;=1, 0&lt;=y&lt;=1, 0&lt;=z&lt;=1（立方体）。使える関数は sqrt・abs・sin・cos・exp。</p>
@@ -435,6 +438,8 @@ export function createSolidView(root, deps = {}) {
   listen($('.iq-src'), 'input', () => { syncPreset(); request(); });
   listen($('.iq-box'), 'input', () => { syncPreset(); request(); });
   listen($('.iq-go'), 'click', () => applyIneq());
+  // 「この立体のリンクをコピー」：描いている立体（式・範囲・今の軸・文字の定数）。URL は書き換えない。何も保存しない
+  listen($('.iq-share'), 'click', () => { if (deps.share) deps.share(UL.solidLink({ src: iq.src, box: iq.box, axis: 'xyz'[pl.c], params: iq.params, pspec: iq.pspec })); });
   listen($('.iq-src'), 'keydown', (e) => { if (e.key === 'Enter') applyIneq(); });
   listen($('.iq-box'), 'change', () => applyIneq());
   listen($('.solid-coord'), 'click', (e) => { const b = e.target.closest('button[data-ax]'); if (b) setAxis(b.dataset.ax); });
@@ -497,10 +502,20 @@ export function createSolidView(root, deps = {}) {
   };
   // 初めの立体：#solid=<名前> の典型例（無い名前なら、くさびで開いて知らせる）。無ければくさび
   //   deps.initial：{ src, box, axis, params }（問題の解説から開くとき。links.js。params は文字の定数の { value, min, max }）。典型例より先に使う
-  const first = deps.initial || (deps.preset ? PR.presetById(deps.preset) : null);
+  //   deps.link：url.js の parseSolidLink の結果（#solid=src=…）。式が読めないときは、くさびで描き、リンクの式を入力欄に残して理由を出す
+  const link = deps.link || null;
+  let first = deps.initial || (link && link.src ? { src: link.src, box: link.box, axis: link.axis, params: link.params } : null) || (deps.preset ? PR.presetById(deps.preset) : null);
+  let linkErr = null;
   if (first) { iq.src = first.src; iq.box = first.box; }
-  loadIneq(iq.src, iq.box, { spec: first && first.params ? first.params : null });
-  $('.iq-src').value = iq.src; $('.iq-box').value = String(iq.box);
+  if (!loadIneq(iq.src, iq.box, { spec: first && first.params ? first.params : null }) && first) {
+    linkErr = iq.err; first = null; iq.src = DEFAULT_INEQ; iq.box = IQ.DEFAULT_BOX; loadIneq(iq.src, iq.box);
+  }
+  $('.iq-src').value = linkErr !== null && link ? link.src : iq.src; $('.iq-box').value = String(linkErr !== null && link ? link.box : iq.box);
+  if (linkErr !== null) { const er = $('.iq-err'); er.hidden = false; er.textContent = linkErr; }
+  if (link) {
+    const lines = [...(linkErr !== null || !link.src ? ['リンクの式を読めませんでした。くさびで開いています。入力欄の式を直して「描く」を押してください。'] : []), ...link.notes];
+    if (lines.length) { const n = $('.iq-note'); n.hidden = false; n.textContent = linkErr !== null || !link.src ? lines.join(' ') : `リンクの一部を直して開きました：${lines.join('、')}`; }
+  }
   syncPreset();
   measure();
   const c0 = first ? 'xyz'.indexOf(first.axis) : 2;
@@ -540,4 +555,6 @@ export function createSolidView(root, deps = {}) {
   };
 }
 
-export function mountSolid(root, opts = {}) { return createSolidView(root, { preset: opts.preset || null }); }
+export function mountSolid(root, opts = {}) {
+  return createSolidView(root, { preset: opts.preset || null, link: opts.link ? UL.parseSolidLink(opts.link) : null, share: opts.share || null });
+}
