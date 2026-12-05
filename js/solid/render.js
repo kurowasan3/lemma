@@ -3,7 +3,7 @@
 //     proj：{ u, v（画面の横・縦の向き）, c:[x,y,z]（画面の中心に来る点）, scale（1 あたりの CSS px）, width, height（CSS px）, dpr }
 //     theme：{ text, text3, primary, primarySoft, bg, font }（CSS の変数の値。明るい・暗いの両方に従う）
 //   大きさが 0 の canvas には何もしない（隠れている間・配置の前）
-export const FILE_VERSION = '0.56.0';
+export const FILE_VERSION = '0.57.0';
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
@@ -27,6 +27,7 @@ export function projector(proj) {
 // 不等式で表す立体：囲む箱（薄い破線）・座標軸（axes が false なら描かない）・いくつかの t の断面の境界（今の t から遠いほど薄く）・
 //   今の断面（塗りと線）。隠れた線の判定はしない（境界の線を重ねるだけ）
 //   data：{ c（軸）, bb:[[x0,x1],[y0,y1],[z0,z1]], slices:[{ t, loops }], cur:{ t, loops }, tRange:[t0,t1], axes }
+//     E（v0.57.0・斜めの平面）：[U, V, n̂]。あれば slices・cur の (u, v) と t は斜めの座標（c は使わない）。bb は元の座標の箱
 export function drawIneqScene(ctx, data, proj, theme) {
   const cv = ctx.canvas;
   if (!cv || !cv.width || !cv.height || !(proj.width > 0) || !(proj.height > 0)) return false;
@@ -35,7 +36,10 @@ export function drawIneqScene(ctx, data, proj, theme) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const { c, bb } = data, PA = [[1, 2], [0, 2], [0, 1]], [ui, vi] = PA[c];
-  const P3 = (u, v, t) => { const q = [0, 0, 0]; q[c] = t; q[ui] = u; q[vi] = v; return P(q); };
+  // 斜めの平面（v0.57.0）：data.E = [U, V, n̂]（tiltSolid の座標）があれば、(u, v, t) を元の座標 U·u + V·v + n̂·t へ
+  const E = data.E || null;
+  const P3 = E ? (u, v, t) => P([0, 1, 2].map(k => E[0][k] * u + E[1][k] * v + E[2][k] * t))
+    : (u, v, t) => { const q = [0, 0, 0]; q[c] = t; q[ui] = u; q[vi] = v; return P(q); };
   // 外接する箱
   ctx.save(); ctx.strokeStyle = theme.text3; ctx.globalAlpha = 0.4; ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
   const corner = (i, j, k) => P([bb[0][i], bb[1][j], bb[2][k]]);

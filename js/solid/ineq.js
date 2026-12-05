@@ -7,7 +7,7 @@
 //   決めていないので、16ulp で足りるかは〔未検証〕。式の中の小数（0.1 など）は、float の値の前後 1ulp も含める。
 //   断面の平面の2つの座標は P1 と同じ（x = t は (y, z)、y = t は (x, z)、z = t は (x, y)）。何も保存しない
 import { parse, splitRelation, compile, freeVars } from '../parser.js';
-export const FILE_VERSION = '0.56.0';
+export const FILE_VERSION = '0.57.0';
 
 export const MAX_PARTS = 4;          // カンマで区切った条件の数（1つの条件は「a <= b」か「a <= b <= c」）
 export const DEFAULT_BOX = 3;        // 計算の範囲 |x|,|y|,|z| ≤ B
@@ -54,6 +54,7 @@ const AX = 'xyz';
 // 時間の上限（v0.53.0）：volume・sectionArea が deadline を受け取って動いている間だけ DL に入れ、線を1本調べるごとに確かめる。
 //   過ぎたら OVER_TIME を投げる（1回の断面積の計算が長いと、volume の上限を大きく超えることがあったため。90 秒に 227 秒）
 export const OVER_TIME = { overTime: true };
+const TOO_MANY = { tooMany: true };   // v0.57.0：区画・標本のヒントが多すぎる（sectionArea が範囲だけにする）
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 let DL = Infinity;
 const checkTime = () => { if (DL !== Infinity && now() > DL) throw OVER_TIME; };
@@ -220,10 +221,12 @@ export function areaBounds(sol, c, tI, { box = DEFAULT_BOX, depth = 10, probes =
   return { lo: inside, hi: inside + boundary, cells, touches, probes: pr, candU: [...cand], leaves };
 }
 // 方法 A が見る区間が、点 (u, v) を含むか（u の線を A と同じ方法で調べる）
+//   v0.57.0：A と同じく probe（区間演算で標本の間を探す）を使う。前は使わず、細い線分（斜めの断面の端など）を「見落とし」と数え、
+//   値が正しくても範囲だけになっていた（P4b-0。外れた点の条件の最小値は 7e-4〜9e-3 で、どれも立体のはっきり中）
 function probesMissed(sol, c, t, probes, B, NV) {
   const cache = new Map(); let missed = 0;
   for (const [u, v] of probes) {
-    let iv = cache.get(u); if (!iv) { iv = lineIntervals(sol, c, t, u, B, NV); cache.set(u, iv); }
+    let iv = cache.get(u); if (!iv) { iv = lineIntervals(sol, c, t, u, B, NV, null, null, true); cache.set(u, iv); }
     if (!iv.some(x => v >= x.lo - 1e-12 && v <= x.hi + 1e-12)) missed++;
   }
   return missed;
@@ -389,7 +392,7 @@ function vertexBands(sol, c, t, U0, U1, V0, V1, cells) {
 //          間を細かく調べ、区画の v の範囲も標本にする（格子の間に入る細い部分のため）
 //   win：[[u0, u1], [v0, v1]]（立体を囲む箱を少し広げたもの）。格子をこの中だけに置く（同じ本数で細かくなる）。窓の端は立体の外であること
 //   shapeOnly：値（u についての積分）を求めず、断面の形（shape）と、断面があるか（value は 1 か 0）だけを返す（体積で切る所を探すため）
-export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extraU = null, cells = null, seedV = null, win = null, shapeOnly = false } = {}) {
+export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extraU = null, cells = null, seedV = null, win = null, shapeOnly = false, seedMax = undefined } = {}) {
   const B = box, U0 = win ? win[0][0] : -B, U1 = win ? win[0][1] : B, vw = win ? win[1] : null;
   // 1回目：格子の線で区間を探し、その真ん中を hints に集める（重なりを除いて最大 64 個）
   const hintSet = new Set(seedV || []);
@@ -445,7 +448,10 @@ export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extr
         if (iv.length) { add.push(u); found.push(...mids(iv)); }
       }
     }
-    if (add.length) return areaValue(sol, c, t, { box, NV, NU, extraU: ugrid.concat(add), cells: null, seedV: [...hintSet, ...found, ...cellsArr.flatMap(q => [q[2], (q[2] + q[3]) / 2, q[3]])], win, shapeOnly });
+    // 安全弁（v0.57.0）：次の計算の標本のヒントが SEED_MAX を超えるなら、やめて範囲だけにする（sectionArea が TOO_MANY を受けて 'range-only'・reason 'size'）。
+    //   斜めの断面で区間演算が粗くなり区画が増えたときに、線ごとの標本が膨らんでメモリが尽きないように（P4b-0 の III-INT-567）
+    if (add.length && seedMax !== undefined && hintSet.size + found.length + 3 * cellsArr.length > seedMax) throw TOO_MANY;
+    if (add.length) return areaValue(sol, c, t, { box, NV, NU, extraU: ugrid.concat(add), cells: null, seedV: [...hintSet, ...found, ...cellsArr.flatMap(q => [q[2], (q[2] + q[3]) / 2, q[3]])], win, shapeOnly, seedMax });
   }
   // 形の変わり目：隣の格子で形が違えば二分して探す。1つの格子の間に変わり目が2つ以上あっても、二分の途中で分かれれば全部見つける
   const cuts = [{ pos: U0, ia: [], ib: [] }], wcut = 2.5e-7 * B; let fcLines = 0;
@@ -510,27 +516,33 @@ export function areaValue(sol, c, t, { box = DEFAULT_BOX, NV = 96, NU = 96, extr
 //   status：'ok'（A の値が B の範囲の中）／'refined'（細かくして範囲の中に入った）／'range-only'（値は出さず範囲だけ）
 //   食い違いの調べ方（2つ）：A の値が B の範囲の外／B の区画の中心で「中」の点を、A の線の区間が含まない（細い部分の見落とし）
 //   deadline（v0.53.0）：performance.now() の時刻。過ぎたら値は出さず、方法 B の範囲だけを返す（status 'range-only'・reason 'budget'）
+//   安全弁（v0.57.0）：方法 B の区画が SA_LEAVES を超える・方法 A の標本のヒントが SEED_MAX を超えるときも、値は出さず範囲だけ（reason 'size'）。
+//     軸の向きの 42 立体×3 軸×41 点で、区画は最大 51,948（III-INT-202）・ヒントは最大 42（solid_links の体積の計算では 144）なので、どちらにも当たらない。opts.leavesMax・seedMax はテスト用
+export const SA_LEAVES = 200000, SEED_MAX = 20000;
 export function sectionArea(sol, c, t, opts = {}) {
-  if (opts.deadline === undefined || DL !== Infinity) return sectionArea_(sol, c, t, opts);
+  const fallback = (reason) => { const b = areaBounds(sol, c, [t, t], { box: opts.box || DEFAULT_BOX, depth: 8 }); return { value: null, est: null, lo: b.lo, hi: b.hi, status: 'range-only', reason, touches: b.touches }; };
+  if (opts.deadline === undefined || DL !== Infinity) {
+    try { return sectionArea_(sol, c, t, opts); } catch (e) { if (e !== TOO_MANY) throw e; return fallback('size'); }
+  }
   DL = opts.deadline;
   try { return sectionArea_(sol, c, t, opts); }
   catch (e) {
-    if (e !== OVER_TIME) throw e;
+    if (e !== OVER_TIME && e !== TOO_MANY) throw e;
     DL = Infinity;
-    const b = areaBounds(sol, c, [t, t], { box: opts.box || DEFAULT_BOX, depth: 8 });
-    return { value: null, est: null, lo: b.lo, hi: b.hi, status: 'range-only', reason: 'budget', touches: b.touches };
+    return fallback(e === OVER_TIME ? 'budget' : 'size');
   } finally { DL = Infinity; }
 }
 function sectionArea_(sol, c, t, opts) {
   const box = opts.box || DEFAULT_BOX;
   const b = areaBounds(sol, c, [t, t], { box, depth: opts.depth || 10, probes: true });
   const inRange = (v) => v >= b.lo - 1e-9 * (1 + b.hi) && v <= b.hi + 1e-9 * (1 + b.hi);
+  if (b.leaves.length > (opts.leavesMax ?? SA_LEAVES)) throw TOO_MANY;
   const extraU = b.candU, cells = b.leaves;
-  let a = areaValue(sol, c, t, { box, extraU, cells });
+  let a = areaValue(sol, c, t, { box, extraU, cells, seedMax: opts.seedMax ?? SEED_MAX });
   let missed = probesMissed(sol, c, t, b.probes, box, 96);
   let status = 'ok';
   if (!inRange(a.value) || missed) {
-    a = areaValue(sol, c, t, { box, NV: 768, NU: 768, extraU, cells });
+    a = areaValue(sol, c, t, { box, NV: 768, NU: 768, extraU, cells, seedMax: opts.seedMax ?? SEED_MAX });
     missed = probesMissed(sol, c, t, b.probes, box, 768);
     status = inRange(a.value) && !missed ? 'refined' : 'range-only';
   }
@@ -812,4 +824,66 @@ export function contours(sol, c, t, uR, vR, N = 96) {
     loops.push(line.map(q => [q[0], q[1]]));
   }
   return { loops };
+}
+
+// ---------------------------------------------------------------------------------------------
+// 斜めの平面（v0.57.0・P4b-1）：法線 n（整数 3 つ）の平面 n̂·p = t で切る。新しい座標 (u, v, t) = (U·p, V·p, n̂·p)
+//   （U・V・n̂ は直交する単位ベクトル）。tiltSolid は、この座標で読み直した立体（sectionArea・contours・solidBounds に c = 2 で渡す）。
+//   計算の範囲：元の範囲 [−B, B]³ を斜めに見ると |u|, |v|, |t| ≤ √3·B に入るので、範囲は tiltBox(B) = √3·B·1.02（切り上げ）とし、
+//   元の立方体 [−B, B]³ の条件も加える（元の範囲の外を数えないため。軸の向きの計算と同じ立体になる）。
+//   区間演算：新しい座標の箱を、元の座標の箱（その像を囲む、外へ丸めた箱）に移して元の式で計算する。点は元の座標へ移して計算する。
+//   体積は向きによらない（回転で変わらない）ので、体積は軸の向き（x・y・z）の計算を使う（P4b-0 の承認。斜めでは積分しない）
+export const TILT_MAX = 9;           // 法線の成分は −9〜9 の整数（全部 0 は不可）
+export function tiltNormal(nv) {
+  if (!Array.isArray(nv) || nv.length !== 3) return null;
+  const n = nv.map(Number);
+  if (!n.every(k => Number.isInteger(k) && Math.abs(k) <= TILT_MAX) || n.every(k => k === 0)) return null;
+  return n.map(k => k + 0);   // −0 → 0
+}
+export function tiltFrame(nv) {
+  const n = tiltNormal(nv); if (!n) return null;
+  const nrm = (v) => { const l = Math.hypot(...v); return v.map(x => x / l); };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const N = nrm(n), seed = Math.abs(N[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0], U = nrm(cross(seed, N)), V = cross(N, U);
+  return { n, len: Math.hypot(...n), N, U, V, E: [U, V, N] };
+}
+export const tiltBox = (B) => Math.ceil(Math.sqrt(3) * B * 1.02 * 1000) / 1000;
+export function tiltSolid(sol, nv, B) {
+  const F = tiltFrame(nv);
+  if (!F || !sol || !sol.ok) return null;
+  const [U, V, N] = F.E;
+  // 点：元の座標へ（同じ点を続けて調べるので、最後の点の結果を使い回す。条件ごとに作り直さない）
+  let px = NaN, py = NaN, pz = NaN, po = null;
+  const toOrig = (p) => {
+    if (p.x === px && p.y === py && p.z === pz) return po;
+    px = p.x; py = p.y; pz = p.z;
+    return (po = { x: U[0] * px + V[0] * py + N[0] * pz, y: U[1] * px + V[1] * py + N[1] * pz, z: U[2] * px + V[2] * py + N[2] * pz });
+  };
+  // 区間：新しい座標の箱の像を囲む、元の座標の箱。各成分は Σ e·[a, b]（e ≥ 0 なら [e·a, e·b]、負なら [e·b, e·a]）。
+  //   丸めの誤差（積 3 つと和 2 回）は 4·EPS·Σ|e|·max(|a|, |b|) 以下なので、その幅（と最小の正の数）だけ外へ広げる。
+  //   同じ箱を条件ごとに続けて調べるので、最後の箱の結果を使い回す（箱の配列が同じもの）
+  let ex = null, ey = null, ez = null, eo = null;
+  const boxOrig = (env) => {
+    if (env.x === ex && env.y === ey && env.z === ez) return eo;
+    ex = env.x; ey = env.y; ez = env.z;
+    const src = [ex, ey, ez], out = {};
+    for (let k = 0; k < 3; k++) {
+      let lo = 0, hi = 0, mag = 0;
+      for (let i = 0; i < 3; i++) {
+        const e = F.E[i][k], a = src[i][0], b = src[i][1];
+        if (e >= 0) { lo += e * a; hi += e * b; } else { lo += e * b; hi += e * a; }
+        mag += Math.abs(e) * Math.max(Math.abs(a), Math.abs(b));
+      }
+      const m = 4 * EPS * mag + 5e-324;
+      out[AX[k]] = [lo - m, hi + m];
+    }
+    return (eo = out);
+  };
+  const wrap = (cd) => ({ ...cd, f: (p) => cd.f(toOrig(p)), iv: (env) => cd.iv(boxOrig(env)), br: cd.br.map(g => (p) => g(toOrig(p))) });
+  // 元の立方体 |x|, |y|, |z| ≤ B（区間：B − |区間|）
+  const cube = [0, 1, 2].map(k => ({
+    br: [], src: `|${AX[k]}| <= ${B}`, f: (p) => B - Math.abs(p[AX[k]]),
+    iv: (env) => { const a = env[AX[k]], m = Math.max(Math.abs(a[0]), Math.abs(a[1])), l = a[0] <= 0 && a[1] >= 0 ? 0 : Math.min(Math.abs(a[0]), Math.abs(a[1])); return I(B - m, B - l); },
+  }));
+  return { ...sol, conds: [...sol.conds, ...cube].map(wrap), tilt: { n: F.n, len: F.len, E: F.E, box: tiltBox(B), orig: B } };
 }

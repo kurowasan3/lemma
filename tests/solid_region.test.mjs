@@ -154,9 +154,10 @@ const ANA = [
 section('見落とし（試作で見つけた例）と、ほかの場合');
 {
   const sm = RG.sectionArea(RG.parseSolid('(x-0.03)^2+(y-0.03)^2+(z-0.03)^2<=0.0004'), 2, 0.03), smEx = P * 0.0004;
-  ok(sm.status === 'refined' && Math.abs(sm.value - smEx) <= sm.est + 1e-9 && sm.lo <= smEx && smEx <= sm.hi, `小さな球（半径 0.02）：${sm.status}・数値 ${sm.value}（真 ${smEx}）・範囲 [${sm.lo}, ${sm.hi}]`);
+  // v0.57.0（P4b-1）：見落としの確かめにも probe を使うようにして、どちらも 1 回目で「ok」（前は小さな球が refined、細い輪が range-only）
+  ok(sm.status === 'ok' && Math.abs(sm.value - smEx) <= sm.est + 1e-9 && sm.lo <= smEx && smEx <= sm.hi, `小さな球（半径 0.02）：${sm.status}・数値 ${sm.value}（真 ${smEx}）・範囲 [${sm.lo}, ${sm.hi}]`);
   const ring = RG.sectionArea(RG.parseSolid('x^2+y^2>=1, x^2+y^2<=1.0001, -1<=z<=1'), 2, 0), rgEx = P * 0.0001;
-  ok(ring.status === 'range-only' && ring.value === null && ring.lo <= rgEx && rgEx <= ring.hi, `細い輪（幅 5e-5）：${ring.status}・範囲 [${ring.lo}, ${ring.hi}]（真 ${rgEx}）・見落とした点 ${ring.missed}`);
+  ok(ring.status === 'ok' && Math.abs(ring.value - rgEx) <= ring.est + 1e-12 && ring.lo <= rgEx && rgEx <= ring.hi && ring.missed === 0, `細い輪（幅 5e-5）：${ring.status}・数値 ${ring.value}（真 ${rgEx}・誤差の見積もり ${ring.est}）・範囲 [${ring.lo}, ${ring.hi}]・見落とした点 ${ring.missed}`);
   // もっと細い輪（幅 5e-10）：方法 B の範囲は真の値を含む。方法 A の値は見落としを見つけられないことがある（〔制約〕を記録）
   const th = RG.sectionArea(RG.parseSolid('x^2+y^2>=1, x^2+y^2<=1.000000001, -1<=z<=1'), 2, 0), thEx = P * 1e-9;
   ok(th.lo <= thEx && thEx <= th.hi, `ごく細い輪（幅 5e-10）：範囲 [${th.lo}, ${th.hi}] は真の値 ${thEx.toExponential(2)} を含む（状態 ${th.status}・数値 ${th.value}）`);
@@ -359,6 +360,54 @@ section('P4a：文字の定数（v0.55.0）');
     const sol = RG.parseSolid(src), box = 5, c = RG.solidBounds(sol, { box, coarse: true }), f = RG.solidBounds(sol, { box });
     ok(c.coarse && c.bb.every(([a, b], k) => a <= f.bb[k][0] && f.bb[k][1] <= b), `粗い箱は詰めた箱を含む：${src}`);
   }
+}
+
+// ---------------------------------------------------------------------------------------------
+section('P4b-1：斜めの平面（v0.57.0）');
+{
+  const s3 = Math.sqrt(3);
+  ok(JSON.stringify(RG.tiltNormal([1, 2, 2])) === '[1,2,2]' && RG.tiltNormal([0, 0, 0]) === null && RG.tiltNormal([1, 1]) === null && RG.tiltNormal([1.5, 0, 0]) === null && RG.tiltNormal([10, 0, 0]) === null && RG.tiltNormal(['1', '-1', '0']).join() === '1,-1,0', '法線：−9〜9 の整数 3 つ（全部 0・小数・範囲の外・2 つは断る）');
+  let orth = true;
+  for (const n of [[1, 1, 1], [1, 1, 0], [1, 2, 2], [0, 0, 1], [0, 0, -1], [-3, 5, 9], [1, 0, 0]]) {
+    const F = RG.tiltFrame(n), d = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], [U, V, N] = F.E;
+    if (!([d(U, U), d(V, V), d(N, N)].every(x => Math.abs(x - 1) < 1e-15) && [d(U, V), d(U, N), d(V, N)].every(x => Math.abs(x) < 1e-15) && N.every((x, k) => Math.abs(x - n[k] / Math.hypot(...n)) < 1e-15))) orth = false;
+    // 右手系（U × V = n̂）
+    const cr = [U[1] * V[2] - U[2] * V[1], U[2] * V[0] - U[0] * V[2], U[0] * V[1] - U[1] * V[0]];
+    if (!cr.every((x, k) => Math.abs(x - N[k]) < 1e-15)) orth = false;
+  }
+  ok(orth, 'U・V・n̂ は正規直交で右手系、n̂ は法線の向き（7 通り）');
+  ok(RG.tiltBox(3) === 5.301 && RG.tiltBox(1) >= Math.sqrt(3) * 1.02, `計算の範囲は √3·B·1.02 を切り上げ（B = 3 → ${RG.tiltBox(3)}）`);
+  // 球：どの向きでも S(t) = π(1 − t²)。値は真の値に近く、範囲は真の値を含む
+  const ball = RG.parseSolid('x^2+y^2+z^2<=1');
+  for (const n of [[1, 1, 1], [1, 2, 2], [1, 1, 0]]) {
+    const ts = RG.tiltSolid(ball, n, 3);
+    for (const t of [0, 0.37, -0.81]) {
+      const r = RG.sectionArea(ts, 2, t, { box: ts.tilt.box }), ex = P * (1 - t * t), e = Math.abs(r.value - ex);
+      ok(r.status !== 'range-only' && e < 1e-9 && r.lo <= ex && ex <= r.hi, `球を法線 (${n}) の平面 t = ${t} で：${r.status}・誤差 ${e.toExponential(1)}・範囲 [${r.lo.toFixed(4)}, ${r.hi.toFixed(4)}]`);
+    }
+  }
+  // 立方体 [−1, 1]³ を x + y + z = 0 で：正六角形 3√3。式は計算の範囲より大きい板で書き、元の立方体の条件で切り取る
+  for (const [src, B, what] of [['-1<=x<=1, -1<=y<=1, -1<=z<=1', 3, '式の立方体'], ['-10<=x<=10', 1, '範囲 B = 1 の立方体の条件']]) {
+    const ts = RG.tiltSolid(RG.parseSolid(src), [1, 1, 1], B), r = RG.sectionArea(ts, 2, 0, { box: ts.tilt.box }), ex = 3 * s3, e = Math.abs(r.value - ex);
+    ok(r.status !== 'range-only' && e < 1e-9 && r.lo <= ex && ex <= r.hi, `${what}を x + y + z = 0 で：正六角形 3√3（誤差 ${e.toExponential(1)}・範囲 [${r.lo.toFixed(4)}, ${r.hi.toFixed(4)}]）`);
+  }
+  // 囲む箱：粗い箱は斜めの座標で、立方体を斜めに見た範囲 √3·B の中
+  { const ts = RG.tiltSolid(RG.parseSolid('-10<=x<=10'), [1, 1, 1], 1), b = RG.solidBounds(ts, { box: ts.tilt.box, coarse: true });
+    // 〔制約〕立体が元の立方体いっぱいのとき（元の範囲でも端に触れる立体）は、粗い箱の 1 区画（幅 2·√3·B·1.02/64）が斜めの範囲の端に届く
+    ok(b.bb[2][0] <= -s3 && b.bb[2][1] >= s3 && b.bb[2][0] >= -ts.tilt.box && b.bb[2][1] <= ts.tilt.box, `立方体を斜めに見た t の範囲 ±√3 を含み、計算の範囲の中（[${b.bb[2].map(x => x.toFixed(4))}]・範囲 ${ts.tilt.box}）`); }
+  { const ts = RG.tiltSolid(ball, [1, 2, 2], 3), b = RG.solidBounds(ts, { box: ts.tilt.box, coarse: true });
+    ok(!b.touches && b.bb.every(([a, c]) => a <= -1 && c >= 1 && a > -2 && c < 2), `立方体の中の球：斜めの粗い箱は [−1, 1]³ を含み、端に触れない（${JSON.stringify(b.bb.map(r => r.map(x => +x.toFixed(3))))}）`); }
+  // くさび（x^2+y^2<=1, 0<=z<=x）を (1, 1, 1) で：41 点の Simpson が体積 2/3 に近い（S(t) の値の確かめ。折れ目があるので 1e-3）
+  { const ts = RG.tiltSolid(RG.parseSolid('x^2+y^2<=1, 0<=z<=x'), [1, 1, 1], 3), b = RG.solidBounds(ts, { box: ts.tilt.box, coarse: true }), [a0, a1] = b.bb[2];
+    let sum = 0; const h = (a1 - a0) / 40;
+    for (let k = 0; k <= 40; k++) { const r = RG.sectionArea(ts, 2, a0 + h * k, { box: ts.tilt.box }); sum += (r.value ?? NaN) * (k === 0 || k === 40 ? 1 : k % 2 ? 4 : 2); }
+    const V = sum * h / 3, e = Math.abs(V / (2 / 3) - 1);
+    ok(e < 1e-3, `くさびを (1, 1, 1) の平面で 41 点：Simpson ${V.toFixed(6)}（体積 2/3、相対差 ${e.toExponential(1)}。体積は向きによらない）`); }
+  // 安全弁：区画・標本のヒントの上限を超えたら範囲だけ（reason 'size'）。範囲は真の値を含む
+  { const ts = RG.tiltSolid(ball, [1, 1, 1], 3), ex = P;
+    const a = RG.sectionArea(ts, 2, 0, { box: ts.tilt.box, leavesMax: 10 }), b = RG.sectionArea(ts, 2, 0, { box: ts.tilt.box, deadline: performance.now() + 60000, leavesMax: 10 });
+    ok(RG.SA_LEAVES === 200000 && RG.SEED_MAX === 20000 && [a, b].every(r => r.status === 'range-only' && r.reason === 'size' && r.value === null && r.lo <= ex && ex <= r.hi), `区画が上限を超えたら範囲だけ（reason ${a.reason}・範囲 [${a.lo.toFixed(3)}, ${a.hi.toFixed(3)}]）`); }
+  ok(RG.tiltSolid(RG.parseSolid('x<='), [1, 1, 1], 3) === null && RG.tiltSolid(ball, [0, 0, 0], 3) === null, '読めない式・使えない法線は null');
 }
 
 console.log(`solid_region: ${pass} OK, ${fail} FAIL（${((Date.now() - T0) / 1000).toFixed(1)}秒）`);
