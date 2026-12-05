@@ -31,6 +31,8 @@ const typePos = async (page, v) => { const pin = page.locator('.solid-row[data-k
 const draw = async (page, src, box) => { await page.locator('.iq-src').fill(src); if (box !== undefined) await page.locator('.iq-box').fill(String(box)); await page.click('.iq-go'); await wait(page, 400); };
 // 文字の定数のスライダー：input だけ（動かしている間）。release なら change も（離したとき）
 const setParam = (page, n, v, release = false) => page.evaluate(([n, v, release]) => { const r = document.querySelector(`.solid-row[data-k="p-${n}"] input[type=range]`); r.value = String(v); r.dispatchEvent(new Event('input', { bubbles: true })); if (release) r.dispatchEvent(new Event('change', { bubbles: true })); }, [n, v, release]);
+// クリップボード：書いた文字を window.__copied に（Chromium と WebKit で同じに確かめる）
+const stubClipboard = (page) => page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.__copied = t; } }, configurable: true }); window.__copied = null; });
 const volumeDone = (page) => page.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('.solid-more').textContent), null, { timeout: 90000 });
 
 try {
@@ -403,7 +405,66 @@ try {
     await page.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('#solid-inline .solid-more').textContent), null, { timeout: 90000 });
     const m97 = (await page.locator('#solid-inline .solid-more').textContent()).match(/体積 ∫ S\(t\) dt ≈ ([\d.]+)（数値）/);
     ok(m97 && Math.abs(Number(m97[1]) - (6 * Math.PI - 8 / 3)) < 1e-4, `解説から開く III-INT-097：体積 ${m97 && m97[1]}（6π − 8/3 = 16.1829）`);
+    // 解説の中にもリンクのコピー（v0.56.0）。範囲は問題の範囲（0.5〜1.73）も書く
+    await stubClipboard(page);
+    await page.click('#solid-inline .iq-share'); await wait(page, 200);
+    const c97 = await page.evaluate(() => window.__copied);
+    ok(await page.locator('#solid-inline .iq-share').isVisible() && /#solid=src=y%5E2%2Bz%5E2%3C%3Dr%5E2%2C%20abs\(x\)%2Babs\(y\)%3C%3D3%2Fr&box=7&axis=z&r=1~0.5~1.73$/.test(c97 || ''), `解説の中からもコピーできる：${c97}`);
     ok(page.errors.length === 0, `文字の定数：ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
+
+  // ---------- P4c：リンクで開く・リンクをコピー（v0.56.0。開いたときに一度だけ読む・URL を書き換えない・保存しない）
+  {
+    const { ctx, page } = await openPage(browser);
+    await installGuard(ctx);
+    await page.goto(U + '#today'); await wait(page, 1200);
+    await mark(page, 'url');
+    const s0u = await snapshot(page);
+    const L1 = '#solid=src=x%5E2%2By%5E2%3C%3Dr%5E2%2C%200%3C%3Dz%3C%3Dh&box=3&axis=x&h=1~0.5~2&r=1.5';
+    await page.goto(U + L1); await page.waitForSelector('.solid-cv'); await wait(page, 800);
+    const st1 = await page.evaluate(() => ({ src: document.querySelector('.iq-src').value, box: document.querySelector('.iq-box').value, ax: document.querySelector('.solid-coord .on')?.dataset.ax,
+      h: [...document.querySelectorAll('.solid-row[data-k="p-h"] input[type=range]')].map(e => [e.min, e.max, e.value])[0], r: [...document.querySelectorAll('.solid-row[data-k="p-r"] input[type=range]')].map(e => e.value)[0], note: document.querySelector('.iq-note').hidden }));
+    ok(st1.src === 'x^2+y^2<=r^2, 0<=z<=h' && st1.box === '3' && st1.ax === 'x' && JSON.stringify(st1.h) === '["50","200","100"]' && st1.r === '150' && st1.note, `リンクで開く：式・範囲・軸・文字の値と範囲（${JSON.stringify(st1)}）`);
+    ok((await sum(page)).startsWith('平面：x = 0　h = 1、r = 1.5　断面積 S ≈'), `リンクで開いた要約：${await sum(page)}`);
+    // 操作しても URL は変わらない
+    await page.click('.solid-row[data-k="pos"] .sv-step[data-s="1"]'); await setParam(page, 'r', 120, true); await page.click('.solid-coord [data-ax="z"]'); await wait(page, 300);
+    ok(new URL(page.url()).hash === L1, '操作しても URL は書き換えない');
+    // コピー：描いている立体（今の軸 z・r = 1.2）。そのリンクで開き直すと同じ状態
+    await stubClipboard(page);
+    await page.click('.iq-share'); await wait(page, 200);
+    const copied = await page.evaluate(() => window.__copied);
+    ok(copied === U + '#solid=src=x%5E2%2By%5E2%3C%3Dr%5E2%2C%200%3C%3Dz%3C%3Dh&box=3&axis=z&h=1~0.5~2&r=1.2' && new URL(page.url()).hash === L1, `リンクをコピー（URL は書き換えない）：${copied}`);
+    await page.goto(copied); await page.waitForSelector('.solid-cv'); await wait(page, 800);
+    ok((await sum(page)).startsWith('平面：z = 0.5　h = 1、r = 1.2　断面積 S ≈ 4.52389'), `コピーしたリンクで開き直すと同じ状態：${await sum(page)}`);
+    // 手で書いたリンク（+・<=・空白をそのまま）：x+y+z ≤ 1 の三角錐、体積 1/6
+    await page.goto(U + '#solid=src=x+y+z<=1, x>=0, y>=0, z>=0'); await page.waitForSelector('.solid-cv'); await wait(page, 800);
+    ok(await page.locator('.iq-src').inputValue() === 'x+y+z<=1, x>=0, y>=0, z>=0' && await page.locator('.iq-err').isHidden(), '手で書いたリンク：+ は空白にならない');
+    await volumeDone(page);
+    const mt = (await more(page)).match(/体積 ∫ S\(t\) dt ≈ ([\d.]+)（数値）/);
+    ok(mt && Math.abs(Number(mt[1]) - 1 / 6) < 1e-5, `手で書いたリンクの体積 ${mt && mt[1]}（1/6）`);
+    // 式が読めないリンク：くさびで描き、リンクの式を入力欄に残して理由を出す
+    await page.goto(U + '#solid=src=x^2+q^2<=&axis=x'); await page.waitForSelector('.solid-cv'); await wait(page, 800);
+    ok(await page.locator('.iq-src').inputValue() === 'x^2+q^2<=' && await page.locator('.iq-err').isVisible() && (await page.locator('.iq-note').textContent()).startsWith('リンクの式を読めませんでした。くさびで開いています。') && (await sum(page)).startsWith('平面：z = 0.5　断面積 S ≈'),
+      `読めない式：くさびで描き、入力欄に残す（理由「${await page.locator('.iq-err').textContent()}」）`);
+    await page.locator('.iq-src').fill('x^2+q^2<=1'); await page.click('.iq-go'); await wait(page, 400);
+    ok(await page.locator('.iq-err').isHidden() && await page.locator('.solid-row[data-k="p-q"]').count() === 1, '入力欄で直して「描く」と描ける');
+    // 直した所の知らせ（1 行）
+    await page.goto(U + '#solid=src=x^2+y^2+z^2<=1&box=40&axis=w&foo=1'); await page.waitForSelector('.solid-cv'); await wait(page, 800);
+    ok(await page.locator('.iq-box').inputValue() === '20' && (await page.locator('.iq-note').textContent()) === 'リンクの一部を直して開きました：範囲は 1〜20 です（20 にしました）、軸「w」は使えません（z にしました）、知らない項目「foo」は使いません', `直した所を知らせる：${await page.locator('.iq-note').textContent()}`);
+    // 壊れた %：空間の断面はくさびで開いて知らせる。ほかの画面（#search=）も止まらない（v0.55.0 までは振り分けが止まった）
+    await page.goto(U + '#solid=src=x%E0'); await page.waitForSelector('.solid-cv'); await wait(page, 800);
+    ok((await page.locator('.iq-note').textContent()).includes('% の並びが壊れています') && (await sum(page)).startsWith('平面：z = 0.5　断面積 S ≈'), `壊れた %（#solid）：${await page.locator('.iq-note').textContent()}`);
+    // 典型例の名前は今までどおり
+    await page.goto(U + '#solid=cyl3'); await page.waitForSelector('.solid-cv'); await wait(page, 800);
+    ok(await page.locator('.iq-preset').inputValue() === 'cyl3' && await page.locator('.iq-note').isHidden(), '#solid=cyl3 は今までどおり典型例');
+    await mark(page, null);
+    const w = (await callsIn(page, 'url')).filter(c => c.op !== 'get'), du = sameSnapshot(s0u, await snapshot(page));
+    ok(w.length === 0 && du.length === 0, `リンクで開く・コピーするあいだ保存を書かない・全キーと値が一致（${JSON.stringify(w.map(c => c.key))}・${du}）`);
+    // 検索の画面は離れるときにスクロール位置を書く（今までの動き）ので、保存の確かめのあとに
+    await page.goto(U + '#search=%E0'); await wait(page, 1200);
+    ok(await page.evaluate(() => document.body.dataset.tab) === 'search' && page.errors.length === 0, '壊れた %（#search）でも画面の振り分けは止まらない');
+    ok(page.errors.length === 0, `リンク：ページのエラーなし ${page.errors}`);
     await ctx.close();
   }
 
@@ -564,6 +625,7 @@ try {
     await setParam(page, 'r', 150); await setParam(page, 'r', 120, true);
     await page.click('.solid-row[data-k="p-r"] .sv-step[data-s="1"]');
     await page.locator('.solid-row[data-k="p-r"] .sv-num').fill('2.5'); await page.locator('.solid-row[data-k="p-r"] .sv-num').press('Enter');
+    await page.click('.iq-share');   // リンクのコピー（v0.56.0）
     await page.locator('.iq-src').fill('x^2+t<=1'); await page.click('.iq-go');
     await page.selectOption('.iq-preset', 'cyl3');
     await page.click('.solid-coord [data-ax="y"]');

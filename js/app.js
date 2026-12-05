@@ -31,7 +31,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.55.0';
+const VERSION = '0.56.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -372,7 +372,13 @@ function route() {
   if (!ready) { view.innerHTML = '<p class="muted" style="padding:40px 4px">問題データを読み込んでいます…</p>'; return; }
   let tab = (location.hash || '#today').slice(1);
   let arg = '';
-  if (tab.includes('=')) { arg = decodeURIComponent(tab.slice(tab.indexOf('=') + 1)); tab = tab.slice(0, tab.indexOf('=')); }
+  if (tab.includes('=')) {
+    // 壊れた % の並び（例：#search=%E0）で decodeURIComponent が例外を投げ、画面の振り分けが止まっていた（v0.56.0 で直す）。
+    //   読めないときは引数なしで開いて知らせる（空間の断面は元の URL を自分で読む）
+    const raw = tab.slice(tab.indexOf('=') + 1);
+    tab = tab.slice(0, tab.indexOf('='));
+    try { arg = decodeURIComponent(raw); } catch { arg = ''; if (tab !== 'solid') toast('リンクの一部を読めませんでした（% の並びが壊れています）'); }
+  }
   // 共有リンク：#set=<問題セットID>、#ids=<問題ID,…>（開いたら「今日」に戻してから出題）
   if (tab === 'set' || tab === 'ids') {
     history.replaceState(null, '', '#today');
@@ -2448,6 +2454,8 @@ function gmodeSwitch(mode, withSolid) {
 
 // ---------- 空間の断面。js/solid/ は開いたときに読み込む。何も保存しない
 //   #solid=<名前>：典型例で開く（開いたときに一度だけ読む。画面の操作では URL を書き換えない）
+//   #solid=src=<式>&box=…&axis=…&<文字>=…：式で開く（v0.56.0。読み方は js/solid/url.js。元の URL を渡す）
+//   「この立体のリンクをコピー」：copyLink（問題セットの共有リンクと同じ）
 let solidReq = 0;
 const onSolidHash = (h) => h === '#solid' || h.startsWith('#solid=');
 function renderSolidPage(preset = null) {
@@ -2464,7 +2472,8 @@ function renderSolidPage(preset = null) {
     checkSolidVersions(M);
     const host = $('.solid-page .solid-host');
     if (!host) return;
-    const v = M.mountSolid(host, { preset });
+    const raw = hash.startsWith('#solid=') ? hash.slice('#solid='.length) : '';
+    const v = M.mountSolid(host, { preset: raw.startsWith('src=') ? null : preset, link: raw.startsWith('src=') ? raw : null, share: (frag) => copyLink(shareURL(frag)) });
     activeGraphs.push(v);
   }).catch((e) => {
     if (location.hash !== hash || !onSolidHash(hash) || req !== solidReq) return;
@@ -2507,7 +2516,7 @@ function bindSolidLink(root, id) {
       if (!host.isConnected) return;   // 読み込みのあいだに次の問題へ進んだ
       checkSolidVersions(M);
       host.innerHTML = ''; host.classList.add('solid-host');
-      view = M.createSolidView(host, { initial: { src: lk.src, box: lk.box, axis: lk.axis, params: lk.params || null } });
+      view = M.createSolidView(host, { initial: { src: lk.src, box: lk.box, axis: lk.axis, params: lk.params || null }, share: (frag) => copyLink(shareURL(frag)) });
       activeGraphs.push(view);
       btn.textContent = solidLinkLabel(lk, true); btn.setAttribute('aria-expanded', 'true');
     }).catch((err) => {
