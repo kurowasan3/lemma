@@ -184,7 +184,8 @@ try {
       EventTarget.prototype.removeEventListener = function (t, f, o) { const i = live.findIndex(x => x[0] === this && x[1] === t && x[2] === f && x[3] === capt(o)); if (i >= 0) live.splice(i, 1); return rem.call(this, t, f, o); };
       const frames = new Map(); let fid = 0, cancelled = 0, disconnected = 0, made = 0, terminated = 0, posted = 0;
       class RO { constructor(cb) { this.cb = cb; } observe() {} disconnect() { disconnected++; } }
-      class FakeWorker { constructor() { made++; } postMessage() { posted++; } terminate() { terminated++; } }
+      // 受け取りを付けたとすぐに「読み込みが終わった」（'ready'）を送る代役（v0.58.1：画面は ready のあとに頼む・やめる）
+      class FakeWorker { constructor() { made++; } set onmessage(f) { this._m = f; f({ data: { kind: 'ready' } }); } get onmessage() { return this._m; } postMessage() { posted++; } terminate() { terminated++; } }
       const deps = { raf: (f) => { frames.set(++fid, f); return fid; }, caf: (id) => { if (frames.delete(id)) cancelled++; }, ResizeObserver: RO, Worker: FakeWorker };
       const host = document.createElement('div'); host.style.width = '360px'; document.body.prepend(host);
       const v = V.createSolidView(host, deps);
@@ -370,7 +371,7 @@ try {
       const V = await import('/js/solid/view.js');
       const host = document.createElement('div'); host.id = 'hp'; host.style.cssText = 'width:360px;position:absolute;top:0;left:0;z-index:99;background:#fff'; document.body.prepend(host);
       let posts = 0;
-      class FW { constructor() {} postMessage() { posts++; } terminate() {} }
+      class FW { constructor() {} set onmessage(f) { this._m = f; f({ data: { kind: 'ready' } }); } get onmessage() { return this._m; } postMessage() { posts++; } terminate() {} }
       const v = V.createSolidView(host, { Worker: FW, initial: { src: 'y^2+z^2<=r^2, abs(x)+abs(y)<=3/r', box: 7, axis: 'z', params: { r: { value: 1, min: 0.5, max: 1.73 } } } });
       await new Promise(r => setTimeout(r, 300));
       const h0 = v.state.heavy, p0 = posts, rg = host.querySelector('.solid-row[data-k="p-r"] input[type=range]');
@@ -529,7 +530,7 @@ try {
       const V = await import('/js/solid/view.js');
       const host = document.createElement('div'); host.style.cssText = 'width:360px;position:absolute;top:0;left:0;z-index:99;background:#fff'; document.body.prepend(host);
       const msgs = []; let made = 0, killed = 0;
-      class FW { constructor() { made++; } postMessage(m) { msgs.push(m); } terminate() { killed++; } }
+      class FW { constructor() { made++; } set onmessage(f) { this._m = f; f({ data: { kind: 'ready' } }); } get onmessage() { return this._m; } postMessage(m) { msgs.push(m); } terminate() { killed++; } }
       const v = V.createSolidView(host, { Worker: FW, initial: { src: 'x^2+y^2+z^2<=1', box: 3, axis: 'z' } });
       await new Promise(r => setTimeout(r, 200));
       host.querySelector('.solid-coord [data-ax="n"]').click();
@@ -708,7 +709,7 @@ try {
     const w = (await callsIn(page, 'url')).filter(c => c.op !== 'get');
     ok(w.length === 0, `#solid=<名前> で開く・操作のあいだ保存を書かない（${JSON.stringify(w.map(c => c.key))}）`);
     ok(page.errors.length === 0, `#solid=<名前>：ページのエラーなし ${page.errors}`);
-    if (page.errors.length || process.env.SOLID_TRACE || name === 'webkit') console.log('    〔調査〕#solid=<名前> の記録：\n      ' + trace.join('\n      '));
+    if (page.errors.length || process.env.SOLID_TRACE) console.log('    〔調査〕#solid=<名前> の記録：\n      ' + trace.join('\n      '));
     await ctx.close();
   }
 
@@ -726,6 +727,32 @@ try {
     await page.selectOption('.iq-preset', 'cyl3'); await page.reload(); await page.waitForSelector('.solid-cv');
     await page.selectOption('.iq-preset', 'sphere'); await page.goto(U + '#solid=cone'); await page.waitForSelector('.solid-cv'); await wait(page, 1500);
     ok(page.errors.length === 0, `頼んだ直後に Worker をやめても、ページのエラーなし（Worker を ${wk} 回作った。${page.errors.slice(0, 3)}）`);
+    // 読み込みの途中の Worker：やめずに頼みを差し替え、読み終えたら最後の頼みだけを送る。destroy は読み終えてから止める（代役で確かめる）
+    const hs = await page.evaluate(async () => {
+      const V = await import('/js/solid/view.js');
+      const host = document.createElement('div'); host.style.cssText = 'width:360px;position:absolute;top:0;left:0;z-index:99;background:#fff'; document.body.prepend(host);
+      const ws = [];
+      class SW { constructor() { this.posted = []; this.killed = 0; ws.push(this); } postMessage(m) { this.posted.push(m); } terminate() { this.killed++; } ready() { this.onmessage({ data: { kind: 'ready' } }); } }
+      const v = V.createSolidView(host, { Worker: SW, initial: { src: 'x^2+y^2+z^2<=1', box: 3, axis: 'z' } });
+      await new Promise(r => setTimeout(r, 200));
+      const before = ws.map(w => [w.posted.length, w.killed]);
+      host.querySelector('.solid-coord [data-ax="x"]').click(); await new Promise(r => setTimeout(r, 100));
+      host.querySelector('.solid-coord [data-ax="y"]').click(); await new Promise(r => setTimeout(r, 100));
+      const mid = { n: ws.length, posted: ws[0].posted.length, killed: ws[0].killed };
+      ws[0].ready();
+      const after = { posted: ws[0].posted.map(m => m.c), killed: ws[0].killed };
+      // もう 1 つ：作った直後（読み込みの途中）に destroy → すぐには止めず、読み終えたら止める
+      host.querySelector('.solid-coord [data-ax="z"]').click(); await new Promise(r => setTimeout(r, 100));
+      const n2 = ws.length, w2 = ws[ws.length - 1];
+      v.destroy();
+      const k0 = w2.killed; w2.ready();
+      const res = { before, mid, after, n2, k0, k1: w2.killed, posted2: w2.posted.length };
+      host.remove();
+      return res;
+    });
+    ok(JSON.stringify(hs.before) === '[[0,0]]' && hs.mid.n === 1 && hs.mid.posted === 0 && hs.mid.killed === 0, `読み込みの途中は頼まず、軸を変えてもやめない（Worker ${hs.mid.n} つ・頼む ${hs.mid.posted}・止める ${hs.mid.killed}）`);
+    ok(JSON.stringify(hs.after.posted) === '[1]' && hs.after.killed === 0, `読み終えたら最後の頼み（y = 一定）だけを送る（${JSON.stringify(hs.after)}）`);
+    ok(hs.n2 === 2 && hs.k0 === 0 && hs.k1 === 1 && hs.posted2 === 0, `読み込みの途中の destroy は、読み終えてから止める（止める ${hs.k0} → ${hs.k1}・頼む ${hs.posted2}）`);
     await ctx.close();
   }
 

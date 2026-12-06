@@ -7,9 +7,10 @@
 //     返す：{ id, kind:'point', t, value, est, lo, hi, status, reason, touches }
 //   時間の上限（v0.52.0）：1つの仕事は始めてから JOB_MS まで。過ぎたら、残りの点は方法 B の範囲だけ（value null）にし、
 //   体積は残りの時間で計算する（無ければすぐに範囲だけ。reason 'budget'）。とても細い断面ばかりの立体で終わらないことがあったため
+//   読み込みが終わったら { kind:'ready' } を送る（v0.58.1。画面はそのあとにだけ頼む・やめる）
 //   何も保存しない
 import * as IQ from './ineq.js';
-export const FILE_VERSION = '0.58.0';
+export const FILE_VERSION = '0.58.1';
 export const JOB_MS = 120000;
 export const POINT_MS = 20000;
 
@@ -45,3 +46,5 @@ self.onmessage = (e) => {
   });
   if (tilt) self.postMessage({ id, kind: 'done' }); else vol();
 };
+// 読み込みが終わった知らせ（v0.58.1）：画面はこのあとにだけ計算を頼み、やめる（読み込みの途中でやめると WebKit がエラーを出すため）
+self.postMessage({ kind: 'ready' });
