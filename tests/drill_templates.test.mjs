@@ -1,4 +1,4 @@
-// 計算トレーニング（js/drill.js）のテンプレートの回帰テスト（v0.58.2）
+// 計算トレーニング（js/drill.js）のテンプレートの回帰テスト（v0.58.2・v0.59.0）
 //   node tests/drill_templates.test.mjs
 // 1. 全テンプレート：種を固定した乱数で多数回作り、どの問題も
 //    ・答えの書式が「番号なしの1つの欄」として読める（先頭の「(2)」を小問の番号と読まれて係数が消えない）
@@ -7,8 +7,15 @@
 //    ことを確かめる（作り直しが起きない＝捨てられる問題が無い）。
 // 2. makeProblem：分野ごとに多数回呼び、以前は出なかった問題（tan の微分・展開せよ）が出題される。
 // 3. 採点：v0.58.1 まで係数が消えていたテンプレートで、正しい答えが正解、係数の違う答えが不正解になる。
-import { GEN, formOK, makeProblem } from '../js/drill.js';
+// 4. ID・種・メタデータ（v0.59.0）：ID の形と一意性・消えていないこと（tests/golden/drill-ids.txt）、
+//    5軸・目安の秒数・解法カードの ID、同じ ID と種から同じ問題、計算帯の判定。
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { GEN, TEMPLATES, formOK, makeProblem, makeFromTemplate, templateById, bandOf } from '../js/drill.js';
 import { parseSpec, checkField } from '../js/answer.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 let pass = 0, fail = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log('FAIL', msg); } };
@@ -37,12 +44,12 @@ const self = (f) => checkField(f, { mode: 'plain', text: f.kind === 'expr' ? f.v
 const N = 500;
 let templates = 0;
 for (const [topic, list] of Object.entries(GEN)) {
-  list.forEach((gen, i) => {
+  list.forEach((tpl, i) => {
     templates++;
     seed(1000 * templates + 7);
     let bad = 0, firstErr = '';
     for (let k = 0; k < N; k++) {
-      const p = gen();
+      const p = tpl.gen();
       let why = '';
       try {
         const { f, err } = readAns(p);
@@ -52,7 +59,7 @@ for (const [topic, list] of Object.entries(GEN)) {
       } catch (e) { why = `読めない：${e.message}`; }
       if (why) { bad++; if (!firstErr) firstErr = `${why}  ans=${p.ans}`; }
     }
-    ok(bad === 0, `${topic}#${i}：${N}回中 ${bad}回 捨てられる（${firstErr}）`);
+    ok(bad === 0, `${tpl.id}（${topic}#${i}）：${N}回中 ${bad}回 捨てられる（${firstErr}）`);
   });
 }
 Math.random = realRandom;
@@ -74,28 +81,28 @@ function grade(p, user) { const { f } = readAns(p); return checkField(f, { mode:
 
 // diff#1：y=sin2x cos x（a=2, b=1）
 {
-  const p = withRandom([0.3, 0.0], () => GEN.diff[1]());
+  const p = withRandom([0.3, 0.0], () => GEN.diff[1].gen());
   ok(p.q === 'y=\\sin 2x\\cos x', `diff#1 の問題が想定と違う：${p.q}`);
   ok(grade(p, '2cos(2x)cos(x)-sin(2x)sin(x)'), 'diff#1：正しい答えが不正解になる');
   ok(!grade(p, 'cos(2x)cos(x)-sin(2x)sin(x)'), 'diff#1：係数 2 の抜けた答えが正解になる');
 }
 // diff#3：y=(x+2)/(x+3)（a=1, b=2, c=1, d=3 → y'=1/(x+3)^2）
 {
-  const p = withRandom([0.6, 0.65, 0.0, 0.75], () => GEN.diff[3]());
+  const p = withRandom([0.6, 0.65, 0.0, 0.75], () => GEN.diff[3].gen());
   ok(p.q === 'y=\\dfrac{x+2}{x+3}', `diff#3 の問題が想定と違う：${p.q}`);
   ok(grade(p, '1/(x+3)^2'), 'diff#3：正しい答えが不正解になる');
   ok(!grade(p, '-1/(x+3)^2'), 'diff#3：符号の違う答えが正解になる');
 }
 // diff#4：y=√(2x^2+3)（a=2, b=3）
 {
-  const p = withRandom([0.3, 0.34], () => GEN.diff[4]());
+  const p = withRandom([0.3, 0.34], () => GEN.diff[4].gen());
   ok(p.q === 'y=\\sqrt{2x^2+3}', `diff#4 の問題が想定と違う：${p.q}`);
   ok(grade(p, '2x/sqrt(2x^2+3)'), 'diff#4：正しい答えが不正解になる');
   ok(!grade(p, 'x/sqrt(2x^2+3)'), 'diff#4：係数 2 の抜けた答えが正解になる');
 }
 // diff#8：y=tan2x（a=2）
 {
-  const p = withRandom([0.3], () => GEN.diff[8]());
+  const p = withRandom([0.3], () => GEN.diff[8].gen());
   ok(p.q === 'y=\\tan 2x', `diff#8 の問題が想定と違う：${p.q}`);
   ok(grade(p, '2/cos(2x)^2'), 'diff#8：正しい答えが不正解になる');
   ok(grade(p, '2(1+tan(2x)^2)'), 'diff#8：同値な答え 2(1+tan^2 2x) が不正解になる');
@@ -103,7 +110,7 @@ function grade(p, user) { const { f } = readAns(p); return checkField(f, { mode:
 }
 // poly#4：(2x-3)^3 を展開
 {
-  const p = withRandom([0.4, 0.12], () => GEN.poly[4]());
+  const p = withRandom([0.4, 0.12], () => GEN.poly[4].gen());
   ok(p.q === '(2x-3)^3', `poly#4 の問題が想定と違う：${p.q}`);
   ok(p.ans === '8x^3-36x^2+54x-27', `poly#4 の答えの書式：${p.ans}`);
   ok(grade(p, '8x^3-36x^2+54x-27') && formOK('8x^3-36x^2+54x-27', 'expand'), 'poly#4：展開した正しい答えが通らない');
@@ -113,17 +120,76 @@ function grade(p, user) { const { f } = readAns(p); return checkField(f, { mode:
 // poly#3：係数 ±1 は 1 を書かず、符号つきの和の形で書く
 {
   // a=1, b=-1, c=2：x^3+2x^2-x-2
-  const p = withRandom([0.6, 0.34, 0.7], () => GEN.poly[3]());
+  const p = withRandom([0.6, 0.34, 0.7], () => GEN.poly[3].gen());
   ok(p.q === '(x+1)(x-1)(x+2)', `poly#3 の問題が想定と違う：${p.q}`);
   ok(p.ans === 'x^3+2x^2-x-2', `poly#3 の答えの書式：${p.ans}`);
   ok(grade(p, 'x^3+2x^2-x-2'), 'poly#3：正しい答えが不正解になる');
   // a=1, b=-1, c=1：x^3+x^2-x-1（x^2 の係数 1、x の係数 -1 を省略して書く）
-  const q = withRandom([0.6, 0.34, 0.6], () => GEN.poly[3]());
+  const q = withRandom([0.6, 0.34, 0.6], () => GEN.poly[3].gen());
   ok(q.ans === 'x^3+x^2-x-1', `poly#3 の係数 ±1 の書式：${q.ans}`);
   // a=2, b=-2, c=1：(x+2)(x-2)(x+1) = x^3+x^2-4x-4
-  const r = withRandom([0.7, 0.25, 0.6], () => GEN.poly[3]());
+  const r = withRandom([0.7, 0.25, 0.6], () => GEN.poly[3].gen());
   ok(r.ans === 'x^3+x^2-4x-4', `poly#3 の書式：${r.ans}（${r.q}）`);
 }
+
+// ---------------------------------------------------------------- 4. ID・種・メタデータ（v0.59.0）
+const TOPICS_OF_GEN = Object.keys(GEN);
+const ids = TEMPLATES.map(t => t.id);
+ok(new Set(ids).size === ids.length, 'テンプレート ID が重複している');
+for (const t of TEMPLATES) {
+  ok(/^[a-z]+\.[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id), `ID の形（分野.名前、小文字・数字・ハイフン）：${t.id}`);
+  ok(t.id.split('.')[0] === t.topic && TOPICS_OF_GEN.includes(t.topic), `ID の分野と置き場所が違う：${t.id}（${t.topic}）`);
+  ok(templateById(t.id) === templateById(t.id) && templateById(t.id).gen === t.gen, `templateById が引けない：${t.id}`);
+  ok(['V', 'T', 'I', 'P', 'K'].every(k => Number.isInteger(t.axes[k]) && t.axes[k] >= 0 && t.axes[k] <= 3), `5軸は 0〜3 の整数：${t.id} ${JSON.stringify(t.axes)}`);
+  ok(Number.isInteger(t.sec) && t.sec >= 10 && t.sec <= 600, `目安の秒数：${t.id} ${t.sec}`);
+  ok(['req', 'short', 'alt', 'ext'].every(k => Array.isArray(t.tech[k])) && Object.keys(t.tech).length === 4, `tech は req・short・alt・ext の4つの並び：${t.id}`);
+  ok(!/Math\.random/.test(String(t.gen)), `テンプレートの中で Math.random を直接呼んでいる（種で再現できない）：${t.id}`);
+}
+// 解法カードの ID が content/techniques.json にある・同じテンプレートで役割が重ならない
+const cards = new Set(JSON.parse(fs.readFileSync(path.join(root, 'content/techniques.json'), 'utf8')).techniques.map(c => c.id));
+for (const t of TEMPLATES) {
+  const all = [...t.tech.req, ...t.tech.short, ...t.tech.alt, ...t.tech.ext];
+  for (const c of all) ok(cards.has(c), `解法カードに無い ID：${t.id} → ${c}`);
+  ok(new Set(all).size === all.length, `同じカードが複数の役割にある：${t.id}`);
+}
+// 一度出した ID は消さない・変えない。新しい ID は golden に足す
+const golden = fs.readFileSync(path.join(root, 'tests/golden/drill-ids.txt'), 'utf8').split('\n').map(s => s.trim()).filter(s => s && !s.startsWith('#'));
+for (const g of golden) ok(ids.includes(g), `ID が消えた・変わった：${g}（一度出した ID は変えない。廃止するなら golden に残して理由を書く）`);
+for (const i of ids) ok(golden.includes(i), `新しい ID が tests/golden/drill-ids.txt に無い：${i}`);
+
+// 同じ ID と種から同じ問題・種が違えば（多くは）違う問題
+for (const t of TEMPLATES) {
+  const a = makeFromTemplate(t.id, 20261206), b = makeFromTemplate(t.id, 20261206);
+  ok(a && b && a.q === b.q && a.ans === b.ans && a.ask === b.ask, `同じ種で同じ問題にならない：${t.id}`);
+  ok(a && a.id === t.id && a.seed === 20261206 && a.topic === t.topic, `makeFromTemplate の id・seed・topic：${t.id}`);
+}
+ok(makeFromTemplate('no.such-template', 1) === null, '無い ID は null');
+ok(makeFromTemplate('diff.tan', 2 ** 32 + 5).seed === 5, '種は 32 ビットに丸める');
+{
+  const qs = new Set(); for (let s = 0; s < 50; s++) qs.add(makeFromTemplate('int.quadratic-definite', s).q);
+  ok(qs.size > 30, `種を変えても同じ問題ばかり：${qs.size}/50`);
+}
+// makeProblem が返す id・seed で、同じ問題を作り直せる（記録から問題を再現するため）
+for (const topic of [...TOPICS_OF_GEN, 'mix']) for (let k = 0; k < 30; k++) {
+  const p = makeProblem(topic);
+  const r = makeFromTemplate(p.id, p.seed);
+  ok(r && r.q === p.q && r.ans === p.ans, `makeProblem(${topic}) の問題を id・seed から作り直せない：${p.id} ${p.seed}`);
+  ok(topic === 'mix' || p.topic === topic, `makeProblem(${topic}) が別の分野を出した：${p.id}`);
+}
+
+// 計算帯（第5.3節）：上から順に判定
+const ax = (s) => ({ V: +s[0], T: +s[1], I: +s[2], P: +s[3], K: +s[4] });
+const band = (s) => bandOf(ax(s)).name;
+ok(band('00000') === '基礎' && band('11111') === '基礎', '全部1以下は基礎');
+ok(band('20000') === '標準' && band('22000') === '標準' && band('02020') === '標準', '2があり、2以上が2つまでは標準');
+ok(band('22200') === '応用', '2以上が3つは応用');
+ok(band('30000') === '応用' && band('00300') === '応用', 'どれかが3なら応用');
+ok(band('00302') === '応用', 'I=3 でも、ほかの2以上が1つだけなら応用');
+ok(band('20302') === '発展' && band('22003') === '発展', 'I=3 または K=3 で、ほかの2以上が2つなら発展');
+ok(band('30030') === '応用', 'V・P が3でも I・K が3でなければ発展にならない');
+ok(band('00303') === '応用', 'I=3・K=3 でも、ほかの2以上が1つ（相手の3）だけなら応用');
+ok(band('20303') === '発展', 'I=3・K=3 で、ほかに V=2 があれば発展');
+ok(['基礎', '標準', '応用', '発展'].map((n, i) => bandOf(ax(['00000', '20000', '30000', '20302'][i])).level).join() === '0,1,2,3', '計算帯 → 既存の段階 0〜3');
 
 console.log(`drill_templates: ${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

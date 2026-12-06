@@ -925,6 +925,13 @@ state.drill = {
 - ステップ 1 は v0.58.2 で実装した。
   - 対象：diff#1・diff#3・diff#4・diff#8・poly#3・poly#4。
   - テスト：`tests/drill_templates.test.mjs`。
+- ステップ 2 は v0.59.0 で実装した。
+  - 39 テンプレートに、ID・5軸・目安の秒数・解法カードの ID を付けた。
+  - `makeFromTemplate(id, seed)` で、同じ ID と種から同じ問題を作れるようにした。
+  - `bandOf` で計算帯を求める（保存しない）。
+  - ID は `tests/golden/drill-ids.txt` で守る。
+  - 初期の計算帯は、基礎 27・標準 12（応用・発展は 0）。
+  - 解法カードは、既存のカード（parts・subst-int・e-limit・area・vieta・binomial・addition）だけを結んだ。新しいカードの候補（partial-frac など）は、ステップ 6 でカードができてから結ぶ。
 - 第17章の判断事項 1〜7 は、推奨どおりと決まった（2026-12-06）。
 
 - 1 だけで、今すでにある不具合（出題されない問題）が直る。
