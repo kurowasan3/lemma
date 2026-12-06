@@ -19,7 +19,7 @@ import * as PN from './panel.js';
 import * as IQ from './ineq.js';
 import * as PR from './presets.js';
 import * as UL from './url.js';
-export const FILE_VERSION = '0.58.0';
+export const FILE_VERSION = '0.58.1';
 // app.js の版の確認用（読み込んだ立体のファイルすべて）。ineq-worker.js は Worker が読む（版は build_dist の検査で揃える）
 export const FILE_VERSIONS = { 'js/solid/view.js': FILE_VERSION, 'js/solid/camera.js': CAM.FILE_VERSION, 'js/solid/render.js': R.FILE_VERSION, 'js/solid/panel.js': PN.FILE_VERSION, 'js/solid/ineq.js': IQ.FILE_VERSION, 'js/solid/presets.js': PR.FILE_VERSION, 'js/solid/url.js': UL.FILE_VERSION };
 export const DEFAULT_INEQ = 'x^2+y^2<=1, 0<=z<=x';
@@ -246,6 +246,33 @@ export function createSolidView(root, deps = {}) {
   }
   // 斜めの平面の今の断面積（v0.57.0）：別の Worker で 1 点ずつ。t が POINT_WAIT ミリ秒変わらなかったら頼む。
   //   前の点を計算中なら、その Worker をやめて新しく作る（最後の t を早く出すため）。Worker が無ければ画面の流れで計算する
+  // Worker の作り方・頼み方・やめ方（v0.58.1）：Worker が ineq.js を読み終えた知らせ（'ready'）のあとにだけ頼み、やめる。
+  //   読み込みの途中でやめると、WebKit は読み込みの打ち切りをページのエラーとして出す（「Cannot load … ineq.js due to access control
+  //   checks」「Importing a module script failed」）。軸・典型例をすぐ変える・別の画面へ移るときに起きていた（e2e で再現）。
+  //   読み込みの途中に新しい計算を頼んだら、待っている頼みを差し替える（やめない）。やめるときは、読み終えてから止める
+  //   root の data-worker-loading：読み込みの途中の Worker の数（e2e が、再読み込みの前に読み込みが終わるのを待つため。
+  //   ページの再読み込み・別のページへ移るときはブラウザが Worker を止めるので、画面では避けられない）
+  let wLoading = 0;
+  const setLoading = (d) => { wLoading += d; root.dataset.workerLoading = String(wLoading); };
+  setLoading(0);
+  const spawnWorker = () => {
+    const h = { w: new WorkerCtor(new URL('./ineq-worker.js', import.meta.url), { type: 'module' }), ready: false, queued: null, closing: false, onMsg: null };
+    setLoading(1);
+    h.w.onmessage = (e) => {
+      const m = e.data;
+      if (m && m.kind === 'ready') {
+        if (!h.ready) setLoading(-1);
+        h.ready = true;
+        if (h.closing) { h.w.terminate(); return; }
+        if (h.queued) { const q = h.queued; h.queued = null; h.w.postMessage(q); }
+        return;
+      }
+      if (!h.closing && h.onMsg) h.onMsg(e);
+    };
+    return h;
+  };
+  const postTo = (h, msg) => { if (h.ready) h.w.postMessage(msg); else h.queued = msg; };
+  const stopWorker = (h) => { if (!h) return; if (h.ready) h.w.terminate(); else { h.closing = true; h.queued = null; } };
   let pworker = null, pBusy = null, pNext = null, pTimer = null;
   function pointSect(g, t, key) {
     if (iq.pts.has(key)) return iq.pts.get(key);
@@ -259,10 +286,10 @@ export function createSolidView(root, deps = {}) {
     if (destroyed || !pNext) return;
     const job = pNext; pNext = null;
     if (pBusy === job.key) return;
-    if (pBusy && pworker) { pworker.terminate(); pworker = null; }
+    if (pBusy && pworker && pworker.ready) { stopWorker(pworker); pworker = null; }   // 読み込みの途中なら、待っている頼みを差し替える
     try {
-      if (!pworker) pworker = new WorkerCtor(new URL('./ineq-worker.js', import.meta.url), { type: 'module' });
-      pworker.onmessage = (e) => {
+      if (!pworker) pworker = spawnWorker();
+      pworker.onMsg = (e) => {
         const m = e.data; pBusy = null;
         if (destroyed) return;
         if (m.kind === 'point') iq.pts.set(m.id, { value: m.value, est: m.est, lo: m.lo, hi: m.hi, status: m.status, reason: m.reason, touches: m.touches });
@@ -270,7 +297,7 @@ export function createSolidView(root, deps = {}) {
         request();
       };
       pBusy = job.key;
-      pworker.postMessage(job.msg);
+      postTo(pworker, job.msg);
     } catch (err) {   // Worker を作れない：画面の流れで
       pworker = null; pBusy = null;
       const T = tiltOf(job.msg.tilt); iq.pts.set(job.key, IQ.sectionArea(T.sol, 2, job.msg.t, { box: T.sol.tilt.box })); request();
@@ -291,7 +318,8 @@ export function createSolidView(root, deps = {}) {
   function jobs(g) {
     if (iq.prof.has(g.key)) return;
     // 前の計算をやめる（やめた仕事の「計算中」を消してから、体積を頼むかを決める）
-    if (WorkerCtor && worker && workerJob) { worker.terminate(); worker = null; dropJob(workerJob); workerJob = null; }
+    //   （読み込みの途中の Worker はやめずに、待っている頼みを差し替える。v0.58.1）
+    if (WorkerCtor && worker && workerJob) { if (worker.ready) { stopWorker(worker); worker = null; } dropJob(workerJob); workerJob = null; }
     const gen = iq.gen, jobId = `${gen}:${g.key}`, c = g.c;
     const { kmin, kmax } = coordRange(g.bb, c), a = kmin / 100, b = kmax / 100;
     const P = { samples: Array.from({ length: IQ_SAMPLES }, (_, k) => ({ t: a + (b - a) * k / (IQ_SAMPLES - 1), value: null, lo: 0, hi: 0, done: false })), range: [a, b] };
@@ -307,11 +335,11 @@ export function createSolidView(root, deps = {}) {
     };
     if (WorkerCtor) {
       try {
-        if (!worker) worker = new WorkerCtor(new URL('./ineq-worker.js', import.meta.url), { type: 'module' });
+        if (!worker) worker = spawnWorker();
         // 受け取りは頼むたびに今の仕事へ付け替える（v0.49.0 では作ったときだけ付けていたので、Worker を使い回すと結果を捨てていた）
-        worker.onmessage = (e) => onResult(e.data);
+        worker.onMsg = (e) => onResult(e.data);
         workerJob = job;
-        worker.postMessage({ id: jobId, src: iq.src, params: iq.params, box: iq.box, c: g.n ? pl.c : c, ts: P.samples.map(q => q.t), tilt: g.n, volC });
+        postTo(worker, { id: jobId, src: iq.src, params: iq.params, box: iq.box, c: g.n ? pl.c : c, ts: P.samples.map(q => q.t), tilt: g.n, volC });
         return;
       } catch (e) { worker = null; }
     }
@@ -656,8 +684,8 @@ export function createSolidView(root, deps = {}) {
       destroyed = true;
       if (frame) { caf(frame); frame = 0; }
       if (ro) { ro.disconnect(); ro = null; }
-      if (worker) { worker.terminate(); worker = null; }
-      if (pworker) { pworker.terminate(); pworker = null; }
+      stopWorker(worker); worker = null;
+      stopWorker(pworker); pworker = null;
       for (const t of timers) { if (t && t.stop) t.stop(); else { clearTimeout(t); clearInterval(t); } }
       timers.clear();
       for (const [id, el] of captured) { try { el.releasePointerCapture(id); } catch { /* 既に外れている */ } }

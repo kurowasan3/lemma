@@ -33,6 +33,9 @@ const draw = async (page, src, box) => { await page.locator('.iq-src').fill(src)
 const setParam = (page, n, v, release = false) => page.evaluate(([n, v, release]) => { const r = document.querySelector(`.solid-row[data-k="p-${n}"] input[type=range]`); r.value = String(v); r.dispatchEvent(new Event('input', { bubbles: true })); if (release) r.dispatchEvent(new Event('change', { bubbles: true })); }, [n, v, release]);
 // クリップボード：書いた文字を window.__copied に（Chromium と WebKit で同じに確かめる）
 const stubClipboard = (page) => page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.__copied = t; } }, configurable: true }); window.__copied = null; });
+// Worker の読み込みが終わるまで待つ（v0.58.1）：再読み込み・別のページへ移る前に。ブラウザが読み込みの途中の Worker を止めると、
+//   WebKit は読み込みの打ち切りをページのエラーとして出す（画面では避けられない。docs/audit/2026-12-06/solid-webkit-worker-abort.md）
+const workersReady = (page) => page.waitForFunction(() => [...document.querySelectorAll('[data-worker-loading]')].every(e => e.dataset.workerLoading === '0'), null, { timeout: 30000 });
 const volumeDone = (page) => page.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('.solid-more').textContent), null, { timeout: 90000 });
 
 try {
@@ -184,7 +187,8 @@ try {
       EventTarget.prototype.removeEventListener = function (t, f, o) { const i = live.findIndex(x => x[0] === this && x[1] === t && x[2] === f && x[3] === capt(o)); if (i >= 0) live.splice(i, 1); return rem.call(this, t, f, o); };
       const frames = new Map(); let fid = 0, cancelled = 0, disconnected = 0, made = 0, terminated = 0, posted = 0;
       class RO { constructor(cb) { this.cb = cb; } observe() {} disconnect() { disconnected++; } }
-      class FakeWorker { constructor() { made++; } postMessage() { posted++; } terminate() { terminated++; } }
+      // 受け取りを付けたとすぐに「読み込みが終わった」（'ready'）を送る代役（v0.58.1：画面は ready のあとに頼む・やめる）
+      class FakeWorker { constructor() { made++; } set onmessage(f) { this._m = f; f({ data: { kind: 'ready' } }); } get onmessage() { return this._m; } postMessage() { posted++; } terminate() { terminated++; } }
       const deps = { raf: (f) => { frames.set(++fid, f); return fid; }, caf: (id) => { if (frames.delete(id)) cancelled++; }, ResizeObserver: RO, Worker: FakeWorker };
       const host = document.createElement('div'); host.style.width = '360px'; document.body.prepend(host);
       const v = V.createSolidView(host, deps);
@@ -370,7 +374,7 @@ try {
       const V = await import('/js/solid/view.js');
       const host = document.createElement('div'); host.id = 'hp'; host.style.cssText = 'width:360px;position:absolute;top:0;left:0;z-index:99;background:#fff'; document.body.prepend(host);
       let posts = 0;
-      class FW { constructor() {} postMessage() { posts++; } terminate() {} }
+      class FW { constructor() {} set onmessage(f) { this._m = f; f({ data: { kind: 'ready' } }); } get onmessage() { return this._m; } postMessage() { posts++; } terminate() {} }
       const v = V.createSolidView(host, { Worker: FW, initial: { src: 'y^2+z^2<=r^2, abs(x)+abs(y)<=3/r', box: 7, axis: 'z', params: { r: { value: 1, min: 0.5, max: 1.73 } } } });
       await new Promise(r => setTimeout(r, 300));
       const h0 = v.state.heavy, p0 = posts, rg = host.querySelector('.solid-row[data-k="p-r"] input[type=range]');
@@ -529,7 +533,7 @@ try {
       const V = await import('/js/solid/view.js');
       const host = document.createElement('div'); host.style.cssText = 'width:360px;position:absolute;top:0;left:0;z-index:99;background:#fff'; document.body.prepend(host);
       const msgs = []; let made = 0, killed = 0;
-      class FW { constructor() { made++; } postMessage(m) { msgs.push(m); } terminate() { killed++; } }
+      class FW { constructor() { made++; } set onmessage(f) { this._m = f; f({ data: { kind: 'ready' } }); } get onmessage() { return this._m; } postMessage(m) { msgs.push(m); } terminate() { killed++; } }
       const v = V.createSolidView(host, { Worker: FW, initial: { src: 'x^2+y^2+z^2<=1', box: 3, axis: 'z' } });
       await new Promise(r => setTimeout(r, 200));
       host.querySelector('.solid-coord [data-ax="n"]').click();
@@ -664,34 +668,105 @@ try {
   {
     const { ctx, page } = await openPage(browser);
     await installGuard(ctx);
+    // 調査用（v0.58.x）：どの手順の間にエラー・読み込みの失敗・Worker の作成と終わりが起きたかを記録する（WebKit で読み込みの打ち切りが出たため）
+    let step = 'start';
+    const trace = [], t0 = Date.now();
+    const tr = (s) => trace.push(`${((Date.now() - t0) / 1000).toFixed(2)}s [${step}] ${s}`);
+    page.on('console', m => { if (m.type() === 'error') tr(`console: ${m.text()}`); });
+    page.on('requestfailed', r => tr(`requestfailed: ${r.url().replace(U, '')} ${r.failure() ? r.failure().errorText : ''}`));
+    page.on('worker', w => { tr(`worker+: ${w.url().replace(U, '')}`); w.on('close', () => tr(`worker-: ${w.url().replace(U, '')}`)); });
     await page.goto(U + '#today'); await wait(page, 1000);
     await mark(page, 'url');
+    step = 'goto cone';
     await page.goto(U + '#solid=cone'); await page.waitForSelector('.solid-cv'); await wait(page, 600);
     ok(await page.locator('.iq-src').inputValue() === 'x^2+y^2<=(1-z)^2, 0<=z<=1' && await page.locator('.iq-preset').inputValue() === 'cone' && (await sum(page)).startsWith('平面：z = 0.5　'), `#solid=cone：円錐・z 軸で開く（${await sum(page)}）`);
     ok((await more(page)).includes('体積 = π/3 ≈ 1.0472（式で求めた値。典型例「円錐」）') && await page.locator('.iq-note').isHidden(), '円錐：体積 = π/3（式で求めた値）');
     ok(await page.locator('.tabbar a.on').getAttribute('data-tab') === 'graph' && await page.locator('.gmode button[data-solid]').getAttribute('aria-pressed') === 'true', '#solid=cone でも下のタブは「グラフ」、「空間の断面」が押された状態');
     // 操作しても URL はそのまま
+    step = 'ops on cone';
     await page.click('.solid-coord [data-ax="x"]'); await typePos(page, 0.3); await page.selectOption('.iq-preset', 'sphere'); await wait(page, 300);
     ok(new URL(page.url()).hash === '#solid=cone', `操作しても URL は #solid=cone のまま（${new URL(page.url()).hash}）`);
     // 別の名前へ移る：開き直す
+    step = 'hash octahedron';
     await page.evaluate(() => { location.hash = '#solid=octahedron'; }); await wait(page, 1200);
     ok(await page.locator('.iq-preset').inputValue() === 'octahedron' && await page.locator('.solid-cv').count() === 1, '#solid=octahedron へ移ると正八面体で開き直す（canvas は1つ）');
     // 再読み込み：URL の典型例で開く（操作の結果は残らない）
+    step = 'select cyl2';
     await page.selectOption('.iq-preset', 'cyl2'); await wait(page, 300);
+    step = 'reload';
+    await workersReady(page);   // 再読み込みの前に Worker の読み込みが終わるのを待つ（v0.58.1）
     await page.reload(); await page.waitForSelector('.solid-cv'); await wait(page, 600);
     ok(await page.locator('.iq-preset').inputValue() === 'octahedron', '再読み込みでは URL の典型例（正八面体）で開く（選び直した 2つの円柱は残らない）');
     // 無い名前：くさびで開いて知らせる
+    step = 'goto nothing';
     await page.goto(U + '#solid=nothing'); await page.waitForSelector('.solid-cv'); await wait(page, 600);
     ok(await page.locator('.iq-src').inputValue() === 'x^2+y^2<=1, 0<=z<=x' && await page.locator('.iq-note').isVisible() && (await page.locator('.iq-note').textContent()) === '典型例「nothing」は見つかりません。初めの立体（くさび）で開きました。', `無い名前：くさびで開いて知らせる（${await page.locator('.iq-note').textContent()}）`);
+    step = 'select sphere';
     await page.selectOption('.iq-preset', 'sphere'); await wait(page, 300);
     ok(await page.locator('.iq-note').isHidden(), '典型例を選ぶと知らせは消える');
     // 名前に記号：画面に出すだけ（HTML にしない）
+    step = 'goto <b>x</b>';
     await page.goto(U + '#solid=' + encodeURIComponent('<b>x</b>')); await page.waitForSelector('.solid-cv'); await wait(page, 500);
+    step = 'end';
     ok((await page.locator('.iq-note').textContent()).includes('「<b>x</b>」') && await page.locator('.iq-note b').count() === 0, '名前に HTML を書いても文字として出す');
     await mark(page, null);
     const w = (await callsIn(page, 'url')).filter(c => c.op !== 'get');
     ok(w.length === 0, `#solid=<名前> で開く・操作のあいだ保存を書かない（${JSON.stringify(w.map(c => c.key))}）`);
     ok(page.errors.length === 0, `#solid=<名前>：ページのエラーなし ${page.errors}`);
+    if (page.errors.length || process.env.SOLID_TRACE) console.log('    〔調査〕#solid=<名前> の記録：\n      ' + trace.join('\n      '));
+    await ctx.close();
+  }
+
+  // 計算を頼んだ直後に Worker をやめる（v0.58.x）：Worker が ineq.js を読み込んでいる途中で、軸・典型例を変える・別の名前へ移る・
+  //   再読み込みする。ページのエラー（読み込みの打ち切りを含む）が 0 であること。WebKit で「#solid=<名前>」が時々落ちた件の再現
+  {
+    const { ctx, page } = await openPage(browser);
+    let wk = 0, step = 'start';
+    const trace = [], t0 = Date.now(), tr = (x) => trace.push(`${((Date.now() - t0) / 1000).toFixed(2)}s [${step}] ${x}`);
+    page.on('worker', (w) => { wk++; tr('worker+'); w.on('close', () => tr('worker-')); });
+    page.on('console', m => { if (m.type() === 'error') tr(`console: ${m.text().replace(U, '')}`); });
+    await page.goto(U + '#solid=cone'); await page.waitForSelector('.solid-cv'); await wait(page, 300);
+    for (let i = 0; i < 6; i++) {
+      step = `presets ${i}`;
+      for (const p of ['sphere', 'cyl2', 'octahedron']) { await page.selectOption('.iq-preset', p); await wait(page, 10 + 15 * i); }
+      step = `axes ${i}`;
+      for (const ax of ['x', 'y', 'z']) { await page.click(`.solid-coord [data-ax="${ax}"]`); await wait(page, 5 * i); }
+      step = `hash ${i}`;
+      await page.evaluate((i) => { location.hash = i % 2 ? '#solid=cone' : '#solid=balls2'; }, i); await wait(page, 20 * i);
+    }
+    // 再読み込み・同じ URL への goto（ページを読み直す）の前は、Worker の読み込みが終わるのを待つ（ブラウザが止めるため）
+    step = 'reload';
+    await page.selectOption('.iq-preset', 'cyl3'); await workersReady(page); await page.reload(); await page.waitForSelector('.solid-cv');
+    step = 'final';
+    await page.selectOption('.iq-preset', 'sphere'); await workersReady(page); await page.goto(U + '#solid=cone'); await page.waitForSelector('.solid-cv'); await wait(page, 1500);
+    ok(page.errors.length === 0, `頼んだ直後に Worker をやめても、ページのエラーなし（Worker を ${wk} 回作った。${page.errors.slice(0, 3)}）`);
+    if (page.errors.length || process.env.SOLID_TRACE) console.log('    〔調査〕頼んだ直後に Worker をやめる：\n      ' + trace.join('\n      '));
+    // 読み込みの途中の Worker：やめずに頼みを差し替え、読み終えたら最後の頼みだけを送る。destroy は読み終えてから止める（代役で確かめる）
+    const hs = await page.evaluate(async () => {
+      const V = await import('/js/solid/view.js');
+      const host = document.createElement('div'); host.style.cssText = 'width:360px;position:absolute;top:0;left:0;z-index:99;background:#fff'; document.body.prepend(host);
+      const ws = [];
+      class SW { constructor() { this.posted = []; this.killed = 0; ws.push(this); } postMessage(m) { this.posted.push(m); } terminate() { this.killed++; } ready() { this.onmessage({ data: { kind: 'ready' } }); } }
+      const v = V.createSolidView(host, { Worker: SW, initial: { src: 'x^2+y^2+z^2<=1', box: 3, axis: 'z' } });
+      await new Promise(r => setTimeout(r, 200));
+      const before = ws.map(w => [w.posted.length, w.killed]);
+      host.querySelector('.solid-coord [data-ax="x"]').click(); await new Promise(r => setTimeout(r, 100));
+      host.querySelector('.solid-coord [data-ax="y"]').click(); await new Promise(r => setTimeout(r, 100));
+      const mid = { n: ws.length, posted: ws[0].posted.length, killed: ws[0].killed };
+      ws[0].ready();
+      const after = { posted: ws[0].posted.map(m => m.c), killed: ws[0].killed };
+      // もう 1 つ：作った直後（読み込みの途中）に destroy → すぐには止めず、読み終えたら止める
+      host.querySelector('.solid-coord [data-ax="z"]').click(); await new Promise(r => setTimeout(r, 100));
+      const n2 = ws.length, w2 = ws[ws.length - 1];
+      v.destroy();
+      const k0 = w2.killed; w2.ready();
+      const res = { before, mid, after, n2, k0, k1: w2.killed, posted2: w2.posted.length };
+      host.remove();
+      return res;
+    });
+    ok(JSON.stringify(hs.before) === '[[0,0]]' && hs.mid.n === 1 && hs.mid.posted === 0 && hs.mid.killed === 0, `読み込みの途中は頼まず、軸を変えてもやめない（Worker ${hs.mid.n} つ・頼む ${hs.mid.posted}・止める ${hs.mid.killed}）`);
+    ok(JSON.stringify(hs.after.posted) === '[1]' && hs.after.killed === 0, `読み終えたら最後の頼み（y = 一定）だけを送る（${JSON.stringify(hs.after)}）`);
+    ok(hs.n2 === 2 && hs.k0 === 0 && hs.k1 === 1 && hs.posted2 === 0, `読み込みの途中の destroy は、読み終えてから止める（止める ${hs.k0} → ${hs.k1}・頼む ${hs.posted2}）`);
     await ctx.close();
   }
 
