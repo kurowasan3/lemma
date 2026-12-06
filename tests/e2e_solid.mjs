@@ -708,7 +708,7 @@ try {
     const w = (await callsIn(page, 'url')).filter(c => c.op !== 'get');
     ok(w.length === 0, `#solid=<名前> で開く・操作のあいだ保存を書かない（${JSON.stringify(w.map(c => c.key))}）`);
     ok(page.errors.length === 0, `#solid=<名前>：ページのエラーなし ${page.errors}`);
-    if (page.errors.length || process.env.SOLID_TRACE) console.log('    〔調査〕#solid=<名前> の記録：\n      ' + trace.join('\n      '));
+    if (page.errors.length || process.env.SOLID_TRACE || name === 'webkit') console.log('    〔調査〕#solid=<名前> の記録：\n      ' + trace.join('\n      '));
     await ctx.close();
   }
 
