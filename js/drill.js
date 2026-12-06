@@ -2,7 +2,7 @@
 import { parse, toTeX } from './parser.js';
 import { parseSpec, checkField } from './answer.js';
 
-export const FILE_VERSION = '0.58.1';
+export const FILE_VERSION = '0.58.2';
 
 // ---------------------------------------------------------------- 乱数・分数
 const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -33,7 +33,16 @@ function poly(cs, v = 'x') { // 係数（高次から）→ TeX
   return out || '0';
 }
 const lin = (a, b, v = 'x') => poly([a, b], v); // ax+b
-const pplain = (cs, v = 'x') => { const n = cs.length - 1; return cs.map((c, i) => `(${c})*${v}^${n - i}`).join('+'); };
+// 係数（高次から）→ 入力書式の展開形（例 x^3+6x^2-3x-10）。先頭を「(数)」で始めない（parseSpec が小問の番号「(1)」と読むため）
+const pplain = (cs, v = 'x') => {
+  const n = cs.length - 1;
+  const out = cs.map((c, i) => {
+    const p = n - i; if (c === 0) return '';
+    const a = Math.abs(c), body = p === 0 ? '' : p === 1 ? v : `${v}^${p}`;
+    return `${c < 0 ? '-' : '+'}${a === 1 && body ? '' : a}${body}`;
+  }).join('').replace(/^\+/, '');
+  return out || '0';
+};
 
 // ---------------------------------------------------------------- 問題テンプレート
 // 各関数は { q: 問題の TeX, ask: 問い方, ans: 採点用の答え（入力書式）, a: 答えの TeX, form?: 'factor'|'expand' }
@@ -45,14 +54,14 @@ const GEN = {
         ans: `x^(${n - 1})*e^((${a})x)*(${n}+(${a})x)`, a: `${n === 1 ? '' : n === 2 ? 'x' : `x^{${n - 1}}`}e^{${a === 1 ? '' : a === -1 ? '-' : a}x}(${lin(a, n)})` }; },
     () => { const a = ri(1, 4), b = ri(1, 4);
       return { q: `y=\\sin ${a === 1 ? '' : a}x\\cos ${b === 1 ? '' : b}x`, ask: '$y\'$ を求めよ',
-        ans: `(${a})cos((${a})x)cos((${b})x)-(${b})sin((${a})x)sin((${b})x)`,
+        ans: `${a}cos((${a})x)cos((${b})x)-(${b})sin((${a})x)sin((${b})x)`,
         a: `${a === 1 ? '' : a}\\cos ${a === 1 ? '' : a}x\\cos ${b === 1 ? '' : b}x-${b === 1 ? '' : b}\\sin ${a === 1 ? '' : a}x\\sin ${b === 1 ? '' : b}x` }; },
     () => { const a = ri(1, 6);
       return { q: `y=\\log(x^2+${a})`, ask: '$y\'$ を求めよ', ans: `2x/(x^2+${a})`, a: `\\dfrac{2x}{x^2+${a}}` }; },
     () => { let a, b, c, d; do { a = nz(-4, 4); b = ri(-5, 5); c = ri(1, 4); d = nz(-5, 5); } while (a * d - b * c === 0);
-      return { q: `y=\\dfrac{${lin(a, b)}}{${lin(c, d)}}`, ask: '$y\'$ を求めよ', ans: `(${a * d - b * c})/((${c})x+(${d}))^2`, a: `\\dfrac{${a * d - b * c}}{(${lin(c, d)})^2}` }; },
+      return { q: `y=\\dfrac{${lin(a, b)}}{${lin(c, d)}}`, ask: '$y\'$ を求めよ', ans: `${a * d - b * c}/((${c})x+(${d}))^2`, a: `\\dfrac{${a * d - b * c}}{(${lin(c, d)})^2}` }; },
     () => { const a = ri(1, 4), b = ri(1, 6);
-      return { q: `y=\\sqrt{${a === 1 ? '' : a}x^2+${b}}`, ask: '$y\'$ を求めよ', ans: `(${a})x/sqrt((${a})x^2+${b})`, a: `\\dfrac{${a === 1 ? '' : a}x}{\\sqrt{${a === 1 ? '' : a}x^2+${b}}}` }; },
+      return { q: `y=\\sqrt{${a === 1 ? '' : a}x^2+${b}}`, ask: '$y\'$ を求めよ', ans: `${a}x/sqrt((${a})x^2+${b})`, a: `\\dfrac{${a === 1 ? '' : a}x}{\\sqrt{${a === 1 ? '' : a}x^2+${b}}}` }; },
     () => { const a = nz(-3, 3), b = ri(1, 4);
       const ea = a === 1 ? '' : a === -1 ? '-' : a, bb = b === 1 ? '' : b;
       return { q: `y=e^{${ea}x}\\sin ${bb}x`, ask: '$y\'$ を求めよ', ans: `e^((${a})x)*((${a})sin((${b})x)+(${b})cos((${b})x))`,
@@ -62,7 +71,7 @@ const GEN = {
     () => { const a = nz(-4, 5), n = ri(2, 5);
       return { q: `y=(x^2${a > 0 ? '+' : ''}${a})^{${n}}`, ask: '$y\'$ を求めよ', ans: `${2 * n}x(x^2+(${a}))^(${n - 1})`, a: `${2 * n}x(x^2${a > 0 ? '+' : ''}${a})${n - 1 === 1 ? '' : `^{${n - 1}}`}` }; },
     () => { const a = ri(1, 4), aa = a === 1 ? '' : a;
-      return { q: `y=\\tan ${aa}x`, ask: '$y\'$ を求めよ', ans: `(${a})/cos((${a})x)^2`, a: `\\dfrac{${a}}{\\cos^2 ${aa}x}` }; },
+      return { q: `y=\\tan ${aa}x`, ask: '$y\'$ を求めよ', ans: `${a}/cos((${a})x)^2`, a: `\\dfrac{${a}}{\\cos^2 ${aa}x}` }; },
     () => { const a = ri(1, 6);
       return { q: `y=\\dfrac{1}{x^2+${a}}`, ask: '$y\'$ を求めよ', ans: `-2x/(x^2+${a})^2`, a: `-\\dfrac{2x}{(x^2+${a})^2}` }; },
   ],
@@ -171,6 +180,7 @@ const GEN = {
       return { q: `${b}^{x${m > 0 ? '+' : '-'}${Math.abs(m)}}=${b ** k}`, ask: '$x$ を求めよ', ans: `${k - m}`, a: `x=${k - m}` }; },
   ],
 };
+export { GEN, formOK };   // テスト（tests/drill_templates.test.mjs）用
 export const TOPICS = [
   { id: 'diff', name: '微分', sub: '数III・積・商・合成関数', icon: 'd/dx' },
   { id: 'int', name: '積分', sub: '定積分・不定積分', icon: '∫' },
@@ -186,6 +196,8 @@ export function makeProblem(topic) {
     const p = pick(GEN[t])();
     try {
       const spec = parseSpec(p.ans);
+      // 答えが1つの欄として読めること（先頭の「(数)」を小問の番号と読まれて係数が消えるのを防ぐ）
+      if (spec.parts.length !== 1 || spec.parts[0].n !== '' || spec.parts[0].fields.length !== 1) continue;
       const f = spec.parts[0].fields[0];
       if (checkField(f, { mode: 'plain', text: f.kind === 'expr' ? f.value.src : f.src }).ok !== true) continue;
       return { ...p, topic: t, field: f };
