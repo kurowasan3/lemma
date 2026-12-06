@@ -712,6 +712,23 @@ try {
     await ctx.close();
   }
 
+  // 計算を頼んだ直後に Worker をやめる（v0.58.x）：Worker が ineq.js を読み込んでいる途中で、軸・典型例を変える・別の名前へ移る・
+  //   再読み込みする。ページのエラー（読み込みの打ち切りを含む）が 0 であること。WebKit で「#solid=<名前>」が時々落ちた件の再現
+  {
+    const { ctx, page } = await openPage(browser);
+    let wk = 0; page.on('worker', () => wk++);
+    await page.goto(U + '#solid=cone'); await page.waitForSelector('.solid-cv'); await wait(page, 300);
+    for (let i = 0; i < 6; i++) {
+      for (const p of ['sphere', 'cyl2', 'octahedron']) { await page.selectOption('.iq-preset', p); await wait(page, 10 + 15 * i); }
+      for (const ax of ['x', 'y', 'z']) { await page.click(`.solid-coord [data-ax="${ax}"]`); await wait(page, 5 * i); }
+      await page.evaluate((i) => { location.hash = i % 2 ? '#solid=cone' : '#solid=balls2'; }, i); await wait(page, 20 * i);
+    }
+    await page.selectOption('.iq-preset', 'cyl3'); await page.reload(); await page.waitForSelector('.solid-cv');
+    await page.selectOption('.iq-preset', 'sphere'); await page.goto(U + '#solid=cone'); await page.waitForSelector('.solid-cv'); await wait(page, 1500);
+    ok(page.errors.length === 0, `頼んだ直後に Worker をやめても、ページのエラーなし（Worker を ${wk} 回作った。${page.errors.slice(0, 3)}）`);
+    await ctx.close();
+  }
+
   // ---------- P3b：問題の解説から開く（js/solid/links.js の問題だけ。答え合わせのあとにだけ。演習の画面の中に開き、次へで片付く）
   {
     const { ctx, page } = await openPage(browser);
