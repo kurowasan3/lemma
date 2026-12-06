@@ -31,7 +31,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.59.0';
+const VERSION = '0.60.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -2910,7 +2910,7 @@ function download(name, text, type) {
 
 // 記録の点検に使う ID の一覧（今の問題データ・解法カード）
 function idContext() {
-  return { problemIds: new Set(ENTRIES.map(e => e.id)), cardIds: new Set(CARDS.map(c => c.id)) };
+  return { problemIds: new Set(ENTRIES.map(e => e.id)), cardIds: new Set(CARDS.map(c => c.id)), drillIds: new Set(M_DRILL.TEMPLATES.map(t => t.id)) };
 }
 function backupFile() {
   download(`lemma-${dayKey()}.json`, JSON.stringify(makeBackup(state, VERSION), null, 1), 'application/json');

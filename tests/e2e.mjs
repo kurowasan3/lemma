@@ -122,6 +122,13 @@ try {
     await page.goto(U + '#drill'); await page.waitForTimeout(600);
     await page.locator('.drill-card').first().click(); await page.waitForTimeout(500);
     ok(await page.locator('.drill input').count() > 0, '計算トレーニングが始まる');
+    // 1問答えると、テンプレートID・種つきの記録が残る（v0.60.0）。答えは 0（たいてい不正解）で、どちらでも記録される
+    await page.fill('#dans', '0'); await page.click('#dgo'); await page.waitForTimeout(300);
+    {
+      const dl = await page.evaluate(() => (JSON.parse(localStorage.getItem('lemma.v2')).drill || {}).log || []);
+      const e = dl.at(-1);
+      ok(dl.length >= 1 && /^[a-z]+\.[a-z0-9-]+$/.test(e.d) && Number.isInteger(e.s) && [0, 1].includes(e.ok) && e.ms >= 0, `計算の1問の記録が残る（${JSON.stringify(e)}）`);
+    }
     await page.goto(U + '#settings'); await page.waitForTimeout(600);
     await page.locator('.segment.theme button:has-text("ダーク")').click();
     ok(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'ダークモード');
