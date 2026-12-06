@@ -664,34 +664,51 @@ try {
   {
     const { ctx, page } = await openPage(browser);
     await installGuard(ctx);
+    // 調査用（v0.58.x）：どの手順の間にエラー・読み込みの失敗・Worker の作成と終わりが起きたかを記録する（WebKit で読み込みの打ち切りが出たため）
+    let step = 'start';
+    const trace = [], t0 = Date.now();
+    const tr = (s) => trace.push(`${((Date.now() - t0) / 1000).toFixed(2)}s [${step}] ${s}`);
+    page.on('console', m => { if (m.type() === 'error') tr(`console: ${m.text()}`); });
+    page.on('requestfailed', r => tr(`requestfailed: ${r.url().replace(U, '')} ${r.failure() ? r.failure().errorText : ''}`));
+    page.on('worker', w => { tr(`worker+: ${w.url().replace(U, '')}`); w.on('close', () => tr(`worker-: ${w.url().replace(U, '')}`)); });
     await page.goto(U + '#today'); await wait(page, 1000);
     await mark(page, 'url');
+    step = 'goto cone';
     await page.goto(U + '#solid=cone'); await page.waitForSelector('.solid-cv'); await wait(page, 600);
     ok(await page.locator('.iq-src').inputValue() === 'x^2+y^2<=(1-z)^2, 0<=z<=1' && await page.locator('.iq-preset').inputValue() === 'cone' && (await sum(page)).startsWith('平面：z = 0.5　'), `#solid=cone：円錐・z 軸で開く（${await sum(page)}）`);
     ok((await more(page)).includes('体積 = π/3 ≈ 1.0472（式で求めた値。典型例「円錐」）') && await page.locator('.iq-note').isHidden(), '円錐：体積 = π/3（式で求めた値）');
     ok(await page.locator('.tabbar a.on').getAttribute('data-tab') === 'graph' && await page.locator('.gmode button[data-solid]').getAttribute('aria-pressed') === 'true', '#solid=cone でも下のタブは「グラフ」、「空間の断面」が押された状態');
     // 操作しても URL はそのまま
+    step = 'ops on cone';
     await page.click('.solid-coord [data-ax="x"]'); await typePos(page, 0.3); await page.selectOption('.iq-preset', 'sphere'); await wait(page, 300);
     ok(new URL(page.url()).hash === '#solid=cone', `操作しても URL は #solid=cone のまま（${new URL(page.url()).hash}）`);
     // 別の名前へ移る：開き直す
+    step = 'hash octahedron';
     await page.evaluate(() => { location.hash = '#solid=octahedron'; }); await wait(page, 1200);
     ok(await page.locator('.iq-preset').inputValue() === 'octahedron' && await page.locator('.solid-cv').count() === 1, '#solid=octahedron へ移ると正八面体で開き直す（canvas は1つ）');
     // 再読み込み：URL の典型例で開く（操作の結果は残らない）
+    step = 'select cyl2';
     await page.selectOption('.iq-preset', 'cyl2'); await wait(page, 300);
+    step = 'reload';
     await page.reload(); await page.waitForSelector('.solid-cv'); await wait(page, 600);
     ok(await page.locator('.iq-preset').inputValue() === 'octahedron', '再読み込みでは URL の典型例（正八面体）で開く（選び直した 2つの円柱は残らない）');
     // 無い名前：くさびで開いて知らせる
+    step = 'goto nothing';
     await page.goto(U + '#solid=nothing'); await page.waitForSelector('.solid-cv'); await wait(page, 600);
     ok(await page.locator('.iq-src').inputValue() === 'x^2+y^2<=1, 0<=z<=x' && await page.locator('.iq-note').isVisible() && (await page.locator('.iq-note').textContent()) === '典型例「nothing」は見つかりません。初めの立体（くさび）で開きました。', `無い名前：くさびで開いて知らせる（${await page.locator('.iq-note').textContent()}）`);
+    step = 'select sphere';
     await page.selectOption('.iq-preset', 'sphere'); await wait(page, 300);
     ok(await page.locator('.iq-note').isHidden(), '典型例を選ぶと知らせは消える');
     // 名前に記号：画面に出すだけ（HTML にしない）
+    step = 'goto <b>x</b>';
     await page.goto(U + '#solid=' + encodeURIComponent('<b>x</b>')); await page.waitForSelector('.solid-cv'); await wait(page, 500);
+    step = 'end';
     ok((await page.locator('.iq-note').textContent()).includes('「<b>x</b>」') && await page.locator('.iq-note b').count() === 0, '名前に HTML を書いても文字として出す');
     await mark(page, null);
     const w = (await callsIn(page, 'url')).filter(c => c.op !== 'get');
     ok(w.length === 0, `#solid=<名前> で開く・操作のあいだ保存を書かない（${JSON.stringify(w.map(c => c.key))}）`);
     ok(page.errors.length === 0, `#solid=<名前>：ページのエラーなし ${page.errors}`);
+    if (page.errors.length || process.env.SOLID_TRACE) console.log('    〔調査〕#solid=<名前> の記録：\n      ' + trace.join('\n      '));
     await ctx.close();
   }
 
