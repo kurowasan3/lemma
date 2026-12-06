@@ -4,7 +4,7 @@
 //   本文の塊用 … lemma-chunks（data/b/<塊>.json?h=<中身のハッシュ>。URL が中身で決まるので「まずキャッシュ」。
 //                 一覧（data/index.json）を取り直したときに，一覧に無くなった塊・古いハッシュの塊を消す）
 // 本文の塊以外は「まずネットワーク、つながらなければキャッシュ」なので、更新はすぐ反映される。
-const VERSION = 'lemma-v0.57.0';
+const VERSION = 'lemma-v0.58.0';
 const FILES = [
   "./",
   "index.html",
@@ -35,6 +35,8 @@ const FILES = [
   "js/solid/ineq.js",
   "js/solid/links.js",
   "js/solid/url.js",
+  "js/solid/surface.js",
+  "js/solid/surface-view.js",
   "js/solid/ineq-worker.js",
   "privacy.html",
   "terms.html",

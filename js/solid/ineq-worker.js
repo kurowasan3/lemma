@@ -9,7 +9,7 @@
 //   体積は残りの時間で計算する（無ければすぐに範囲だけ。reason 'budget'）。とても細い断面ばかりの立体で終わらないことがあったため
 //   何も保存しない
 import * as IQ from './ineq.js';
-export const FILE_VERSION = '0.57.0';
+export const FILE_VERSION = '0.58.0';
 export const JOB_MS = 120000;
 export const POINT_MS = 20000;
 

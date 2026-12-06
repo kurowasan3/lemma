@@ -31,7 +31,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.57.0';
+const VERSION = '0.58.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -2456,31 +2456,43 @@ function gmodeSwitch(mode, withSolid) {
 //   #solid=<名前>：典型例で開く（開いたときに一度だけ読む。画面の操作では URL を書き換えない）
 //   #solid=src=<式>&box=…&axis=…&<文字>=…：式で開く（v0.56.0。読み方は js/solid/url.js。元の URL を渡す）
 //   「この立体のリンクをコピー」：copyLink（問題セットの共有リンクと同じ）
+//   曲面（v0.58.0・P4d-1）：#solid=f=<式>&d=…：曲面で開く。画面の上の「立体・曲面」で切り替える（画面を作り直すだけ。保存しない・URL は書き換えない）
 let solidReq = 0;
 const onSolidHash = (h) => h === '#solid' || h.startsWith('#solid=');
 function renderSolidPage(preset = null) {
-  const req = ++solidReq, hash = location.hash;
+  const hash = location.hash;
   view.innerHTML = `<div class="graph-page solid-page fade-in">${gmodeSwitch('solid', true)}<div class="solid-host"><p class="muted">空間の断面を読み込んでいます…</p></div></div>`;
   // 平面・空間・複素数平面へ戻る（そのときだけ、選んだ種類を保存する。今と同じなら書かない）
   $$('.solid-page .gmode button[data-m]').forEach(b => b.addEventListener('click', () => {
     if (state.graphMode !== b.dataset.m) { state.graphMode = b.dataset.m; save(); }
     location.hash = '#graph';
   }));
-  import('./solid/view.js').then((M) => {
-    // 読み込みのあいだに別の画面へ移った・もう一度開き直した → 何も作らない
-    if (location.hash !== hash || !onSolidHash(hash) || req !== solidReq) return;
-    checkSolidVersions(M);
-    const host = $('.solid-page .solid-host');
-    if (!host) return;
-    const raw = hash.startsWith('#solid=') ? hash.slice('#solid='.length) : '';
-    const v = M.mountSolid(host, { preset: raw.startsWith('src=') ? null : preset, link: raw.startsWith('src=') ? raw : null, share: (frag) => copyLink(shareURL(frag)) });
-    activeGraphs.push(v);
-  }).catch((e) => {
-    if (location.hash !== hash || !onSolidHash(hash) || req !== solidReq) return;
-    console.error({ code: 'E_SOLID_LOAD', info: String(e) });
-    const host = $('.solid-page .solid-host');
-    if (host) host.innerHTML = '<p class="solid-err" role="alert">空間の断面を読み込めませんでした。通信を確かめて、ページを再読み込みしてください。</p>';
-  });
+  const raw = hash.startsWith('#solid=') ? hash.slice('#solid='.length) : '';
+  let cur = null;
+  // mode：'solid'（不等式の立体）・'surface'（曲面）。first：URL から開くとき（切り替えたあとは決まりの初め）
+  const mount = (mode, first) => {
+    const req2 = ++solidReq;
+    if (cur) { cur.destroy(); activeGraphs = activeGraphs.filter(x => x !== cur); cur = null; }
+    const host0 = $('.solid-page .solid-host');
+    if (host0 && !first) host0.innerHTML = '<p class="muted">空間の断面を読み込んでいます…</p>';
+    (mode === 'surface' ? import('./solid/surface-view.js') : import('./solid/view.js')).then((M) => {
+      // 読み込みのあいだに別の画面へ移った・もう一度開き直した → 何も作らない
+      if (location.hash !== hash || !onSolidHash(hash) || req2 !== solidReq) return;
+      checkSolidVersions(M);
+      const host = $('.solid-page .solid-host');
+      if (!host) return;
+      const opts = { share: (frag) => copyLink(shareURL(frag)), mode: { onSwitch: (m) => mount(m, false) } };
+      if (mode === 'surface') cur = M.mountSurface(host, { ...opts, link: first && raw.startsWith('f=') ? raw : null });
+      else cur = M.mountSolid(host, { ...opts, preset: first && !raw.startsWith('src=') ? preset : null, link: first && raw.startsWith('src=') ? raw : null });
+      activeGraphs.push(cur);
+    }).catch((e) => {
+      if (location.hash !== hash || !onSolidHash(hash) || req2 !== solidReq) return;
+      console.error({ code: 'E_SOLID_LOAD', info: String(e) });
+      const host = $('.solid-page .solid-host');
+      if (host) host.innerHTML = '<p class="solid-err" role="alert">空間の断面を読み込めませんでした。通信を確かめて、ページを再読み込みしてください。</p>';
+    });
+  };
+  mount(raw.startsWith('f=') ? 'surface' : 'solid', true);
 }
 
 function checkSolidVersions(M) {
@@ -2497,7 +2509,7 @@ function solidLinkHTML(id) {
   return `<div class="btn-row solid-link-row"><button type="button" class="btn solid-open" aria-expanded="false" aria-controls="solid-inline">${solidLinkLabel(lk, false)}</button></div>
     <div id="solid-inline" class="solid-inline" hidden></div>`;
 }
-const solidLinkLabel = (lk, open) => `${open ? '空間の断面を閉じる' : '空間の断面で見る'}${lk.part ? `（${lk.part} の立体）` : ''}`;
+const solidLinkLabel = (lk, open) => `${open ? '空間の断面を閉じる' : '空間の断面で見る'}${lk.surface ? `（${lk.part ? `${lk.part} の` : ''}曲面の切り口）` : lk.part ? `（${lk.part} の立体）` : ''}`;
 function bindSolidLink(root, id) {
   const btn = root.querySelector('.solid-open'), host = root.querySelector('#solid-inline'), lk = M_LINKS.linkFor(id);
   if (!btn || !host || !lk) return;
@@ -2512,11 +2524,13 @@ function bindSolidLink(root, id) {
     if (view) { close(); return; }
     loading = true;
     host.hidden = false; host.innerHTML = '<p class="muted">空間の断面を読み込んでいます…</p>';
-    import('./solid/view.js').then((M) => {
+    (lk.surface ? import('./solid/surface-view.js') : import('./solid/view.js')).then((M) => {
       if (!host.isConnected) return;   // 読み込みのあいだに次の問題へ進んだ
       checkSolidVersions(M);
       host.innerHTML = ''; host.classList.add('solid-host');
-      view = M.createSolidView(host, { initial: { src: lk.src, box: lk.box, axis: lk.axis, params: lk.params || null }, share: (frag) => copyLink(shareURL(frag)) });
+      // 曲面の切り口（v0.58.0）は surface-view.js
+      view = lk.surface ? M.createSurfaceView(host, { initial: lk.surface, share: (frag) => copyLink(shareURL(frag)) })
+        : M.createSolidView(host, { initial: { src: lk.src, box: lk.box, axis: lk.axis, params: lk.params || null }, share: (frag) => copyLink(shareURL(frag)) });
       activeGraphs.push(view);
       btn.textContent = solidLinkLabel(lk, true); btn.setAttribute('aria-expanded', 'true');
     }).catch((err) => {

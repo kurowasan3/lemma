@@ -8,7 +8,7 @@
 //   tests/solid_links.test.mjs で、ID が問題 ID の台帳にあること・式が読めること・体積が問題の答えと 1e-6 以内で合うことを確かめる
 //   （期待する体積はテストの側に持つ）
 import { presetById } from './presets.js';
-export const FILE_VERSION = '0.57.0';
+export const FILE_VERSION = '0.58.0';
 
 export const LINKS = Object.freeze({
   // 2つの円柱 x²+y² ≤ 1, x²+z² ≤ 1 の共通部分。答 16/3（x = t の断面は正方形）
@@ -108,8 +108,32 @@ export const LINKS = Object.freeze({
   'III-INT-672': { src: '0<=z<=k-x-y, 0<=x, 0<=y, abs(x-y)+abs(y-z)+abs(z-x)<=2', box: 5, axis: 'z', params: { k: { value: 1.5, min: 0.1, max: 4 } } },
 });
 
-// 問題 ID → { src, box, axis, part, preset }（典型例は式・範囲・軸に直す）。無ければ null
+// 曲面の切り口（v0.58.0・P4d-1）：問題 ID → { f（曲面 z = F(x, y) の式）, d（定義域。x・y の不等式 3 つまで）, box（|x|, |y| ≤）,
+//   axis（最初に切る平面。x・y は予選決勝法、z は等高線・逆像法）, part, params }。LINKS と同じ問題は載せない（テストで確かめる）。
+//   tests/solid_surface.test.mjs で、最小・最大が問題の答えと合うこと・必ず含む範囲が答えを含むことを確かめる（2026-12-06 確認）
+export const SURFACE_LINKS = Object.freeze({
+  // x ≥ 0, y ≥ 0, x + 2y ≤ 2 で z = xy + x − ay の最大（a で場合分け）。y を固定すると x の 1 次式（x = 2 − 2y で最大）なので y = 一定。
+  //   最大は 2（a ≥ 0）、2 + a²/8（−4 ≤ a ≤ 0）、−a（a ≤ −4）。a は実数全体なので、スライダーは −6〜2（開いたときは −2）
+  'I-QF-014': { f: 'x*y+x-a*y', d: 'x>=0, y>=0, x+2*y<=2', box: 3, axis: 'y', params: { a: { value: -2, min: -6, max: 2 } } },
+  // 1 ≤ x − y ≤ 3, 2 ≤ x + 2y ≤ 5 での xy の値の範囲。(2) の −8/9 ≤ xy ≤ 25/8（(1) の 2x + y は 1 次式）
+  'I-EXP-008': { f: 'x*y', d: '1<=x-y<=3, 2<=x+2*y<=5', box: 5, axis: 'x', part: '(2)' },
+  // x² + y² ≤ 4 かつ x + y ≥ 2 での 2x + y の最大・最小。等高線 2x + y = k（直線）が領域と交わる範囲：最大 2√5、最小 2
+  'II-GEO-023': { f: '2*x+y', d: 'x^2+y^2<=4, x+y>=2', box: 3, axis: 'z' },
+  // (x − 4)² + (y − 3)² ≤ 4 での x² + y² − 2x = (x − 1)² + y² − 1 の最小・最大（等高線は (1, 0) を中心とする円）。(1) の 21 ∓ 12√2
+  'II-GEO-127': { f: 'x^2+y^2-2*x', d: '(x-4)^2+(y-3)^2<=4', box: 7, axis: 'z', part: '(1)' },
+  // (x − 3)² + (y − 2)² ≤ 1 での (x + y − 1)/(x − 1) = 1 + y/(x − 1) の最小・最大（等高線は (1, 0) を通る直線）。(7 ∓ √7)/3
+  'II-GEO-128': { f: '(x+y-1)/(x-1)', d: '(x-3)^2+(y-2)^2<=1', box: 5, axis: 'z' },
+  // (x − 4)² + y² ≤ 5, y ≥ 0, x ≤ 5 での k = (y + 1)/x² の最大・最小（等高線は放物線 y = kx² − 1）。(1) の最大 1/2・最小 1/25
+  'II-GEO-240': { f: '(y+1)/x^2', d: '(x-4)^2+y^2<=5, y>=0, x<=5', box: 7, axis: 'z', part: '(1)' },
+  // C₂ を頂点が C₁ 上を動くように平行移動した曲面 S：(1) z = 1 − x² + 2xy − 3y²。V は S と xy 平面で囲まれた立体（定義域 z ≥ 0）。
+  //   (2) の平面 z = t の切り口は楕円（等高線）。最大は 1（原点）
+  'III-INT-609': { f: '1-x^2+2*x*y-3*y^2', d: '1-x^2+2*x*y-3*y^2>=0', box: 2, axis: 'z' },
+});
+
+// 問題 ID → { src, box, axis, part, preset }（典型例は式・範囲・軸に直す）。曲面は { surface:{ f, d, box, axis, params }, part }。無ければ null
 export function linkFor(id) {
+  const Sf = SURFACE_LINKS[id];
+  if (Sf) return { surface: { f: Sf.f, d: Sf.d, box: Sf.box, axis: Sf.axis, params: Sf.params || null }, part: Sf.part || null, preset: null, src: null };
   const L = LINKS[id];
   if (!L) return null;
   if (L.preset) { const p = presetById(L.preset); return p ? { src: p.src, box: p.box, axis: p.axis, part: L.part || null, preset: p.id } : null; }
