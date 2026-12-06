@@ -717,16 +717,25 @@ try {
   //   再読み込みする。ページのエラー（読み込みの打ち切りを含む）が 0 であること。WebKit で「#solid=<名前>」が時々落ちた件の再現
   {
     const { ctx, page } = await openPage(browser);
-    let wk = 0; page.on('worker', () => wk++);
+    let wk = 0, step = 'start';
+    const trace = [], t0 = Date.now(), tr = (x) => trace.push(`${((Date.now() - t0) / 1000).toFixed(2)}s [${step}] ${x}`);
+    page.on('worker', (w) => { wk++; tr('worker+'); w.on('close', () => tr('worker-')); });
+    page.on('console', m => { if (m.type() === 'error') tr(`console: ${m.text().replace(U, '')}`); });
     await page.goto(U + '#solid=cone'); await page.waitForSelector('.solid-cv'); await wait(page, 300);
     for (let i = 0; i < 6; i++) {
+      step = `presets ${i}`;
       for (const p of ['sphere', 'cyl2', 'octahedron']) { await page.selectOption('.iq-preset', p); await wait(page, 10 + 15 * i); }
+      step = `axes ${i}`;
       for (const ax of ['x', 'y', 'z']) { await page.click(`.solid-coord [data-ax="${ax}"]`); await wait(page, 5 * i); }
+      step = `hash ${i}`;
       await page.evaluate((i) => { location.hash = i % 2 ? '#solid=cone' : '#solid=balls2'; }, i); await wait(page, 20 * i);
     }
+    step = 'reload';
     await page.selectOption('.iq-preset', 'cyl3'); await page.reload(); await page.waitForSelector('.solid-cv');
+    step = 'final';
     await page.selectOption('.iq-preset', 'sphere'); await page.goto(U + '#solid=cone'); await page.waitForSelector('.solid-cv'); await wait(page, 1500);
     ok(page.errors.length === 0, `頼んだ直後に Worker をやめても、ページのエラーなし（Worker を ${wk} 回作った。${page.errors.slice(0, 3)}）`);
+    if (page.errors.length || process.env.SOLID_TRACE) console.log('    〔調査〕頼んだ直後に Worker をやめる：\n      ' + trace.join('\n      '));
     // 読み込みの途中の Worker：やめずに頼みを差し替え、読み終えたら最後の頼みだけを送る。destroy は読み終えてから止める（代役で確かめる）
     const hs = await page.evaluate(async () => {
       const V = await import('/js/solid/view.js');
