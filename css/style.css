@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.56.0';
+  --lemma-version: '0.57.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -303,6 +303,14 @@ textarea.explain:focus { border-color: var(--accent); }
 .iq-err { margin: 0; color: var(--bad-ink); font-weight: var(--fw-semibold); }
 .iq-warn { margin: 0; padding: 8px 10px; border-radius: var(--r-8); background: var(--warn-soft, var(--primary-soft)); color: var(--text); font-size: var(--fs-13); }
 .iq-help { margin: 0; font-size: var(--fs-13); }
+/* 斜めの平面（v0.57.0・P4b-1）：軸の 3 つに「斜め」を足して 4 つ。法線の行は軸の選択の下 */
+.solid-coord.segment { grid-template-columns: repeat(4, 1fr); }
+.solid-tilt { display: grid; gap: 6px; margin-top: 8px; }
+.solid-tilt[hidden] { display: none; }
+.solid-tilt .iq-tlabel { flex: 1 1 auto; min-width: 0; font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--text-2); }
+.solid-tilt .iq-tn { width: 64px; min-height: var(--tap); text-align: center; }
+.solid-tilt .iq-terr { margin: 0; color: var(--bad-ink); font-weight: var(--fw-semibold); font-size: var(--fs-13); }
+.solid-tilt .iq-thelp { margin: 0; font-size: var(--fs-13); }
 /* スマホ：式の入力 → 3次元の図 → 断面図と S(t)（横に2つ） → 位置 → 説明の文 → そのほか（v0.50.0。立体の切り替えの場所に式の入力） */
 @media (max-width: 899px) {
   .solid-page .solid-host { display: flex; flex-direction: column; }
@@ -326,6 +334,7 @@ textarea.explain:focus { border-color: var(--accent); }
   .solid-host > .solid-iqopt { order: 6; margin: 8px 0 0; }
   .solid-host > .solid-more { order: 6; }
   .solid-host > .solid-coord { order: 7; margin-top: 10px; }
+  .solid-host > .solid-tilt { order: 7; }
   .solid-host > .solid-vbtn { order: 8; }
   .solid-host > .solid-pbtn { order: 10; }
   .solid-host > .solid-help { order: 11; }
