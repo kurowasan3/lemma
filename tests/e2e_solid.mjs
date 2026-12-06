@@ -548,6 +548,118 @@ try {
     await ctx.close();
   }
 
+  // ---------- P4d-1：曲面の切り口（v0.58.0。立体・曲面の切り替え・予選決勝法・等高線・文字の定数・リンク・保存しない・URL を書き換えない）
+  {
+    const { ctx, page } = await openPage(browser);
+    await installGuard(ctx);
+    await page.goto(U + '#solid'); await page.waitForSelector('.solid-cv'); await wait(page, 600);
+    await mark(page, 'surf');
+    const hashS = new URL(page.url()).hash;
+    const modes = await page.$$eval('.solid-mode button', bs => bs.map(b => [b.dataset.mode, b.getAttribute('aria-pressed')]));
+    ok(JSON.stringify(modes) === '[["solid","true"],["surface","false"]]', `立体・曲面の切り替え（${JSON.stringify(modes)}）`);
+    await page.click('.solid-mode [data-mode="surface"]'); await page.waitForSelector('.sf-f'); await wait(page, 800);
+    ok(await page.locator('.sf-f').inputValue() === 'x^2-y^2' && await sum(page) === '平面：x = 0　切り口 z = F(0, y)：最小 -4（y = -2）・最大 0（y = 0）' && await page.locator('.solid-mode [data-mode="surface"]').getAttribute('aria-pressed') === 'true',
+      `曲面に切り替え：鞍形 z = x² − y² を x = 0 で（${await sum(page)}）`);
+    ok(await inked(page) > 0 && (await page.locator('.solid-ptext').textContent()).includes('全体：最小 -4（(x, y) = (0, -2)）・最大 4（(x, y) = (-2, 0)）'), `3D に描く・全体の最小・最大（${await page.locator('.solid-ptext').textContent()}）`);
+    // 例「平行四辺形の上の z = xy」（I-EXP-008 (2)）：全体の最小 −8/9・最大 25/8
+    await page.selectOption('.sf-preset', 'para'); await wait(page, 800);
+    ok(await page.locator('.sf-d').inputValue() === '1<=x-y<=3, 2<=x+2*y<=5' && (await page.locator('.solid-ptext').textContent()).includes('全体：最小 -0.888889（(x, y) = (2.66667, -0.333333)）・最大 3.125（(x, y) = (2.5, 1.25)）'), `例：平行四辺形の上の xy（${await page.locator('.solid-ptext').textContent()}）`);
+    ok((await more(page)).includes('全体の必ず含む範囲：最小 ≥ -0.888889、最大 ≤ 3.125'), `詳しく：区間演算の必ず含む範囲（${await more(page)}）`);
+    // y = 一定（予選決勝法の向きを変える）・z = 一定（等高線）
+    await page.click('.sf-coord [data-ax="y"]'); await wait(page, 400);
+    ok((await sum(page)).startsWith('平面：y = 0.5　切り口 z = F(x, 0.5)：最小') && await page.locator('.sf-coord [data-ax="y"]').getAttribute('aria-pressed') === 'true', `y = 一定（${await sum(page)}）`);
+    await page.click('.sf-coord [data-ax="z"]'); await wait(page, 400);
+    await typePos(page, 3);
+    ok(await sum(page) === '平面：z = 3　等高線 F(x, y) = 3：あり' && (await page.locator('.solid-ptext').textContent()).includes('z = k の等高線があるのは -0.888889 ≤ k ≤ 3.125 のとき（数値）'), `z = 3 の等高線（${await sum(page)}）`);
+    await typePos(page, 3.2);
+    ok(await sum(page) === '平面：z = 3.2　等高線 F(x, y) = 3.2：なし', `z = 3.2 には等高線が無い（${await sum(page)}）`);
+    // スマホ：曲面でも t のスライダーの下端 760 以下
+    const slB = await page.evaluate(() => { window.scrollTo(0, 0); return Math.round(document.querySelector('.solid-row[data-k="pos"]').getBoundingClientRect().bottom); });
+    ok(slB <= 760, `スマホ（曲面）：t のスライダーの下端 ${slB}（760 以下）`);
+    // 読めない式：理由を出し、前の曲面のまま
+    await page.locator('.sf-f').fill('x+z'); await page.locator('.sf-f').press('Enter'); await wait(page, 300);
+    ok(await page.locator('.iq-err').isVisible() && (await page.locator('.iq-err').textContent()).includes('z は使えません') && (await sum(page)).startsWith('平面：z = 3.2'), `z を書くと理由を出す（${await page.locator('.iq-err').textContent()}）`);
+    await page.locator('.sf-f').fill('x*y'); await page.locator('.sf-f').press('Enter'); await wait(page, 300);
+    ok(await page.locator('.iq-err').isHidden(), '直すと理由を消す');
+    // 立体に戻す：立体の画面（くさび）
+    await page.click('.solid-mode [data-mode="solid"]'); await page.waitForSelector('.iq-tn', { state: 'attached' }); await wait(page, 600);
+    ok((await sum(page)).startsWith('平面：z = ') && await page.locator('.iq-src').inputValue() === 'x^2+y^2<=1, 0<=z<=x' && await page.locator('.sf-f').count() === 0, `立体に戻す（${await sum(page)}）`);
+    await mark(page, null);
+    const w = (await callsIn(page, 'surf')).filter(c => c.op !== 'get');
+    ok(w.length === 0 && new URL(page.url()).hash === hashS, `曲面の操作・切り替えのあいだ保存を書かない・URL を書き換えない（${JSON.stringify(w.map(c => c.key))}）`);
+    ok(page.errors.length === 0, `曲面：ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
+  // 曲面のリンク（#solid=f=…）：文字の定数 a（I-QF-014 の形）。動かしている間は切り口だけ、離すと全体の最大
+  {
+    const { ctx, page } = await openPage(browser);
+    await installGuard(ctx);
+    const frag = '#solid=f=x*y%2Bx-a*y&d=x%3E%3D0%2C%20y%3E%3D0%2C%20x%2B2*y%3C%3D2&box=3&axis=y&a=-2~-6~2';
+    await page.goto(U + frag); await page.waitForSelector('.sf-f'); await wait(page, 800);
+    await mark(page, 'slink');
+    ok(await page.locator('.sf-f').inputValue() === 'x*y+x-a*y' && (await sum(page)).startsWith('平面：y = 0.5　a = −2　切り口 z = F(x, 0.5)') && (await page.locator('.solid-ptext').textContent()).includes('最大 2.5'), `曲面のリンクで開く（a = −2 で最大 2 + a²/8 = 2.5。${await sum(page)}）`);
+    const pr = page.locator('.solid-row[data-k="p-a"] input[type=range]');
+    ok(await pr.getAttribute('min') === '-600' && await pr.getAttribute('max') === '200', '文字の定数 a のスライダーは −6〜2');
+    await page.evaluate(() => { const r = document.querySelector('.solid-row[data-k="p-a"] input[type=range]'); r.value = '-400'; r.dispatchEvent(new Event('input', { bubbles: true })); }); await wait(page, 300);
+    ok((await page.locator('.solid-ptext').textContent()).includes('離すと m(t)・M(t) と全体の最小・最大を計算します'), '動かしている間は切り口だけ');
+    await page.evaluate(() => document.querySelector('.solid-row[data-k="p-a"] input[type=range]').dispatchEvent(new Event('change', { bubbles: true }))); await wait(page, 600);
+    ok((await page.locator('.solid-ptext').textContent()).includes('最大 4（(x, y) = (0, 1)）'), `離すと全体の最大（a = −4 で 4 = −a = 2 + a²/8。${await page.locator('.solid-ptext').textContent()}）`);
+    // リンクのコピー：同じ形（a の範囲つき）
+    await stubClipboard(page);
+    await page.click('.iq-share'); await wait(page, 300);
+    const copied = await page.evaluate(() => window.__copied || '');
+    ok(copied.endsWith('#solid=f=x*y%2Bx-a*y&d=x%3E%3D0%2C%20y%3E%3D0%2C%20x%2B2*y%3C%3D2&box=3&axis=y&a=-4~-6~2'), `この曲面のリンクをコピー（${copied}）`);
+    await mark(page, null);
+    const w = (await callsIn(page, 'slink')).filter(c => c.op !== 'get');
+    ok(w.length === 0 && new URL(page.url()).hash === frag, `曲面のリンクで開いて操作するあいだ保存を書かない・URL を書き換えない（${JSON.stringify(w.map(c => c.key))}）`);
+    ok(page.errors.length === 0, `曲面のリンク：ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
+  // 曲面：押せる物 44px 以上・文字のコントラスト（明るい・暗い）
+  for (const scheme of ['light', 'dark']) {
+    const { ctx, page } = await openPage(browser, { scheme });
+    await page.goto(U + '#solid=f=(y%2B1)%2Fx%5E2&d=(x-4)%5E2%2By%5E2%3C%3D5%2C%20y%3E%3D0%2C%20x%3C%3D5&box=7&axis=z'); await page.waitForSelector('.sf-f'); await wait(page, 900);
+    await page.evaluate(() => { const d = document.querySelector('.solid-more'); if (d) d.open = true; }); await wait(page, 200);
+    const tap = await page.evaluate(tapTargets);
+    const low = (await page.evaluate(pass1, { exceptions: EXCEPTIONS.filter(x => !x.sel.startsWith('[aria-hidden')).map(x => x.sel) })).filter(x => x.kind === 'text' && !x.flag && x.ratio < x.need);
+    ok(tap.length === 0, `${scheme}：曲面の画面の押せる物はすべて 44px 以上（未満 ${JSON.stringify(tap.slice(0, 4))}）`);
+    ok(low.length === 0, `${scheme}：曲面の画面の文字のコントラスト不足 0（${low.slice(0, 3).map(x => `${x.text}:${x.ratio}`).join('・')}）`);
+    ok((await page.locator('.solid-ptext').textContent()).includes('全体：最小 0.04（(x, y) = (5, 0)）・最大 0.5（(x, y) = (2, 1)）') && page.errors.length === 0, `${scheme}：II-GEO-240 の曲面（${await page.locator('.solid-ptext').textContent()}）`);
+    await ctx.close();
+  }
+
+  // 解説から曲面の切り口を開く（SURFACE_LINKS）：II-GEO-240 (1)
+  {
+    const { ctx, page } = await openPage(browser);
+    await installGuard(ctx);
+    await page.goto(U + '#today'); await wait(page, 1200);
+    await page.evaluate("__lemma.open(['II-GEO-240'])"); await wait(page, 1000);
+    await page.locator('#conf button').nth(1).click();
+    if (await page.locator('#reveal').count()) await page.click('#reveal');
+    else {
+      const ins = page.locator('#inputs input');
+      for (let i = 0; i < await ins.count(); i++) await ins.nth(i).fill('1');
+      await page.evaluate(() => document.activeElement?.blur?.()); await wait(page, 200);
+      await page.click('#judge'); await wait(page, 400);
+      if (await page.locator('#giveup').count()) await page.click('#giveup');
+    }
+    await wait(page, 700);
+    const btn = page.locator('.solid-open');
+    ok(await btn.count() === 1 && (await btn.innerText()) === '空間の断面で見る（(1) の曲面の切り口）', `II-GEO-240：解説に曲面の切り口のボタン（${await btn.count() ? await btn.innerText() : 'なし'}）`);
+    await mark(page, 'sinl');
+    await btn.click(); await page.waitForSelector('#solid-inline .sf-f'); await wait(page, 900);
+    const t = await page.locator('#solid-inline .solid-ptext').textContent();
+    ok(await page.locator('#solid-inline .sf-f').inputValue() === '(y+1)/x^2' && (await page.locator('#solid-inline .solid-sum').innerText()).startsWith('平面：z = ') && t.includes('全体：最小 0.04（(x, y) = (5, 0)）・最大 0.5（(x, y) = (2, 1)）') && await page.locator('#solid-inline .solid-mode').count() === 0,
+      `解説の中で曲面（z = 一定・最大 1/2・最小 1/25。切り替えは出さない）：${t}`);
+    await btn.click(); await wait(page, 300);
+    ok(await page.locator('.solid-cv').count() === 0 && (await btn.innerText()) === '空間の断面で見る（(1) の曲面の切り口）', 'もう一度押すと閉じる');
+    await mark(page, null);
+    const w = (await callsIn(page, 'sinl')).filter(c => c.op !== 'get');
+    ok(w.length === 0, `解説の中で曲面を開く・閉じるあいだ保存を書かない（${JSON.stringify(w.map(c => c.key))}）`);
+    ok(page.errors.length === 0, `解説の曲面：ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
+
   // ---------- #solid=<名前>：典型例で開く（開いたときに一度だけ読む。画面の操作では URL を書き換えない。保存しない）
   {
     const { ctx, page } = await openPage(browser);

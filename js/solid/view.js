@@ -19,7 +19,7 @@ import * as PN from './panel.js';
 import * as IQ from './ineq.js';
 import * as PR from './presets.js';
 import * as UL from './url.js';
-export const FILE_VERSION = '0.57.0';
+export const FILE_VERSION = '0.58.0';
 // app.js の版の確認用（読み込んだ立体のファイルすべて）。ineq-worker.js は Worker が読む（版は build_dist の検査で揃える）
 export const FILE_VERSIONS = { 'js/solid/view.js': FILE_VERSION, 'js/solid/camera.js': CAM.FILE_VERSION, 'js/solid/render.js': R.FILE_VERSION, 'js/solid/panel.js': PN.FILE_VERSION, 'js/solid/ineq.js': IQ.FILE_VERSION, 'js/solid/presets.js': PR.FILE_VERSION, 'js/solid/url.js': UL.FILE_VERSION };
 export const DEFAULT_INEQ = 'x^2+y^2<=1, 0<=z<=x';
@@ -80,6 +80,12 @@ export function tiltEquation(n, t) {
   return `${tiltLhs(n)} ${d.approx ? '≈' : '='} ${d.text}（t ${tt.approx ? '≈' : '='} ${tt.text}）`;
 }
 
+// 立体・曲面の切り替え（v0.58.0・P4d-1。#solid の画面だけ。deps.mode.onSwitch(名前) で画面を作り直す。何も保存しない）
+export function modeSwitchHTML(cur) {
+  const b = (m, label) => `<button type="button" data-mode="${m}" aria-pressed="${cur === m}" class="${cur === m ? 'on' : ''}">${label}</button>`;
+  return `<div class="segment solid-mode" role="group" aria-label="切るもの">${b('solid', '立体（不等式）')}${b('surface', '曲面 z = F(x, y)')}</div>`;
+}
+
 function ctlRow(key, label) {
   return `<div class="solid-row coord" data-k="${key}">
     <label for="sv-${key}">${esc(label)}</label>
@@ -102,6 +108,7 @@ export function createSolidView(root, deps = {}) {
   const listen = (t, type, fn, opt) => { t.addEventListener(type, fn, opt); offs.push(() => t.removeEventListener(type, fn, opt)); };
   root.innerHTML = `
     <h2 class="solid-title">空間の断面</h2>
+    ${deps.mode ? modeSwitchHTML('solid') : ''}
     <div class="solid-ineq">
       <div class="iq-top"><label class="iq-label" for="iq-src">不等式（x・y・z、4 つまで）</label>
         <select class="iq-preset" aria-label="典型例を選ぶ"><option value="">典型例</option>${PR.PRESETS.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>
@@ -551,6 +558,7 @@ export function createSolidView(root, deps = {}) {
   listen($('.iq-src'), 'input', () => { syncPreset(); request(); });
   listen($('.iq-box'), 'input', () => { syncPreset(); request(); });
   listen($('.iq-go'), 'click', () => applyIneq());
+  if (deps.mode) listen($('.solid-mode'), 'click', (e) => { const b = e.target.closest('button[data-mode]'); if (b && b.dataset.mode !== 'solid') deps.mode.onSwitch(b.dataset.mode); });
   // 「この立体のリンクをコピー」：描いている立体（式・範囲・今の軸・文字の定数）。URL は書き換えない。何も保存しない
   listen($('.iq-share'), 'click', () => { if (deps.share) deps.share(UL.solidLink({ src: iq.src, box: iq.box, axis: 'xyz'[pl.c], params: iq.params, pspec: iq.pspec })); });
   listen($('.iq-src'), 'keydown', (e) => { if (e.key === 'Enter') applyIneq(); });
@@ -670,5 +678,5 @@ export function createSolidView(root, deps = {}) {
 }
 
 export function mountSolid(root, opts = {}) {
-  return createSolidView(root, { preset: opts.preset || null, link: opts.link ? UL.parseSolidLink(opts.link) : null, share: opts.share || null });
+  return createSolidView(root, { preset: opts.preset || null, link: opts.link ? UL.parseSolidLink(opts.link) : null, share: opts.share || null, mode: opts.mode || null });
 }
