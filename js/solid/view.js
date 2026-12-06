@@ -250,11 +250,18 @@ export function createSolidView(root, deps = {}) {
   //   読み込みの途中でやめると、WebKit は読み込みの打ち切りをページのエラーとして出す（「Cannot load … ineq.js due to access control
   //   checks」「Importing a module script failed」）。軸・典型例をすぐ変える・別の画面へ移るときに起きていた（e2e で再現）。
   //   読み込みの途中に新しい計算を頼んだら、待っている頼みを差し替える（やめない）。やめるときは、読み終えてから止める
+  //   root の data-worker-loading：読み込みの途中の Worker の数（e2e が、再読み込みの前に読み込みが終わるのを待つため。
+  //   ページの再読み込み・別のページへ移るときはブラウザが Worker を止めるので、画面では避けられない）
+  let wLoading = 0;
+  const setLoading = (d) => { wLoading += d; root.dataset.workerLoading = String(wLoading); };
+  setLoading(0);
   const spawnWorker = () => {
     const h = { w: new WorkerCtor(new URL('./ineq-worker.js', import.meta.url), { type: 'module' }), ready: false, queued: null, closing: false, onMsg: null };
+    setLoading(1);
     h.w.onmessage = (e) => {
       const m = e.data;
       if (m && m.kind === 'ready') {
+        if (!h.ready) setLoading(-1);
         h.ready = true;
         if (h.closing) { h.w.terminate(); return; }
         if (h.queued) { const q = h.queued; h.queued = null; h.w.postMessage(q); }

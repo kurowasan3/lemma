@@ -33,6 +33,9 @@ const draw = async (page, src, box) => { await page.locator('.iq-src').fill(src)
 const setParam = (page, n, v, release = false) => page.evaluate(([n, v, release]) => { const r = document.querySelector(`.solid-row[data-k="p-${n}"] input[type=range]`); r.value = String(v); r.dispatchEvent(new Event('input', { bubbles: true })); if (release) r.dispatchEvent(new Event('change', { bubbles: true })); }, [n, v, release]);
 // クリップボード：書いた文字を window.__copied に（Chromium と WebKit で同じに確かめる）
 const stubClipboard = (page) => page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.__copied = t; } }, configurable: true }); window.__copied = null; });
+// Worker の読み込みが終わるまで待つ（v0.58.1）：再読み込み・別のページへ移る前に。ブラウザが読み込みの途中の Worker を止めると、
+//   WebKit は読み込みの打ち切りをページのエラーとして出す（画面では避けられない。docs/audit/2026-12-06/solid-webkit-worker-abort.md）
+const workersReady = (page) => page.waitForFunction(() => [...document.querySelectorAll('[data-worker-loading]')].every(e => e.dataset.workerLoading === '0'), null, { timeout: 30000 });
 const volumeDone = (page) => page.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('.solid-more').textContent), null, { timeout: 90000 });
 
 try {
@@ -691,6 +694,7 @@ try {
     step = 'select cyl2';
     await page.selectOption('.iq-preset', 'cyl2'); await wait(page, 300);
     step = 'reload';
+    await workersReady(page);   // 再読み込みの前に Worker の読み込みが終わるのを待つ（v0.58.1）
     await page.reload(); await page.waitForSelector('.solid-cv'); await wait(page, 600);
     ok(await page.locator('.iq-preset').inputValue() === 'octahedron', '再読み込みでは URL の典型例（正八面体）で開く（選び直した 2つの円柱は残らない）');
     // 無い名前：くさびで開いて知らせる
@@ -730,10 +734,11 @@ try {
       step = `hash ${i}`;
       await page.evaluate((i) => { location.hash = i % 2 ? '#solid=cone' : '#solid=balls2'; }, i); await wait(page, 20 * i);
     }
+    // 再読み込み・同じ URL への goto（ページを読み直す）の前は、Worker の読み込みが終わるのを待つ（ブラウザが止めるため）
     step = 'reload';
-    await page.selectOption('.iq-preset', 'cyl3'); await page.reload(); await page.waitForSelector('.solid-cv');
+    await page.selectOption('.iq-preset', 'cyl3'); await workersReady(page); await page.reload(); await page.waitForSelector('.solid-cv');
     step = 'final';
-    await page.selectOption('.iq-preset', 'sphere'); await page.goto(U + '#solid=cone'); await page.waitForSelector('.solid-cv'); await wait(page, 1500);
+    await page.selectOption('.iq-preset', 'sphere'); await workersReady(page); await page.goto(U + '#solid=cone'); await page.waitForSelector('.solid-cv'); await wait(page, 1500);
     ok(page.errors.length === 0, `頼んだ直後に Worker をやめても、ページのエラーなし（Worker を ${wk} 回作った。${page.errors.slice(0, 3)}）`);
     if (page.errors.length || process.env.SOLID_TRACE) console.log('    〔調査〕頼んだ直後に Worker をやめる：\n      ' + trace.join('\n      '));
     // 読み込みの途中の Worker：やめずに頼みを差し替え、読み終えたら最後の頼みだけを送る。destroy は読み終えてから止める（代役で確かめる）
