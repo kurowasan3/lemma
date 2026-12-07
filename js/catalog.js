@@ -2,7 +2,7 @@
 import { PROBLEMS as BUILTIN, cardById, problemById as builtinById, unitOf as builtinUnit } from './content.js';
 import { retrievability, dueAt, TARGET_R } from './scheduler.js';
 
-export const FILE_VERSION = '0.60.0';
+export const FILE_VERSION = '0.61.0';
 
 // 難易度（問題管理表と同じ6段階。0=基礎 は v0.6 で追加。v0.15 で 3〜5 の名前を変更）
 export const LEVELS = { 0: '基礎', 1: '標準', 2: '入試基礎', 3: '入試標準', 4: '入試発展', 5: '数学探究' };
@@ -382,7 +382,7 @@ export function loadTechniques() {
           for (const id of t.ids) { if (!byProblem.has(id)) byProblem.set(id, []); byProblem.get(id).push({ id: t.id, main: ms.has(id) }); }
         }
         for (const v of byProblem.values()) v.sort((a, b) => b.main - a.main);
-        return { groups: d.groups, kinds: d.kinds || [], list: d.techniques, byId, byProblem, manual };
+        return { groups: d.groups, kinds: d.kinds || [], units: d.units || [], list: d.techniques, byId, byProblem, manual };
       })
       .catch(e => { techniques = null; throw e; });
   }

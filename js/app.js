@@ -31,7 +31,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.60.0';
+const VERSION = '0.61.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -414,6 +414,20 @@ let TECH = null;   // 読みこみ後：{ groups, kinds, list, byId, byProblem, 
 // カードの文章：エスケープして **強調** だけ太字に（数式は math() が描く）
 const techText = (s) => esc(s || '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const techName = (id) => { const t = TECH && TECH.byId.get(id); return t ? t.name : id; };
+// 解説の拡張項目（v0.61.0。content/techniques.json の formula・conditions・example・misuse・stage。どれも省略できる）
+const TECH_STAGE = ['意味がわかる', '手順どおりに使える', '自分で選んで使える', '組み合わせて使える'];
+function techExtraHTML(t) {
+  const out = [];
+  if (t.formula) out.push(`<h2>公式</h2><div class="panel tech-formula"><p class="formula">${techText(t.formula)}</p>${(t.conditions || []).length ? `<p class="small tech-cond-h">使える条件</p><ul class="small tech-cond">${t.conditions.map(c => `<li>${techText(c)}</li>`).join('')}</ul>` : ''}</div>`);
+  if (t.example) {
+    const ex = t.example, steps = ex.steps || [];
+    // 解き方と答えは閉じておく（先に自分で考えられるように）
+    out.push(`<h2>典型例</h2><div class="panel tech-example"><p>${techText(ex.q)}</p><details><summary>解き方と答えを見る</summary>${steps.length ? `<ol class="small">${steps.map(x => `<li>${techText(x)}</li>`).join('')}</ol>` : ''}<p><b>答え</b>　${techText(ex.a)}</p></details></div>`);
+  }
+  if ((t.misuse || []).length) out.push(`<h2>よくある誤り</h2><ul class="tech-misuse">${t.misuse.map(x => `<li><p class="tech-wrong"><span class="tech-x" aria-label="誤り">✗</span> ${techText(x.wrong)}</p><p class="small tech-why">${techText(x.why)}</p></li>`).join('')}</ul>`);
+  if (Number.isInteger(t.stage) && TECH_STAGE[t.stage]) out.push(`<p class="muted small">目標の段階：${TECH_STAGE[t.stage]}</p>`);
+  return out.join('');
+}
 // 推薦の理由に入れる名前（数式を含む名前は $ を外して読める形に）
 const plainName = (id) => techName(id).replace(/\$([^$]*)\$/g, (_, m) => m.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '$1/$2').replace(/\\/g, ''));
 const STATUS_CLS = { none: 'st-none', learning: 'st-learning', review: 'st-review', mastered: 'st-mastered' };
@@ -485,6 +499,7 @@ function renderTech(id) {
   const pr = state.practice;
   const group = (TECH.groups.find(g => g.id === t.group) || {}).name || '';
   const kind = (TECH.kinds.find(k => k.id === t.kind) || {}).name || '';
+  const unitNames = (t.units || []).map(u => ((TECH.units || []).find(x => x.id === u) || {}).name).filter(Boolean);
   const m = techM(t);
   const mainSet = new Set(t.main);
   const byLv = {};
@@ -511,7 +526,7 @@ function renderTech(id) {
   view.innerHTML = `
     <div class="fade-in tech-page">
       <a class="back" href="#techs">‹ 解法の一覧</a>
-      <div class="kicker">${esc(group)}・${esc(kind)}</div>
+      <div class="kicker">${esc(group)}・${esc(kind)}${unitNames.length ? `<span class="tech-units">　${esc(unitNames.join('・'))}</span>` : ''}</div>
       <h1>${techText(t.name)}</h1>
       <p class="lead">${techText(t.summary)}</p>
       <dl class="tech-dl">
@@ -520,6 +535,7 @@ function renderTech(id) {
         <dt>着眼点</dt><dd>${techText(t.cue)}</dd>
         ${t.caution ? `<dt>注意点</dt><dd>${techText(t.caution)}</dd>` : ''}
       </dl>
+      ${techExtraHTML(t)}
       ${t.reviewed ? '' : '<p class="muted small">このカードの説明は、まだ人による確認を受けていません。</p>'}
       ${t.pre.length + t.rec.length + next.length + alt.length + rel.length + withData.length ? `
       <h2>解法の位置づけ</h2>

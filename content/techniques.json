@@ -101,6 +101,33 @@
    "when": "解が汚い・求められないのに解の式の値を問われるとき。2つの数の和と積が条件として出るとき。",
    "cue": "求める式を $\\alpha+\\beta,\\ \\alpha\\beta$ で表せるか考える。実数解である条件（判別式）を後で確かめる。",
    "caution": "和と積から作った値が答えでも、$\\alpha,\\beta$ が実数でなければならない問題では判別式の条件を別に付ける。",
+   "units": [
+    "eqineq",
+    "poly"
+   ],
+   "formula": "$ax^2+bx+c=0$ の2解を $\\alpha,\\beta$ とすると $\\alpha+\\beta=-\\frac ba,\\ \\alpha\\beta=\\frac ca$",
+   "conditions": [
+    "$a\\neq0$（解は重解・虚数解も含めて2つと数える）"
+   ],
+   "example": {
+    "q": "$x^2-3x+1=0$ の2解を $\\alpha,\\beta$ とするとき、$\\alpha^2+\\beta^2$ の値を求めよ。",
+    "steps": [
+     "$\\alpha+\\beta=3,\\ \\alpha\\beta=1$",
+     "$\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta=9-2$"
+    ],
+    "a": "$7$"
+   },
+   "misuse": [
+    {
+     "wrong": "$2x^2-3x+1=0$ の2解で $\\alpha+\\beta=3,\\ \\alpha\\beta=1$ とする",
+     "why": "$x^2$ の係数で割っていない。正しくは $\\alpha+\\beta=\\frac32,\\ \\alpha\\beta=\\frac12$"
+    },
+    {
+     "wrong": "$\\alpha+\\beta=2,\\ \\alpha\\beta=2$ をみたす実数 $\\alpha,\\beta$ があるとする",
+     "why": "$t^2-2t+2=0$ の判別式は負で、実数の $\\alpha,\\beta$ は無い。実数が必要なら判別式を確かめる"
+    }
+   ],
+   "stage": 1,
    "pre": [],
    "rec": [],
    "rel": [
@@ -205,6 +232,29 @@
    "when": "「どんな $x$ についても成り立つ」「多項式を決定せよ」「部分分数分解」など。",
    "cue": "両辺を展開して次数ごとに比べる。計算が重いときは、扱いやすい値（解になる値など）を代入する。",
    "caution": "値の代入で得た条件は必要条件。すべての $x$ で成り立つことを確かめる（十分性）。",
+   "units": [
+    "poly",
+    "frac"
+   ],
+   "formula": "$a_nx^n+\\cdots+a_1x+a_0=b_nx^n+\\cdots+b_1x+b_0$ がすべての $x$ で成り立つ $\\iff$ $a_k=b_k\\ (k=0,1,\\ldots,n)$",
+   "conditions": [
+    "両辺が多項式（分数式は分母を払ってから比べる）"
+   ],
+   "example": {
+    "q": "$\\frac{1}{x(x+1)}=\\frac{a}{x}+\\frac{b}{x+1}$ が $x\\neq0,-1$ で成り立つように $a,b$ を定めよ。",
+    "steps": [
+     "分母を払うと $1=a(x+1)+bx=(a+b)x+a$",
+     "係数を比べて $a+b=0,\\ a=1$"
+    ],
+    "a": "$a=1,\\ b=-1$"
+   },
+   "misuse": [
+    {
+     "wrong": "$x^2+ax+b=(x-1)(x+c)$ がすべての $x$ で成り立つ条件を、$x=1$ だけ代入した $1+a+b=0$ で終える",
+     "why": "代入した値の個数だけしか式が得られない。係数を比べて $a=c-1,\\ b=-c$ とする"
+    }
+   ],
+   "stage": 1,
    "pre": [],
    "rec": [],
    "rel": [
@@ -307,6 +357,34 @@
    "when": "2次式の最大最小・2次式が常に正である証明・2次曲線の標準形への変形。",
    "cue": "文字について整理し、1次の項を2乗の中に吸収する。2変数では「$x$ について平方完成 → 残りを $y$ について」。",
    "caution": "2変数の平方完成では、残った式もさらに平方完成できるか確かめる。係数が文字なら正負に注意。",
+   "units": [
+    "poly",
+    "eqineq",
+    "int"
+   ],
+   "formula": "$ax^2+bx+c=a\\left(x+\\frac{b}{2a}\\right)^2-\\frac{b^2-4ac}{4a}$",
+   "conditions": [
+    "$a\\neq0$"
+   ],
+   "example": {
+    "q": "$x^2-6x+11$ の最小値を求めよ。",
+    "steps": [
+     "$x^2-6x=(x-3)^2-9$ より $x^2-6x+11=(x-3)^2+2$",
+     "$(x-3)^2\\ge0$ で、等号は $x=3$ のとき"
+    ],
+    "a": "$x=3$ のとき最小値 $2$"
+   },
+   "misuse": [
+    {
+     "wrong": "$2x^2+4x+1=(x+1)^2-1$",
+     "why": "$x^2$ の係数 $2$ をくくり出していない。正しくは $2(x+1)^2-1$"
+    },
+    {
+     "wrong": "$0\\le x\\le2$ での $x^2-6x+11$ の最小値を、頂点の値 $2$ とする",
+     "why": "頂点 $x=3$ が区間の外にある。区間では減少するので、最小値は $x=2$ のときの $3$"
+    }
+   ],
+   "stage": 1,
    "pre": [],
    "rec": [],
    "rel": [
@@ -946,6 +1024,32 @@
    "when": "展開式の係数・二項係数の和・余りの計算（$(1+p)^n$ を $p^2$ で割るなど）・近似。",
    "cue": "一般項 ${}_n\\mathrm{C}_k a^{n-k}b^k$ を書き、条件に合う $k$ を求める。和は $(1+x)^n$ に値を代入して作る。",
    "caution": "一般項の $k$ の範囲（$0\\le k\\le n$）を確認する。$(a-b)^n$ では符号が交互になる。",
+   "units": [
+    "poly"
+   ],
+   "formula": "$(a+b)^n=\\sum_{k=0}^{n}{}_n\\mathrm{C}_k\\,a^{n-k}b^k$",
+   "conditions": [
+    "$n$ は $0$ 以上の整数"
+   ],
+   "example": {
+    "q": "$(2x-3)^5$ の展開式における $x^3$ の係数を求めよ。",
+    "steps": [
+     "一般項は ${}_5\\mathrm{C}_k(2x)^{5-k}(-3)^k$",
+     "$5-k=3$ より $k=2$。${}_5\\mathrm{C}_2\\cdot2^3\\cdot(-3)^2=10\\cdot8\\cdot9$"
+    ],
+    "a": "$720$"
+   },
+   "misuse": [
+    {
+     "wrong": "$(2x-3)^5$ の $x^3$ の係数を ${}_5\\mathrm{C}_2\\cdot(-3)^2=90$ とする",
+     "why": "$(2x)^3$ の係数 $2^3$ を掛けていない"
+    },
+    {
+     "wrong": "$(a-b)^n$ の一般項を ${}_n\\mathrm{C}_k\\,a^{n-k}b^k$ とする",
+     "why": "$b$ を $-b$ に置き換える。一般項は ${}_n\\mathrm{C}_k\\,a^{n-k}(-b)^k$ で、符号が交互になる"
+    }
+   ],
+   "stage": 1,
    "pre": [],
    "rec": [
     "count"
@@ -1096,6 +1200,29 @@
    "when": "$\\sum\\frac{1}{k(k+1)}$ 型・$\\sum k\\cdot r^k$ 型（$S-rS$）・階乗や二項係数を含む和。",
    "cue": "一般項を $f(k)-f(k+1)$ と書ける $f$ を探す。等差×等比の和は $S-rS$ をとる。",
    "caution": "消え残る項（両端）が何項あるかを、$n=1,2,3$ を書き並べて確かめる。",
+   "units": [
+    "seq",
+    "frac"
+   ],
+   "formula": "$\\sum_{k=1}^{n}\\{f(k)-f(k+1)\\}=f(1)-f(n+1)$",
+   "conditions": [
+    "一般項を、同じ関数 $f$ の差 $f(k)-f(k+1)$ で書けること"
+   ],
+   "example": {
+    "q": "$\\sum_{k=1}^{n}\\frac{1}{k(k+1)}$ を求めよ。",
+    "steps": [
+     "$\\frac{1}{k(k+1)}=\\frac1k-\\frac{1}{k+1}$",
+     "和は $1-\\frac{1}{n+1}$"
+    ],
+    "a": "$\\frac{n}{n+1}$"
+   },
+   "misuse": [
+    {
+     "wrong": "$\\sum_{k=1}^{n}\\frac{1}{k(k+2)}=\\frac12\\left(1-\\frac{1}{n+2}\\right)$ とする",
+     "why": "$\\frac1k-\\frac1{k+2}$ は1つおきに消えるので、両端に2項ずつ残る。正しくは $\\frac12\\left(1+\\frac12-\\frac{1}{n+1}-\\frac{1}{n+2}\\right)$"
+    }
+   ],
+   "stage": 2,
    "pre": [],
    "rec": [],
    "rel": [
@@ -1383,6 +1510,33 @@
    "when": "根号・分数・三角関数を含む積分・定積分の等式の証明（$x=a-t$ と置くなど）。",
    "cue": "被積分関数の中で「微分すると外の因子になる」まとまりを探して置く。区間の変換を忘れない。",
    "caution": "積分区間も置換する。$dx$ の置き換えを忘れない。区間で単調な置換を選ぶ。",
+   "units": [
+    "int"
+   ],
+   "formula": "$\\int f(g(x))g^{\\prime}(x)\\,dx=\\int f(t)\\,dt\\ (t=g(x))$、定積分では $\\int_a^b f(g(x))g^{\\prime}(x)\\,dx=\\int_{g(a)}^{g(b)} f(t)\\,dt$",
+   "conditions": [
+    "$f$ が連続で、$g$ が微分可能かつ $g^{\\prime}$ が連続",
+    "定積分では、積分区間も $t$ の区間に直す"
+   ],
+   "example": {
+    "q": "$\\int_0^1\\frac{2x}{x^2+1}\\,dx$ を求めよ。",
+    "steps": [
+     "$t=x^2+1$ と置くと $dt=2x\\,dx$。$x$ が $0\\to1$ のとき $t$ は $1\\to2$",
+     "$\\int_1^2\\frac{dt}{t}=\\left[\\log t\\right]_1^2$"
+    ],
+    "a": "$\\log2$"
+   },
+   "misuse": [
+    {
+     "wrong": "$t=x^2+1$ と置いて $\\int_0^1\\frac{2x}{x^2+1}\\,dx=\\left[\\log t\\right]_0^1$ とする",
+     "why": "積分区間を $t$ に直していない。$t$ の区間は $1\\to2$"
+    },
+    {
+     "wrong": "$\\int x\\sqrt{x^2+1}\\,dx$ で $t=x^2+1$ と置き、$dx=dt$ とする",
+     "why": "$dt=2x\\,dx$。$dx$ の置き換えを忘れると係数がずれる（正しくは $\\frac13(x^2+1)^{\\frac32}+C$）"
+    }
+   ],
+   "stage": 2,
    "pre": [],
    "rec": [],
    "rel": [
@@ -1407,6 +1561,32 @@
    "when": "$x e^x,\\ x\\sin x,\\ \\log x$ を含む積分・$\\int e^x\\sin x\\,dx$ 型・漸化式を作る積分（$I_n$）。",
    "cue": "どちらを微分するかを決め、1回で終わらなければくり返す。$I_n$ は部分積分で $I_{n-1}$ や $I_{n-2}$ との関係式を作る。",
    "caution": "くり返して元の積分が戻ったら方程式として解く。どちらを微分するか選びを誤ると複雑になる。",
+   "units": [
+    "int"
+   ],
+   "formula": "$\\int f(x)g^{\\prime}(x)\\,dx=f(x)g(x)-\\int f^{\\prime}(x)g(x)\\,dx$",
+   "conditions": [
+    "$f,\\ g$ が微分可能で、$f^{\\prime},\\ g^{\\prime}$ が連続"
+   ],
+   "example": {
+    "q": "$\\int_0^1 xe^x\\,dx$ を求めよ。",
+    "steps": [
+     "$f=x,\\ g^{\\prime}=e^x$ とすると $\\left[xe^x\\right]_0^1-\\int_0^1e^x\\,dx$",
+     "$=e-(e-1)$"
+    ],
+    "a": "$1$"
+   },
+   "misuse": [
+    {
+     "wrong": "$\\int x\\log x\\,dx$ で $f=x,\\ g^{\\prime}=\\log x$ とする",
+     "why": "$\\log x$ の原始関数が要り、かえって複雑になる。微分すると簡単になる $\\log x$ を $f$ にする"
+    },
+    {
+     "wrong": "$\\int e^x\\sin x\\,dx$ で部分積分を2回したら $I=I$ になって止まる",
+     "why": "2回目で微分する側と積分する側を入れ替えている。2回とも $e^x$ を積分する側にすると $I=(\\cdots)-I$ となり、方程式として解ける"
+    }
+   ],
+   "stage": 2,
    "pre": [],
    "rec": [],
    "rel": [
@@ -1562,6 +1742,33 @@
    "when": "$\\left(1+\\frac an\\right)^n$ 型・$\\frac{\\sin}{\\ }$ 型・$\\frac{0}{0}$ の極限。",
    "cue": "基本極限の形になるように分母分子を調整する。$\\frac{f(x)-f(a)}{x-a}$ の形なら微分係数と見る。",
    "caution": "$(1+h)^{1/h}\\to e$ は $h\\to 0$ のとき。$\\left(1+\\frac an\\right)^n\\to e^a$ の形に正しく合わせる。",
+   "units": [
+    "lim"
+   ],
+   "formula": "$\\lim_{x\\to0}\\frac{\\sin x}{x}=1,\\ \\lim_{h\\to0}(1+h)^{\\frac1h}=e,\\ \\lim_{x\\to0}\\frac{e^x-1}{x}=1,\\ \\lim_{x\\to0}\\frac{\\log(1+x)}{x}=1$",
+   "conditions": [
+    "角は弧度法（ラジアン）",
+    "変数が $0$ に近づく形にそろえる（$n\\to\\infty$ では $h=\\frac1n$ などと置き直す）"
+   ],
+   "example": {
+    "q": "$\\lim_{x\\to0}\\frac{\\sin3x}{2x}$ を求めよ。",
+    "steps": [
+     "$\\frac{\\sin3x}{2x}=\\frac32\\cdot\\frac{\\sin3x}{3x}$",
+     "$x\\to0$ のとき $3x\\to0$ なので $\\frac{\\sin3x}{3x}\\to1$"
+    ],
+    "a": "$\\frac32$"
+   },
+   "misuse": [
+    {
+     "wrong": "$\\lim_{x\\to0}\\frac{\\sin3x}{2x}=\\frac12$ とする",
+     "why": "$\\sin$ の中と分母をそろえていない。$\\frac{\\sin3x}{3x}$ の形を作る"
+    },
+    {
+     "wrong": "$\\lim_{n\\to\\infty}\\left(1+\\frac2n\\right)^n=e$ とする",
+     "why": "$h=\\frac2n$ と置くと $\\left\\{(1+h)^{\\frac1h}\\right\\}^2\\to e^2$"
+    }
+   ],
+   "stage": 1,
    "pre": [],
    "rec": [],
    "rel": [
@@ -1806,6 +2013,33 @@
    "when": "$a\\sin\\theta+b\\cos\\theta$ の最大最小・方程式や不等式・$\\sin\\theta+\\cos\\theta=t$ の置き換え。",
    "cue": "係数 $(a,b)$ を点とみて $\\alpha$ を決める。$\\theta$ の範囲から $\\theta+\\alpha$ の範囲を求める。",
    "caution": "$\\alpha$ は $\\cos\\alpha=\\frac{a}{\\sqrt{a^2+b^2}},\\ \\sin\\alpha=\\frac{b}{\\sqrt{a^2+b^2}}$ で決まる（$\\sin$ に合成する場合）。$\\theta+\\alpha$ の範囲を求め直す。",
+   "units": [
+    "trig"
+   ],
+   "formula": "$a\\sin\\theta+b\\cos\\theta=\\sqrt{a^2+b^2}\\sin(\\theta+\\alpha)$（$\\cos\\alpha=\\frac{a}{\\sqrt{a^2+b^2}},\\ \\sin\\alpha=\\frac{b}{\\sqrt{a^2+b^2}}$）",
+   "conditions": [
+    "$(a,b)\\neq(0,0)$",
+    "$\\sin$ と $\\cos$ の角が同じ（どちらも $\\theta$）"
+   ],
+   "example": {
+    "q": "$0\\le\\theta<2\\pi$ のとき、$\\sin\\theta+\\sqrt3\\cos\\theta$ の最大値・最小値を求めよ。",
+    "steps": [
+     "$\\sqrt{1^2+(\\sqrt3)^2}=2$、$\\cos\\alpha=\\frac12,\\ \\sin\\alpha=\\frac{\\sqrt3}{2}$ より $\\alpha=\\frac{\\pi}{3}$",
+     "$\\sin\\theta+\\sqrt3\\cos\\theta=2\\sin\\left(\\theta+\\frac{\\pi}{3}\\right)$、$\\frac{\\pi}{3}\\le\\theta+\\frac{\\pi}{3}<\\frac{7\\pi}{3}$"
+    ],
+    "a": "$\\theta=\\frac{\\pi}{6}$ で最大値 $2$、$\\theta=\\frac{7\\pi}{6}$ で最小値 $-2$"
+   },
+   "misuse": [
+    {
+     "wrong": "$\\sin2\\theta+\\cos\\theta$ を $\\sqrt2\\sin\\left(2\\theta+\\frac{\\pi}{4}\\right)$ と合成する",
+     "why": "角が $2\\theta$ と $\\theta$ で異なるので合成できない。$\\sin2\\theta=2\\sin\\theta\\cos\\theta$ として $\\cos\\theta$ でくくるなど、別の変形をする"
+    },
+    {
+     "wrong": "$-\\sin\\theta+\\cos\\theta$ で $\\tan\\alpha=-1$ から $\\alpha=-\\frac{\\pi}{4}$ とする",
+     "why": "$\\cos\\alpha=-\\frac{1}{\\sqrt2}<0$ なので $\\alpha=\\frac{3\\pi}{4}$。$\\tan$ だけでは象限が決まらない"
+    }
+   ],
+   "stage": 1,
    "pre": [
     "addition"
    ],
@@ -1841,6 +2075,33 @@
    "when": "三角関数の方程式・不等式・式の値・積分の前処理（積和で次数を下げる）。",
    "cue": "式に出てくる角（$\\theta,2\\theta,\\frac\\theta2$）を確認し、1種類にそろえる。和の形の方程式は和積で積にする。",
    "caution": "倍角・半角では、角の範囲から $\\sin,\\cos$ の符号を決める。",
+   "units": [
+    "trig",
+    "int"
+   ],
+   "formula": "$\\sin(\\alpha\\pm\\beta)=\\sin\\alpha\\cos\\beta\\pm\\cos\\alpha\\sin\\beta,\\ \\cos(\\alpha\\pm\\beta)=\\cos\\alpha\\cos\\beta\\mp\\sin\\alpha\\sin\\beta$",
+   "conditions": [
+    "すべての実数 $\\alpha,\\beta$ で成り立つ（$\\tan$ の加法定理は、分母が $0$ にならないとき）"
+   ],
+   "example": {
+    "q": "$\\sin75^\\circ$ の値を求めよ。",
+    "steps": [
+     "$75^\\circ=45^\\circ+30^\\circ$",
+     "$\\sin45^\\circ\\cos30^\\circ+\\cos45^\\circ\\sin30^\\circ=\\frac{\\sqrt2}{2}\\cdot\\frac{\\sqrt3}{2}+\\frac{\\sqrt2}{2}\\cdot\\frac12$"
+    ],
+    "a": "$\\frac{\\sqrt6+\\sqrt2}{4}$"
+   },
+   "misuse": [
+    {
+     "wrong": "$\\sin(\\alpha+\\beta)=\\sin\\alpha+\\sin\\beta$",
+     "why": "和にはならない。$\\alpha=\\beta=\\frac{\\pi}{2}$ で左辺は $0$、右辺は $2$"
+    },
+    {
+     "wrong": "$\\cos(\\alpha-\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta$",
+     "why": "$\\cos$ の加法定理は符号が逆になる（$\\mp$）。正しくは $+\\sin\\alpha\\sin\\beta$"
+    }
+   ],
+   "stage": 1,
    "pre": [],
    "rec": [],
    "rel": [
@@ -2124,6 +2385,44 @@
   {
    "id": "proof",
    "name": "論証"
+  }
+ ],
+ "units": [
+  {
+   "id": "poly",
+   "name": "整式"
+  },
+  {
+   "id": "frac",
+   "name": "分数式"
+  },
+  {
+   "id": "eqineq",
+   "name": "方程式・不等式"
+  },
+  {
+   "id": "trig",
+   "name": "三角関数"
+  },
+  {
+   "id": "explog",
+   "name": "指数・対数"
+  },
+  {
+   "id": "seq",
+   "name": "数列"
+  },
+  {
+   "id": "diff",
+   "name": "微分"
+  },
+  {
+   "id": "int",
+   "name": "積分"
+  },
+  {
+   "id": "lim",
+   "name": "極限"
   }
  ]
 }

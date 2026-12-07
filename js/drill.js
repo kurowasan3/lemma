@@ -3,7 +3,7 @@ import { parse, toTeX } from './parser.js';
 import { parseSpec, checkField } from './answer.js';
 import { addDrillLog } from './store.js';
 
-export const FILE_VERSION = '0.60.0';
+export const FILE_VERSION = '0.61.0';
 
 // ---------------------------------------------------------------- 乱数・分数
 // テンプレートの中の乱数は rand を通す。makeFromTemplate が種から作った乱数に差し替えるので、
