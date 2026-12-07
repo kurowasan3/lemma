@@ -1,8 +1,9 @@
 // 計算トレーニング：テンプレートから問題をその場で作り、入力した答えを自動採点する
 import { parse, toTeX } from './parser.js';
 import { parseSpec, checkField } from './answer.js';
+import { addDrillLog } from './store.js';
 
-export const FILE_VERSION = '0.59.0';
+export const FILE_VERSION = '0.60.0';
 
 // ---------------------------------------------------------------- 乱数・分数
 // テンプレートの中の乱数は rand を通す。makeFromTemplate が種から作った乱数に差し替えるので、
@@ -327,7 +328,7 @@ export function renderDrillHome(view, ctx) {
       <div class="toolbar"><span class="muted">1セット</span>
         <select id="dsize">${[5, 10, 20].map(n => `<option value="${n}" ${n === st.size ? 'selected' : ''}>${n}問</option>`).join('')}</select></div>
       <div class="drill-grid">${TOPICS.map(t => {
-        const b = st.best[t.id];
+        const b = (st.best || {})[t.id];
         return `<button class="drill-card" data-t="${t.id}">
           <span class="dicon">${t.icon}</span>
           <b>${t.name}</b><span>${t.sub}</span>
@@ -335,15 +336,16 @@ export function renderDrillHome(view, ctx) {
         </button>`;
       }).join('')}</div>
     </div>`;
-  view.querySelector('#dsize').addEventListener('change', (e) => { st.size = +e.target.value; ctx.save(); });
+  view.querySelector('#dsize').addEventListener('change', (e) => { (ctx.state.drill || (ctx.state.drill = { size: 10, best: {} })).size = +e.target.value; ctx.save(); });
   view.querySelectorAll('.drill-card').forEach(b => b.addEventListener('click', () => runDrill(view, ctx, b.dataset.t)));
 }
 
 function fmtTime(ms) { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}分${String(s % 60).padStart(2, '0')}秒`; }
 
 function runDrill(view, ctx, topic) {
-  const st = ctx.state.drill;
-  const n = st.size || 10;
+  // state.drill は同期・別のタブとの合わせで別のオブジェクトに置き換わることがあるので、書くときに取り直す（v0.60.0）
+  const drillState = () => ctx.state.drill || (ctx.state.drill = { size: 10, best: {} });
+  const n = drillState().size || 10;
   const probs = [];
   for (let i = 0; i < n; i++) probs.push(makeProblem(topic));
   const res = [];
@@ -354,6 +356,7 @@ function runDrill(view, ctx, topic) {
 
   function show() {
     const p = probs[i];
+    const shownAt = Date.now();
     view.innerHTML = `
       <div class="fade-in drill">
         <div class="player-top"><button class="icon-btn" id="dquit" aria-label="やめる">×</button>
@@ -396,6 +399,10 @@ function runDrill(view, ctx, topic) {
       let ok = r.ok === true, note = '';
       if (ok && !formOK(v, p.form)) { ok = false; note = p.form === 'factor' ? '値は合っていますが、因数分解した形（積の形）で答えます。' : '値は合っていますが、展開した形（和の形）で答えます。'; }
       res.push(ok);
+      // 1問ごとの記録（v0.60.0）：テンプレートID・種で問題を作り直せる。時間は1時間で頭打ち（開いたまま離れた場合）
+      const now = Date.now();
+      addDrillLog(drillState(), { d: p.id, s: p.seed, t: now, ok: ok ? 1 : 0, ms: Math.min(now - shownAt, 3600000), ...(note ? { f: 1 } : {}) });
+      ctx.save();
       ctx.play(ok ? 'correct' : 'wrong');
       inp.readOnly = true;
       view.querySelector('#dgo').remove();
@@ -412,6 +419,8 @@ function runDrill(view, ctx, topic) {
 
   function finish() {
     const ms = Date.now() - t0, ok = res.filter(Boolean).length;
+    const st = drillState();
+    st.best = st.best || {};
     const prev = st.best[topic];
     const better = !prev || ok / n > prev.ok / prev.n || (ok / n === prev.ok / prev.n && ms < prev.ms);
     if (better) st.best[topic] = { ok, n, ms, at: Date.now() };

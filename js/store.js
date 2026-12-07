@@ -7,7 +7,7 @@
 //     ・移行・読み込み（置き換え）・全消去の前に、端末の中に控えを残す
 import { review } from './scheduler.js';
 
-export const FILE_VERSION = '0.59.0';
+export const FILE_VERSION = '0.60.0';
 export const KEY = 'lemma.v2';                  // 学習記録の本体
 export const SNAP_KEY = 'lemma.snap.v1';        // 自動で残す控え（最大 SNAP_MAX 件。同期しない）
 export const BROKEN_PREFIX = 'lemma.v2.broken.'; // 読めなかった記録の退避先（キー名に時刻）
@@ -30,6 +30,34 @@ export function freshState() {
 
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const fin = (v) => typeof v === 'number' && Number.isFinite(v);
+
+// ---------------------------------------------------------------- 計算トレーニングの解答の記録 drill.log（v0.60.0）
+// 1問ごとに { d: テンプレートID, s: 乱数の種, t: 時刻(ms), ok: 1|0, ms: かかった時間(ms), f?: 1（値は合っているが答えの形が違う） }。
+//   d と s から問題を作り直せる（js/drill.js の makeFromTemplate）。問題文・入力した答えは持たない（容量を抑えるため）。
+//   state.log には入れない（state.log は問題バンクの問題ID・復習状態・連続日数・サーバーの規則が前提にしている）。
+//   新しい DRILL_LOG_MAX 件だけを残す（1件 70 バイト前後 → 約 70KB）。
+//   合わせ方：(d, t) の和集合。消した印 resetAt より前の記録は、どちら側にあっても持ち込まない。
+//   旧版（v0.59.0 まで）は drill を「手元が優先」で合わせるため、旧版の端末が古い drill.log でサーバーを上書きしうる。
+//   その場合も、新しい版の端末が次に同期するときに和集合で戻る（docs/calculation-improvement-plan.md 12.2）。
+export const DRILL_LOG_MAX = 1000;
+const drillKey = (e) => `${e.d}|${e.t}`;
+const drillUsable = (e) => isObj(e) && typeof e.d === 'string' && e.d !== '' && fin(e.t);
+export function mergeDrillLog(a, b, resetAt = 0) {
+  const m = new Map();
+  for (const e of Array.isArray(b) ? b : []) if (drillUsable(e) && e.t >= resetAt) m.set(drillKey(e), e);
+  for (const e of Array.isArray(a) ? a : []) {
+    if (!drillUsable(e) || e.t < resetAt) continue;
+    const o = m.get(drillKey(e));
+    m.set(drillKey(e), o && Object.keys(o).length > Object.keys(e).length ? o : e);
+  }
+  const out = [...m.values()].sort((x, y) => x.t - y.t || (x.d < y.d ? -1 : x.d > y.d ? 1 : 0));
+  return out.length > DRILL_LOG_MAX ? out.slice(-DRILL_LOG_MAX) : out;
+}
+// 1問の記録を足す（drill は state.drill。log が無ければ作る）
+export function addDrillLog(drill, entry) {
+  drill.log = mergeDrillLog(drill.log, [entry]);
+  return drill.log;
+}
 const CONTAINERS = { log: 'array', problems: 'object', pstat: 'object', cards: 'object', explains: 'object', bookmarks: 'object' };
 
 // ---------------------------------------------------------------- 構造の確認（安い。保存のたびに使う）
@@ -177,8 +205,29 @@ export function audit(st, ctx = {}) {
   else if (fin(st.resetAt) && st.resetAt > now + 86400000) add(warnings, 'reset_future', '消した印 resetAt が未来です（同期で記録が持ち込まれなくなります）', ['resetAt']);
   if ('settingsAt' in st && st.settingsAt !== undefined && !fin(st.settingsAt)) add(errors, 'settingsat_invalid', 'settingsAt が数値ではありません', ['settingsAt']);
   if (st.streak && st.streak.last && !/^\d{4}-\d{2}-\d{2}$/.test(st.streak.last)) add(warnings, 'streak_invalid', '連続日数の日付の形が正しくありません', [String(st.streak.last)]);
+  // 計算トレーニング（v0.60.0）
+  if (st.drill !== undefined && !isObj(st.drill)) add(errors, 'drill_invalid', '計算トレーニングの記録 drill の形が正しくありません', ['drill']);
+  else if (st.drill && 'log' in st.drill && !Array.isArray(st.drill.log)) add(errors, 'drill_log_invalid', '計算の解答の記録 drill.log が配列ではありません', ['drill.log']);
+  else if (st.drill && Array.isArray(st.drill.log)) {
+    const dlog = st.drill.log, badD = [], badV = [], unknownD = new Set(), dupD = [], seenD = new Set();
+    let unsortedD = 0;
+    dlog.forEach((e, i) => {
+      if (!drillUsable(e) || e.t < T_MIN) { badD.push(`#${i}`); return; }
+      const id = `${e.d}@${e.t}`;
+      if (![0, 1].includes(e.ok) || !fin(e.ms) || e.ms < 0 || !Number.isInteger(e.s) || ('f' in e && e.f !== 1)) badV.push(id);
+      if (ctx.drillIds && !ctx.drillIds.has(e.d)) unknownD.add(e.d);
+      if (seenD.has(drillKey(e))) dupD.push(id); else seenD.add(drillKey(e));
+      if (i && drillUsable(dlog[i - 1]) && dlog[i - 1].t > e.t) unsortedD++;
+    });
+    add(warnings, 'drill_log_unusable', '計算の解答の記録に、テンプレートIDか時刻の無いもの・2020年より前のものがあります', badD, 'auto');
+    add(warnings, 'drill_log_bad_value', '計算の解答の記録の値（正誤・時間・種）が正しくありません', badV);
+    add(warnings, 'drill_log_unknown_template', '今のアプリに無い計算テンプレートIDの記録があります', [...unknownD]);
+    add(warnings, 'drill_log_duplicate', '同じテンプレート・同じ時刻の計算の記録が重複しています', dupD, 'auto');
+    if (unsortedD) add(warnings, 'drill_log_unsorted', '計算の解答の記録が時刻順に並んでいません', [`${unsortedD}か所`], 'auto');
+    if (dlog.length > DRILL_LOG_MAX) add(warnings, 'drill_log_over', `計算の解答の記録が上限（${DRILL_LOG_MAX}件）を超えています`, [`${dlog.length}件`], 'auto');
+  }
   if (Number.isInteger(st.schema) && st.schema > SCHEMA) add(warnings, 'schema_newer', `新しい版（schema ${st.schema}）の記録です。このアプリは schema ${SCHEMA} まで`, [String(st.schema)]);
-  return { errors, warnings, stats: { log: log.length, pstat: Object.keys(st.pstat || {}).length, problems: Object.keys(st.problems || {}).length, bookmarks: Object.keys(st.bookmarks || {}).length, cards: Object.keys(st.cards || {}).length, pstatWithoutLog: noLog.length } };
+  return { errors, warnings, stats: { log: log.length, pstat: Object.keys(st.pstat || {}).length, problems: Object.keys(st.problems || {}).length, bookmarks: Object.keys(st.bookmarks || {}).length, cards: Object.keys(st.cards || {}).length, pstatWithoutLog: noLog.length, drillLog: Array.isArray(st.drill && st.drill.log) ? st.drill.log.length : 0 } };
 }
 
 // 安全な自動修復だけ（削除しない）：重複した解答の記録の統合・時刻順の並べ替え・解いた回数の引き上げ。
@@ -209,11 +258,17 @@ export function repair(st) {
     if (!p || p.n !== n || p.last !== t) { s.problems[k] = { ...(p || {}), last: t, n }; raised.push(k); }
   }
   if (raised.length) changes.push({ code: 'problems_raised', ids: raised });
+  // 計算の記録（v0.60.0）：使えない記録（ID・時刻の無いもの、2020年より前）を除き、重複をまとめ、時刻順にし、上限に切り詰める
+  if (isObj(s.drill) && Array.isArray(s.drill.log)) {
+    const before = s.drill.log, after = mergeDrillLog(before.filter(e => drillUsable(e) && e.t >= T_MIN), []);
+    if (after.length !== before.length || after.some((e, i) => e !== before[i])) changes.push({ code: 'drill_log_normalized', ids: [`${before.length}→${after.length}件`] });
+    s.drill.log = after;
+  }
   return { state: s, changes };
 }
 
 // ---------------------------------------------------------------- バックアップ（書き出すファイル）
-// 含むもの：解答の記録・復習状態・解いた問題・解法カード・ブックマーク・メモ・計算の自己ベスト・連続日数・設定・グラフの式
+// 含むもの：解答の記録・復習状態・解いた問題・解法カード・ブックマーク・メモ・計算の自己ベストと解答の記録・連続日数・設定・グラフの式
 // 含まないもの：ログイン情報（lemma.auth）・中断した演習（lemma.session.v1）・自動の控え（lemma.snap.v1）
 export function hash(text) {   // FNV-1a 32bit（壊れていないかの確認用。改ざん防止ではない）
   let h = 0x811c9dc5;
@@ -537,7 +592,7 @@ function dropBefore(S, at) {
     pstat: keep(S.pstat), cards: keep(S.cards), problems: keep(S.problems), bookmarks: keep(S.bookmarks),
     explains: Object.fromEntries(Object.entries(S.explains || {}).map(([k, v]) => [k, (v || []).filter(e => e.t >= at)]).filter(([, v]) => v.length)),
     streak: S.streak && (S.streak.last || '') > dk ? S.streak : { last: '', count: 0 },
-    drill: S.drill ? { ...S.drill, best: {} } : undefined,   // 自己ベストも記録のうち
+    drill: S.drill ? { ...S.drill, best: {}, ...(Array.isArray(S.drill.log) ? { log: mergeDrillLog(S.drill.log, [], at) } : {}) } : undefined,   // 自己ベストと計算の記録も記録のうち
   };
 }
 
@@ -623,6 +678,9 @@ export function mergeState(L, R) {
       if (!o || v.ok / v.n > o.ok / o.n || (v.ok / v.n === o.ok / o.n && v.ms <= o.ms)) best[k] = v;
     }
     out.drill = { ...dr, ...dl, best };
+    // 計算の記録（v0.60.0）：和集合。resetAt より前は、どちら側にあっても入れない（旧版の端末が消した記録を戻すのを防ぐ）
+    if (Array.isArray(dl.log) || Array.isArray(dr.log)) out.drill.log = mergeDrillLog(dl.log, dr.log, resetAt);
+    else delete out.drill.log;
   }
   // 連続日数：最後に解いた日が新しい方（同じ日なら長い方）
   const sl = L.streak || {}, sr = R.streak || {};
