@@ -205,6 +205,29 @@ try {
       ok(P.errors.length === 0, `実戦の時間切れでエラーが無い（${P.errors}）`);
       await P.context().close();
     }
+    // 計算の手応え・間違えた問題の解法（v0.67.0）：ここまでの記録で、計算トップに解法ごとの手応えが出る。
+    //   5問すべて「0」と答えて終えると、結果に「間違えた問題の解法」のカードへのリンクが出る
+    {
+      const P = await newPage();
+      await P.goto(U + '#drill'); await P.waitForTimeout(1500);
+      await P.locator('#dsize').selectOption('5'); await P.waitForTimeout(100);
+      await P.locator('.drill-card[data-t="int"]').click(); await P.waitForTimeout(400);
+      for (let k = 0; k < 5; k++) {
+        await P.fill('#dans', '0'); await P.click('#dgo'); await P.waitForTimeout(150);
+        await P.click('#dnext'); await P.waitForTimeout(200);
+      }
+      const miss = await P.locator('.dmiss .chip.tech').count();
+      const href = miss ? await P.locator('.dmiss .chip.tech').first().getAttribute('href') : '';
+      ok(miss >= 1 && /^#tech=/.test(href), `結果に間違えた問題の解法（カードへのリンク）が出る（${miss}・${href}）`);
+      await P.click('#dhome'); await P.waitForTimeout(400);
+      const rows = await P.locator('.dfeel-row').count(), st = await P.locator('.dfeel-row .dfeel-st').first().innerText();
+      ok(rows >= 1 && st === '記録が少ない', `計算トップに手応え（記録が少ない）が出る（${rows}行・${st}）`);
+      ok(await P.locator('.dfeel-row a[href^="#drill=tech:"]').count() === rows, '手応えの各行に集中練習への入口');
+      await P.goto(U + href); await P.waitForTimeout(1200);
+      ok((await P.locator('.tech-drill').innerText()).includes('計算の手応え'), 'カードのページに、そのカードの計算の手応えが出る');
+      ok(P.errors.length === 0, `手応えの表示でエラーが無い（${P.errors}）`);
+      await P.context().close();
+    }
     await page.goto(U + '#settings'); await page.waitForTimeout(600);
     await page.locator('.segment.theme button:has-text("ダーク")').click();
     ok(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'ダークモード');

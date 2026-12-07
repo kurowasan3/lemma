@@ -31,7 +31,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.66.0';
+const VERSION = '0.67.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -401,7 +401,17 @@ function route() {
   if (tab === 'search') return renderSearch(arg);
   if (tab === 'techs') return renderTechs(arg);
   if (tab === 'tech') return renderTech(arg);
-  if (tab === 'drill') return renderDrillHome(view, drillCtx, arg);
+  if (tab === 'drill') {
+    // 解法カードの名前（手応え・集中練習の題・ヒント）を使うので、まだなら読み込む（v0.67.0）。
+    //   集中練習は読み込んでから始める。計算トップは先に出し、読み込めたら出し直す（解いている途中は出し直さない）
+    if (!TECH) {
+      const h = location.hash;
+      const p = loadTechniques().then(t => { TECH = t; }).catch(() => {});
+      if (arg.startsWith('tech:')) { p.then(() => { if (location.hash === h) renderDrillHome(view, drillCtx, arg); }); return; }
+      p.then(() => { if (location.hash === h && view.querySelector('.dfeel')) renderDrillHome(view, drillCtx, arg); });
+    }
+    return renderDrillHome(view, drillCtx, arg);
+  }
   // 結果画面を見たあとに「今日」へ戻ったら、ホームを出す
   if (session && session.shown && !session.steps[session.i]) session = null;
   if (session) return renderStep();
@@ -418,7 +428,10 @@ const techName = (id) => { const t = TECH && TECH.byId.get(id); return t ? t.nam
 // 計算トレーニングの集中練習への入口（v0.65.0。このカードを req・short にもつテンプレートがあるときだけ）
 function drillFocusHTML(t) {
   const n = M_DRILL.poolFor(null, { tech: t.id }).length;
-  return n ? `<div class="tech-drill"><p class="small" style="margin:0 0 8px">この解法を使う計算問題を、その場で作って練習できます（${n}種類）。</p><a class="btn primary" href="#drill=tech:${esc(t.id)}">計算で集中練習</a></div>` : '';
+  // 計算の手応え（v0.67.0）：このカードの直近の計算の記録（習熟の判定とは別の物差し）
+  const f = n ? M_DRILL.drillFeel((state.drill || {}).log).find(x => x.card === t.id) : null;
+  const feel = f ? `<p class="small" style="margin:0 0 8px">計算の手応え：<span class="chip dfeel-st st-${f.status}">${M_DRILL.FEEL_LABELS[f.status]}</span> <span class="muted">${M_DRILL.feelText(f)}</span></p>` : '';
+  return n ? `<div class="tech-drill">${feel}<p class="small" style="margin:0 0 8px">この解法を使う計算問題を、その場で作って練習できます（${n}種類）。</p><a class="btn primary" href="#drill=tech:${esc(t.id)}">計算で集中練習</a></div>` : '';
 }
 const TECH_STAGE = ['意味がわかる', '手順どおりに使える', '自分で選んで使える', '組み合わせて使える'];
 function techExtraHTML(t) {
