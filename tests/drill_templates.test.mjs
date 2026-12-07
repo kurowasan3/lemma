@@ -65,7 +65,7 @@ for (const [topic, list] of Object.entries(GEN)) {
   });
 }
 Math.random = realRandom;
-ok(templates === 39, `テンプレートの数 ${templates}（39 のはず。増減したらこのテストを直す）`);
+ok(templates === 54, `テンプレートの数 ${templates}（54 のはず。増減したらこのテストを直す）`);
 
 // ---------------------------------------------------------------- 2. makeProblem で出題される
 seed(42);
@@ -74,8 +74,11 @@ const tanCount = served('diff', (p) => p.q.includes('\\tan'));
 ok(tanCount > 0, `tan の微分が出題されない（1500回中 ${tanCount}回）`);
 const expCount = served('poly', (p) => p.ask === '展開せよ');
 ok(expCount > 0, `「展開せよ」が出題されない（1500回中 ${expCount}回）`);
-// テンプレートは同じ確率で選ばれるので、展開（poly 5つのうち2つ）は 4 割前後になるはず
-ok(expCount > 1500 * 0.3, `「展開せよ」の割合が低い（1500回中 ${expCount}回）`);
+// テンプレートは同じ確率で選ばれるので、展開の割合は（展開のテンプレート数）÷（poly のテンプレート数）前後になるはず
+{
+  const expect = GEN.poly.filter(t => /^poly\.expand-/.test(t.id)).length / GEN.poly.length;
+  ok(expCount > 1500 * expect * 0.75, `「展開せよ」の割合が低い（1500回中 ${expCount}回。期待 ${Math.round(1500 * expect)}回前後）`);
+}
 Math.random = realRandom;
 
 // ---------------------------------------------------------------- 3. 採点（係数が消えていたテンプレート）
