@@ -129,6 +129,16 @@ try {
       const e = dl.at(-1);
       ok(dl.length >= 1 && /^[a-z]+\.[a-z0-9-]+$/.test(e.d) && Number.isInteger(e.s) && [0, 1].includes(e.ok) && e.ms >= 0, `計算の1問の記録が残る（${JSON.stringify(e)}）`);
     }
+    // 4段のヒント（v0.62.0）：3段まで開き、4回目で答えを見る → h=4・不正解で記録
+    await page.click('#dnext'); await page.waitForTimeout(300);
+    for (let k = 0; k < 3; k++) { await page.click('#dhint'); await page.waitForTimeout(150); }
+    ok(await page.locator('.dhint').count() === 3 && (await page.locator('#dhint').innerText()).includes('答えを見る'), 'ヒントが3段まで開き、次は「答えを見る」');
+    ok(await page.locator('.dhint .katex').count() > 0 || !(await page.locator('.dhint').allInnerTexts()).join('').includes('$'), 'ヒントの数式が描かれる');
+    await page.click('#dhint'); await page.waitForTimeout(300);
+    {
+      const e = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.log.at(-1));
+      ok(e.h === 4 && e.ok === 0 && await page.locator('#dkey').count() === 1, `答えを見ると h=4・不正解で記録し、答えを出す（${JSON.stringify(e)}）`);
+    }
     await page.goto(U + '#settings'); await page.waitForTimeout(600);
     await page.locator('.segment.theme button:has-text("ダーク")').click();
     ok(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'ダークモード');

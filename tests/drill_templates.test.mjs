@@ -7,11 +7,13 @@
 //    ことを確かめる（作り直しが起きない＝捨てられる問題が無い）。
 // 2. makeProblem：分野ごとに多数回呼び、以前は出なかった問題（tan の微分・展開せよ）が出題される。
 // 3. 採点：v0.58.1 まで係数が消えていたテンプレートで、正しい答えが正解、係数の違う答えが不正解になる。
+// 5. ヒント（v0.62.0）：全テンプレートの着眼点・技法・変形の方向が空でなく、数式（$…$）が KaTeX で描ける。
 // 4. ID・種・メタデータ（v0.59.0）：ID の形と一意性・消えていないこと（tests/golden/drill-ids.txt）、
 //    5軸・目安の秒数・解法カードの ID、同じ ID と種から同じ問題、計算帯の判定。
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { createRequire } from 'module';
 import { GEN, TEMPLATES, formOK, makeProblem, makeFromTemplate, templateById, bandOf } from '../js/drill.js';
 import { parseSpec, checkField } from '../js/answer.js';
 
@@ -190,6 +192,47 @@ ok(band('30030') === '応用', 'V・P が3でも I・K が3でなければ発展
 ok(band('00303') === '応用', 'I=3・K=3 でも、ほかの2以上が1つ（相手の3）だけなら応用');
 ok(band('20303') === '発展', 'I=3・K=3 で、ほかに V=2 があれば発展');
 ok(['基礎', '標準', '応用', '発展'].map((n, i) => bandOf(ax(['00000', '20000', '30000', '20302'][i])).level).join() === '0,1,2,3', '計算帯 → 既存の段階 0〜3');
+
+// ---------------------------------------------------------------- 5. ヒント（v0.62.0）
+// アプリと同じ区切り（$…$）で数式を取り出し、KaTeX（vendor/katex.min.js）で描けるか確かめる。$$ は別表示の区切りになるので使わない
+const katex = createRequire(import.meta.url)('../vendor/katex.min.js');
+const texErr = (text) => {
+  if (text.includes('$$')) return '$$ がある（別表示の数式の区切りになる）';
+  const parts = text.split('$');
+  if (parts.length % 2 === 0) return '$ が対になっていない';
+  for (let k = 1; k < parts.length; k += 2) {
+    try { katex.renderToString(parts[k], { throwOnError: true }); } catch (e) { return `KaTeX：${e.message.slice(0, 80)}（${parts[k]}）`; }
+  }
+  return '';
+};
+const seenClassic = new Set();
+let hintChecked = 0;
+for (const t of TEMPLATES) {
+  let firstErr = '';
+  for (let s = 0; s < 200; s++) {
+    const p = makeFromTemplate(t.id, s * 7919 + 13);
+    for (const [k, label] of [['look', '着眼点'], ['how', '技法'], ['step', '変形の方向']]) {
+      const v = p[k];
+      const err = typeof v !== 'string' || !v.trim() ? '空' : texErr(v);
+      if (err && !firstErr) firstErr = `${label}：${err}「${v}」（種 ${p.seed}）`;
+      hintChecked++;
+    }
+    if (t.id === 'int.classic') seenClassic.add(p.q);
+    if (s === 0 || t.id === 'int.classic') for (const c of p.cards || []) ok(cards.has(c) && [...p.tech.req, ...p.tech.short, ...p.tech.alt].includes(c), `${t.id}：問題ごとの解法カード ${c} がカードにあり、テンプレートの tech にも含まれる`);
+    for (const k of ['look', 'how', 'step']) if (/\\displaystyle/.test(p[k] || '')) { firstErr = firstErr || `${k} に \\displaystyle（文中では大きすぎる）`; }
+  }
+  ok(!firstErr, `${t.id} のヒント：${firstErr}`);
+  ok(Array.isArray(makeFromTemplate(t.id, 1).tech.req), `${t.id}：問題に解法カードの ID（tech）が付く`);
+}
+ok(seenClassic.size === 6, `int.classic の6問すべてのヒントを確かめた（${seenClassic.size}）`);
+console.log(`  ヒントの文章 ${hintChecked} 件を KaTeX で確かめた`);
+// ヒントが値に合っている（例）
+{
+  const p = withRandom([0.3, 0.34], () => GEN.diff[4].gen());   // y=√(2x^2+3)
+  ok(p.step === '$f=2x^2+3$ とすると $f\'=4x$', `diff.sqrt-quadratic の変形の方向：${p.step}`);
+  const q = withRandom([0.6, 0.65, 0.0, 0.75], () => GEN.diff[3].gen());   // y=(x+2)/(x+3)
+  ok(q.step.includes('f=x+2') && q.step.includes('g=x+3'), `diff.quotient-linear の変形の方向：${q.step}`);
+}
 
 console.log(`drill_templates: ${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);
