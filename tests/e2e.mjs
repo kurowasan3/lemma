@@ -131,15 +131,18 @@ try {
     }
     // 4段のヒント（v0.62.0）：3段まで開き、4回目で答えを見る → h=4・不正解で記録
     await page.click('#dnext'); await page.waitForTimeout(300);
+    // 帯のチップと目安の秒数・ヒントの段数の表示（v0.68.0）
+    ok(await page.locator('.dmeta .chip.dlv').count() === 1 && /目安 \d+秒/.test(await page.locator('.dmeta').innerText()), `出題画面に帯と目安の秒数（${await page.locator('.dmeta').innerText()}）`);
+    ok((await page.locator('#dhint').innerText()) === 'ヒント 1/3', `ヒントのボタンに段数（${await page.locator('#dhint').innerText()}）`);
     for (let k = 0; k < 3; k++) { await page.click('#dhint'); await page.waitForTimeout(150); }
-    ok(await page.locator('.dhint').count() === 3 && (await page.locator('#dhint').innerText()).includes('答えを見る'), 'ヒントが3段まで開き、次は「答えを見る」');
+    ok(await page.locator('.dhint').count() === 3 && (await page.locator('#dhint').innerText()) === '答えを見る（不正解として記録）', 'ヒントが3段まで開き、次は「答えを見る（不正解として記録）」');
     ok(await page.locator('.dhint .katex').count() > 0 || !(await page.locator('.dhint').allInnerTexts()).join('').includes('$'), 'ヒントの数式が描かれる');
     await page.click('#dhint'); await page.waitForTimeout(300);
     {
       const e = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.log.at(-1));
       ok(e.h === 4 && e.ok === 0 && await page.locator('#dkey').count() === 1, `答えを見ると h=4・不正解で記録し、答えを出す（${JSON.stringify(e)}）`);
     }
-    // 計算帯（v0.65.0）：入試基礎を選ぶと、種類の少ない分野は押せず、ミックスで出る。設定は記録に残る
+    // 計算帯（v0.65.0）：入試基礎を選ぶと、その帯だけで出る。設定は記録に残る
     //   （いまの URL がすでに #drill なので、いったん別の画面に移ってから開き直す）
     await page.goto(U + '#today'); await page.waitForTimeout(300);
     await page.goto(U + '#drill'); await page.waitForTimeout(500);
@@ -147,7 +150,8 @@ try {
     {
       const off = await page.locator('.drill-card[disabled]').count(), mixOn = await page.locator('.drill-card[data-t="mix"]:not([disabled])').count();
       const band = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.band);
-      ok(off >= 1 && mixOn === 1 && band === 2, `入試基礎：押せない分野 ${off}・ミックスは押せる・設定 band=${band}`);
+      // v0.68.0 で応用を足し、どの分野にも入試基礎が3種類以上ある → 押せない分野は無い
+      ok(off === 0 && mixOn === 1 && band === 2, `入試基礎：どの分野も押せる（押せない分野 ${off}）・ミックスも押せる・設定 band=${band}`);
     }
     await page.locator('.drill-card[data-t="mix"]').click(); await page.waitForTimeout(400);
     ok((await page.locator('.drill .kicker').innerText()).includes('入試基礎'), '計算帯の名前が出題画面に出る');
@@ -210,6 +214,14 @@ try {
     {
       const P = await newPage();
       await P.goto(U + '#drill'); await P.waitForTimeout(1500);
+      // 計算トップの順番の見出しと、記録・自己ベストの説明（v0.68.0）
+      ok(await P.locator('.dstep').count() === 3 && (await P.locator('.drec').innerText()).includes('自己ベスト'), '計算トップに①②③の見出しと、記録・自己ベストの説明');
+      ok(await P.locator('.dnext').count() === 0, '記録が無いうちは「次の一手」を出さない');
+      await P.evaluate(() => window.scrollTo(0, 200));
+      await P.locator('.dband button').nth(1).click(); await P.waitForTimeout(200);
+      ok(Math.abs(await P.evaluate(() => window.scrollY) - 200) <= 2, `難しさを切り替えてもスクロール位置を保つ（${await P.evaluate(() => window.scrollY)}）`);
+      ok((await P.locator('.dband-note').innerText()).includes('目安45秒まで'), '難しさの説明に目安の秒数');
+      await P.locator('.dband button').first().click(); await P.waitForTimeout(200);
       await P.locator('#dsize').selectOption('5'); await P.waitForTimeout(100);
       await P.locator('.drill-card[data-t="int"]').click(); await P.waitForTimeout(400);
       for (let k = 0; k < 5; k++) {
@@ -219,10 +231,27 @@ try {
       const miss = await P.locator('.dmiss .chip.tech').count();
       const href = miss ? await P.locator('.dmiss .chip.tech').first().getAttribute('href') : '';
       ok(miss >= 1 && /^#tech=/.test(href), `結果に間違えた問題の解法（カードへのリンク）が出る（${miss}・${href}）`);
+      // 結果の1問ずつの行と、記録・自己ベストの説明（v0.68.0）
+      ok(await P.locator('.drows li').count() === 5 && await P.locator('.drows li.ng').count() >= 1 && await P.locator('.drows .chip.dlv').count() === 5, '結果に1問ずつ（正誤・帯・時間）');
+      const sum = await P.locator('.dsum').innerText();
+      ok(sum.includes('5問の記録を残しました') && sum.includes('自己ベスト'), `結果に記録したことと自己ベスト（${sum}）`);
+      ok(await P.locator('.drows .katex').count() >= 5, '結果の問題の数式が描かれる');
       await P.click('#dhome'); await P.waitForTimeout(400);
       const rows = await P.locator('.dfeel-row').count(), st = await P.locator('.dfeel-row .dfeel-st').first().innerText();
       ok(rows >= 1 && st === '記録が少ない', `計算トップに手応え（記録が少ない）が出る（${rows}行・${st}）`);
       ok(await P.locator('.dfeel-row a[href^="#drill=tech:"]').count() === rows, '手応えの各行に集中練習への入口');
+      // 同じ問題で不正解を重ねると、計算トップの上に「次の一手」（復習どき・練習中の先頭）が出る
+      //   （開いているページが状態を書き戻さないよう、記録を足した状態で別のページを開く）
+      {
+        const raw = await P.evaluate(() => { const S = JSON.parse(localStorage.getItem('lemma.v2')); const e = S.drill.log.at(-1);
+          for (let k = 1; k <= 6; k++) S.drill.log.push({ ...e, s: e.s + k, t: e.t + k, ok: 0 }); return JSON.stringify(S); });
+        const Q = await newPage({ raw });
+        await Q.goto(U + '#drill'); await Q.waitForTimeout(1500);
+        const n = await Q.locator('.dnext').count();
+        ok(n === 1 && /復習どき|練習中/.test(await Q.locator('.dnext').innerText()) && await Q.locator('.dnext a[href^="#drill=tech:"]').count() === 1, `「次の一手」と集中練習への入口（${n ? await Q.locator('.dnext').innerText() : 'なし'}）`);
+        ok(Q.errors.length === 0, `「次の一手」の表示でエラーが無い（${Q.errors}）`);
+        await Q.context().close();
+      }
       await P.goto(U + href); await P.waitForTimeout(1200);
       ok((await P.locator('.tech-drill').innerText()).includes('計算の手応え'), 'カードのページに、そのカードの計算の手応えが出る');
       ok(P.errors.length === 0, `手応えの表示でエラーが無い（${P.errors}）`);

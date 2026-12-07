@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.67.0';
+  --lemma-version: '0.68.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -1463,3 +1463,27 @@ body[data-tab="search"] #bird { bottom: calc(var(--tabbar-h) + env(safe-area-ins
 .dmiss-cards { display: flex; flex-wrap: wrap; gap: 8px; }
 .dmiss-cards .chip { min-height: var(--tap); display: inline-flex; align-items: center; text-decoration: none; }
 @media (max-width: 400px) { .dfeel-row { flex-direction: column; align-items: stretch; } .dfeel-go { justify-content: flex-end; } }
+
+/* 計算トップの順番・次の一手・帯と目安・結果の1問ずつ（v0.68.0） */
+.dstep { display: flex; align-items: center; gap: 8px; margin: 18px 0 2px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.dstep span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-size: 12px; }
+.drec { color: var(--ink); font-weight: 600; }
+.dnext { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 12px 0 4px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: var(--radius); background: var(--card); }
+.dnext b { font-size: 14px; }
+.dnext .btn { min-height: var(--tap); display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+.drill .dmeta { display: flex; gap: 8px; align-items: center; margin: 4px 0 0; }
+.chip.dlv { font-size: 12px; }
+.chip.lv-0 { background: var(--ok-soft); color: var(--ok-ink); }
+.chip.lv-1 { background: var(--primary-soft); color: var(--primary); }
+.chip.lv-2 { background: var(--key-soft); color: var(--key-ink); }
+.chip.lv-3 { background: var(--warn-soft); color: var(--warn-ink); }
+.drill #dhint.dshow { border-color: var(--bad); color: var(--bad-ink); }
+.drill .dhint-note { margin: 6px 0 0; }
+.dsum { margin: 10px 0 6px; }
+.drows { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 6px; }
+.drows li { display: grid; grid-template-columns: 22px 1fr; gap: 2px 8px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.drows .dr-mark { font-weight: 700; grid-row: span 2; }
+.drows li.ok .dr-mark { color: var(--ok-ink); }
+.drows li.ng .dr-mark { color: var(--bad-ink); }
+.drows .dr-q { min-width: 0; overflow-x: auto; font-size: 14px; }
+.drows .dr-meta { font-size: 12px; color: var(--ink-2); }

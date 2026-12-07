@@ -4,7 +4,7 @@
 //   曲面（v0.58.0・P4d-1）：drawSurfaceSlice（切り口の曲線と最小・最大の点）・drawSurfaceLevel（xy 平面の D と等高線）・
 //     drawSurfaceProfile（m(t)・M(t) のグラフ。z = k の平面では、横の線 k と、等高線がある t の範囲）
 //   大きさが 0 の canvas には何もしない
-export const FILE_VERSION = '0.67.0';
+export const FILE_VERSION = '0.68.0';
 
 function begin(ctx, o) {
   const cv = ctx.canvas;
