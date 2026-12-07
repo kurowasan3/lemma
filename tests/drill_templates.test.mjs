@@ -14,7 +14,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
-import { GEN, TEMPLATES, formOK, makeProblem, makeFromTemplate, templateById, bandOf, poolFor, BAND_MIN, BANDS } from '../js/drill.js';
+import { GEN, TEMPLATES, formOK, makeProblem, makeFromTemplate, templateById, bandOf, poolFor, BAND_MIN, BANDS, cardChoices, DRILL_CARDS } from '../js/drill.js';
 import { parseSpec, checkField } from '../js/answer.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -264,6 +264,27 @@ console.log(`  ヒントの文章 ${hintChecked} 件を KaTeX で確かめた`);
   const cnt = {}; for (let k = 0; k < 2100; k++) { const t = makeProblem('mix').topic; cnt[t] = (cnt[t] || 0) + 1; }
   const per = 2100 / Object.keys(GEN).length;
   ok(Object.values(cnt).every(c => c > per * 0.7 && c < per * 1.3), `ミックスの分野の偏り：${JSON.stringify(cnt)}`);
+}
+
+// ---------------------------------------------------------------- 7. 混合モード C（v0.66.0）：解法の選択肢・出題の範囲
+{
+  const cardT = poolFor('mix', { card: true });
+  ok(cardT.length >= BAND_MIN && cardT.every(t => t.tech.req.length + t.tech.short.length > 0), `混合の範囲：解法カードのあるテンプレートだけ（${cardT.length}種類）`);
+  ok(Array.from({ length: 200 }, () => makeProblem('mix', { mode: 'C' })).every(p => [...p.tech.req, ...p.tech.short].length > 0), '混合では解法カードの無い問題を出さない');
+  let sameTopic = 0, total = 0;
+  for (const t of cardT) for (let s = 0; s < 30; s++) {
+    const p = makeFromTemplate(t.id, s * 31 + 1), c = cardChoices(p);
+    const okCards = new Set([...(p.cards || []), ...p.tech.req, ...p.tech.short]);
+    ok(c.options.length === 4 && new Set(c.options).size === 4, `${t.id}：選択肢が4つで重ならない（${c.options}）`);
+    ok(c.options.includes(c.answer) && okCards.has(c.answer), `${t.id}：正しいカードが選択肢にある`);
+    ok(c.options.filter(o => okCards.has(o) || p.tech.alt.includes(o)).length === 1, `${t.id}：正しい（または別解の）カードが誤りの選択肢に混ざっている（${c.options}）`);
+    ok(c.options.every(o => DRILL_CARDS.includes(o) || (p.cards || []).includes(o)), `${t.id}：知らないカード`);
+    if (p.cards) ok(c.answer === p.cards[0], `${t.id}：問題ごとの指定（cards）を正しいカードにする`);
+    const same = new Set(TEMPLATES.filter(u => u.topic === t.topic).flatMap(u => [...u.tech.req, ...u.tech.short]));
+    sameTopic += c.options.filter(o => o !== c.answer && same.has(o)).length; total++;
+  }
+  ok(sameTopic > total * 0.5, `誤りの選択肢に同じ分野のカードが使われている（${sameTopic} / ${total}問）`);
+  ok(DRILL_CARDS.every(c => cards.has(c)), '混合で使うカードはすべて解法カードにある');
 }
 
 console.log(`drill_templates: ${pass} passed, ${fail} failed`);

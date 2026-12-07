@@ -165,6 +165,46 @@ try {
     }
     await page.click('#dquit'); await page.waitForTimeout(600);
     ok(page.url().endsWith('#tech=partial-frac'), `集中練習をやめるとカードに戻る（${page.url()}）`);
+    // 混合 C（v0.66.0）：解く前に解法を選ぶ。選ぶまで解く欄は出ない。記録に md:'C'・pk・pc
+    await page.goto(U + '#today'); await page.waitForTimeout(300);
+    await page.goto(U + '#drill'); await page.waitForTimeout(500);
+    await page.locator('.dmode button', { hasText: '混合' }).click(); await page.waitForTimeout(300);
+    ok(await page.locator('.drill-card').count() === 1 && await page.locator('.drill-card[data-t="mix"]').count() === 1, '混合はミックスだけ');
+    await page.locator('.drill-card[data-t="mix"]').click(); await page.waitForTimeout(500);
+    ok(await page.locator('.dch-opt').count() === 4 && !(await page.locator('#dans').isVisible()), '混合：選択肢が4つ、選ぶまで解く欄は出ない');
+    await page.locator('.dch-opt').first().click(); await page.waitForTimeout(300);
+    ok(await page.locator('#dans').isVisible() && await page.locator('.dch-opt.ok').count() >= 1 && (await page.locator('#dchfb').innerText()).length > 0, '混合：選ぶと正しい解法を示し、解く欄が出る');
+    await page.fill('#dans', '0'); await page.click('#dgo'); await page.waitForTimeout(300);
+    {
+      const e = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.log.at(-1));
+      ok(e.md === 'C' && typeof e.pk === 'string' && [0, 1].includes(e.pc), `混合の記録：${JSON.stringify(e)}`);
+    }
+    await page.click('#dquit'); await page.waitForTimeout(300);
+    // 実戦 D：残り時間が出て、ヒントは無い。記録に md:'D'
+    await page.locator('.dmode button', { hasText: '実戦' }).click(); await page.waitForTimeout(300);
+    await page.locator('.drill-card[data-t="poly"]').click(); await page.waitForTimeout(600);
+    ok((await page.locator('#dtm').innerText()).startsWith('残り') && await page.locator('#dhint').count() === 0, '実戦：残り時間が出て、ヒントは無い');
+    await page.fill('#dans', '0'); await page.click('#dgo'); await page.waitForTimeout(300);
+    ok((await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.log.at(-1))).md === 'D', '実戦の記録に md:D');
+    await page.click('#dquit'); await page.waitForTimeout(300);
+    await page.locator('.dmode button', { hasText: '通常' }).click(); await page.waitForTimeout(200);
+    ok((await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.mode)) === undefined, '通常に戻すと mode を消す');
+    // 実戦の時間切れ：時計を進めると結果に「時間切れ」が出て、解いていない問題は記録しない（別のページで時計を進める）
+    {
+      const P = await newPage();
+      await P.clock.install();
+      await P.goto(U + '#drill'); await P.waitForTimeout(1500);
+      await P.locator('.dmode button', { hasText: '実戦' }).click(); await P.waitForTimeout(200);
+      await P.locator('.drill-card[data-t="explog"]').click(); await P.waitForTimeout(300);
+      await P.fill('#dans', '0'); await P.click('#dgo'); await P.waitForTimeout(200);
+      const before = await P.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.log.length);
+      await P.clock.fastForward('20:00'); await P.waitForTimeout(500);
+      const sub = await P.locator('.sub').allInnerTexts();
+      const after = await P.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.log.length);
+      ok(sub.some(t => t.includes('時間切れ')) && after === before, `実戦：時間切れで結果に移り、解いていない問題は記録しない（${sub.join('／')}・記録 ${before}→${after}）`);
+      ok(P.errors.length === 0, `実戦の時間切れでエラーが無い（${P.errors}）`);
+      await P.context().close();
+    }
     await page.goto(U + '#settings'); await page.waitForTimeout(600);
     await page.locator('.segment.theme button:has-text("ダーク")').click();
     ok(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'ダークモード');
