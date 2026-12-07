@@ -8,7 +8,7 @@
 //   tests/solid_links.test.mjs で、ID が問題 ID の台帳にあること・式が読めること・体積が問題の答えと 1e-6 以内で合うことを確かめる
 //   （期待する体積はテストの側に持つ）
 import { presetById } from './presets.js';
-export const FILE_VERSION = '0.60.0';
+export const FILE_VERSION = '0.61.0';
 
 export const LINKS = Object.freeze({
   // 2つの円柱 x²+y² ≤ 1, x²+z² ≤ 1 の共通部分。答 16/3（x = t の断面は正方形）

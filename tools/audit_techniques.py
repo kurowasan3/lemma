@@ -6,9 +6,10 @@
   python3 tools/audit_techniques.py --write-golden   # 今の解法 ID を tests/golden/techniques.txt に追記する
 
 検査すること（誤り）：ID・名前・旧 ID の重複、pre/rec/rel/alt の参照先、自分自身への参照、pre＋rec の循環、
-種類・分類の値、必須の文章の欠け、以前あった解法 ID の消失（tests/golden/techniques.txt。旧 ID は former に残せばよい）、
+種類・分類の値、必須の文章の欠け、知らない項目名（書き間違い）、解説の拡張項目（v0.61.0：units・formula・conditions・
+example・misuse・stage）の形、以前あった解法 ID の消失（tests/golden/techniques.txt。旧 ID は former に残せばよい）、
 data/techniques.json の問題 ID が問題の索引にあるか、管理表の「主な解法」「補助の解法」の指定（tools/audit_data.py）。
-報告すること（警告）：前提の多すぎる解法、問題の少ない解法、結びつかない問題、分野が外れている結びつき（要確認）、
+報告すること（警告）：公式（formula）があるのに使える条件（conditions）が無い解法、前提の多すぎる解法、問題の少ない解法、結びつかない問題、分野が外れている結びつき（要確認）、
 解法が5つ以上結びつく問題。
 """
 import json, sys, csv, collections
@@ -20,6 +21,41 @@ from build_app_data import NO_MAIN, RESERVED  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / 'tests' / 'golden' / 'techniques.txt'
 REQUIRED = ('summary', 'essence', 'when', 'cue', 'caution')
+# カードに書ける項目。解説の拡張項目（v0.61.0。docs/calculation-improvement-plan.md 第7章）はどれも省略できる
+KNOWN = {'id', 'name', 'group', 'kind', 'tags', 'weak', 'former', 'summary', 'essence', 'when', 'cue', 'caution',
+         'pre', 'rec', 'rel', 'alt', 'reviewed', 'units', 'formula', 'conditions', 'example', 'misuse', 'stage'}
+
+
+def text_ok(v):
+    return isinstance(v, str) and v.strip() != '' and v.count('$') % 2 == 0
+
+
+def check_fields(t, units):
+    """解説の拡張項目の形。誤りの一覧を返す"""
+    E, i = [], t['id']
+    for k in sorted(set(t) - KNOWN):
+        E.append(f'{i}: 知らない項目 {k}（書き間違いでないか。使える項目は tools/audit_techniques.py の KNOWN）')
+    if 'units' in t:
+        u = t['units']
+        if not (isinstance(u, list) and u and all(x in units for x in u) and len(set(u)) == len(u)):
+            E.append(f'{i}: units は単元 ID（{"・".join(sorted(units))}）の重複の無い並び')
+    if 'formula' in t and not text_ok(t['formula']):
+        E.append(f'{i}: formula は空でない文字列（$ は対にする）')
+    for k in ('conditions',):
+        if k in t and not (isinstance(t[k], list) and t[k] and all(text_ok(x) for x in t[k])):
+            E.append(f'{i}: {k} は空でない文字列の並び（$ は対にする）')
+    if 'example' in t:
+        ex = t['example']
+        if not (isinstance(ex, dict) and text_ok(ex.get('q')) and text_ok(ex.get('a')) and set(ex) <= {'q', 'steps', 'a'}
+                and all(text_ok(x) for x in ex.get('steps', [])) and isinstance(ex.get('steps', []), list)):
+            E.append(f'{i}: example は {{q, steps?, a}}（q・a は空でない文字列、steps は文字列の並び）')
+    if 'misuse' in t:
+        m = t['misuse']
+        if not (isinstance(m, list) and m and all(isinstance(x, dict) and set(x) == {'wrong', 'why'} and text_ok(x['wrong']) and text_ok(x['why']) for x in m)):
+            E.append(f'{i}: misuse は {{wrong, why}} の並び（誤った式とその理由。どちらも空でない文字列）')
+    if 'stage' in t and not (type(t['stage']) is int and 0 <= t['stage'] <= 3):
+        E.append(f'{i}: stage は 0〜3 の整数（0 意味がわかる・1 手順どおりに使える・2 自分で選んで使える・3 組み合わせて使える）')
+    return E
 
 
 def load(root=ROOT):
@@ -60,6 +96,7 @@ def check(root=ROOT):
     idset = set(ids)
     kinds = {k['id'] for k in doc.get('kinds', [])}
     groups = {g['id'] for g in doc['groups']}
+    units = {u['id'] for u in doc.get('units', [])}
     seen = {}
     for t in ts:
         for x in [t['id'], t['name'], *t.get('former', [])]:
@@ -78,6 +115,9 @@ def check(root=ROOT):
         for k in REQUIRED:
             if not str(t.get(k, '')).strip():
                 E.append(f'{t["id"]}: {k} が空')
+        E += check_fields(t, units)
+        if 'formula' in t and 'conditions' not in t:
+            W['公式（formula）があるのに使える条件（conditions）が無い解法'] += 1
         if not t.get('tags'):
             W['タグの無い解法（管理表の「主な解法」「補助の解法」列でしか結びつかない）'] += 1
         for k in ('pre', 'rec', 'rel', 'alt'):
