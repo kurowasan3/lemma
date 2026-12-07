@@ -7,7 +7,7 @@
 //   - 読めない所・直した所は notes に（画面が 1 行で知らせる）。式そのものが読めるかは画面が確かめる
 //   曲面（v0.58.0・P4d-1）：#solid=f=<曲面の式>&d=<定義域>&box=…&axis=x|y|z&<文字>=…（f= で始まるとき）。読み方は立体と同じ
 import { PARAM_LETTERS, paramNames } from './ineq.js';
-export const FILE_VERSION = '0.64.0';
+export const FILE_VERSION = '0.65.0';
 export const BOX_DEFAULT = 3, BOX_MIN = 1, BOX_MAX = 20;
 // 文字の定数の決まりの範囲（view.js の PARAM_DEFAULT と同じ値）。リンクを作るとき、これと違う範囲だけを書く
 export const PARAM_RANGE = Object.freeze({ min: 0.1, max: 3 });

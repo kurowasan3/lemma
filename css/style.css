@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.64.0';
+  --lemma-version: '0.65.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -1419,3 +1419,11 @@ body[data-tab="search"] #bird { bottom: calc(var(--tabbar-h) + env(safe-area-ins
 .drill .dhint { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: baseline; padding: 8px 12px; border-left: 3px solid var(--primary); background: var(--surface); border-radius: 8px; font-size: 14px; line-height: 1.8; }
 .drill .dhint-l { font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
 .drill .dhint-cards { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+
+/* 計算帯の選択・集中練習の入口（v0.65.0） */
+.dband { margin: 10px 0 4px; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.dband button { min-height: var(--tap); }
+.dband-note { margin: 4px 0 8px; }
+.drill-card[disabled] { opacity: .55; cursor: not-allowed; }
+.tech-drill { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }   /* .panel は「あなたの習熟」だけに使う（テストと画面の前提） */
+.tech-drill .btn { min-height: var(--tap); display: inline-flex; align-items: center; text-decoration: none; }

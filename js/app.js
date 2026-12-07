@@ -31,7 +31,7 @@ import {
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 
-const VERSION = '0.64.0';
+const VERSION = '0.65.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -401,7 +401,7 @@ function route() {
   if (tab === 'search') return renderSearch(arg);
   if (tab === 'techs') return renderTechs(arg);
   if (tab === 'tech') return renderTech(arg);
-  if (tab === 'drill') return renderDrillHome(view, drillCtx);
+  if (tab === 'drill') return renderDrillHome(view, drillCtx, arg);
   // 結果画面を見たあとに「今日」へ戻ったら、ホームを出す
   if (session && session.shown && !session.steps[session.i]) session = null;
   if (session) return renderStep();
@@ -415,6 +415,11 @@ let TECH = null;   // 読みこみ後：{ groups, kinds, list, byId, byProblem, 
 const techText = (s) => esc(s || '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const techName = (id) => { const t = TECH && TECH.byId.get(id); return t ? t.name : id; };
 // 解説の拡張項目（v0.61.0。content/techniques.json の formula・conditions・example・misuse・stage。どれも省略できる）
+// 計算トレーニングの集中練習への入口（v0.65.0。このカードを req・short にもつテンプレートがあるときだけ）
+function drillFocusHTML(t) {
+  const n = M_DRILL.poolFor(null, { tech: t.id }).length;
+  return n ? `<div class="tech-drill"><p class="small" style="margin:0 0 8px">この解法を使う計算問題を、その場で作って練習できます（${n}種類）。</p><a class="btn primary" href="#drill=tech:${esc(t.id)}">計算で集中練習</a></div>` : '';
+}
 const TECH_STAGE = ['意味がわかる', '手順どおりに使える', '自分で選んで使える', '組み合わせて使える'];
 function techExtraHTML(t) {
   const out = [];
@@ -536,6 +541,7 @@ function renderTech(id) {
         ${t.caution ? `<dt>注意点</dt><dd>${techText(t.caution)}</dd>` : ''}
       </dl>
       ${techExtraHTML(t)}
+      ${drillFocusHTML(t)}
       ${t.reviewed ? '' : '<p class="muted small">このカードの説明は、まだ人による確認を受けていません。</p>'}
       ${t.pre.length + t.rec.length + next.length + alt.length + rel.length + withData.length ? `
       <h2>解法の位置づけ</h2>

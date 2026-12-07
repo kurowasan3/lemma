@@ -13,7 +13,7 @@ import * as R from './render.js';
 import * as PN from './panel.js';
 import * as UL from './url.js';
 import { coordRange, coordFromK, coordTyped, midCoord, fmtNum, DEFAULT_VIEW, PARAM_DEFAULT, PARAM_STEP, modeSwitchHTML, FILE_VERSIONS as VIEW_FILES } from './view.js';
-export const FILE_VERSION = '0.64.0';
+export const FILE_VERSION = '0.65.0';
 // 版の確かめ（app.js の checkSolidVersions）：立体の画面のファイルと、曲面の 2 つ
 export const FILE_VERSIONS = { ...VIEW_FILES, 'js/solid/surface-view.js': FILE_VERSION, 'js/solid/surface.js': SF.FILE_VERSION };
 export const DEFAULT_SURFACE = Object.freeze({ f: 'x^2-y^2', d: '', box: 2, axis: 'x' });

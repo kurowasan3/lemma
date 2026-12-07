@@ -14,7 +14,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
-import { GEN, TEMPLATES, formOK, makeProblem, makeFromTemplate, templateById, bandOf } from '../js/drill.js';
+import { GEN, TEMPLATES, formOK, makeProblem, makeFromTemplate, templateById, bandOf, poolFor, BAND_MIN, BANDS } from '../js/drill.js';
 import { parseSpec, checkField } from '../js/answer.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -235,6 +235,35 @@ console.log(`  ヒントの文章 ${hintChecked} 件を KaTeX で確かめた`);
   ok(p.step === '$f=2x^2+3$ とすると $f\'=4x$', `diff.sqrt-quadratic の変形の方向：${p.step}`);
   const q = withRandom([0.6, 0.65, 0.0, 0.75], () => GEN.diff[3].gen());   // y=(x+2)/(x+3)
   ok(q.step.includes('f=x+2') && q.step.includes('g=x+3'), `diff.quotient-linear の変形の方向：${q.step}`);
+}
+
+// ---------------------------------------------------------------- 6. 出題の範囲（v0.65.0）：計算帯・解法カード（集中練習）
+{
+  for (const b of BANDS) {
+    const pool = poolFor('mix', { band: b.level });
+    ok(pool.every(t => bandOf(t.axes).level === b.level), `poolFor の計算帯の絞り込み：${b.label}`);
+    if (pool.length) {
+      const ps = Array.from({ length: 60 }, () => makeProblem('mix', { band: b.level }));
+      ok(ps.every(p => bandOf(templateById(p.id).axes).level === b.level), `makeProblem が計算帯（${b.label}）の外の問題を出した`);
+    }
+    for (const topic of Object.keys(GEN)) ok(poolFor(topic, { band: b.level }).every(t => t.topic === topic), `poolFor(${topic}) が別の分野を含む`);
+  }
+  ok(poolFor('mix', { band: 2 }).length >= BAND_MIN, `入試基礎（応用帯）は ミックスで選べる（${poolFor('mix', { band: 2 }).length}種類）`);
+  // 解法カードの集中練習：テンプレートの req・short にあるカードは、どれも1種類以上で練習でき、出る問題はそのカードを使う
+  const used = new Set(TEMPLATES.flatMap(t => [...t.tech.req, ...t.tech.short]));
+  for (const c of used) {
+    const pool = poolFor(null, { tech: c });
+    ok(pool.length >= 1, `集中練習：${c} の問題が無い`);
+    const ps = Array.from({ length: 20 }, () => makeProblem('mix', { tech: c }));
+    ok(ps.every(p => [...p.tech.req, ...p.tech.short].includes(c)), `集中練習（${c}）でカードを使わない問題が出た`);
+  }
+  ok(poolFor(null, { tech: 'no-such-card' }).length === 0, '無いカードは空');
+  let threw = false; try { makeProblem('mix', { tech: 'no-such-card' }); } catch { threw = true; }
+  ok(threw, '範囲が空なら makeProblem は例外');
+  // 絞り込みなしのミックスは、分野を先に選ぶ（今までどおり、分野ごとのテンプレート数で偏らない）
+  const cnt = {}; for (let k = 0; k < 2100; k++) { const t = makeProblem('mix').topic; cnt[t] = (cnt[t] || 0) + 1; }
+  const per = 2100 / Object.keys(GEN).length;
+  ok(Object.values(cnt).every(c => c > per * 0.7 && c < per * 1.3), `ミックスの分野の偏り：${JSON.stringify(cnt)}`);
 }
 
 console.log(`drill_templates: ${pass} passed, ${fail} failed`);

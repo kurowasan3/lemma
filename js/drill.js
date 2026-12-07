@@ -2,8 +2,9 @@
 import { parse, toTeX } from './parser.js';
 import { parseSpec, checkField } from './answer.js';
 import { addDrillLog } from './store.js';
+import { LEVELS } from './catalog.js';
 
-export const FILE_VERSION = '0.64.0';
+export const FILE_VERSION = '0.65.0';
 
 // ---------------------------------------------------------------- 乱数・分数
 // テンプレートの中の乱数は rand を通す。makeFromTemplate が種から作った乱数に差し替えるので、
@@ -427,12 +428,12 @@ export const TOPICS = [
   { id: 'mix', name: 'ミックス', sub: 'すべての分野から', icon: '∗' },
 ];
 // ---------------------------------------------------------------- 計算帯（第5.3節）
-// 上から順に判定する。level は画面に出す既存の段階（js/catalog.js の LEVELS：0 基礎・1 標準・2 入試基礎・3 入試標準）
+// 上から順に判定する。level は画面に出す既存の段階、label はその名前（js/catalog.js の LEVELS：0 基礎・1 標準・2 入試基礎・3 入試標準）
 export const BANDS = [
-  { id: 'advanced', name: '発展', level: 3 },
-  { id: 'applied', name: '応用', level: 2 },
-  { id: 'standard', name: '標準', level: 1 },
-  { id: 'basic', name: '基礎', level: 0 },
+  { id: 'advanced', name: '発展', level: 3, label: LEVELS[3] },
+  { id: 'applied', name: '応用', level: 2, label: LEVELS[2] },
+  { id: 'standard', name: '標準', level: 1, label: LEVELS[1] },
+  { id: 'basic', name: '基礎', level: 0, label: LEVELS[0] },
 ];
 export function bandOf(axes) {
   const keys = ['V', 'T', 'I', 'P', 'K'], v = keys.map(k => axes[k]);
@@ -467,10 +468,20 @@ export function makeFromTemplate(id, seed) {
   } catch { return null; }
 }
 
-export function makeProblem(topic) {
-  const t = topic === 'mix' ? pick(Object.keys(GEN)) : topic;
+// 出題するテンプレートの範囲（v0.65.0）：分野（'mix' は全分野）・計算帯（既存の段階 0〜3。null はすべて）・解法カード
+//   tech を指定したとき（集中練習）は分野を問わず、そのカードを req か short にもつテンプレート
+export const BAND_MIN = 3;   // 計算帯で選ぶとき、テンプレートがこれより少ない分野は選べない
+export function poolFor(topic, { band = null, tech = null } = {}) {
+  return TEMPLATES.filter(t => (tech ? [...t.tech.req, ...t.tech.short].includes(tech) : topic === 'mix' || t.topic === topic)
+    && (band == null || bandOf(t.axes).level === band));
+}
+export function makeProblem(topic, opts = {}) {
+  const pool = poolFor(topic, opts);
+  if (!pool.length) throw new Error('この条件の問題がありません');
+  // ミックス（絞り込みなし）は、分野を先に選んでから（分野ごとのテンプレート数の差で偏らないように）。それ以外はテンプレートから
+  const choose = () => (topic === 'mix' && opts.band == null && !opts.tech ? pick(GEN[pick(Object.keys(GEN))]) : pick(pool));
   for (let tries = 0; tries < 20; tries++) {
-    const p = makeFromTemplate(pick(GEN[t]).id, newSeed());
+    const p = makeFromTemplate(choose().id, newSeed());
     if (p) return p;
   }
   throw new Error('問題を作れませんでした');
@@ -495,8 +506,20 @@ function formOK(text, form) {
 // ---------------------------------------------------------------- 画面
 const KEYS = ['^', '(', ')', '/', '√', 'π', 'e', 'sin', 'cos', 'log', 'x', 'y', '+C'];
 
-export function renderDrillHome(view, ctx) {
+// 自己ベストの鍵：計算帯を選んだときは「分野@段階」（出題の範囲が違うので分ける。v0.65.0）
+const bestKey = (topic, band) => (band == null ? topic : `${topic}@${band}`);
+
+export function renderDrillHome(view, ctx, arg = '') {
   const st = ctx.state.drill || (ctx.state.drill = { size: 10, best: {} });
+  // 解法カードからの集中練習：#drill=tech:<カードID>（v0.65.0）
+  if (arg.startsWith('tech:')) {
+    const tech = arg.slice(5);
+    if (poolFor(null, { tech }).length) return runDrill(view, ctx, 'mix', { tech });
+    ctx.toast('この解法カードの計算問題はまだありません');
+  }
+  const band = Number.isInteger(st.band) && BANDS.some(b => b.level === st.band) ? st.band : null;
+  // 選べる計算帯：全体でテンプレートが BAND_MIN 以上あるもの（易しい順）
+  const bands = [...BANDS].reverse().filter(b => poolFor('mix', { band: b.level }).length >= BAND_MIN);
   view.innerHTML = `
     <div class="fade-in">
       <div class="kicker">計算トレーニング</div>
@@ -504,32 +527,46 @@ export function renderDrillHome(view, ctx) {
       <p class="sub">その場で作る計算問題を、入力して自動採点します。正確さを優先して、慣れたら速さも。</p>
       <div class="toolbar"><span class="muted">1セット</span>
         <select id="dsize">${[5, 10, 20].map(n => `<option value="${n}" ${n === st.size ? 'selected' : ''}>${n}問</option>`).join('')}</select></div>
-      <div class="drill-grid">${TOPICS.map(t => {
-        const b = (st.best || {})[t.id];
-        return `<button class="drill-card" data-t="${t.id}">
+      <div class="segment dband" role="group" aria-label="難しさ"><button data-b="" class="${band == null ? 'on' : ''}" aria-pressed="${band == null}">すべて</button>${bands.map(b => `<button data-b="${b.level}" class="${band === b.level ? 'on' : ''}" aria-pressed="${band === b.level}">${b.label}</button>`).join('')}</div>
+      ${band == null ? '' : `<p class="muted small dband-note">「${LEVELS[band]}」の問題だけを出します。問題の種類が${BAND_MIN}つ未満の分野は選べません。</p>`}
+      <div class="drill-grid">${(band == null ? TOPICS : [...TOPICS].sort((x, y) => (poolFor(y.id, { band }).length >= BAND_MIN) - (poolFor(x.id, { band }).length >= BAND_MIN))).map(t => {   // 計算帯を選んだときは、選べる分野を先に
+        const b = (st.best || {})[bestKey(t.id, band)];
+        const nT = band == null ? Infinity : poolFor(t.id, { band }).length, off = nT < BAND_MIN;
+        return `<button class="drill-card" data-t="${t.id}" ${off ? 'disabled aria-disabled="true"' : ''}>
           <span class="dicon">${t.icon}</span>
           <b>${t.name}</b><span>${t.sub}</span>
-          <small>${b ? `ベスト ${b.ok}/${b.n}・${fmtTime(b.ms)}` : 'まだ記録なし'}</small>
+          <small>${off ? (nT ? `この難しさは${nT}種類だけ` : 'この難しさの問題はまだありません') : b ? `ベスト ${b.ok}/${b.n}・${fmtTime(b.ms)}` : 'まだ記録なし'}</small>
         </button>`;
       }).join('')}</div>
     </div>`;
   view.querySelector('#dsize').addEventListener('change', (e) => { (ctx.state.drill || (ctx.state.drill = { size: 10, best: {} })).size = +e.target.value; ctx.save(); });
-  view.querySelectorAll('.drill-card').forEach(b => b.addEventListener('click', () => runDrill(view, ctx, b.dataset.t)));
+  view.querySelectorAll('.dband button').forEach(b => b.addEventListener('click', () => {
+    const d = ctx.state.drill || (ctx.state.drill = { size: 10, best: {} });
+    if (b.dataset.b === '') delete d.band; else d.band = +b.dataset.b;
+    ctx.save();
+    renderDrillHome(view, ctx);
+  }));
+  view.querySelectorAll('.drill-card:not([disabled])').forEach(b => b.addEventListener('click', () => runDrill(view, ctx, b.dataset.t, { band })));
 }
 
 function fmtTime(ms) { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}分${String(s % 60).padStart(2, '0')}秒`; }
 
-function runDrill(view, ctx, topic) {
+// opts：{ band }（計算帯）・{ tech }（解法カードの集中練習。モード B）
+function runDrill(view, ctx, topic, opts = {}) {
   // state.drill は同期・別のタブとの合わせで別のオブジェクトに置き換わることがあるので、書くときに取り直す（v0.60.0）
   const drillState = () => ctx.state.drill || (ctx.state.drill = { size: 10, best: {} });
   const n = drillState().size || 10;
   const probs = [];
-  for (let i = 0; i < n; i++) probs.push(makeProblem(topic));
+  for (let i = 0; i < n; i++) probs.push(makeProblem(topic, opts));
+  const focus = opts.tech ? (ctx.techName && ctx.techName(opts.tech)) || opts.tech : null;
+  // 集中練習は、終えたら（やめたら）カードへ戻る
+  const leave = () => { ctx.setImmersive(false); if (opts.tech) ctx.go(`#tech=${opts.tech}`); else renderDrillHome(view, ctx); };
   const res = [];
   const t0 = Date.now();
   let i = 0;
   ctx.setImmersive(true);
   const T = TOPICS.find(t => t.id === topic);
+  const title = focus ? `集中練習：${ctx.esc(focus)}` : `${T.name}${opts.band == null ? '' : `・${LEVELS[opts.band]}`}`;
 
   function show() {
     const p = probs[i];
@@ -539,7 +576,7 @@ function runDrill(view, ctx, topic) {
         <div class="player-top"><button class="icon-btn" id="dquit" aria-label="やめる">×</button>
           <div class="progress"><div style="width:${Math.round(i / n * 100)}%"></div></div>
           <span class="count">${i + 1} / ${n}</span></div>
-        <div class="kicker">${T.name}</div>
+        <div class="kicker">${title}</div>
         <div class="dq"><div class="dask">${p.ask.replace(/\$([^$]+)\$/g, (_, m) => `<span class="m">$${m}$</span>`)}</div><div class="dexpr" id="dexpr"></div></div>
         <div class="dhints" id="dh"></div>
         <div class="answer-row"><input class="answer-input" id="dans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${p.form === 'factor' ? '例：(x+1)(2x-3)' : p.form === 'expand' ? '例：x^3+2x^2-x+5' : p.topic === 'seq' ? '例：n(n+1)/2' : '答えを入力'}"></div>
@@ -568,7 +605,7 @@ function runDrill(view, ctx, topic) {
         inp.dispatchEvent(new Event('input'));
       });
     });
-    view.querySelector('#dquit').addEventListener('click', () => { ctx.setImmersive(false); renderDrillHome(view, ctx); });
+    view.querySelector('#dquit').addEventListener('click', leave);
 
     // 4段のヒント（v0.62.0）：1 着眼点 → 2 技法 → 3 変形の方向 → 4 答え。開いた段数を記録する（4 は答えを見たので不正解）
     let hOpen = 0;
@@ -592,7 +629,7 @@ function runDrill(view, ctx, topic) {
       res.push(ok);
       // 1問ごとの記録（v0.60.0）：テンプレートID・種で問題を作り直せる。時間は1時間で頭打ち（開いたまま離れた場合）。h は開いたヒントの段数（v0.62.0）
       const now = Date.now();
-      addDrillLog(drillState(), { d: p.id, s: p.seed, t: now, ok: ok ? 1 : 0, ms: Math.min(now - shownAt, 3600000), ...(note ? { f: 1 } : {}), ...(hOpen ? { h: hOpen } : {}) });
+      addDrillLog(drillState(), { d: p.id, s: p.seed, t: now, ok: ok ? 1 : 0, ms: Math.min(now - shownAt, 3600000), ...(note ? { f: 1 } : {}), ...(hOpen ? { h: hOpen } : {}), ...(opts.tech ? { md: 'B' } : {}) });
       ctx.save();
       if (!viewed) ctx.play(ok ? 'correct' : 'wrong');
       inp.readOnly = true;
@@ -624,14 +661,15 @@ function runDrill(view, ctx, topic) {
     const ms = Date.now() - t0, ok = res.filter(Boolean).length;
     const st = drillState();
     st.best = st.best || {};
-    const prev = st.best[topic];
-    const better = !prev || ok / n > prev.ok / prev.n || (ok / n === prev.ok / prev.n && ms < prev.ms);
-    if (better) st.best[topic] = { ok, n, ms, at: Date.now() };
+    // 自己ベスト：集中練習では付けない。計算帯を選んだときは「分野@段階」に分けて付ける
+    const key = bestKey(topic, opts.band), prev = opts.tech ? null : st.best[key];
+    const better = !opts.tech && (!prev || ok / n > prev.ok / prev.n || (ok / n === prev.ok / prev.n && ms < prev.ms));
+    if (better) st.best[key] = { ok, n, ms, at: Date.now() };
     ctx.save();
     ctx.play('finish');
     view.innerHTML = `
       <div class="fade-in">
-        <div class="kicker">${T.name}</div>
+        <div class="kicker">${title}</div>
         <h1>${ok} / ${n} 正解</h1>
         <div class="stat-row">
           <div class="stat"><b>${Math.round(ok / n * 100)}%</b><span>正答率</span></div>
@@ -639,7 +677,7 @@ function runDrill(view, ctx, topic) {
           <div class="stat"><b>${Math.round(ms / n / 1000)}秒</b><span>1問あたり</span></div>
         </div>
         ${better ? '<p class="sub">自己ベストを更新しました。</p>' : ''}
-        <div class="btn-row"><button class="btn" id="dagain">もう一度</button><button class="btn primary" id="dhome">計算トップへ</button></div>
+        <div class="btn-row"><button class="btn" id="dagain">もう一度</button><button class="btn primary" id="dhome">${opts.tech ? 'カードに戻る' : '計算トップへ'}</button></div>
       </div>`;
     ctx.setImmersive(false);
     const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -648,8 +686,8 @@ function runDrill(view, ctx, topic) {
       : ok >= n * 0.7
         ? ['いい調子です。間違えた形を、次はゆっくり確かめよう。', 'あと少しで全問正解！ 間違えた1問を見直そう。', 'だいぶ安定してきました。ミスの形をメモしておくと減らせます。']
         : ['計算はまず正確さから。符号と係数を1つずつ確認しよう。', '焦らなくて大丈夫。途中式を1行ずつ書くとミスが減ります。', 'ゆっくりでいいので、まずは全部合わせることを目指そう。']), { sound: false });
-    view.querySelector('#dagain').addEventListener('click', () => runDrill(view, ctx, topic));
-    view.querySelector('#dhome').addEventListener('click', () => renderDrillHome(view, ctx));
+    view.querySelector('#dagain').addEventListener('click', () => runDrill(view, ctx, topic, opts));
+    view.querySelector('#dhome').addEventListener('click', leave);
   }
   show();
 }
