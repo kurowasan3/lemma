@@ -3,8 +3,9 @@ import { parse, toTeX } from './parser.js';
 import { parseSpec, checkField } from './answer.js';
 import { addDrillLog } from './store.js';
 import { LEVELS } from './catalog.js';
+import { cardFeel, feelText, FEEL_LABELS, FEEL } from './drillfeel.js';
 
-export const FILE_VERSION = '0.66.0';
+export const FILE_VERSION = '0.67.0';
 
 // ---------------------------------------------------------------- 乱数・分数
 // テンプレートの中の乱数は rand を通す。makeFromTemplate が種から作った乱数に差し替えるので、
@@ -563,7 +564,9 @@ export function renderDrillHome(view, ctx, arg = '') {
           <small>${off ? (nT ? `この難しさは${nT}種類だけ` : 'この難しさの問題はまだありません') : mode === 'C' ? `${nT}種類から交互に` : b ? `ベスト ${b.ok}/${b.n}・${fmtTime(b.ms)}` : 'まだ記録なし'}</small>
         </button>`;
       }).join('')}</div>
+      ${feelHTML(ctx, st.log)}
     </div>`;
+  view.querySelectorAll('.dfeel b').forEach(el => ctx.math(el));   // カード名に数式があるとき
   view.querySelector('#dsize').addEventListener('change', (e) => { (ctx.state.drill || (ctx.state.drill = { size: 10, best: {} })).size = +e.target.value; ctx.save(); });
   view.querySelectorAll('.dband button').forEach(b => b.addEventListener('click', () => {
     const d = ctx.state.drill || (ctx.state.drill = { size: 10, best: {} });
@@ -581,6 +584,41 @@ export function renderDrillHome(view, ctx, arg = '') {
 }
 
 function fmtTime(ms) { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}分${String(s % 60).padStart(2, '0')}秒`; }
+
+// ---------------------------------------------------------------- 計算の手応え（v0.67.0。js/drillfeel.js）
+// 記録が数えられる解法カード：テンプレートの req・short。問題ごとの指定（cards。int.classic）があるテンプレートは、種から問題を作り直して使う
+let perProblemCards = null;
+const feelCache = new Map();
+function entryCards(e) {
+  const tpl = templateById(e.d);
+  if (!tpl) return [];
+  if (!perProblemCards) perProblemCards = new Set(TEMPLATES.filter(t => (makeFromTemplate(t.id, 1) || {}).cards).map(t => t.id));
+  if (!perProblemCards.has(tpl.id)) return [...tpl.tech.req, ...tpl.tech.short];
+  const k = `${e.d}|${e.s}`;
+  if (!feelCache.has(k)) { const p = Number.isInteger(e.s) ? makeFromTemplate(e.d, e.s) : null; feelCache.set(k, p && p.cards ? p.cards : [...tpl.tech.req, ...tpl.tech.short]); }
+  return feelCache.get(k);
+}
+export function drillFeel(log, now = Date.now()) {
+  return cardFeel(log, { now, cardsOf: entryCards, secOf: (id) => (templateById(id) || {}).sec || null });
+}
+export { feelText, FEEL_LABELS };
+
+// 計算トップの「計算の手応え」：解法カードごと。カードのページ（問題バンクの問題が並ぶ）と集中練習へ
+function feelHTML(ctx, log) {
+  const fs = drillFeel(log);
+  if (!fs.length) return '';
+  const row = (f) => {
+    const name = (ctx.techName && ctx.techName(f.card)) || f.card;
+    return `<li class="dfeel-row"><div class="dfeel-main"><span class="chip dfeel-st st-${f.status}">${FEEL_LABELS[f.status]}</span> <b>${ctx.esc(name)}</b>
+      <div class="muted small">${feelText(f)}</div></div>
+      <div class="dfeel-go"><a class="btn small" href="#tech=${ctx.esc(f.card)}">カード</a><a class="btn small" href="#drill=tech:${ctx.esc(f.card)}">集中練習</a></div></li>`;
+  };
+  const head = fs.slice(0, 6), rest = fs.slice(6);
+  return `<h2 class="dfeel-h">計算の手応え</h2>
+    <p class="muted small">解法ごとに、直近${FEEL.window}回の計算の記録から出した目安です（解法カードの習熟の判定とは別の物差し）。記録が${FEEL.minN}回たまるまでは「記録が少ない」と出ます。カードには、その解法を使う問題集の問題が並んでいます。</p>
+    <ul class="dfeel">${head.map(row).join('')}</ul>
+    ${rest.length ? `<details class="dfeel-more"><summary>ほかの${rest.length}つの解法</summary><ul class="dfeel">${rest.map(row).join('')}</ul></details>` : ''}`;
+}
 
 // opts：{ band }（計算帯）・{ tech }（解法カードの集中練習。モード B）・{ mode: 'A'|'C'|'D' }（v0.66.0）
 function runDrill(view, ctx, topic, opts = {}) {
@@ -726,6 +764,19 @@ function runDrill(view, ctx, topic, opts = {}) {
     });
   }
 
+  // 間違えた問題の解法（v0.67.0）：カードへのリンク。カードには、その解法を使う問題集の問題が並ぶ（問題バンクへの橋渡し）
+  function missHTML() {
+    const ids = [];
+    res.forEach((ok, k) => {
+      if (ok) return;
+      const p = probs[k], c = (p.cards || [...p.tech.req, ...p.tech.short])[0];
+      if (c && !ids.includes(c) && c !== opts.tech) ids.push(c);
+    });
+    if (!ids.length) return '';
+    return `<div class="dmiss"><p class="small" style="margin:0 0 6px"><b>間違えた問題の解法</b>：カードで考え方と、この解法を使う問題集の問題を見られます。</p>
+      <div class="dmiss-cards">${ids.slice(0, 4).map(c => `<a class="chip tech" href="#tech=${ctx.esc(c)}">${ctx.esc((ctx.techName && ctx.techName(c)) || c)}</a>`).join('')}</div></div>`;
+  }
+
   function finish() {
     if (timer) clearInterval(timer);
     const ms = Math.min(Date.now() - t0, limit || Infinity), ok = res.filter(Boolean).length, left = n - res.length;
@@ -749,9 +800,11 @@ function runDrill(view, ctx, topic, opts = {}) {
           <div class="stat"><b>${Math.round(ms / Math.max(1, res.length) / 1000)}秒</b><span>1問あたり</span></div>
         </div>
         ${better ? '<p class="sub">自己ベストを更新しました。</p>' : ''}
+        ${missHTML()}
         <div class="btn-row"><button class="btn" id="dagain">もう一度</button><button class="btn primary" id="dhome">${opts.tech ? 'カードに戻る' : '計算トップへ'}</button></div>
       </div>`;
     ctx.setImmersive(false);
+    if (view.querySelector('.dmiss')) ctx.math(view.querySelector('.dmiss'));
     const pick = (a) => a[Math.floor(Math.random() * a.length)];
     ctx.birdSay(pick(ok === n
       ? ['全問正解！ 計算が安定してきました。', 'パーフェクト！ 手が覚えてきましたね。', '全問正解です。次は時間を少し縮めてみよう。']

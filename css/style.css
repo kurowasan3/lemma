@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.66.0';
+  --lemma-version: '0.67.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -1443,3 +1443,23 @@ body[data-tab="search"] #bird { bottom: calc(var(--tabbar-h) + env(safe-area-ins
 .drill .dch-fb:empty { display: none; }
 .drill .dtimer { margin: 4px 0 0; text-align: right; font-size: 13px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .drill .dtimer.low { color: var(--bad-ink); }
+
+/* 計算の手応え・間違えた問題の解法（v0.67.0） */
+.dfeel-h { margin-top: 22px; }
+.dfeel { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.dfeel-row { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.dfeel-main { min-width: 0; }
+.dfeel-main b { font-size: 14px; }
+.dfeel-go { display: flex; gap: 6px; flex-shrink: 0; }
+.dfeel-go .btn { min-height: var(--tap); display: inline-flex; align-items: center; text-decoration: none; padding: 0 10px; }
+.dfeel-more { margin-top: 8px; }
+.dfeel-more > summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; color: var(--primary); font-weight: 600; font-size: 14px; }
+.chip.dfeel-st { font-size: 12px; }
+.chip.st-good { background: var(--ok-soft); color: var(--ok-ink); }
+.chip.st-review { background: var(--warn-soft); color: var(--warn-ink); }
+.chip.st-practice { background: var(--primary-soft); color: var(--primary); }
+.chip.st-few, .chip.st-none { background: var(--surface); color: var(--ink-2); }
+.dmiss { margin: 14px 0 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.dmiss-cards { display: flex; flex-wrap: wrap; gap: 8px; }
+.dmiss-cards .chip { min-height: var(--tap); display: inline-flex; align-items: center; text-decoration: none; }
+@media (max-width: 400px) { .dfeel-row { flex-direction: column; align-items: stretch; } .dfeel-go { justify-content: flex-end; } }
