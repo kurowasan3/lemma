@@ -3,7 +3,7 @@ import { parse, toTeX } from './parser.js';
 import { parseSpec, checkField } from './answer.js';
 import { addDrillLog } from './store.js';
 
-export const FILE_VERSION = '0.62.0';
+export const FILE_VERSION = '0.63.0';
 
 // ---------------------------------------------------------------- 乱数・分数
 // テンプレートの中の乱数は rand を通す。makeFromTemplate が種から作った乱数に差し替えるので、
@@ -93,48 +93,48 @@ const T = (id, axes, sec, tech, gen) => ({
 const D = '\\dfrac{d}{dx}';
 const GEN = {
   diff: [
-    T('diff.xn-exp', '11010', 60, { req: [], short: [], alt: [], ext: [] },
+    T('diff.xn-exp', '11010', 60, { req: ['chain-rule'], short: [], alt: [], ext: [] },
       () => { const n = ri(1, 3), a = nz(-3, 3);
       return { look: `$x^n$ と $e^{ax}$ の積`, how: `積の微分（$e^{ax}$ の微分は合成関数の微分）`, step: `$y'=(${xp(n)})'e^{${co(a)}x}+${xp(n)}(e^{${co(a)}x})'$、$(e^{${co(a)}x})'=${co(a)}e^{${co(a)}x}$。最後に ${n === 1 ? `$e^{${co(a)}x}$` : `$${xp(n - 1)}e^{${co(a)}x}$`} でくくる`,
         q: `y=x^{${n}}e^{${a === 1 ? '' : a === -1 ? '-' : a}x}`.replace('x^{1}', 'x'), ask: '$y\'$ を求めよ',
         ans: `x^(${n - 1})*e^((${a})x)*(${n}+(${a})x)`, a: `${n === 1 ? '' : n === 2 ? 'x' : `x^{${n - 1}}`}e^{${a === 1 ? '' : a === -1 ? '-' : a}x}(${lin(a, n)})` }; }),
-    T('diff.sin-cos-product', '10010', 60, { req: [], short: [], alt: [], ext: [] },
+    T('diff.sin-cos-product', '10010', 60, { req: ['chain-rule'], short: [], alt: [], ext: [] },
       () => { const a = ri(1, 4), b = ri(1, 4);
       return { look: `$\\sin$ と $\\cos$ の積`, how: `積の微分と、$(\\sin ax)'=a\\cos ax$・$(\\cos bx)'=-b\\sin bx$`, step: `$y'=(\\sin ${co(a)}x)'\\cos ${co(b)}x+\\sin ${co(a)}x(\\cos ${co(b)}x)'$、$(\\sin ${co(a)}x)'=${co(a)}\\cos ${co(a)}x$、$(\\cos ${co(b)}x)'=-${co(b)}\\sin ${co(b)}x$`,
         q: `y=\\sin ${a === 1 ? '' : a}x\\cos ${b === 1 ? '' : b}x`, ask: '$y\'$ を求めよ',
         ans: `${a}cos((${a})x)cos((${b})x)-(${b})sin((${a})x)sin((${b})x)`,
         a: `${a === 1 ? '' : a}\\cos ${a === 1 ? '' : a}x\\cos ${b === 1 ? '' : b}x-${b === 1 ? '' : b}\\sin ${a === 1 ? '' : a}x\\sin ${b === 1 ? '' : b}x` }; }),
-    T('diff.log-quadratic', '00000', 30, { req: [], short: [], alt: [], ext: [] },
+    T('diff.log-quadratic', '00000', 30, { req: ['chain-rule'], short: [], alt: [], ext: [] },
       () => { const a = ri(1, 6);
       return { look: `$\\log$ の中が $x$ の式`, how: `合成関数の微分：$(\\log f)'=\\dfrac{f'}{f}$`, step: `$f=x^2+${a}$ とすると $f'=2x$`,
         q: `y=\\log(x^2+${a})`, ask: '$y\'$ を求めよ', ans: `2x/(x^2+${a})`, a: `\\dfrac{2x}{x^2+${a}}` }; }),
-    T('diff.quotient-linear', '10010', 60, { req: [], short: [], alt: [], ext: [] },
+    T('diff.quotient-linear', '10010', 60, { req: ['chain-rule'], short: [], alt: [], ext: [] },
       () => { let a, b, c, d; do { a = nz(-4, 4); b = ri(-5, 5); c = ri(1, 4); d = nz(-5, 5); } while (a * d - b * c === 0);
       return { look: `1次式 ÷ 1次式の分数`, how: `商の微分：$\\left(\\dfrac{f}{g}\\right)'=\\dfrac{f'g-fg'}{g^2}$`, step: `$f=${lin(a, b)},\\ g=${lin(c, d)}$、$f'=${a},\\ g'=${c}$`,
         q: `y=\\dfrac{${lin(a, b)}}{${lin(c, d)}}`, ask: '$y\'$ を求めよ', ans: `${a * d - b * c}/((${c})x+(${d}))^2`, a: `\\dfrac{${a * d - b * c}}{(${lin(c, d)})^2}` }; }),
-    T('diff.sqrt-quadratic', '10010', 45, { req: [], short: [], alt: [], ext: [] },
+    T('diff.sqrt-quadratic', '10010', 45, { req: ['chain-rule'], short: [], alt: [], ext: [] },
       () => { const a = ri(1, 4), b = ri(1, 6);
       return { look: `根号の中が $x$ の式`, how: `合成関数の微分：$(\\sqrt{f})'=\\dfrac{f'}{2\\sqrt{f}}$`, step: `$f=${co(a)}x^2+${b}$ とすると $f'=${2 * a}x$`,
         q: `y=\\sqrt{${a === 1 ? '' : a}x^2+${b}}`, ask: '$y\'$ を求めよ', ans: `${a}x/sqrt((${a})x^2+${b})`, a: `\\dfrac{${a === 1 ? '' : a}x}{\\sqrt{${a === 1 ? '' : a}x^2+${b}}}` }; }),
-    T('diff.exp-sin', '11010', 60, { req: [], short: [], alt: [], ext: [] },
+    T('diff.exp-sin', '11010', 60, { req: ['chain-rule'], short: [], alt: [], ext: [] },
       () => { const a = nz(-3, 3), b = ri(1, 4);
       const ea = a === 1 ? '' : a === -1 ? '-' : a, bb = b === 1 ? '' : b;
       return { look: `$e^{ax}$ と $\\sin bx$ の積`, how: `積の微分（それぞれは合成関数の微分）`, step: `$y'=(e^{${ea}x})'\\sin ${bb}x+e^{${ea}x}(\\sin ${bb}x)'$、$(e^{${ea}x})'=${co(a)}e^{${ea}x}$、$(\\sin ${bb}x)'=${co(b)}\\cos ${bb}x$。最後に $e^{${ea}x}$ でくくる`,
         q: `y=e^{${ea}x}\\sin ${bb}x`, ask: '$y\'$ を求めよ', ans: `e^((${a})x)*((${a})sin((${b})x)+(${b})cos((${b})x))`,
         a: `e^{${ea}x}(${term(a, `\\sin ${bb}x`, true)}${term(b, `\\cos ${bb}x`)})` }; }),
-    T('diff.xn-log', '11000', 45, { req: [], short: [], alt: [], ext: [] },
+    T('diff.xn-log', '11000', 45, { req: ['chain-rule'], short: [], alt: [], ext: [] },
       () => { const n = ri(1, 3);
       return { look: `$x^n$ と $\\log x$ の積`, how: `積の微分：$(\\log x)'=\\dfrac{1}{x}$`, step: `$y'=(${xp(n)})'\\log x+${xp(n)}\\cdot\\dfrac{1}{x}$${n === 1 ? '' : `。最後に $${xp(n - 1)}$ でくくる`}`,
         q: `y=${n === 1 ? 'x' : `x^{${n}}`}\\log x`, ask: '$y\'$ を求めよ', ans: `x^(${n - 1})*((${n})log(x)+1)`, a: `${n === 1 ? '' : n === 2 ? 'x' : `x^{${n - 1}}`}(${n === 1 ? '' : n}\\log x+1)` }; }),
-    T('diff.power-chain', '00000', 30, { req: [], short: [], alt: [], ext: [] },
+    T('diff.power-chain', '00000', 30, { req: ['chain-rule'], short: [], alt: [], ext: [] },
       () => { const a = nz(-4, 5), n = ri(2, 5);
       return { look: `$(\\cdots)^n$ の中が $x$ の式`, how: `合成関数の微分：$(f^n)'=nf^{n-1}f'$`, step: `$f=x^2${a > 0 ? '+' : ''}${a}$ とすると $f'=2x$`,
         q: `y=(x^2${a > 0 ? '+' : ''}${a})^{${n}}`, ask: '$y\'$ を求めよ', ans: `${2 * n}x(x^2+(${a}))^(${n - 1})`, a: `${2 * n}x(x^2${a > 0 ? '+' : ''}${a})${n - 1 === 1 ? '' : `^{${n - 1}}`}` }; }),
-    T('diff.tan', '00000', 20, { req: [], short: [], alt: [], ext: [] },
+    T('diff.tan', '00000', 20, { req: ['chain-rule'], short: [], alt: [], ext: [] },
       () => { const a = ri(1, 4), aa = a === 1 ? '' : a;
       return { look: `$\\tan$ の中が $${co(a)}x$`, how: `$(\\tan x)'=\\dfrac{1}{\\cos^2x}$ と合成関数の微分`, step: `$y'=\\dfrac{1}{\\cos^2 ${co(a)}x}\\cdot(${co(a)}x)'$`,
         q: `y=\\tan ${aa}x`, ask: '$y\'$ を求めよ', ans: `${a}/cos((${a})x)^2`, a: `\\dfrac{${a}}{\\cos^2 ${aa}x}` }; }),
-    T('diff.reciprocal-quadratic', '00010', 30, { req: [], short: [], alt: [], ext: [] },
+    T('diff.reciprocal-quadratic', '00010', 30, { req: ['chain-rule'], short: [], alt: [], ext: [] },
       () => { const a = ri(1, 6);
       return { look: `$\\dfrac{1}{f}$ の形`, how: `合成関数の微分：$\\left(\\dfrac{1}{f}\\right)'=-\\dfrac{f'}{f^2}$`, step: `$f=x^2+${a}$ とすると $f'=2x$`,
         q: `y=\\dfrac{1}{x^2+${a}}`, ask: '$y\'$ を求めよ', ans: `-2x/(x^2+${a})^2`, a: `-\\dfrac{2x}{(x^2+${a})^2}` }; }),
@@ -146,7 +146,7 @@ const GEN = {
       const N = 2 * a * (q ** 3 - p ** 3) + 3 * b * (q ** 2 - p ** 2) + 6 * c * (q - p), f = frac(N, 6);
       return { look: `多項式の定積分`, how: `原始関数を求め、（上端の値）−（下端の値）`, step: `$\\left[${fpoly([[frac(a, 3), 'x^3'], [frac(b, 2), 'x^2'], [frac(c, 1), 'x']])}\\right]_{${p}}^{${q}}$ を計算する（分数は通分してから足す）`,
         q: `\\displaystyle\\int_{${p}}^{${q}}(${poly([a, b, c])})\\,dx`, ask: '値を求めよ', ans: fplain(f), a: ftex(f) }; }),
-    T('int.one-sixth', '10112', 45, { req: [], short: [], alt: [], ext: [] },
+    T('int.one-sixth', '10112', 45, { req: [], short: ['area'], alt: [], ext: [] },
       () => { const al = ri(-4, 2), be = ri(al + 1, 5), f = frac(-((be - al) ** 3), 6);
       return { look: `$(x-\\alpha)(x-\\beta)$ を $\\alpha$ から $\\beta$ まで積分`, how: `$\\int_\\alpha^\\beta(x-\\alpha)(x-\\beta)\\,dx=-\\dfrac{(\\beta-\\alpha)^3}{6}$`, step: `$\\alpha=${al},\\ \\beta=${be}$ なので $\\beta-\\alpha=${be - al}$`,
         q: `\\displaystyle\\int_{${al}}^{${be}}(${lin(1, -al)})(${lin(1, -be)})\\,dx`, ask: '値を求めよ', ans: fplain(f), a: ftex(f) }; }),
@@ -166,16 +166,16 @@ const GEN = {
       return { look: n === 0 ? `$\\log x$ の積分` : `$${xp(n)}$ と $\\log x$ の積`, how: `部分積分（$\\log x$ を微分する側に）`, step: n === 0 ? `$\\log x=1\\cdot\\log x$ とみて $\\left[x\\log x\\right]_1^e-\\int_1^e x\\cdot\\dfrac{1}{x}\\,dx$` : `$\\left[\\dfrac{x^{${n + 1}}}{${n + 1}}\\log x\\right]_1^e-\\int_1^e\\dfrac{x^{${n + 1}}}{${n + 1}}\\cdot\\dfrac{1}{x}\\,dx$`,
         q: `\\displaystyle\\int_1^e ${n === 0 ? '' : n === 1 ? 'x' : `x^{${n}}`}\\log x\\,dx`, ask: '値を求めよ', ans: `(${n}*e^(${n + 1})+1)/${(n + 1) ** 2}`,
         a: n === 0 ? '1' : `\\dfrac{${n === 1 ? '' : n}e^{${n + 1}}+1}{${(n + 1) ** 2}}` }; }),
-    T('int.classic', '11211', 90, { req: [], short: ['parts', 'subst-int', 'addition'], alt: [], ext: [] },
+    T('int.classic', '11211', 90, { req: [], short: ['parts', 'subst-int', 'addition', 'trig-subst'], alt: [], ext: [] },
       () => pick([
       { q: '\\displaystyle\\int_0^{\\pi}x\\sin x\\,dx', cards: ['parts'], look: '$x$ と $\\sin x$ の積', how: '部分積分（$x$ を微分する側に）', step: '$\\left[-x\\cos x\\right]_0^{\\pi}+\\int_0^{\\pi}\\cos x\\,dx$', ask: '値を求めよ', ans: 'π', a: '\\pi' },
       { q: '\\displaystyle\\int_0^{\\frac{\\pi}{2}}x\\cos x\\,dx', cards: ['parts'], look: '$x$ と $\\cos x$ の積', how: '部分積分（$x$ を微分する側に）', step: '$\\left[x\\sin x\\right]_0^{\\frac{\\pi}{2}}-\\int_0^{\\frac{\\pi}{2}}\\sin x\\,dx$', ask: '値を求めよ', ans: 'π/2-1', a: '\\dfrac{\\pi}{2}-1' },
       { q: '\\displaystyle\\int_0^{\\frac{\\pi}{4}}\\tan x\\,dx', cards: ['subst-int'], look: '$\\tan x=\\dfrac{\\sin x}{\\cos x}$ の分子は、分母の微分の $-1$ 倍', how: '置換積分（$\\dfrac{f^{\\prime}}{f}$ 型）', step: '$\\int\\tan x\\,dx=-\\log|\\cos x|+C$。$0\\le x\\le\\dfrac{\\pi}{4}$ で $\\cos x>0$', ask: '値を求めよ', ans: 'log(2)/2', a: '\\dfrac{1}{2}\\log 2' },
-      { q: '\\displaystyle\\int_0^{1}\\dfrac{dx}{1+x^2}', cards: ['subst-int'], look: '$\\dfrac{1}{1+x^2}$ の積分', how: '置換積分（$x=\\tan\\theta$ と置く）', step: '$dx=\\dfrac{d\\theta}{\\cos^2\\theta}$、$1+\\tan^2\\theta=\\dfrac{1}{\\cos^2\\theta}$。$x$ が $0\\to1$ のとき $\\theta$ は $0\\to\\dfrac{\\pi}{4}$', ask: '値を求めよ', ans: 'π/4', a: '\\dfrac{\\pi}{4}' },
+      { q: '\\displaystyle\\int_0^{1}\\dfrac{dx}{1+x^2}', cards: ['trig-subst'], look: '$\\dfrac{1}{1+x^2}$ の積分', how: '置換積分（$x=\\tan\\theta$ と置く）', step: '$dx=\\dfrac{d\\theta}{\\cos^2\\theta}$、$1+\\tan^2\\theta=\\dfrac{1}{\\cos^2\\theta}$。$x$ が $0\\to1$ のとき $\\theta$ は $0\\to\\dfrac{\\pi}{4}$', ask: '値を求めよ', ans: 'π/4', a: '\\dfrac{\\pi}{4}' },
       { q: '\\displaystyle\\int_0^{\\pi}\\sin^2 x\\,dx', cards: ['addition'], look: '$\\sin x$ の2乗', how: '半角の公式で次数を下げる', step: '$\\sin^2x=\\dfrac{1-\\cos2x}{2}$', ask: '値を求めよ', ans: 'π/2', a: '\\dfrac{\\pi}{2}' },
       { q: '\\displaystyle\\int_1^{e}\\dfrac{\\log x}{x}\\,dx', cards: ['subst-int'], look: '$\\dfrac{1}{x}$ は $\\log x$ の微分', how: '置換積分（$t=\\log x$ と置く）', step: '$dt=\\dfrac{dx}{x}$。$x$ が $1\\to e$ のとき $t$ は $0\\to1$', ask: '値を求めよ', ans: '1/2', a: '\\dfrac12' },
     ])),
-    T('int.semicircle', '01201', 30, { req: [], short: ['area'], alt: ['subst-int'], ext: [] },
+    T('int.semicircle', '01201', 30, { req: [], short: ['area'], alt: ['trig-subst'], ext: [] },
       () => { const a = ri(1, 4);
       return { look: `$\\sqrt{${a * a}-x^2}$ は、半径 $${a}$ の円の上半分`, how: `図形の面積として求める（または $x=${co(a)}\\sin\\theta$ と置換）`, step: `$0\\le x\\le ${a}$ の部分は、半径 $${a}$ の円の $\\dfrac{1}{4}$`,
         q: `\\displaystyle\\int_0^{${a}}\\sqrt{${a * a}-x^2}\\,dx`, ask: '値を求めよ', ans: `${a * a}π/4`, a: `\\dfrac{${a * a === 1 ? '' : a * a}\\pi}{4}` }; }),
@@ -208,7 +208,7 @@ const GEN = {
       () => { const a = nz(-3, 4);
       return { look: `$\\left(1+\\dfrac{a}{n}\\right)^n$ の形`, how: `$e$ の定義：$\\lim_{h\\to0}(1+h)^{\\frac{1}{h}}=e$`, step: `$h=${a > 0 ? '' : '-'}\\dfrac{${Math.abs(a)}}{n}$ と置くと $n=\\dfrac{${a}}{h}$ なので、$\\left\\{(1+h)^{\\frac{1}{h}}\\right\\}^{${a}}$ の形`,
         q: `\\displaystyle\\lim_{n\\to\\infty}\\left(1${a > 0 ? '+' : '-'}\\dfrac{${Math.abs(a)}}{n}\\right)^{n}`, ask: '極限値を求めよ', ans: `e^(${a})`, a: `e^{${a}}` }; }),
-    T('lim.sqrt-difference', '12111', 60, { req: [], short: [], alt: [], ext: [] },
+    T('lim.sqrt-difference', '12111', 60, { req: ['rationalize'], short: [], alt: [], ext: [] },
       () => { const a = nz(-6, 6), f = frac(a, 2);
       const sq = `n^2${a > 0 ? '+' : '-'}${Math.abs(a) === 1 ? '' : Math.abs(a)}n`;
       return { look: `$\\infty-\\infty$ の形（根号の差）`, how: `分子の有理化`, step: `$\\sqrt{${sq}}-n=\\dfrac{${co(a)}n}{\\sqrt{${sq}}+n}$。分母分子を $n$ で割る`,
@@ -228,7 +228,7 @@ const GEN = {
         q: `\\displaystyle\\lim_{x\\to 0}\\dfrac{\\log(1${a > 0 ? '+' : '-'}${Math.abs(a) === 1 ? '' : Math.abs(a)}x)}{x}`, ask: '極限値を求めよ', ans: `${a}`, a: `${a}` }; }),
   ],
   poly: [
-    T('poly.factor-quadratic', '11111', 60, { req: [], short: [], alt: [], ext: [] },
+    T('poly.factor-quadratic', '11111', 60, { req: ['factor-grouping'], short: [], alt: [], ext: [] },
       () => { let a, b, c, d; do { a = ri(1, 3); b = nz(-6, 6); c = ri(1, 3); d = nz(-6, 6); } while (gcd(a, b) !== 1 || gcd(c, d) !== 1);
       return { look: `$x^2$ の係数が $${a * c}$ の2次式`, how: `たすき掛け`, step: `$${a * c}=\\square\\times\\square$、$${b * d}=\\square\\times\\square$ と分け、たすきに掛けた和が $x$ の係数 $${a * d + b * c}$ になる組を探す`,
         q: poly([a * c, a * d + b * c, b * d]), ask: '因数分解せよ', ans: `((${a})x+(${b}))((${c})x+(${d}))`, a: `(${lin(a, b)})(${lin(c, d)})`, form: 'factor' }; }),
@@ -236,7 +236,7 @@ const GEN = {
       () => { const a = ri(1, 4), s = pick([1, -1]);
       return { look: `$x^3\\pm a^3$ の形`, how: `$x^3+a^3=(x+a)(x^2-ax+a^2)$、$x^3-a^3=(x-a)(x^2+ax+a^2)$`, step: `$${a ** 3}=${a}^3$`,
         q: `x^3${s > 0 ? '+' : '-'}${a ** 3}`, ask: '因数分解せよ', ans: `(x+(${s * a}))(x^2-(${s * a})x+${a * a})`, a: `(${lin(1, s * a)})(x^2${s > 0 ? '-' : '+'}${a === 1 ? '' : a}x+${a * a})`, form: 'factor' }; }),
-    T('poly.factor-homogeneous', '00110', 40, { req: [], short: [], alt: [], ext: [] },
+    T('poly.factor-homogeneous', '00110', 40, { req: ['factor-grouping'], short: [], alt: [], ext: [] },
       () => { const a = nz(-5, 5), b = nz(-5, 5);
       return { look: `$x,\\ y$ の2次の同次式`, how: `$y$ を定数とみて、$x$ の2次式として因数分解`, step: `積が $${a * b}y^2$、和が $${a + b === 0 ? '0' : `${co(-(a + b))}y`}$ になる2つの式を探す`,
         q: `x^2${term(-(a + b), 'xy')}${term(a * b, 'y^2')}`, ask: '因数分解せよ', ans: `(x-(${a})y)(x-(${b})y)`, a: `(x${term(-a, 'y')})(x${term(-b, 'y')})`, form: 'factor' }; }),
@@ -283,7 +283,7 @@ const GEN = {
       () => { const b = pick([2, 3, 5]), k = ri(1, 4), m = pick([3, 5, 6, 7, 10].filter(x => x % b !== 0));
       return { look: `底が同じ対数の差`, how: `$\\log_a M-\\log_a N=\\log_a\\dfrac{M}{N}$`, step: `$\\log_{${b}}\\dfrac{${b ** k * m}}{${m}}=\\log_{${b}}${b ** k}$`,
         q: `\\log_{${b}}${b ** k * m}-\\log_{${b}}${m}`, ask: '値を求めよ', ans: `${k}`, a: `${k}` }; }),
-    T('explog.log-power-base', '01110', 30, { req: [], short: [], alt: [], ext: [] },
+    T('explog.log-power-base', '01110', 30, { req: ['log-base'], short: [], alt: [], ext: [] },
       () => { const c = pick([2, 3]), p = ri(2, 3), q = nz(-4, 5);
       const f = frac(q, p);
       return { look: `底も真数も $${c}$ の累乗`, how: `底の変換：$\\log_{a}b=\\dfrac{\\log_{c}b}{\\log_{c}a}$`, step: `$\\log_{${c ** p}}${c}^{${q}}=\\dfrac{\\log_{${c}}${c}^{${q}}}{\\log_{${c}}${c}^{${p}}}$`,
@@ -293,11 +293,11 @@ const GEN = {
       const base = c ** p, val = q > 0 ? `${c ** q}` : `1/${c ** -q}`;
       return { look: `底 $${base}$ は $${c}$ の累乗`, how: `指数法則 $(a^p)^r=a^{pr}$`, step: `$${base}=${c}^{${p}}$`,
         q: `${base}^{${f.d === 1 ? f.n : `${f.n < 0 ? '-' : ''}\\frac{${Math.abs(f.n)}}{${f.d}}`}}`, ask: '値を求めよ', ans: val, a: tex(val) }; }),
-    T('explog.change-of-base', '01101', 30, { req: [], short: [], alt: [], ext: [] },
+    T('explog.change-of-base', '01101', 30, { req: ['log-base'], short: [], alt: [], ext: [] },
       () => { const a = pick([2, 3, 5]), b = pick([3, 5, 7].filter(x => x !== a)), k = ri(2, 4);
       return { look: `対数の積で、底と真数が入れかわっている`, how: `底の変換公式（底をそろえる）`, step: `$\\log_{${a}}${b}=\\dfrac{\\log ${b}}{\\log ${a}}$、$\\log_{${b}}${a ** k}=\\dfrac{${k}\\log ${a}}{\\log ${b}}$`,
         q: `\\log_{${a}}${b}\\cdot\\log_{${b}}${a ** k}`, ask: '値を求めよ', ans: `${k}`, a: `${k}` }; }),
-    T('explog.exp-equation', '00000', 20, { req: [], short: [], alt: [], ext: [] },
+    T('explog.exp-equation', '00000', 20, { req: ['exp-log-eq'], short: [], alt: [], ext: [] },
       () => { const b = pick([2, 3]), k = ri(2, 6), m = nz(-2, 3);
       return { look: `両辺を同じ底の累乗で表せる`, how: `指数を比べる`, step: `$${b ** k}=${b}^{${k}}$ なので $x${m > 0 ? '+' : '-'}${Math.abs(m)}=${k}$`,
         q: `${b}^{x${m > 0 ? '+' : '-'}${Math.abs(m)}}=${b ** k}`, ask: '$x$ を求めよ', ans: `${k - m}`, a: `x=${k - m}` }; }),

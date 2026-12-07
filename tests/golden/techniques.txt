@@ -76,3 +76,11 @@ polar
 ivt
 mvt
 circle-tangent
+partial-frac
+rationalize
+log-base
+factor-grouping
+log-diff
+trig-subst
+chain-rule
+exp-log-eq
