@@ -139,6 +139,32 @@ try {
       const e = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.log.at(-1));
       ok(e.h === 4 && e.ok === 0 && await page.locator('#dkey').count() === 1, `答えを見ると h=4・不正解で記録し、答えを出す（${JSON.stringify(e)}）`);
     }
+    // 計算帯（v0.65.0）：入試基礎を選ぶと、種類の少ない分野は押せず、ミックスで出る。設定は記録に残る
+    //   （いまの URL がすでに #drill なので、いったん別の画面に移ってから開き直す）
+    await page.goto(U + '#today'); await page.waitForTimeout(300);
+    await page.goto(U + '#drill'); await page.waitForTimeout(500);
+    await page.locator('.dband button', { hasText: '入試基礎' }).click(); await page.waitForTimeout(300);
+    {
+      const off = await page.locator('.drill-card[disabled]').count(), mixOn = await page.locator('.drill-card[data-t="mix"]:not([disabled])').count();
+      const band = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.band);
+      ok(off >= 1 && mixOn === 1 && band === 2, `入試基礎：押せない分野 ${off}・ミックスは押せる・設定 band=${band}`);
+    }
+    await page.locator('.drill-card[data-t="mix"]').click(); await page.waitForTimeout(400);
+    ok((await page.locator('.drill .kicker').innerText()).includes('入試基礎'), '計算帯の名前が出題画面に出る');
+    await page.click('#dquit'); await page.waitForTimeout(300);
+    await page.locator('.dband button', { hasText: 'すべて' }).click(); await page.waitForTimeout(200);
+    // 解法カードからの集中練習：答えると md:'B' で記録し、やめるとカードに戻る
+    await page.goto(U + '#tech=partial-frac'); await page.waitForTimeout(1500);
+    ok(await page.locator('.tech-drill a').count() === 1, '解法カードに「計算で集中練習」が出る');
+    await page.locator('.tech-drill a').click(); await page.waitForTimeout(600);
+    ok((await page.locator('.drill .kicker').innerText()).includes('集中練習'), '集中練習が始まる');
+    await page.fill('#dans', '0'); await page.click('#dgo'); await page.waitForTimeout(300);
+    {
+      const e = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.log.at(-1));
+      ok(e.md === 'B' && ['seq.telescope-shift', 'seq.telescope-skip', 'int.partial-fraction'].includes(e.d), `集中練習の記録：${JSON.stringify(e)}`);
+    }
+    await page.click('#dquit'); await page.waitForTimeout(600);
+    ok(page.url().endsWith('#tech=partial-frac'), `集中練習をやめるとカードに戻る（${page.url()}）`);
     await page.goto(U + '#settings'); await page.waitForTimeout(600);
     await page.locator('.segment.theme button:has-text("ダーク")').click();
     ok(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'ダークモード');
