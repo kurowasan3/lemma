@@ -134,6 +134,12 @@ function oldMerge(L, R) {
 // ---------------------------------------------------------------- 点検と修復
 {
   const st = withDrill([E(2), E(1), E(1), { d: 'no.such', s: 1, t: T0 + 3, ok: 1, ms: 1 }, { d: ids[0], s: 1.5, t: T0 + 4, ok: 2, ms: -1 }, { t: 5 }]);
+  // ヒントの段数（v0.62.0）：1〜4 の整数、4（答えを見た）は不正解
+  const hint = withDrill([E(1, { h: 2 }), E(2, { h: 4, ok: 0 })]);
+  ok(!audit(hint, { drillIds: new Set(ids), now: T0 + 1e7 }).warnings.some(w => w.code === 'drill_log_bad_value'), 'ヒントの段数 1〜4 は正しい値');
+  for (const bad of [{ h: 0 }, { h: 5 }, { h: 1.5 }, { h: '2' }, { h: 4, ok: 1 }])
+    ok(audit(withDrill([E(1, bad)]), { drillIds: new Set(ids), now: T0 + 1e7 }).warnings.some(w => w.code === 'drill_log_bad_value'), `ヒントの段数の誤り ${JSON.stringify(bad)}`);
+  ok(mergeState(withDrill([E(1)]), withDrill([E(1, { h: 2 })])).drill.log[0].h === 2, '合わせると、ヒントの段数のある方（項目の多い方）が残る');
   const rep = audit(st, { drillIds: new Set(ids), now: T0 + 1e7 });
   const c = [...rep.errors, ...rep.warnings].map(x => x.code);
   for (const code of ['drill_log_unusable', 'drill_log_bad_value', 'drill_log_unknown_template', 'drill_log_duplicate', 'drill_log_unsorted'])

@@ -7,7 +7,7 @@
 //     ・移行・読み込み（置き換え）・全消去の前に、端末の中に控えを残す
 import { review } from './scheduler.js';
 
-export const FILE_VERSION = '0.61.0';
+export const FILE_VERSION = '0.62.0';
 export const KEY = 'lemma.v2';                  // 学習記録の本体
 export const SNAP_KEY = 'lemma.snap.v1';        // 自動で残す控え（最大 SNAP_MAX 件。同期しない）
 export const BROKEN_PREFIX = 'lemma.v2.broken.'; // 読めなかった記録の退避先（キー名に時刻）
@@ -32,7 +32,8 @@ const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const fin = (v) => typeof v === 'number' && Number.isFinite(v);
 
 // ---------------------------------------------------------------- 計算トレーニングの解答の記録 drill.log（v0.60.0）
-// 1問ごとに { d: テンプレートID, s: 乱数の種, t: 時刻(ms), ok: 1|0, ms: かかった時間(ms), f?: 1（値は合っているが答えの形が違う） }。
+// 1問ごとに { d: テンプレートID, s: 乱数の種, t: 時刻(ms), ok: 1|0, ms: かかった時間(ms), f?: 1（値は合っているが答えの形が違う）,
+//   h?: 開いたヒントの段数 1〜4（v0.62.0。4 は答えを見た＝ok は 0） }。
 //   d と s から問題を作り直せる（js/drill.js の makeFromTemplate）。問題文・入力した答えは持たない（容量を抑えるため）。
 //   state.log には入れない（state.log は問題バンクの問題ID・復習状態・連続日数・サーバーの規則が前提にしている）。
 //   新しい DRILL_LOG_MAX 件だけを残す（1件 70 バイト前後 → 約 70KB）。
@@ -214,13 +215,13 @@ export function audit(st, ctx = {}) {
     dlog.forEach((e, i) => {
       if (!drillUsable(e) || e.t < T_MIN) { badD.push(`#${i}`); return; }
       const id = `${e.d}@${e.t}`;
-      if (![0, 1].includes(e.ok) || !fin(e.ms) || e.ms < 0 || !Number.isInteger(e.s) || ('f' in e && e.f !== 1)) badV.push(id);
+      if (![0, 1].includes(e.ok) || !fin(e.ms) || e.ms < 0 || !Number.isInteger(e.s) || ('f' in e && e.f !== 1) || ('h' in e && !(Number.isInteger(e.h) && e.h >= 1 && e.h <= 4)) || (e.h === 4 && e.ok !== 0)) badV.push(id);
       if (ctx.drillIds && !ctx.drillIds.has(e.d)) unknownD.add(e.d);
       if (seenD.has(drillKey(e))) dupD.push(id); else seenD.add(drillKey(e));
       if (i && drillUsable(dlog[i - 1]) && dlog[i - 1].t > e.t) unsortedD++;
     });
     add(warnings, 'drill_log_unusable', '計算の解答の記録に、テンプレートIDか時刻の無いもの・2020年より前のものがあります', badD, 'auto');
-    add(warnings, 'drill_log_bad_value', '計算の解答の記録の値（正誤・時間・種）が正しくありません', badV);
+    add(warnings, 'drill_log_bad_value', '計算の解答の記録の値（正誤・時間・種・ヒントの段数）が正しくありません', badV);
     add(warnings, 'drill_log_unknown_template', '今のアプリに無い計算テンプレートIDの記録があります', [...unknownD]);
     add(warnings, 'drill_log_duplicate', '同じテンプレート・同じ時刻の計算の記録が重複しています', dupD, 'auto');
     if (unsortedD) add(warnings, 'drill_log_unsorted', '計算の解答の記録が時刻順に並んでいません', [`${unsortedD}か所`], 'auto');
