@@ -9619,6 +9619,10 @@
    "format": "lemma-input/1",
    "spec": "(1) $c_n$：2^(-n(n-1)/2) ; $p_n$：2^(-n(n-1)/2)(1-2^(-n))\n(2) 証明\n(3) 証明\n(4) 証明"
   },
+  "technique_main": "和の計算（差に分ける・望遠鏡和）",
+  "technique_support": [
+   "はさみうちの原理"
+  ],
   "methods": [],
   "tags": [
    "確率の積",
@@ -10116,6 +10120,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) 証明\n(3) 2π^5/15"
   },
+  "technique_main": "はさみうちの原理",
+  "technique_support": [
+   "面積（上下関係と交点）"
+  ],
   "methods": [],
   "tags": [
    "放物線",
@@ -12178,6 +12186,10 @@
   "idea": {
    "tex": "$\\alpha=\\sum\\frac{b_k}{k!}$ のとき $n!\\alpha=\\sum_{k\\leqq n}\\frac{n!}{k!}b_k+(\\text{剰余})$ で，前半を $n$ で帰納的に追うと $T_n=nT_{n-1}+b_n$．$b_n=x_n-\\langle nx_{n-1}\\rangle$ と選べば $T_n\\equiv x_n$（整数の差を除いて）となり，$|b_k|<1$ から剰余は $\\frac1n$ 以下．目標の列 $x_n$ を偶奇で $c,d$ と交互にとる．"
   },
+  "technique_main": "ガウス記号の評価",
+  "technique_support": [
+   "はさみうちの原理"
+  ],
   "methods": [],
   "tags": [
    "階乗",

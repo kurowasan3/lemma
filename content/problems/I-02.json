@@ -2851,6 +2851,8 @@
   "idea": {
    "tex": "直線 $y=k$ に関する対称移動は $y\\to2k-y$，直線 $x=h$ に関する対称移動は $x\\to2h-x$．式を順に置き換え，通る点の条件を代入．"
   },
+  "technique_main": "対称点・折れ線の最短",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "対称移動",
@@ -3183,6 +3185,8 @@
    "format": "lemma-input/1",
    "spec": "(1) q>=0\n(2) (-1, -1)\n(3) (-13/8, -9/4)"
   },
+  "technique_main": "平方完成",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "頂点",

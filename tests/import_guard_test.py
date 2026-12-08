@@ -27,5 +27,12 @@ ok(lost == [('A', ['answer_figures'])], '空になる項目を見つける（も
 ok(changed == ['A', 'B'], '内容が変わる問題を数える（新しい問題 D は含めない）')
 ok(I.compare_problems(old, old) == ([], [], []), '同じなら何も無い')
 
+# 明示の「主な解法なし」「補助の解法なし」は値が空なので、項目が消える（自動に戻る）ことで見つける
+o2 = {'N': {'id': 'N', 'technique_main': None, 'technique_support': []}, 'M': {'id': 'M', 'technique_main': '判別式', 'technique_support': []}}
+n2 = {'N': {'id': 'N'}, 'M': {'id': 'M', 'technique_main': '平方完成', 'technique_support': []}}
+ok(I.compare_problems(o2, n2)[1] == [('N', ['technique_main', 'technique_support'])], '明示の「主な解法なし」が自動に戻るのを見つける')
+ok(I.technique_changes(o2, n2) == [('M', ('判別式', []), ('平方完成', [])), ('N', (None, []), None)], '解法の指定が変わる問題を一覧にする')
+ok(I.technique_changes(o2, o2) == [], '指定が同じなら一覧は空')
+
 print(f'取り込みの安全装置：{passed} 件合格' + (f'，{failed} 件失敗' if failed else ''))
 sys.exit(1 if failed else 0)

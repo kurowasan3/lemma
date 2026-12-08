@@ -18124,6 +18124,8 @@
    "format": "lemma-input/1",
    "spec": "(1) $n$：{32, 64}\n(2) $n$：{128, 512}"
   },
+  "technique_main": "不定方程式（積の形・大小で絞る）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "桁数の評価",

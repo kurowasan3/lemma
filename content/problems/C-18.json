@@ -3974,6 +3974,8 @@
   "idea": {
    "tex": "母線に平行な平面で円錐を切ると放物線．P の座標を平面と円錐の式で1変数にし，PF$^2$ と PQ$^2$ をともに計算して一致を見る．"
   },
+  "technique_main": "2次曲線（焦点・媒介変数）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "円錐面",
@@ -11250,6 +11252,10 @@
     "note": "線分 OA，OB と放物線 $(3x-2y)^2-14(x+4y)+49=0$ の弧 AB で囲まれた部分．境界を含む"
    }
   ],
+  "technique_main": "座標を設定する",
+  "technique_support": [
+   "通過領域"
+  ],
   "methods": [],
   "tags": [
    "斜交座標",
@@ -12535,6 +12541,10 @@
   "idea": {
    "tex": "$q(x,y)=xy$ と対応する「対称な積」$b(\\vec u,\\vec v)=\\frac{u_1v_2+u_2v_1}2$ を使うと $q(c\\vec u-\\vec v)=c^2q(\\vec u)-2cb(\\vec u,\\vec v)+q(\\vec v)$．$c\\,b(\\overrightarrow{\\mathrm{OP}_n},\\overrightarrow{\\mathrm{OP}_{n+1}})=\\frac{c^2}2$ が保存量になる．存在条件は $\\frac uv+\\frac vu=c$ の実数解の条件．"
   },
+  "technique_main": "平方完成",
+  "technique_support": [
+   "偶奇・不変量"
+  ],
   "methods": [],
   "tags": [
    "ベクトル漸化式",

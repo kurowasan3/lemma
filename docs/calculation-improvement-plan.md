@@ -4,9 +4,9 @@
 
 - **目的**：計算トレーニング（タブ `#drill`）の**現行の仕様**を、実装に合わせて一か所にまとめる。あわせて、改善の余地と将来構想を、現行仕様と分けて書く。
 - **基準**：
-  - アプリの版は v0.70.1（`js/app.js` の `VERSION`、`sw.js` の `lemma-v0.70.1`、`css/style.css` の `--lemma-version`）。
-  - 計算機能の版も v0.70.1（`js/drill.js`・`js/drillfeel.js`・`js/store.js` の `FILE_VERSION`）。計算機能に独自の版番号は無く、アプリと同じ版で管理している。（v0.70.1 は解法カードの修正だけで、計算機能は v0.70.0 と同じ）
-  - 調べたコミットは main の `b763a1e`（2026-12-08、PR #52 のマージ）。
+  - アプリの版は v0.70.2（`js/app.js` の `VERSION`、`sw.js` の `lemma-v0.70.2`、`css/style.css` の `--lemma-version`）。
+  - 計算機能の版も v0.70.2（`js/drill.js`・`js/drillfeel.js`・`js/store.js` の `FILE_VERSION`）。計算機能に独自の版番号は無く、アプリと同じ版で管理している。v0.70.1・v0.70.2 は解法カードと問題の結びつきの修正だけで、計算機能（テンプレート・計算帯・採点・記録）は v0.70.0 と同じ。
+  - 調べたコミットは main の `b763a1e`（2026-12-08、PR #52 のマージ）。計算機能の本文（第2・3・5〜11章）はこのコミットのまま正しい。解法カードの数え方（第1章・4.1 節）は、PR #54 のマージ `b348961` の後の作業ブランチ `fix/technique-audit-remaining`（v0.70.2）で数え直した。
 - **最終更新日**：2026-12-08。
 - **書き方の約束**：
   - 本文（第1〜11章）は、上のコミットで**実際に動いている仕様**だけを書く。根拠のファイルと関数を併記する。
@@ -42,7 +42,7 @@
 | 計算帯ごと | 基礎 33・標準 24・入試基礎 24・入試標準 24 | `bandOf` |
 | 分野 | 8 分野 ＋ ミックス | `TOPICS` |
 | 解法カード（全体） | **85 枚**（すべて `reviewed: false`） | `content/techniques.json`（schema `lemma.techniques/2`） |
-| 拡張項目をもつカード | 18 枚 | `units`・`formula`・`conditions`・`example`・`misuse`・`stage` のどれかをもつ |
+| 拡張項目をもつカード | 19 枚 | `units`・`formula`・`conditions`・`example`・`misuse`・`stage` のどれかをもつ（v0.70.2 で rotation-volume を足した） |
 | テンプレートに結びつくカード | 31 枚 | テンプレートの `tech`（req・short・alt・ext）に現れる ID |
 | req か short にカードをもつテンプレート | 91 種類（14 種類はカード無し） | `tech.req`・`tech.short` |
 | 問題ごとにカードを指定するテンプレート | 1 種類（`int.classic`） | 問題の `cards` |
@@ -80,6 +80,7 @@
 | `tests/e2e.mjs` | 計算トップ、出題、ヒント、記録、計算帯、集中練習、結果画面、手応え、次の一手、古い記録・設定での表示 |
 | `tests/ui_screens.mjs` | 画面の検査（計算トップを含む） |
 | `tests/technique_fields_test.py` | 解法カードの拡張項目の形 |
+| `tests/technique_math_test.py` | 解法カードの公式・条件の具体例と境界（rotation-volume・euclid・de-moivre・recurrence）。v0.70.2 から |
 
 答えの SymPy・数値照合は、リポジトリの外のスクリプトで行った（第11章）。
 
@@ -250,7 +251,7 @@
   - 公式には、使える条件（`conditions`）を付ける。条件の無い公式は、`tools/audit_techniques.py` が警告を出す。今のカードがすべて条件を持つことは、テストで確かめる。
   - 誤用は、誤った式と理由の組（`{wrong, why}`）で書く。誤った式だけを並べない。
   - `units` は 9 つの単元の中から、`stage` は 0〜3 から選ぶ。
-- 拡張項目を書いたカードは 18 枚：vieta・identity・square・partial-frac・rationalize・log-base・exp-log-eq・factor-grouping・binomial・telescope・subst-int・parts・e-limit・log-diff・trig-subst・chain-rule・trig-synth・addition。
+- 拡張項目を書いたカードは 19 枚：vieta・identity・square・partial-frac・rationalize・log-base・exp-log-eq・factor-grouping・binomial・telescope・subst-int・parts・e-limit・log-diff・trig-subst・chain-rule・trig-synth・addition・rotation-volume。
 - 計算のために v0.63.0 で足したカードは 8 枚：partial-frac・log-diff・rationalize・trig-subst・log-base・exp-log-eq・factor-grouping・chain-rule。これらのタグは weak（補助だけ）から始めている。
 - `reviewed` は 85 枚すべて `false` である。人の確認はまだ済んでいない（第12章 B-5）。
 
@@ -664,6 +665,8 @@
 | v0.68.0 | 帯の決め方を負荷（合計）にした。全テンプレートの 5 軸と `sec` を付け直した。応用を 18 種類足した（72 種類）。計算トップの見出し、次の一手、帯のチップと目安の秒数、ヒントの段数の表示、結果の 1 問ずつの行を足した | 帯の間で秒数が重なり、難しさの差が小さかったため。操作の迷いを減らすため | `js/drill.js`・CSS | 帯は保存しないので、記録は変わらない |
 | v0.69.0 | **混合と実戦のモードを外した**。計算トップは「1 難しさ → 2 分野」だけにした | 3 つのモードの区分が直感的でなく、切り替えで状態のリセットやスクロールの飛びが起き、操作が迷いやすかった。混合では分野を選べず、4 択が出題の流れを分断していた。そこで、「難しさ → 分野」と集中練習を中心にした、単純な出題の構成にした | `js/drill.js`・`js/drillfeel.js`・CSS・テスト | 以前の `mode`・`…:D`・`md:'C'/'D'`・`pk`・`pc` は消さずに残す（第5章）。手応えは `pk`・`pc` を見なくなった |
 | v0.70.0 | 数IIの微積分（`calc2`）を分けた。4 種類を ID を変えずに移し、9 種類を足した。入試標準（発展）の帯を足した（L≥11 で、T・I・P・K のどれかが 3）。発展を 24 種類、数IIIの応用を 2 種類足した（105 種類）。展開の判定で、先頭が負の係数を通すようにした。難しさの 5 つのボタンを 1 行に収めた | 数IIと数IIIを分けて練習できるようにするため。上の段の難しさが無かったため | `js/drill.js`・CSS・テスト | 既存の ID と、`diff`・`int` の自己ベストの鍵は変えていない。古い版の端末は新しい ID を「知らないID」として警告する |
+| v0.70.1 | 解法カードの条件の書き落とし（euclid・de-moivre・rotation-volume）と Minor 25 件を直した。30 問の主な解法を問題ごとに指定した | 解法カード監査（`docs/techniques-audit.md`）の指摘 | `content/techniques.json`・`content/problems` | 計算機能は変えていない |
+| v0.70.2 | rotation-volume を書き直し、拡張項目を足した（19 枚）。mod・conic・squeeze・max-min-param の説明を直した。squeeze の「評価」タグを外し、addition・trig-synth の分類を alg にした。47 問の結びつきを問題ごとに指定した | 監査の残りの指摘 | `content/techniques.json`・`content/problems`・テスト | 計算機能は変えていない。カードの分類の表示が変わる |
 | （文書）2026-12-08 | 本書を、現行実装を正として全体を書き直した | 冒頭と各章に過去の仕様が残り、現行仕様と混ざっていたため | 本書・`docs/data-integrity.md`（`drill` の行） | — |
 
 各版の細かい経緯（例：ステップ 1〜10 の作業記録）は、該当する PR と、git の履歴にある本書の旧版で読める。

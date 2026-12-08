@@ -2044,6 +2044,10 @@
    "format": "lemma-input/1",
    "spec": "(1) (2/3)(a^2-b)^(3/2)\n(2) $y$：x^2-1\n(3) 7sqrt(7)/12"
   },
+  "technique_main": "接線（接点を文字で置く）",
+  "technique_support": [
+   "面積（上下関係と交点）"
+  ],
   "methods": [],
   "tags": [
    "放物線",
@@ -3118,6 +3122,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) 記述\n(3) 1/9"
   },
+  "technique_main": "面積比・メネラウス・チェバ",
+  "technique_support": [
+   "面積（上下関係と交点）"
+  ],
   "methods": [],
   "tags": [
    "放物線",
@@ -4866,6 +4874,10 @@
    "format": "lemma-input/1",
    "spec": "(1) $y$：x^2-9\n(2) $y$：x^2+9\n(3) 証明"
   },
+  "technique_main": "軌跡（つなぎの文字を消去）",
+  "technique_support": [
+   "面積（上下関係と交点）"
+  ],
   "methods": [],
   "tags": [
    "放物線",
@@ -5915,6 +5927,10 @@
    "format": "lemma-input/1",
    "spec": "(1) (4/3)m^3\n(2) 記述"
   },
+  "technique_main": "面積（上下関係と交点）",
+  "technique_support": [
+   "最大・最小の求め方"
+  ],
   "methods": [],
   "tags": [
    "放物線",
