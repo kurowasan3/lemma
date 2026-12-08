@@ -14,6 +14,14 @@
        自動の問題：2列とも空欄
   4. content の明示の指定のうち、管理表に行が無いものがあれば止める（黙って落とさない）。
 ほかのセル・シートは変えない（書いたあとで全セルを読み直して確かめる）。
+
+すでに「主な解法」「補助の解法」の2列がある管理表（v0.29.0〜）は、更新として扱う（v0.70.2〜）：
+  1. 2列の今の値を、取り込み（tools/xlsx_to_content.py の parse_techniques）と同じ読み方で読む。
+  2. 次のどれかがあれば止める（何も書かない）：
+       問題IDの重複・content の明示の指定のうち管理表に行が無い問題・2列の書き方の誤り（片方だけ空欄など）・
+       解法カードに無い名前・管理表にだけ指定がある問題（content は自動。--allow に書いた問題だけは content を正として消す）
+  3. content と違うセルだけを書き換え、「問題ID：前 → 後」を一覧に出す。名前の代わりに ID が書いてあるセルも、content の書き方にそろえる。
+  4. 書いたファイルを読み直し、2列が content の指定とすべて一致すること、ほかのセルが元と同じことを確かめる。
 """
 import copy
 import json
@@ -26,6 +34,7 @@ import openpyxl
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_app_data import NO_MAIN, NO_SUPPORT  # noqa: E402
+from xlsx_to_content import parse_techniques  # noqa: E402
 
 SHEET = '問題一覧'
 
@@ -63,7 +72,7 @@ def convert(src, dst, allow=(), content=ROOT / 'content'):
     while head and not head[-1]:
         head.pop()
     if '主な解法' in head or '補助の解法' in head:
-        raise SystemExit('すでに「主な解法」「補助の解法」の列があります')
+        return update(src, dst, wb, ws, head, specs, allow, content)
     legacy = head.index('解法') + 1 if '解法' in head else None
     idcol = head.index('ID') + 1
     rows, problems = {}, []
@@ -97,7 +106,97 @@ def convert(src, dst, allow=(), content=ROOT / 'content'):
         ws.cell(rows[pid], c_main, m)
         ws.cell(rows[pid], c_sup, s)
     wb.save(dst)
-    return {'rows': len(rows), 'written': len(specs), 'legacy_removed': bool(legacy), 'columns': (c_main, c_sup)}
+    verify(src, dst, specs, (c_main, c_sup), deleted=legacy)
+    return {'mode': 'convert', 'rows': len(rows), 'written': len(specs), 'legacy_removed': bool(legacy), 'columns': (c_main, c_sup)}
+
+
+def card_names(content=ROOT / 'content'):
+    d = json.loads((Path(content) / 'techniques.json').read_text(encoding='utf-8'))
+    return {x for t in d['techniques'] for x in [t['id'], t['name'], *t.get('former', [])]}
+
+
+def show(v):
+    return '空欄（自動）' if v is None else f'主={NO_MAIN if v[0] is None else v[0]}／補助={"、".join(v[1]) or NO_SUPPORT}'
+
+
+def read_specs(ws, idcol, c_main, c_sup):
+    """2列を取り込みと同じ読み方で読む。戻り値：({ID: 行}, {ID: (主, [補助]) か None}, 誤り)"""
+    rows, got, errs = {}, {}, []
+    for r in range(2, ws.max_row + 1):
+        pid = ws.cell(r, idcol).value
+        if not pid:
+            continue
+        pid = str(pid).strip()
+        if pid in rows:
+            errs.append(f'問題ID {pid} が {rows[pid]}行目と {r}行目にある')
+            continue
+        rows[pid] = r
+        rec = {'_cols': {'technique_main', 'technique_support'},
+               'technique_main': ws.cell(r, c_main).value, 'technique_support': ws.cell(r, c_sup).value}
+        spec, e = parse_techniques(rec)
+        errs += [f'{pid}（{r}行目）：{x}' for x in e]
+        got[pid] = (spec['technique_main'], spec['technique_support']) if spec else None
+    return rows, got, errs
+
+
+def update(src, dst, wb, ws, head, specs, allow, content):
+    if '主な解法' not in head or '補助の解法' not in head:
+        raise SystemExit('「主な解法」「補助の解法」の列は2つそろえて置く（片方だけの管理表は直してから使う）')
+    if '解法' in head:
+        raise SystemExit('旧「解法」列と新しい2列が両方ある（どちらが正しいか決めてから使う）')
+    idcol, c_main, c_sup = head.index('ID') + 1, head.index('主な解法') + 1, head.index('補助の解法') + 1
+    rows, got, problems = read_specs(ws, idcol, c_main, c_sup)
+    names = card_names(content)
+    for pid, v in got.items():
+        if v:
+            for x in ([v[0]] if v[0] is not None else []) + list(v[1]):
+                if x not in names:
+                    problems.append(f'{pid}（{rows[pid]}行目）：解法カードに無い名前「{x}」')
+    missing = sorted(set(specs) - set(rows))
+    if missing:
+        problems.append(f'content の明示の指定のうち、管理表に行が無い問題：{missing}')
+    only_sheet = sorted(pid for pid, v in got.items() if v and pid not in specs and pid not in allow)
+    if only_sheet:
+        problems.append(f'管理表にだけ指定がある問題（content は自動。content を正とするなら --allow に書く）：{only_sheet}')
+    if problems:
+        raise SystemExit('更新を中止しました（何も書いていません）：\n  ' + '\n  '.join(problems))
+    changes = []
+    for pid, r in rows.items():
+        want = specs.get(pid)
+        have = got[pid]
+        if want != have:
+            changes.append((pid, have, want))
+            m, sp = cells(*want) if want else (None, None)
+            ws.cell(r, c_main).value = m   # ws.cell(r, c, None) は値を消さないので .value に入れる
+            ws.cell(r, c_sup).value = sp
+    wb.save(dst)
+    verify(src, dst, specs, (c_main, c_sup))
+    return {'mode': 'update', 'rows': len(rows), 'written': len(specs), 'changes': changes, 'columns': (c_main, c_sup)}
+
+
+def verify(src, dst, specs, cols, deleted=None):
+    """書いたファイルを読み直す：2列が content の指定と一致し、ほかのセルが元と同じ（旧列を消したときは列をずらして比べる）"""
+    a, b = openpyxl.load_workbook(src)[SHEET], openpyxl.load_workbook(dst)[SHEET]
+    head = [str(c.value or '').strip() for c in b[1]]
+    rows, got, errs = read_specs(b, head.index('ID') + 1, *cols)
+    bad = errs + [f'{pid}：{show(got.get(pid))} ／ content {show(specs.get(pid))}'
+                  for pid in rows if got.get(pid) != specs.get(pid)]
+    for r in range(1, max(a.max_row, b.max_row) + 1):
+        for c in range(1, a.max_column + 1):
+            if c == deleted:
+                continue
+            cb = c - 1 if deleted and c > deleted else c
+            if cb in cols:
+                continue
+            if a.cell(r, c).value != b.cell(r, cb).value:
+                bad.append(f'{r}行{c}列が元と違う')
+                break
+    for name in openpyxl.load_workbook(src).sheetnames:
+        if name != SHEET and name not in openpyxl.load_workbook(dst).sheetnames:
+            bad.append(f'シート「{name}」が無くなった')
+    if bad:
+        Path(dst).unlink()
+        raise SystemExit('書いたファイルの確かめで合わないところがありました（出力を消しました）：\n  ' + '\n  '.join(bad[:30]))
 
 
 def main():
@@ -109,6 +208,12 @@ def main():
     if len(args) != 2:
         raise SystemExit(__doc__)
     r = convert(args[0], args[1], allow)
+    if r['mode'] == 'update':
+        print(f'書き換えるセルのある問題：{len(r["changes"])}問')
+        for pid, have, want in r['changes']:
+            print(f'  {pid}：{show(have)} → {show(want)}')
+        print(f'{args[1]} を書きました（更新）：問題 {r["rows"]}行・明示の指定 {r["written"]}問。2列が content と一致し、ほかのセルが元と同じことを確かめました')
+        return
     print(f'{args[1]} を書きました：問題 {r["rows"]}行・明示の指定 {r["written"]}問・旧「解法」列 {"削除" if r["legacy_removed"] else "なし"}')
 
 
