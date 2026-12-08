@@ -127,7 +127,7 @@ try {
     {
       const dl = await page.evaluate(() => (JSON.parse(localStorage.getItem('lemma.v2')).drill || {}).log || []);
       const e = dl.at(-1);
-      ok(dl.length >= 1 && /^[a-z]+\.[a-z0-9-]+$/.test(e.d) && Number.isInteger(e.s) && [0, 1].includes(e.ok) && e.ms >= 0, `計算の1問の記録が残る（${JSON.stringify(e)}）`);
+      ok(dl.length >= 1 && /^[a-z][a-z0-9]*\.[a-z0-9-]+$/.test(e.d) && Number.isInteger(e.s) && [0, 1].includes(e.ok) && e.ms >= 0, `計算の1問の記録が残る（${JSON.stringify(e)}）`);
     }
     // 4段のヒント（v0.62.0）：3段まで開き、4回目で答えを見る → h=4・不正解で記録
     await page.click('#dnext'); await page.waitForTimeout(300);
@@ -156,7 +156,26 @@ try {
     await page.locator('.drill-card[data-t="mix"]').click(); await page.waitForTimeout(400);
     ok((await page.locator('.drill .kicker').innerText()).includes('入試基礎'), '計算帯の名前が出題画面に出る');
     await page.click('#dquit'); await page.waitForTimeout(300);
+    // 入試標準（発展。v0.70.0）：5つ目の難しさ。どの分野も押せ、出題画面の帯のチップと目安の秒数（200秒以上）が出る
+    await page.locator('.dband button', { hasText: '入試標準' }).click(); await page.waitForTimeout(300);
+    {
+      const segs = await page.locator('.dband button').allInnerTexts();
+      ok(segs.join() === 'すべて,基礎,標準,入試基礎,入試標準', `難しさは5つ（${segs}）`);
+      ok(await page.locator('.drill-card[disabled]').count() === 0 && (await page.locator('.dband-note').innerText()).includes('200秒以上'), '入試標準：どの分野も押せ、説明に目安の秒数');
+      const box = await page.locator('.dband').boundingBox();
+      ok(box && box.width <= 390, `難しさの切り替えが画面の幅に収まる（${box && box.width}）`);
+    }
+    await page.locator('.drill-card[data-t="calc2"]').click(); await page.waitForTimeout(400);
+    {
+      const meta = await page.locator('.dmeta').innerText(), sec = +(meta.match(/目安 (\d+)秒/) || [])[1];
+      ok((await page.locator('.drill .kicker').innerText()).includes('微積分（数II）') && meta.includes('入試標準') && sec >= 200, `数IIの微積分・入試標準の出題（${meta}）`);
+      for (let k = 0; k < 3; k++) { await page.click('#dhint'); await page.waitForTimeout(120); }
+      ok(await page.locator('.dhint .katex-error').count() === 0 && await page.locator('.dq .katex-error').count() === 0, '発展の問題とヒントの数式が描ける');
+    }
+    await page.click('#dquit'); await page.waitForTimeout(300);
     await page.locator('.dband button', { hasText: 'すべて' }).click(); await page.waitForTimeout(200);
+    // 分野：数IIの微積分・数IIIの微分・数IIIの積分の3つに分かれている
+    ok((await page.locator('.drill-card').allInnerTexts()).slice(0, 3).map(t => t.split('\n').find(l => /微|積/.test(l))).join('|') === '微積分（数II）|微分（数III）|積分（数III）', `分野の並び（${(await page.locator('.drill-card').allInnerTexts()).slice(0, 3).map(t => t.replace(/\s+/g, ' '))}）`);
     // 解法カードからの集中練習：答えると md:'B' で記録し、やめるとカードに戻る
     await page.goto(U + '#tech=partial-frac'); await page.waitForTimeout(1500);
     ok(await page.locator('.tech-drill a').count() === 1, '解法カードに「計算で集中練習」が出る');
@@ -178,7 +197,7 @@ try {
       await Q.goto(U + '#drill'); await Q.waitForTimeout(1500);
       ok(await Q.locator('.dmode').count() === 0 && await Q.locator('.dstep').count() === 2, '計算トップにモードの切り替えが無く、見出しは「1 難しさ → 2 分野」');
       ok((await Q.locator('.drill-card[data-t="poly"] small').innerText()).includes('4/5'), `以前の実戦の自己ベストではなく、通常の自己ベストを出す（${await Q.locator('.drill-card[data-t="poly"] small').innerText()}）`);
-      ok(await Q.locator('.drill-card:not([disabled])').count() === 8, 'どの分野も押せる（混合で分野を止めない）');
+      ok(await Q.locator('.drill-card:not([disabled])').count() === 9, 'どの分野も押せる（混合で分野を止めない）');
       ok(await Q.locator('.dfeel-row').count() >= 1, '古い混合・実戦の記録も手応えに数える');
       await Q.locator('.drill-card[data-t="poly"]').click(); await Q.waitForTimeout(500);
       ok(await Q.locator('#dhint').count() === 1 && await Q.locator('#dtm').count() === 0 && await Q.locator('.dch-opt').count() === 0 && await Q.locator('#dans').isVisible(), '古い mode:D があっても、ヒントあり・時間の制限なし・解法の選択なしで出題する');

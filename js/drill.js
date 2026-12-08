@@ -5,7 +5,7 @@ import { addDrillLog } from './store.js';
 import { LEVELS } from './catalog.js';
 import { cardFeel, feelText, FEEL_LABELS, FEEL } from './drillfeel.js';
 
-export const FILE_VERSION = '0.69.0';
+export const FILE_VERSION = '0.70.0';
 
 // ---------------------------------------------------------------- 乱数・分数
 // テンプレートの中の乱数は rand を通す。makeFromTemplate が種から作った乱数に差し替えるので、
@@ -100,6 +100,79 @@ const T = (id, axes, sec, tech, gen) => ({
 });
 const D = '\\dfrac{d}{dx}';
 const GEN = {
+  calc2: [
+    // ---- 数IIの微積分（v0.70.0）。移した4つ（int.quadratic-definite・int.one-sixth・diff.cubic-extremum・int.area-parabola-line）は ID を変えずに上に置く
+    T('int.quadratic-definite', '20020', 75, { req: [], short: [], alt: [], ext: [] },
+      () => { const a = nz(-3, 3), b = ri(-4, 4), c = ri(-5, 5); let p = ri(-2, 1), q = ri(p + 1, 3);
+      // ∫_p^q (ax^2+bx+c) dx を分数で
+      const N = 2 * a * (q ** 3 - p ** 3) + 3 * b * (q ** 2 - p ** 2) + 6 * c * (q - p), f = frac(N, 6);
+      return { look: `多項式の定積分`, how: `原始関数を求め、（上端の値）−（下端の値）`, step: `$\\left[${fpoly([[frac(a, 3), 'x^3'], [frac(b, 2), 'x^2'], [frac(c, 1), 'x']])}\\right]_{${p}}^{${q}}$ を計算する（分数は通分してから足す）`,
+        q: `\\displaystyle\\int_{${p}}^{${q}}(${poly([a, b, c])})\\,dx`, ask: '値を求めよ', ans: fplain(f), a: ftex(f) }; }),
+    T('int.one-sixth', '10112', 50, { req: [], short: ['area'], alt: [], ext: [] },
+      () => { const al = ri(-4, 2), be = ri(al + 1, 5), f = frac(-((be - al) ** 3), 6);
+      return { look: `$(x-\\alpha)(x-\\beta)$ を $\\alpha$ から $\\beta$ まで積分`, how: `$\\int_\\alpha^\\beta(x-\\alpha)(x-\\beta)\\,dx=-\\dfrac{(\\beta-\\alpha)^3}{6}$`, step: `$\\alpha=${al},\\ \\beta=${be}$ なので $\\beta-\\alpha=${be - al}$`,
+        q: `\\displaystyle\\int_{${al}}^{${be}}(${lin(1, -al)})(${lin(1, -be)})\\,dx`, ask: '値を求めよ', ans: fplain(f), a: ftex(f) }; }),
+    T('diff.cubic-extremum', '21121', 120, { req: ['monotonic'], short: [], alt: [], ext: [] },
+      () => { const p = ri(-3, 2), q = p + 2 * ri(1, 2), b2 = -3 * (p + q) / 2, b1 = 3 * p * q, c = ri(-5, 5);
+      const v = p ** 3 + b2 * p * p + b1 * p + c;   // 極大は小さい方の解 x=p
+      return { look: `3次関数の極値`, how: `$f'(x)=0$ の解を求め、増減表で極大と極小を決める`,
+        step: `$f'(x)=${poly([3, 2 * b2, b1])}=3(${lin(1, -p)})(${lin(1, -q)})$。$x=${p}$ の前後で $f'(x)$ は正から負に変わる`,
+        q: `f(x)=${poly([1, b2, b1, c])}`, ask: '極大値を求めよ', ans: `${v}`, a: `${v}` }; }),
+    T('int.area-parabola-line', '21212', 150, { req: ['area'], short: [], alt: [], ext: [] },
+      () => { const al = ri(-3, 1), be = al + ri(1, 4), m = nz(-3, 3), k = ri(-4, 4), b = m - (al + be), c = k + al * be, d = be - al, S = frac(d ** 3, 6);
+      return { look: `放物線と直線で囲まれた部分の面積`, how: `交点を求め、$\\int_\\alpha^\\beta(x-\\alpha)(x-\\beta)\\,dx=-\\dfrac{(\\beta-\\alpha)^3}{6}$ を使う`,
+        step: `交点の $x$ 座標は、$${poly([1, b - m, c - k])}=0$ を解いて $x=${al},\\ ${be}$。区間では直線が上にある`,
+        q: `y=${poly([1, b, c])},\\quad y=${poly([m, k])}`, ask: 'で囲まれた部分の面積を求めよ', ans: fplain(S), a: ftex(S) }; }),
+    T('calc2.deriv-value', '00000', 20, { req: [], short: [], alt: [], ext: [] },
+      () => { const a = nz(-3, 3), b = ri(-5, 5), c = ri(-6, 6), d = ri(-5, 5), k = nz(-3, 3), v = 3 * a * k * k + 2 * b * k + c;
+      return { look: `整式の関数の微分係数`, how: `$(x^n)'=nx^{n-1}$ で $f'(x)$ を求め、$x=${k}$ を代入する`, step: `$f'(x)=${poly([3 * a, 2 * b, c])}$`,
+        q: `f(x)=${poly([a, b, c, d])}`, ask: `$f'(${k})$ を求めよ`, ans: `${v}`, a: `${v}` }; }),
+    T('calc2.definite-poly', '10010', 35, { req: [], short: [], alt: [], ext: [] },
+      () => { const a = nz(-3, 3), b = ri(-4, 4), c = ri(-5, 5), k = ri(1, 3), S = frac(2 * a * k ** 3 + 3 * b * k * k + 6 * c * k, 6);
+      return { look: `整式の定積分`, how: `項ごとに原始関数を求め、上端の値から下端の値を引く`, step: `原始関数は $${fpoly([[frac(a, 3), 'x^{3}'], [frac(b, 2), 'x^{2}'], [frac(c, 1), 'x']])}$。下端 $0$ では $0$`,
+        q: `\\displaystyle\\int_0^{${k}}(${poly([a, b, c])})\\,dx`, ask: '値を求めよ', ans: fplain(S), a: ftex(S) }; }),
+    T('calc2.antideriv', '10011', 40, { req: [], short: [], alt: [], ext: [] },
+      () => { const a = nz(-2, 2), b = ri(-3, 3), c = ri(-5, 5), k = nz(-2, 2), m = ri(-6, 6), d = m - (a * k ** 3 + b * k * k + c * k);
+      return { look: `導関数と1点での値から、もとの関数を求める`, how: `不定積分して、積分定数 $C$ を条件で決める`, step: `$f(x)=${poly([a, b, c, 0])}+C$。$f(${k})=${m}$ を代入して $C$ を求める`,
+        q: `f'(x)=${poly([3 * a, 2 * b, c])},\\quad f(${k})=${m}`, ask: '$f(x)$ を求めよ', ans: pplain([a, b, c, d]), a: poly([a, b, c, d]), form: 'expand' }; }),
+    T('calc2.tangent-intercept', '11110', 60, { req: ['tangent'], short: [], alt: [], ext: [] },
+      () => { const a = nz(-2, 2), b = ri(-3, 3), c = ri(-4, 4), d = ri(-5, 5), t = nz(-2, 2);
+      const ft = a * t ** 3 + b * t * t + c * t + d, m = 3 * a * t * t + 2 * b * t + c, v = ft - m * t;
+      return { look: `曲線上の点における接線`, how: `接線は $y=f'(t)(x-t)+f(t)$。$x=0$ とおけば $y$ 切片`, step: `$f'(x)=${poly([3 * a, 2 * b, c])}$ で $f'(${t})=${m}$、$f(${t})=${ft}$。接線は $y=${m}(${lin(1, -t)})${ft < 0 ? '' : '+'}${ft}$`,
+        q: `f(x)=${poly([a, b, c, d])}`, ask: `曲線 $y=f(x)$ 上の点 $(${t},\\ f(${t}))$ における接線の $y$ 切片を求めよ`, ans: `${v}`, a: `${v}` }; }),
+    T('calc2.integral-equation', '11111', 75, { req: ['integral-func'], short: [], alt: [], ext: [] },
+      () => { const a = pick([3, -3, 6, -6]), c = ri(-3, 3), K = 2 * a / 3 + 2 * c;
+      return { look: `$\\int_0^1 f(t)\\,dt$ は定数`, how: `$\\int_0^1 f(t)\\,dt=K$ とおき、$f(x)$ を $K$ で表してから、$0$ から $1$ まで積分して $K$ の方程式を作る`,
+        step: `$f(x)=${poly([a, 0, c])}+Kx$ を積分すると $K=${ftex(frac(a, 3))}${c ? (c > 0 ? '+' : '') + c : ''}+\\dfrac{K}{2}$`,
+        q: `f(x)=${poly([a, 0, c])}+x\\displaystyle\\int_0^1 f(t)\\,dt`, ask: '関数 $f(x)$ を求めよ', ans: pplain([a, K, c]), a: poly([a, K, c]), form: 'expand' }; }),
+    T('calc2.cubic-max-interval', '21221', 150, { req: ['monotonic'], short: [], alt: [], ext: [] },
+      () => { let p, q, b2, b1, c, lo, hi, f, fp, fh;
+      do { p = ri(-2, 0); q = p + 2 * ri(1, 2); b2 = -3 * (p + q) / 2; b1 = 3 * p * q; c = ri(-5, 5); lo = p - ri(1, 2); hi = q + ri(1, 2);
+        f = (x) => x ** 3 + b2 * x * x + b1 * x + c; fp = f(p); fh = f(hi); } while (fp === fh);
+      const v = Math.max(fp, fh);
+      return { look: `区間での3次関数の最大値`, how: `増減表を作り、極大値と区間の端の値を比べる`,
+        step: `$f'(x)=3(${lin(1, -p)})(${lin(1, -q)})$。極大値 $f(${p})=${fp}$ と、右端の値 $f(${hi})=${fh}$ を比べる（左端は極大値より小さい）`,
+        q: `f(x)=${poly([1, b2, b1, c])}\\quad(${lo}\\le x\\le ${hi})`, ask: '最大値を求めよ', ans: `${v}`, a: `${v}` }; }),
+    T('calc2.cubic-tangent-area', '22232', 240, { req: ['tangent', 'area'], short: [], alt: [], ext: [] },
+      () => { let p, t, u; do { p = ri(-3, 3); t = ri(-2, 2); u = -2 * t - p; } while (u === t || Math.abs(u - t) > 6);
+      const q = ri(-3, 3), r = ri(-3, 3), f = (x) => x ** 3 + p * x * x + q * x + r, m = 3 * t * t + 2 * p * t + q, S = frac((u - t) ** 4, 12);
+      return { look: `3次関数のグラフと、その接線で囲まれた部分`, how: `$f(x)-(\\text{接線})=(x-t)^2(x-u)$ と因数分解できる。面積は $\\int|x-t|^2|x-u|\\,dx=\\dfrac{|u-t|^4}{12}$`,
+        step: `接線は $y=${lin(m, f(t) - m * t)}$。$f(x)-(\\text{接線})=(${lin(1, -t)})^2(x-u)$ の $x^2$ の係数を比べて $2\\cdot(${t})+u=${-p}$、$u=${u}$`,
+        q: `C:\\ y=${poly([1, p, q, r])}`, ask: `曲線 $C$ 上の点 $(${t},\\ ${f(t)})$ における接線と、$C$ で囲まれた部分の面積を求めよ`, ans: fplain(S), a: ftex(S) }; }),
+    T('calc2.abs-integral', '22331', 240, { req: ['abs-value', 'case-split'], short: [], alt: [], ext: [] },
+      () => { let r, b; do { r = ri(1, 4); b = ri(1, 5); } while (b === r);
+      const F6 = (x) => 2 * x ** 3 - 3 * r * x * x, S = b <= r ? frac(-F6(b), 6) : frac(F6(b) - 2 * F6(r), 6), rx = `${co(r)}x`;
+      return { look: `絶対値の中の符号が区間の途中で変わるか`, how: `$x^2-${rx}=x(x-${r})$ の符号で区間を分け、絶対値をはずして積分する`,
+        step: b > r ? `$0\\le x\\le ${r}$ では $x^2-${rx}\\le 0$、$${r}\\le x\\le ${b}$ では $x^2-${rx}\\ge 0$。$\\int_0^{${r}}(${rx}-x^2)\\,dx+\\int_{${r}}^{${b}}(x^2-${rx})\\,dx$`
+          : `$0\\le x\\le ${b}$ では $x^2-${rx}\\le 0$（$x=${r}$ までは負）なので、$|x^2-${rx}|=${rx}-x^2$`,
+        q: `\\displaystyle\\int_0^{${b}}\\left|x^2-${rx}\\right|dx`, ask: '値を求めよ', ans: fplain(S), a: ftex(S) }; }),
+    T('calc2.extremum-diff-param', '22322', 240, { req: ['vieta', 'monotonic'], short: [], alt: [], ext: [] },
+      () => { let a, d, k; do { a = ri(2, 4); d = pick([2, 4]); k = a * a - d * d / 4; } while (k === 0);
+      const b = 3 * k, D = d ** 3 / 2;
+      return { look: `極大値と極小値の差`, how: `$f'(x)=0$ の2解を $\\alpha<\\beta$ とすると、差は $\\int_\\alpha^\\beta|f'(x)|\\,dx=\\dfrac{(\\beta-\\alpha)^3}{2}$。$\\beta-\\alpha$ を解と係数の関係で $a$ で表す`,
+        step: `$\\dfrac{(\\beta-\\alpha)^3}{2}=${D}$ から $\\beta-\\alpha=${d}$。$(\\beta-\\alpha)^2=(\\alpha+\\beta)^2-4\\alpha\\beta=4a^2${-4 * k < 0 ? '' : '+'}${-4 * k}$`,
+        q: `f(x)=x^3-3ax^2${b < 0 ? '' : '+'}${b}x`, ask: `$f(x)$ の極大値と極小値の差が $${D}$ となるような、正の定数 $a$ の値を求めよ`, ans: `${a}`, a: `${a}` }; }),
+  ],
   diff: [
     T('diff.xn-exp', '11010', 45, { req: ['chain-rule'], short: [], alt: [], ext: [] },
       () => { const n = ri(1, 3), a = nz(-3, 3);
@@ -161,12 +234,6 @@ const GEN = {
       return { look: `$x$ の累乗と、減っていく指数関数の積の最大値`, how: `微分して増減表を書く（$f'(x)=0$ の点の前後で $f'(x)$ の符号を調べる）`,
         step: `$f'(x)=${n === 1 ? '' : xp(n - 1)}${ex}\\left(${inner}\\right)$。$x=${xm}$ の前後で $f'(x)$ は正から負に変わる`,
         q: `f(x)=${xp(n)}${ex}\\quad(x\\ge 0)`, ask: '最大値を求めよ', ans: `${xm ** n}*e^(-${n})`, a: `\\dfrac{${xm ** n}}{${n === 1 ? 'e' : `e^{${n}}`}}` }; }),
-    T('diff.cubic-extremum', '21121', 120, { req: ['monotonic'], short: [], alt: [], ext: [] },
-      () => { const p = ri(-3, 2), q = p + 2 * ri(1, 2), b2 = -3 * (p + q) / 2, b1 = 3 * p * q, c = ri(-5, 5);
-      const v = p ** 3 + b2 * p * p + b1 * p + c;   // 極大は小さい方の解 x=p
-      return { look: `3次関数の極値`, how: `$f'(x)=0$ の解を求め、増減表で極大と極小を決める`,
-        step: `$f'(x)=${poly([3, 2 * b2, b1])}=3(${lin(1, -p)})(${lin(1, -q)})$。$x=${p}$ の前後で $f'(x)$ は正から負に変わる`,
-        q: `f(x)=${poly([1, b2, b1, c])}`, ask: '極大値を求めよ', ans: `${v}`, a: `${v}` }; }),
     T('diff.log-sqrt', '11311', 120, { req: ['chain-rule'], short: [], alt: [], ext: [] },
       () => { const a = pick([1, 2, 3, 4, 5, 9]), r = `\\sqrt{x^2+${a}}`;
       if (rand() < 0.5) return { look: `$\\log$ の中に $x+\\sqrt{x^2+a}$ がある`, how: `合成関数の微分のあと、通分して式をまとめる`,
@@ -175,18 +242,37 @@ const GEN = {
       return { look: `積 $x\\sqrt{x^2+a}$ と $\\log\\left(x+\\sqrt{x^2+a}\\right)$ の和`, how: `項ごとに微分（積の微分・合成関数の微分）して、通分してまとめる`,
         step: `第1項は $${r}+\\dfrac{x^2}{${r}}$、第2項は $\\dfrac{${a}}{${r}}$。分母を $${r}$ にそろえる`,
         q: `y=x${r}+${a}\\log\\left(x+${r}\\right)`, ask: `$y'$ を求めよ（できるだけ簡単に）`, ans: `2sqrt(x^2+${a})`, a: `2${r}` }; }),
+    T('diff.second-derivative', '11111', 60, { req: ['chain-rule'], short: [], alt: [], ext: [] },
+      () => { const a = nz(-3, 3), ea = a === 1 ? '' : a === -1 ? '-' : a;
+      return { look: `$x$ と $e^{ax}$ の積を2回微分する`, how: `積の微分を2回。毎回 $e^{${ea}x}$ でくくって整理する`, step: `$y'=e^{${ea}x}(${lin(a, 1)})$。もう一度、積の微分をする`,
+        q: `y=xe^{${ea}x}`, ask: `$y''$ を求めよ`, ans: `e^((${a})x)*((${a * a})x+(${2 * a}))`, a: `e^{${ea}x}(${lin(a * a, 2 * a)})` }; }),
+    T('diff.tangent-origin', '12211', 120, { req: ['tangent'], short: [], alt: [], ext: [] },
+      () => { const a = ri(1, 3), ex = rand() < 0.5;
+      if (ex) return { look: `原点から曲線に引いた接線`, how: `接点を $(t,\\ f(t))$ とおき、接線が原点を通る条件 $f(t)=tf'(t)$ から $t$ を決める`,
+        step: `$y=e^{${co(a)}x}$ で $f(t)=tf'(t)$ は $e^{${co(a)}t}=${co(a)}te^{${co(a)}t}$、$t=${ftex(frac(1, a))}$`,
+        q: `y=e^{${co(a)}x}`, ask: '原点を通る接線の傾きを求めよ', ans: `${a}e`, a: `${co(a)}e` };
+      return { look: `原点から曲線に引いた接線`, how: `接点を $(t,\\ f(t))$ とおき、接線が原点を通る条件 $f(t)=tf'(t)$ から $t$ を決める`,
+        step: `$y=\\log ${co(a)}x$ で $f(t)=tf'(t)$ は $\\log ${co(a)}t=1$、$t=${a === 1 ? 'e' : `\\dfrac{e}{${a}}`}$`,
+        q: `y=\\log ${co(a)}x`, ask: '原点を通る接線の傾きを求めよ', ans: `${a}/e`, a: `\\dfrac{${a}}{e}` }; }),
+    T('diff.log-power-max', '23222', 210, { req: ['chain-rule', 'monotonic'], short: [], alt: [], ext: [] },
+      () => { const n = ri(1, 3), m = ri(1, 3), F = frac(n ** n, m ** n);
+      const num = n === 1 ? '\\log x' : `(\\log x)^{${n}}`, den = m === 1 ? 'x' : `x^{${m}}`;
+      return { look: `$\\log x$ の累乗と $x$ の累乗の商`, how: `商の微分で $f'(x)$ を求め、$\\log x$ の式でくくって符号を調べる（$x>1$ では $\\log x>0$）`,
+        step: `$f'(x)=\\dfrac{${n === 1 ? '' : n === 2 ? '\\log x\\,' : `(\\log x)^{${n - 1}}`}(${n}-${co(m)}\\log x)}{x^{${m + 1}}}$。$\\log x=${ftex(frac(n, m))}$ の前後で正から負に変わる`,
+        q: `f(x)=\\dfrac{${num}}{${den}}`, ask: '$x>1$ における $f(x)$ の最大値を求めよ', ans: `${F.n}/(${F.d}*e^${n})`, a: `\\dfrac{${F.n}}{${F.d === 1 ? '' : F.d}e^{${n}}}`.replace('e^{1}', 'e') }; }),
+    T('diff.xlogx-count', '12332', 200, { req: ['sep-const', 'monotonic'], short: [], alt: [], ext: [] },
+      () => { const [kT, kv] = pick([['-\\dfrac{1}{2}', -0.5], ['-\\dfrac{1}{3}', -1 / 3], ['-\\dfrac{1}{4}', -0.25], ['-\\dfrac{1}{e}', -1 / Math.E], ['0', 0], ['1', 1], ['-1', -1], ['-\\dfrac{2}{5}', -0.4]]);
+      const c = Math.abs(kv + 1 / Math.E) < 1e-12 ? 1 : kv < -1 / Math.E ? 0 : kv < 0 ? 2 : 1;
+      return { look: `$f(x)=x\\log x$ のグラフと直線 $y=k$ の共有点`, how: `定数を分離して、$y=x\\log x\\ (x>0)$ の増減と、$x\\to+0$ での様子を調べる`,
+        step: `$f'(x)=\\log x+1$ で、最小値は $f\\!\\left(\\dfrac{1}{e}\\right)=-\\dfrac{1}{e}$。$x\\to+0$ で $f(x)\\to 0$（$0$ にはならない）、$x\\to\\infty$ で $f(x)\\to\\infty$`,
+        q: `x\\log x=${kT}`, ask: '実数解の個数を求めよ', ans: `${c}`, a: `${c}` }; }),
+    T('diff.inverse-deriv', '12323', 210, { req: ['chain-rule', 'monotonic'], short: [], alt: [], ext: [] },
+      () => { const a = ri(1, 4), b = ri(-4, 4), t = nz(-2, 2), c = t ** 3 + a * t + b, F = frac(1, 3 * t * t + a);
+      return { look: `逆関数の微分係数`, how: `$f(x)$ は単調に増加するので逆関数がある。$g(c)=t$ となる $t$（$f(t)=c$）を見つけ、$g'(c)=\\dfrac{1}{f'(t)}$`,
+        step: `$f'(x)=3x^2${a ? '+' + a : ''}>0$。$f(${t})=${c}$ なので $g(${c})=${t}$、$g'(${c})=\\dfrac{1}{f'(${t})}$`,
+        q: `f(x)=${poly([1, 0, a, b])}`, ask: `$f(x)$ の逆関数を $g(x)$ とするとき、$g'(${c})$ を求めよ`, ans: fplain(F), a: ftex(F) }; }),
   ],
   int: [
-    T('int.quadratic-definite', '20020', 75, { req: [], short: [], alt: [], ext: [] },
-      () => { const a = nz(-3, 3), b = ri(-4, 4), c = ri(-5, 5); let p = ri(-2, 1), q = ri(p + 1, 3);
-      // ∫_p^q (ax^2+bx+c) dx を分数で
-      const N = 2 * a * (q ** 3 - p ** 3) + 3 * b * (q ** 2 - p ** 2) + 6 * c * (q - p), f = frac(N, 6);
-      return { look: `多項式の定積分`, how: `原始関数を求め、（上端の値）−（下端の値）`, step: `$\\left[${fpoly([[frac(a, 3), 'x^3'], [frac(b, 2), 'x^2'], [frac(c, 1), 'x']])}\\right]_{${p}}^{${q}}$ を計算する（分数は通分してから足す）`,
-        q: `\\displaystyle\\int_{${p}}^{${q}}(${poly([a, b, c])})\\,dx`, ask: '値を求めよ', ans: fplain(f), a: ftex(f) }; }),
-    T('int.one-sixth', '10112', 50, { req: [], short: ['area'], alt: [], ext: [] },
-      () => { const al = ri(-4, 2), be = ri(al + 1, 5), f = frac(-((be - al) ** 3), 6);
-      return { look: `$(x-\\alpha)(x-\\beta)$ を $\\alpha$ から $\\beta$ まで積分`, how: `$\\int_\\alpha^\\beta(x-\\alpha)(x-\\beta)\\,dx=-\\dfrac{(\\beta-\\alpha)^3}{6}$`, step: `$\\alpha=${al},\\ \\beta=${be}$ なので $\\beta-\\alpha=${be - al}$`,
-        q: `\\displaystyle\\int_{${al}}^{${be}}(${lin(1, -al)})(${lin(1, -be)})\\,dx`, ask: '値を求めよ', ans: fplain(f), a: ftex(f) }; }),
     T('int.wallis-sin', '11112', 60, { req: [], short: [], alt: [], ext: ['parts'] },
       () => { const n = ri(2, 6);
       let num = 1, den = 1; for (let k = n - 1; k >= 1; k -= 2) num *= k; for (let k = n; k >= 1; k -= 2) den *= k;
@@ -205,12 +291,12 @@ const GEN = {
         a: n === 0 ? '1' : `\\dfrac{${n === 1 ? '' : n}e^{${n + 1}}+1}{${(n + 1) ** 2}}` }; }),
     T('int.classic', '11211', 90, { req: [], short: ['parts', 'subst-int', 'addition', 'trig-subst'], alt: [], ext: [] },
       () => pick([
-      { q: '\\displaystyle\\int_0^{\\pi}x\\sin x\\,dx', cards: ['parts'], look: '$x$ と $\\sin x$ の積', how: '部分積分（$x$ を微分する側に）', step: '$\\left[-x\\cos x\\right]_0^{\\pi}+\\int_0^{\\pi}\\cos x\\,dx$', ask: '値を求めよ', ans: 'π', a: '\\pi' },
-      { q: '\\displaystyle\\int_0^{\\frac{\\pi}{2}}x\\cos x\\,dx', cards: ['parts'], look: '$x$ と $\\cos x$ の積', how: '部分積分（$x$ を微分する側に）', step: '$\\left[x\\sin x\\right]_0^{\\frac{\\pi}{2}}-\\int_0^{\\frac{\\pi}{2}}\\sin x\\,dx$', ask: '値を求めよ', ans: 'π/2-1', a: '\\dfrac{\\pi}{2}-1' },
-      { q: '\\displaystyle\\int_0^{\\frac{\\pi}{4}}\\tan x\\,dx', cards: ['subst-int'], look: '$\\tan x=\\dfrac{\\sin x}{\\cos x}$ の分子は、分母の微分の $-1$ 倍', how: '置換積分（$\\dfrac{f^{\\prime}}{f}$ 型）', step: '$\\int\\tan x\\,dx=-\\log|\\cos x|+C$。$0\\le x\\le\\dfrac{\\pi}{4}$ で $\\cos x>0$', ask: '値を求めよ', ans: 'log(2)/2', a: '\\dfrac{1}{2}\\log 2' },
-      { q: '\\displaystyle\\int_0^{1}\\dfrac{dx}{1+x^2}', cards: ['trig-subst'], look: '$\\dfrac{1}{1+x^2}$ の積分', how: '置換積分（$x=\\tan\\theta$ と置く）', step: '$dx=\\dfrac{d\\theta}{\\cos^2\\theta}$、$1+\\tan^2\\theta=\\dfrac{1}{\\cos^2\\theta}$。$x$ が $0\\to1$ のとき $\\theta$ は $0\\to\\dfrac{\\pi}{4}$', ask: '値を求めよ', ans: 'π/4', a: '\\dfrac{\\pi}{4}' },
-      { q: '\\displaystyle\\int_0^{\\pi}\\sin^2 x\\,dx', cards: ['addition'], look: '$\\sin x$ の2乗', how: '半角の公式で次数を下げる', step: '$\\sin^2x=\\dfrac{1-\\cos2x}{2}$', ask: '値を求めよ', ans: 'π/2', a: '\\dfrac{\\pi}{2}' },
-      { q: '\\displaystyle\\int_1^{e}\\dfrac{\\log x}{x}\\,dx', cards: ['subst-int'], look: '$\\dfrac{1}{x}$ は $\\log x$ の微分', how: '置換積分（$t=\\log x$ と置く）', step: '$dt=\\dfrac{dx}{x}$。$x$ が $1\\to e$ のとき $t$ は $0\\to1$', ask: '値を求めよ', ans: '1/2', a: '\\dfrac12' },
+      { q: '\\int_0^{\\pi}x\\sin x\\,dx', cards: ['parts'], look: '$x$ と $\\sin x$ の積', how: '部分積分（$x$ を微分する側に）', step: '$\\left[-x\\cos x\\right]_0^{\\pi}+\\int_0^{\\pi}\\cos x\\,dx$', ask: '値を求めよ', ans: 'π', a: '\\pi' },
+      { q: '\\int_0^{\\frac{\\pi}{2}}x\\cos x\\,dx', cards: ['parts'], look: '$x$ と $\\cos x$ の積', how: '部分積分（$x$ を微分する側に）', step: '$\\left[x\\sin x\\right]_0^{\\frac{\\pi}{2}}-\\int_0^{\\frac{\\pi}{2}}\\sin x\\,dx$', ask: '値を求めよ', ans: 'π/2-1', a: '\\dfrac{\\pi}{2}-1' },
+      { q: '\\int_0^{\\frac{\\pi}{4}}\\tan x\\,dx', cards: ['subst-int'], look: '$\\tan x=\\dfrac{\\sin x}{\\cos x}$ の分子は、分母の微分の $-1$ 倍', how: '置換積分（$\\dfrac{f^{\\prime}}{f}$ 型）', step: '$\\int\\tan x\\,dx=-\\log|\\cos x|+C$。$0\\le x\\le\\dfrac{\\pi}{4}$ で $\\cos x>0$', ask: '値を求めよ', ans: 'log(2)/2', a: '\\dfrac{1}{2}\\log 2' },
+      { q: '\\int_0^{1}\\dfrac{dx}{1+x^2}', cards: ['trig-subst'], look: '$\\dfrac{1}{1+x^2}$ の積分', how: '置換積分（$x=\\tan\\theta$ と置く）', step: '$dx=\\dfrac{d\\theta}{\\cos^2\\theta}$、$1+\\tan^2\\theta=\\dfrac{1}{\\cos^2\\theta}$。$x$ が $0\\to1$ のとき $\\theta$ は $0\\to\\dfrac{\\pi}{4}$', ask: '値を求めよ', ans: 'π/4', a: '\\dfrac{\\pi}{4}' },
+      { q: '\\int_0^{\\pi}\\sin^2 x\\,dx', cards: ['addition'], look: '$\\sin x$ の2乗', how: '半角の公式で次数を下げる', step: '$\\sin^2x=\\dfrac{1-\\cos2x}{2}$', ask: '値を求めよ', ans: 'π/2', a: '\\dfrac{\\pi}{2}' },
+      { q: '\\int_1^{e}\\dfrac{\\log x}{x}\\,dx', cards: ['subst-int'], look: '$\\dfrac{1}{x}$ は $\\log x$ の微分', how: '置換積分（$t=\\log x$ と置く）', step: '$dt=\\dfrac{dx}{x}$。$x$ が $1\\to e$ のとき $t$ は $0\\to1$', ask: '値を求めよ', ans: '1/2', a: '\\dfrac12' },
     ])),
     T('int.semicircle', '01201', 50, { req: [], short: ['area'], alt: ['trig-subst'], ext: [] },
       () => { const a = ri(1, 4);
@@ -248,11 +334,6 @@ const GEN = {
       return { look: `$\\dfrac{1}{\\sqrt{a^2-x^2}}$ の形（$a=${a}$）`, how: `三角関数による置換：$x=${aa}\\sin\\theta$ と置く`,
         step: `$0\\le\\theta\\le\\dfrac{\\pi}{2}$ で $\\sqrt{${a * a}-x^2}=${aa}\\cos\\theta$、$dx=${aa}\\cos\\theta\\,d\\theta$。$x$ が $0\\to ${U}$ のとき $\\theta$ は $0\\to ${th}$`,
         q: `\\displaystyle\\int_0^{${U}}\\dfrac{dx}{\\sqrt{${a * a}-x^2}}`, ask: '値を求めよ', ans: `π/${k}`, a: `\\dfrac{\\pi}{${k}}` }; }),
-    T('int.area-parabola-line', '21212', 150, { req: ['area'], short: [], alt: [], ext: [] },
-      () => { const al = ri(-3, 1), be = al + ri(1, 4), m = nz(-3, 3), k = ri(-4, 4), b = m - (al + be), c = k + al * be, d = be - al, S = frac(d ** 3, 6);
-      return { look: `放物線と直線で囲まれた部分の面積`, how: `交点を求め、$\\int_\\alpha^\\beta(x-\\alpha)(x-\\beta)\\,dx=-\\dfrac{(\\beta-\\alpha)^3}{6}$ を使う`,
-        step: `交点の $x$ 座標は、$${poly([1, b - m, c - k])}=0$ を解いて $x=${al},\\ ${be}$。区間では直線が上にある`,
-        q: `y=${poly([1, b, c])},\\quad y=${poly([m, k])}`, ask: 'で囲まれた部分の面積を求めよ', ans: fplain(S), a: ftex(S) }; }),
     T('int.parts-twice', '22222', 180, { req: ['parts'], short: [], alt: [], ext: [] },
       () => { const a = pick([1, 2, -1, -2]), d = a * a + 1;
       const look = `$e^{ax}$ と三角関数の積の定積分`, how = `部分積分を2回して、元の積分 $I$ についての方程式を作って解く`;
@@ -262,6 +343,36 @@ const GEN = {
       const eT = a === 2 ? '\\pi' : a === -2 ? '-\\pi' : a === 1 ? '\\frac{\\pi}{2}' : '-\\frac{\\pi}{2}';
       return { look, how, step,
         q: `\\displaystyle\\int_0^{\\frac{\\pi}{2}}e^{${co(a)}x}\\cos x\\,dx`, ask: '値を求めよ', ans: `(e^(${a}π/2)-(${a}))/${d}`, a: `\\dfrac{e^{${eT}}${a > 0 ? '-' : '+'}${Math.abs(a)}}{${d}}` }; }),
+    T('int.subst-cubic', '22112', 120, { req: ['subst-int'], short: [], alt: [], ext: [] },
+      () => { const a = ri(1, 3), L = a === 1 ? '\\log 2' : `\\log\\dfrac{${a + 1}}{${a}}`;
+      return { look: `分子の次数が分母より高い分数関数`, how: `分子を $x(x^2+${a})-${co(a)}x$ と分けて、$\\dfrac{x}{x^2+${a}}$ は $\\dfrac{1}{2}\\log(x^2+${a})$ で積分する`,
+        step: `$\\dfrac{x^3}{x^2+${a}}=x-\\dfrac{${co(a)}x}{x^2+${a}}$。$\\int_0^1\\dfrac{x}{x^2+${a}}\\,dx=\\dfrac{1}{2}${L}$`,
+        q: `\\displaystyle\\int_0^1\\dfrac{x^3}{x^2+${a}}\\,dx`, ask: '値を求めよ', ans: `1/2-(${a}/2)log(${a + 1}/${a})`, a: `\\dfrac{1}{2}-\\dfrac{${a === 1 ? 1 : a}}{2}${L}` }; }),
+    T('int.king', '22322', 240, { req: ['substitution', 'symmetry'], short: [], alt: [], ext: [] },
+      () => { const v = pick([
+        { q: 'x\\sin x', ans: 'π', a: '\\pi', w: '\\int_0^\\pi\\sin x\\,dx=2' },
+        { q: 'x\\sin^2 x', ans: 'π^2/4', a: '\\dfrac{\\pi^2}{4}', w: '\\int_0^\\pi\\sin^2 x\\,dx=\\dfrac{\\pi}{2}' },
+        { q: 'x\\sin^3 x', ans: '2π/3', a: '\\dfrac{2\\pi}{3}', w: '\\int_0^\\pi\\sin^3 x\\,dx=\\dfrac{4}{3}' },
+        { q: 'x\\sin^4 x', ans: '3π^2/16', a: '\\dfrac{3\\pi^2}{16}', w: '\\int_0^\\pi\\sin^4 x\\,dx=\\dfrac{3\\pi}{8}' },
+        { q: '\\dfrac{x\\sin x}{1+\\cos^2 x}', ans: 'π^2/4', a: '\\dfrac{\\pi^2}{4}', w: '\\int_0^\\pi\\dfrac{\\sin x}{1+\\cos^2 x}\\,dx=\\dfrac{\\pi}{2}', n: '（$\\cos x=\\tan u$ とおく）' }]);
+      return { look: `$x$ と $\\sin x$ の式の積を $0$ から $\\pi$ まで積分する`, how: `$x=\\pi-t$ と置き換えると、同じ積分 $I$ について $I=\\pi\\int_0^\\pi(\\cdots)\\,dt-I$ が出る`,
+        step: `$2I=\\pi\\int_0^\\pi(x\\text{ を除いた式})\\,dx$。$${v.w}$${v.n || ''}`,
+        q: `\\displaystyle\\int_0^\\pi ${v.q}\\,dx`, ask: '値を求めよ', ans: v.ans, a: v.a }; }),
+    T('int.abs-trig', '22332', 240, { req: ['trig-synth', 'abs-value'], short: [], alt: [], ext: [] },
+      () => { const v = pick([
+        { f: '\\sin x-\\cos x', s: '\\sqrt{2}\\sin\\left(x-\\dfrac{\\pi}{4}\\right)', z: '\\dfrac{\\pi}{4}', U: '\\dfrac{\\pi}{2}', ans: '2√2-2', a: '2\\sqrt{2}-2' },
+        { f: '\\sin x-\\sqrt{3}\\cos x', s: '2\\sin\\left(x-\\dfrac{\\pi}{3}\\right)', z: '\\dfrac{\\pi}{3}', U: '\\dfrac{\\pi}{2}', ans: '3-√3', a: '3-\\sqrt{3}' },
+        { f: '\\sqrt{3}\\sin x-\\cos x', s: '2\\sin\\left(x-\\dfrac{\\pi}{6}\\right)', z: '\\dfrac{\\pi}{6}', U: '\\dfrac{\\pi}{2}', ans: '3-√3', a: '3-\\sqrt{3}' },
+        { f: '\\sin x-\\cos x', s: '\\sqrt{2}\\sin\\left(x-\\dfrac{\\pi}{4}\\right)', z: '\\dfrac{\\pi}{4}', U: '\\pi', ans: '2√2', a: '2\\sqrt{2}' },
+        { f: '\\sqrt{3}\\sin x-\\cos x', s: '2\\sin\\left(x-\\dfrac{\\pi}{6}\\right)', z: '\\dfrac{\\pi}{6}', U: '\\pi', ans: '4', a: '4' }]);
+      return { look: `絶対値の中が $\\sin$ と $\\cos$ の和`, how: `合成して $${v.s}$ にし、符号が変わる $x=${v.z}$ で区間を分ける`,
+        step: `$0\\le x\\le ${v.z}$ では中が負、$${v.z}\\le x\\le ${v.U}$ では中が正。それぞれ絶対値をはずして積分する`,
+        q: `\\displaystyle\\int_0^{${v.U}}\\left|${v.f}\\right|dx`, ask: '値を求めよ', ans: v.ans, a: v.a }; }),
+    T('int.tan-subst-square', '32213', 240, { req: ['trig-subst'], short: [], alt: [], ext: [] },
+      () => { const a = ri(1, 3), a2 = a * a, A = a === 1 ? '' : a;
+      return { look: `$(x^2+a^2)^2$ が分母にある`, how: `$x=${A}\\tan\\theta$ と置換し、$\\cos^2\\theta$ の積分を半角の公式で計算する`,
+        step: `$dx=\\dfrac{${a}}{\\cos^2\\theta}\\,d\\theta$、$x^2+${a2}=\\dfrac{${a2}}{\\cos^2\\theta}$。積分は $\\dfrac{1}{${a ** 3}}\\int_0^{\\frac{\\pi}{4}}\\cos^2\\theta\\,d\\theta$`.replace('\\dfrac{1}{1}', ''),
+        q: `\\displaystyle\\int_0^{${a}}\\dfrac{dx}{(x^2+${a2})^2}`, ask: '値を求めよ', ans: `(π+2)/${8 * a ** 3}`, a: `\\dfrac{\\pi+2}{${8 * a ** 3}}` }; }),
   ],
   lim: [
     T('lim.sin-ratio', '01101', 30, { req: ['e-limit'], short: [], alt: [], ext: [] },
@@ -325,6 +436,22 @@ const GEN = {
           ans: c === 1 ? 'log(2)' : `log(${1 + c})/${c}`, a: c === 1 ? '\\log 2' : `\\dfrac{1}{${c}}\\log ${1 + c}` }; }
       return { look, how, step: `$\\dfrac{1}{n}\\sum_{k=1}^{n}\\dfrac{1}{1+\\left(\\frac{k}{n}\\right)^2}$ と書けるので $\\int_0^1\\dfrac{dx}{1+x^2}$`,
         q: `\\displaystyle\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\dfrac{n}{n^2+k^2}`, ask: '極限値を求めよ', ans: 'π/4', a: '\\dfrac{\\pi}{4}' }; }),
+    T('lim.riemann-product', '23322', 240, { req: ['riemann'], short: [], alt: [], ext: [] },
+      () => { const a = ri(1, 3), N = (1 + a) ** (1 + a), top = `${a + 1}n`;
+      return { look: `積の $\\dfrac{1}{n}$ 乗の極限`, how: `対数をとって和に直し、区分求積法で $\\int_0^{${a}}\\log(1+x)\\,dx$ にする`,
+        step: `対数は $\\dfrac{1}{n}\\sum_{k=1}^{${co(a)}n}\\log\\left(1+\\dfrac{k}{n}\\right)\\to\\int_0^{${a}}\\log(1+x)\\,dx=${a + 1}\\log ${a + 1}-${a}$`,
+        q: `\\displaystyle\\lim_{n\\to\\infty}\\dfrac{1}{${a === 1 ? 'n' : `n^{${a}}`}}\\left\\{(n+1)(n+2)\\cdots(${top})\\right\\}^{\\frac{1}{n}}`, ask: '極限値を求めよ',
+        ans: `${N}/e^${a}`, a: `\\dfrac{${N}}{e^{${a}}}`.replace('e^{1}', 'e') }; }),
+    T('lim.neg-infinity-root', '12332', 200, { req: ['rationalize'], short: [], alt: [], ext: [] },
+      () => { const p = nz(-6, 6), q = ri(1, 9), F = frac(-p, 2);
+      return { look: `$x\\to-\\infty$ での $\\sqrt{\\ \\ }+x$`, how: `$x=-t$ とおいて $t\\to\\infty$ にし、有理化する（$\\sqrt{x^2}=|x|=-x$ に注意）`,
+        step: `$x=-t$ で $\\sqrt{t^2${-p < 0 ? '' : '+'}${co(-p)}t+${q}}-t=\\dfrac{${co(-p)}t+${q}}{\\sqrt{t^2${-p < 0 ? '' : '+'}${co(-p)}t+${q}}+t}$。分母分子を $t$ で割る`,
+        q: `\\displaystyle\\lim_{x\\to-\\infty}\\left(\\sqrt{x^2${p < 0 ? '' : '+'}${co(p)}x+${q}}+x\\right)`, ask: '極限値を求めよ', ans: fplain(F), a: ftex(F) }; }),
+    T('lim.n-integral', '22332', 260, { req: ['squeeze', 'parts'], short: [], alt: [], ext: [] },
+      () => { const v = pick([['e^{x}', 'e', 'e'], ['e^{2x}', 'e^2', 'e^{2}'], ['\\dfrac{1}{1+x}', '1/2', '\\dfrac{1}{2}'], ['\\dfrac{1}{1+x^2}', '1/2', '\\dfrac{1}{2}'], ['\\sqrt{1+3x}', '2', '2'], ['\\cos\\dfrac{\\pi x}{3}', '1/2', '\\dfrac{1}{2}']]);
+      return { look: `$n\\int_0^1 x^nf(x)\\,dx$ の極限`, how: `部分積分で $x^n$ を積分する側にし、残る積分をはさみうちで $0$ に送る`,
+        step: `$n\\int_0^1x^nf(x)\\,dx=\\dfrac{n}{n+1}f(1)-\\dfrac{n}{n+1}\\int_0^1x^{n+1}f'(x)\\,dx$。$|f'(x)|\\le M$ なら残りは $\\dfrac{M}{n+2}$ 以下`,
+        q: `\\displaystyle\\lim_{n\\to\\infty}n\\int_0^1x^n${v[0]}\\,dx`, ask: '極限値を求めよ', ans: v[1], a: v[2] }; }),
   ],
   poly: [
     T('poly.factor-quadratic', '10110', 45, { req: ['factor-grouping'], short: [], alt: [], ext: [] },
@@ -379,6 +506,28 @@ const GEN = {
       return { look: `区間での最大値と最小値の差`, how: `平方完成して、軸と区間の位置を見る。最小は軸（区間の中にあれば）、最大は軸から遠い方の端`,
         step: `$y=${h === 0 ? 'x^2' : `(x${h > 0 ? '-' : '+'}${Math.abs(h)})^2`}${k === 0 ? '' : k > 0 ? `+${k}` : k}$。軸 $x=${h}$ と区間 $${p}\\le x\\le ${q}$ の両端からの距離を比べる`,
         q: `y=${poly([1, -2 * h, h * h + k])}\\quad(${p}\\le x\\le ${q})`, ask: '最大値と最小値の差を求めよ', ans: `${mx - mn}`, a: `${mx - mn}` }; }),
+    T('poly.moving-interval-min', '22332', 240, { req: ['max-min-param', 'case-split'], short: [], alt: [], ext: [] },
+      () => { let k, c; do { k = ri(1, 5); c = ri(2, 3); } while (k >= 2 * c);
+      const M = frac(k * k, 4), K = k === 1 ? '' : k;
+      return { look: `区間 $0\\le x\\le ${c}$ と軸 $x=a$ の位置で、最小値の式が変わる`, how: `軸が区間の左・中・右のどこにあるかで場合分けして $m(a)$ を求め、$a$ の関数として最大値を調べる`,
+        step: `$a\\le 0$ のとき $m(a)=f(0)=${K}a$、$0<a<${c}$ のとき $m(a)=f(a)=-a^2+${K}a$、$a\\ge ${c}$ のとき $m(a)=f(${c})=${c * c}${k - 2 * c < 0 ? '' : '+'}${co(k - 2 * c)}a$。$m(a)$ は $a\\le ${ftex(frac(k, 2))}$ で増加、それ以後は減少`,
+        q: `f(x)=x^2-2ax+${K}a\\quad(0\\le x\\le ${c})`, ask: `$f(x)$ の最小値を $m(a)$ とするとき、$m(a)$ の最大値を求めよ`, ans: fplain(M), a: ftex(M) }; }),
+    T('poly.remainder-cubic', '22332', 240, { req: ['remainder'], short: [], alt: [], ext: [] },
+      () => { let a, b; do { a = pick([1, -1, 2]); b = pick([-2, -1, 0, 1, 2, 3]); } while (a === b);
+      const c = nz(-3, 3), p = nz(-4, 4), r = ri(-5, 5), s = c * (b - a) ** 2 + p * b + r, R = [c, p - 2 * a * c, c * a * a + r];
+      return { look: `$(x-a)^2(x-b)$ で割った余り`, how: `余りは2次以下。$(x-a)^2$ で割った余りが分かっているので、余りを $k(x-a)^2+(${lin(p, r)})$ とおく`,
+        step: `$P(x)=(${lin(1, -a)})^2(${lin(1, -b)})Q(x)+k(${lin(1, -a)})^2+${lin(p, r)}$。$x=${b}$ を代入して $k$ を求める`,
+        q: `P(x)`, ask: `を $(${lin(1, -a)})^2(${lin(1, -b)})$ で割った余りを求めよ。ただし、$P(x)$ を $(${lin(1, -a)})^2$ で割った余りは $${lin(p, r)}$、$${lin(1, -b)}$ で割った余りは $${s}$ とする`,
+        ans: pplain(R), a: poly(R), form: 'expand' }; }),
+    T('poly.cubic-root-sym', '22322', 210, { req: ['vieta'], short: [], alt: [], ext: [] },
+      () => { const p = ri(-3, 3), q = ri(-4, 4), r = nz(-4, 4), e1 = -p, e2 = q, e3 = -r, k = ri(0, 2);
+      const asks = ['\\alpha^3+\\beta^3+\\gamma^3', '(\\alpha+\\beta)(\\beta+\\gamma)(\\gamma+\\alpha)', '\\dfrac{1}{\\alpha}+\\dfrac{1}{\\beta}+\\dfrac{1}{\\gamma}'];
+      const V = [frac(e1 ** 3 - 3 * e1 * e2 + 3 * e3, 1), frac(e1 * e2 - e3, 1), frac(e2, e3)][k];
+      const st = [`$\\alpha^3+\\beta^3+\\gamma^3-3\\alpha\\beta\\gamma=(\\alpha+\\beta+\\gamma)\\{(\\alpha+\\beta+\\gamma)^2-3(\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha)\\}$`,
+        `$\\alpha+\\beta=${e1}-\\gamma$ などと書き換えると $(${e1}-\\gamma)(${e1}-\\alpha)(${e1}-\\beta)$。これは $x=${e1}$ での $x^3$ の式の値`,
+        `通分すると $\\dfrac{\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha}{\\alpha\\beta\\gamma}$`][k];
+      return { look: `3次方程式の3つの解の対称式`, how: `解と係数の関係：$\\alpha+\\beta+\\gamma=${e1}$、$\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha=${e2}$、$\\alpha\\beta\\gamma=${e3}$`, step: st,
+        q: `${poly([1, p, q, r])}=0`, ask: `3つの解を $\\alpha,\\ \\beta,\\ \\gamma$ とするとき、$${asks[k]}$ の値を求めよ`, ans: fplain(V), a: ftex(V) }; }),
   ],
   trig: [
     T('trig.special-values', '01020', 30, { req: [], short: ['addition'], alt: [], ext: [] },
@@ -440,6 +589,40 @@ const GEN = {
         step: `$t=\\sin\\theta+\\cos\\theta=\\sqrt{2}\\sin\\left(\\theta+\\dfrac{\\pi}{4}\\right)$ より $-\\sqrt{2}\\le t\\le\\sqrt{2}$。$\\sin\\theta\\cos\\theta=\\dfrac{t^2-1}{2}$`,
         q: `y=${co(a)}\\sin\\theta\\cos\\theta${b > 0 ? '+' : '-'}${co(B)}(\\sin\\theta+\\cos\\theta)`, ask: '最大値を求めよ',
         ans: `${a}/2+${B}*sqrt(2)`, a: `${a === 2 ? '1' : '\\dfrac{1}{2}'}+${co(B)}\\sqrt{2}` }; }),
+    T('trig.t-subst-range', '22332', 240, { req: ['substitution', 'trig-synth'], short: [], alt: [], ext: [] },
+      () => { const a = pick([1, 2, 3, 4, -1, -2, -3]), wantMax = rand() < 0.5;
+      const vert = frac(-(1 + a * a), 2 * a), half = frac(a, 2);
+      // a>0：最小は頂点、最大は t=√2 ／ a<0：最大は頂点、最小は t=-√2
+      const atVert = (a > 0) !== wantMax;
+      const ans = atVert ? fplain(vert) : `${wantMax ? '' : '-'}√2+(${fplain(half)})`;
+      const aT = atVert ? ftex(vert) : `${wantMax ? '' : '-'}\\sqrt{2}${fsig(half)}`;
+      const A = a === 1 ? '' : a === -1 ? '-' : a;
+      return { look: `$\\sin\\theta+\\cos\\theta$ と $\\sin\\theta\\cos\\theta$ が両方ある`, how: `$t=\\sin\\theta+\\cos\\theta$ とおくと $\\sin\\theta\\cos\\theta=\\dfrac{t^2-1}{2}$。合成から $-\\sqrt{2}\\le t\\le\\sqrt{2}$`,
+        step: `$f=t+${a < 0 ? `\\left(${ftex(half)}\\right)` : ftex(half)}(t^2-1)$ の、$-\\sqrt{2}\\le t\\le\\sqrt{2}$ での${wantMax ? '最大' : '最小'}。軸は $t=${ftex(frac(-1, a))}$`,
+        q: `f(\\theta)=\\sin\\theta+\\cos\\theta${a < 0 ? '' : '+'}${A}\\sin\\theta\\cos\\theta`, ask: `$f(\\theta)$ の${wantMax ? '最大値' : '最小値'}を求めよ`, ans, a: aT }; }),
+    T('trig.cos2-count', '22233', 240, { req: ['addition', 'case-split'], short: [], alt: [], ext: [] },
+      () => { let s1, s2, a, b; do { s1 = pick([-2, -1, 0, 1, 2]); s2 = pick([-1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2]); a = 2 * (s1 + s2); b = -2 * s1 * s2 - 1; } while (s1 === s2 || a === 0);
+      const cnt = [s1, s2].reduce((c, s) => c + (Math.abs(s) < 1 ? 2 : Math.abs(s) === 1 ? 1 : 0), 0);
+      const sT = (s) => (Number.isInteger(s) ? `${s}` : `${s < 0 ? '-' : ''}\\dfrac{${Math.abs(2 * s)}}{2}`);
+      return { look: `$\\cos 2\\theta$ と $\\sin\\theta$ の方程式`, how: `$\\cos 2\\theta=1-2\\sin^2\\theta$ で $s=\\sin\\theta$ の2次方程式にする。$-1<s<1$ の解は $\\theta$ が2つ、$s=\\pm1$ は1つ`,
+        step: `$${poly([2, -a, -(1 + b)], 's')}=0$ から $s=${sT(Math.min(s1, s2))},\\ ${sT(Math.max(s1, s2))}$`,
+        q: `\\cos 2\\theta${term(a, '\\sin\\theta')}${b === 0 ? '' : (b > 0 ? '+' : '') + b}=0\\quad(0\\le\\theta<2\\pi)`, ask: '解の個数を求めよ', ans: `${cnt}`, a: `${cnt}` }; }),
+    T('trig.ineq-length', '22332', 240, { req: ['trig-synth'], short: [], alt: [], ext: [] },
+      () => { const V = [
+        { f: '\\sin\\theta-\\sqrt{3}\\cos\\theta', R: 2, ph: -60, s: '2\\sin\\left(\\theta-\\dfrac{\\pi}{3}\\right)' },
+        { f: '\\sin\\theta+\\sqrt{3}\\cos\\theta', R: 2, ph: 60, s: '2\\sin\\left(\\theta+\\dfrac{\\pi}{3}\\right)' },
+        { f: '\\sqrt{3}\\sin\\theta-\\cos\\theta', R: 2, ph: -30, s: '2\\sin\\left(\\theta-\\dfrac{\\pi}{6}\\right)' },
+        { f: '\\sqrt{3}\\sin\\theta+\\cos\\theta', R: 2, ph: 30, s: '2\\sin\\left(\\theta+\\dfrac{\\pi}{6}\\right)' },
+        { f: '\\sin\\theta-\\cos\\theta', R: Math.SQRT2, ph: -45, s: '\\sqrt{2}\\sin\\left(\\theta-\\dfrac{\\pi}{4}\\right)' },
+        { f: '\\sin\\theta+\\cos\\theta', R: Math.SQRT2, ph: 45, s: '\\sqrt{2}\\sin\\left(\\theta+\\dfrac{\\pi}{4}\\right)' }];
+      let v, c, cT, n;
+      do { v = pick(V); [cT, c] = v.R === 2 ? pick([['-1', -1], ['0', 0], ['1', 1], ['\\sqrt{3}', Math.sqrt(3)]]) : pick([['-1', -1], ['0', 0], ['1', 1]]);
+        n = 0; for (let k = 0; k < 24; k++) { const th = (k + 0.5) * Math.PI / 24; if (v.R * Math.sin(th + v.ph * Math.PI / 180) >= c) n++; }
+      } while (n === 0 || n === 24);
+      const F = frac(n, 24), num = F.n === 1 ? '\\pi' : `${F.n}\\pi`;
+      return { look: `$\\sin$ と $\\cos$ の1次式の不等式`, how: `合成して $${v.s}$ にし、角 $\\theta${v.ph < 0 ? '-' : '+'}\\cdots$ の動く範囲を単位円で見る`,
+        step: `$${v.s}\\ge ${cT}$。$0\\le\\theta\\le\\pi$ のとき、合成した角 $\\theta${v.ph < 0 ? '-' : '+'}\\dfrac{\\pi}{${180 / Math.abs(v.ph)}}$ は $${v.ph < 0 ? '-' : ''}\\dfrac{\\pi}{${180 / Math.abs(v.ph)}}$ から $\\pi${v.ph < 0 ? '-' : '+'}\\dfrac{\\pi}{${180 / Math.abs(v.ph)}}$ まで動く`,
+        q: `${v.f}\\ge ${cT}\\quad(0\\le\\theta\\le\\pi)`, ask: '不等式を満たす $\\theta$ の範囲の長さを求めよ', ans: `${F.n}π/${F.d}`, a: F.d === 1 ? num : `\\dfrac{${num}}{${F.d}}` }; }),
   ],
   explog: [
     T('explog.log-difference', '01100', 20, { req: [], short: [], alt: [], ext: [] },
@@ -489,6 +672,33 @@ const GEN = {
       return { look: `$${B * B}^x$ と $${B}^x$ の式の最小値`, how: `$t=${B}^x$ と置いて、$t>0$ での2次関数の最小値を考える`,
         step: `$t=${B}^x\\ (t>0)$ とすると $y=t^2-${2 * b}t${c === 0 ? '' : c > 0 ? `+${c}` : c}=(t-${b})^2${m === 0 ? '' : m > 0 ? `+${m}` : m}$。$t=${b}$ は $t>0$ の範囲にある`,
         q: `y=${B * B}^x-${2 * b}\\cdot ${B}^x${c === 0 ? '' : c > 0 ? `+${c}` : c}`, ask: '最小値を求めよ', ans: `${m}`, a: `${m}` }; }),
+    T('explog.top-digit', '22332', 240, { req: [], short: [], alt: [], ext: [] },
+      () => { const LG = { 2: 0.3010, 3: 0.4771, 7: 0.8451 }; LG[4] = 2 * LG[2]; LG[5] = 1 - LG[2]; LG[6] = LG[2] + LG[3]; LG[8] = 3 * LG[2]; LG[9] = 2 * LG[3];
+      let a, n, d, L;
+      do { a = pick([2, 3, 6]); n = ri(15, 60); L = n * LG[a]; const f = L - Math.floor(L);
+        d = 1; for (let k = 2; k <= 9; k++) if (f >= LG[k]) d = k;
+        const tf = n * Math.log10(a) - Math.floor(n * Math.log10(a));
+        var ok = Math.floor(L) === Math.floor(n * Math.log10(a)) && Math.floor(10 ** tf) === d && f > 0.004 && f < 0.996 && [2, 3, 4, 5, 6, 7, 8, 9].every(k => Math.abs(f - LG[k]) > 0.004);
+      } while (!ok);
+      return { look: `$${a}^{${n}}$ の常用対数の小数部分`, how: `$\\log_{10}${a}^{${n}}$ の小数部分を $\\log_{10}k\\ (k=1,2,\\ldots,9)$ と比べる。$\\log_{10}4=2\\log_{10}2$、$\\log_{10}5=1-\\log_{10}2$ なども使う`,
+        step: `$\\log_{10}${a}^{${n}}=${n}\\times${LG[a].toFixed(4)}=${L.toFixed(4)}$。小数部分 $${(L - Math.floor(L)).toFixed(4)}$ は $\\log_{10}${d}$ 以上、$\\log_{10}${d + 1}$ 未満`,
+        q: `${a}^{${n}}`, ask: `の最高位の数字を求めよ（$\\log_{10}2=0.3010$、$\\log_{10}3=0.4771$、$\\log_{10}7=0.8451$ とする）`, ans: `${d}`, a: `${d}` }; }),
+    T('explog.decimal-first', '22322', 210, { req: [], short: [], alt: [], ext: [] },
+      () => { const LG = { 2: 0.3010, 3: 0.4771, 5: 0.6990, 4: 0.6020 };
+      let b, c, n, L, place;
+      do { [b, c] = pick([[2, 3], [3, 4], [2, 5], [3, 5], [4, 5]]); n = ri(10, 40); L = n * (LG[b] - LG[c]);
+        place = Math.floor(-L) + 1; var ok = Math.floor(-n * Math.log10(b / c)) + 1 === place && Math.abs(-L - Math.round(-L)) > 0.01;
+      } while (!ok);
+      return { look: `小さい数の常用対数`, how: `$\\log_{10}\\left(\\dfrac{${b}}{${c}}\\right)^{${n}}=-k+(\\text{小数部分})$ の形にすると、$10^{-k}$ の位に初めて $0$ でない数字が出る`,
+        step: `$\\log_{10}\\left(\\dfrac{${b}}{${c}}\\right)^{${n}}=${n}(\\log_{10}${b}-\\log_{10}${c})=${L.toFixed(4)}$。$${-place}\\le ${L.toFixed(4)}<${-place + 1}$`,
+        q: `\\left(\\dfrac{${b}}{${c}}\\right)^{${n}}`, ask: `を小数で表すと、小数第何位に初めて $0$ でない数字が現れるか（$\\log_{10}2=0.3010$、$\\log_{10}3=0.4771$ とする）`, ans: `${place}`, a: `${place}` }; }),
+    T('explog.exp-eq-sum', '12332', 200, { req: ['exp-log-eq', 'substitution'], short: [], alt: [], ext: [] },
+      () => { let t1, t2; do { t1 = pick([1, 2, 4, 8]); t2 = pick([1, 2, 4, 8, 16, -1, -2, -4]); } while (t1 === t2);
+      const k = t1 + t2, m = t1 * t2, S = Math.log2(t1) + (t2 > 0 ? Math.log2(t2) : 0);
+      const kT = k === 0 ? '' : k === 1 ? '-2^x' : k === -1 ? '+2^x' : `${-k > 0 ? '+' : ''}${-k}\\cdot 2^x`;
+      return { look: `$4^x$ と $2^x$ の方程式`, how: `$t=2^x\\ (t>0)$ とおいて $t$ の2次方程式にする。$t>0$ の解だけが $x$ の解になる`,
+        step: `$${poly([1, -k, m], 't')}=0$ から $t=${t1},\\ ${t2}$。${t2 > 0 ? `$x=\\log_2${t1},\\ \\log_2${t2}$` : `$t=${t2}<0$ は不適`}`,
+        q: `4^x${kT}${m < 0 ? '' : '+'}${m}=0`, ask: '実数解をすべて求め、その和を答えよ', ans: `${S}`, a: `${S}` }; }),
   ],
   seq: [
     T('seq.telescope-shift', '11112', 60, { req: ['telescope'], short: ['partial-frac'], alt: [], ext: [] },
@@ -542,13 +752,37 @@ const GEN = {
         step: `$a_{k+1}-a_k=${c > 0 ? '' : '-'}${term('k')}$ より、$n\\ge2$ で $a_n=${d}${c > 0 ? '+' : '-'}\\sum_{k=1}^{n-1}${term('k')}$。最後に $n=1$ でも成り立つか確かめる`,
         q: `a_1=${d},\\ a_{n+1}=a_n${c > 0 ? '+' : '-'}${term('n')}`, ask: '一般項 $a_n$ を求めよ',
         ans: `${d}+(${c})*(${r}^n-${r})/${r - 1}`, a: `${lead}${cst.n === 0 ? '' : fsig(cst)}` }; }),
+    T('seq.recurrence-linear-n', '22322', 210, { req: ['recurrence'], short: [], alt: [], ext: [] },
+      () => { let p, q, r, A, al, be;
+      do { p = pick([2, 3]); q = nz(-3, 3); r = ri(-3, 3); A = ri(-2, 4); al = q / (1 - p); be = (r - al) / (1 - p); } while (!Number.isInteger(al) || !Number.isInteger(be));
+      const C = A - al - be;
+      return { look: `$a_{n+1}=pa_n+(n\\text{ の1次式})$`, how: `$a_n=b_n+(\\alpha n+\\beta)$ とおき、$b_{n+1}=${p}b_n$ となるように $\\alpha,\\ \\beta$ を決める`,
+        step: `$\\alpha(n+1)+\\beta=${p}(\\alpha n+\\beta)+${lin(q, r, 'n')}$ を恒等式として解くと $\\alpha=${al},\\ \\beta=${be}$。$b_1=a_1-(${al + be})=${C}$`,
+        q: `a_1=${A},\\quad a_{n+1}=${p}a_n${q < 0 ? '' : '+'}${lin(q, r, 'n')}`, ask: '一般項 $a_n$ を求めよ',
+        ans: `${C}*${p}^(n-1)+(${al})n+(${be})`, a: (() => { const head = C === 0 ? '' : `${C === 1 ? '' : C === -1 ? '-' : `${C}\\cdot `}${p}^{n-1}`, tail = lin(al, be, 'n');
+          return head ? head + (tail === '0' ? '' : (tail.startsWith('-') ? '' : '+') + tail) : tail; })() }; }),
+    T('seq.telescope-three', '22223', 210, { req: ['telescope'], short: [], alt: [], ext: [] },
+      () => { const c = ri(0, 2), P = (c + 1) * (c + 2), k1 = c ? `k+${c}` : 'k';
+      const nn = (j) => `n+${c + j}`;
+      return { look: `連続する3つの1次式の積の逆数の和`, how: `$\\dfrac{1}{m(m+1)(m+2)}=\\dfrac{1}{2}\\left\\{\\dfrac{1}{m(m+1)}-\\dfrac{1}{(m+1)(m+2)}\\right\\}$ と差に分けて、望遠鏡のように消す`,
+        step: `$m=${k1}$ として差に分けると、和は $\\dfrac{1}{2}\\left\\{\\dfrac{1}{${P}}-\\dfrac{1}{(${nn(1)})(${nn(2)})}\\right\\}$`,
+        q: `\\displaystyle\\sum_{k=1}^{n}\\dfrac{1}{(${k1})(k+${c + 1})(k+${c + 2})}`, ask: '和を求めよ',
+        ans: `1/${2 * P}-1/(2(${nn(1)})(${nn(2)}))`, a: `\\dfrac{1}{${2 * P}}-\\dfrac{1}{2(${nn(1)})(${nn(2)})}` }; }),
+    T('seq.group-sum', '22322', 210, { req: [], short: [], alt: [], ext: [] },
+      () => { const d = ri(1, 3), e = ri(-d + 1, 2), m = ri(6, 15), t = (k) => d * k + e, v = m * (d * (m * m + 1) + 2 * e) / 2;
+      const g = [[1], [2, 3], [4, 5, 6]].map(ks => ks.map(t).join(',\\ ')).join('\\ \\big|\\ ');
+      return { look: `群数列：第 $k$ 群に $k$ 個の項`, how: `第 $m$ 群の最初の項が数列の何番目かを求める（第 $m-1$ 群までに $\\dfrac{(m-1)m}{2}$ 項）。群の中は等差数列`,
+        step: `第 $${m}$ 群は、もとの数列の第 $${(m - 1) * m / 2 + 1}$ 項から第 $${m * (m + 1) / 2}$ 項まで。初項 $${t((m - 1) * m / 2 + 1)}$、末項 $${t(m * (m + 1) / 2)}$、項数 $${m}$`,
+        q: `${g}\\ \\big|\\ \\cdots`, ask: `等差数列を、第 $k$ 群が $k$ 個の項になるように区切った。第 $${m}$ 群の項の和を求めよ`, ans: `${v}`, a: `${v}` }; }),
   ],
 };
 export { GEN, formOK };   // テスト（tests/drill_templates.test.mjs）用
 const HINT_LABELS = ['着眼点', '技法', '変形の方向'];
 export const TOPICS = [
-  { id: 'diff', name: '微分', sub: '数III・積・商・合成関数', icon: 'd/dx' },
-  { id: 'int', name: '積分', sub: '定積分・不定積分', icon: '∫' },
+  // v0.70.0：数IIの微積分（calc2）を分けた。diff・int は数IIIとして ID を変えずに使う（以前の自己ベストの鍵 diff・int を残すため）
+  { id: 'calc2', name: '微積分（数II）', sub: '整式の微分・接線・面積', icon: 'x³' },
+  { id: 'diff', name: '微分（数III）', sub: '積・商・合成関数・逆関数', icon: 'd/dx' },
+  { id: 'int', name: '積分（数III）', sub: '置換・部分積分・定積分', icon: '∫' },
   { id: 'lim', name: '極限', sub: '数III・関数と数列', icon: 'lim' },
   { id: 'poly', name: '整式・2次関数', sub: '展開・因数分解・平方完成', icon: '( )' },
   { id: 'trig', name: '三角関数', sub: '値・2倍角・合成', icon: 'sin' },
@@ -559,25 +793,26 @@ export const TOPICS = [
 // ---------------------------------------------------------------- 計算帯（第5.3節）
 // 上から順に判定する。level は画面に出す既存の段階、label はその名前（js/catalog.js の LEVELS：0 基礎・1 標準・2 入試基礎・3 入試標準）
 export const BANDS = [
-  { id: 'advanced', name: '発展', level: 3, label: LEVELS[3], desc: '技法を組み合わせ、新しい文字や補助の式を入れる計算' },
-  { id: 'applied', name: '応用', level: 2, label: LEVELS[2], desc: '2つの技法や条件を組み合わせる計算（目安100秒以上）' },
+  { id: 'advanced', name: '発展', level: 3, label: LEVELS[3], desc: '技法を重ね、定義域・区間・場合分けなどの条件も処理する計算（目安200秒以上）' },
+  { id: 'applied', name: '応用', level: 2, label: LEVELS[2], desc: '2つの技法や条件を組み合わせる計算（目安100〜200秒）' },
   { id: 'standard', name: '標準', level: 1, label: LEVELS[1], desc: '書き換えを重ねる計算（目安50〜100秒）' },
   { id: 'basic', name: '基礎', level: 0, label: LEVELS[0], desc: '公式を1〜2回使う短い計算（目安45秒まで）' },
 ];
 // v0.68.0：負荷（5軸の合計）で決める。最大の軸だけで決めると、1軸だけ高い短い問題が上の帯に入り、
 //   帯どうしで手順の長さ・時間が重なっていた（docs/calculation-improvement-plan.md の「v0.68.0 の見直し」）
-//   発展：合計 10 以上で、発想か技巧性が 3 ／ 応用：合計 7 以上 ／ 標準：合計 4〜6 ／ 基礎：合計 3 以下
-export const LOAD = { standard: 4, applied: 7, advanced: 10 };
+//   発展：合計 11 以上で、変形・発想・精度・技巧性のどれかが 3（v0.70.0）／ 応用：合計 7〜10 ／ 標準：合計 4〜6 ／ 基礎：合計 3 以下
+//     発展は「長いだけ」でなく、見通しのきかない変形・新しい文字・条件で答えが変わる・技法の組み合わせのどれかを最大にもつ
+export const LOAD = { standard: 4, applied: 7, advanced: 11 };
 export const loadOf = (axes) => ['V', 'T', 'I', 'P', 'K'].reduce((a, k) => a + axes[k], 0);
 export function bandOf(axes) {
   const L = loadOf(axes);
-  if (L >= LOAD.advanced && (axes.I === 3 || axes.K === 3)) return BANDS[0];
+  if (L >= LOAD.advanced && Math.max(axes.T, axes.I, axes.P, axes.K) === 3) return BANDS[0];
   if (L >= LOAD.applied) return BANDS[1];
   if (L >= LOAD.standard) return BANDS[2];
   return BANDS[3];
 }
 // 帯ごとの目安の秒数の範囲（テストで守る）：帯が上がれば手順と時間がはっきり増えるように
-export const SEC_RANGE = { 0: [15, 45], 1: [50, 100], 2: [100, 300], 3: [150, 400] };
+export const SEC_RANGE = { 0: [15, 45], 1: [50, 100], 2: [100, 200], 3: [200, 480] };
 
 export const TEMPLATES = Object.entries(GEN).flatMap(([topic, list]) => list.map(t => ({ ...t, topic })));
 const BY_ID = new Map(TEMPLATES.map(t => [t.id, t]));
@@ -631,7 +866,8 @@ function formOK(text, form) {
   if (form === 'factor') return ast.t === 'bin' && (ast.op === '*' || ast.op === '^');
   if (form === 'expand') {
     const noProd = (a) => a.t === 'num' || a.t === 'var' || (a.t === 'bin' && a.op === '^' && a.a.t === 'var') || (a.t === 'neg' && noProd(a.a)) ||
-      (a.t === 'bin' && a.op === '*' && (a.a.t === 'num' || a.a.t === 'var' || a.a.t === 'bin' && a.a.op === '^') && (a.b.t === 'var' || a.b.t === 'bin' && a.b.op === '^' && a.b.a.t === 'var' || a.b.t === 'num'));
+      // 先頭の係数が負（-2x^3）は「(-2)・x^3」と読まれるので、負の数も係数として認める（v0.70.0）
+      (a.t === 'bin' && a.op === '*' && (a.a.t === 'num' || (a.a.t === 'neg' && a.a.a.t === 'num') || a.a.t === 'var' || a.a.t === 'bin' && a.a.op === '^') && (a.b.t === 'var' || a.b.t === 'bin' && a.b.op === '^' && a.b.a.t === 'var' || a.b.t === 'num'));
     const terms = (a) => a.t === 'bin' && (a.op === '+' || a.op === '-') ? [...terms(a.a), ...terms(a.b)] : [a];
     return terms(ast).every(noProd);
   }
@@ -664,7 +900,7 @@ export function renderDrillHome(view, ctx, arg = '') {
       ${nextHTML(ctx, st.log)}
       <h2 class="dstep"><span aria-hidden="true">1</span>難しさ</h2>
       <div class="segment dband" role="group" aria-label="難しさ"><button data-b="" class="${band == null ? 'on' : ''}" aria-pressed="${band == null}">すべて</button>${bands.map(b => `<button data-b="${b.level}" class="${band === b.level ? 'on' : ''}" aria-pressed="${band === b.level}">${b.label}</button>`).join('')}</div>
-      <p class="muted small dband-note">${band == null ? `基礎・標準・入試基礎をまぜて出します。${bands.map(b => `${b.label}：${b.desc}`).join('。')}。` : `「${LEVELS[band]}」の問題だけを出します（${BANDS.find(b => b.level === band).desc}）。問題の種類が${BAND_MIN}つ未満の分野は選べません。`}</p>
+      <p class="muted small dband-note">${band == null ? `${bands.map(b => b.label).join('・')}をまぜて出します。難しさを選ぶと、どういう計算か、目安の秒数が出ます。` : `「${LEVELS[band]}」の問題だけを出します（${BANDS.find(b => b.level === band).desc}）。問題の種類が${BAND_MIN}つ未満の分野は選べません。`}</p>
       <h2 class="dstep"><span aria-hidden="true">2</span>分野を選んで始める</h2>
       <p class="muted small dset-note">1問ごとに記録し、分野と難しさの組み合わせごとに自己ベストを付けます。ヒントは3段まで開けて、そのあと答えを見られます。</p>
       <div class="toolbar"><span class="muted">1セット</span>
