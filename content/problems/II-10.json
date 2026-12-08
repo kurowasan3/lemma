@@ -2955,6 +2955,10 @@
    "format": "lemma-input/1",
    "spec": "(sqrt(3)-1)/2"
   },
+  "technique_main": "正弦定理・余弦定理",
+  "technique_support": [
+   "最大・最小の求め方"
+  ],
   "methods": [],
   "tags": [
    "正弦定理",
@@ -3099,6 +3103,8 @@
    "format": "lemma-input/1",
    "spec": "(1) $\\tan\\alpha$：30r/(r^2+400)\n(2) 750π\n(3) $\\tan\\alpha$：3/4 ; $r$：20"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "正接の加法定理",
@@ -5866,6 +5872,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) (n/2) sin(2π/n)>(n/2) sin(π/(n-2))>((n-2)/2) sin(π/n)"
   },
+  "technique_main": "場合分け",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "中心角",

@@ -172,6 +172,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) 2sqrt(6)\n(3) 記述"
   },
+  "technique_main": "方べきの定理・円の性質",
+  "technique_support": [
+   "正弦定理・余弦定理"
+  ],
   "methods": [],
   "tags": [
    "円に内接する四角形",
@@ -265,6 +269,8 @@
    "format": "lemma-input/1",
    "spec": "(1) $AB$：6 ; $AC$：3\n(2) $AE$：6sqrt(3)"
   },
+  "technique_main": "面積比・メネラウス・チェバ",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "角の二等分線",
@@ -309,6 +315,8 @@
   "idea": {
    "tex": "内接円の半径は $S=\\frac12(a+b+c)r$，外接円の半径は正弦定理．面積を2通りに表して辺の和と積を求める．"
   },
+  "technique_main": "正弦定理・余弦定理",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "内接円",
@@ -779,6 +787,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) 1/3"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "面積",
@@ -869,6 +879,10 @@
   "idea": {
    "tex": "$\\triangle$APR$=x(1-z)S$ などを引く．$xy+yz+zx$ の最大・最小を $x+y+z=t$，$0\\leqq x,y,z\\leqq1$ の下で考える．"
   },
+  "technique_main": null,
+  "technique_support": [
+   "最大・最小の求め方"
+  ],
   "methods": [],
   "tags": [
    "面積",
@@ -1744,6 +1758,8 @@
    "format": "lemma-input/1",
    "spec": "(1) {(1, 0, 0), (1/2, 1, 0), (0, 1, 1), (1/2, 0, 1)}\n(2) 記述\n(3) sqrt(6)/2"
   },
+  "technique_main": "正射影・垂線の足・距離",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "立方体の切断",
@@ -3155,6 +3171,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 24\n(2) 記述"
   },
+  "technique_main": "正弦定理・余弦定理",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "余弦定理",
@@ -3200,6 +3218,8 @@
   "idea": {
    "tex": "$b^2+c^2-a^2=2bc\\cos A=4S\\cot A$（$\\cot A=\\frac{\\cos A}{\\sin A}$）．3式を加えると $a^2+b^2+c^2=4S(\\cot A+\\cot B+\\cot C)$．$\\cot$ の積の和が1であることから和 $\\geqq\\sqrt3$．"
   },
+  "technique_main": "正弦定理・余弦定理",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "余弦定理",
@@ -3340,6 +3360,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) 記述\n(3) $\\mathrm{EA}$：32/5 ; $\\mathrm{EB}$：38/5\n(4) (27/25)π"
   },
+  "technique_main": "方べきの定理・円の性質",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "円に内接する四角形",
@@ -5526,6 +5548,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 120°\n(2) 15sqrt(3)/4"
   },
+  "technique_main": "正弦定理・余弦定理",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "余弦定理",
@@ -5574,6 +5598,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 5\n(2) 15sqrt(7)/4"
   },
+  "technique_main": "正弦定理・余弦定理",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "面積",
@@ -5622,6 +5648,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 6sqrt(6)\n(2) 2sqrt(6)/3"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "内接円",
@@ -5767,6 +5795,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 8sqrt(5)/25\n(2) sqrt(61)"
   },
+  "technique_main": "正弦定理・余弦定理",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "空間図形",
@@ -5963,6 +5993,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 3sqrt(7)\n(2) 2sqrt(7)\n(3) 2"
   },
+  "technique_main": "面積比・メネラウス・チェバ",
+  "technique_support": [
+   "正弦定理・余弦定理"
+  ],
   "methods": [],
   "tags": [
    "角の二等分線",
@@ -6012,6 +6046,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 60°\n(2) 7\n(3) 39sqrt(3)/4"
   },
+  "technique_main": "方べきの定理・円の性質",
+  "technique_support": [
+   "正弦定理・余弦定理"
+  ],
   "methods": [],
   "tags": [
    "円に内接する四角形",
@@ -6209,6 +6247,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 13\n(2) $b$：8 ; $c$：5"
   },
+  "technique_main": "正弦定理・余弦定理",
+  "technique_support": [
+   "対称性の利用"
+  ],
   "methods": [],
   "tags": [
    "面積",
@@ -6503,6 +6545,8 @@
    "format": "lemma-input/1",
    "spec": "(1) sqrt(19)\n(2) 7\n(3) 15sqrt(3)/2"
   },
+  "technique_main": "正弦定理・余弦定理",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "平行四辺形",

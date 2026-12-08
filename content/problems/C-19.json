@@ -4406,6 +4406,10 @@
   "idea": {
    "tex": "$\\alpha^2+\\beta^2=4$ を $(\\alpha+i\\beta)(\\alpha-i\\beta)=4$ と見て $u=\\alpha+i\\beta$ とおくと $\\alpha=\\frac12\\left(u+\\frac4u\\right)$．焦点 $\\pm2$ の楕円は $|u|$ 一定に対応する．"
   },
+  "technique_main": null,
+  "technique_support": [
+   "2次曲線（焦点・媒介変数）"
+  ],
   "methods": [],
   "tags": [
    "複素数",
@@ -5298,6 +5302,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) π+2"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "複素数平面",
@@ -8378,6 +8384,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) 記述\n(3) π/4"
   },
+  "technique_main": "複素数平面での回転と拡大",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "鋭角三角形",
@@ -8522,6 +8530,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) 証明\n(3) sqrt(2)"
   },
+  "technique_main": null,
+  "technique_support": [
+   "2次曲線（焦点・媒介変数）"
+  ],
   "methods": [],
   "tags": [
    "楕円",
@@ -10881,6 +10893,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) 証明\n(3) (3sqrt(3)/2)*4^(n-1)"
   },
+  "technique_main": "漸化式の解法（2項間）",
+  "technique_support": [
+   "複素数平面での回転と拡大"
+  ],
   "methods": [],
   "tags": [
    "漸化式",
@@ -12361,6 +12377,10 @@
   "idea": {
    "tex": "単位円上の2点を通る直線は $z+\\alpha\\beta\\bar z=\\alpha+\\beta$．垂線の足 $\\gamma'$ は「直線上」と「$\\gamma'-w$ が $\\beta-\\alpha$ と垂直」の2式を足して $2\\gamma'=\\alpha+\\beta+w-\\alpha\\beta\\bar w$．$\\triangle\\mathrm{ABC}$ を $1,\\omega,\\omega^2$ にとると，垂足三角形の面積は $\\bigl||w|^2-1\\bigr|$ に比例し，$|w|=1$（シムソン線）で0になる．"
   },
+  "technique_main": "三角関数の合成",
+  "technique_support": [
+   "正射影・垂線の足・距離"
+  ],
   "methods": [],
   "tags": [
    "単位円",
@@ -13190,6 +13210,8 @@
     "note": "8点 $-3,\\ -3i,\\ 1-3i,\\ 4,\\ 4+i,\\ 1+4i,\\ 4i,\\ -3+i$ を頂点とする八角形．周を含む．面積 $31$．"
    }
   ],
+  "technique_main": "凸性（接線・弦との比較）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "複素数平面",
@@ -13352,6 +13374,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) 9+sqrt(3)"
   },
+  "technique_main": "複素数平面での回転と拡大",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "複素数平面",
@@ -14265,6 +14289,8 @@
   "idea": {
    "tex": "辺 BC 上の正三角形の第3頂点は，B のまわりに C を $\\pm\\frac\\pi3$ 回転した点で，どちら側にあるかは $\\frac{z-\\mathrm B}{\\mathrm C-\\mathrm B}$ の虚部の符号で判定できる．3辺上に外向きにとった正三角形の重心 D，E，F と内向きにとった重心 D$'$，E$'$，F$'$ はともに正三角形（または1点）をなし，1辺の2乗は $\\frac{a^2+b^2+c^2}6\\pm\\frac{2}{\\sqrt3}S$ の形．$\\pm$ の差がちょうど面積の差 $S$ を生み，「外の正三角形 $-$ 内の正三角形 $=$ もとの三角形」となる．"
   },
+  "technique_main": "軌跡（つなぎの文字を消去）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "複素数平面",
@@ -16220,6 +16246,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) $S$：(1+d) sqrt(1+d)/d ; $T$：sqrt(1+d)/d\n(3) ((1+sqrt(5))/2)^(5/2)"
   },
+  "technique_main": "接線（接点を文字で置く）",
+  "technique_support": [
+   "最大・最小の求め方",
+   "2次曲線（焦点・媒介変数）"
+  ],
   "methods": [],
   "tags": [
    "双曲線",
@@ -19069,6 +19100,10 @@
   "idea": {
    "tex": "原題の核「楕円の扇形は伸縮で円の扇形に移り，その中心角は正接の比で決まる．2つの楕円は交点の方向を境に内外が入れ替わるので，共通部分や和集合は扇形の和になる」を3つの楕円に広げる．原点から方向 $\\theta$ に測った境界までの距離を $\\sin^2$ の大小で比べ，各方向で最も内側・外側の楕円を決める．"
   },
+  "technique_main": null,
+  "technique_support": [
+   "2次曲線（焦点・媒介変数）"
+  ],
   "methods": [],
   "tags": [
    "楕円",
@@ -19217,6 +19252,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) sqrt(3)/4-πa^2/4"
   },
+  "technique_main": "軌跡（つなぎの文字を消去）",
+  "technique_support": [
+   "正弦定理・余弦定理",
+   "2次曲線（焦点・媒介変数）"
+  ],
   "methods": [],
   "tags": [
    "軌跡",
@@ -20937,6 +20977,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) $k$：4/t ; $\\lambda$：4"
   },
+  "technique_main": "解と係数の関係",
+  "technique_support": [
+   "恒等式・係数比較",
+   "2次曲線（焦点・媒介変数）"
+  ],
   "methods": [],
   "tags": [
    "楕円",
@@ -22977,6 +23022,8 @@
    "format": "lemma-input/1",
    "spec": "(1) $a$：1 ; $b$：1\n(2) π/4\n(3) 5"
   },
+  "technique_main": "内積の利用",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "複素数平面",
