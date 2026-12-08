@@ -3940,6 +3940,10 @@
    "format": "lemma-input/1",
    "spec": "(1) $\\cos x_0$：(sqrt(5)-1)/2\n(2) 証明\n(3) (5-sqrt(5))/4"
   },
+  "technique_main": "接線（接点を文字で置く）",
+  "technique_support": [
+   "内積の利用"
+  ],
   "methods": [],
   "tags": [
    "接線",
@@ -5431,6 +5435,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) 記述\n(3) 2π+1+sqrt(2)"
   },
+  "technique_main": null,
+  "technique_support": [
+   "最大・最小の求め方"
+  ],
   "methods": [],
   "tags": [
    "円の共通部分",
@@ -7426,6 +7434,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) 記述\n(3) 2π+2"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "円の共通部分",
@@ -8659,6 +8669,10 @@
    "format": "lemma-input/1",
    "spec": "(1) (2/3)a<=p<=a\n(2) (5/54)a^2\n(3) (169/432)a^2\n(4) (3sqrt(3)/4)a"
   },
+  "technique_main": "対称点・折れ線の最短",
+  "technique_support": [
+   "最大・最小の求め方"
+  ],
   "methods": [],
   "tags": [
    "折り返し",

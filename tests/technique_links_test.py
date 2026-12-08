@@ -30,7 +30,7 @@ REVIEWS = ['docs/audit/2026-11-23/techlinks/link_review.csv', 'docs/audit/2026-1
            'docs/audit/2026-12-08/technique-audit-2/link_review.csv']  # 後の記録が前の判定を上書きする
 SPECS = ['docs/audit/2026-11-24/spec-nomain/spec_check.csv', 'docs/audit/2026-11-24/circle-tangent/spec_check.csv',
          'docs/audit/2026-11-24/technique-split/spec_check.csv', 'docs/audit/2026-12-08/technique-audit/spec_check.csv',
-         'docs/audit/2026-12-08/technique-audit-2/spec_check.csv']
+         'docs/audit/2026-12-08/technique-audit-2/spec_check.csv', 'docs/audit/2026-12-08/area-links/spec_check.csv']
 bad = []
 
 
@@ -252,7 +252,8 @@ for i in ('A-GEO-017', 'I-TRI-081', 'II-GEO-254'):
     expect(i in data.get('nomain', []) and i in data['manual'], f'{i}: 明示の「主な解法なし」として記録されていない')
 
 # 7. 管理表に写す CSV（links_for_excel.csv）：形・問題ID・カード名・content の指定との一致
-EXCEL = ['docs/audit/2026-12-08/technique-audit/links_for_excel.csv', 'docs/audit/2026-12-08/technique-audit-2/links_for_excel.csv']
+EXCEL = ['docs/audit/2026-12-08/technique-audit/links_for_excel.csv', 'docs/audit/2026-12-08/technique-audit-2/links_for_excel.csv',
+         'docs/audit/2026-12-08/area-links/links_for_excel.csv']
 seen = {}
 for rel in EXCEL:
     raw = (ROOT / rel).read_bytes()

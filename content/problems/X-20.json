@@ -2958,6 +2958,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 場合分け{ 0<=t<=1 → π(t+2)^2 | 1<t<2 → π(8t+1) }\n(2) 記述\n(3) $t$：6-sqrt(31)"
   },
+  "technique_main": "通過領域",
+  "technique_support": [
+   "場合分け"
+  ],
   "methods": [],
   "tags": [
    "回転",

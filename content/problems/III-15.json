@@ -4251,6 +4251,8 @@
    "format": "lemma-input/1",
    "spec": "(1) (7/2)π\n(2) (49/24)π\n(3) $S_{2n}$：πn(n+1)s^2/2+π(n-1)(2n-1)s^2/6 ; $\\lim S_{2n}$：(5/6)π^3R^2"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "扇形",
@@ -4911,6 +4913,8 @@
    "format": "lemma-input/1",
    "spec": "(1) π-2α\n(2) π/2"
   },
+  "technique_main": "区分求積法",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "区分求積",

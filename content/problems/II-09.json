@@ -991,6 +991,8 @@
   "idea": {
    "tex": "円外の点からの2接点を結ぶ直線（極線）は $x_0x+y_0y=r^2$．中心と弦の距離から弦の長さや面積が求まる．"
   },
+  "technique_main": "接線（接点を文字で置く）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "接線",
@@ -1231,6 +1233,8 @@
    "format": "lemma-input/1",
    "spec": "(1) |m|<1/sqrt(3)\n(2) 記述\n(3) 記述"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "円と直線",
@@ -1738,6 +1742,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) 1\n(3) $f(t)$：2t(1-t)(t+2)/(t+1)"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "反射",
@@ -2825,6 +2831,8 @@
    "format": "lemma-input/1",
    "spec": "(1) (a^2+b^2-4)((a-2)^2+b^2-4)<0\n(2) 8π/3+4sqrt(3)"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "領域",
@@ -3742,6 +3750,8 @@
     "note": "2円 $(x\\pm1)^2+y^2=4$ 上の境界は含み，単位円上の境界と $x$ 軸上の点は含まない．"
    }
   ],
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "領域",
@@ -4608,6 +4618,10 @@
   "idea": {
    "tex": "格子点を頂点とする三角形の面積は $\\frac12|ad-bc|$ で $\\frac12$ の整数倍．内部の格子点で3つの格子三角形に分けると，それぞれが $\\frac12$ 以上．"
   },
+  "technique_main": null,
+  "technique_support": [
+   "格子点の数え上げ"
+  ],
   "methods": [],
   "tags": [
    "格子点",
@@ -4721,6 +4735,8 @@
     "note": "2つの円板の共通部分。境界を含むが，原点 $(0,0)$ は含まない。2円は原点と $\\left(\\frac45,\\frac85\\right)$ で交わる。"
    }
   ],
+  "technique_main": "対称点・折れ線の最短",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "折り返し",
@@ -7652,6 +7668,8 @@
     "note": "扇形 $x^2+y^2\\leqq4$，$0\\leqq\\arg\\leqq\\frac{2\\pi}3$ から2円 $(x-1)^2+y^2<1$，$\\left(x+\\frac12\\right)^2+\\left(y-\\frac{\\sqrt3}2\\right)^2<1$ の内部を除いた部分．境界を含む（原点は含まない）．"
    }
   ],
+  "technique_main": "極座標・極方程式",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "弦の中点",
@@ -7964,6 +7982,10 @@
   "idea": {
    "tex": "格子三角形の面積は $\\frac12$ の整数倍．格子点5個のうち2個は座標の偶奇が一致し，その中点も格子点．凸五角形では中点が内部か辺上にあり，分割数が増える．"
   },
+  "technique_main": "偶奇・不変量",
+  "technique_support": [
+   "格子点の数え上げ"
+  ],
   "methods": [],
   "tags": [
    "格子点",
@@ -10586,6 +10608,10 @@
    "format": "lemma-input/1",
    "spec": "(1) (5/6)π+1-sqrt(3)\n(2) π/2-1"
   },
+  "technique_main": "逆像法（実数条件）",
+  "technique_support": [
+   "正弦定理・余弦定理"
+  ],
   "methods": [],
   "tags": [
    "存在範囲",
@@ -10759,6 +10785,8 @@
   "idea": {
    "tex": "長さ $a<b$ の2本の棒をつないだ先端が動ける範囲は，2円が共有点をもつ条件 $b-a\\leqq\\mathrm{AQ}\\leqq a+b$ から円環になる．長さの等しい2本なら円板．求める範囲は「大きい円板と円板の共通部分」から「小さい円板と円板の共通部分」を除いたもので，各共通部分を弦で2つの弓形に分けて計算する．"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "円の共有点",
@@ -11771,6 +11799,8 @@
     "note": "円板 $(x-2)^2+y^2\\leqq4$ から円板 $x^2+y^2\\leqq4$ を除いた部分。外側の弧（実線）は含み，内側の弧（破線）は含まない。点 $(4,0)$ と2円の交点 $(1,\\pm\\sqrt3)$ は含まない。"
    }
   ],
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "2円の共通弦",
@@ -12306,6 +12336,8 @@
    "format": "lemma-input/1",
    "spec": "(1) $r$：4\n(2) 証明\n(3) 21/16"
   },
+  "technique_main": "正射影・垂線の足・距離",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "点と直線の距離",
@@ -13155,6 +13187,10 @@
     ],
     "note": "円板 $x^2+y^2\\leqq2$ の右半分に，左半分のうち2円板 $x^2+(y\\mp1)^2\\leqq1$ に含まれる部分を加えた図形．境界を含む．左側の境界は $(0,\\pm\\sqrt2)$ から円 $x^2+y^2=2$ に沿って $(-1,\\pm1)$ まで，そこから円 $x^2+(y\\mp1)^2=1$ に沿って原点まで．"
    }
+  ],
+  "technique_main": "軌跡（つなぎの文字を消去）",
+  "technique_support": [
+   "内積の利用"
   ],
   "methods": [],
   "tags": [
@@ -14119,6 +14155,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 6\n(2) 4"
   },
+  "technique_main": "領域と最大最小（線形計画）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "領域",

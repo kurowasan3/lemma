@@ -12479,6 +12479,10 @@
    "format": "lemma-input/1",
    "spec": "(1) y+2a<=-3\n(2) a<=-1\n(3) 75/4"
   },
+  "technique_main": "剰余の定理・整式の割り算",
+  "technique_support": [
+   "解と係数の関係"
+  ],
   "methods": [],
   "tags": [
    "3次関数と弦",

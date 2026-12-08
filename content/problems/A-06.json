@@ -885,6 +885,10 @@
    "format": "lemma-input/1",
    "spec": "7π/18+sqrt(3)/3"
   },
+  "technique_main": "方べきの定理・円の性質",
+  "technique_support": [
+   "軌跡（つなぎの文字を消去）"
+  ],
   "methods": [],
   "tags": [
    "円周角",
@@ -1306,6 +1310,8 @@
   "idea": {
    "tex": "接線と DE が平行なので $\\mathrm{OA}\\perp\\mathrm{DE}$．対角線が直交する四角形の面積は対角線の積の半分．3つの頂点で同じことをして足すと三角形全体になる．"
   },
+  "technique_main": "正弦定理・余弦定理",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "接弦定理",
@@ -1350,6 +1356,8 @@
   "idea": {
    "tex": "三角形の内部では，P から辺までの距離は P の座標の1次式なので，$\\triangle\\mathrm{PAB}+\\triangle\\mathrm{PCD}$ は P の1次関数．値が等しい点の集合は直線で，2点で決まる．"
   },
+  "technique_main": "軌跡（つなぎの文字を消去）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "面積",
@@ -1530,6 +1538,10 @@
    "format": "lemma-input/1",
    "spec": "3sqrt(15)/4"
   },
+  "technique_main": "面積比・メネラウス・チェバ",
+  "technique_support": [
+   "加法定理・倍角・和積"
+  ],
   "methods": [],
   "tags": [
    "角の二等分線",
@@ -1942,6 +1954,8 @@
   "idea": {
    "tex": "B を原点とし BA，BC を座標軸にとる．D は AC の中点から AC に垂直に $\\frac{\\mathrm{AC}}2$ 進んだ点で，直線ACに関して B と反対側．"
   },
+  "technique_main": "方べきの定理・円の性質",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "円に内接する四角形",
@@ -2601,6 +2615,8 @@
     "note": "1辺 $2\\sqrt2$ の正三角形 $T$（頂点を点で示す）から，3頂点を中心とする半径2の円の内部の共通部分を除いた部分．境界（$T$ の周と3つの円弧）を含む．面積 $6-\\pi$"
    }
   ],
+  "technique_main": "逆像法（実数条件）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "存在範囲",
@@ -2689,6 +2705,8 @@
   "idea": {
    "tex": "凸四角形の内部の点Xについて $f(\\mathrm X)=\\triangle\\mathrm{XAB}+\\triangle\\mathrm{XCD}$ は X の1次関数．対角線の中点 M，N で $f=\\frac12\\square\\mathrm{ABCD}$ なので，直線MN上で一定値をとる．"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "面積",
