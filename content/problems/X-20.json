@@ -2960,7 +2960,8 @@
   },
   "technique_main": "通過領域",
   "technique_support": [
-   "場合分け"
+   "場合分け",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [

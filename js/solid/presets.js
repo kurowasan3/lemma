@@ -2,7 +2,7 @@
 //   volume：式で求めた体積（導出は docs/audit/2026-12-04/solid-section-p3a.md に〔証明〕として書いた）。
 //     画面には、入力欄の式と計算の範囲が典型例と完全に同じときだけ「式で求めた値」として出す（数値の計算は確かめとして並べる）。
 //     tests/solid_region.test.mjs で、数値の体積（全軸）との相対誤差 1e-6 以内と、範囲が含むことを確かめる
-export const FILE_VERSION = '0.70.3';
+export const FILE_VERSION = '0.70.4';
 
 export const PRESETS = Object.freeze([
   { id: 'sphere', name: '球', src: 'x^2+y^2+z^2<=1', box: 3, axis: 'z', volume: { text: '4π/3', value: 4 * Math.PI / 3 } },

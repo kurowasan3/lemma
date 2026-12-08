@@ -992,7 +992,9 @@
    "tex": "円外の点からの2接点を結ぶ直線（極線）は $x_0x+y_0y=r^2$．中心と弦の距離から弦の長さや面積が求まる．"
   },
   "technique_main": "接線（接点を文字で置く）",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "接線",
@@ -1233,7 +1235,7 @@
    "format": "lemma-input/1",
    "spec": "(1) |m|<1/sqrt(3)\n(2) 記述\n(3) 記述"
   },
-  "technique_main": null,
+  "technique_main": "図形の面積（三角形・扇形・弓形）",
   "technique_support": [],
   "methods": [],
   "tags": [
@@ -1742,7 +1744,7 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) 1\n(3) $f(t)$：2t(1-t)(t+2)/(t+1)"
   },
-  "technique_main": null,
+  "technique_main": "図形の面積（三角形・扇形・弓形）",
   "technique_support": [],
   "methods": [],
   "tags": [
@@ -2831,7 +2833,7 @@
    "format": "lemma-input/1",
    "spec": "(1) (a^2+b^2-4)((a-2)^2+b^2-4)<0\n(2) 8π/3+4sqrt(3)"
   },
-  "technique_main": null,
+  "technique_main": "図形の面積（三角形・扇形・弓形）",
   "technique_support": [],
   "methods": [],
   "tags": [
@@ -3750,7 +3752,7 @@
     "note": "2円 $(x\\pm1)^2+y^2=4$ 上の境界は含み，単位円上の境界と $x$ 軸上の点は含まない．"
    }
   ],
-  "technique_main": null,
+  "technique_main": "図形の面積（三角形・扇形・弓形）",
   "technique_support": [],
   "methods": [],
   "tags": [
@@ -4620,7 +4622,8 @@
   },
   "technique_main": null,
   "technique_support": [
-   "格子点の数え上げ"
+   "格子点の数え上げ",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -4736,7 +4739,9 @@
    }
   ],
   "technique_main": "対称点・折れ線の最短",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "折り返し",
@@ -7669,7 +7674,9 @@
    }
   ],
   "technique_main": "極座標・極方程式",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "弦の中点",
@@ -7984,7 +7991,8 @@
   },
   "technique_main": "偶奇・不変量",
   "technique_support": [
-   "格子点の数え上げ"
+   "格子点の数え上げ",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -10610,7 +10618,8 @@
   },
   "technique_main": "逆像法（実数条件）",
   "technique_support": [
-   "正弦定理・余弦定理"
+   "正弦定理・余弦定理",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -10785,7 +10794,7 @@
   "idea": {
    "tex": "長さ $a<b$ の2本の棒をつないだ先端が動ける範囲は，2円が共有点をもつ条件 $b-a\\leqq\\mathrm{AQ}\\leqq a+b$ から円環になる．長さの等しい2本なら円板．求める範囲は「大きい円板と円板の共通部分」から「小さい円板と円板の共通部分」を除いたもので，各共通部分を弦で2つの弓形に分けて計算する．"
   },
-  "technique_main": null,
+  "technique_main": "図形の面積（三角形・扇形・弓形）",
   "technique_support": [],
   "methods": [],
   "tags": [
@@ -11799,7 +11808,7 @@
     "note": "円板 $(x-2)^2+y^2\\leqq4$ から円板 $x^2+y^2\\leqq4$ を除いた部分。外側の弧（実線）は含み，内側の弧（破線）は含まない。点 $(4,0)$ と2円の交点 $(1,\\pm\\sqrt3)$ は含まない。"
    }
   ],
-  "technique_main": null,
+  "technique_main": "図形の面積（三角形・扇形・弓形）",
   "technique_support": [],
   "methods": [],
   "tags": [
@@ -12040,7 +12049,7 @@
   "technique_main": "円の接線と半径（垂直・接線の長さ）",
   "technique_support": [
    "2次曲線（焦点・媒介変数）",
-   "面積（上下関係と交点）",
+   "図形の面積（三角形・扇形・弓形）",
    "最大・最小の求め方"
   ],
   "methods": [],
@@ -12337,7 +12346,9 @@
    "spec": "(1) $r$：4\n(2) 証明\n(3) 21/16"
   },
   "technique_main": "正射影・垂線の足・距離",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "点と直線の距離",
@@ -13190,7 +13201,8 @@
   ],
   "technique_main": "軌跡（つなぎの文字を消去）",
   "technique_support": [
-   "内積の利用"
+   "内積の利用",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -14156,7 +14168,9 @@
    "spec": "(1) 6\n(2) 4"
   },
   "technique_main": "領域と最大最小（線形計画）",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "領域",

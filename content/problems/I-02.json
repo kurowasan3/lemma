@@ -726,7 +726,9 @@
    }
   ],
   "technique_main": "解の配置",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "解の配置",

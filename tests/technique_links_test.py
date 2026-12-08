@@ -30,7 +30,8 @@ REVIEWS = ['docs/audit/2026-11-23/techlinks/link_review.csv', 'docs/audit/2026-1
            'docs/audit/2026-12-08/technique-audit-2/link_review.csv']  # 後の記録が前の判定を上書きする
 SPECS = ['docs/audit/2026-11-24/spec-nomain/spec_check.csv', 'docs/audit/2026-11-24/circle-tangent/spec_check.csv',
          'docs/audit/2026-11-24/technique-split/spec_check.csv', 'docs/audit/2026-12-08/technique-audit/spec_check.csv',
-         'docs/audit/2026-12-08/technique-audit-2/spec_check.csv', 'docs/audit/2026-12-08/area-links/spec_check.csv']
+         'docs/audit/2026-12-08/technique-audit-2/spec_check.csv', 'docs/audit/2026-12-08/area-links/spec_check.csv',
+         'docs/audit/2026-12-08/fig-area-card/spec_check.csv']
 bad = []
 
 
@@ -209,12 +210,14 @@ def legacy_of(p):
     return [NO_MAIN] if m is None else [m, *(s if s is not MISSING else [])]
 
 
-k, recorded = 0, set()
+k, recorded, latest_spec = 0, set(), {}
 for rel in SPECS:
     for r in csv.DictReader(open(ROOT / rel, encoding='utf-8-sig')):
         k += 1
-        i = r['問題ID']
-        recorded.add(i)
+        recorded.add(r['問題ID'])
+        latest_spec[r['問題ID']] = (rel, r)   # 同じ問題は後の記録で照合する（前の記録は履歴として残す。v0.70.4 の fig-area など）
+for i, (rel, r) in latest_spec.items():
+    if True:  # noqa: SIM（字下げを前と同じに保つ）
         want = r['期待する主な解法ID'] if r['期待する主な解法ID'] != 'なし' else None
         sup = sorted(x for x in r['期待する補助解法ID'].split('、') if x)
         expect((main.get(i) or [None])[0] == want, f'{i}: 主な解法が {main.get(i)}（期待 {want}。{rel}）')
@@ -253,8 +256,8 @@ for i in ('A-GEO-017', 'I-TRI-081', 'II-GEO-254'):
 
 # 7. 管理表に写す CSV（links_for_excel.csv）：形・問題ID・カード名・content の指定との一致
 EXCEL = ['docs/audit/2026-12-08/technique-audit/links_for_excel.csv', 'docs/audit/2026-12-08/technique-audit-2/links_for_excel.csv',
-         'docs/audit/2026-12-08/area-links/links_for_excel.csv']
-seen = {}
+         'docs/audit/2026-12-08/area-links/links_for_excel.csv', 'docs/audit/2026-12-08/fig-area-card/links_for_excel.csv']
+seen, last = {}, {}   # 同じファイルの中の重複は誤り。別のファイルにある同じ問題は、後のファイルが今の値（前のファイルは履歴）
 for rel in EXCEL:
     raw = (ROOT / rel).read_bytes()
     expect(raw.startswith(b'\xef\xbb\xbf'), f'{rel}：UTF-8（BOM つき）で書く（Excel で文字化けしない）')
@@ -265,13 +268,15 @@ for rel in EXCEL:
         expect(len(r) == len(head), f'{rel}：列の数が違う行 {r[:1]}')
         i, m, sp_ = r[0], r[1], r[2]
         expect(i in probs, f'{rel}：無い問題 {i}')
-        expect(i not in seen, f'{rel}：{i} が重複（{seen.get(i)} にもある）')
+        expect(seen.get(i) != rel, f'{rel}：{i} が重複')
         seen[i] = rel
         expect(m == NO_MAIN or m in name2id, f'{rel}：{i} の主な解法「{m}」がカード名でない')
         sups = [] if sp_ == NO_SUPPORT else sp_.split('、')
         expect(sp_ and all(x in name2id for x in sups), f'{rel}：{i} の補助の解法「{sp_}」（空欄は使わず「{NO_SUPPORT}」と書く）')
-        cm, cs = technique_spec(probs.get(i, {}))
-        expect((NO_MAIN if cm is None else cm) == m and (cs if cs is not MISSING else None) == sups, f'{rel}：{i} が content の指定と違う')
+        last[i] = (rel, m, sups)
+for i, (rel, m, sups) in last.items():
+    cm, cs = technique_spec(probs.get(i, {}))
+    expect((NO_MAIN if cm is None else cm) == m and (cs if cs is not MISSING else None) == sups, f'{rel}：{i} が content の指定と違う')
 
 for b in bad:
     print('✗', b)
