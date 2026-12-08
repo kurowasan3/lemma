@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.69.0';
+  --lemma-version: '0.70.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -1472,3 +1472,6 @@ body[data-tab="search"] #bird { bottom: calc(var(--tabbar-h) + env(safe-area-ins
 .drows li.ng .dr-mark { color: var(--bad-ink); }
 .drows .dr-q { min-width: 0; overflow-x: auto; font-size: 14px; }
 .drows .dr-meta { font-size: 12px; color: var(--ink-2); }
+/* 難しさは5つ（v0.70.0）：390px でも1行に収め、文字を折り返さない */
+.segment.dband { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; gap: 4px; }
+.segment.dband button { min-height: 44px; padding: 0 2px; font-size: 13px; white-space: nowrap; letter-spacing: -0.02em; }

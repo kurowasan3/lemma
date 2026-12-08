@@ -65,7 +65,7 @@ for (const [topic, list] of Object.entries(GEN)) {
   });
 }
 Math.random = realRandom;
-ok(templates === 72, `テンプレートの数 ${templates}（72 のはず。増減したらこのテストを直す）`);
+ok(templates === 105, `テンプレートの数 ${templates}（105 のはず。増減したらこのテストを直す）`);
 
 // ---------------------------------------------------------------- 2. makeProblem で出題される
 seed(42);
@@ -120,6 +120,9 @@ function grade(p, user) { const { f } = readAns(p); return checkField(f, { mode:
   ok(p.ans === '8x^3-36x^2+54x-27', `poly#4 の答えの書式：${p.ans}`);
   ok(grade(p, '8x^3-36x^2+54x-27') && formOK('8x^3-36x^2+54x-27', 'expand'), 'poly#4：展開した正しい答えが通らない');
   ok(!formOK('(2x-3)^3', 'expand'), 'poly#4：展開していない答えが形の判定を通る');
+  // v0.70.0：先頭の係数が負の展開形も通す。負の数をかけた積の形は通さない
+  ok(formOK('-2x^3-2x^2+5x+8', 'expand') && formOK('-3x^2+1', 'expand') && formOK('-x^2+4', 'expand'), '先頭が負の係数の展開形が通る');
+  ok(!formOK('-2(x+1)^2', 'expand') && !formOK('-(x+1)(x-2)', 'expand') && !formOK('-3(x^2+1)', 'expand'), '負の数をかけた積の形は展開形として通らない');
   ok(!grade(p, '8x^3-36x^2+54x+27'), 'poly#4：定数項の違う答えが正解になる');
 }
 // poly#3：係数 ±1 は 1 を書かず、符号つきの和の形で書く
@@ -139,11 +142,13 @@ function grade(p, user) { const { f } = readAns(p); return checkField(f, { mode:
 
 // ---------------------------------------------------------------- 4. ID・種・メタデータ（v0.59.0）
 const TOPICS_OF_GEN = Object.keys(GEN);
+const MOVED_TO_CALC2 = ['int.quadratic-definite', 'int.one-sixth', 'diff.cubic-extremum', 'int.area-parabola-line'];
 const ids = TEMPLATES.map(t => t.id);
 ok(new Set(ids).size === ids.length, 'テンプレート ID が重複している');
 for (const t of TEMPLATES) {
-  ok(/^[a-z]+\.[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id), `ID の形（分野.名前、小文字・数字・ハイフン）：${t.id}`);
-  ok(t.id.split('.')[0] === t.topic && TOPICS_OF_GEN.includes(t.topic), `ID の分野と置き場所が違う：${t.id}（${t.topic}）`);
+  ok(/^[a-z][a-z0-9]*\.[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id), `ID の形（分野.名前、小文字・数字・ハイフン）：${t.id}`);
+  // v0.70.0：数IIの微積分（calc2）に移した4つは、ID を変えずに置き場所だけ移した（以前の記録が ID で引けるように）
+  ok((MOVED_TO_CALC2.includes(t.id) ? t.topic === 'calc2' : t.id.split('.')[0] === t.topic) && TOPICS_OF_GEN.includes(t.topic), `ID の分野と置き場所が違う：${t.id}（${t.topic}）`);
   ok(templateById(t.id) === templateById(t.id) && templateById(t.id).gen === t.gen, `templateById が引けない：${t.id}`);
   ok(['V', 'T', 'I', 'P', 'K'].every(k => Number.isInteger(t.axes[k]) && t.axes[k] >= 0 && t.axes[k] <= 3), `5軸は 0〜3 の整数：${t.id} ${JSON.stringify(t.axes)}`);
   ok(Number.isInteger(t.sec) && t.sec >= 10 && t.sec <= 600, `目安の秒数：${t.id} ${t.sec}`);
@@ -182,15 +187,16 @@ for (const topic of [...TOPICS_OF_GEN, 'mix']) for (let k = 0; k < 30; k++) {
   ok(topic === 'mix' || p.topic === topic, `makeProblem(${topic}) が別の分野を出した：${p.id}`);
 }
 
-// 計算帯（v0.68.0）：5軸の合計（負荷）で決める。発展は合計10以上で、発想か技巧性が3
+// 計算帯（v0.68.0・v0.70.0）：5軸の合計（負荷）で決める。発展は合計11以上で、T・I・P・K のどれかが3
 const ax = (s) => ({ V: +s[0], T: +s[1], I: +s[2], P: +s[3], K: +s[4] });
 const band = (s) => bandOf(ax(s)).name;
 ok(band('00000') === '基礎' && band('11100') === '基礎' && band('00030') === '基礎', '合計3以下は基礎（1軸だけ3でも）');
 ok(band('11110') === '標準' && band('22200') === '標準' && band('02020') === '標準', '合計4〜6は標準');
-ok(band('11131') === '応用' && band('22111') === '応用' && band('22222') === '応用', '合計7以上は応用（合計10でも I・K が3でなければ応用）');
-ok(band('22330') === '発展' && band('22213') === '発展', '合計10以上で I か K が3なら発展');
+ok(band('11131') === '応用' && band('22111') === '応用' && band('22222') === '応用' && band('22330') === '応用', '合計7〜10は応用（合計10で3があっても応用）');
+ok(band('22331') === '発展' && band('23222') === '発展' && band('22232') === '発展' && band('22223') === '発展', '合計11以上で T・I・P・K のどれかが3なら発展');
+ok(band('32222') === '応用' && band('22222') === '応用', '合計11でも、3が V（計算量）だけなら応用（長いだけでは発展にしない）');
 ok(band('11331') === '応用', '合計9なら、I=3 でも応用');
-ok(['基礎', '標準', '応用', '発展'].map((n, i) => bandOf(ax(['00000', '22000', '22111', '22330'][i])).level).join() === '0,1,2,3', '計算帯 → 既存の段階 0〜3');
+ok(['基礎', '標準', '応用', '発展'].map((n, i) => bandOf(ax(['00000', '22000', '22111', '22331'][i])).level).join() === '0,1,2,3', '計算帯 → 既存の段階 0〜3');
 
 // 帯の差（v0.68.0）：目安の秒数は帯ごとの範囲に入り、上の帯ほど中央値がはっきり長い。どの分野にも応用が BAND_MIN 以上
 {
@@ -200,11 +206,17 @@ ok(['基礎', '標準', '応用', '発展'].map((n, i) => bandOf(ax(['00000', '2
   }
   const med = (a) => { const s = [...a].sort((x, y) => x - y); return s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
   const by = (lv, f) => TEMPLATES.filter(t => bandOf(t.axes).level === lv).map(f);
-  const secM = [0, 1, 2].map(lv => med(by(lv, t => t.sec))), loadM = [0, 1, 2].map(lv => med(by(lv, t => loadOf(t.axes))));
-  ok(secM[1] >= secM[0] * 2 && secM[2] >= secM[1] * 1.5, `目安の秒数の中央値が帯ごとにはっきり違う（${secM.join(' → ')}）`);
-  ok(loadM[0] < loadM[1] && loadM[1] < loadM[2] && loadM[2] - loadM[0] >= 5, `負荷の中央値（${loadM.join(' → ')}）`);
+  const secM = [0, 1, 2, 3].map(lv => med(by(lv, t => t.sec))), loadM = [0, 1, 2, 3].map(lv => med(by(lv, t => loadOf(t.axes))));
+  ok(secM[1] >= secM[0] * 2 && secM[2] >= secM[1] * 1.5 && secM[3] >= secM[2] * 1.5, `目安の秒数の中央値が帯ごとにはっきり違う（${secM.join(' → ')}）`);
+  ok(loadM[0] < loadM[1] && loadM[1] < loadM[2] && loadM[2] < loadM[3] && loadM[2] - loadM[0] >= 5 && loadM[3] - loadM[2] >= 3, `負荷の中央値（${loadM.join(' → ')}）`);
   ok(Math.max(...by(0, t => t.sec)) < Math.min(...by(2, t => t.sec)), '基礎の最長より応用の最短が長い');
-  for (const topic of Object.keys(GEN)) ok(poolFor(topic, { band: 2 }).length >= BAND_MIN, `${topic}：応用が${BAND_MIN}種類以上（${poolFor(topic, { band: 2 }).length}）`);
+  ok(Math.max(...by(1, t => t.sec)) < Math.min(...by(3, t => t.sec)) && Math.max(...by(2, t => t.sec)) <= Math.min(...by(3, t => t.sec)), '標準・応用の最長より発展の最短が長い');
+  ok(by(3, t => loadOf(t.axes)).every(L => L >= 11) && by(2, t => loadOf(t.axes)).every(L => L >= 7 && L <= 11), '発展は負荷11以上、応用は7〜11');
+  for (const lv of [2, 3]) for (const topic of Object.keys(GEN)) ok(poolFor(topic, { band: lv }).length >= BAND_MIN, `${topic}：${BANDS.find(b => b.level === lv).label}が${BAND_MIN}種類以上（${poolFor(topic, { band: lv }).length}）`);
+  // 数II・数IIIの分け方（v0.70.0）：数IIの微積分は整式だけ（e・log・三角関数・根号を含まない）、数IIIの微分・積分は数IIの整式だけの問題を持たない
+  for (const t of poolFor('calc2')) for (let s = 0; s < 20; s++) { const p = makeFromTemplate(t.id, s); ok(!/\\(log|sin|cos|tan|sqrt)|e\^|\\pi/.test(p.q + p.a), `数IIの微積分に数IIIの関数：${t.id} ${p.q} → ${p.a}`); }
+  for (const t of [...poolFor('diff'), ...poolFor('int')]) ok(!MOVED_TO_CALC2.includes(t.id) && !t.id.startsWith('calc2.'), `数IIIの分野に数IIのテンプレート：${t.id}`);
+  for (const topic of ['calc2', 'diff', 'int']) for (const lv of [0, 1, 2, 3]) ok(poolFor(topic, { band: lv }).length >= 2, `${topic} の${BANDS.find(b => b.level === lv).label}が2種類以上（${poolFor(topic, { band: lv }).length}）`);
 }
 
 // ---------------------------------------------------------------- 5. ヒント（v0.62.0）
@@ -283,6 +295,22 @@ console.log(`  ヒントの文章 ${hintChecked} 件を KaTeX で確かめた`);
   ok(!('MODES' in D) && !('cardChoices' in D), '混合・実戦のモード（MODES・cardChoices）は無い');
   ok(D.bestKey('int', null) === 'int' && D.bestKey('int', 2) === 'int@2', '自己ベストの鍵は「分野」か「分野@段階」');
   ok(Array.from({ length: 200 }, () => makeProblem('mix', { mode: 'C' })).every(p => TEMPLATES.some(t => t.id === p.id)), '古い mode を渡しても、ふつうに出題する');
+}
+
+// ---------------------------------------------------------------- 8. 数IIの微積分を分けた（v0.70.0）：以前の記録との互換
+{
+  const D = await import('../js/drill.js');
+  ok(D.TOPICS.map(t => t.id).slice(0, 3).join() === 'calc2,diff,int' && D.TOPICS.every(t => t.id === 'mix' || GEN[t.id]), '分野は 数IIの微積分・数IIIの微分・数IIIの積分 の順で、どれも出題できる');
+  for (const id of MOVED_TO_CALC2) {
+    const p = makeFromTemplate(id, 7);
+    ok(p && p.id === id && p.topic === 'calc2' && templateById(id).topic === 'calc2', `移したテンプレート ${id} は同じ ID で引けて、数IIの微積分に入る`);
+  }
+  // 以前の記録（移したテンプレートの ID）も、解法カードの手応えに数える
+  const T0 = 1_800_000_000_000;
+  const old = ['int.one-sixth', 'int.area-parabola-line', 'diff.cubic-extremum'].flatMap((d, j) => Array.from({ length: 5 }, (_, k) => ({ d, s: 10 * j + k, t: T0 + 10 * j + k, ok: 1, ms: 30000 })));
+  const f = D.drillFeel(old, T0 + 1e6);
+  ok(f.find(x => x.card === 'area') && f.find(x => x.card === 'area').n === 10 && f.find(x => x.card === 'monotonic'), `移したテンプレートの古い記録もカードに数える（${f.map(x => `${x.card}:${x.n}`)}）`);
+  ok(D.bestKey('diff', 3) === 'diff@3' && D.bestKey('calc2', null) === 'calc2', '自己ベストの鍵（数IIIの微分・積分は以前と同じ鍵）');
 }
 
 console.log(`drill_templates: ${pass} passed, ${fail} failed`);
