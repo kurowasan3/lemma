@@ -2613,6 +2613,8 @@
    "format": "lemma-input/1",
    "spec": "(1) $n$：2\n(2) x^2/4+qx+q^2"
   },
+  "technique_main": "恒等式・係数比較",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "多項式",
@@ -4927,6 +4929,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) $a$：(-1)^(n+1)n ; $b$：(-1)^(n+1)(n+1)"
   },
+  "technique_main": "剰余の定理・整式の割り算",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "重解",
@@ -15427,6 +15431,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) 記述\n(3) a>1"
   },
+  "technique_main": "増減表とグラフの概形",
+  "technique_support": [
+   "微分による不等式の証明",
+   "因数分解（たすき掛け・1つの文字について整理）"
+  ],
   "methods": [],
   "tags": [
    "合成関数",

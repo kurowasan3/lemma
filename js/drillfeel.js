@@ -10,7 +10,7 @@
 //   習熟の判定（js/mastery.js の 未学習・学習中・要復習・習得。記述問題の自己採点が土台）とは別の物差しなので、言葉も分ける。
 // ・しきい値は案（記録がたまったら見直す）。
 
-export const FILE_VERSION = '0.70.0';
+export const FILE_VERSION = '0.70.1';
 
 export const FEEL = {
   window: 10,      // 直近何回を見るか

@@ -1,0 +1,31 @@
+﻿問題ID,主な解法（管理表に書く値）,補助の解法（管理表に書く値）,変更前の主な解法（自動）,変更前のすべての結びつき,理由
+A-COM-124,数え上げの基本（基準を決めて分ける）,補助の解法なし,recurrence,count・recurrence,不動点をもつ単調な写像の数え上げ（漸化式ではない）
+A-COM-498,数え上げの基本（基準を決めて分ける）,対応（全単射）で数える,recurrence,count・recurrence,関数の個数を集合と対応で数える（漸化式ではない）
+B-SEQ-117,漸化式の解法（2項間）,内積の利用,discriminant,discriminant・inner-product,分数型漸化式（特性方程式の重解）と垂直条件（判別式は使わない）
+I-QF-006,判別式,平方完成,tangent,discriminant・tangent,(1) 判別式、(2) 頂点形 a(x-p)^2
+I-QF-067,判別式,平方完成,tangent,discriminant・tangent,(1) 頂点形、(2) 判別式
+I-QF-133,判別式,補助の解法なし,tangent,discriminant・tangent,連立した2次方程式の判別式 D=0（微分は使わない）
+I-QF-136,平方完成,補助の解法なし,tangent,tangent,x 軸に接する放物線を頂点形 a(x-p)^2 で置く（微分は使わない）
+II-CAL-011,剰余の定理・整式の割り算,補助の解法なし,discriminant,discriminant・mod・monotonic,(x-a)^2 で割った余り。f(a)=f'(a)=0（判別式・合同式は使わない）
+II-CAL-049,剰余の定理・整式の割り算,増減表とグラフの概形、対称性の利用,remainder,remainder・monotonic・reflection,次数下げと増減。g(x)=f(-x) のグラフの対称性
+II-CAL-076,対称性の利用,面積（上下関係と交点）,symmetry,symmetry・area・conic,2本の放物線の共通部分の面積（2次曲線の焦点・準線は使わない）
+II-CAL-288,恒等式・係数比較,対称点・折れ線の最短,reflection,identity・reflection,恒等式が次数の比較で成り立たないことが核心。対称点の式も使う
+II-EQ-085,絶対値のはずし方,補助の解法なし,abs-value,abs-value・reflection,折れ線関数の逆関数（対称点・最短経路は使わない）
+II-EQ-107,恒等式・係数比較,補助の解法なし,discriminant,discriminant・identity,(x-β)^3 との係数比較と整数の議論（判別式は使わない）
+II-EQ-232,置き換え,解と係数の関係,substitution,vieta・substitution・squeeze,相反方程式と解の範囲からの決定（極限のはさみうちではない）
+II-GEO-143,判別式,補助の解法なし,tangent,discriminant・tangent,円の束を y=3 と連立し、判別式 0 で接する条件
+II-TRI-132,加法定理・倍角・和積,不定方程式（積の形・大小で絞る）,addition,diophantine・squeeze・addition,加法定理と整数の絞り込み（極限のはさみうちではない）
+III-DIF-058,恒等式・係数比較,補助の解法なし,discriminant,discriminant,次数と係数の比較（判別式は使わない）
+III-DIF-108,剰余の定理・整式の割り算,補助の解法なし,discriminant,discriminant・mod・monotonic,(x+1)^2 で割り切れる条件。g(-1)=g'(-1)=0（判別式・合同式は使わない）
+III-DIF-394,増減表とグラフの概形,微分による不等式の証明、因数分解（たすき掛け・1つの文字について整理）,recurrence,factor-grouping・ineq-proof・recurrence,補関数の不動点の範囲を増減・極限で求める（漸化式ではない）
+III-INT-002,部分分数分解,置換積分,telescope,partial-frac・telescope,(1) 置換 t=1-x、(2) 部分分数分解。和は出てこない（telescope を外す）
+III-INT-105,部分分数分解,三角関数による置換,telescope,partial-frac・telescope,割り算・重なった因数を含む部分分数分解・x=2tanθ の置換
+III-INT-167,部分分数分解,恒等式・係数比較、置換積分,telescope,identity・partial-frac・telescope,恒等式で係数を決め、分母の微分の形に分けて対数にする
+III-INT-256,微分の計算（積・商・合成関数）,部分分数分解,telescope,partial-frac・telescope,与えられた原始関数を微分して確かめる（逆正接の微分）。分解は考え方の中だけ
+III-INT-306,部分分数分解,恒等式・係数比較、加法定理・倍角・和積、三角関数による置換,telescope,partial-frac・telescope・addition,恒等式・tan(π/8)・√2x±1=tanθ の置換
+III-INT-420,部分分数分解,補助の解法なし,telescope,partial-frac・telescope,部分分数分解だけ
+III-INT-711,凸性（接線・弦との比較）,補助の解法なし,reflection,reflection,上に凸な関数と弦（折れ線）の比較（最短経路ではない）
+III-LIM-026,漸化式の解法（2項間）,補助の解法なし,reflection,reflection,x_n=f(x_{n-1}) を解き、折れ線の長さを無限等比級数で求める（最短経路ではない）
+X-MIX-065,恒等式・係数比較,補助の解法なし,identity,identity・recurrence,1次変換で動かない点と直線（漸化式ではない）
+X-MIX-081,場合分け,補助の解法なし,reflection,case-split・reflection,折れ線関数の周期点を記号列で場合分け（最短経路ではない）
+X-MIX-092,中間値の定理,場合分け,recurrence,case-split・recurrence・ivt,関数方程式。不動点の集合と中間値の定理（漸化式ではない）

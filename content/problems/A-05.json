@@ -5799,6 +5799,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) 20"
   },
+  "technique_main": "数え上げの基本（基準を決めて分ける）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "写像",
@@ -22026,6 +22028,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 196個\n(2) 756個"
   },
+  "technique_main": "数え上げの基本（基準を決めて分ける）",
+  "technique_support": [
+   "対応（全単射）で数える"
+  ],
   "methods": [],
   "tags": [
    "関数の個数",

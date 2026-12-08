@@ -4760,6 +4760,10 @@
   "idea": {
    "tex": "$\\tan(\\alpha+2\\beta)=\\dfrac{q^2-1+2pq}{p(q^2-1)-2q}$．分母が負・0・正で場合分けし，正のときは「値 $\\geqq1$」から $(p-1)(q^2-1)\\leqq2q(p+1)$ を得て $p,q$ を有限個に絞る．"
   },
+  "technique_main": "加法定理・倍角・和積",
+  "technique_support": [
+   "不定方程式（積の形・大小で絞る）"
+  ],
   "methods": [],
   "tags": [
    "加法定理",

@@ -9,7 +9,7 @@
    旧「解法」列〈v0.29.1 から読まない〉・解法の列が無いのに content に明示の指定がある）を確かめる。
 3. 書き出したデータ全体：主は1問に1つまで・主は結びつき（ids）に含まれる・nomain／manual が content の指定と一致・
    全問が規則どおり（指定のある問題は指定どおり、無い問題はタグから自動）・指定に誤りが無い・旧形式の techniques が無い。
-4. 判定の記録（link_review.csv）：「誤り」で外した問題はそのカードの主に戻らない、「正しい」「新しく主に」「保留」は主のまま。
+4. 判定の記録（link_review.csv。同じ問題・解法は後の記録が優先）：「誤り」で外した問題はそのカードの主に戻らない、「正しい」「新しく主に」「保留」は主のまま。
 5. 管理表で指定した問題の照合（spec_check.csv）：期待する主・補助とアプリのデータ、content の指定と管理表のコピーの値。
 6. タグの無いカードは指定した問題にだけ結びつく。circle-tangent は誤分類の3問に付かず、v0.29.0 の3問には補助として付く。
 """
@@ -25,9 +25,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 from build_app_data import MISSING, NO_MAIN, NO_SUPPORT, select_techniques, spec_errors, technique_spec  # noqa: E402
 
-REVIEWS = ['docs/audit/2026-11-23/techlinks/link_review.csv', 'docs/audit/2026-11-24/tangent/link_review.csv']
+REVIEWS = ['docs/audit/2026-11-23/techlinks/link_review.csv', 'docs/audit/2026-11-24/tangent/link_review.csv',
+           'docs/audit/2026-12-08/technique-audit/link_review.csv']  # 後の記録が前の判定を上書きする
 SPECS = ['docs/audit/2026-11-24/spec-nomain/spec_check.csv', 'docs/audit/2026-11-24/circle-tangent/spec_check.csv',
-         'docs/audit/2026-11-24/technique-split/spec_check.csv']
+         'docs/audit/2026-11-24/technique-split/spec_check.csv', 'docs/audit/2026-12-08/technique-audit/spec_check.csv']
 bad = []
 
 
@@ -184,16 +185,18 @@ for i, p in probs.items():
     n_auto += how == 'auto'
 
 # 4. 判定の記録
-n = 0
+n, latest = 0, {}
 for rel in REVIEWS:
     for r in csv.DictReader(open(ROOT / rel, encoding='utf-8-sig')):
         n += 1
-        got = (main.get(r['問題ID']) or [None])[0]
-        how = r.get('対応', '外した')
-        if r['判定'] == '誤り' and how.startswith('外した'):
-            expect(got != r['解法ID'], f'{r["問題ID"]} が「{r["解法"]}」の主な解法に戻っている（{r["根拠"]}）')
-        if r['判定'] in ('正しい', '新しく主に', '保留'):
-            expect(got == r['解法ID'], f'{r["問題ID"]} の主な解法が「{r["解法"]}」でなくなった（今は {got}。判定：{r["判定"]}）')
+        latest[(r['問題ID'], r['解法ID'])] = r  # 同じ問題・解法の判定は後の記録を使う（前の記録は履歴として残す）
+for r in latest.values():
+    got = (main.get(r['問題ID']) or [None])[0]
+    how = r.get('対応', '外した')
+    if r['判定'] == '誤り' and how.startswith('外した'):
+        expect(got != r['解法ID'], f'{r["問題ID"]} が「{r["解法"]}」の主な解法に戻っている（{r["根拠"]}）')
+    if r['判定'] in ('正しい', '新しく主に', '保留'):
+        expect(got == r['解法ID'], f'{r["問題ID"]} の主な解法が「{r["解法"]}」でなくなった（今は {got}。判定：{r["判定"]}）')
 
 
 # 5. 管理表で指定した問題の照合（v0.28.x の記録は旧「解法」列の値、v0.29.0 の記録は新しい2列の値）
