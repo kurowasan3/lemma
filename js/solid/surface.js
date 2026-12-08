@@ -8,7 +8,7 @@
 //   - F が計算できない点（0 で割る・負の数の sqrt など）は D の外として扱う（曲線は切れる）
 //   - 文字の定数（a など）は立体と同じ（ineq.js の paramNames・parseSolid）。z は使えない
 import * as IQ from './ineq.js';
-export const FILE_VERSION = '0.67.0';
+export const FILE_VERSION = '0.68.0';
 export const MAX_DOM = IQ.MAX_PARTS - 1;   // 定義域の条件の数（曲面の式で 1 つ使う）
 export const SLICE_N = 400;                // 切り口の曲線の標本（D_t の長さに比例して分ける）
 export const DOM_N = 512;                  // D_t を探す標本

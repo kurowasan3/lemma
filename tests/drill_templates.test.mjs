@@ -14,7 +14,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
-import { GEN, TEMPLATES, formOK, makeProblem, makeFromTemplate, templateById, bandOf, poolFor, BAND_MIN, BANDS, cardChoices, DRILL_CARDS } from '../js/drill.js';
+import { GEN, TEMPLATES, formOK, makeProblem, makeFromTemplate, templateById, bandOf, loadOf, SEC_RANGE, poolFor, BAND_MIN, BANDS, cardChoices, DRILL_CARDS } from '../js/drill.js';
 import { parseSpec, checkField } from '../js/answer.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -65,7 +65,7 @@ for (const [topic, list] of Object.entries(GEN)) {
   });
 }
 Math.random = realRandom;
-ok(templates === 54, `テンプレートの数 ${templates}（54 のはず。増減したらこのテストを直す）`);
+ok(templates === 72, `テンプレートの数 ${templates}（72 のはず。増減したらこのテストを直す）`);
 
 // ---------------------------------------------------------------- 2. makeProblem で出題される
 seed(42);
@@ -182,19 +182,30 @@ for (const topic of [...TOPICS_OF_GEN, 'mix']) for (let k = 0; k < 30; k++) {
   ok(topic === 'mix' || p.topic === topic, `makeProblem(${topic}) が別の分野を出した：${p.id}`);
 }
 
-// 計算帯（第5.3節）：上から順に判定
+// 計算帯（v0.68.0）：5軸の合計（負荷）で決める。発展は合計10以上で、発想か技巧性が3
 const ax = (s) => ({ V: +s[0], T: +s[1], I: +s[2], P: +s[3], K: +s[4] });
 const band = (s) => bandOf(ax(s)).name;
-ok(band('00000') === '基礎' && band('11111') === '基礎', '全部1以下は基礎');
-ok(band('20000') === '標準' && band('22000') === '標準' && band('02020') === '標準', '2があり、2以上が2つまでは標準');
-ok(band('22200') === '応用', '2以上が3つは応用');
-ok(band('30000') === '応用' && band('00300') === '応用', 'どれかが3なら応用');
-ok(band('00302') === '応用', 'I=3 でも、ほかの2以上が1つだけなら応用');
-ok(band('20302') === '発展' && band('22003') === '発展', 'I=3 または K=3 で、ほかの2以上が2つなら発展');
-ok(band('30030') === '応用', 'V・P が3でも I・K が3でなければ発展にならない');
-ok(band('00303') === '応用', 'I=3・K=3 でも、ほかの2以上が1つ（相手の3）だけなら応用');
-ok(band('20303') === '発展', 'I=3・K=3 で、ほかに V=2 があれば発展');
-ok(['基礎', '標準', '応用', '発展'].map((n, i) => bandOf(ax(['00000', '20000', '30000', '20302'][i])).level).join() === '0,1,2,3', '計算帯 → 既存の段階 0〜3');
+ok(band('00000') === '基礎' && band('11100') === '基礎' && band('00030') === '基礎', '合計3以下は基礎（1軸だけ3でも）');
+ok(band('11110') === '標準' && band('22200') === '標準' && band('02020') === '標準', '合計4〜6は標準');
+ok(band('11131') === '応用' && band('22111') === '応用' && band('22222') === '応用', '合計7以上は応用（合計10でも I・K が3でなければ応用）');
+ok(band('22330') === '発展' && band('22213') === '発展', '合計10以上で I か K が3なら発展');
+ok(band('11331') === '応用', '合計9なら、I=3 でも応用');
+ok(['基礎', '標準', '応用', '発展'].map((n, i) => bandOf(ax(['00000', '22000', '22111', '22330'][i])).level).join() === '0,1,2,3', '計算帯 → 既存の段階 0〜3');
+
+// 帯の差（v0.68.0）：目安の秒数は帯ごとの範囲に入り、上の帯ほど中央値がはっきり長い。どの分野にも応用が BAND_MIN 以上
+{
+  for (const t of TEMPLATES) {
+    const b = bandOf(t.axes), [lo, hi] = SEC_RANGE[b.level];
+    ok(t.sec >= lo && t.sec <= hi, `${t.id}：目安の秒数 ${t.sec} が${b.label}の範囲 ${lo}〜${hi} に入らない`);
+  }
+  const med = (a) => { const s = [...a].sort((x, y) => x - y); return s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
+  const by = (lv, f) => TEMPLATES.filter(t => bandOf(t.axes).level === lv).map(f);
+  const secM = [0, 1, 2].map(lv => med(by(lv, t => t.sec))), loadM = [0, 1, 2].map(lv => med(by(lv, t => loadOf(t.axes))));
+  ok(secM[1] >= secM[0] * 2 && secM[2] >= secM[1] * 1.5, `目安の秒数の中央値が帯ごとにはっきり違う（${secM.join(' → ')}）`);
+  ok(loadM[0] < loadM[1] && loadM[1] < loadM[2] && loadM[2] - loadM[0] >= 5, `負荷の中央値（${loadM.join(' → ')}）`);
+  ok(Math.max(...by(0, t => t.sec)) < Math.min(...by(2, t => t.sec)), '基礎の最長より応用の最短が長い');
+  for (const topic of Object.keys(GEN)) ok(poolFor(topic, { band: 2 }).length >= BAND_MIN, `${topic}：応用が${BAND_MIN}種類以上（${poolFor(topic, { band: 2 }).length}）`);
+}
 
 // ---------------------------------------------------------------- 5. ヒント（v0.62.0）
 // アプリと同じ区切り（$…$）で数式を取り出し、KaTeX（vendor/katex.min.js）で描けるか確かめる。$$ は別表示の区切りになるので使わない
