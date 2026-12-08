@@ -4,7 +4,7 @@
    ライトとダークは別の表で決める（ダークは単純な反転ではない）。
    ====================================================================== */
 :root {
-  --lemma-version: '0.68.0';
+  --lemma-version: '0.69.0';
   /* 中立 */
   --bg: #f1f4f8;              /* 地 */
   --surface: #ffffff;         /* カード */
@@ -1428,21 +1428,6 @@ body[data-tab="search"] #bird { bottom: calc(var(--tabbar-h) + env(safe-area-ins
 .tech-drill { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }   /* .panel は「あなたの習熟」だけに使う（テストと画面の前提） */
 .tech-drill .btn { min-height: var(--tap); display: inline-flex; align-items: center; text-decoration: none; }
 
-/* 練習のしかた（通常・混合・実戦）・混合の解法の選択・実戦の残り時間（v0.66.0） */
-.dmode { margin: 10px 0 2px; }
-.dmode button { min-height: var(--tap); }
-.dmode-note { margin: 2px 0 4px; }
-.drill .dchoice { margin: 10px 0; }
-.drill .dch-q { margin: 0 0 6px; font-weight: 700; font-size: 14px; color: var(--ink-2); }
-.drill .dch-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.drill .dch-opt { min-height: var(--tap); white-space: normal; line-height: 1.4; font-size: 14px; padding: 8px 10px; }
-.drill .dch-opt.ok { border-color: var(--ok, #2e8b57); background: var(--ok-soft, transparent); }
-.drill .dch-opt.ng { border-color: var(--bad); background: var(--bad-soft); }
-.drill .dch-opt:disabled { opacity: 1; cursor: default; }
-.drill .dch-fb { margin-top: 8px; font-size: 14px; line-height: 1.7; }
-.drill .dch-fb:empty { display: none; }
-.drill .dtimer { margin: 4px 0 0; text-align: right; font-size: 13px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.drill .dtimer.low { color: var(--bad-ink); }
 
 /* 計算の手応え・間違えた問題の解法（v0.67.0） */
 .dfeel-h { margin-top: 22px; }
@@ -1467,7 +1452,6 @@ body[data-tab="search"] #bird { bottom: calc(var(--tabbar-h) + env(safe-area-ins
 /* 計算トップの順番・次の一手・帯と目安・結果の1問ずつ（v0.68.0） */
 .dstep { display: flex; align-items: center; gap: 8px; margin: 18px 0 2px; font-size: 15px; font-weight: 700; color: var(--ink); }
 .dstep span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-size: 12px; }
-.drec { color: var(--ink); font-weight: 600; }
 .dnext { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 12px 0 4px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: var(--radius); background: var(--card); }
 .dnext b { font-size: 14px; }
 .dnext .btn { min-height: var(--tap); display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
@@ -1480,6 +1464,7 @@ body[data-tab="search"] #bird { bottom: calc(var(--tabbar-h) + env(safe-area-ins
 .drill #dhint.dshow { border-color: var(--bad); color: var(--bad-ink); }
 .drill .dhint-note { margin: 6px 0 0; }
 .dsum { margin: 10px 0 6px; }
+.dset-note { margin: 2px 0 6px; }
 .drows { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 6px; }
 .drows li { display: grid; grid-template-columns: 22px 1fr; gap: 2px 8px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
 .drows .dr-mark { font-weight: 700; grid-row: span 2; }

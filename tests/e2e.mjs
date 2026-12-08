@@ -169,45 +169,25 @@ try {
     }
     await page.click('#dquit'); await page.waitForTimeout(600);
     ok(page.url().endsWith('#tech=partial-frac'), `集中練習をやめるとカードに戻る（${page.url()}）`);
-    // 混合 C（v0.66.0）：解く前に解法を選ぶ。選ぶまで解く欄は出ない。記録に md:'C'・pk・pc
-    await page.goto(U + '#today'); await page.waitForTimeout(300);
-    await page.goto(U + '#drill'); await page.waitForTimeout(500);
-    await page.locator('.dmode button', { hasText: '混合' }).click(); await page.waitForTimeout(300);
-    ok(await page.locator('.drill-card').count() === 1 && await page.locator('.drill-card[data-t="mix"]').count() === 1, '混合はミックスだけ');
-    await page.locator('.drill-card[data-t="mix"]').click(); await page.waitForTimeout(500);
-    ok(await page.locator('.dch-opt').count() === 4 && !(await page.locator('#dans').isVisible()), '混合：選択肢が4つ、選ぶまで解く欄は出ない');
-    await page.locator('.dch-opt').first().click(); await page.waitForTimeout(300);
-    ok(await page.locator('#dans').isVisible() && await page.locator('.dch-opt.ok').count() >= 1 && (await page.locator('#dchfb').innerText()).length > 0, '混合：選ぶと正しい解法を示し、解く欄が出る');
-    await page.fill('#dans', '0'); await page.click('#dgo'); await page.waitForTimeout(300);
+    // 混合・実戦のモードは無い（v0.69.0）。以前の記録・設定（mode:'D'・実戦の自己ベスト「…:D」・md:'C'/'D' の記録）があっても、
+    //   計算トップはエラーなく出て、通常の自己ベストを出し、古い記録も手応えに数える。古い設定・記録は消さない
     {
-      const e = await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.log.at(-1));
-      ok(e.md === 'C' && typeof e.pk === 'string' && [0, 1].includes(e.pc), `混合の記録：${JSON.stringify(e)}`);
-    }
-    await page.click('#dquit'); await page.waitForTimeout(300);
-    // 実戦 D：残り時間が出て、ヒントは無い。記録に md:'D'
-    await page.locator('.dmode button', { hasText: '実戦' }).click(); await page.waitForTimeout(300);
-    await page.locator('.drill-card[data-t="poly"]').click(); await page.waitForTimeout(600);
-    ok((await page.locator('#dtm').innerText()).startsWith('残り') && await page.locator('#dhint').count() === 0, '実戦：残り時間が出て、ヒントは無い');
-    await page.fill('#dans', '0'); await page.click('#dgo'); await page.waitForTimeout(300);
-    ok((await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.log.at(-1))).md === 'D', '実戦の記録に md:D');
-    await page.click('#dquit'); await page.waitForTimeout(300);
-    await page.locator('.dmode button', { hasText: '通常' }).click(); await page.waitForTimeout(200);
-    ok((await page.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.mode)) === undefined, '通常に戻すと mode を消す');
-    // 実戦の時間切れ：時計を進めると結果に「時間切れ」が出て、解いていない問題は記録しない（別のページで時計を進める）
-    {
-      const P = await newPage();
-      await P.clock.install();
-      await P.goto(U + '#drill'); await P.waitForTimeout(1500);
-      await P.locator('.dmode button', { hasText: '実戦' }).click(); await P.waitForTimeout(200);
-      await P.locator('.drill-card[data-t="explog"]').click(); await P.waitForTimeout(300);
-      await P.fill('#dans', '0'); await P.click('#dgo'); await P.waitForTimeout(200);
-      const before = await P.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.log.length);
-      await P.clock.fastForward('20:00'); await P.waitForTimeout(500);
-      const sub = await P.locator('.sub').allInnerTexts();
-      const after = await P.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill.log.length);
-      ok(sub.some(t => t.includes('時間切れ')) && after === before, `実戦：時間切れで結果に移り、解いていない問題は記録しない（${sub.join('／')}・記録 ${before}→${after}）`);
-      ok(P.errors.length === 0, `実戦の時間切れでエラーが無い（${P.errors}）`);
-      await P.context().close();
+      const T1 = Date.now() - 3600000;
+      const old = [0, 1, 2, 3, 4, 5].map(k => ({ d: 'int.partial-fraction', s: 100 + k, t: T1 + k, ok: 1, ms: 20000, ...(k % 2 ? { md: 'C', pk: 'partial-frac', pc: 0 } : { md: 'D' }) }));
+      const Q = await newPage({ state: { schema: 4, drill: { size: 5, mode: 'D', best: { poly: { ok: 4, n: 5, ms: 61000, at: T1 }, 'poly:D': { ok: 5, n: 5, ms: 30000, at: T1 } }, log: old } } });
+      await Q.goto(U + '#drill'); await Q.waitForTimeout(1500);
+      ok(await Q.locator('.dmode').count() === 0 && await Q.locator('.dstep').count() === 2, '計算トップにモードの切り替えが無く、見出しは「1 難しさ → 2 分野」');
+      ok((await Q.locator('.drill-card[data-t="poly"] small').innerText()).includes('4/5'), `以前の実戦の自己ベストではなく、通常の自己ベストを出す（${await Q.locator('.drill-card[data-t="poly"] small').innerText()}）`);
+      ok(await Q.locator('.drill-card:not([disabled])').count() === 8, 'どの分野も押せる（混合で分野を止めない）');
+      ok(await Q.locator('.dfeel-row').count() >= 1, '古い混合・実戦の記録も手応えに数える');
+      await Q.locator('.drill-card[data-t="poly"]').click(); await Q.waitForTimeout(500);
+      ok(await Q.locator('#dhint').count() === 1 && await Q.locator('#dtm').count() === 0 && await Q.locator('.dch-opt').count() === 0 && await Q.locator('#dans').isVisible(), '古い mode:D があっても、ヒントあり・時間の制限なし・解法の選択なしで出題する');
+      await Q.fill('#dans', '0'); await Q.click('#dgo'); await Q.waitForTimeout(300);
+      const S = await Q.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).drill);
+      const e = S.log.at(-1);
+      ok(!('md' in e) && !('pk' in e) && S.log.length === 7 && S.log.filter(x => x.md === 'C').length === 3 && S.best['poly:D'] && S.mode === 'D', `新しい記録に md は付かず、古い記録・設定は残す（${JSON.stringify(e)}）`);
+      ok(Q.errors.length === 0, `古い記録・設定でエラーが無い（${Q.errors}）`);
+      await Q.context().close();
     }
     // 計算の手応え・間違えた問題の解法（v0.67.0）：ここまでの記録で、計算トップに解法ごとの手応えが出る。
     //   5問すべて「0」と答えて終えると、結果に「間違えた問題の解法」のカードへのリンクが出る
@@ -215,7 +195,7 @@ try {
       const P = await newPage();
       await P.goto(U + '#drill'); await P.waitForTimeout(1500);
       // 計算トップの順番の見出しと、記録・自己ベストの説明（v0.68.0）
-      ok(await P.locator('.dstep').count() === 3 && (await P.locator('.drec').innerText()).includes('自己ベスト'), '計算トップに①②③の見出しと、記録・自己ベストの説明');
+      ok(await P.locator('.dstep').count() === 2 && (await P.locator('.dset-note').innerText()).includes('自己ベスト'), '計算トップに「1 難しさ → 2 分野」の見出しと、記録・自己ベストの説明');
       ok(await P.locator('.dnext').count() === 0, '記録が無いうちは「次の一手」を出さない');
       await P.evaluate(() => window.scrollTo(0, 200));
       await P.locator('.dband button').nth(1).click(); await P.waitForTimeout(200);
@@ -243,8 +223,9 @@ try {
       // 同じ問題で不正解を重ねると、計算トップの上に「次の一手」（復習どき・練習中の先頭）が出る
       //   （開いているページが状態を書き戻さないよう、記録を足した状態で別のページを開く）
       {
-        const raw = await P.evaluate(() => { const S = JSON.parse(localStorage.getItem('lemma.v2')); const e = S.drill.log.at(-1);
-          for (let k = 1; k <= 6; k++) S.drill.log.push({ ...e, s: e.s + k, t: e.t + k, ok: 0 }); return JSON.stringify(S); });
+        const raw = await P.evaluate(() => { const S = JSON.parse(localStorage.getItem('lemma.v2')); const t = S.drill.log.at(-1).t;
+          // 解法カードのある決まったテンプレートで足す（最後の問題をまねると、カードの無いテンプレートのとき「次の一手」が出ず、たまに落ちていた）
+          for (let k = 1; k <= 6; k++) S.drill.log.push({ d: 'int.partial-fraction', s: 900 + k, t: t + k, ok: 0, ms: 30000 }); return JSON.stringify(S); });
         const Q = await newPage({ raw });
         await Q.goto(U + '#drill'); await Q.waitForTimeout(1500);
         const n = await Q.locator('.dnext').count();

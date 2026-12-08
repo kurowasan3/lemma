@@ -3,12 +3,14 @@
 //
 // ・数えるのは、そのカードを使う問題の直近 FEEL.window 回。カードは、テンプレートの req・short（問題ごとの指定 cards があればそれ）。
 // ・見るもの：独力の正解（ヒントを開かずに正解）の割合・目安の秒数に対する時間の比（独力の正解だけの中央値）・
-//   ヒントを開いた割合・混合（md:'C'）で解法を見分けられた割合。
+//   ヒントを開いた割合。
+// ・v0.69.0 で混合（md:'C'）・実戦（md:'D'）のモードを外した。それらの古い記録も、ふつうの1回として数える。
+//   混合の解法の選択（pk・pc）は、もう増えないので見ない（古い選択の誤りで、いつまでも「手応えあり」にならないのを避ける）。
 // ・言葉は断定しない：記録なし／記録が少ない／練習中／手応えあり／復習どき。
 //   習熟の判定（js/mastery.js の 未学習・学習中・要復習・習得。記述問題の自己採点が土台）とは別の物差しなので、言葉も分ける。
 // ・しきい値は案（記録がたまったら見直す）。
 
-export const FILE_VERSION = '0.68.0';
+export const FILE_VERSION = '0.69.0';
 
 export const FEEL = {
   window: 10,      // 直近何回を見るか
@@ -16,8 +18,6 @@ export const FEEL = {
   solo: 0.8,       // 独力の正解の割合
   time: 1.5,       // 目安の秒数に対する時間の比（中央値）
   hint: 0.2,       // ヒントを開いた割合
-  pick: 0.7,       // 混合で見分けた割合（pickMin 回以上あるときだけ見る）
-  pickMin: 3,
   staleDays: 14,   // 手応えがあっても、これだけ空いたら「復習どき」
 };
 export const FEEL_LABELS = { none: '記録なし', few: '記録が少ない', practice: '練習中', good: '手応えあり', review: '復習どき' };
@@ -46,7 +46,6 @@ export function cardFeel(log, { now = Date.now(), cardsOf, secOf } = {}) {
     const win = es.slice(-FEEL.window);
     const solo = win.filter(e => e.ok === 1 && !e.h);
     const ratios = solo.map(e => { const sec = secOf(e.d); return sec ? e.ms / (sec * 1000) : null; }).filter(r => r != null && Number.isFinite(r));
-    const picks = es.filter(e => e.md === 'C' && typeof e.pk === 'string' && (e.pc === 0 || e.pc === 1)).slice(-FEEL.window);
     const f = {
       card,
       n: es.length,
@@ -55,15 +54,13 @@ export function cardFeel(log, { now = Date.now(), cardsOf, secOf } = {}) {
       soloRate: win.length ? solo.length / win.length : 0,
       timeRatio: median(ratios),
       hintRate: win.length ? win.filter(e => e.h >= 1).length / win.length : 0,
-      pickN: picks.length,
-      pickOK: picks.filter(e => e.pc === 1).length,
       last: es.length ? es.at(-1).t : null,
     };
     f.days = f.last == null ? null : (now - f.last) / 86400000;
     const last3 = es.slice(-3);
     f.recentMiss = last3.length === 3 && last3.filter(e => e.ok !== 1).length >= 2;
     const meets = f.soloRate >= FEEL.solo && f.timeRatio != null && f.timeRatio <= FEEL.time && f.hintRate <= FEEL.hint
-      && (f.pickN < FEEL.pickMin || f.pickOK / f.pickN >= FEEL.pick) && !f.recentMiss;
+      && !f.recentMiss;
     f.status = f.n < FEEL.minN ? 'few' : meets ? (f.days >= FEEL.staleDays ? 'review' : 'good') : 'practice';
     out.push(f);
   }
@@ -75,6 +72,5 @@ export function feelText(f) {
   const parts = [`独力の正解 ${f.soloN}/${f.w}`];
   if (f.timeRatio != null) parts.push(`時間 ${f.timeRatio.toFixed(1)}倍`);
   parts.push(`ヒント ${Math.round(f.hintRate * 100)}%`);
-  if (f.pickN) parts.push(`見分け ${f.pickOK}/${f.pickN}`);
   return parts.join('・');
 }

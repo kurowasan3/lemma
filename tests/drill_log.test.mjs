@@ -142,7 +142,8 @@ function oldMerge(L, R) {
   ok(mergeState(withDrill([E(1)]), withDrill([E(1, { h: 2 })])).drill.log[0].h === 2, '合わせると、ヒントの段数のある方（項目の多い方）が残る');
   // モード（v0.65.0）：集中練習は md:'B'。それ以外の値は誤り
   ok(!audit(withDrill([E(1, { md: 'B' })]), { drillIds: new Set(ids), now: T0 + 1e7 }).warnings.some(w => w.code === 'drill_log_bad_value'), "md:'B' は正しい値");
-  // 混合 C の選択（v0.66.0）：pk（カードID）と pc（1|0）は md:'C' のときだけ
+  // 混合 C の選択（v0.66.0）：pk（カードID）と pc（1|0）は md:'C' のときだけ。
+  //   v0.69.0 で混合・実戦のモードは外したが、以前の記録（md:'C'・'D'）は正しい値として受け付け続ける
   ok(!audit(withDrill([E(1, { md: 'C', pk: 'parts', pc: 1 }), E(2, { md: 'D' })]), { drillIds: new Set(ids), now: T0 + 1e7 }).warnings.some(w => w.code === 'drill_log_bad_value'), "md:'C' の pk・pc と md:'D' は正しい値");
   for (const bad of [{ md: 'C', pk: 'parts' }, { md: 'C', pc: 1 }, { md: 'A', pk: 'parts', pc: 1 }, { pk: 'parts', pc: 1 }, { md: 'C', pk: '', pc: 0 }, { md: 'C', pk: 'parts', pc: 2 }])
     ok(audit(withDrill([E(1, bad)]), { drillIds: new Set(ids), now: T0 + 1e7 }).warnings.some(w => w.code === 'drill_log_bad_value'), `混合の選択の誤り ${JSON.stringify(bad)}`);

@@ -2,7 +2,7 @@
 //   node tests/drill_feel.test.mjs
 // ・記録なし・記録が少ない・練習中・手応えあり・復習どき の判定（しきい値の境目）
 // ・直近 FEEL.window 回だけを見る・ヒントを開いた正解は独力に数えない・答えを見た（h=4）は不正解
-// ・混合（md:'C'）の見分け・直近3回のうち2回の誤り・並べる順
+// ・古い混合・実戦の記録の扱い（v0.69.0）・直近3回のうち2回の誤り・並べる順
 // ・テンプレートの解法カード（req・short）と、問題ごとの指定（int.classic の cards）で数える
 import { cardFeel, feelText, FEEL, FEEL_LABELS } from '../js/drillfeel.js';
 import { drillFeel, makeFromTemplate, templateById, TEMPLATES } from '../js/drill.js';
@@ -56,15 +56,14 @@ ok(one([E(1), E(2), E(3), E(4), E(5)]).status === 'good', '5回すべて独力�
   ok(one(log2).status === 'good', '13 日なら「手応えあり」');
   ok(one(Array.from({ length: 6 }, (_, k) => E(k, { ok: 0, t: NOW - 30 * DAY + k }))).status === 'practice', '手応えが無いまま空いたら「練習中」のまま');
 }
-// 混合の見分け：3回以上のときだけ見る
+// 以前の混合（md:'C'・pk・pc）・実戦（md:'D'）の記録（v0.69.0 でモードを外した）：ふつうの1回として数え、解法の選択の誤りでは止めない
 {
   const base = Array.from({ length: 6 }, (_, k) => E(k));
   const C = (k, pc) => E(10 + k, { md: 'C', pk: pc ? 'c' : 'z', pc });
-  ok(one([...base, C(1, 0), C(2, 0)]).status === 'good', '見分けが2回だけなら見ない');
-  const f = one([...base, C(1, 0), C(2, 0), C(3, 1)]);
-  ok(f.pickN === 3 && f.pickOK === 1 && f.status === 'practice', '見分け 1/3 は「練習中」');
-  ok(one([...base, C(1, 1), C(2, 1), C(3, 0)]).status === 'practice', '見分け 2/3 は「練習中」');
-  ok(one([...base, C(1, 1), C(2, 1), C(3, 1)]).status === 'good', '見分け 3/3 は「手応えあり」');
+  const f = one([...base, C(1, 0), C(2, 0), C(3, 0)]);
+  ok(f.n === 9 && f.status === 'good' && !('pickN' in f), `古い混合の記録も数え、選択の誤りで「練習中」にしない（${f.n}・${f.status}）`);
+  ok(one([...base, E(20, { md: 'D' }), E(21, { md: 'D' })]).n === 8, '古い実戦の記録も数える');
+  ok(one([...base, C(1, 0)].map(e => ({ ...e, md: 'C' }))).status === 'good', 'すべて古い混合の記録でも動く');
 }
 // 1つの記録が複数のカードに数えられる・知らないテンプレートは数えない
 {
@@ -82,7 +81,7 @@ ok(one([E(1), E(2), E(3), E(4), E(5)]).status === 'good', '5回すべて独力�
 // 要約の文字
 {
   const f = one([...Array.from({ length: 5 }, (_, k) => E(k)), E(9, { md: 'C', pk: 'c', pc: 1 })]);
-  ok(feelText(f) === '独力の正解 6/6・時間 0.8倍・ヒント 0%・見分け 1/1', `要約：${feelText(f)}`);
+  ok(feelText(f) === '独力の正解 6/6・時間 0.8倍・ヒント 0%', `要約（古い混合の記録があっても見分けは出さない）：${feelText(f)}`);
   ok(Object.keys(FEEL_LABELS).join() === 'none,few,practice,good,review', '言葉は5つ');
 }
 
