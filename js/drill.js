@@ -5,7 +5,7 @@ import { addDrillLog } from './store.js';
 import { LEVELS } from './catalog.js';
 import { cardFeel, feelText, FEEL_LABELS, FEEL } from './drillfeel.js';
 
-export const FILE_VERSION = '0.70.0';
+export const FILE_VERSION = '0.70.1';
 
 // ---------------------------------------------------------------- 乱数・分数
 // テンプレートの中の乱数は rand を通す。makeFromTemplate が種から作った乱数に差し替えるので、

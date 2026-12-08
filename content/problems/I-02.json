@@ -266,6 +266,10 @@
   "idea": {
    "tex": "接する条件は「重解（判別式 $0$）」．情報に合わせて式を設定し直す（頂点形 $a(x-p)^2$ など）．"
   },
+  "technique_main": "判別式",
+  "technique_support": [
+   "平方完成"
+  ],
   "methods": [],
   "tags": [
    "関数の決定",
@@ -3227,6 +3231,10 @@
    "format": "lemma-input/1",
    "spec": "(1) $(a,b)$：{(-6, 1), (-30, 25)}\n(2) $p$：1/2 ; $q$：2"
   },
+  "technique_main": "判別式",
+  "technique_support": [
+   "平方完成"
+  ],
   "methods": [],
   "tags": [
    "接する条件",
@@ -7157,6 +7165,8 @@
    "format": "lemma-input/1",
    "spec": "$m$：{1, -3} ; 接点：{(1, 2), (-1, 4)}"
   },
+  "technique_main": "判別式",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "接する条件",
@@ -7303,6 +7313,8 @@
    "format": "lemma-input/1",
    "spec": "$y$：{x^2-4x+4, x^2/9-4x/3+4}"
   },
+  "technique_main": "平方完成",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "2次関数の決定",

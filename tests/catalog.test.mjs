@@ -68,7 +68,8 @@ ok(Array.isArray(CAT.pickReview(st, { size: 5 })), 'pickReview()');
   ok(T.list.every(t => t.ids.every((id, i) => i === 0 || CAT.entryById.get(t.ids[i - 1]).lv <= CAT.entryById.get(id).lv)), 'カードの問題はやさしい順');
   const bank = CAT.ENTRIES.filter(e => e.kind === 'bank').length;
   ok(T.byProblem.size / bank > 0.8, `解法に結びつく問題 ${T.byProblem.size} / ${bank}`);
-  ok(T.byId.get('recurrence').ids.every(id => (CAT.entryById.get(id).tg || []).some(t => /漸化式|不動点|階差/.test(t))), '漸化式のカードの問題は漸化式のタグをもつ');
+  // 管理表で解法を指定した問題（T.manual。例：III-LIM-026 は x_n=f(x_{n-1}) を解くがタグは「無限等比級数」「折れ線」）は除く
+  ok(T.byId.get('recurrence').ids.every(id => T.manual.has(id) || (CAT.entryById.get(id).tg || []).some(t => /漸化式|不動点|階差/.test(t))), '漸化式のカードの（自動で結びつく）問題は漸化式のタグをもつ');
 }
 
 // 推薦（v0.18）：理由はすべて決まった規則から付き、解法の候補があれば解法の理由の問題が入る

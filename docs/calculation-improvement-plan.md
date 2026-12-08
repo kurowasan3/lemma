@@ -4,8 +4,8 @@
 
 - **目的**：計算トレーニング（タブ `#drill`）の**現行の仕様**を、実装に合わせて一か所にまとめる。あわせて、改善の余地と将来構想を、現行仕様と分けて書く。
 - **基準**：
-  - アプリの版は v0.70.0（`js/app.js` の `VERSION`、`sw.js` の `lemma-v0.70.0`、`css/style.css` の `--lemma-version`）。
-  - 計算機能の版も v0.70.0（`js/drill.js`・`js/drillfeel.js`・`js/store.js` の `FILE_VERSION`）。計算機能に独自の版番号は無く、アプリと同じ版で管理している。
+  - アプリの版は v0.70.1（`js/app.js` の `VERSION`、`sw.js` の `lemma-v0.70.1`、`css/style.css` の `--lemma-version`）。
+  - 計算機能の版も v0.70.1（`js/drill.js`・`js/drillfeel.js`・`js/store.js` の `FILE_VERSION`）。計算機能に独自の版番号は無く、アプリと同じ版で管理している。（v0.70.1 は解法カードの修正だけで、計算機能は v0.70.0 と同じ）
   - 調べたコミットは main の `b763a1e`（2026-12-08、PR #52 のマージ）。
 - **最終更新日**：2026-12-08。
 - **書き方の約束**：

@@ -5421,6 +5421,10 @@
    "format": "lemma-input/1",
    "spec": "(1) $t_1$：1/4\n(2) 記述\n(3) $n$：10"
   },
+  "technique_main": "漸化式の解法（2項間）",
+  "technique_support": [
+   "内積の利用"
+  ],
   "methods": [],
   "tags": [
    "分数型漸化式",

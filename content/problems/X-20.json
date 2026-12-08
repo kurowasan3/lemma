@@ -1875,6 +1875,8 @@
     "note": "横軸が $s$，縦軸が $t$．双曲線 $(s-1)(t-1)=-1$（漸近線 $s=1$，$t=1$）上の点全体．"
    }
   ],
+  "technique_main": "恒等式・係数比較",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "直線の方程式",
@@ -3439,6 +3441,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) {-1, 1} ; {0, 1} ; {-1, 2}\n(3) {7, 8, 9, 10}"
   },
+  "technique_main": "中間値の定理",
+  "technique_support": [
+   "場合分け"
+  ],
   "methods": [],
   "tags": [
    "関数方程式",
@@ -3588,6 +3594,8 @@
    "format": "lemma-input/1",
    "spec": "(1) $x$：{2/9, 4/9, 8/9, 2/7, 4/7, 6/7}\n(2) (1+sqrt(5))/4<=a<=1\n(3) 記述"
   },
+  "technique_main": "場合分け",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "合成関数",

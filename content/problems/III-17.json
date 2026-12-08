@@ -72,6 +72,10 @@
   "idea": {
    "tex": "$x=(x-p)+p$ と見て $(x-p)$ について展開する．分数式は部分分数に分ける．"
   },
+  "technique_main": "部分分数分解",
+  "technique_support": [
+   "置換積分"
+  ],
   "methods": [],
   "tags": [
    "置換",
@@ -4813,6 +4817,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 3/2+6log(2)\n(2) (1/4) log(3/2)-1/24\n(3) π/6"
   },
+  "technique_main": "部分分数分解",
+  "technique_support": [
+   "三角関数による置換"
+  ],
   "methods": [],
   "tags": [
    "部分分数分解",
@@ -7737,6 +7745,11 @@
    "format": "lemma-input/1",
    "spec": "(1) $a$：sqrt(2)/4 ; $b$：-sqrt(2)/4\n(2) (sqrt(2)/2) log(1+sqrt(2))"
   },
+  "technique_main": "部分分数分解",
+  "technique_support": [
+   "恒等式・係数比較",
+   "置換積分"
+  ],
   "methods": [],
   "tags": [
    "部分分数",
@@ -11963,6 +11976,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) 記述\n(3) log(3)/4+π/(4sqrt(3))"
   },
+  "technique_main": "微分の計算（積・商・合成関数）",
+  "technique_support": [
+   "部分分数分解"
+  ],
   "methods": [],
   "tags": [
    "部分分数",
@@ -14335,6 +14352,12 @@
    "format": "lemma-input/1",
    "spec": "(1) $A$：sqrt(2) ; $B$：2 ; $C$：-sqrt(2) ; $D$：2\n(2) 記述\n(3) $\\int_{-1}^1\\frac{dx}{x^4+1}$：(π+2log(1+sqrt(2)))/(2sqrt(2))"
   },
+  "technique_main": "部分分数分解",
+  "technique_support": [
+   "恒等式・係数比較",
+   "加法定理・倍角・和積",
+   "三角関数による置換"
+  ],
   "methods": [],
   "tags": [
    "部分分数",
@@ -29029,6 +29052,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) 35/27"
   },
+  "technique_main": "凸性（接線・弦との比較）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "上に凸",
@@ -31967,6 +31992,8 @@
    "format": "lemma-input/1",
    "spec": "(1/2)log(3/2)"
   },
+  "technique_main": "部分分数分解",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "部分分数分解",
