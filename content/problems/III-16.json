@@ -3942,7 +3942,8 @@
   },
   "technique_main": "接線（接点を文字で置く）",
   "technique_support": [
-   "内積の利用"
+   "内積の利用",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -5437,7 +5438,8 @@
   },
   "technique_main": null,
   "technique_support": [
-   "最大・最小の求め方"
+   "最大・最小の求め方",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -7434,8 +7436,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) 記述\n(3) 2π+2"
   },
-  "technique_main": null,
-  "technique_support": [],
+  "technique_main": "図形の面積（三角形・扇形・弓形）",
+  "technique_support": [
+   "包除原理"
+  ],
   "methods": [],
   "tags": [
    "円の共通部分",
@@ -8671,7 +8675,8 @@
   },
   "technique_main": "対称点・折れ線の最短",
   "technique_support": [
-   "最大・最小の求め方"
+   "最大・最小の求め方",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [

@@ -4251,7 +4251,7 @@
    "format": "lemma-input/1",
    "spec": "(1) (7/2)π\n(2) (49/24)π\n(3) $S_{2n}$：πn(n+1)s^2/2+π(n-1)(2n-1)s^2/6 ; $\\lim S_{2n}$：(5/6)π^3R^2"
   },
-  "technique_main": null,
+  "technique_main": "図形の面積（三角形・扇形・弓形）",
   "technique_support": [],
   "methods": [],
   "tags": [

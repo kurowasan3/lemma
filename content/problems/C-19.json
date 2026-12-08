@@ -4408,7 +4408,8 @@
   },
   "technique_main": null,
   "technique_support": [
-   "2次曲線（焦点・媒介変数）"
+   "2次曲線（焦点・媒介変数）",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -5302,7 +5303,7 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) π+2"
   },
-  "technique_main": null,
+  "technique_main": "図形の面積（三角形・扇形・弓形）",
   "technique_support": [],
   "methods": [],
   "tags": [
@@ -8385,7 +8386,9 @@
    "spec": "(1) 記述\n(2) 記述\n(3) π/4"
   },
   "technique_main": "複素数平面での回転と拡大",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "鋭角三角形",
@@ -8532,7 +8535,8 @@
   },
   "technique_main": null,
   "technique_support": [
-   "2次曲線（焦点・媒介変数）"
+   "2次曲線（焦点・媒介変数）",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -10895,7 +10899,8 @@
   },
   "technique_main": "漸化式の解法（2項間）",
   "technique_support": [
-   "複素数平面での回転と拡大"
+   "複素数平面での回転と拡大",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -12379,7 +12384,8 @@
   },
   "technique_main": "三角関数の合成",
   "technique_support": [
-   "正射影・垂線の足・距離"
+   "正射影・垂線の足・距離",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -13211,7 +13217,9 @@
    }
   ],
   "technique_main": "凸性（接線・弦との比較）",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "複素数平面",
@@ -13375,7 +13383,9 @@
    "spec": "(1) 記述\n(2) 9+sqrt(3)"
   },
   "technique_main": "複素数平面での回転と拡大",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "複素数平面",
@@ -14290,7 +14300,9 @@
    "tex": "辺 BC 上の正三角形の第3頂点は，B のまわりに C を $\\pm\\frac\\pi3$ 回転した点で，どちら側にあるかは $\\frac{z-\\mathrm B}{\\mathrm C-\\mathrm B}$ の虚部の符号で判定できる．3辺上に外向きにとった正三角形の重心 D，E，F と内向きにとった重心 D$'$，E$'$，F$'$ はともに正三角形（または1点）をなし，1辺の2乗は $\\frac{a^2+b^2+c^2}6\\pm\\frac{2}{\\sqrt3}S$ の形．$\\pm$ の差がちょうど面積の差 $S$ を生み，「外の正三角形 $-$ 内の正三角形 $=$ もとの三角形」となる．"
   },
   "technique_main": "軌跡（つなぎの文字を消去）",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "複素数平面",
@@ -16249,7 +16261,8 @@
   "technique_main": "接線（接点を文字で置く）",
   "technique_support": [
    "最大・最小の求め方",
-   "2次曲線（焦点・媒介変数）"
+   "2次曲線（焦点・媒介変数）",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -19102,7 +19115,8 @@
   },
   "technique_main": null,
   "technique_support": [
-   "2次曲線（焦点・媒介変数）"
+   "2次曲線（焦点・媒介変数）",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -19255,7 +19269,8 @@
   "technique_main": "軌跡（つなぎの文字を消去）",
   "technique_support": [
    "正弦定理・余弦定理",
-   "2次曲線（焦点・媒介変数）"
+   "2次曲線（焦点・媒介変数）",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -20980,7 +20995,8 @@
   "technique_main": "解と係数の関係",
   "technique_support": [
    "恒等式・係数比較",
-   "2次曲線（焦点・媒介変数）"
+   "2次曲線（焦点・媒介変数）",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -23023,7 +23039,9 @@
    "spec": "(1) $a$：1 ; $b$：1\n(2) π/4\n(3) 5"
   },
   "technique_main": "内積の利用",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "複素数平面",

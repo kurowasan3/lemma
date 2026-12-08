@@ -156,6 +156,37 @@ for _ in range(6):
 expect(all(1 / a[k + 1] == 2 / a[k] + 3 for k in range(6)), 'recurrence：逆数をとると1次の漸化式')
 expect('p\\neq1' in T['recurrence']['summary'] or 'p\\ne1' in T['recurrence']['summary'], 'recurrence：p≠1 の条件を書く')
 
+# 5. fig-area：2円の共通部分（典型例）・弓形の式（θ>π でも成り立つ）・扇形はラジアン・三角形の公式どうしの一致
+fa = T['fig-area']
+lens = 2 * (sp.Rational(1, 2) * 4 * (2 * sp.pi / 3 - sp.sin(2 * sp.pi / 3)))
+expect(sp.simplify(lens - (sp.Rational(8, 3) * sp.pi - 2 * sp.sqrt(3))) == 0 and r'\frac{8\pi}3-2\sqrt3' in fa['example']['a'], 'fig-area：典型例の答え')
+# 数値：半径2・中心間2の2円の共通部分を格子で数える
+N = 1200
+cnt = sum(1 for a in range(N) for b in range(N)
+          if ((xx := 2 * (a + .5) / N) ** 2 + (yy := -2 + 4 * (b + .5) / N) ** 2 <= 4) and ((xx - 2) ** 2 + yy ** 2 <= 4))
+expect(abs(cnt * (2 / N) * (4 / N) - float(lens)) < 2e-3, 'fig-area：共通部分の面積を数値で確かめる')
+for th in (0.7, 2.0, 3.5, 5.5):  # 弓形 = 中心から見て角 θ の部分。θ>π では扇形＋三角形
+    seg = 0.5 * th - 0.5 * math.sin(th)          # r=1
+    tri = 0.5 * abs(math.sin(th))
+    want = 0.5 * th - tri if th <= math.pi else 0.5 * th + tri
+    expect(abs(seg - want) < 1e-12, f'fig-area：弓形の式（θ={th}）')
+expect(abs(0.5 * math.pi / 3 - math.pi / 6) < 1e-15, 'fig-area：扇形はラジアン（誤用2）')
+for (x1, y1, x2, y2) in ((3, 1, 1, 2), (-2, 5, 4, -1), (1.5, 0, 0.3, 2.2)):
+    s1 = 0.5 * abs(x1 * y2 - x2 * y1)
+    s2 = 0.5 * math.sqrt((x1 * x1 + y1 * y1) * (x2 * x2 + y2 * y2) - (x1 * x2 + y1 * y2) ** 2)
+    ang = math.acos((x1 * x2 + y1 * y2) / math.hypot(x1, y1) / math.hypot(x2, y2))
+    s3 = 0.5 * math.hypot(x1, y1) * math.hypot(x2, y2) * math.sin(ang)
+    expect(abs(s1 - s2) < 1e-9 and abs(s1 - s3) < 1e-9, f'fig-area：三角形の公式どうし（{x1},{y1},{x2},{y2}）')
+# S=rs：3辺 5,6,7（I-TRI-100）
+a_, b_, c_ = 5, 6, 7
+s_ = (a_ + b_ + c_) / 2
+S_ = math.sqrt(s_ * (s_ - a_) * (s_ - b_) * (s_ - c_))
+expect(abs(S_ - 6 * math.sqrt(6)) < 1e-12 and abs(S_ / s_ - 2 * math.sqrt(6) / 3) < 1e-12, 'fig-area：S=rs（3辺 5,6,7）')
+# 誤用1：AB=3, BC=4, ∠A=60° のとき、間の角 B での面積は 1/2·3·4·sin60° と違う
+ac = (3 + math.sqrt(37)) / 2
+expect(abs(16 - (9 + ac * ac - 3 * ac)) < 1e-9, 'fig-area：誤用1 の三角形がある')
+expect(abs(0.5 * 3 * ac * math.sin(math.pi / 3) - 0.5 * 3 * 4 * math.sin(math.pi / 3)) > 0.1, 'fig-area：誤用1 の値は違う')
+
 print(f'technique_math: {n - len(bad)} passed, {len(bad)} failed')
 for m in bad[:30]:
     print('  FAIL', m)

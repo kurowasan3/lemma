@@ -536,7 +536,9 @@
    "spec": "(1) 3sqrt(3)\n(2) $\\triangle PAB$：sqrt(3)/2 ; $\\triangle OPB$：3sqrt(3)/2"
   },
   "technique_main": "内積の利用",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "面積",
@@ -1456,7 +1458,9 @@
    "spec": "(1) 3/2倍\n(2) 3倍"
   },
   "technique_main": "逆像法（実数条件）",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "存在範囲",
@@ -2831,7 +2835,8 @@
   },
   "technique_main": "対称点・折れ線の最短",
   "technique_support": [
-   "正射影・垂線の足・距離"
+   "正射影・垂線の足・距離",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -2973,7 +2978,9 @@
    "spec": "(1) 記述\n(2) 記述\n(3) 2sqrt(3)/7"
   },
   "technique_main": "内積の利用",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "円周上の点",
@@ -4605,7 +4612,9 @@
    "tex": "平面の正射影で面積は「法線と射影方向のなす角の余弦」倍．法線の方向余弦の2乗和は1．"
   },
   "technique_main": "正射影・垂線の足・距離",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "方向余弦",
@@ -5596,7 +5605,9 @@
    "tex": "$\\overrightarrow{\\mathrm{OQ}}=w\\overrightarrow{\\mathrm{OB}}$ と CP 上の表示を比べる．$\\overrightarrow{\\mathrm{OA}}\\perp\\overrightarrow{\\mathrm{OB}}$ なら条件式の大きさから D が単位円上にあることが $w$ の方程式になる．"
   },
   "technique_main": "三角関数の合成",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "交点の位置ベクトル",
@@ -5786,7 +5797,9 @@
    "spec": "(1) 1\n(2) 記述\n(3) 最大値：sqrt(2) ; 最小値：1"
   },
   "technique_main": "内積の利用",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "内積",
@@ -6201,7 +6214,8 @@
   },
   "technique_main": null,
   "technique_support": [
-   "内積の利用"
+   "内積の利用",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -7766,7 +7780,7 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) 4\n(3) 最大値：4+5π ; 最小値：4+(5/2)π"
   },
-  "technique_main": null,
+  "technique_main": "図形の面積（三角形・扇形・弓形）",
   "technique_support": [],
   "methods": [],
   "tags": [
@@ -8814,7 +8828,7 @@
    "format": "lemma-input/1",
    "spec": "(1) sqrt(3)/2+π/6\n(2) π/9-sqrt(3)/12\n(3) 2sqrt(3)/3+7π/9"
   },
-  "technique_main": null,
+  "technique_main": "図形の面積（三角形・扇形・弓形）",
   "technique_support": [],
   "methods": [],
   "tags": [
@@ -10354,7 +10368,8 @@
   },
   "technique_main": "正射影・垂線の足・距離",
   "technique_support": [
-   "対称点・折れ線の最短"
+   "対称点・折れ線の最短",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -12723,7 +12738,9 @@
    }
   ],
   "technique_main": "中間値の定理",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "ベクトル",
@@ -13688,7 +13705,8 @@
   ],
   "technique_main": "媒介変数表示の微積分",
   "technique_support": [
-   "逆像法（実数条件）"
+   "逆像法（実数条件）",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -18123,7 +18141,8 @@
   "technique_main": "位置ベクトルと係数比較",
   "technique_support": [
    "最大・最小の求め方",
-   "逆像法（実数条件）"
+   "逆像法（実数条件）",
+   "図形の面積（三角形・扇形・弓形）"
   ],
   "methods": [],
   "tags": [
@@ -18717,7 +18736,9 @@
    "tex": "三角形 $T$ の平行移動で条件をみたすもの全体の和集合は，「$|\\vec x|\\geqq r$ かつ $\\vec x$ から $H$（$\\vec k-\\vec k'$（$\\vec k,\\vec k'$ は $T$ の点）全体） までの距離が $r$ 以下」の点全体になる（逆向きは中間値の定理）．三角形の $H$ は面積 $6S$，周の長さ $2l$ の凸六角形で，その周りに幅 $r$ をつけた図形の面積 $6S+2lr+\\pi r^2$ から円板の面積を引けばよい．"
   },
   "technique_main": "中間値の定理",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "ベクトル",
@@ -19410,7 +19431,9 @@
    "tex": "内部の点から3辺までの距離 $x,y,z$ はつねに $ax+by+cz=2S$ をみたし，逆にこれをみたす正の $(x,y,z)$ にはただ1つの内部の点が対応する（面積座標）．よって最小化は1次の条件のもとでの2乗和の最小で，最小点を $(pak,qbk,rck)$ とおいてずれ $(\\xi,\\eta,\\zeta)$ を加えると，交差項が $a\\xi+b\\eta+c\\zeta=0$ で消える．最小点を頂点と結ぶ直線は対辺を面積比 $cz:by$ に分ける．重みを変えると最小点は類似重心・重心・内心と移る．"
   },
   "technique_main": "位置ベクトルと係数比較",
-  "technique_support": [],
+  "technique_support": [
+   "図形の面積（三角形・扇形・弓形）"
+  ],
   "methods": [],
   "tags": [
    "三角形",

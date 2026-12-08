@@ -2646,6 +2646,58 @@
    "reviewed": false
   },
   {
+   "id": "fig-area",
+   "name": "図形の面積（三角形・扇形・弓形）",
+   "group": "geo",
+   "kind": "theorem",
+   "tags": [],
+   "summary": "三角形の面積は $S=\\frac12ab\\sin C$（$C$ は辺 $a,b$ の間の角）。座標では $\\overrightarrow{\\mathrm{OA}}=(x_1,y_1),\\ \\overrightarrow{\\mathrm{OB}}=(x_2,y_2)$ として $\\triangle\\mathrm{OAB}=\\frac12|x_1y_2-x_2y_1|$、ベクトルでは $\\frac12\\sqrt{|\\vec a|^2|\\vec b|^2-(\\vec a\\cdot\\vec b)^2}$。半径 $r$・中心角 $\\theta$（ラジアン）の扇形は $\\frac12r^2\\theta$、弓形は $\\frac12r^2(\\theta-\\sin\\theta)$。内接円の半径 $r$ と周の長さの半分 $s$ で $S=rs$。",
+   "essence": "曲線（放物線など）で囲まれていない図形の面積は、積分せずに三角形と扇形に分けて求める。三角形の面積は「2辺とその間の角」で決まり、高さが同じ三角形の面積の比は底辺の比になる。",
+   "when": "三角形・四角形・多角形の面積、円の一部（扇形・弓形・2円の共通部分）の面積、内接円の半径、面積の比や最大最小。",
+   "cue": "多角形は対角線で三角形に分ける。円の一部は中心と結び、扇形と三角形に分ける（弓形＝扇形－三角形）。座標やベクトルが与えられていれば成分の公式、2辺と間の角がわかれば $\\frac12ab\\sin C$、3辺だけなら余弦定理で角を出す。",
+   "caution": "$\\frac12ab\\sin C$ の $C$ は辺 $a,b$ の間の角。扇形・弓形の中心角はラジアンで使う。弓形の式 $\\frac12r^2(\\theta-\\sin\\theta)$ は $\\pi<\\theta<2\\pi$ でもそのまま成り立つ（$\\sin\\theta<0$ で三角形の分を足すことになる）。座標の公式は絶対値を忘れない。曲線で囲まれた図形は積分で求める（面積（上下関係と交点））。",
+   "units": [
+    "trig"
+   ],
+   "formula": "$S=\\frac12ab\\sin C$、$\\triangle\\mathrm{OAB}=\\frac12|x_1y_2-x_2y_1|=\\frac12\\sqrt{|\\vec a|^2|\\vec b|^2-(\\vec a\\cdot\\vec b)^2}$、扇形 $\\frac12r^2\\theta$、弓形 $\\frac12r^2(\\theta-\\sin\\theta)$",
+   "conditions": [
+    "$C$ は辺 $a,b$ の間の角（$0<C<\\pi$）",
+    "座標の式は1つの頂点を原点に置いたとき（$\\vec a=\\overrightarrow{\\mathrm{OA}}=(x_1,y_1)$、$\\vec b=\\overrightarrow{\\mathrm{OB}}=(x_2,y_2)$）",
+    "扇形・弓形の中心角 $\\theta$ はラジアン（$0<\\theta\\le2\\pi$）"
+   ],
+   "example": {
+    "q": "半径 $2$ の2つの円が、中心間の距離 $2$ で交わっている。2円の共通部分の面積を求めよ。",
+    "steps": [
+     "共通部分は共通弦で2つの弓形に分かれ、2つは合同",
+     "各円の中心ともう一方の円の中心・交点は1辺 $2$ の正三角形をつくるので、弓形の中心角は $\\frac{2\\pi}3$",
+     "弓形1つは $\\frac12\\cdot2^2\\left(\\frac{2\\pi}3-\\sin\\frac{2\\pi}3\\right)=\\frac{4\\pi}3-\\sqrt3$"
+    ],
+    "a": "$\\frac{8\\pi}3-2\\sqrt3$"
+   },
+   "misuse": [
+    {
+     "wrong": "$\\mathrm{AB}=3,\\ \\mathrm{BC}=4,\\ \\angle\\mathrm A=60^\\circ$ の三角形の面積を $\\frac12\\cdot3\\cdot4\\sin60^\\circ$ とする",
+     "why": "$60^\\circ$ は辺 AB と AC の間の角で、AB と BC の間の角 $\\angle\\mathrm B$ ではない。間の角を求めてから使う"
+    },
+    {
+     "wrong": "半径 $1$、中心角 $60^\\circ$ の扇形の面積を $\\frac12\\cdot1^2\\cdot60=30$ とする",
+     "why": "中心角はラジアンで $\\frac\\pi3$。正しくは $\\frac\\pi6$"
+    }
+   ],
+   "stage": 1,
+   "pre": [],
+   "rec": [
+    "law-sin-cos"
+   ],
+   "rel": [
+    "area-ratio",
+    "inner-product",
+    "area"
+   ],
+   "alt": [],
+   "reviewed": false
+  },
+  {
    "id": "power-point",
    "name": "方べきの定理・円の性質",
    "group": "geo",
