@@ -10,7 +10,7 @@
 //   読み込みが終わったら { kind:'ready' } を送る（v0.58.1。画面はそのあとにだけ頼む・やめる）
 //   何も保存しない
 import * as IQ from './ineq.js';
-export const FILE_VERSION = '0.68.0';
+export const FILE_VERSION = '0.69.0';
 export const JOB_MS = 120000;
 export const POINT_MS = 20000;
 
