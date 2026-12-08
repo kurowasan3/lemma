@@ -1028,6 +1028,8 @@
    "format": "lemma-input/1",
    "spec": "(1) log(2)\n(2) (1/2) log(M/m)"
   },
+  "technique_main": "面積（上下関係と交点）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "面積",
@@ -7506,6 +7508,11 @@
    "format": "lemma-input/1",
    "spec": "(1) $x$：{1/sqrt(2), -1/sqrt(2)}\n(2) 4log(1+sqrt(2))-2sqrt(2)\n(3) 4log(1+sqrt(2))"
   },
+  "technique_main": "曲線の長さ",
+  "technique_support": [
+   "部分分数分解",
+   "面積（上下関係と交点）"
+  ],
   "methods": [],
   "tags": [
    "面積",
@@ -9600,6 +9607,8 @@
    "format": "lemma-input/1",
    "spec": "(1) $P$：x^3-(3/5)x\n(2) $c$：sqrt(3/5)\n(3) 証明"
   },
+  "technique_main": "剰余の定理・整式の割り算",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "直交多項式",
@@ -12404,6 +12413,10 @@
    "format": "lemma-input/1",
    "spec": "(1) $A$：1/5 ; $B$：-2/5\n(2) x/5-(2/5) log(|sin(x)+2cos(x)|)+C\n(3) 2/5+(4/25) log(2)-3π/50"
   },
+  "technique_main": "置換積分",
+  "technique_support": [
+   "部分分数分解"
+  ],
   "methods": [],
   "tags": [
    "分母の微分",
@@ -16149,6 +16162,11 @@
   "idea": {
    "tex": "$\\int\\sqrt{1+x^2}dx$ は $\\log(x+\\sqrt{1+x^2})$ を使う．$y=-\\log(1-x^2)$ では $1+y'^2$ が完全平方 $\\left(\\frac{1+x^2}{1-x^2}\\right)^2$ になる．"
   },
+  "technique_main": "曲線の長さ",
+  "technique_support": [
+   "部分分数分解",
+   "極座標・極方程式"
+  ],
   "methods": [],
   "tags": [
    "曲線の長さ",
@@ -18673,6 +18691,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) 6\n(3) 0"
   },
+  "technique_main": "部分積分",
+  "technique_support": [
+   "漸化式の解法（2項間）",
+   "はさみうちの原理"
+  ],
   "methods": [],
   "tags": [
    "部分積分",
@@ -19759,6 +19782,10 @@
    "format": "lemma-input/1",
    "spec": "(1) $I$：1/4+log(3)-(3/2) log(2)\n(2) $J$：9/32-(1/4) log(2)\n(3) 1/2-(1/2) log(2)"
   },
+  "technique_main": "置換積分",
+  "technique_support": [
+   "部分分数分解"
+  ],
   "methods": [],
   "tags": [
    "置換積分",
@@ -19857,6 +19884,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) $V$：π(20+12log(2)-9π)/(12sqrt(5))\n(3) 証明"
   },
+  "technique_main": "接線（接点を文字で置く）",
+  "technique_support": [
+   "部分分数分解",
+   "置換積分"
+  ],
   "methods": [],
   "tags": [
    "接線",
@@ -19907,6 +19939,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) $\\lim_{m\\to\\infty}C_{2m}$：(2-sqrt(2))/(4sqrt(π)) ; $\\lim_{m\\to\\infty}C_{2m-1}$：-(2+sqrt(2))/(4sqrt(π))"
   },
+  "technique_main": "置換積分",
+  "technique_support": [
+   "はさみうちの原理",
+   "部分積分"
+  ],
   "methods": [],
   "tags": [
    "置換積分",
@@ -21169,6 +21206,10 @@
    "format": "lemma-input/1",
    "spec": "(sqrt(2)/8)π+(sqrt(2)/2) log(1+sqrt(2))-(sqrt(2)/4) log(2+sqrt(3))"
   },
+  "technique_main": "置換積分",
+  "technique_support": [
+   "部分分数分解"
+  ],
   "methods": [],
   "tags": [
    "置換積分",
@@ -21313,6 +21354,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 2sqrt(2)+2log(1+sqrt(2))\n(2) 1-sqrt(2)/2+(1/2) log((1+sqrt(2))/2)"
   },
+  "technique_main": "置換積分",
+  "technique_support": [
+   "部分分数分解"
+  ],
   "methods": [],
   "tags": [
    "置換積分",
@@ -23560,6 +23605,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) (47/3)π+10sqrt(3)-sqrt(15) log((3+sqrt(5))/2)"
   },
+  "technique_main": "2次曲線（焦点・媒介変数）",
+  "technique_support": [
+   "面積（上下関係と交点）"
+  ],
   "methods": [],
   "tags": [
    "双曲線",

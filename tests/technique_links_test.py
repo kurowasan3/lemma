@@ -26,9 +26,11 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from build_app_data import MISSING, NO_MAIN, NO_SUPPORT, select_techniques, spec_errors, technique_spec  # noqa: E402
 
 REVIEWS = ['docs/audit/2026-11-23/techlinks/link_review.csv', 'docs/audit/2026-11-24/tangent/link_review.csv',
-           'docs/audit/2026-12-08/technique-audit/link_review.csv']  # 後の記録が前の判定を上書きする
+           'docs/audit/2026-12-08/technique-audit/link_review.csv',
+           'docs/audit/2026-12-08/technique-audit-2/link_review.csv']  # 後の記録が前の判定を上書きする
 SPECS = ['docs/audit/2026-11-24/spec-nomain/spec_check.csv', 'docs/audit/2026-11-24/circle-tangent/spec_check.csv',
-         'docs/audit/2026-11-24/technique-split/spec_check.csv', 'docs/audit/2026-12-08/technique-audit/spec_check.csv']
+         'docs/audit/2026-11-24/technique-split/spec_check.csv', 'docs/audit/2026-12-08/technique-audit/spec_check.csv',
+         'docs/audit/2026-12-08/technique-audit-2/spec_check.csv']
 bad = []
 
 
@@ -51,7 +53,9 @@ expect(S(MISSING, MISSING, ['b'], t2t, tn)[0] == 'auto' and S(None, ['Y'], ['b']
 for args, why in [((None, MISSING), '主だけ指定'), ((MISSING, ['W']), '補助だけ指定'), (('Z', ['Z']), '主と同じ補助'),
                   (('Z', ['W', 'W']), '補助の重複'), (('Z', ['Xの名前', 'X']), '別名で同じ補助'), (('無い解法', []), '無い主'),
                   (('Z', ['無い解法']), '無い補助'), ((NO_MAIN, []), '予約語を主の名前として'), (('Z', [NO_SUPPORT]), '予約語を補助の名前として'),
-                  (('Z', 'W'), '補助が並びでない')]:
+                  (('Z', 'W'), '補助が並びでない'), (('', []), '空文字列の主'), (('Z', ['']), '空文字列の補助'),
+                  ((' Z', []), '前後に空白のある主（表記揺れ）'), (('Z', ['Ｗ']), '全角の名前（表記揺れ）'), ((1, []), '主が文字列でない'),
+                  (('Z', [None]), '補助に None')]:
     how, ms, m, errs = S(*args, ['a'], t2t, tn)
     expect(errs, f'誤りになるべき指定（{why}）が通った')
     expect('X' not in m, f'誤った指定（{why}）でタグから主を選んだ')
@@ -246,6 +250,27 @@ if ct:
 for i in ('A-GEO-017', 'I-TRI-081', 'II-GEO-254'):
     expect(not main.get(i) and sorted(linked.get(i, [])) == ['circle-tangent'], f'{i}: 主なし・補助 circle-tangent だけのはず（今は主 {main.get(i)}・{linked.get(i)}）')
     expect(i in data.get('nomain', []) and i in data['manual'], f'{i}: 明示の「主な解法なし」として記録されていない')
+
+# 7. 管理表に写す CSV（links_for_excel.csv）：形・問題ID・カード名・content の指定との一致
+EXCEL = ['docs/audit/2026-12-08/technique-audit/links_for_excel.csv', 'docs/audit/2026-12-08/technique-audit-2/links_for_excel.csv']
+seen = {}
+for rel in EXCEL:
+    raw = (ROOT / rel).read_bytes()
+    expect(raw.startswith(b'\xef\xbb\xbf'), f'{rel}：UTF-8（BOM つき）で書く（Excel で文字化けしない）')
+    rows = list(csv.reader(raw.decode('utf-8-sig').splitlines()))
+    head, body = rows[0], rows[1:]
+    expect(head[:3] == ['問題ID', '主な解法（管理表に書く値）', '補助の解法（管理表に書く値）'], f'{rel}：見出し')
+    for r in body:
+        expect(len(r) == len(head), f'{rel}：列の数が違う行 {r[:1]}')
+        i, m, sp_ = r[0], r[1], r[2]
+        expect(i in probs, f'{rel}：無い問題 {i}')
+        expect(i not in seen, f'{rel}：{i} が重複（{seen.get(i)} にもある）')
+        seen[i] = rel
+        expect(m == NO_MAIN or m in name2id, f'{rel}：{i} の主な解法「{m}」がカード名でない')
+        sups = [] if sp_ == NO_SUPPORT else sp_.split('、')
+        expect(sp_ and all(x in name2id for x in sups), f'{rel}：{i} の補助の解法「{sp_}」（空欄は使わず「{NO_SUPPORT}」と書く）')
+        cm, cs = technique_spec(probs.get(i, {}))
+        expect((NO_MAIN if cm is None else cm) == m and (cs if cs is not MISSING else None) == sups, f'{rel}：{i} が content の指定と違う')
 
 for b in bad:
     print('✗', b)

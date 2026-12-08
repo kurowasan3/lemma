@@ -195,6 +195,16 @@ def empty(v):
     return v is None or v == '' or v == [] or v == {}
 
 
+SPEC_KEYS = ('technique_main', 'technique_support')
+
+
+def technique_changes(old, new):
+    """主な解法・補助の解法の指定が変わる問題：[(ID, 前, 後)]。前・後は (主, [補助]) か None（自動）"""
+    def spec(p):
+        return (p.get('technique_main'), p.get('technique_support')) if any(k in p for k in SPEC_KEYS) else None
+    return [(pid, spec(old[pid]), spec(new[pid])) for pid in sorted(set(old) & set(new)) if spec(old[pid]) != spec(new[pid])]
+
+
 def compare_problems(old, new):
     """取り込みの前後を比べる。戻り値：(消える問題, [(ID, 空になる項目)], 内容が変わる問題)"""
     gone = sorted(set(old) - set(new))
@@ -202,6 +212,8 @@ def compare_problems(old, new):
     for pid in sorted(set(old) & set(new)):
         a, b = old[pid], new[pid]
         keys = [k for k in a if not empty(a[k]) and empty(b.get(k))]
+        # 明示の「主な解法なし」（None）・「補助の解法なし」（[]）は値が空なので、項目が無くなる（自動に戻る）ことで見つける
+        keys += [k for k in SPEC_KEYS if k in a and k not in b and k not in keys]
         if keys:
             lost.append((pid, keys))
         if a != b:
@@ -215,8 +227,17 @@ def guard(src, content, new_fields, allow_loss):
         tc, td = Path(tmp) / 'content', Path(tmp) / 'data'
         shutil.copytree(content, tc)
         run(src, tc, td, new_fields)
-        gone, lost, changed = compare_problems(load_problems(content), load_problems(tc))
+        before, after = load_problems(content), load_problems(tc)
+        gone, lost, changed = compare_problems(before, after)
+        tech = technique_changes(before, after)
     print(f'取り込みで内容が変わる問題：{len(changed)}問' + (f'（例 {", ".join(changed[:8])}）' if changed else ''))
+    if tech:
+        show = lambda v: '自動（タグから）' if v is None else f'主={v[0] or "主な解法なし"}／補助={"、".join(v[1] or []) or "補助の解法なし"}'
+        print(f'主な解法・補助の解法の指定が変わる問題：{len(tech)}問（取り込む前に、意図した変更か確かめる）')
+        for pid, a, b in tech[:30]:
+            print(f'  {pid}：{show(a)} → {show(b)}')
+        if len(tech) > 30:
+            print(f'  ほか {len(tech) - 30}問')
     if (gone or lost) and not allow_loss:
         keys = {}
         for _, ks in lost:

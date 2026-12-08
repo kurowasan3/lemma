@@ -224,6 +224,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) 45x^2-80x+36"
   },
+  "technique_main": "二項定理・二項係数",
+  "technique_support": [
+   "剰余の定理・整式の割り算"
+  ],
   "methods": [],
   "tags": [
    "剰余",
@@ -464,6 +468,10 @@
    "format": "lemma-input/1",
    "spec": "$A$：7/9 ; $B$：5/3 ; $C$：11/9"
   },
+  "technique_main": "部分分数分解",
+  "technique_support": [
+   "恒等式・係数比較"
+  ],
   "methods": [],
   "tags": [
    "部分分数分解"
@@ -2339,6 +2347,10 @@
    "format": "lemma-input/1",
    "spec": "$a$：1 ; $b$：2 ; $c$：2"
   },
+  "technique_main": "恒等式・係数比較",
+  "technique_support": [
+   "部分分数分解"
+  ],
   "methods": [],
   "tags": [
    "恒等式",
@@ -3414,6 +3426,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) 証明\n(3) (d+c/2-(sqrt(3)/2)ci)/(c^2+cd+d^2)\n(4) 729"
   },
+  "technique_main": "剰余の定理・整式の割り算",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "剰余",
@@ -8599,6 +8613,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) $x$：r(p^2-q) ; $y$：q^2-p^2q+pr ; $z$：p^3-2pq+r\n(3) 記述"
   },
+  "technique_main": "剰余の定理・整式の割り算",
+  "technique_support": [
+   "解と係数の関係",
+   "恒等式・係数比較"
+  ],
   "methods": [],
   "tags": [
    "連立方程式",
@@ -10149,6 +10168,11 @@
   "idea": {
    "tex": "$y=\\frac1x$ 上の3点の重心が $y=\\frac1x$ 上にあるという条件は，面積を変えない変換（点 $(x,y)$ を点 $\\left(\\frac xg,\\ gy\\right)$ に移す）で重心を $(1,1)$ に移すと「$a+b+c=3$，$ab+bc+ca=3abc$」になり，3点の $x$ 座標は $(x-1)^3+k(3x-1)=0$ の3解になる．$X=x-1$ とずらすと $X^3+3kX+2k=0$ で，3実数解の条件は極値の積の符号，面積の2乗は差積の2乗 $\\{(X_1-X_2)(X_2-X_3)(X_3-X_1)\\}^2=-4P^3-27Q^2$（解と係数の関係だけで導ける）から $\\frac{27k^2}{-k-1}$ となる．原題の「三角形 OAB の面積」を「三角形 ABC 自身の面積」に変え，3点を対称に扱わせた．"
   },
+  "technique_main": "解と係数の関係",
+  "technique_support": [
+   "判別式",
+   "相加平均・相乗平均の不等式"
+  ],
   "methods": [],
   "tags": [
    "双曲線",
@@ -12328,6 +12352,10 @@
    "format": "lemma-input/1",
    "spec": "$a$：1 ; $b$：2 ; $c$：3"
   },
+  "technique_main": "恒等式・係数比較",
+  "technique_support": [
+   "部分分数分解"
+  ],
   "methods": [],
   "tags": [
    "恒等式",
