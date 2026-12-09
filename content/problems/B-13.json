@@ -5908,7 +5908,9 @@
    "spec": "(1) 記述\n(2) 最大値：7/3\n(3) 0"
   },
   "technique_main": "置き換え",
-  "technique_support": [],
+  "technique_support": [
+   "数列・確率の最大の項（隣どうしの比・差）"
+  ],
   "methods": [],
   "tags": [
    "変数係数の漸化式",
@@ -7213,6 +7215,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) n(n+1)*2^(n-2)"
   },
+  "technique_main": "数列・確率の最大の項（隣どうしの比・差）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "隣接項の比",
@@ -12015,6 +12019,10 @@
    "format": "lemma-input/1",
    "spec": "(1) $c_1$：-1 ; $c_2$：0 ; $c_3$：2 ; $c_4$：4 ; $c_5$：7 ; $c_6$：10 ; $c_7$：13 ; $c_8$：16\n(2) 証明\n(3) 記述"
   },
+  "technique_main": "漸化式の解法（2項間）",
+  "technique_support": [
+   "数列・確率の最大の項（隣どうしの比・差）"
+  ],
   "methods": [],
   "tags": [
    "最大値の番号",
@@ -12893,7 +12901,9 @@
    "spec": "(1) $a_n$：n*2^n+3^n\n(2) 記述\n(3) 最大値：17/5 ; $\\lim_{n\\to\\infty}r_n$：3"
   },
   "technique_main": "漸化式の解法（2項間）",
-  "technique_support": [],
+  "technique_support": [
+   "数列・確率の最大の項（隣どうしの比・差）"
+  ],
   "methods": [],
   "tags": [
    "漸化式",
