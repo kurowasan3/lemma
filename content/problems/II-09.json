@@ -4532,6 +4532,8 @@
   "idea": {
    "tex": "弦の長さは $\\sqrt{1+m^2}|\\alpha-\\beta|$ で判別式に比例．傾きが $\\pm m$ なら $\\sqrt{1+m^2}$ が共通で，判別式の等式が $b-a=2m$ になり，交点は放物線の軸上に固定される．"
   },
+  "technique_main": "軌跡（つなぎの文字を消去）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "弦の長さ",

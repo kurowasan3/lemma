@@ -1463,6 +1463,11 @@
    "format": "lemma-input/1",
    "spec": "(1) 48通り\n(2) 96通り"
   },
+  "technique_main": "内積の利用",
+  "technique_support": [
+   "数え上げの基本（基準を決めて分ける）",
+   "対応（全単射）で数える"
+  ],
   "methods": [],
   "tags": [
    "内積",

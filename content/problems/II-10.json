@@ -4916,6 +4916,10 @@
   "idea": {
    "tex": "$c=\\cos2\\theta$ とおくと $f(\\theta)=2c^2+2c-3$．$2\\theta\\in[0,\\tfrac32\\pi]$ では1つの $c$ に対応する $\\theta$ の個数が $c$ の範囲によって 1 個または 2 個と変わる．2個対応する $c$ では2つの $\\theta$ の和がつねに $\\pi$ になる．"
   },
+  "technique_main": "加法定理・倍角・和積",
+  "technique_support": [
+   "定数分離"
+  ],
   "methods": [],
   "tags": [
    "2倍角",

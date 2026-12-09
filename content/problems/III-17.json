@@ -13221,6 +13221,8 @@
    "format": "lemma-input/1",
    "spec": "(1) π/(3sqrt(3))\n(2) sqrt(5)/2+2log((1+sqrt(5))/2)\n(3) $I$：π/4\n(4) sqrt(2) log(1+sqrt(2))"
   },
+  "technique_main": "置換積分",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "置換積分",
@@ -26490,6 +26492,8 @@
   "idea": {
    "tex": "0 と 1 で $p-1$ 階まで導関数が消える条件から $f'(x)=Cx^{p-1}(x-1)^{p-1}$．定数は $\\int_0^1x^{p-1}(1-x)^{p-1}dx=\\frac{((p-1)!)^2}{(2p-1)!}$（部分積分）で決まる．最大の傾き $M_p$ の比は $\\frac{2p+1}{2p}$ で，$\\left(\\frac{2p+1}{2p}\\right)^2$ を $\\frac{p+1}p$ と $\\frac{2p+1}{2p-1}$ ではさみ，$p<M_p^2<2p-1$ を帰納法で示す．"
   },
+  "technique_main": "部分積分",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "整式の導関数",
