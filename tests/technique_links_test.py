@@ -31,7 +31,7 @@ REVIEWS = ['docs/audit/2026-11-23/techlinks/link_review.csv', 'docs/audit/2026-1
 SPECS = ['docs/audit/2026-11-24/spec-nomain/spec_check.csv', 'docs/audit/2026-11-24/circle-tangent/spec_check.csv',
          'docs/audit/2026-11-24/technique-split/spec_check.csv', 'docs/audit/2026-12-08/technique-audit/spec_check.csv',
          'docs/audit/2026-12-08/technique-audit-2/spec_check.csv', 'docs/audit/2026-12-08/area-links/spec_check.csv',
-         'docs/audit/2026-12-08/fig-area-card/spec_check.csv']
+         'docs/audit/2026-12-08/fig-area-card/spec_check.csv', 'docs/audit/2026-12-09/max-min-param-links/spec_check.csv']
 bad = []
 
 
@@ -256,7 +256,8 @@ for i in ('A-GEO-017', 'I-TRI-081', 'II-GEO-254'):
 
 # 7. 管理表に写す CSV（links_for_excel.csv）：形・問題ID・カード名・content の指定との一致
 EXCEL = ['docs/audit/2026-12-08/technique-audit/links_for_excel.csv', 'docs/audit/2026-12-08/technique-audit-2/links_for_excel.csv',
-         'docs/audit/2026-12-08/area-links/links_for_excel.csv', 'docs/audit/2026-12-08/fig-area-card/links_for_excel.csv']
+         'docs/audit/2026-12-08/area-links/links_for_excel.csv', 'docs/audit/2026-12-08/fig-area-card/links_for_excel.csv',
+         'docs/audit/2026-12-09/max-min-param-links/links_for_excel.csv']
 seen, last = {}, {}   # 同じファイルの中の重複は誤り。別のファイルにある同じ問題は、後のファイルが今の値（前のファイルは履歴）
 for rel in EXCEL:
     raw = (ROOT / rel).read_bytes()

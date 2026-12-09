@@ -1025,6 +1025,8 @@
    "format": "lemma-input/1",
    "spec": "(1) (2/3)^n-2(1/2)^n+(1/3)^n\n(2) 1-(2n+3)/(3*2^n)"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "最大最小",
@@ -1120,6 +1122,8 @@
    "format": "lemma-input/1",
    "spec": "35/12"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "期待値",
@@ -1779,6 +1783,8 @@
    "format": "lemma-input/1",
    "spec": "(1) $k$：10\n(2) 記述"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "二項分布",
@@ -2427,6 +2433,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) $n$：7"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "非復元抽出",
@@ -3972,6 +3980,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 55/648\n(2) 55/216"
   },
+  "technique_main": "包除原理",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "最大最小",
@@ -5329,6 +5339,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) 0<p<2/3\n(3) $a$：2n+1 ; $b$：-(n+1)\n(4) $n$：5"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "二項分布",
@@ -6749,6 +6761,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 55\n(2) 15\n(3) 5"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "集合の要素の個数",
@@ -7221,6 +7235,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) (n-2r+2)(n-2r+1)/r^2\n(3) 記述"
   },
+  "technique_main": null,
+  "technique_support": [
+   "数え上げの基本（基準を決めて分ける）"
+  ],
   "methods": [],
   "tags": [
    "組合せ",
@@ -8469,6 +8487,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 2101/7776\n(2) 95/1296"
   },
+  "technique_main": "包除原理",
+  "technique_support": [
+   "余事象"
+  ],
   "methods": [],
   "tags": [
    "包除原理",
@@ -8565,6 +8587,8 @@
    "format": "lemma-input/1",
    "spec": "(1) (6^n-2*5^n+4^n)/10^n\n(2) 1-2(9/10)^n+(8/10)^n"
   },
+  "technique_main": "包除原理",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "最大最小",
@@ -13526,6 +13550,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 154個\n(2) 233個\n(3) 最大値：1/7"
   },
+  "technique_main": "場合分け",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "余りによる分類",
@@ -14744,6 +14770,8 @@
    "format": "lemma-input/1",
    "spec": "(1) (9n^2+n+2)/(2*6^n)\n(2) (13n^3+9n^2+8n+6)/6^(n+1)"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "条件にnが含まれる確率",
@@ -15234,6 +15262,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 場合分け{ 0<=r<=4 → (10q^2+2qr)/(10q+r)^2 | 5<=r<=9 → (10q^2+2qr+2r-9)/(10q+r)^2 }\n(2) 記述\n(3) 最大値：37/361 ; 最小値：9/98"
   },
+  "technique_main": "場合分け",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "確率",
@@ -17132,6 +17162,8 @@
   "idea": {
    "tex": "各移動の回数 $(\\alpha,\\beta,\\gamma)$ と到達点は1対1に対応するので，到達点の確率は $\\dfrac{n!}{\\alpha!\\beta!\\gamma!}\\left(\\frac12\\right)^\\alpha\\left(\\frac13\\right)^\\beta\\left(\\frac16\\right)^\\gamma$．最大を与える組では，1回分を別の種類に移しかえた組との比がすべて1以下なので，6つの不等式が成り立つ．原題（確率がすべて等しい）のような対称性はなく，この連立不等式から組を1つに絞り込む．"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "確率",
@@ -17861,6 +17893,8 @@
    "format": "lemma-input/1",
    "spec": "(1) $Q_1$：p^2(3-2p)\n(2) $F_n(p)$：(3p-1)(4-3p)n^2+(-9p^2+14p-2)n+p(3-2p)\n(3) $n$：5"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "反復試行",
@@ -19708,6 +19742,8 @@
   "idea": {
    "tex": "手もとに残る枚数は「各カードが残るかどうか」の和なので，期待値は $mn\\cdot\\dfrac{{}_{mn-m}\\mathrm C_{k-1}}{{}_{mn}\\mathrm C_k}$．$k$ と $k+1$ の値の比をとると，$1$ との大小は $m(n-1-k)+1$ の符号，すなわち $k\\leqq n-1$ かどうかで決まる．"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "期待値",
@@ -20380,6 +20416,8 @@
   "idea": {
    "tex": "文字全体の円順列のうち，文字を消すとその単語の並びになるもの（単語と「両立する」円順列）は，どの単語についても同じ個数 $\\frac{(m-1)!}{9!}$ だけある．条件をみたす2単語には共通の両立する円順列がないので，個数を比べて上界が得られる．等号は10文字の並べ方すべてを単語にすれば達成され，その確認には「1つの文字から時計回りに読んだ順列の比較」や「4点の弦の交差と3点の向きの関係」を用いる．"
   },
+  "technique_main": "数え上げの基本（基準を決めて分ける）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "円順列",
@@ -20726,6 +20764,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) $q_3$：2/9 ; $q_4$：16/81 ; $q_5$：20/243 ; $q_6$：20/243\n(3) 2^(m-1)(256m^3+48m^2+1628m-231)/3^(2m+5)"
   },
+  "technique_main": "数え上げの基本（基準を決めて分ける）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "確率",
@@ -21170,6 +21210,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 26200通り\n(2) 136/5\n(3) 記述"
   },
+  "technique_main": "対応（全単射）で数える",
+  "technique_support": [
+   "数え上げの基本（基準を決めて分ける）"
+  ],
   "methods": [],
   "tags": [
    "道順",

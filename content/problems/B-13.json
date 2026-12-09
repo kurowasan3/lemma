@@ -4572,6 +4572,8 @@
   "idea": {
    "tex": "最下段 $n$ 本で最上段まで1本ずつ減らすと最大 $\\frac{n(n+1)}2$ 本．$k$ 本から $n$ 本までの和 $\\frac{(n+k)(n-k+1)}2$ が総数に等しい組を因数分解で探す．"
   },
+  "technique_main": "不定方程式（積の形・大小で絞る）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "等差数列の和",
@@ -5905,6 +5907,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) 最大値：7/3\n(3) 0"
   },
+  "technique_main": "置き換え",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "変数係数の漸化式",
@@ -6825,6 +6829,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) (1/3)(4/3)^(n-2)"
   },
+  "technique_main": "背理法",
+  "technique_support": [
+   "数学的帰納法"
+  ],
   "methods": [],
   "tags": [
    "背理法",
@@ -9063,6 +9071,8 @@
   "idea": {
    "tex": "$x_{k-1}-2x_k+x_{k+1}>0$ は階差 $y_k=x_{k+1}-x_k$ が増加することで，凸数列は端以外で最大にならず，最小は1項または隣り合う2項でとる．ここでは2階差分の下限を2とし，2階差分がちょうど2の2次式の数列 $y_k=-(k-1)(n-k)$ との差が凸になることから「両端が0の凸数列は0以下」という補題を用いて $x_k\\leqq y_k$ を導く（比較原理）．内部で0になる凸な差は恒等的に0になることから等号の場合も決める．"
   },
+  "technique_main": "漸化式の解法（2項間）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "凸数列",
@@ -11278,6 +11288,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 証明\n(2) 記述\n(3) {0, 1}"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "劣加法性",
@@ -11466,6 +11478,8 @@
    "format": "lemma-input/1",
    "spec": "(1) $A_n$：5(91^n-10^n)/9 ; $B_n$：(335*901^n-550*91^n+215*10^n)/891\n(2) $a$：901"
   },
+  "technique_main": "3項間・連立漸化式",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "位取り記数法",
@@ -12878,6 +12892,8 @@
    "format": "lemma-input/1",
    "spec": "(1) $a_n$：n*2^n+3^n\n(2) 記述\n(3) 最大値：17/5 ; $\\lim_{n\\to\\infty}r_n$：3"
   },
+  "technique_main": "漸化式の解法（2項間）",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "漸化式",

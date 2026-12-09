@@ -2007,6 +2007,8 @@
    "format": "lemma-input/1",
    "spec": "(1) $P(X<=k)$：k^2/36 ; $P(X=4)$：7/36\n(2) 161/36"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "確率分布",

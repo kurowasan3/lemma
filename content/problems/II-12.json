@@ -9490,6 +9490,10 @@
    "format": "lemma-input/1",
    "spec": "(1) d>0\n(2) 記述\n(3) 記述"
   },
+  "technique_main": "増減表とグラフの概形",
+  "technique_support": [
+   "解と係数の関係"
+  ],
   "methods": [],
   "tags": [
    "3次関数",
