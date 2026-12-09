@@ -4,8 +4,8 @@
 
 - **目的**：計算トレーニング（タブ `#drill`）の**現行の仕様**を、実装に合わせて一か所にまとめる。あわせて、改善の余地と将来構想を、現行仕様と分けて書く。
 - **基準**：
-  - アプリの版は v0.70.5（`js/app.js` の `VERSION`、`sw.js` の `lemma-v0.70.5`、`css/style.css` の `--lemma-version`）。
-  - 計算機能の版も v0.70.5（`js/drill.js`・`js/drillfeel.js`・`js/store.js` の `FILE_VERSION`）。計算機能に独自の版番号は無く、アプリと同じ版で管理している。v0.70.1〜v0.70.5 は解法カードと問題の結びつきの修正だけで、計算機能（テンプレート・計算帯・採点・記録）は v0.70.0 と同じ。
+  - アプリの版は v0.70.6（`js/app.js` の `VERSION`、`sw.js` の `lemma-v0.70.6`、`css/style.css` の `--lemma-version`）。
+  - 計算機能の版も v0.70.6（`js/drill.js`・`js/drillfeel.js`・`js/store.js` の `FILE_VERSION`）。計算機能に独自の版番号は無く、アプリと同じ版で管理している。v0.70.1〜v0.70.6 は解法カードと問題の結びつきの修正だけで、計算機能（テンプレート・計算帯・採点・記録）は v0.70.0 と同じ。
   - 調べたコミットは main の `b763a1e`（2026-12-08、PR #52 のマージ）。計算機能の本文（第2・3・5〜11章）はこのコミットのまま正しい。解法カードの数え方（第1章・4.1 節）は、PR #54 のマージ `b348961` の後の作業ブランチ `fix/technique-audit-remaining`（v0.70.2）で数え直した。
 - **最終更新日**：2026-12-08。
 - **書き方の約束**：
@@ -41,8 +41,8 @@
 | 問題テンプレート | **105 種類** | `TEMPLATES`（`js/drill.js`）。`tests/golden/drill-ids.txt` も 105 行 |
 | 計算帯ごと | 基礎 33・標準 24・入試基礎 24・入試標準 24 | `bandOf` |
 | 分野 | 8 分野 ＋ ミックス | `TOPICS` |
-| 解法カード（全体） | **86 枚**（すべて `reviewed: false`。v0.70.4 で fig-area を足した） | `content/techniques.json`（schema `lemma.techniques/2`） |
-| 拡張項目をもつカード | 20 枚 | `units`・`formula`・`conditions`・`example`・`misuse`・`stage` のどれかをもつ（v0.70.2 で rotation-volume、v0.70.4 で fig-area を足した） |
+| 解法カード（全体） | **87 枚**（すべて `reviewed: false`。v0.70.4 で fig-area、v0.70.6 で term-max を足した） | `content/techniques.json`（schema `lemma.techniques/2`） |
+| 拡張項目をもつカード | 21 枚 | `units`・`formula`・`conditions`・`example`・`misuse`・`stage` のどれかをもつ（v0.70.2 で rotation-volume、v0.70.4 で fig-area、v0.70.6 で term-max を足した） |
 | テンプレートに結びつくカード | 31 枚 | テンプレートの `tech`（req・short・alt・ext）に現れる ID |
 | req か short にカードをもつテンプレート | 91 種類（14 種類はカード無し） | `tech.req`・`tech.short` |
 | 問題ごとにカードを指定するテンプレート | 1 種類（`int.classic`） | 問題の `cards` |
@@ -80,7 +80,7 @@
 | `tests/e2e.mjs` | 計算トップ、出題、ヒント、記録、計算帯、集中練習、結果画面、手応え、次の一手、古い記録・設定での表示 |
 | `tests/ui_screens.mjs` | 画面の検査（計算トップを含む） |
 | `tests/technique_fields_test.py` | 解法カードの拡張項目の形 |
-| `tests/technique_math_test.py` | 解法カードの公式・条件の具体例と境界（rotation-volume・euclid・de-moivre・recurrence・fig-area）。v0.70.2 から |
+| `tests/technique_math_test.py` | 解法カードの公式・条件の具体例と境界（rotation-volume・euclid・de-moivre・recurrence・fig-area・term-max）。v0.70.2 から |
 
 答えの SymPy・数値照合は、リポジトリの外のスクリプトで行った（第11章）。
 
@@ -232,7 +232,7 @@
 
 ### 4.1 カード
 
-- 正本は `content/techniques.json` で、86 枚ある。
+- 正本は `content/techniques.json` で、87 枚ある。
   - group ごと：calc 19・alg 17・geo 14・comb 9・nt 8・ineq 6・cplx 5・seq 4・logic 3。
   - kind ごと：standard 40・theorem 18・basic 17・strategy 7・proof 3。
 - 拡張項目（v0.61.0）は、どれも省略できる。
@@ -251,9 +251,9 @@
   - 公式には、使える条件（`conditions`）を付ける。条件の無い公式は、`tools/audit_techniques.py` が警告を出す。今のカードがすべて条件を持つことは、テストで確かめる。
   - 誤用は、誤った式と理由の組（`{wrong, why}`）で書く。誤った式だけを並べない。
   - `units` は 9 つの単元の中から、`stage` は 0〜3 から選ぶ。
-- 拡張項目を書いたカードは 20 枚：vieta・identity・square・partial-frac・rationalize・log-base・exp-log-eq・factor-grouping・binomial・telescope・subst-int・parts・e-limit・log-diff・trig-subst・chain-rule・trig-synth・addition・rotation-volume・fig-area。
+- 拡張項目を書いたカードは 21 枚：vieta・identity・square・partial-frac・rationalize・log-base・exp-log-eq・factor-grouping・binomial・telescope・subst-int・parts・e-limit・log-diff・trig-subst・chain-rule・trig-synth・addition・rotation-volume・fig-area・term-max。
 - 計算のために v0.63.0 で足したカードは 8 枚：partial-frac・log-diff・rationalize・trig-subst・log-base・exp-log-eq・factor-grouping・chain-rule。これらのタグは weak（補助だけ）から始めている。
-- `reviewed` は 86 枚すべて `false` である。人の確認はまだ済んでいない（第12章 B-5）。
+- `reviewed` は 87 枚すべて `false` である。人の確認はまだ済んでいない（第12章 B-5）。
 
 ### 4.2 テンプレートとの結びつけ
 
@@ -594,7 +594,7 @@
 | B-2 | 答えの数学的な検証 | SymPy の照合はリポジトリの外。CI は自己採点（形と読み取り）だけ | 照合スクリプトを手順書として残すか、`tools/` に置くかを決める（第14章 判断 4） |
 | B-3 | 基礎・標準の種類の数 | 分野によって 1〜2 種類（seq の基礎 1、explog の標準 1、diff・poly・trig の標準 2、int・trig の基礎 2） | 帯で絞ったときの繰り返しを減らすため、テンプレートを足す |
 | B-4 | 問題文・答えの TeX の検査 | 単体テストで KaTeX に通しているのはヒントだけ。`q`・`a`・`ask` の描画は E2E で一部を見るだけ | `q`・`a`・`ask` も単体テストで KaTeX に通す |
-| B-5 | 解法カードの確認 | 86 枚すべて `reviewed: false`。v0.63.0 の 8 枚のタグは weak のまま | 人が確かめてから `reviewed` を true にし、weak を外す |
+| B-5 | 解法カードの確認 | 87 枚すべて `reviewed: false`。v0.63.0 の 8 枚のタグは weak のまま | 人が確かめてから `reviewed` を true にし、weak を外す |
 | B-6 | 答えの再表示 | 正解のときと、セットを終えたあとは答えを見られない | 結果画面の 1 問ずつの行から、答えを開けるようにする |
 | B-7 | 記録からの再現 | `(d, s)` で作り直せるのは、テンプレートの生成の手順が変わらない間だけ | 生成の手順を変えるときは ID を変えるか、変えたことを履歴に残す |
 | B-8 | 分野を分けたあとの自己ベスト | `diff`・`int` の以前の自己ベストは、`calc2` に移した 4 種類を含む範囲で付いたもの | 表示に注記するか、そのままにするかを決める |
@@ -670,6 +670,7 @@
 | v0.70.3 | 面積（area）の結びつきのうち、図形の面積の問題 82 問から area を外した | 曲線の上下と交点で積分する方法を使わない問題に付いていたため | `content/problems` | 計算機能は変えていない |
 | v0.70.4 | 解法カード「図形の面積（三角形・扇形・弓形）」（fig-area）を足した（86 枚）。タグを持たず、管理表で指定した 81 問にだけ結びつく | v0.70.3 で area を外した図形の面積の問題の受け皿 | `content/techniques.json`・`content/problems` | 計算機能は変えていない |
 | v0.70.5 | 最大・最小の求め方（max-min-param）を、離散の最大最小・確率変数としての最大値などの 49 問から外した。カードの caution に、この方法を使わない場合を足した | 「最大・最小」タグで、関数の範囲と増減を使わない問題にも付いていたため | `content/techniques.json`・`content/problems` | 計算機能は変えていない |
+| v0.70.6 | 解法カード「数列・確率の最大の項（隣どうしの比・差）」（term-max）を足した（87 枚）。タグを持たず、管理表で指定した 17 問にだけ結びつく | v0.70.5 で max-min-param を外した、隣どうしの比較で最大の項を決める問題の受け皿 | `content/techniques.json`・`content/problems` | 計算機能は変えていない |
 | （文書）2026-12-08 | 本書を、現行実装を正として全体を書き直した | 冒頭と各章に過去の仕様が残り、現行仕様と混ざっていたため | 本書・`docs/data-integrity.md`（`drill` の行） | — |
 
 各版の細かい経緯（例：ステップ 1〜10 の作業記録）は、該当する PR と、git の履歴にある本書の旧版で読める。

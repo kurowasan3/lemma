@@ -187,6 +187,29 @@ ac = (3 + math.sqrt(37)) / 2
 expect(abs(16 - (9 + ac * ac - 3 * ac)) < 1e-9, 'fig-area：誤用1 の三角形がある')
 expect(abs(0.5 * 3 * ac * math.sin(math.pi / 3) - 0.5 * 3 * 4 * math.sin(math.pi / 3)) > 0.1, 'fig-area：誤用1 の値は違う')
 
+# 6. term-max：典型例（k=5）・比 =1 で2つ並ぶ例（n=7,8）・二項分布の最頻値の式・負の項で比を読む誤り
+tm = T['term-max']
+def argmax_all(vals):
+    m = max(vals)
+    return [i for i, v in enumerate(vals) if v == m]
+Pk = [Fraction(math.comb(30, k)) * Fraction(1, 6) ** k * Fraction(5, 6) ** (30 - k) for k in range(31)]
+expect(argmax_all(Pk) == [5] and tm['example']['a'] == '$k=5$', 'term-max：典型例の答えは k=5')
+expect(all((Pk[k + 1] > Pk[k]) == (k < Fraction(25, 6)) for k in range(30)), 'term-max：比>1 ⇔ k<25/6')
+pn = {n: Fraction(12 * n * (n - 1), (n + 4) * (n + 3) * (n + 2)) for n in range(2, 40)}
+mx = max(pn.values())
+expect(sorted(n for n, v in pn.items() if v == mx) == [7, 8], 'term-max：誤用2（p_7=p_8 が最大）')
+for n_ in range(1, 25):
+    for p_ in (Fraction(1, 6), Fraction(1, 3), Fraction(1, 2), Fraction(2, 5), Fraction(3, 7)):
+        P_ = [Fraction(math.comb(n_, k)) * p_ ** k * (1 - p_) ** (n_ - k) for k in range(n_ + 1)]
+        c = (n_ + 1) * p_
+        want = [int(c) - 1, int(c)] if c.denominator == 1 and 1 <= c <= n_ else [math.floor(c)]
+        if c.denominator == 1 and c == n_ + 1:
+            want = [n_]
+        expect(argmax_all(P_) == want, f'term-max：二項分布の最頻値（n={n_}, p={p_}）')
+        expect(all((P_[k + 1] > P_[k]) == (k < c - 1) for k in range(n_)), f'term-max：比>1 ⇔ k<(n+1)p-1（n={n_}, p={p_}）')
+a_ = [-8, -4, -2, -1]   # 負の項：比は 1/2 < 1 なのに増加している
+expect(all(a_[i + 1] / a_[i] < 1 and a_[i + 1] > a_[i] for i in range(3)), 'term-max：負の項では比で増減を読めない（誤用3）')
+
 print(f'technique_math: {n - len(bad)} passed, {len(bad)} failed')
 for m in bad[:30]:
     print('  FAIL', m)
