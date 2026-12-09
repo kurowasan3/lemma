@@ -3049,6 +3049,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 24ac\n(2) 8abc"
   },
+  "technique_main": "置き換え",
+  "technique_support": [],
   "methods": [],
   "tags": [
    "式の計算",
