@@ -1495,6 +1495,10 @@
   "idea": {
    "tex": "切り落とされる3つの三角形の面積比は $x(1-z)$ などで，$\\frac{\\triangle\\mathrm{PQR}}S=1-(x+y+z)+(xy+yz+zx)$．和一定なら2次の対称式の最大は全部等しいとき．"
   },
+  "technique_main": "面積比・メネラウス・チェバ",
+  "technique_support": [
+   "対称性の利用"
+  ],
   "methods": [],
   "tags": [
    "面積比",

@@ -1892,6 +1892,8 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) 証明\n(3) $a$：1 ; $b$：0 ; $c$：0 ; $d$：1"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "最大最小",
@@ -2536,6 +2538,8 @@
   "idea": {
    "tex": "「最小値が $m$」は $\\forall x[f(x)\\geqq m]\\wedge\\exists x[f(x)=m]$．「$m$ 以上の値をすべてとる」は $\\forall y[y\\geqq m\\Rightarrow\\exists x(f(x)=y)]$ で，値域 $=[m,\\infty)$ は両者の「かつ」．いくらでも近づくことと到達することは別．"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "量化記号",

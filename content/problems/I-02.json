@@ -2379,6 +2379,8 @@
    "format": "lemma-input/1",
    "spec": "(1) -1<a<1\n(2) 0<a<1\n(3) 記述"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "量化記号の順序",
@@ -3431,6 +3433,8 @@
    "format": "lemma-input/1",
    "spec": "(1) -1<=a<=2\n(2) -3<=a<=7"
   },
+  "technique_main": null,
+  "technique_support": [],
   "methods": [],
   "tags": [
    "すべての",
