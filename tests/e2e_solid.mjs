@@ -36,6 +36,26 @@ const stubClipboard = (page) => page.evaluate(() => { Object.defineProperty(navi
 // Worker の読み込みが終わるまで待つ（v0.58.1）：再読み込み・別のページへ移る前に。ブラウザが読み込みの途中の Worker を止めると、
 //   WebKit は読み込みの打ち切りをページのエラーとして出す（画面では避けられない。docs/audit/2026-12-06/solid-webkit-worker-abort.md）
 const workersReady = (page) => page.waitForFunction(() => [...document.querySelectorAll('[data-worker-loading]')].every(e => e.dataset.workerLoading === '0'), null, { timeout: 30000 });
+// 読み込み中の取得（fetch・Worker のスクリプトなど）がすべて終わるのを待つ（v0.70.5）。WebKit は、再読み込みで打ち切られた fetch を
+//   「access control checks」のエラーとして報告する（data/techniques.json が再読み込みと重なり、CI で時々落ちた）。
+//   page.waitForLoadState('networkidle') は、読み込み後に始まった fetch を待たないので、要求の数を数えて 0 が 250ms 続くまで待つ
+const netTrack = new WeakMap();
+function trackNet(page) {
+  if (netTrack.has(page)) return netTrack.get(page);
+  const st = { n: 0, at: Date.now() };
+  const done = () => { st.n = Math.max(0, st.n - 1); st.at = Date.now(); };
+  page.on('request', () => { st.n++; st.at = Date.now(); });
+  page.on('requestfinished', done); page.on('requestfailed', done);
+  netTrack.set(page, st);
+  return st;
+}
+async function netIdle(page, quiet = 250, timeout = 30000) {
+  const st = trackNet(page), t0 = Date.now();
+  while (!(st.n === 0 && Date.now() - st.at >= quiet)) {
+    if (Date.now() - t0 > timeout) throw new Error(`読み込み中の取得が ${timeout}ms で終わらない（${st.n}件）`);
+    await page.waitForTimeout(25);
+  }
+}
 const volumeDone = (page) => page.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('.solid-more').textContent), null, { timeout: 90000 });
 
 try {
@@ -668,6 +688,7 @@ try {
   {
     const { ctx, page } = await openPage(browser);
     await installGuard(ctx);
+    trackNet(page);
     // 調査用（v0.58.x）：どの手順の間にエラー・読み込みの失敗・Worker の作成と終わりが起きたかを記録する（WebKit で読み込みの打ち切りが出たため）
     let step = 'start';
     const trace = [], t0 = Date.now();
@@ -694,7 +715,7 @@ try {
     step = 'select cyl2';
     await page.selectOption('.iq-preset', 'cyl2'); await wait(page, 300);
     step = 'reload';
-    await workersReady(page);   // 再読み込みの前に Worker の読み込みが終わるのを待つ（v0.58.1）
+    await workersReady(page); await netIdle(page);   // 再読み込みの前に Worker の読み込みと取得が終わるのを待つ（v0.58.1・v0.70.5）
     await page.reload(); await page.waitForSelector('.solid-cv'); await wait(page, 600);
     ok(await page.locator('.iq-preset').inputValue() === 'octahedron', '再読み込みでは URL の典型例（正八面体）で開く（選び直した 2つの円柱は残らない）');
     // 無い名前：くさびで開いて知らせる
@@ -721,6 +742,7 @@ try {
   //   再読み込みする。ページのエラー（読み込みの打ち切りを含む）が 0 であること。WebKit で「#solid=<名前>」が時々落ちた件の再現
   {
     const { ctx, page } = await openPage(browser);
+    trackNet(page);
     let wk = 0, step = 'start';
     const trace = [], t0 = Date.now(), tr = (x) => trace.push(`${((Date.now() - t0) / 1000).toFixed(2)}s [${step}] ${x}`);
     page.on('worker', (w) => { wk++; tr('worker+'); w.on('close', () => tr('worker-')); });
@@ -736,9 +758,9 @@ try {
     }
     // 再読み込み・同じ URL への goto（ページを読み直す）の前は、Worker の読み込みが終わるのを待つ（ブラウザが止めるため）
     step = 'reload';
-    await page.selectOption('.iq-preset', 'cyl3'); await workersReady(page); await page.reload(); await page.waitForSelector('.solid-cv');
+    await page.selectOption('.iq-preset', 'cyl3'); await workersReady(page); await netIdle(page); await page.reload(); await page.waitForSelector('.solid-cv');
     step = 'final';
-    await page.selectOption('.iq-preset', 'sphere'); await workersReady(page); await page.goto(U + '#solid=cone'); await page.waitForSelector('.solid-cv'); await wait(page, 1500);
+    await page.selectOption('.iq-preset', 'sphere'); await workersReady(page); await netIdle(page); await page.goto(U + '#solid=cone'); await page.waitForSelector('.solid-cv'); await wait(page, 1500);
     ok(page.errors.length === 0, `頼んだ直後に Worker をやめても、ページのエラーなし（Worker を ${wk} 回作った。${page.errors.slice(0, 3)}）`);
     if (page.errors.length || process.env.SOLID_TRACE) console.log('    〔調査〕頼んだ直後に Worker をやめる：\n      ' + trace.join('\n      '));
     // 読み込みの途中の Worker：やめずに頼みを差し替え、読み終えたら最後の頼みだけを送る。destroy は読み終えてから止める（代役で確かめる）
