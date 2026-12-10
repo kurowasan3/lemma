@@ -2,7 +2,7 @@
 //   角度は 2⁻²⁰ ラジアン刻み（同じ操作で同じ絵になるように）、仰ぎ角（pitch）は ±89°。
 //   yaw：鉛直の軸まわり、pitch：正で上から見下ろす。画面の x = p·u、y = p·v（上向き）、w は画面の奥向き（u・v・w は正規直交）
 //   （v0.49.0 まで scene.js にあったもの。固定の立体をやめたので、隠れた線の判定に使っていた w の丸めはしない）
-export const FILE_VERSION = '0.70.7';
+export const FILE_VERSION = '0.70.8';
 
 export const ANGLE_STEP = 2 ** -20;
 export const quantize = (a) => Math.round(a / ANGLE_STEP) * ANGLE_STEP;

@@ -6332,6 +6332,10 @@
    "format": "lemma-input/1",
    "spec": "(1) 記述\n(2) 記述\n(3) 67"
   },
+  "technique_main": "ド・モアブルの定理・1の $n$ 乗根",
+  "technique_support": [
+   "複素数平面での回転と拡大"
+  ],
   "methods": [],
   "tags": [
    "ド・モアブル",
