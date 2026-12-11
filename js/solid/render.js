@@ -3,7 +3,7 @@
 //     proj：{ u, v（画面の横・縦の向き）, c:[x,y,z]（画面の中心に来る点）, scale（1 あたりの CSS px）, width, height（CSS px）, dpr }
 //     theme：{ text, text3, primary, primarySoft, bg, font }（CSS の変数の値。明るい・暗いの両方に従う）
 //   大きさが 0 の canvas には何もしない（隠れている間・配置の前）
-export const FILE_VERSION = '0.70.9';
+export const FILE_VERSION = '0.70.10';
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
