@@ -10976,23 +10976,23 @@
   "field": "II-09",
   "level": 4,
   "minutes": 35,
-  "theme": "放物線の3本の接線が作る三角形と焦点",
-  "topic": "放物線の3本の接線が作る三角形と焦点",
+  "theme": "放物線の3本の接線が作る三角形の外接円・垂心・面積",
+  "topic": "放物線の3本の接線が作る三角形の外接円・垂心・面積",
   "statement": {
-   "tex": "放物線 $K:y=x^2$ 上の相異なる3点 $\\mathrm A(a,a^2)$，$\\mathrm B(b,b^2)$，$\\mathrm C(c,c^2)$ における $K$ の接線をそれぞれ $\\ell_a,\\ell_b,\\ell_c$ とする．$\\ell_b$ と $\\ell_c$ の交点を P，$\\ell_c$ と $\\ell_a$ の交点を Q，$\\ell_a$ と $\\ell_b$ の交点を R とし，$\\mathrm F\\left(0,\\dfrac14\\right)$ とする．\n\\begin{enumerate}\n  \\item P，Q，R は三角形をなし，その外接円は F を通ることを示せ．\n  \\item 三角形 PQR の外接円の中心の座標を求めよ．また，外接円の半径を $\\rho$ とするとき，$\\rho^2=\\mathrm{FA}\\cdot\\mathrm{FB}\\cdot\\mathrm{FC}$ を示せ．\n  \\item 三角形 PQR の垂心の座標を求め，垂心はつねに直線 $y=-\\dfrac14$ 上にあることを示せ．\n\\end{enumerate}"
+   "tex": "放物線 $K:y=\\dfrac{x^2}4$ 上の相異なる3点 $\\mathrm A\\left(a,\\dfrac{a^2}4\\right)$，$\\mathrm B\\left(b,\\dfrac{b^2}4\\right)$，$\\mathrm C\\left(c,\\dfrac{c^2}4\\right)$ における $K$ の接線をそれぞれ $\\ell_a,\\ell_b,\\ell_c$ とする．$\\ell_b$ と $\\ell_c$ の交点を P，$\\ell_c$ と $\\ell_a$ の交点を Q，$\\ell_a$ と $\\ell_b$ の交点を R とし，$\\mathrm F(0,1)$ とする．\n\\begin{enumerate}\n  \\item P，Q，R の座標を求めよ．また，三角形 ABC の面積は三角形 PQR の面積の2倍であることを示せ．\n  \\item 三角形 PQR の外接円は F を通ることを示せ．\n  \\item 三角形 PQR の垂心はつねに直線 $y=-1$ 上にあることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 中心 $\\left(\\dfrac{a+b+c-4abc}4,\\ \\dfrac{4(ab+bc+ca)+1}8\\right)$；$\\rho^2=\\mathrm{FA}\\cdot\\mathrm{FB}\\cdot\\mathrm{FC}$ は証明　(3) 垂心 $\\left(\\dfrac{a+b+c+4abc}2,\\ -\\dfrac14\\right)$；証明"
+   "tex": "(1) $\\mathrm P\\left(\\dfrac{b+c}2,\\dfrac{bc}4\\right)$，$\\mathrm Q\\left(\\dfrac{c+a}2,\\dfrac{ca}4\\right)$，$\\mathrm R\\left(\\dfrac{a+b}2,\\dfrac{ab}4\\right)$；後半は証明　(2) 証明　(3) 証明（垂心は $\\left(\\dfrac{abc+4(a+b+c)}8,\\ -1\\right)$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$K$ の $x=s$ での接線は $y=2sx-s^2$．$\\ell_a$ と $\\ell_b$ の交点は，$2ax-a^2=2bx-b^2$ より $x=\\frac{a+b}2$，$y=ab$．よって\n\\[\\mathrm P\\left(\\tfrac{b+c}2,bc\\right),\\quad\\mathrm Q\\left(\\tfrac{c+a}2,ca\\right),\\quad\\mathrm R\\left(\\tfrac{a+b}2,ab\\right).\\]\n$\\sigma_1=a+b+c$，$\\sigma_2=ab+bc+ca$，$\\sigma_3=abc$ とおく．\n\n(1) 3本の接線は傾き $2a,2b,2c$ が相異なるのでどの2本も交わる．点 $(X,Y)$ を通る接線の接点の $x$ 座標 $s$ は2次方程式 $s^2-2Xs+Y=0$ の解なので，1点を通る接線は高々2本で，3本の接線は1点で交わらない．P，Q はともに $\\ell_c$ 上にあり，P$=$Q なら3本が1点で交わるので P$\\neq$Q，直線 PQ は $\\ell_c$．R が直線 PQ 上にあれば R は $\\ell_a,\\ell_b,\\ell_c$ のすべての上にあり矛盾．よって P，Q，R は三角形をなす．\n\n円 $\\Gamma:\\ 4x^2+4y^2+2(4\\sigma_3-\\sigma_1)x-(4\\sigma_2+1)y+\\sigma_2=0$ を考える．R を代入すると，$4x^2=(a+b)^2$，$4y^2=4a^2b^2$，$\\sigma_2=ab+c(a+b)$ より\n\\[(a+b)^2+4a^2b^2+\\{4abc-(a+b)-c\\}(a+b)-\\{4ab+4c(a+b)+1\\}ab+ab+c(a+b)\\]\n\\[=(a+b)^2+4a^2b^2+4abc(a+b)-(a+b)^2-c(a+b)-4a^2b^2-4abc(a+b)-ab+ab+c(a+b)=0.\\]\n$\\Gamma$ の式は $a,b,c$ について対称なので，P，Q も同様に $\\Gamma$ 上にある．$x^2,y^2$ の係数が等しく，3点を通るので $\\Gamma$ は円で，三角形 PQR の外接円である．F を代入すると\n\\[4\\cdot\\frac1{16}-(4\\sigma_2+1)\\cdot\\frac14+\\sigma_2=\\frac14-\\sigma_2-\\frac14+\\sigma_2=0\\]\nで，外接円は F を通る．\\hfill$\\square$\n\n(2) $\\Gamma$ を4で割って平方完成すると，中心は\n\\[\\boldsymbol{\\left(\\frac{\\sigma_1-4\\sigma_3}4,\\ \\frac{4\\sigma_2+1}8\\right)=\\left(\\frac{a+b+c-4abc}4,\\ \\frac{4(ab+bc+ca)+1}8\\right)},\\]\n半径の2乗は\n\\[\\rho^2=\\frac{(\\sigma_1-4\\sigma_3)^2}{16}+\\frac{(4\\sigma_2+1)^2}{64}-\\frac{\\sigma_2}4=\\frac{4\\sigma_1^2-32\\sigma_1\\sigma_3+64\\sigma_3^2+16\\sigma_2^2-8\\sigma_2+1}{64}.\\]\n一方 $\\mathrm{FA}^2=a^2+\\left(a^2-\\frac14\\right)^2=\\left(a^2+\\frac14\\right)^2$ より $\\mathrm{FA}=a^2+\\frac14=\\frac{4a^2+1}4$ などで，\n\\[64\\,\\mathrm{FA}\\cdot\\mathrm{FB}\\cdot\\mathrm{FC}=(4a^2+1)(4b^2+1)(4c^2+1)=1+4\\textstyle\\sum a^2+16\\sum a^2b^2+64a^2b^2c^2.\\]\n$\\sum a^2=\\sigma_1^2-2\\sigma_2$，$\\sum a^2b^2=\\sigma_2^2-2\\sigma_1\\sigma_3$ を代入すると $1+4\\sigma_1^2-8\\sigma_2+16\\sigma_2^2-32\\sigma_1\\sigma_3+64\\sigma_3^2$ となり，$64\\rho^2$ と一致する．よって $\\rho^2=\\mathrm{FA}\\cdot\\mathrm{FB}\\cdot\\mathrm{FC}$．\\hfill$\\square$\n\n(3) 辺 PQ は $\\ell_c$ 上にあり，その方向は $(1,2c)$．R を通り $\\ell_c$ に垂直な直線（R からの垂線）は\n\\[\\left(x-\\frac{a+b}2\\right)+2c(y-ab)=0.\\]\n点 $\\mathrm H\\left(\\frac{\\sigma_1+4\\sigma_3}2,-\\frac14\\right)$ を代入すると\n\\[\\frac{c+4abc}2+2c\\left(-\\frac14-ab\\right)=\\frac c2+2abc-\\frac c2-2abc=0\\]\nで，H はこの垂線上にある．H の座標は $a,b,c$ について対称なので，P，Q からの垂線上にもある．よって垂心は\n\\[\\boldsymbol{\\left(\\frac{a+b+c+4abc}2,\\ -\\frac14\\right)}\\]\nで，つねに直線 $y=-\\dfrac14$（$K$ の準線）上にある．\n\\hfill$\\square$"
+    "tex": "$\\ell_a:y=\\dfrac a2x-\\dfrac{a^2}4$（$y'=\\frac x2$ より）．$\\ell_b,\\ell_c$ も同様．\n\n(1) $\\ell_a,\\ell_b$ の交点：$\\frac a2x-\\frac{a^2}4=\\frac b2x-\\frac{b^2}4$ より $x=\\frac{a+b}2$（$a\\neq b$），$y=\\frac a2\\cdot\\frac{a+b}2-\\frac{a^2}4=\\frac{ab}4$．よって $\\mathrm R\\left(\\frac{a+b}2,\\frac{ab}4\\right)$，同様に $\\mathrm P\\left(\\frac{b+c}2,\\frac{bc}4\\right)$，$\\mathrm Q\\left(\\frac{c+a}2,\\frac{ca}4\\right)$．\n3点 $(x_i,y_i)$ の三角形の面積は $\\frac12|(x_2-x_1)(y_3-y_1)-(x_3-x_1)(y_2-y_1)|$．\n$\\triangle\\mathrm{PQR}$：$\\overrightarrow{\\mathrm{PQ}}=\\left(\\frac{a-b}2,\\frac{c(a-b)}4\\right)$，$\\overrightarrow{\\mathrm{PR}}=\\left(\\frac{a-c}2,\\frac{b(a-c)}4\\right)$ より\n$\\triangle\\mathrm{PQR}=\\frac12\\left|\\frac{(a-b)(a-c)}8(b-c)\\right|=\\frac{|(a-b)(b-c)(c-a)|}{16}$．\n$\\triangle\\mathrm{ABC}$：$\\overrightarrow{\\mathrm{AB}}=\\left(b-a,\\frac{(b-a)(b+a)}4\\right)$，$\\overrightarrow{\\mathrm{AC}}=\\left(c-a,\\frac{(c-a)(c+a)}4\\right)$ より\n$\\triangle\\mathrm{ABC}=\\frac12\\left|\\frac{(b-a)(c-a)}4(c-b)\\right|=\\frac{|(a-b)(b-c)(c-a)|}8$．\n$a,b,c$ が相異なるので $\\triangle\\mathrm{PQR}>0$（P，Q，R は三角形をなす）で，$\\triangle\\mathrm{ABC}=2\\triangle\\mathrm{PQR}$．$\\blacksquare$\n\n(2) $\\mathrm F$ から $\\ell_a$ を見る．$\\ell_a$ の方向ベクトルは $(2,a)$．F から R，Q へのベクトル\n$\\overrightarrow{\\mathrm{FR}}=\\left(\\frac{a+b}2,\\frac{ab-4}4\\right)$，$\\overrightarrow{\\mathrm{FQ}}=\\left(\\frac{a+c}2,\\frac{ac-4}4\\right)$．\nF を通り $\\ell_a$ に平行な向きと垂直な向きに分けると見通しがよいが，ここでは「4点が同一円周上 $\\iff$ 円の方程式をみたす」で直接示す．\nP，Q，R を通る円を $x^2+y^2+px+qy+r=0$ とし，$p=-\\frac{4(a+b+c)-abc}{8}$，$q=-\\frac{ab+bc+ca+4}{4}$，$r=\\frac{ab+bc+ca}4$ とおく．\nR を代入すると\n$\\frac{(a+b)^2}4+\\frac{a^2b^2}{16}+p\\cdot\\frac{a+b}2+q\\cdot\\frac{ab}4+r$\n$=\\frac{(a+b)^2}4+\\frac{a^2b^2}{16}-\\frac{(a+b)\\{4(a+b+c)-abc\\}}{16}-\\frac{ab(ab+bc+ca+4)}{16}+\\frac{ab+bc+ca}4$．\n$16$ 倍して整理すると\n$4(a+b)^2+a^2b^2-4(a+b)^2-4c(a+b)+abc(a+b)-a^2b^2-abc(a+b)-4ab+4ab+4c(a+b)=0$．\nよって R はこの円上にあり，$a,b,c$ について対称な式なので P，Q も同様．この円が外接円である．\nF$(0,1)$ を代入すると $1+q+r=1-\\frac{ab+bc+ca+4}4+\\frac{ab+bc+ca}4=0$．よって外接円は F を通る．$\\blacksquare$\n\n(3) P を通り QR に垂直な直線：$\\overrightarrow{\\mathrm{QR}}=\\left(\\frac{b-c}2,\\frac{a(b-c)}4\\right)\\parallel(2,a)$ なので，\n$2\\left(x-\\frac{b+c}2\\right)+a\\left(y-\\frac{bc}4\\right)=0$．\n同様に Q を通り RP に垂直な直線：$2\\left(x-\\frac{c+a}2\\right)+b\\left(y-\\frac{ca}4\\right)=0$．\n辺々引くと $2\\cdot\\frac{a-b}2+(a-b)y-\\frac{abc}4+\\frac{abc}4=0$，すなわち $(a-b)(1+y)=0$．$a\\neq b$ より $y=-1$．\n垂心は2本の垂線の交点なので，その $y$ 座標は $-1$．$x$ 座標は $2x=b+c+a\\left(1+\\frac{bc}4\\right)$ より $x=\\frac{abc+4(a+b+c)}8$．\nよって垂心 $\\left(\\dfrac{abc+4(a+b+c)}8,\\ -1\\right)$ はつねに直線 $y=-1$（$K$ の準線）上にある．$\\blacksquare$"
    }
   ],
   "idea": {
-   "tex": "$y=x^2$ の $x=a,b$ での接線の交点は $\\left(\\frac{a+b}2,ab\\right)$．3本の接線の交点を基本対称式 $a+b+c$，$ab+bc+ca$，$abc$ で扱うと，外接円の方程式が対称に書け，焦点 $\\left(0,\\frac14\\right)$ を代入すると0になる．焦点までの距離は準線までの距離 $a^2+\\frac14$ で，半径の2乗は $\\mathrm{FA}\\cdot\\mathrm{FB}\\cdot\\mathrm{FC}$ に因数分解される．垂線は接線に垂直な直線として1次式で書け，3本が準線上の1点を通る．"
+   "tex": "放物線の2接線の交点は「$x$ 座標が接点の平均，$y$ 座標が積に比例」．これで P，Q，R が対称式で書け，面積・外接円・垂心がすべて $a,b,c$ の対称式の計算になる．外接円は円の方程式の係数を対称式で決めて1点で確認すれば残りは対称性から従う．"
   },
   "methods": [],
   "tags": [
@@ -11003,7 +11003,8 @@
    "対称式"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -11022,27 +11023,27 @@
   "field": "II-09",
   "level": 4,
   "minutes": 30,
-  "theme": "放物線と3次曲線の交点を通る円が接する定直線",
-  "topic": "放物線と3次曲線の交点を通る円が接する定直線",
+  "theme": "下に凸でない放物線と3次曲線の交点を通る円が接する定直線",
+  "topic": "下に凸でない放物線と3次曲線の交点を通る円が接する定直線",
   "statement": {
-   "tex": "$a$ は実数の定数で，$xy$ 平面上の2曲線\n\\[\n  C_1:y=x^2+a,\\qquad C_2:y=x^3\n\\]\nが異なる3つの共有点をもつとする．\n\\begin{enumerate}\n  \\item $a$ のとり得る値の範囲を求めよ．\n  \\item この3つの共有点を通る円 $K_a$ がただ1つ存在することを示し，$K_a$ の中心と半径を求めよ．\n  \\item $K_a$ は $a$ によらない2本の直線に接することを示し，その2直線の方程式を求めよ．\n\\end{enumerate}"
+   "tex": "$a$ は実数の定数で，$xy$ 平面上の2曲線\n\\[C_1:y=a-x^2,\\qquad C_2:y=x^3\\]\nが異なる3つの共有点をもつとする．\n\\begin{enumerate}\n  \\item $a$ のとり得る値の範囲を求めよ．\n  \\item この3つの共有点を通る円 $K_a$ がただ1つ存在することを示し，$K_a$ の中心と半径を求めよ．\n  \\item $K_a$ は $a$ によらない2本の直線に接することを示し，その2直線の方程式を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $-\\dfrac4{27}<a<0$　(2) 中心 $\\left(\\dfrac a2,\\ a+1\\right)$，半径 $1+\\dfrac a2$　(3) $x=-1$ と $3x-4y-1=0$"
+   "tex": "(1) $0<a<\\dfrac4{27}$　(2) 中心 $\\left(\\dfrac a2,\\ a-1\\right)$，半径 $1-\\dfrac a2$　(3) $x=1$ と $3x-4y+1=0$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 共有点の $x$ 座標は $x^3=x^2+a$，すなわち $x^3-x^2=a$ の実数解．$\\psi(x)=x^3-x^2$ とすると $\\psi'(x)=x(3x-2)$ で，$\\psi$ は $x=0$ で極大値 $0$，$x=\\frac23$ で極小値 $-\\frac4{27}$ をとる．$y=\\psi(x)$ と直線 $y=a$ が異なる3点で交わる条件から $\\boldsymbol{-\\dfrac4{27}<a<0}$．$x$ 座標が異なれば共有点も異なる．\n\n(2) \\textbf{ただ1つ存在．} 3つの共有点は放物線 $C_1$ 上にある．直線 $y=mx+n$ と $C_1$ の共有点は $x^2-mx+a-n=0$ の解で高々2個，直線 $x=c$ との共有点は1個なので，3点は一直線上にない．一直線上にない3点を通る円はただ1つ（外接円）．\n\n\\textbf{方程式．} 共有点 $(x,y)$ では\n\\[\n  y=x^2+a\\ \\cdots\\text{①},\\qquad y=x^3\\ \\cdots\\text{②}.\n\\]\n② と ① から $y=x\\cdot x^2=x(y-a)$，すなわち\n\\[\n  xy=y+ax\\ \\cdots\\text{③}.\n\\]\n① の両辺に $y$ を掛けて ③ を使うと\n\\[\n  y^2=x(xy)+ay=x(y+ax)+ay=xy+ax^2+ay=(y+ax)+ax^2+ay,\n\\]\nすなわち $y^2-ax^2-(a+1)y-ax=0$．これに ① から得る $(a+1)(x^2-y+a)=0$ を加えると\n\\[\n  x^2+y^2-ax-2(a+1)y+a(a+1)=0\n  \\iff \\left(x-\\frac a2\\right)^2+\\left(y-(a+1)\\right)^2=\\frac{a^2}4+a+1=\\left(1+\\frac a2\\right)^2.\n\\]\n$1+\\frac a2>0$ なのでこれは円で，3つの共有点はすべてこの円上にある．よって $K_a$ は\n\\[\n  \\text{中心}\\ \\boldsymbol{\\left(\\frac a2,\\ a+1\\right)},\\qquad \\text{半径}\\ \\boldsymbol{1+\\frac a2}.\n\\]\n\n(3) 中心 $\\left(\\frac a2,a+1\\right)$ と直線 $x=-1$ の距離は $\\frac a2+1$，直線 $3x-4y-1=0$ との距離は\n\\[\n  \\frac{\\left|\\frac{3a}2-4(a+1)-1\\right|}{5}=\\frac{\\left|-\\frac{5a}2-5\\right|}5=\\left|\\frac a2+1\\right|=1+\\frac a2\n\\]\nで，いずれも半径に等しい．よって $K_a$ は $a$ によらない2直線 $\\boldsymbol{x=-1}$，$\\boldsymbol{3x-4y-1=0}$ に接する．\\hfill$\\square$\n\n（求め方：中心 $(c,2c+1)$，半径 $1+c$（$c=\\frac a2$）に対し，距離が $1+c$ に一致する直線 $px+qy+r=0$（$p^2+q^2=1$）を $c$ についての恒等式 $pc+q(2c+1)+r=\\pm(1+c)$ から $p+2q=\\pm1$，$q+r=\\pm1$ として求めた．）"
+    "tex": "(1) 共有点の $x$ 座標は $x^3=a-x^2$，すなわち $a=x^3+x^2$ の実数解．$\\varphi(x)=x^3+x^2$ とすると $\\varphi'(x)=x(3x+2)$ で，極大値 $\\varphi\\left(-\\frac23\\right)=\\frac4{27}$，極小値 $\\varphi(0)=0$．$y=a$ と $y=\\varphi(x)$ が3点で交わる条件は $\\boldsymbol{0<a<\\dfrac4{27}}$．\n\n(2) 共有点 $(x,y)$ では $y=a-x^2$，$x^3=a-x^2$．これらから\n$x^2=a-y$，$x^4=x\\cdot x^3=x(a-x^2)=ax-x^3=ax-(a-x^2)=x^2+ax-a$．\n$y^2=(a-x^2)^2=a^2-2ax^2+x^4=a^2-2ax^2+x^2+ax-a=(1-2a)x^2+ax+a^2-a$．\nよって\n$x^2+y^2=(2-2a)x^2+ax+a^2-a=(2-2a)(a-y)+ax+a^2-a=ax-(2-2a)y+a-a^2$．\nしたがって3つの共有点はすべて\n\\[x^2+y^2-ax+(2-2a)y-a+a^2=0\\iff\\left(x-\\frac a2\\right)^2+(y-(a-1))^2=\\frac{a^2}4+(a-1)^2-a^2+a=\\left(1-\\frac a2\\right)^2\\]\nの上にある．$0<a<\\frac4{27}$ では右辺は正なので，これは中心 $\\left(\\frac a2,a-1\\right)$，半径 $1-\\frac a2$ の円．同一直線上にない3点（3次曲線と直線は3点で交わりうるが，3点は放物線 $C_1$ 上にあり，放物線と直線の共有点は2個以下）を通る円はただ1つなので，これが $K_a$．\n\\textbf{中心 $\\left(\\dfrac a2,\\ a-1\\right)$，半径 $1-\\dfrac a2$}．\n\n(3) 中心を $(u,2u-1)$（$u=\\frac a2$），半径を $1-u$ と書ける．\n・直線 $x=1$ との距離は $|u-1|=1-u$（$u<1$）で半径に等しい．\n・直線 $3x-4y+1=0$ との距離は $\\dfrac{|3u-4(2u-1)+1|}5=\\dfrac{|5-5u|}5=1-u$ で半径に等しい．\nよって $K_a$ は $a$ によらず2直線 $\\boldsymbol{x=1}$，$\\boldsymbol{3x-4y+1=0}$ に接する．\n（求め方：$px+qy+s=0$ との距離が $1-u$ となる条件を $u$ の恒等式として解けばよい．）"
    }
   ],
   "idea": {
-   "tex": "3交点では $y=x^2+a$ と $y=x^3$ が同時に成り立つ．まず $x^3=x\\cdot x^2$ で3次を下げて双曲線 $xy=y+ax$ を作り，次に $y^2=y\\cdot(x^2+a)$ にその双曲線を2回使って $y^2$ の式を得る．これに放物線の式の定数倍を加えて $x^2$，$y^2$ の係数をそろえると円になる．中心が直線上を動き半径が1次式で変わるので，円の族は定直線に接する．"
+   "tex": "共有点では $x^2=a-y$，$x^3=a-x^2$ を使って次数を下げ，$x^2+y^2$ を $x,y$ の1次式にする．すると3点を通る円の方程式がそのまま出る．中心が直線上を動き半径が1次式で変わる円は，定直線に接することがある．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) -4/27<a<0\n(2) 中心：(a/2, a+1) ; 半径：1+a/2\n(3) 記述"
+   "spec": "(1) 0<a<4/27\n(2) 中心：(a/2, a-1) ; 半径：1-a/2\n(3) 記述"
   },
   "methods": [],
   "tags": [
@@ -11052,7 +11053,8 @@
    "定直線に接する円"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -11071,23 +11073,23 @@
   "field": "II-09",
   "level": 4,
   "minutes": 30,
-  "theme": "方べきの定理の逆と，放物線・楕円が切り取る4点",
-  "topic": "方べきの定理の逆と，放物線・楕円が切り取る4点",
+  "theme": "方べきの定理の逆と，放物線・楕円が切り取る4点（別の組）",
+  "topic": "方べきの定理の逆と，放物線・楕円が切り取る4点（別の組）",
   "statement": {
-   "tex": "$a>0$，$b>0$ とする．座標平面上に放物線 $C:\\ y=x^2+1$，楕円 $D:\\ \\dfrac{x^2}4+(y-3)^2=1$，直線 $l:\\ y=ax$，$m:\\ y=bx$ があり，$C$ と $l$ は異なる2点 P，Q で，$D$ と $m$ は異なる2点 R，S で交わっているとする．O を原点とする．\n\\begin{enumerate}\n  \\item $a,b$ のみたすべき条件を求めよ．また，OP$\\cdot$OQ を $a$ で，OR$\\cdot$OS を $b$ で表せ．\n  \\item 4点 P，Q，R，S が同一円周上にあるための $a,b$ の条件を求めよ．\n  \\item (2) の条件がみたされるとき，$a$ のとりうる値の範囲を求めよ．\n\\end{enumerate}"
+   "tex": "$a>0$，$b>0$ とする．座標平面上に放物線 $C:\\ y=x^2+2$，楕円 $D:\\ \\dfrac{x^2}9+(y-4)^2=1$，直線 $l:\\ y=ax$，$m:\\ y=bx$ があり，$C$ と $l$ は異なる2点 P，Q で，$D$ と $m$ は異なる2点 R，S で交わっているとする．O を原点とする．\n\\begin{enumerate}\n  \\item $a,b$ のみたすべき条件を求めよ．また，OP$\\cdot$OQ を $a$ で，OR$\\cdot$OS を $b$ で表せ．\n  \\item 4点 P，Q，R，S が同一円周上にあるための $a,b$ の条件を求めよ．\n  \\item (2) の条件がみたされるとき，$a$ のとりうる値の範囲を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a>2$，$b>\\sqrt2$；$\\mathrm{OP}\\cdot\\mathrm{OQ}=1+a^2$，$\\mathrm{OR}\\cdot\\mathrm{OS}=\\dfrac{32(1+b^2)}{4b^2+1}$　(2) $a^2=\\dfrac{28b^2+31}{4b^2+1}$ かつ $a\\neq b$（すなわち $(a,b)\\neq\\left(\\dfrac{\\sqrt{31}}2,\\dfrac{\\sqrt{31}}2\\right)$）　(3) $\\sqrt7<a<\\sqrt{\\dfrac{31}3}$，$a\\neq\\dfrac{\\sqrt{31}}2$"
+   "tex": "(1) $a>2\\sqrt2$，$b>\\dfrac{\\sqrt{15}}3$；$\\mathrm{OP}\\cdot\\mathrm{OQ}=2(1+a^2)$，$\\mathrm{OR}\\cdot\\mathrm{OS}=\\dfrac{135(1+b^2)}{9b^2+1}$　(2) $a^2=\\dfrac{117b^2+133}{18b^2+2}$　(3) $2\\sqrt2<a<\\dfrac{\\sqrt{41}}2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $C$ と $l$：$x^2-ax+1=0$ が異なる2実数解をもつ条件は $a^2>4$，$a>0$ より $\\boldsymbol{a>2}$．2解 $x_1,x_2$ は和 $a>0$，積 $1>0$ でともに正．点 $(x,ax)$ と O の距離は $x\\sqrt{1+a^2}$ なので\n$\\mathrm{OP}\\cdot\\mathrm{OQ}=(1+a^2)x_1x_2=\\boldsymbol{1+a^2}$．\n\n$D$ と $m$：$\\dfrac{x^2}4+(bx-3)^2=1$ より $(4b^2+1)x^2-24bx+32=0$．判別式の $\\frac14$ は $144b^2-32(4b^2+1)=16b^2-32>0$ より $\\boldsymbol{b>\\sqrt2}$．2解は和・積とも正で，\n$\\mathrm{OR}\\cdot\\mathrm{OS}=(1+b^2)\\cdot\\dfrac{32}{4b^2+1}=\\boldsymbol{\\dfrac{32(1+b^2)}{4b^2+1}}$．\n\n(2) P，Q は O から出る半直線 $y=ax$（$x>0$）上に，R，S は半直線 $y=bx$（$x>0$）上にある．\n\n\\textbf{$a=b$ のとき．}\\ 4点は1直線 $l$ 上にある．$\\{\\mathrm P,\\mathrm Q\\}=\\{\\mathrm R,\\mathrm S\\}$ とすると，2つの2次方程式 $x^2-ax+1=0$ と $(4a^2+1)x^2-24ax+32=0$ の解が一致し，係数比較で $\\dfrac{24a}{4a^2+1}=a$，$\\dfrac{32}{4a^2+1}=1$ となるが，後者から $4a^2+1=32$，前者から $4a^2+1=24$ で矛盾．よって4点のうち相異なるものが3個以上あり，それらは一直線上にあるので同一円周上にない．\n\n\\textbf{$a\\neq b$ のとき．}\\ $l\\neq m$ である．4点が同一円周上にあれば，方べきの定理より $\\mathrm{OP}\\cdot\\mathrm{OQ}=\\mathrm{OR}\\cdot\\mathrm{OS}$．\n逆に $\\mathrm{OP}\\cdot\\mathrm{OQ}=\\mathrm{OR}\\cdot\\mathrm{OS}$ とする．R は $l$ 上にないので，3点 P，Q，R を通る円 $\\Gamma$ がある．O は $\\Gamma$ の外部にある（直線 $l$ と $\\Gamma$ の交点 P，Q が O に関して同じ側にあるから）．直線 $m$ と $\\Gamma$ の R 以外の交点を S$'$（$m$ が $\\Gamma$ に接するときは S$'=$R）とすると，方べきの定理より $\\mathrm{OR}\\cdot\\mathrm{OS}'=\\mathrm{OP}\\cdot\\mathrm{OQ}=\\mathrm{OR}\\cdot\\mathrm{OS}$ で，S$'$ は R と同じ半直線上にある．よって OS$'=$OS で S$'=$S．S$\\neq$R なので S は $\\Gamma$ 上にあり，4点は同一円周上にある．\n\nゆえに条件は「$a\\neq b$ かつ $1+a^2=\\dfrac{32(1+b^2)}{4b^2+1}$」，すなわち\n\\[\n\\boldsymbol{a^2=\\frac{28b^2+31}{4b^2+1}\\ \\ \\text{かつ}\\ \\ a\\neq b}\\qquad(a>2,\\ b>\\sqrt2).\n\\]\nなお，この式のもとで $a=b$ となるのは $4b^4-27b^2-31=0$，すなわち $(b^2+1)(4b^2-31)=0$ から $a=b=\\dfrac{\\sqrt{31}}2$ のときに限る．\n\n(3) $a^2=7+\\dfrac{24}{4b^2+1}$ は $b>\\sqrt2$ で $b$ について連続かつ単調に減少し，$b\\to\\sqrt2$ で $7+\\dfrac{24}9=\\dfrac{31}3$，$b\\to\\infty$ で $7$ に近づくから，$a^2$ は $7<a^2<\\dfrac{31}3$ の値をすべてとり（このとき $a>2$ も自動的にみたす），各 $a$ に対して $b$ はただ1つに決まる．$a\\neq b$ の条件で除かれるのは $a=\\dfrac{\\sqrt{31}}2$（このときの $b$ はちょうど $\\dfrac{\\sqrt{31}}2$）だけである．よって\n\\[\n\\boldsymbol{\\sqrt7<a<\\sqrt{\\tfrac{31}3},\\quad a\\neq\\tfrac{\\sqrt{31}}2}.\n\\]\n\\hfill$\\square$"
+    "tex": "(1) $C$ と $l$：$x^2-ax+2=0$ が異なる2実数解をもつ条件は $a^2>8$，$a>0$ より $a>2\\sqrt2$．2解 $x_1,x_2$ は $x_1x_2=2>0$，$x_1+x_2=a>0$ でともに正．P，Q は O から見て同じ側にあり，$\\mathrm{OP}\\cdot\\mathrm{OQ}=\\sqrt{1+a^2}x_1\\cdot\\sqrt{1+a^2}x_2=\\boldsymbol{2(1+a^2)}$．\n$D$ と $m$：$\\frac{x^2}9+(bx-4)^2=1\\iff(1+9b^2)x^2-72bx+135=0$．判別式 $/4$：$36^2b^2-135(1+9b^2)=81b^2-135>0$ より $b^2>\\frac53$，$b>\\frac{\\sqrt{15}}3$．2解の積 $\\frac{135}{1+9b^2}>0$，和 $>0$ で同じ側．$\\mathrm{OR}\\cdot\\mathrm{OS}=(1+b^2)\\cdot\\frac{135}{1+9b^2}=\\boldsymbol{\\dfrac{135(1+b^2)}{9b^2+1}}$．\n条件は $\\boldsymbol{a>2\\sqrt2,\\ b>\\dfrac{\\sqrt{15}}3}$．\n\n(2) P，Q は O を端点とする半直線上に，R，S も別の半直線上にある．$l\\neq m$（$a\\neq b$）のとき，方べきの定理とその逆より，4点が同一円周上 $\\iff\\mathrm{OP}\\cdot\\mathrm{OQ}=\\mathrm{OR}\\cdot\\mathrm{OS}$．\n$a=b$ なら4点は同一直線上で円周上にはない．\n$2(1+a^2)=\\frac{135(1+b^2)}{9b^2+1}$ より $a^2=\\frac{135(1+b^2)}{2(9b^2+1)}-1=\\dfrac{117b^2+133}{18b^2+2}$．\nこの式が成り立てば $a\\neq b$ である（$a=b$ とすると $18b^4-115b^2-133=0$，$b^2=\\frac{133}{18}$ となるが，このとき $a^2=\\frac{133}{18}<8$ で (1) に反する）．\n求める条件は $\\boldsymbol{a^2=\\dfrac{117b^2+133}{18b^2+2}}$（と (1) の条件）．\n\n(3) $t=b^2>\\frac53$ とおくと $a^2=h(t)=\\frac{117t+133}{18t+2}=\\frac{13}2+\\frac{120}{18t+2}$ は減少関数で，$t\\to\\frac53$ で $\\frac{328}{32}=\\frac{41}4$，$t\\to\\infty$ で $\\frac{13}2$．よって $\\frac{13}2<a^2<\\frac{41}4$．これと $a^2>8$ をあわせて $8<a^2<\\frac{41}4$．逆にこの範囲の $a$ に対して $h(t)=a^2$ となる $t>\\frac53$ がある．\n\\[\\boldsymbol{2\\sqrt2<a<\\frac{\\sqrt{41}}2}.\\]"
    }
   ],
   "idea": {
-   "tex": "原点 O を通る直線と曲線の2交点 P，Q について，OP$\\cdot$OQ は2次方程式の2解の積と $\\sqrt{1+(\\text{傾き})^2}$ の2乗の積で表せる．2直線が異なれば「4点が同一円周上 $\\iff$ OP$\\cdot$OQ$=$OR$\\cdot$OS」（方べきの定理とその逆）．2直線が一致する場合は4点が一直線上に並ぶので除外が必要になる．"
+   "tex": "O を通る2直線上の4点が同一円周上 $\\iff$ O からの距離の積が等しい（方べきの定理の逆，O が両方の線分の外側にあることを確認）．距離の積は「2解の積 × $(1+\\text{傾き}^2)$」で出る．最後は $b$ を消去した $a^2$ の式の値域と (1) の条件の共通部分．"
   },
   "methods": [],
   "tags": [
@@ -11097,7 +11099,8 @@
    "共円条件"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -11116,23 +11119,23 @@
   "field": "II-09",
   "level": 5,
   "minutes": 40,
-  "theme": "4つの三角形の面積が等しい点と放物線に内接する四角形",
-  "topic": "4つの三角形の面積が等しい点と放物線に内接する四角形",
+  "theme": "4つの三角形の面積が等しい点と放物線に内接する四角形（別の2点）",
+  "topic": "4つの三角形の面積が等しい点と放物線に内接する四角形（別の2点）",
   "statement": {
-   "tex": "凸四角形 ABCD とその内部の点 X が次の条件 $(*)$ をみたしている．\n\\begin{center}\n$(*)$\\quad 4つの三角形 XAB，XBC，XCD，XDA の面積がすべて等しい．\n\\end{center}\n\\begin{enumerate}\n  \\item 次の (ア)，(イ) の少なくとも一方が成り立つことを示せ．\\\\\n  (ア) 直線 BD は線分 AC の中点を通り，X は線分 BD の中点である．\\\\\n  (イ) 直線 AC は線分 BD の中点を通り，X は線分 AC の中点である．\n  \\item A$(-1,1)$，C$(2,4)$ とし，B，D を放物線 $y=x^2$ 上にとって四角形 ABCD が凸四角形となり，かつ $(*)$ をみたす点 X がその内部に存在するようにする．このような X の軌跡を求めよ．\n\\end{enumerate}"
+   "tex": "凸四角形 ABCD とその内部の点 X について，次の条件 $(*)$ を考える．\n\\begin{center}\n$(*)$\\quad 4つの三角形 XAB，XBC，XCD，XDA の面積がすべて等しい．\n\\end{center}\n$(*)$ が成り立つならば，次の (ア)，(イ) の少なくとも一方が成り立つことが知られている（このことは証明なしに用いてよい）．\\\\\n(ア) 直線 BD は線分 AC の中点を通り，X は線分 BD の中点である．\\\\\n(イ) 直線 AC は線分 BD の中点を通り，X は線分 AC の中点である．\n\\begin{enumerate}\n  \\item 凸四角形 ABCD と点 X について，(ア) が成り立つならば $(*)$ が成り立つことを示せ．\n  \\item A$(-1,1)$，C$(3,9)$ とし，B，D を放物線 $y=x^2$ 上にとって四角形 ABCD が凸四角形となり，かつ $(*)$ をみたす点 X がその内部に存在するようにする．このような X の軌跡を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 放物線 $y=2x^2-x+\\dfrac52$ 全体"
+   "tex": "(1) 証明　(2) 放物線 $y=2x^2-2x+5$ 全体"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 平面ベクトル $\\vec u=(u_1,u_2)$，$\\vec v=(v_1,v_2)$ に対して $\\Delta(\\vec u,\\vec v)=u_1v_2-u_2v_1$ とおく．$\\Delta$ は各変数について1次式で，$\\Delta(\\vec v,\\vec u)=-\\Delta(\\vec u,\\vec v)$，また $\\vec u\\neq\\vec 0$ のとき $\\Delta(\\vec u,\\vec v)=0\\iff\\vec v$ は $\\vec u$ の実数倍，である．三角形 XPQ の面積は $\\frac12|\\Delta(\\overrightarrow{\\mathrm{XP}},\\overrightarrow{\\mathrm{XQ}})|$．\n\nA，B，C，D が反時計回りに並ぶとしてよい．X は凸四角形の内部にあるので，各辺に関して四角形と同じ側（辺を反時計回りの向きに見て左側）にあり，$\\vec u=\\overrightarrow{\\mathrm{XA}}$，$\\vec v=\\overrightarrow{\\mathrm{XB}}$，$\\vec w=\\overrightarrow{\\mathrm{XC}}$，$\\vec z=\\overrightarrow{\\mathrm{XD}}$ について\n$\\Delta(\\vec u,\\vec v)$，$\\Delta(\\vec v,\\vec w)$，$\\Delta(\\vec w,\\vec z)$，$\\Delta(\\vec z,\\vec u)$ はすべて正．よって $(*)$ はこれら4つが等しいことと同値．\n\nAC，BD の中点を M，N とすると $\\vec u+\\vec w=2\\overrightarrow{\\mathrm{XM}}$，$\\vec v+\\vec z=2\\overrightarrow{\\mathrm{XN}}$ である．\n\\begin{itemize}\n  \\item $\\Delta(\\vec u,\\vec v)=\\Delta(\\vec v,\\vec w)\\iff\\Delta(\\vec v,\\vec u+\\vec w)=0\\iff\\Delta(\\overrightarrow{\\mathrm{XB}},\\overrightarrow{\\mathrm{XM}})=0$：X，B，M は一直線上（X$=$M も含む）．\n  \\item $\\Delta(\\vec w,\\vec z)=\\Delta(\\vec z,\\vec u)$ から同様に X，D，M は一直線上．\n  \\item $\\Delta(\\vec z,\\vec u)=\\Delta(\\vec u,\\vec v)$ から X，A，N は一直線上，$\\Delta(\\vec v,\\vec w)=\\Delta(\\vec w,\\vec z)$ から X，C，N は一直線上．\n\\end{itemize}\n（$\\vec v\\neq\\vec0$ などは X が内部の点であることによる．）\n\n\\textbf{X$\\neq$M のとき．}\\ 直線 XB と XD はともに X，M を通るので一致し，B，D，X，M は一直線上：直線 BD は M を通り，X は直線 BD 上．さらに X$\\neq$N と仮定すると，同様に A，C，X，N が一直線上で X は直線 AC 上にもある．直線 AC と BD はただ1点で交わるので X はその交点であり，M も両直線上にあるから M$=$X となり矛盾．よって X$=$N で (ア) が成り立つ．\n\n\\textbf{X$=$M のとき．}\\ X は線分 AC の中点．X$=$N なら N$=$M は AC 上．X$\\neq$N なら直線 XA（$=$直線 AC）は N を通る．いずれにせよ (イ) が成り立つ．\n\\hfill$\\square$\n\n(2) まず逆を確認する．(ア) が成り立てば，X は BD の中点なので $\\triangle$XAB$=\\triangle$XDA，$\\triangle$XBC$=\\triangle$XCD．M が直線 BD 上にあるので A，C から直線 BD までの距離は等しく $\\triangle$XAB$=\\triangle$XBC．よって $(*)$ が成り立つ．(イ) でも同様．しかも凸四角形の対角線の中点は四角形の内部にある．よって，$(*)$ をみたす内部の点 X が存在することは (ア) または (イ) と同値．\n\n\\textbf{凸性．}\\ 放物線上の点 $(z,z^2)$ と，$x$ 座標 $\\alpha,\\beta$ の2点を通る直線 $y=(\\alpha+\\beta)x-\\alpha\\beta$ について $z^2-\\{(\\alpha+\\beta)z-\\alpha\\beta\\}=(z-\\alpha)(z-\\beta)$ なので，$z$ が $\\alpha,\\beta$ の間なら弦の下側，外なら上側にある．B，D の $x$ 座標を $x_{\\mathrm B},x_{\\mathrm D}$ とする．四角形 ABCD が凸なら B，D は直線 AC の反対側にあるので，$x_{\\mathrm B},x_{\\mathrm D}$ の一方は $-1$ と $2$ の間，他方はその外（$-1$，$2$ とも異なる）．逆にそうなら，直線 BD に関しても $(-1-x_{\\mathrm B})(-1-x_{\\mathrm D})$ と $(2-x_{\\mathrm B})(2-x_{\\mathrm D})$ が異符号となって A，C が反対側にあり，対角線 AC，BD が交わるので ABCD は凸四角形である．以下 $-1<x_{\\mathrm B}<2$ としてよい（B，D の名前を入れかえても X は変わらない）．\n\n\\textbf{(ア) の場合．}\\ $s=x_{\\mathrm B}+x_{\\mathrm D}$，$p=x_{\\mathrm B}x_{\\mathrm D}$ とすると直線 BD は $y=sx-p$．M$\\left(\\frac12,\\frac52\\right)$ を通る条件は $p=\\dfrac{s-5}2$．このとき\n\\[\n\\mathrm X=\\left(\\frac s2,\\ \\frac{x_{\\mathrm B}^2+x_{\\mathrm D}^2}2\\right)=\\left(\\frac s2,\\ \\frac{s^2-2p}2\\right)=\\left(\\frac s2,\\ \\frac{s^2-s+5}2\\right).\n\\]\n$x_{\\mathrm B},x_{\\mathrm D}$ は $g(z)=z^2-sz+\\frac{s-5}2=0$ の2解で，$g(-1)=\\frac{3(s-1)}2$，$g(2)=-\\frac{3(s-1)}2$．$s\\neq1$ なら $g(-1)g(2)<0$ で，ちょうど1つの解が $-1$ と $2$ の間に，他方が外にあるので条件をみたす配置ができる．$s=1$ なら解は $-1,2$ で B，D が A，C と一致し不適．よって $u=\\frac s2$ とおくと，X は放物線 $y=2u^2-u+\\frac52$ 上の $u\\neq\\frac12$ の点全体を動く．\n\n\\textbf{(イ) の場合．}\\ X$=$M$\\left(\\frac12,\\frac52\\right)$ である．たとえば B$(0,0)$，D の $x$ 座標を $\\frac{1+\\sqrt{17}}2\\ (>2)$ とすると，BD の中点 $\\left(\\frac{x_{\\mathrm D}}2,\\frac{x_{\\mathrm D}^2}2\\right)$ は $x_{\\mathrm D}^2=x_{\\mathrm D}+4$ より直線 AC：$y=x+2$ 上にあり，(イ) が実現する．M は放物線 $y=2x^2-x+\\frac52$ 上の $x=\\frac12$ の点である．\n\n以上より X の軌跡は\\ \\textbf{放物線} $\\boldsymbol{y=2x^2-x+\\frac52}$ \\textbf{全体}．\n\\hfill$\\square$"
+    "tex": "(1) AC の中点を M とする．凸四角形なので対角線 AC，BD は内部で交わり，(ア) よりその交点は M．\nA と C は直線 BD から等距離（M が AC の中点で BD 上にある）なので，BD 上の線分 XB を底辺とみて $\\triangle\\mathrm{XAB}=\\triangle\\mathrm{XCB}$，XD を底辺とみて $\\triangle\\mathrm{XDA}=\\triangle\\mathrm{XDC}$．\nX は BD の中点なので XB$=$XD で，同じく A から直線 BD までの距離を高さとして $\\triangle\\mathrm{XAB}=\\triangle\\mathrm{XDA}$．\nよって4つの面積はすべて等しい．$\\blacksquare$\n（(イ) から $(*)$ が従うことも同様．）\n\n(2) M$=$AC の中点$=(1,5)$．直線 AC は $y=2x+3$．B$(s,s^2)$，D$(u,u^2)$（$s\\neq u$）とおく．\n\\textbf{(ア) の場合}　直線 BD：$y=(s+u)x-su$ が M を通る：$5=(s+u)-su$．$\\sigma=s+u$，$\\pi=su$ とおくと $\\pi=\\sigma-5$．\nこのとき $(s-1)(u-1)=\\pi-\\sigma+1=-4<0$ なので，M は B と D の間にある．また BD が AC と一致しない限り，M は線分 AC の内点で BD と交わるので，対角線が内部で交わり ABCD は凸四角形．BD$=$AC となるのは $\\{s,u\\}=\\{-1,3\\}$，すなわち $\\sigma=2$ のとき（除く）．\n$s,u$ が相異なる実数である条件は $\\sigma^2-4\\pi=\\sigma^2-4\\sigma+20>0$ で常に成立．\nX は BD の中点：$X\\left(\\frac\\sigma2,\\frac{s^2+u^2}2\\right)=\\left(\\frac\\sigma2,\\frac{\\sigma^2-2\\sigma+10}2\\right)$．$x=\\frac\\sigma2$ とおくと\n\\[y=\\frac{4x^2-4x+10}2=2x^2-2x+5.\\]\n$\\sigma$ は $2$ 以外の任意の実数をとるので，X は放物線 $y=2x^2-2x+5$ のうち $x=1$ の点 $(1,5)$ を除く部分全体を動く（(1) よりこれらは確かに $(*)$ をみたす）．\n\\textbf{(イ) の場合}　X$=$M$=(1,5)$．BD の中点が線分 AC 上にある凸四角形が存在すればよい．例えば $\\sigma=s+u=0$ とすると，BD の中点は $\\left(0,\\frac{s^2+u^2}2\\right)=(0,s^2)$ で，これが AC 上の点 $(0,3)$ になるのは $s=-\\sqrt3$，$u=\\sqrt3$．B$(-\\sqrt3,3)$，D$(\\sqrt3,3)$ は直線 AC の両側にあり，BD の中点 $(0,3)$ は線分 AC の内点なので，対角線が内部で交わり凸四角形．(1) と同様に（役割を入れかえて）$(*)$ が成り立つ．\n点 $(1,5)$ も $y=2x^2-2x+5$ 上にある．\n以上より，X の軌跡は \\textbf{放物線 $y=2x^2-2x+5$ 全体}．"
    }
   ],
   "idea": {
-   "tex": "内部の点 X について $\\triangle$XAB$=\\triangle$XBC $\\iff$ 直線 BX が AC の中点 M を通る．4つの等式から「X が M と異なれば X は BD の中点で BD は M を通る」「X$=$M なら AC は BD の中点を通る」の2通りに限られる．放物線 $y=x^2$ の弦の傾きと切片は端点の $x$ 座標の和と積で表せるので，中点 X の軌跡は和 $s$ の式になり，除外点は他方の場合で埋まる．"
+   "tex": "面積が等しい条件は「対角線の中点を通る」「中点にある」という中点条件に言い換わる．(ア) では BD が定点 M を通る放物線の弦になり，中点の軌跡は2解の和・積の関係で放物線になる．(イ) は X が M そのものなので，実現できるか確かめて合わせる．"
   },
   "methods": [],
   "tags": [
@@ -11143,7 +11146,8 @@
    "軌跡"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -11160,40 +11164,40 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "II-09",
-  "level": 5,
+  "level": 4,
   "minutes": 40,
-  "theme": "転がる長方形の対角線が通過する部分",
-  "topic": "転がる長方形の対角線が通過する部分",
+  "theme": "転がる正方形の対角線が通過する部分",
+  "topic": "転がる正方形の対角線が通過する部分",
   "statement": {
-   "tex": "AB$=\\sqrt3$，BC$=1$ の長方形 ABCD が，辺 AB を下にして（A が左，B が右）水平な直線 $l$ の上に置かれている．この長方形を $l$ 上ですべることなく右へ転がす．すなわち，まず B を中心に時計回りに $90^\\circ$ 回転させ，C が $l$ 上に来たら次は C を中心に時計回りに回転させる．対角線 AC がはじめの位置と初めて平行になるまでに，線分 AC が通過する部分の面積を求めよ．"
+   "tex": "1辺の長さが1の正方形 ABCD が，辺 AB を下にして（A が左，B が右）水平な直線 $l$ の上に置かれている．この正方形を $l$ 上ですべることなく右へ転がす．すなわち，まず B を中心に時計回りに $90^\\circ$ 回転させ，C が $l$ 上に来たら次は C を中心に時計回りに回転させる．対角線 AC がはじめの位置と初めて平行になるまでに，線分 AC が通過する部分の面積を求めよ．"
   },
   "answer": {
-   "tex": "$\\dfrac{25}{16}\\pi$"
+   "tex": "$\\dfrac58\\pi$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "B を原点，$l$ を $x$ 軸とする座標をとる．はじめ A$(-\\sqrt3,0)$，C$(0,1)$．B を中心とする時計回りの $90^\\circ$ 回転は $(x,y)\\to(y,-x)$ で，A$'(0,\\sqrt3)$，C$'(1,0)$ に移り，C$'$ が $l$ 上に来る．次に C$'$ を中心に時計回りに回転する．AC の向きは1回目に $90^\\circ$，2回目に $90^\\circ$ 連続的に回り，はじめと平行になるのは合計 $180^\\circ$ 回ったとき，すなわち2回目の $90^\\circ$ 回転を終えたときが最初である．1回目，2回目に AC が通過する部分を $K_1$，$K_2$ とすると，求める面積は $K_1\\cup K_2$ の面積である．\n\n\\textbf{$K_2$．}\\ 2回目は端点 C$'$ を中心とする回転なので，$K_2$ は中心 C$'$，半径 C$'$A$'=2$，中心角 $90^\\circ$ の扇形で，C$'$ から見た向きが $\\overrightarrow{\\mathrm C'\\mathrm A'}=(-1,\\sqrt3)$ の向き（$120^\\circ$）から時計回りに $30^\\circ$ の向きまでの部分．面積は $\\pi$．\n\n\\textbf{$K_1$ の記述．}\\ B から直線 AC に下ろした垂線の足を H とすると，BH$=\\dfrac{\\mathrm{BA}\\cdot\\mathrm{BC}}{\\mathrm{AC}}=\\dfrac{\\sqrt3}2$，H$\\left(-\\frac{\\sqrt3}4,\\frac34\\right)$ で，$\\overrightarrow{\\mathrm{BH}}$ の向きは $120^\\circ$（$x$ 軸の正の向きから反時計回りに測る）．点 $p$ の B からの距離を $\\rho$，向きを $\\psi$ とする．線分 HA 上には，各 $\\rho\\in\\left[\\frac{\\sqrt3}2,\\sqrt3\\right]$ に対し距離 $\\rho$ の点がただ1つあり，その向きは $120^\\circ+\\delta(\\rho)$，ただし $\\cos\\delta(\\rho)=\\dfrac{\\sqrt3}{2\\rho}$，$0\\leqq\\delta(\\rho)\\leqq60^\\circ$（A は向き $180^\\circ$）．線分 HC 上には各 $\\rho\\in\\left[\\frac{\\sqrt3}2,1\\right]$ に対し向き $120^\\circ-\\delta(\\rho)$ の点がただ1つある（C は向き $90^\\circ$）．時計回りに $\\phi$（$0\\leqq\\phi\\leqq90^\\circ$）回すと向きは $\\phi$ だけ減るので，HA，HC が通過する部分 $U$，$V$ は\n\\[\nU:\\ \\tfrac{\\sqrt3}2\\leqq\\rho\\leqq\\sqrt3,\\ \\ 30^\\circ+\\delta(\\rho)\\leqq\\psi\\leqq120^\\circ+\\delta(\\rho),\\qquad\nV:\\ \\tfrac{\\sqrt3}2\\leqq\\rho\\leqq1,\\ \\ 30^\\circ-\\delta(\\rho)\\leqq\\psi\\leqq120^\\circ-\\delta(\\rho)\n\\]\nで，$K_1=U\\cup V$．\n\n\\textbf{$U$ の面積．}\\ 円環の一部 $\\Sigma:\\ \\frac{\\sqrt3}2\\leqq\\rho\\leqq\\sqrt3,\\ 90^\\circ\\leqq\\psi\\leqq180^\\circ$ と，\n$Y:\\ 120^\\circ+\\delta(\\rho)<\\psi\\leqq180^\\circ$，$X:\\ 30^\\circ+\\delta(\\rho)\\leqq\\psi<90^\\circ$（いずれも $\\frac{\\sqrt3}2\\leqq\\rho\\leqq\\sqrt3$）を考える．$\\delta(\\rho)\\leqq60^\\circ$ より $Y\\subset\\Sigma$，$X$ は $\\Sigma$ と共有点をもたず，$U$ は $\\Sigma$ から $Y$ を取り除いて $X$ を付け加えた図形である．$X$ は $Y$ を B のまわりに $90^\\circ$ 回転したものなので面積が等しく，\n\\[\nU\\ \\text{の面積}=\\Sigma\\ \\text{の面積}=\\frac12\\cdot\\frac\\pi2\\left\\{(\\sqrt3)^2-\\left(\\tfrac{\\sqrt3}2\\right)^2\\right\\}=\\frac{9}{16}\\pi .\n\\]\n\n\\textbf{最後の位置の直線との位置関係．}\\ 最後の位置の線分 A$'$C$'$ を含む直線 $g:\\ \\sqrt3x+y=\\sqrt3$ は，向き $30^\\circ$ の単位ベクトル $\\vec e$ に垂直で B からの距離 $\\frac{\\sqrt3}2$．点 $p$ の $\\vec e$ 方向の成分は $\\rho\\cos(\\psi-30^\\circ)$ で，これが $\\frac{\\sqrt3}2$ 以下なら $p$ は $g$ に関して B と同じ側（$g$ 上を含む），以上なら反対側（$g$ 上を含む）にある．\n\\begin{itemize}\n  \\item $U$ の点は $\\delta(\\rho)\\leqq\\psi-30^\\circ\\leqq90^\\circ+\\delta(\\rho)\\leqq150^\\circ$ より $\\rho\\cos(\\psi-30^\\circ)\\leqq\\rho\\cos\\delta(\\rho)=\\frac{\\sqrt3}2$ で，B の側にある．\n  \\item $K_2$ は C$'$ から見た向きが $30^\\circ$ から $120^\\circ$ の部分で，$g$ は C$'$ を通り向き $120^\\circ$ の直線，B は C$'$ から見て向き $180^\\circ$ にあるので，$K_2$ は $g$ に関して B と反対側にある．\n\\end{itemize}\nよって $U\\cap K_2$ は $g$ 上にあり，面積は0．\n\n\\textbf{$V$ は $U\\cup K_2$ に含まれる．}\\ $V$ の点で $\\psi\\geqq30^\\circ+\\delta(\\rho)$ のものは，$\\psi\\leqq120^\\circ-\\delta(\\rho)\\leqq120^\\circ+\\delta(\\rho)$ かつ $\\rho\\leqq1\\leqq\\sqrt3$ より $U$ に属する．$\\psi<30^\\circ+\\delta(\\rho)$ のものは $|\\psi-30^\\circ|\\leqq\\delta(\\rho)$ なので $\\rho\\cos(\\psi-30^\\circ)\\geqq\\frac{\\sqrt3}2$，すなわち弓形\n\\[\n\\Gamma:\\ x^2+y^2\\leqq1,\\quad \\sqrt3x+y\\geqq\\sqrt3\n\\]\nに属する．$\\Gamma$ の点 $(x,y)$ は $x\\leqq1$，$y\\geqq\\sqrt3(1-x)\\geqq0$ をみたし，$(x-1,y)$ について $\\sqrt3(x-1)+y\\geqq0$ かつ $y-\\frac{x-1}{\\sqrt3}\\geqq0$．これは C$'$ を通り向き $120^\\circ$，$30^\\circ$ の2直線で区切られた，C$'$ から見た向きが $30^\\circ$ 以上 $120^\\circ$ 以下の部分を表す．さらに C$'$ との距離は $|\\mathrm C'p|\\leqq|\\mathrm C'\\mathrm B|+|\\mathrm Bp|\\leqq2$．よって $\\Gamma\\subset K_2$．\n\n以上から $K_1\\cup K_2=U\\cup K_2$ で，求める面積は\n\\[\n\\frac9{16}\\pi+\\pi-0=\\boldsymbol{\\frac{25}{16}\\pi}.\n\\]\n\\hfill$\\square$"
+    "tex": "座標を A$(0,0)$，B$(1,0)$，C$(1,1)$，D$(0,1)$ とする．AC の向きは1回の回転で $90^\\circ$ 変わるので，はじめと平行になるのは2回目の回転が終わったとき．\n1回目（B 中心）で A は $(1,1)$，C は $(2,0)$ へ移る．2回目（$(2,0)$ 中心）で A は $(3,1)$ へ移る．\n\n\\textbf{1回目に通過する部分 $F_1$}　B を極とする極座標で考える．はじめの AC は B から見て偏角 $90^\\circ$（C）から $180^\\circ$（A）にわたり，B からの距離は，垂線の足 $\\left(\\frac12,\\frac12\\right)$（偏角 $135^\\circ$，距離 $\\frac{\\sqrt2}2$）で最小，両端で最大の $1$．これを時計回りに $90^\\circ$ 回すと，偏角 $\\psi$ の方向について通過する距離の範囲は\n・$45^\\circ\\leqq\\psi\\leqq135^\\circ$：$\\frac{\\sqrt2}2$ 以上 $1$ 以下（垂線の足がこの方向を通る），\n・$135^\\circ\\leqq\\psi\\leqq180^\\circ$：はじめの AC から半径1の円弧まで，\n・$0^\\circ\\leqq\\psi\\leqq45^\\circ$：最後の位置の線分から半径1の円弧まで．\nよって $F_1$ の面積は\n$\\frac12\\left(1-\\frac12\\right)\\cdot\\frac\\pi2+2\\left(\\frac\\pi8-\\frac14\\right)=\\frac\\pi8+\\frac\\pi4-\\frac12=\\frac{3\\pi}8-\\frac12$．\n（後の2つは，中心角 $45^\\circ$ の扇形から，B・垂線の足・端点の直角二等辺三角形（面積 $\\frac14$）を除いた部分．）\n\n\\textbf{2回目に通過する部分 $F_2$}　AC の端点 C$(2,0)$ を中心に長さ $\\sqrt2$ の線分が $90^\\circ$ 回るので，中心角 $90^\\circ$，半径 $\\sqrt2$ の扇形：面積 $\\frac14\\cdot2\\pi=\\frac\\pi2$．$F_2$ は $(2,0)$ からの距離が $\\sqrt2$ 以下で $y\\geqq|x-2|$ の部分．\n\n\\textbf{重なり}　$F_1$ のうち直線 $x+y=2$（1回目の最後の AC を含む直線）より上側の部分は，$0^\\circ\\leqq\\psi\\leqq90^\\circ$ で，最後の位置の線分より外側・半径1の円弧より内側の部分，すなわち B 中心半径1の円の，弦 $(1,1)$–$(2,0)$（中心角 $90^\\circ$）で切り取られる弓形（面積 $\\frac\\pi4-\\frac12$）．この弓形上の点 $(1+\\rho\\cos\\psi,\\rho\\sin\\psi)$（$\\rho\\leqq1$）は $(2,0)$ からの距離の2乗が $\\rho^2-2\\rho\\cos\\psi+1\\leqq2$ で，$y\\geqq|x-2|$ もみたすので $F_2$ に含まれる．$F_1$ の残りは $x+y\\leqq2$ にあり，$F_2$ とは境界でしか重ならない．\nよって求める面積は\n\\[\\left(\\frac{3\\pi}8-\\frac12\\right)+\\frac\\pi2-\\left(\\frac\\pi4-\\frac12\\right)=\\boldsymbol{\\frac58\\pi}.\\]"
    }
   ],
   "idea": {
-   "tex": "回転の中心 B から対角線 AC に下ろした垂線の足を H とすると，AC の B からの距離は H で最小．HA 側の部分は距離ごとに一定角だけずれて回転するので，通過部分は「半径 BH と BA の円環の一部」と同じ面積．HC 側が余分に通る部分は次の回転（端点 C を中心とする扇形）に含まれてしまう．"
+   "tex": "回転の中心から見た極座標で「各方向でどの距離の範囲を通るか」を調べる．中心が線分上にないときは，中心からの距離の最小（垂線の足）と最大（端点）の間の扇環に，端の部分の補正が加わる．2回目は中心が線分の端点なので扇形．最後に重なりを引く．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(25/16)π"
+   "spec": "(5/8)π"
   },
   "methods": [],
   "tags": [
    "回転",
    "通過領域",
    "扇形",
-   "円環の一部",
    "弓形"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -11212,27 +11216,27 @@
   "field": "II-09",
   "level": 4,
   "minutes": 35,
-  "theme": "放物線上の弦の交点がつくる四角形の面積が一定になる条件",
-  "topic": "放物線上の弦の交点がつくる四角形の面積が一定になる条件",
+  "theme": "放物線 $y=2x^2$ 上の弦の交点がつくる四角形の面積",
+  "topic": "放物線 $y=2x^2$ 上の弦の交点がつくる四角形の面積",
   "statement": {
-   "tex": "放物線 $y=x^2$ 上に4点 $\\mathrm A(a,a^2)$，$\\mathrm B(b,b^2)$，$\\mathrm C(c,c^2)$，$\\mathrm D(d,d^2)$（$a<b<c<d$）があり，さらに点 $\\mathrm P(p,p^2)$（$p>d$）をとる．線分 PB と線分 AC の交点を Q，線分 PC と線分 BD の交点を R とし，四角形 BCRQ の面積を $S(p)$ とする．\n\\begin{enumerate}\n  \\item 線分 PB と AC，線分 PC と BD はそれぞれ交わることを示し，$S(p)$ を $a,b,c,d,p$ で表せ．\n  \\item $a,b,c,d$ を固定する．$S(p)$ の値が $p>d$ によらず一定であるための必要十分条件は $b-a=c-b=d-c$ であることを示せ．\n  \\item $a=0$，$b=1$，$c=3$，$d=4$ のとき，$p$ が $p>4$ の範囲を動くときの $S(p)$ のとりうる値の範囲を求めよ．\n\\end{enumerate}"
+   "tex": "放物線 $y=2x^2$ 上に4点 $\\mathrm A(a,2a^2)$，$\\mathrm B(b,2b^2)$，$\\mathrm C(c,2c^2)$，$\\mathrm D(d,2d^2)$（$a<b<c<d$）があり，さらに点 $\\mathrm P(p,2p^2)$（$p>d$）をとる．線分 PB と線分 AC の交点を Q，線分 PC と線分 BD の交点を R とし，四角形 BCRQ の面積を $S(p)$ とする．\n\\begin{enumerate}\n  \\item 線分 PB と AC，線分 PC と BD はそれぞれ交わることを示し，$S(p)$ を $a,b,c,d,p$ で表せ．\n  \\item $a,b,c,d$ を固定する．$S(p)$ の値が $p>d$ によらず一定であるための必要十分条件は $b-a=c-b=d-c$ であることを示せ．\n  \\item $a=0$，$b=1$，$c=2$，$d=4$ のとき，$p$ が $p>4$ の範囲を動くときの $S(p)$ のとりうる値の範囲を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $S(p)=\\dfrac{(c-b)^2\\{(b-a)+(d-c)\\}(p-b)(p-c)}{2(p-a-c+b)(p-b-d+c)}$　(2) 証明　(3) $3<S(p)<4$"
+   "tex": "(1) $S(p)=\\dfrac{(c-b)^2\\{(b-a)+(d-c)\\}(p-b)(p-c)}{(p-a-c+b)(p-b-d+c)}$　(2) 証明　(3) $3<S(p)<6$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $y=x^2$ 上の2点 $(u,u^2)$，$(v,v^2)$（$u\\ne v$）を通る直線は，傾きが $\\dfrac{v^2-u^2}{v-u}=u+v$ なので $y=(u+v)x-uv$ である．\n\n直線 PB：$y=(p+b)x-pb$，直線 AC：$y=(a+c)x-ac$．$p+b-(a+c)=(p-c)+(b-a)>0$ なので2直線は1点で交わり，その $x$ 座標は\n\\[\nx_{\\mathrm Q}=\\frac{pb-ac}{p+b-a-c},\\qquad p-x_{\\mathrm Q}=\\frac{p^2+pb-pa-pc-pb+ac}{p+b-a-c}=\\frac{(p-a)(p-c)}{p+b-a-c}.\n\\]\n直線 PB 上では $x$ 座標の比が長さの比に等しいので，$\\lambda=\\dfrac{p-x_{\\mathrm Q}}{p-b}$ とおくと $\\overrightarrow{\\mathrm{PQ}}=\\lambda\\overrightarrow{\\mathrm{PB}}$ である．ここで\n\\[\n\\begin{aligned}(p-b)(p+b-a-c)-(p-a)(p-c)&=(p-b)(p-a)-(p-b)(c-b)-(p-a)(p-c)\\\\&=(p-a)(c-b)-(p-b)(c-b)=(c-b)(b-a)>0\\end{aligned}\n\\]\nなので $0<\\lambda<1$ で，交点は線分 PB の内部にある．また直線 AC 上での位置については\n\\[\nx_{\\mathrm Q}-a=\\frac{pb-ac-a(p+b-a-c)}{p+b-a-c}=\\frac{(p-a)(b-a)}{p+b-a-c}>0,\n\\]\n\\[\nc-x_{\\mathrm Q}=\\frac{c(p+b-a-c)-pb+ac}{p+b-a-c}=\\frac{(p-c)(c-b)}{p+b-a-c}>0\n\\]\nだから $a<x_{\\mathrm Q}<c$ で，交点は線分 AC の内部にもある．よって線分 PB と AC は交わる．文字を $(a,b,c)\\to(b,c,d)$ とおきかえた同じ計算（$p+c-b-d=(p-d)+(c-b)>0$）により，線分 PC と BD も交わり，\n\\[\n\\frac{\\mathrm{PR}}{\\mathrm{PC}}=\\frac{(p-b)(p-d)}{(p-c)(p+c-b-d)}.\n\\]\n\nQ は線分 PB 上，R は線分 PC 上にあるので，四角形 BCRQ は $\\triangle$PBC から $\\triangle$PQR を除いたもので，$\\angle$P を共有することから\n\\[\nS(p)=\\triangle\\mathrm{PBC}\\left(1-\\frac{\\mathrm{PQ}}{\\mathrm{PB}}\\cdot\\frac{\\mathrm{PR}}{\\mathrm{PC}}\\right)=\\triangle\\mathrm{PBC}\\left(1-\\frac{(p-a)(p-d)}{(p+b-a-c)(p+c-b-d)}\\right).\n\\]\n$\\triangle$PBC の面積は，$\\overrightarrow{\\mathrm{PB}}=(b-p,\\ b^2-p^2)$，$\\overrightarrow{\\mathrm{PC}}=(c-p,\\ c^2-p^2)$ より\n\\[\n\\frac12\\left|(b-p)(c^2-p^2)-(c-p)(b^2-p^2)\\right|=\\frac12\\left|(b-p)(c-p)\\{(c+p)-(b+p)\\}\\right|=\\frac12(p-b)(p-c)(c-b).\n\\]\n$h=c-b$ とおくと $(p+b-a-c)(p+c-b-d)=(p-a-h)(p-d+h)=(p-a)(p-d)+h\\{(d-a)-h\\}$ で，$(d-a)-h=(b-a)+(d-c)$．よって\n\\[\n\\boldsymbol{S(p)=\\frac{(c-b)^2\\{(b-a)+(d-c)\\}(p-b)(p-c)}{2(p-a-c+b)(p-b-d+c)}}.\n\\]\n\n(2) $\\alpha=a+c-b$，$\\beta=b+d-c$，$K=\\dfrac12(c-b)^2\\{(b-a)+(d-c)\\}>0$ とおくと $S(p)=\\dfrac{K(p-b)(p-c)}{(p-\\alpha)(p-\\beta)}$ である．\n\n（十分性）$b-a=c-b=d-c$ なら $\\alpha=b$，$\\beta=c$ で $S(p)=K$ は一定．\n\n（必要性）$S(p)=L$（一定）がすべての $p>d$ で成り立つとすると，$K(p-b)(p-c)=L(p-\\alpha)(p-\\beta)$ が無数の $p$ で成り立つ．両辺は $p$ の高々2次の多項式なので恒等式であり，$p^2$ の係数から $K=L$，よって $(p-b)(p-c)=(p-\\alpha)(p-\\beta)$ が恒等的に成り立つ．$p=\\alpha$ を代入すると $(\\alpha-b)(\\alpha-c)=0$．$\\alpha=c$ とすると $a=b$ となり $a<b$ に反するので $\\alpha=b$．このとき $(p-b)(p-c)=(p-b)(p-\\beta)$ から $\\beta=c$．すなわち $a+c=2b$，$b+d=2c$ で，$b-a=c-b=d-c$．\\hfill$\\square$\n\n(3) $c-b=2$，$(b-a)+(d-c)=2$，$a+c-b=2$，$b+d-c=2$ なので\n\\[\nS(p)=\\frac{4\\cdot2\\,(p-1)(p-3)}{2(p-2)^2}=\\frac{4\\{(p-2)^2-1\\}}{(p-2)^2}=4\\left(1-\\frac1{(p-2)^2}\\right).\n\\]\n$p>4$ のとき $w=\\dfrac1{(p-2)^2}$ は $0<w<\\dfrac14$ をみたし，逆に $0<w<\\dfrac14$ をみたす任意の $w$ に対して $p=2+\\dfrac1{\\sqrt w}>4$ がこの $w$ を与える．よって $S(p)=4(1-w)$ のとりうる値の範囲は\n\\[\n\\boldsymbol{3<S(p)<4}.\n\\]"
+    "tex": "\\textbf{準備}　放物線上の2点 $(s,2s^2)$，$(u,2u^2)$ を通る直線は $y=2(s+u)x-2su$．放物線上の点 $(x,2x^2)$ と比べると $2x^2-\\{2(s+u)x-2su\\}=2(x-s)(x-u)$ なので，$x$ が $s,u$ の間の点は直線の下側，外側の点は上側にある．\nまた，放物線上の3点 $x_1,x_2,x_3$ の三角形の面積は $|(x_1-x_2)(x_2-x_3)(x_3-x_1)|$（$y=2x^2$ の場合；$\\frac12|\\cdots|$ の行列式を計算すると係数2が掛かる）．\n\n(1) A は直線 PB の上側，C は下側（$b<c<p$）なので線分 AC は直線 PB と交わる．B は直線 AC の下側，P は上側なので線分 PB は直線 AC と交わる．よって線分 PB と AC は交わる．PC と BD も同様．\n直線 PB と AC の交点の $x$ 座標は $2(p+b)x-2pb=2(a+c)x-2ac$ より $x_Q=\\frac{pb-ac}{p+b-a-c}$．\n$p-x_Q=\\frac{p^2-pa-pc+ac}{p+b-a-c}=\\frac{(p-a)(p-c)}{p+b-a-c}$ なので $\\frac{\\mathrm{PQ}}{\\mathrm{PB}}=\\frac{p-x_Q}{p-b}=\\frac{(p-a)(p-c)}{(p-b)(p+b-a-c)}$．\n同様に $\\frac{\\mathrm{PR}}{\\mathrm{PC}}=\\frac{(p-b)(p-d)}{(p-c)(p+c-b-d)}$．\n$S(p)=\\triangle\\mathrm{PBC}-\\triangle\\mathrm{PQR}=\\triangle\\mathrm{PBC}\\left(1-\\frac{\\mathrm{PQ}}{\\mathrm{PB}}\\cdot\\frac{\\mathrm{PR}}{\\mathrm{PC}}\\right)$，$\\triangle\\mathrm{PBC}=(p-b)(p-c)(c-b)$．\n$\\frac{\\mathrm{PQ}}{\\mathrm{PB}}\\cdot\\frac{\\mathrm{PR}}{\\mathrm{PC}}=\\frac{(p-a)(p-d)}{(p+b-a-c)(p+c-b-d)}$．$u=p-a$，$w=p-d$ とおくと\n$(u+b-c)(w+c-b)-uw=(c-b)(u-w)-(c-b)^2=(c-b)\\{(d-a)-(c-b)\\}=(c-b)\\{(b-a)+(d-c)\\}$．\nよって\n\\[\\boldsymbol{S(p)=\\frac{(c-b)^2\\{(b-a)+(d-c)\\}(p-b)(p-c)}{(p-a-c+b)(p-b-d+c)}}.\\]\n\n(2) $K=(c-b)^2\\{(b-a)+(d-c)\\}>0$，$\\alpha=a+c-b$，$\\beta=b+d-c$ とおくと $S(p)=K\\frac{(p-b)(p-c)}{(p-\\alpha)(p-\\beta)}$．\n\\textbf{十分性}　$b-a=c-b=d-c$ なら $\\alpha=b$，$\\beta=c$ で $S(p)=K$（一定）．\n\\textbf{必要性}　$S(p)$ が $p>d$ で一定なら，$p\\to\\infty$ でその値は $K$．よって $(p-b)(p-c)=(p-\\alpha)(p-\\beta)$ が $p>d$ のすべてで成り立ち，多項式として等しい：$\\{\\alpha,\\beta\\}=\\{b,c\\}$．$\\alpha=c$ なら $a=b$ で不適．よって $\\alpha=b$，$\\beta=c$，すなわち $c-b=b-a$，$d-c=c-b$．$\\blacksquare$\n\n(3) $K=1\\cdot(1+2)=3$，$\\alpha=1$，$\\beta=3$ より $S(p)=\\frac{3(p-1)(p-2)}{(p-1)(p-3)}=\\frac{3(p-2)}{p-3}=3+\\frac3{p-3}$．\n$p>4$ で減少し，$p\\to4$ で $6$，$p\\to\\infty$ で $3$．\\textbf{$3<S(p)<6$}．"
    }
   ],
   "idea": {
-   "tex": "$y=x^2$ 上の2点 $(u,u^2)$，$(v,v^2)$ を通る直線は $y=(u+v)x-uv$．交点 Q の $x$ 座標から $\\dfrac{\\mathrm{PQ}}{\\mathrm{PB}}$ が積の形 $\\dfrac{(p-a)(p-c)}{(p-b)(p+b-a-c)}$ になり，四角形は $\\triangle\\mathrm{PBC}-\\triangle\\mathrm{PQR}$．原題は等間隔の場合に面積が $p$ によらないことを示すが，捻りでは一般の4点で面積を $p$ の有理式として求め，「$p$ によらない $\\iff$ 等間隔」という逆向きの特徴づけを多項式の恒等式から示す．"
+   "tex": "放物線上の点だけを使うと，弦の方程式・交点の $x$ 座標・三角形の面積がすべて $x$ 座標の差の積で書ける．四角形は △PBC から △PQR を引き，辺の比の積で面積比を出す．一定になる条件は分数関数の恒等式として分母分子の根を比べる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) $S(p)$：(c-b)^2(b-a+d-c)(p-b)(p-c)/(2(p-a-c+b)(p-b-d+c))\n(2) 証明\n(3) 記述"
+   "spec": "(1) $S(p)$：(c-b)^2(b-a+d-c)(p-b)(p-c)/((p-a-c+b)(p-b-d+c))\n(2) 証明\n(3) 記述"
   },
   "technique_main": "面積比・メネラウス・チェバ",
   "technique_support": [
@@ -11243,11 +11247,11 @@
    "放物線",
    "弦の方程式",
    "面積比",
-   "恒等式",
-   "逆の証明"
+   "恒等式"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

@@ -9441,27 +9441,27 @@
   "field": "B-13",
   "level": 4,
   "minutes": 25,
-  "theme": "二項係数の二重和と折り返しの対称性",
-  "topic": "二項係数の二重和と折り返しの対称性",
+  "theme": "二項係数の二重和と折り返しの対称性（$\\tbinom{n+2}{l}$ との和）",
+  "topic": "二項係数の二重和と折り返しの対称性（$\\tbinom{n+2}{l}$ との和）",
   "statement": {
-   "tex": "$n$ を正の整数とし，$\\dbinom nk$ は二項係数を表す．\n\\begin{enumerate}\n  \\item $\\displaystyle S_n=\\sum_{k=0}^{n}\\binom nk\\left(\\sum_{l=0}^{k}\\binom{n+1}{l}\\right)$ を $n$ で表せ．\n  \\item $\\displaystyle T_n=\\sum_{k=0}^{n}\\binom nk\\left(\\sum_{l=0}^{k}\\binom{n}{l}\\right)$ を $n$ で表せ．ただし $\\dbinom{2n}{n}$ を用いてよい．\n\\end{enumerate}"
+   "tex": "$n$ を正の整数とし，$\\dbinom nk$ は二項係数を表す（$k<0$ や $k>n$ のときは $0$ とする）．\n\\begin{enumerate}\n  \\item $\\displaystyle U_n=\\sum_{k=0}^{n}\\binom nk\\left(\\sum_{l=0}^{k-1}\\binom{n}{l}\\right)$ を $n$ で表せ．ただし $\\dbinom{2n}{n}$ を用いてよい．\n  \\item $\\displaystyle W_n=\\sum_{k=0}^{n}\\binom nk\\left(\\sum_{l=0}^{k}\\binom{n+2}{l}\\right)$ を $n$ で表せ．ただし $\\dbinom{2n+2}{n+1}$ を用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $S_n=4^n$　(2) $T_n=\\dfrac{4^n+\\binom{2n}{n}}2$"
+   "tex": "(1) $U_n=\\dfrac{4^n-\\binom{2n}{n}}2$　(2) $W_n=2\\cdot4^n-\\dfrac12\\dbinom{2n+2}{n+1}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $A_k=\\displaystyle\\sum_{l=0}^{k}\\binom{n+1}l$ とおく．$\\dbinom{n+1}l=\\dbinom{n+1}{n+1-l}$ より，$j=n+1-l$ とおいて\n\\[\nA_{n-k}=\\sum_{l=0}^{n-k}\\binom{n+1}{n+1-l}=\\sum_{j=k+1}^{n+1}\\binom{n+1}{j}\\qquad(0\\leqq k\\leqq n),\n\\]\nよって $A_k+A_{n-k}=\\displaystyle\\sum_{l=0}^{n+1}\\binom{n+1}l=2^{n+1}$．外側で $k$ を $n-k$ に付け替え，$\\dbinom n{n-k}=\\dbinom nk$ を用いると\n$S_n=\\displaystyle\\sum_{k=0}^n\\binom nkA_{n-k}$．元の式と足して\n\\[\n2S_n=\\sum_{k=0}^n\\binom nk\\left(A_k+A_{n-k}\\right)=2^{n+1}\\cdot2^n,\\qquad S_n=\\boldsymbol{4^n}.\n\\]\n\n(2) $B_k=\\displaystyle\\sum_{l=0}^k\\binom nl$ とおくと，同様に $B_{n-k}=\\displaystyle\\sum_{j=k}^{n}\\binom nj$ で，今度は $l=k$ の項が重なるので $B_k+B_{n-k}=2^n+\\dbinom nk$．よって\n\\[\n2T_n=\\sum_{k=0}^n\\binom nk\\left\\{2^n+\\binom nk\\right\\}=4^n+\\sum_{k=0}^n\\binom nk^2 .\n\\]\n$(1+x)^n(1+x)^n=(1+x)^{2n}$ の $x^n$ の係数を比べると，左辺では $\\displaystyle\\sum_{k=0}^n\\binom nk\\binom n{n-k}=\\sum_{k=0}^n\\binom nk^2$，右辺では $\\dbinom{2n}n$．したがって\n$T_n=\\boldsymbol{\\dfrac{4^n+\\binom{2n}n}2}$．\n\\hfill$\\square$"
+    "tex": "(1) $U_n=\\sum_{l<k}\\binom nk\\binom nl$（$0\\leqq k,l\\leqq n$ の組で $l<k$ のものの和）．$k$ と $l$ を入れかえると $\\sum_{l>k}\\binom nk\\binom nl$ も $U_n$ に等しい．また $l=k$ の部分は $\\sum_k\\binom nk^2=\\sum_k\\binom nk\\binom n{n-k}=\\binom{2n}n$（ヴァンデルモンドの等式：$(1+x)^n(1+x)^n$ の $x^n$ の係数）．全体の和は $2^n\\cdot2^n=4^n$ なので\n$2U_n+\\binom{2n}n=4^n$，$\\boldsymbol{U_n=\\dfrac{4^n-\\binom{2n}n}2}$．\n\n(2) $W_n=\\sum_{l\\leqq k}\\binom nk\\binom{n+2}l$（$0\\leqq k\\leqq n$，$0\\leqq l\\leqq n+2$）．\n残りの和 $V=\\sum_{l\\geqq k+1}\\binom nk\\binom{n+2}l$ を考える．$k'=n-k$，$l'=n+2-l$ と付け替えると $\\binom nk=\\binom n{k'}$，$\\binom{n+2}l=\\binom{n+2}{l'}$ で，$l\\geqq k+1\\iff l'\\leqq k'+1$．よって\n\\[V=\\sum_{l'\\leqq k'+1}\\binom n{k'}\\binom{n+2}{l'}=W_n+\\sum_{k'}\\binom n{k'}\\binom{n+2}{k'+1}.\\]\n最後の和は $\\sum_k\\binom nk\\binom{n+2}{n+1-k}$ で，$(1+x)^n(1+x)^{n+2}$ の $x^{n+1}$ の係数 $\\binom{2n+2}{n+1}$．\n$W_n+V=2^n\\cdot2^{n+2}=4^{n+1}$ より $2W_n+\\binom{2n+2}{n+1}=4^{n+1}$，\n\\[\\boldsymbol{W_n=2\\cdot4^n-\\frac12\\binom{2n+2}{n+1}}.\\]\n（$n=1$：$W_1=1\\cdot1+1\\cdot(1+3)=5=8-3$．）"
    }
   ],
   "idea": {
-   "tex": "内側の和 $A_k=\\sum_{l=0}^kc_l$ について，係数の対称性 $c_l=c_{N-l}$ から $A_{n-k}$ は「$c_l$ の後ろ側の和」になる．外側の係数も $k\\to n-k$ で対称なので，元の和と付け替えた和を足すと内側が全和（または全和＋1項）になり，二重和が単純な積に化ける．"
+   "tex": "二重和は「添字の組 $(k,l)$ の範囲」の和として見る．$k\\to n-k$，$l\\to m-l$ の折り返しで $l\\leqq k$ の部分と $l>k$ の部分が（ずれを除いて）入れかわり，全体 $2^n2^m$ と，ずれの部分（ヴァンデルモンドの等式で求まる）から答えが出る．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) $S_n$：4^n\n(2) 記述"
+   "spec": "(1) 記述\n(2) 記述"
   },
   "methods": [],
   "tags": [
@@ -9472,7 +9472,8 @@
    "ヴァンデルモンドの等式"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -9491,27 +9492,27 @@
   "field": "B-13",
   "level": 4,
   "minutes": 35,
-  "theme": "絶対値つき漸化式の符号の切り替わりと偶奇",
-  "topic": "絶対値つき漸化式の符号の切り替わりと偶奇",
+  "theme": "絶対値つき漸化式の符号の切り替わりと偶奇（係数 $\\frac78,\\ \\frac98$）",
+  "topic": "絶対値つき漸化式の符号の切り替わりと偶奇（係数 $\\frac78,\\ \\frac98$）",
   "statement": {
-   "tex": "数列 $\\{a_n\\}$ を\n\\[\na_{n+1}=-\\frac{17}{12}|a_n|-\\frac{19}{12}a_n+4\\qquad(n=1,2,3,\\dots)\n\\]\nで定める．\n\\begin{enumerate}\n  \\item $a_1=1+\\dfrac1{3^{10}}$ のとき，$a_n<0$ となる最小の $n$ を求めよ．\n  \\item (1) のとき，一般項 $a_n$ を求めよ．\n  \\item $a_1=c$（$c$ は実数）とするとき，極限 $\\displaystyle\\lim_{n\\to\\infty}a_{2n}$ を $c$ の値で分類して求めよ．\n\\end{enumerate}"
+   "tex": "数列 $\\{a_n\\}$ を\n\\[a_{n+1}=-\\frac78|a_n|-\\frac98a_n+3\\qquad(n=1,2,3,\\dots)\\]\nで定める．\n\\begin{enumerate}\n  \\item $a_1=1+\\dfrac1{2^{10}}$ のとき，$a_n<0$ となる最小の $n$ を求めよ．\n  \\item (1) のとき，一般項 $a_n$ を求めよ．\n  \\item $a_1=c$（$c$ は実数）とするとき，極限 $\\displaystyle\\lim_{n\\to\\infty}a_{2n}$ を $c$ の値で分類して求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $n=12$　(2) $1\\leqq n\\leqq11$ のとき $a_n=1+\\dfrac{(-3)^{n-1}}{3^{10}}$；$m\\geqq0$ として $a_{12+2m}=-16+\\dfrac{14}{2^m}$，$a_{13+2m}=\\dfrac{20}3-\\dfrac7{3\\cdot2^m}$　(3) $c>1$ のとき $-16$，$c=1$ のとき $1$，$c<1$ のとき $\\dfrac{20}3$"
+   "tex": "(1) $n=12$　(2) $1\\leqq n\\leqq11$ のとき $a_n=1+\\dfrac{(-2)^{n-1}}{2^{10}}$；$m\\geqq0$ として $a_{12+2m}=-6+\\dfrac5{2^m}$，$a_{13+2m}=\\dfrac92-\\dfrac5{2^{m+2}}$　(3) $c>1$ のとき $-6$，$c=1$ のとき $1$，$c<1$ のとき $\\dfrac92$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "漸化式は\n\\[\na_n\\geqq0\\ \\text{のとき}\\ a_{n+1}=4-3a_n,\\qquad a_n<0\\ \\text{のとき}\\ a_{n+1}=4-\\frac{a_n}6\n\\]\nである（$|a_n|=a_n$ なら係数は $-\\frac{17}{12}-\\frac{19}{12}=-3$，$|a_n|=-a_n$ なら $\\frac{17}{12}-\\frac{19}{12}=-\\frac16$）．\n\n\\textbf{補題．}\\ ある番号 $N$ で $a_N<0$ なら，$m\\geqq0$ について $a_{N+2m}<0<a_{N+2m+1}$ で\n\\[\na_{N+2m}=-16+\\frac{a_N+16}{2^m},\\qquad a_{N+2m+1}=4-\\frac{a_{N+2m}}6 .\n\\]\n実際 $u=a_{N+2m}<0$ なら $a_{N+2m+1}=4-\\frac u6>4>0$，$a_{N+2m+2}=4-3\\left(4-\\frac u6\\right)=\\frac u2-8<0$ で，$a_{N+2m+2}+16=\\frac12(u+16)$．帰納法で従う．\n\n\\textbf{正の間の挙動．}\\ $a_1,\\dots,a_{n-1}\\geqq0$ なら $a_{j+1}-1=-3(a_j-1)$ より $a_n=1+(-3)^{n-1}(a_1-1)$．\n\n(1) $a_1-1=3^{-10}$ で，$n\\leqq11$ では $|(-3)^{n-1}3^{-10}|=3^{n-11}\\leqq1$ より上の式の値は0以上．よって帰納的に $a_1,\\dots,a_{11}\\geqq0$ で $a_n=1+\\dfrac{(-3)^{n-1}}{3^{10}}$（$n\\leqq12$）．$a_{12}=1-3=-2<0$．最小の $n$ は $\\boldsymbol{12}$．\n\n(2) $1\\leqq n\\leqq11$ で $a_n=\\boldsymbol{1+\\dfrac{(-3)^{n-1}}{3^{10}}}$．補題で $N=12$，$a_{12}=-2$ として，$m\\geqq0$ について\n\\[\na_{12+2m}=\\boldsymbol{-16+\\frac{14}{2^m}},\\qquad a_{13+2m}=4+\\frac{16}6-\\frac{14}{6\\cdot2^m}=\\boldsymbol{\\frac{20}3-\\frac{7}{3\\cdot2^m}}.\n\\]\n\n(3) $c=1$ なら $a_n=1$（すべての $n$）で極限は $\\boldsymbol1$．\n$c\\neq1$ とする．$e_n=1+(-3)^{n-1}(c-1)$ とおくと，$3^{n-1}\\geqq n$ より，$n>\\dfrac1{|c-1|}$ なら $3^{n-1}|c-1|\\geqq n|c-1|>1$ である．よって $c>1$ なら $n-1$ が奇数で $n>\\dfrac1{|c-1|}$ のとき $e_n=1-3^{n-1}(c-1)<0$，$c<1$ なら $n-1$ が偶数で $n>\\dfrac1{|c-1|}$ のとき $e_n=1-3^{n-1}(1-c)<0$ となり，$e_n<0$ となる $n$ が存在する．$e_n<0$ となる最小の $n$ を $N$ とすると，$n<N$ で $e_n\\geqq0$ だから帰納的に $a_n=e_n\\geqq0$（$n<N$），$a_N=e_N<0$．$e_N<0$ より $(-3)^{N-1}(c-1)<-1<0$ なので，$(-3)^{N-1}$ と $c-1$ は異符号：\n\\begin{itemize}\n  \\item $c>1$ なら $N-1$ は奇数，$N$ は偶数．補題より偶数番目 $a_{N+2m}\\to-16$ で，$\\displaystyle\\lim_{n\\to\\infty}a_{2n}=\\boldsymbol{-16}$．\n  \\item $c<1$ なら $N$ は奇数．偶数番目は $a_{N+2m+1}=4-\\frac{a_{N+2m}}6\\to4+\\frac{16}6=\\frac{20}3$ で，$\\displaystyle\\lim_{n\\to\\infty}a_{2n}=\\boldsymbol{\\frac{20}3}$．\n\\end{itemize}\n（$c<0$ のときは $N=1$ で，これも後者に含まれる．）\n\\hfill$\\square$"
+    "tex": "$a_n\\geqq0$ のとき $a_{n+1}=-2a_n+3$，$a_n<0$ のとき $a_{n+1}=\\left(\\frac78-\\frac98\\right)a_n+3=-\\frac14a_n+3$．\nとくに $a_n<0$ なら $a_{n+1}>3>0$，さらに $a_{n+2}=-2a_{n+1}+3=\\frac12a_n-3<0$．\n\n(1)(2) $a_n\\geqq0$ が続く間は $a_{n+1}-1=-2(a_n-1)$ より $a_n=1+\\dfrac{(-2)^{n-1}}{2^{10}}$．\n$n\\leqq11$ では $\\left|\\frac{(-2)^{n-1}}{2^{10}}\\right|\\leqq1$ なので $a_n\\geqq0$ で，この式が $n=1,\\dots,11$ で成り立ち，$a_{11}=2$．\n$a_{12}=-2\\cdot2+3=-1<0$．よって最小の $n$ は $\\boldsymbol{12}$．\n以後，偶数番目は負，奇数番目は正．$b_m=a_{12+2m}$ とおくと $b_{m+1}=\\frac12b_m-3$，$b_0=-1$．$b_{m+1}+6=\\frac12(b_m+6)$ より $b_m=-6+\\dfrac5{2^m}$．\n$a_{13+2m}=-\\frac14b_m+3=\\dfrac92-\\dfrac5{2^{m+2}}$．\n\\textbf{$1\\leqq n\\leqq11$ のとき $a_n=1+\\dfrac{(-2)^{n-1}}{2^{10}}$，$a_{12+2m}=-6+\\dfrac5{2^m}$，$a_{13+2m}=\\dfrac92-\\dfrac5{2^{m+2}}$（$m\\geqq0$）}．\n\n(3) \\textbf{$c=1$}：$a_n=1$ が続く．極限 $1$．\n\\textbf{$c\\neq1$}：負の項が現れるまでは $a_n=1+(c-1)(-2)^{n-1}$ で，$|c-1|2^{n-1}\\to\\infty$ なのでいつか負になる．最初に負になる番号を $N$ とすると，以後 $a_N,a_{N+2},\\dots$ は負で $a_{N+2j}\\to-6$，$a_{N+2j+1}=-\\frac14a_{N+2j}+3\\to\\frac32+3=\\frac92$．\n$N$ の偶奇：\n・$c>1$：$a_n<0\\iff(c-1)(-2)^{n-1}<-1$ には $(-2)^{n-1}<0$，すなわち $n$ が偶数が必要．$N$ は偶数で，$a_{2n}\\to-6$．\n・$0\\leqq c<1$：$(c-1)(-2)^{n-1}<-1$ には $(-2)^{n-1}>0$，すなわち $n$ が奇数が必要．$N$ は奇数で，偶数番目は正の側：$a_{2n}\\to\\frac92$．\n・$c<0$：$N=1$（奇数）で，$a_{2n}\\to\\frac92$．\n\\textbf{$c>1$ のとき $-6$，$c=1$ のとき $1$，$c<1$ のとき $\\dfrac92$}．"
    }
   ],
   "idea": {
-   "tex": "$a_n\\geqq0$ と $a_n<0$ で1次の漸化式が切り替わる．正の間は不動点 1 から $(-3)$ 倍ずつ離れていき，初めて負になる番号の偶奇は $a_1-1$ の符号で決まる．いったん負になると「負→正→負」をくり返し，1つおきの漸化式 $a_{n+2}+16=\\frac12(a_n+16)$ で $-16$ に近づく．"
+   "tex": "絶対値は符号で場合分けすると2本の1次の漸化式．正の側は不動点 $1$ からのずれが $-2$ 倍ずつで，いつか負になる．負になると「負 → 正 → 負」と交互になり，1つおきの漸化式は縮小写像で収束する．最初に負になる番号の偶奇で，偶数番目がどちらの極限に行くかが決まる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) $n$：12\n(2) 記述\n(3) 場合分け{ c>1 → -16 | c=1 → 1 | c<1 → 20/3 }"
+   "spec": "(1) $n$：12\n(2) 記述\n(3) 場合分け{ c>1 → -6 | c=1 → 1 | c<1 → 9/2 }"
   },
   "methods": [],
   "tags": [
@@ -9523,7 +9524,8 @@
    "偶奇"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -9542,36 +9544,37 @@
   "field": "B-13",
   "level": 4,
   "minutes": 35,
-  "theme": "和が初めて2以上になるまで並ぶ分数の群",
-  "topic": "和が初めて2以上になるまで並ぶ分数の群",
+  "theme": "和が初めて $\\frac32$ 以上になるまで並ぶ分数の群",
+  "topic": "和が初めて $\\frac32$ 以上になるまで並ぶ分数の群",
   "statement": {
-   "tex": "次のように分数を並べた数列がある．第 $m$ 群（$m=1,2,3,\\dots$）には，分母が $m$ で分子が $1,2,3,\\dots$ の分数が順に，第 $m$ 群の数の和 $S_m$ が初めて $2$ 以上になるまで並ぶ．たとえば第1群は $\\dfrac11,\\dfrac21$，第2群は $\\dfrac12,\\dfrac22,\\dfrac32$ である．\n\\begin{enumerate}\n  \\item 自然数 $r$ に対し，ちょうど $r$ 個の項からなる群は第何群から第何群までか．$r$ を4で割った余りで場合を分けて答えよ（そのような群がないときはそう答えよ）．\n  \\item この数列の第2026項を求めよ．\n  \\item $1\\leqq m\\leqq1000$ のうち，$S_m=2$ となる $m$ の個数を求めよ．\n\\end{enumerate}"
+   "tex": "次のように分数を並べた数列がある．第 $m$ 群（$m=1,2,3,\\dots$）には，分母が $m$ で分子が $1,2,3,\\dots$ の分数が順に，第 $m$ 群の数の和 $S_m$ が初めて $\\dfrac32$ 以上になるまで並ぶ．たとえば第1群は $\\dfrac11,\\dfrac21$，第2群は $\\dfrac12,\\dfrac22$，第3群は $\\dfrac13,\\dfrac23,\\dfrac33$ である．\n\\begin{enumerate}\n  \\item 自然数 $r$ に対し，ちょうど $r$ 個の項からなる群は第何群から第何群までか．$r$ を3で割った余りで場合を分けて答えよ（そのような群がないときはそう答えよ）．\n  \\item この数列の第2026項を求めよ．\n  \\item $1\\leqq m\\leqq1000$ のうち，$S_m=\\dfrac32$ となる $m$ の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $r=1$ はなし．$r=4k$ のとき第 $4k^2-k+1$ 群から第 $4k^2+k$ 群，$r=4k+1$ のとき第 $4k^2+k+1$ 群から第 $4k^2+3k$ 群（$k\\geqq1$），$r=4k+2$ のとき第 $4k^2+3k+1$ 群から第 $4k^2+5k+1$ 群，$r=4k+3$ のとき第 $4k^2+5k+2$ 群から第 $4k^2+7k+3$ 群　(2) $\\dfrac{19}{132}$　(3) $30$ 個"
+   "tex": "(1) $r=1$ はなし．$r=3k$ のとき第 $3k^2-k+1$ 群から第 $3k^2+k$ 群，$r=3k+1$ のとき第 $3k^2+k+1$ 群から第 $3k^2+3k$ 群（$k\\geqq1$），$r=3k+2$ のとき第 $3k^2+3k+1$ 群から第 $3k^2+5k+2$ 群（$k\\geqq0$）　(2) $\\dfrac3{146}$　(3) $36$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "第 $m$ 群の最初の $r$ 項の和は $\\dfrac{1+2+\\cdots+r}{m}=\\dfrac{r(r+1)}{2m}$ で，これが2以上 $\\iff r(r+1)\\geqq4m$．$r(r+1)$ は $r$ について増加するので，第 $m$ 群の項数 $r_m$ は $r(r+1)\\geqq4m$ をみたす最小の自然数 $r$ である．$1\\cdot2=2<4m$ なので $r_m\\geqq2$ で，\n\\[r_m=r\\iff (r-1)r<4m\\leqq r(r+1)\\iff \\frac{r(r-1)}4<m\\leqq\\frac{r(r+1)}4.\\]\n\n(1) 項数 $r$ の群の番号は $\\left[\\dfrac{r(r-1)}4\\right]+1$ から $\\left[\\dfrac{r(r+1)}4\\right]$ まで（$[\\ ]$ はガウス記号）．$r=1$ のときは $0<m\\leqq\\frac12$ をみたす自然数がなく，該当する群はない．$k$ を整数として\n\\begin{itemize}\n  \\item $r=4k$（$k\\geqq1$）：$\\frac{r(r-1)}4=4k^2-k$，$\\frac{r(r+1)}4=4k^2+k$ はともに整数で，\\textbf{第 $\\boldsymbol{4k^2-k+1}$ 群から第 $\\boldsymbol{4k^2+k}$ 群}（$2k$ 個）．\n  \\item $r=4k+1$（$k\\geqq1$）：$\\frac{r(r-1)}4=4k^2+k$，$\\frac{r(r+1)}4=\\frac{(4k+1)(2k+1)}2=4k^2+3k+\\frac12$ で，\\textbf{第 $\\boldsymbol{4k^2+k+1}$ 群から第 $\\boldsymbol{4k^2+3k}$ 群}（$2k$ 個）．\n  \\item $r=4k+2$（$k\\geqq0$）：$\\frac{r(r-1)}4=\\frac{(2k+1)(4k+1)}2=4k^2+3k+\\frac12$，$\\frac{r(r+1)}4=\\frac{(2k+1)(4k+3)}2=4k^2+5k+\\frac32$ で，\\textbf{第 $\\boldsymbol{4k^2+3k+1}$ 群から第 $\\boldsymbol{4k^2+5k+1}$ 群}（$2k+1$ 個）．\n  \\item $r=4k+3$（$k\\geqq0$）：$\\frac{r(r-1)}4=4k^2+5k+\\frac32$，$\\frac{r(r+1)}4=(4k+3)(k+1)=4k^2+7k+3$ で，\\textbf{第 $\\boldsymbol{4k^2+5k+2}$ 群から第 $\\boldsymbol{4k^2+7k+3}$ 群}（$2k+2$ 個）．\n\\end{itemize}\n\n(2) (1) より，項数 $4k,4k+1,4k+2,4k+3$ の群に含まれる項の個数の合計は\n\\[4k\\cdot2k+(4k+1)\\cdot2k+(4k+2)(2k+1)+(4k+3)(2k+2)=32k^2+24k+8\\]\n（$k=0$ のときは項数2，3の群の分で $2+6=8$ と一致）．よって項数19以下の群の項の総数は\n\\[\\sum_{k=0}^{4}(32k^2+24k+8)=32\\cdot30+24\\cdot10+40=1240\\]\nで，最後の群は第 $4\\cdot16+28+3=95$ 群．続いて項数20の群は第96〜105群（10個，200項），項数21の群は第106〜115群（10個，210項），項数22の群は第116〜126群（11個，242項）で，第126群までで $1240+200+210+242=1892$ 項．項数23の群は第127群から始まり，$2026-1892=134=23\\cdot5+19$ なので，第2026項は第 $127+5=132$ 群の第19項．答えは $\\boldsymbol{\\dfrac{19}{132}}$．\n\n(3) $S_m=\\dfrac{r_m(r_m+1)}{2m}=2\\iff r_m(r_m+1)=4m$．逆に $r(r+1)=4m$ となる自然数 $r$ があれば，$r_m=r$（$r-1$ では $(r-1)r<4m$）なので $S_m=2$．よって $S_m=2$ となる $m$ は，$r(r+1)$ が4の倍数となる $r$ に対する $m=\\frac{r(r+1)}4$ と1対1に対応する．$r(r+1)$ が4の倍数 $\\iff$ $r$ または $r+1$ が4の倍数（$r,r+1$ の一方は奇数）$\\iff r\\equiv0,3\\pmod4$．$m\\leqq1000\\iff r(r+1)\\leqq4000\\iff r\\leqq62$（$62\\cdot63=3906$，$63\\cdot64=4032$）．$r=4,8,\\dots,60$ の15個と $r=3,7,\\dots,59$ の15個で，$\\boldsymbol{30}$ 個．\\hfill$\\square$"
+    "tex": "第 $m$ 群の最初の $r$ 項の和は $\\frac{1+2+\\cdots+r}m=\\frac{r(r+1)}{2m}$．これが初めて $\\frac32$ 以上になる $r$ が第 $m$ 群の項数 $r_m$ で，\n\\[r_m=r\\iff(r-1)r<3m\\leqq r(r+1)\\iff\\frac{(r-1)r}3<m\\leqq\\frac{r(r+1)}3.\\]\n\n(1) $r=3k$：$\\frac{(r-1)r}3=3k^2-k$，$\\frac{r(r+1)}3=3k^2+k$ より $3k^2-k+1\\leqq m\\leqq3k^2+k$．\n$r=3k+1$：$\\frac{(r-1)r}3=3k^2+k$，$\\frac{r(r+1)}3=3k^2+3k+\\frac23$ より $3k^2+k+1\\leqq m\\leqq3k^2+3k$（$k=0$ では空，すなわち $r=1$ の群はない）．\n$r=3k+2$：$\\frac{(r-1)r}3=3k^2+3k+\\frac23$，$\\frac{r(r+1)}3=3k^2+5k+2$ より $3k^2+3k+1\\leqq m\\leqq3k^2+5k+2$．\n\n(2) (1) より，項数 $r$ の群の個数は $r=3k$ で $2k$，$r=3k+1$ で $2k$，$r=3k+2$ で $2k+2$（$r=2$ は第1，2群の2個）．\n$k\\geqq1$ について，$r=3k,3k+1,3k+2$ の群の項数の合計は\n\\[3k\\cdot2k+(3k+1)\\cdot2k+(3k+2)(2k+2)=18k^2+12k+4.\\]\n$r=2$ の4項と合わせ，$k=1,\\dots,5$ までの合計は $4+18\\cdot55+12\\cdot15+4\\cdot5=1194$ 項で，これは第 $3\\cdot5^2+5\\cdot5+2=102$ 群まで．\n$k=6$：$r=18$ の12群（第103〜114群）で $216$ 項，計 $1410$；$r=19$ の12群（第115〜126群）で $228$ 項，計 $1638$；$r=20$ の14群（第127〜140群）で $280$ 項，計 $1918$．\n$k=7$：$r=21$ の群は第141群から始まる．$2026-1918=108=21\\cdot5+3$ なので，第 $141+5=146$ 群の第3項．\n第2026項は $\\boldsymbol{\\dfrac3{146}}$．\n\n(3) $S_m=\\frac32\\iff\\frac{r(r+1)}{2m}=\\frac32$（$r=r_m$）$\\iff3m=r(r+1)$．逆に $3m=r(r+1)$ なら $r_m=r$ で $S_m=\\frac32$．よって $m=\\frac{r(r+1)}3$ が整数となる $r$（$r\\not\\equiv1\\pmod3$）と1対1に対応する．$m\\leqq1000\\iff r(r+1)\\leqq3000\\iff r\\leqq54$．$2\\leqq r\\leqq54$ で $r\\not\\equiv1\\pmod3$ のものは，$1\\leqq r\\leqq54$ の54個から $r\\equiv1$ の18個を除いた $\\boldsymbol{36}$ 個．"
    }
   ],
   "idea": {
-   "tex": "群の長さは「和の条件を初めてみたす項数」として不等式 $r(r-1)<4m\\leqq r(r+1)$ で決まる．長さ $r$ の群の番号の範囲と個数は $r$ を4で割った余りで変わり，それを積み上げて項の位置を特定する．"
+   "tex": "群の項数は不等式 $(r-1)r<3m\\leqq r(r+1)$ で決まり，端点が整数かどうかで3で割った余りの場合分けになる．項数ごとの群の個数がわかれば，項数の累計で第何項がどの群に入るかを順に数えられる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 記述\n(2) 19/132\n(3) 30個"
+   "spec": "(1) 記述\n(2) 3/146\n(3) 36個"
   },
   "methods": [],
   "tags": [
    "群数列",
    "不等式で決まる群の長さ",
-   "4で割った余りの場合分け"
+   "3で割った余りの場合分け"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

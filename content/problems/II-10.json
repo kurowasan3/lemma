@@ -5763,27 +5763,27 @@
   "field": "II-10",
   "level": 4,
   "minutes": 30,
-  "theme": "3次曲線上の等間隔な3点が作る角",
-  "topic": "3次曲線上の等間隔な3点が作る角",
+  "theme": "3次曲線上の等間隔な3点が作る角（$y=2x^3$）",
+  "topic": "3次曲線上の等間隔な3点が作る角（$y=2x^3$）",
   "statement": {
-   "tex": "曲線 $K:y=x^3$ 上に，実数 $t$ に対して3点\n\\[\\mathrm P(t-1,(t-1)^3),\\quad\\mathrm Q(t,t^3),\\quad\\mathrm R(t+1,(t+1)^3)\\]\nをとる．ただし $t\\neq0$ とする．\n\\begin{enumerate}\n  \\item $\\angle\\mathrm{PQR}$ の最小値と，そのときの $t$ の値をすべて求めよ．\n  \\item $\\angle\\mathrm{PQR}$ が最小となるとき，$\\angle\\mathrm{PQR}$ の二等分線の方程式を求めよ．\n\\end{enumerate}"
+   "tex": "曲線 $K:y=2x^3$ 上に，実数 $t$ に対して3点\n\\[\\mathrm P(t-1,\\ 2(t-1)^3),\\quad\\mathrm Q(t,\\ 2t^3),\\quad\\mathrm R(t+1,\\ 2(t+1)^3)\\]\nをとる．ただし $t\\neq0$ とする．\n\\begin{enumerate}\n  \\item 直線 QP，QR の傾きをそれぞれ $m_1,m_2$ とする．$m_1,m_2$ を $t$ で表し，$t>0$ のとき\n  \\[\\tan(\\pi-\\angle\\mathrm{PQR})=\\frac{12t}{36t^4-12t^2+5}\\]\n  が成り立つことを示せ．\n  \\item $\\angle\\mathrm{PQR}$ が最小となる $t$ の値をすべて求めよ．また，そのときの $\\cos\\angle\\mathrm{PQR}$ を求めよ．\n  \\item (2) のとき，直線 PR の傾きを求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 最小値 $\\dfrac{2\\pi}3$（$t=\\pm\\dfrac1{\\sqrt3}$）　(2) $t=\\dfrac1{\\sqrt3}$ のとき $y=-x+\\dfrac{4\\sqrt3}9$，$t=-\\dfrac1{\\sqrt3}$ のとき $y=-x-\\dfrac{4\\sqrt3}9$"
+   "tex": "(1) $m_1=2(3t^2-3t+1)$，$m_2=2(3t^2+3t+1)$；後半は証明　(2) $t=\\pm\\dfrac{\\sqrt{10}}6$，$\\cos\\angle\\mathrm{PQR}=-\\dfrac{2\\sqrt{10}}{11}$　(3) $\\dfrac{11}3$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "\\textbf{[1] 弦の傾き．}\n\\[\\text{QR の傾き }m_1=\\frac{(t+1)^3-t^3}{1}=3t^2+3t+1,\\qquad\\text{QP の傾き }m_2=\\frac{t^3-(t-1)^3}{1}=3t^2-3t+1.\\]\n判別式 $9-12<0$ より $m_1,m_2>0$．直線 QR，QP が $x$ 軸の正の向きとなす角をそれぞれ $\\theta_1,\\theta_2$（$0<\\theta_1,\\theta_2<\\frac\\pi2$，$\\tan\\theta_i=m_i$）とする．半直線 QR は右上へ偏角 $\\theta_1$，半直線 QP は左下へ偏角 $\\theta_2+\\pi$ の向きに伸びるので，$|\\theta_1-\\theta_2|<\\frac\\pi2$ に注意すると\n\\[\\angle\\mathrm{PQR}=\\pi-|\\theta_1-\\theta_2|.\\]\n$t\\neq0$ より $m_1\\neq m_2$ なので $0<|\\theta_1-\\theta_2|<\\frac\\pi2$ で，\n\\[\\tan|\\theta_1-\\theta_2|=\\frac{|m_1-m_2|}{1+m_1m_2}=\\frac{6|t|}{1+(3t^2+1)^2-9t^2}=\\frac{6|t|}{9t^4-3t^2+2}.\\]\n（分母は $9\\left(t^2-\\frac16\\right)^2+\\frac74>0$．）$\\angle\\mathrm{PQR}$ を最小にすることは，$\\tan|\\theta_1-\\theta_2|$ を最大にすることと同じ．\n\n(1) $\\tau=|t|>0$ とする．\n\\[\\sqrt3(9\\tau^4-3\\tau^2+2)-6\\tau=\\sqrt3(9\\tau^4-3\\tau^2-2\\sqrt3\\tau+2)=\\sqrt3(\\sqrt3\\tau-1)^2\\{(\\sqrt3\\tau+1)^2+1\\}\\geqq0\\]\n（展開すると $(3\\tau^2-2\\sqrt3\\tau+1)(3\\tau^2+2\\sqrt3\\tau+2)=9\\tau^4-3\\tau^2-2\\sqrt3\\tau+2$）．よって $\\tan|\\theta_1-\\theta_2|\\leqq\\sqrt3$，等号は $\\tau=\\frac1{\\sqrt3}$ のときに限る．$0<|\\theta_1-\\theta_2|<\\frac\\pi2$ だから $|\\theta_1-\\theta_2|\\leqq\\frac\\pi3$ で，$\\angle\\mathrm{PQR}\\geqq\\frac{2\\pi}3$．\n\n最小値 $\\boldsymbol{\\dfrac{2\\pi}3}$，そのとき $\\boldsymbol{t=\\pm\\dfrac1{\\sqrt3}}$．\n\n(2) $t=\\frac1{\\sqrt3}$ のとき $m_1=1+\\sqrt3+1=2+\\sqrt3=\\tan\\frac{5\\pi}{12}$，$m_2=2-\\sqrt3=\\tan\\frac\\pi{12}$ なので $\\theta_1=\\frac{5\\pi}{12}$，$\\theta_2=\\frac\\pi{12}$．半直線 QR の偏角 $\\frac{5\\pi}{12}$，QP の偏角 $\\frac{13\\pi}{12}$ で，その間の角 $\\frac{2\\pi}3$ を二等分する向きは偏角 $\\frac{3\\pi}4$，傾き $-1$．$\\mathrm Q\\left(\\frac{\\sqrt3}3,\\frac{\\sqrt3}9\\right)$ を通るので\n\\[\\boldsymbol{y=-x+\\frac{4\\sqrt3}9}.\\]\n$t=-\\frac1{\\sqrt3}$ のとき，曲線 $K$ は原点に関して対称で，この配置は $t=\\frac1{\\sqrt3}$ の配置を原点対称に移したもの（P と R の役割が入れかわる）なので，二等分線も原点対称に移り\n\\[\\boldsymbol{y=-x-\\frac{4\\sqrt3}9}.\\]\n\\hfill$\\square$"
+    "tex": "(1) $m_1=\\dfrac{2t^3-2(t-1)^3}{1}=2(3t^2-3t+1)$，$m_2=\\dfrac{2(t+1)^3-2t^3}1=2(3t^2+3t+1)$．どちらも正．\n直線 QR，QP が $x$ 軸の正の向きとなす角を $\\theta_2,\\theta_1$（$0<\\theta_1,\\theta_2<\\frac\\pi2$）とする．ベクトル $\\overrightarrow{\\mathrm{QR}}$ の向きの角は $\\theta_2$，$\\overrightarrow{\\mathrm{QP}}$ の向きの角は $\\pi+\\theta_1$．$t>0$ では $m_2>m_1$ より $\\theta_2>\\theta_1$ で，$\\angle\\mathrm{PQR}=\\pi+\\theta_1-\\theta_2$，すなわち $\\pi-\\angle\\mathrm{PQR}=\\theta_2-\\theta_1$．\n\\[\\tan(\\theta_2-\\theta_1)=\\frac{m_2-m_1}{1+m_1m_2}=\\frac{12t}{1+4\\{(3t^2+1)^2-9t^2\\}}=\\frac{12t}{36t^4-12t^2+5}.\\ \\blacksquare\\]\n\n(2) $K$ は原点に関して対称なので，$t$ と $-t$ で $\\angle\\mathrm{PQR}$ は等しい．$t>0$ で考える．$\\angle\\mathrm{PQR}$ 最小 $\\iff\\theta_2-\\theta_1$（$0$ と $\\frac\\pi2$ の間）最大 $\\iff g(t)=\\dfrac{12t}{36t^4-12t^2+5}$ 最大．\n$g'(t)=\\dfrac{12\\{(36t^4-12t^2+5)-t(144t^3-24t)\\}}{(\\cdots)^2}=\\dfrac{12(-108t^4+12t^2+5)}{(\\cdots)^2}$．\n$-108t^4+12t^2+5=-(18t^2-5)(6t^2+1)$ なので，$g$ は $t^2=\\frac5{18}$ で最大．$t=\\frac{\\sqrt{10}}6$．\nこのとき $36t^4=\\frac{25}9$，分母 $=\\frac{25}9-\\frac{10}3+5=\\frac{40}9$，$g=\\frac{12\\cdot\\frac{\\sqrt{10}}6\\cdot9}{40}=\\frac{9\\sqrt{10}}{20}$．\n$\\cos(\\theta_2-\\theta_1)=\\dfrac1{\\sqrt{1+g^2}}=\\dfrac1{\\sqrt{1+\\frac{81}{40}}}=\\dfrac{2\\sqrt{10}}{11}$ なので $\\cos\\angle\\mathrm{PQR}=-\\cos(\\theta_2-\\theta_1)=\\boldsymbol{-\\dfrac{2\\sqrt{10}}{11}}$．\n求める $t$ は $\\boldsymbol{t=\\pm\\dfrac{\\sqrt{10}}6}$．\n\n(3) PR の傾きは $\\dfrac{2(t+1)^3-2(t-1)^3}{2}=6t^2+2=6\\cdot\\frac5{18}+2=\\boldsymbol{\\dfrac{11}3}$（$t=\\pm\\frac{\\sqrt{10}}6$ のどちらでも同じ）．"
    }
   ],
   "idea": {
-   "tex": "曲線上の3点で中央の点 Q の角を測るには，2本の弦の傾きから正接の加法定理で「傾き角の差」の正接を作る．放物線なら傾きが $x$ 座標の和で対称化できるが，3次曲線 $y=x^3$ では弦の傾きは $3t^2\\pm3t+1$ となり，正接は $\\dfrac{6t}{9t^4-3t^2+2}$．その最大は分母の4次式から重解をもつ2次式の平方をくくり出して示す．"
+   "tex": "角を2直線の傾きの角の差に直し，$\\tan$ の加法定理で $t$ の分数関数にする．角が最小 $\\iff$ 差の $\\tan$ が最大．$t^2$ についての2次式の因数分解で最大点が求まる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 最小値：2π/3\n(2) 記述"
+   "spec": "(1) 記述\n(2) $t$：{-sqrt(10)/6, sqrt(10)/6} ; $\\cos\\angle\\mathrm{PQR}$：-2*sqrt(10)/11\n(3) 11/3"
   },
   "methods": [],
   "tags": [
@@ -5793,7 +5793,8 @@
    "最大最小"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -5812,23 +5813,23 @@
   "field": "II-10",
   "level": 5,
   "minutes": 40,
-  "theme": "外心から3辺までの距離が 1，2，3 の三角形",
-  "topic": "外心から3辺までの距離が 1，2，3 の三角形",
+  "theme": "外心から3辺までの距離が 1，2，4 の三角形",
+  "topic": "外心から3辺までの距離が 1，2，4 の三角形",
   "statement": {
-   "tex": "三角形 ABC の外心を O，外接円の半径を $R$ とする．O はどの辺を含む直線の上にもなく，O から直線 BC，CA，AB までの距離はそれぞれ $1,\\ 2,\\ 3$ であるとする．\n\\begin{enumerate}\n  \\item 任意の三角形 ABC について $\\cos^2A+\\cos^2B+\\cos^2C+2\\cos A\\cos B\\cos C=1$ が成り立つことを示せ．\n  \\item 三角形 ABC が鋭角三角形であるとき，$R$ は $X^3-14X-12=0$ の解であることを示せ．\n  \\item 条件をみたす三角形 ABC は，合同なものを同じとみなすと全部で何個あるか．また，そのうち鈍角三角形であるものについて，鈍角はどの頂点の角か答えよ．\n\\end{enumerate}"
+   "tex": "三角形 ABC の外心を O，外接円の半径を $R$ とする．O はどの辺を含む直線の上にもなく，O から直線 BC，CA，AB までの距離はそれぞれ $1,\\ 2,\\ 4$ であるとする．\n\\begin{enumerate}\n  \\item 任意の三角形 ABC について $\\cos^2A+\\cos^2B+\\cos^2C+2\\cos A\\cos B\\cos C=1$ が成り立つことを示せ．\n  \\item 三角形 ABC が鋭角三角形であるとき，$R$ は $X^3-21X-16=0$ の解であることを示せ．\n  \\item 条件をみたす三角形 ABC は，合同なものを同じとみなすと全部で何個あるか．また，そのうち鈍角三角形であるものについて，鈍角はどの頂点の角か答えよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) 2個（鋭角三角形1個，鈍角三角形1個）；鈍角は $\\angle\\mathrm A$（このとき $R$ は $X^3-14X+12=0$ の $3<X<4$ の解）"
+   "tex": "(1) 証明　(2) 証明　(3) 2個（鋭角三角形1個，鈍角三角形1個）；鈍角は $\\angle\\mathrm A$（このとき $R$ は $X^3-21X+16=0$ の $4<X<5$ の解）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "\\noindent\\textbf{準備}　外心 O から直線 BC までの距離は $R|\\cos A|$ である．実際，$\\triangle$OBC は $\\mathrm{OB}=\\mathrm{OC}=R$ の二等辺三角形で，O から BC への垂線は $\\angle$BOC を2等分する．$A<90^\\circ$ なら円周角の定理から $\\angle\\mathrm{BOC}=2A$ で距離は $R\\cos A$，$A>90^\\circ$ なら A を含まない側の弧に対する中心角が $360^\\circ-2A$ なので $\\angle\\mathrm{BOC}=360^\\circ-2A$，距離は $R\\cos(180^\\circ-A)=-R\\cos A$．$A=90^\\circ$ なら O は BC 上にあり，仮定から除かれる．よって三角形は直角三角形ではなく，$\\cos A,\\cos B,\\cos C$ はどれも0でない．\n\n(1) $C=\\pi-(A+B)$ より $\\cos C=-\\cos(A+B)=\\sin A\\sin B-\\cos A\\cos B$．よって\n\\begin{align*}\n\\cos^2C+2\\cos A\\cos B\\cos C&=\\cos C(\\cos C+2\\cos A\\cos B)\\\\\n&=(\\sin A\\sin B-\\cos A\\cos B)(\\sin A\\sin B+\\cos A\\cos B)\\\\\n&=\\sin^2A\\sin^2B-\\cos^2A\\cos^2B\\\\\n&=(1-\\cos^2A)(1-\\cos^2B)-\\cos^2A\\cos^2B\\\\\n&=1-\\cos^2A-\\cos^2B\n\\end{align*}\nとなり，示された．\\hfill$\\square$\n\n(2) 鋭角三角形なら $\\cos A=\\dfrac1R$，$\\cos B=\\dfrac2R$，$\\cos C=\\dfrac3R$．(1) に代入して\n\\[\n\\frac{1+4+9}{R^2}+\\frac{2\\cdot6}{R^3}=1\\iff R^3-14R-12=0 .\\qquad\\square\n\\]\n\n(3) \\textbf{補題}　$0<x<1$，$0<y<1$，$-1<z<1$ が $x^2+y^2+z^2+2xyz=1$ をみたすとし，$0<A',B'<\\dfrac\\pi2$ を $\\cos A'=x$，$\\cos B'=y$ で定める．このとき\n\\[\n\\{z+\\cos(A'+B')\\}\\{z+\\cos(A'-B')\\}=z^2+2z\\cos A'\\cos B'+\\cos(A'+B')\\cos(A'-B')\n\\]\nで，$\\cos(A'+B')\\cos(A'-B')=\\cos^2A'\\cos^2B'-\\sin^2A'\\sin^2B'=x^2y^2-(1-x^2)(1-y^2)=x^2+y^2-1$ だから，左辺は $x^2+y^2+z^2+2xyz-1=0$．すなわち $z=-\\cos(A'+B')$ または $z=-\\cos(A'-B')$．\n\n\\textbf{鋭角三角形}．(2) より $R$ は $F(X)=X^3-14X-12$ の正の解で，$\\cos C=\\frac3R<1$ から $R>3$．$F'(X)=3X^2-14$ より $F$ は $0\\leqq X\\leqq\\sqrt{14/3}$ で減少，$X\\geqq\\sqrt{14/3}$ で増加し，$F(0)=-12<0$ なので正の解はただ1つ $R_1$ で，$F(4)=-4<0$ より $R_1>4$．逆に $R=R_1$，$x=\\frac1{R_1}$，$y=\\frac2{R_1}$，$z=\\frac3{R_1}$（すべて $0$ と $1$ の間）は $x^2+y^2+z^2+2xyz=1$ をみたす．補題で $|A'-B'|<\\frac\\pi2$ より $\\cos(A'-B')>0$，$z>0$ なので $z+\\cos(A'-B')\\ne0$，よって $z=-\\cos(A'+B')=\\cos(\\pi-A'-B')$．$C'=\\pi-A'-B'$ は $0<C'<\\pi$ で $\\cos C'=z>0$．角 $A',B',C'$，外接円の半径 $R_1$ の三角形（辺 $2R_1\\sin A'$ など）は鋭角三角形で，準備により O から3辺までの距離は $1,2,3$ となる．角と外接円の半径が決まれば三角形は合同を除いて決まるので，鋭角三角形はちょうど1個．\n\n\\textbf{鈍角三角形}．鈍角はただ1つで，その頂点の余弦だけが負なので $\\cos A\\cos B\\cos C=-\\dfrac6{R^3}$．(1) より\n\\[\n\\frac{14}{R^2}-\\frac{12}{R^3}=1\\iff G(R)=R^3-14R+12=0,\n\\]\nかつ $|\\cos|<1$ から $R>3$．$G'(X)=3X^2-14>0$（$X\\geqq3$）で $G$ は $X\\geqq3$ で増加，$G(3)=-3<0$，$G(4)=20>0$ なので $R>3$ の解はただ1つ $R_0$ で $3<R_0<4$．\n\n鈍角の頂点を V とし，V の向かいの辺までの距離を $d_{\\mathrm V}$，他の2頂点の向かいの辺までの距離を $d_1,d_2$ とする．他の2角 $A',B'$ は鋭角で $\\cos A'=\\frac{d_1}{R_0}=x$，$\\cos B'=\\frac{d_2}{R_0}=y$，V の角の余弦は $z=-\\frac{d_{\\mathrm V}}{R_0}$．\n\\[\n-\\cos(A'+B')=-xy+\\sin A'\\sin B'>-xy,\\qquad -\\cos(A'-B')=-xy-\\sin A'\\sin B'<-xy\n\\]\nに注意する．V が鈍角の三角形が存在すれば V の角は $\\pi-A'-B'$ なので $z=-\\cos(A'+B')>-xy$，すなわち $d_{\\mathrm V}R_0<d_1d_2$．逆に $d_{\\mathrm V}R_0<d_1d_2$ なら $z>-xy>-\\cos(A'-B')$ で，補題により $z=-\\cos(A'+B')$；このとき $\\pi-A'-B'$ は $0$ と $\\pi$ の間で余弦が負，つまり鈍角であり，角 $A',B',\\pi-A'-B'$，外接円の半径 $R_0$ の三角形が条件をみたす．よって\n\nV$=$A（$d_{\\mathrm V}=1$，$d_1d_2=6$）：$R_0<6$ で成立．\\quad\nV$=$B（$d_{\\mathrm V}=2$，$d_1d_2=3$）：$2R_0<3$ が必要だが $R_0>3$ で不成立．\\quad\nV$=$C（$d_{\\mathrm V}=3$，$d_1d_2=2$）：$3R_0<2$ が必要で不成立．\n\nしたがって鈍角三角形は $\\angle$A が鈍角のものがちょうど1個．\n\n以上より，条件をみたす三角形は\n\\[\n\\boldsymbol{2\\text{ 個}（鋭角三角形1個と，\\angle\\mathrm A\\text{ が鈍角の三角形1個）}}.\n\\]"
+    "tex": "(1) $C=\\pi-(A+B)$ より $\\cos C=-\\cos A\\cos B+\\sin A\\sin B$．よって $(\\cos C+\\cos A\\cos B)^2=\\sin^2A\\sin^2B=(1-\\cos^2A)(1-\\cos^2B)$．展開して整理すると\n$\\cos^2C+2\\cos A\\cos B\\cos C+\\cos^2A\\cos^2B=1-\\cos^2A-\\cos^2B+\\cos^2A\\cos^2B$，すなわち与式．$\\blacksquare$\n\n\\textbf{距離と余弦}　辺 BC の中点を M とすると OM$\\perp$BC，$\\angle\\mathrm{BOM}=A$（$A$ が鈍角なら $\\pi-A$）なので，O から直線 BC までの距離は $R|\\cos A|$．同様に CA，AB までは $R|\\cos B|$，$R|\\cos C|$．O が辺上にないので，どの角も直角でない．\n\n(2) 鋭角三角形なら $\\cos A=\\frac1R$，$\\cos B=\\frac2R$，$\\cos C=\\frac4R$．(1) に代入して $\\frac{1+4+16}{R^2}+\\frac{2\\cdot8}{R^3}=1$，すなわち $R^3-21R-16=0$．$\\blacksquare$\n\n(3) \\textbf{三角形になる条件}　$\\cos B,\\cos C$ を与えたとき，(1) は $\\cos A$ の2次方程式 $\\cos^2A+2\\cos B\\cos C\\cos A+\\cos^2B+\\cos^2C-1=0$ で，その2解は $-\\cos B\\cos C\\pm\\sin B\\sin C=-\\cos(B\\mp C)$．三角形の角なら $\\cos A=-\\cos(B+C)$ で，これは大きい方の解．\nすなわち「$\\cos A>-\\cos B\\cos C$」（$\\sin B\\sin C>0$）．逆に $B,C$ が $0<B+C<\\pi$ をみたし $\\cos A=-\\cos(B+C)$ なら，$A=\\pi-B-C$ として三角形ができる．他の頂点についても同様．\nまた $|\\cos|<1$ より $R>4$．鈍角は高々1つ．\n・\\textbf{鋭角}：$R^3-21R-16=0$，$R>4$．$f(X)=X^3-21X-16$ は $X\\geqq\\sqrt7$ で増加，$f(4)=-36<0$ なので $R>4$ の解はちょうど1つ（$f(5)=4>0$ より $4<R<5$）．このとき $\\cos A=\\frac1R>-\\frac8{R^2}=-\\cos B\\cos C$ で条件をみたす．1個．\n・\\textbf{鈍角}：余弦の1つが負で，(1) から $\\frac{21}{R^2}-\\frac{16}{R^3}=1$，$R^3-21R+16=0$．$g(X)=X^3-21X+16$ は $X\\geqq\\sqrt7$ で増加，$g(4)=-4<0$，$g(5)=36>0$ より $R>4$ の解はちょうど1つ（$4<R<5$）．\n　鈍角が A：$\\cos A=-\\frac1R$，$-\\cos B\\cos C=-\\frac8{R^2}$．$-\\frac1R>-\\frac8{R^2}\\iff R<8$ で成立．三角形ができる．\n　鈍角が B：$\\cos B=-\\frac2R$ が大きい方の解である条件 $-\\frac2R>-\\cos A\\cos C=-\\frac4{R^2}\\iff R<2$ で不成立．\n　鈍角が C：$-\\frac4R>-\\frac2{R^2}\\iff R<\\frac12$ で不成立．\n三角形は3つの角と $R$ で決まるので，合同なものを同じとみなして \\textbf{全部で2個（鋭角1個，鈍角1個）}，\\textbf{鈍角は $\\angle\\mathrm A$}．"
    }
   ],
   "idea": {
-   "tex": "外心から辺 BC までの距離は $R|\\cos A|$．恒等式 $\\cos^2A+\\cos^2B+\\cos^2C+2\\cos A\\cos B\\cos C=1$ により，距離が与えられると $R$ は3次方程式の解になる．原題は O が内部（鋭角三角形）の場合だけだが，捻りでは鈍角の場合も含めて三角形の個数を数える．鈍角では積の符号が変わって別の3次方程式になり，さらに $(z+\\cos(A+B))(z+\\cos(A-B))=0$ のどちらの因数が0になるかで「どの頂点が鈍角になれるか」が決まる．"
+   "tex": "外心から辺までの距離は $R|\\cos A|$ など．3つの余弦の関係式に代入すると $R$ の3次方程式になる．ただし関係式は「$A+B+C=\\pi$」以外の組でも成り立つので，$\\cos A$ が2次方程式の大きい方の解であるかで本当に三角形になるかを判定する．"
   },
   "methods": [],
   "tags": [
@@ -5839,7 +5840,8 @@
    "存在と個数"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -5858,27 +5860,27 @@
   "field": "II-10",
   "level": 4,
   "minutes": 35,
-  "theme": "中心と各辺の三角形の面積がそろう内接 $n$ 角形",
-  "topic": "中心と各辺の三角形の面積がそろう内接 $n$ 角形",
+  "theme": "中心と各辺の三角形の面積がそろう内接七角形（半径2）",
+  "topic": "中心と各辺の三角形の面積がそろう内接七角形（半径2）",
   "statement": {
-   "tex": "$n$ を5以上の整数とする．O を中心とする半径1の円周上に，$n$ 個の点 $\\mathrm A_1,\\mathrm A_2,\\dots,\\mathrm A_n$ がこの順に反時計回りに並び，凸 $n$ 角形 $\\mathrm A_1\\mathrm A_2\\cdots\\mathrm A_n$ をつくっている．$\\mathrm A_{n+1}=\\mathrm A_1$ とし，\n\\[\n\\triangle\\mathrm{OA}_1\\mathrm A_2,\\ \\ \\triangle\\mathrm{OA}_2\\mathrm A_3,\\ \\ \\dots,\\ \\ \\triangle\\mathrm{OA}_n\\mathrm A_{n+1}\n\\]\nの面積がすべて等しいとする（3点が一直線上にあるときは面積を0とする）．$\\mathrm A_k$ から $\\mathrm A_{k+1}$ まで反時計回りに進む弧の中心角を $\\theta_k$ とする（$0<\\theta_k<2\\pi$，$\\theta_1+\\theta_2+\\cdots+\\theta_n=2\\pi$）．\n\\begin{enumerate}\n  \\item $\\theta_1,\\dots,\\theta_n$ の値の組としてありうるものを，順序の違いを除いてすべて求めよ．\n  \\item この $n$ 角形の面積としてありうる値をすべて求め，その大小を比較せよ．\n\\end{enumerate}"
+   "tex": "O を中心とする半径2の円周上に，7個の点 $\\mathrm A_1,\\mathrm A_2,\\dots,\\mathrm A_7$ がこの順に反時計回りに並び，凸七角形 $\\mathrm A_1\\mathrm A_2\\cdots\\mathrm A_7$ をつくっている．$\\mathrm A_8=\\mathrm A_1$ とし，\n\\[\\triangle\\mathrm{OA}_1\\mathrm A_2,\\ \\ \\triangle\\mathrm{OA}_2\\mathrm A_3,\\ \\ \\dots,\\ \\ \\triangle\\mathrm{OA}_7\\mathrm A_8\\]\nの面積がすべて等しいとする（3点が一直線上にあるときは面積を0とする）．$\\mathrm A_k$ から $\\mathrm A_{k+1}$ まで反時計回りに進む弧の中心角を $\\theta_k$ とする（$0<\\theta_k<2\\pi$，$\\theta_1+\\theta_2+\\cdots+\\theta_7=2\\pi$）．\n\\begin{enumerate}\n  \\item $\\theta_1,\\dots,\\theta_7$ の値の組としてありうるものを，順序の違いを除いてすべて求めよ．\n  \\item この七角形の面積としてありうる値をすべて求め，その大小を比較せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) (ア) すべて $\\dfrac{2\\pi}n$　(イ) $n-1$ 個が $\\dfrac\\pi{n-2}$，1個が $\\dfrac{(n-3)\\pi}{n-2}$　(ウ) $n-1$ 個が $\\dfrac\\pi n$，1個が $\\dfrac{(n+1)\\pi}n$（O は外部）　(2) $\\dfrac n2\\sin\\dfrac{2\\pi}n>\\dfrac n2\\sin\\dfrac\\pi{n-2}>\\dfrac{n-2}2\\sin\\dfrac\\pi n$"
+   "tex": "(1) (ア) すべて $\\dfrac{2\\pi}7$　(イ) 6個が $\\dfrac\\pi5$，1個が $\\dfrac{4\\pi}5$　(ウ) 6個が $\\dfrac\\pi7$，1個が $\\dfrac{8\\pi}7$（O は外部）　(2) $14\\sin\\dfrac{2\\pi}7>14\\sin\\dfrac\\pi5>10\\sin\\dfrac\\pi7$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "各 $k$ で $\\triangle\\mathrm{OA}_k\\mathrm A_{k+1}=\\dfrac12|\\sin\\theta_k|$（$\\theta_k\\geqq\\pi$ のときも $\\angle\\mathrm A_k\\mathrm{OA}_{k+1}=2\\pi-\\theta_k$ で同じ式）．共通の面積を $T$ とする．\n\n$T=0$ ならすべての $\\theta_k=\\pi$ で和が $n\\pi>2\\pi$ となり矛盾．よって $T>0$ で，どの $\\theta_k$ も $\\pi$ でない．また $\\theta_k>\\pi$ となる $k$ が2つあれば和が $2\\pi$ を超えるので，そのような $k$ は高々1つ．\n\n(1) \\textbf{場合1：すべての $\\theta_k<\\pi$}．$\\sin\\theta_k=2T$ はすべて等しいので，$0<\\alpha<\\dfrac\\pi2$ または $\\alpha=\\dfrac\\pi2$ をみたす $\\alpha$ により各 $\\theta_k$ は $\\alpha$ か $\\pi-\\alpha$．$\\alpha=\\frac\\pi2$ なら和は $\\frac{n\\pi}2\\geqq\\frac{5\\pi}2$ で不適．よって $0<\\alpha<\\frac\\pi2$ とし，$\\pi-\\alpha$ である個数を $j$ とすると\n\\[\n(n-j)\\alpha+j(\\pi-\\alpha)=2\\pi\\iff(n-2j)\\alpha=(2-j)\\pi .\n\\]\n$j=0$：$\\alpha=\\dfrac{2\\pi}n$（$<\\frac\\pi2$ をみたす）．$j=1$：$\\alpha=\\dfrac\\pi{n-2}$（$n\\geqq5$ で $<\\frac\\pi2$）．$j=2$：$\\alpha=0$ で不適．$j\\geqq3$：右辺が負なので $n-2j<0$ で $\\alpha=\\dfrac{(j-2)\\pi}{2j-n}$；$\\alpha<\\frac\\pi2$ は $2j-4<2j-n$，すなわち $n<4$ となり不適．\n\n\\textbf{場合2：ある $\\theta_m>\\pi$}．$\\varphi=\\theta_m-\\pi$ とおくと $0<\\varphi<\\pi$，$|\\sin\\theta_m|=\\sin\\varphi$．他の $\\theta_k$（$<\\pi$）は $\\sin\\theta_k=\\sin\\varphi$ なので $\\varphi$ か $\\pi-\\varphi$ で，それらの和は $2\\pi-\\theta_m=\\pi-\\varphi$．もし1つでも $\\pi-\\varphi$ であれば，残りの $n-2$ 個（$\\geqq3$ 個，どれも正）の和が0になり矛盾．よってすべて $\\varphi$ で，$(n-1)\\varphi=\\pi-\\varphi$，$\\varphi=\\dfrac\\pi n$．\n\n逆に次の3つの組は，その順に点を並べれば凸 $n$ 角形を与え，どの三角形の面積も等しい（$\\sin\\frac\\pi{n-2}=\\sin\\frac{(n-3)\\pi}{n-2}$，$|\\sin\\frac{(n+1)\\pi}n|=\\sin\\frac\\pi n$）．\n\\[\n\\begin{gathered}\\boldsymbol{\\text{(ア) すべて }\\frac{2\\pi}n,\\qquad\\text{(イ) }n-1\\text{ 個が }\\frac\\pi{n-2},\\ 1\\text{ 個が }\\frac{(n-3)\\pi}{n-2},}\\\\ \\boldsymbol{\\text{(ウ) }n-1\\text{ 個が }\\frac\\pi n,\\ 1\\text{ 個が }\\frac{(n+1)\\pi}n}\\end{gathered}\n\\]\n（(ウ) では O は $n$ 角形の外部にある．）\n\n(2) 中心角 $\\theta_k$ がすべて $\\pi$ 未満なら O は内部にあり，$n$ 角形は $n$ 個の三角形 $\\mathrm{OA}_k\\mathrm A_{k+1}$ に分割されるので面積は $\\frac12\\sum\\sin\\theta_k$．$\\theta_m>\\pi$ のときは，$m$ 以外の $n-1$ 個の三角形を合わせた図形は $n+1$ 角形 $\\mathrm{OA}_{m+1}\\mathrm A_{m+2}\\cdots\\mathrm A_m$ で，これは $n$ 角形と $\\triangle\\mathrm{OA}_m\\mathrm A_{m+1}$ を辺 $\\mathrm A_m\\mathrm A_{m+1}$ で貼り合わせたものなので，面積は $\\frac12\\sum_{k\\ne m}\\sin\\theta_k-\\frac12|\\sin\\theta_m|=\\frac12\\sum_k\\sin\\theta_k$（$\\sin\\theta_m<0$）．いずれも面積は $\\frac12\\sum\\sin\\theta_k$ で，\n\\[\n\\text{(ア)}\\ \\frac n2\\sin\\frac{2\\pi}n,\n\\]\n\\[\n\\text{(イ)}\\ \\frac12\\left\\{(n-1)\\sin\\frac\\pi{n-2}+\\sin\\frac{(n-3)\\pi}{n-2}\\right\\}=\\frac n2\\sin\\frac\\pi{n-2},\n\\]\n\\[\n\\text{(ウ)}\\ \\frac12\\left\\{(n-1)\\sin\\frac\\pi n+\\sin\\frac{(n+1)\\pi}n\\right\\}=\\frac{n-2}2\\sin\\frac\\pi n .\n\\]\n大小：$n\\geqq5$ では $2(n-2)>n$ より $\\dfrac{2\\pi}n>\\dfrac\\pi{n-2}>\\dfrac\\pi n>0$，かつ $\\dfrac{2\\pi}n\\leqq\\dfrac{2\\pi}5<\\dfrac\\pi2$．$\\sin$ は $0\\leqq\\theta\\leqq\\frac\\pi2$ で増加するので $\\sin\\frac{2\\pi}n>\\sin\\frac\\pi{n-2}>\\sin\\frac\\pi n>0$．よって (ア)$>$(イ)，また $\\frac n2\\sin\\frac\\pi{n-2}>\\frac n2\\sin\\frac\\pi n>\\frac{n-2}2\\sin\\frac\\pi n$ より (イ)$>$(ウ)．\n\\[\n\\boldsymbol{\\frac n2\\sin\\frac{2\\pi}n>\\frac n2\\sin\\frac\\pi{n-2}>\\frac{n-2}2\\sin\\frac\\pi n}.\n\\]"
+    "tex": "$\\triangle\\mathrm{OA}_k\\mathrm A_{k+1}=\\frac12\\cdot2\\cdot2|\\sin\\theta_k|=2|\\sin\\theta_k|$ なので，条件は $|\\sin\\theta_k|$ がすべて等しいこと．面積が $0$ だと $\\theta_k=\\pi$ がすべてとなり和が $2\\pi$ にならないので，$|\\sin\\theta_k|=\\sigma>0$．\n和が $2\\pi$ なので $\\pi$ を超える $\\theta_k$ は高々1つ．\n\n(1) \\textbf{すべて $\\pi$ 未満のとき}　$\\sin\\theta_k=\\sigma$ より各 $\\theta_k$ は $\\varphi$ または $\\pi-\\varphi$（$0<\\varphi\\leqq\\frac\\pi2$）．$\\pi-\\varphi$ が $j$ 個とすると $(7-j)\\varphi+j(\\pi-\\varphi)=2\\pi$，$j\\pi+(7-2j)\\varphi=2\\pi$．\n$j=0$：$\\varphi=\\frac{2\\pi}7$．$j=1$：$5\\varphi=\\pi$，$\\varphi=\\frac\\pi5$．$j=2$：$3\\varphi=0$ で不適．$j=3$：$\\varphi=-\\pi$ で不適．$j\\geqq4$：$(2j-7)\\varphi=(j-2)\\pi$ より $\\varphi=\\frac{(j-2)\\pi}{2j-7}$ で，$\\varphi\\leqq\\frac\\pi2\\iff2j-4\\leqq2j-7$ となり不適．\n\\textbf{1つが $\\pi$ を超えるとき}　$\\theta_7=\\pi+\\varphi$（$0<\\varphi<\\pi$）として，他は $\\sin\\theta_k=\\sin\\varphi$ をみたす $\\pi$ 未満の角で $\\varphi$ か $\\pi-\\varphi$．$\\pi-\\varphi$ が $j$ 個なら $\\pi+\\varphi+j(\\pi-\\varphi)+(6-j)\\varphi=2\\pi$，$(j+1)\\pi+(7-2j)\\varphi=2\\pi$．$j=0$：$\\varphi=\\frac\\pi7$．$j=1$：$5\\varphi=0$ 不適．$j\\geqq2$：$(2j-7)\\varphi=(j-1)\\pi$ で，$j\\leqq3$ なら左辺 $\\leqq0$ で不適，$j\\geqq4$ なら $\\varphi=\\frac{(j-1)\\pi}{2j-7}\\geqq\\pi$ で不適．\nよって\n(ア) \\textbf{すべて $\\dfrac{2\\pi}7$}，(イ) \\textbf{6個が $\\dfrac\\pi5$，1個が $\\dfrac{4\\pi}5$}，(ウ) \\textbf{6個が $\\dfrac\\pi7$，1個が $\\dfrac{8\\pi}7$}（このとき O は七角形の外部）．\n\n(2) 七角形の面積は，向きを込めた面積の和 $\\sum\\frac12\\cdot2^2\\sin\\theta_k=2\\sum\\sin\\theta_k$（$\\theta_k>\\pi$ の三角形は O が外部にある分を引く）．\n(ア) $14\\sin\\frac{2\\pi}7$．(イ) $2\\left(6\\sin\\frac\\pi5+\\sin\\frac{4\\pi}5\\right)=14\\sin\\frac\\pi5$．(ウ) $2\\left(6\\sin\\frac\\pi7+\\sin\\frac{8\\pi}7\\right)=2(6-1)\\sin\\frac\\pi7=10\\sin\\frac\\pi7$．\n$0<\\frac\\pi7<\\frac\\pi5<\\frac{2\\pi}7<\\frac\\pi2$ で $\\sin$ は増加なので\n\\[\\boldsymbol{14\\sin\\frac{2\\pi}7>14\\sin\\frac\\pi5>10\\sin\\frac\\pi7}.\\]"
    }
   ],
   "idea": {
-   "tex": "$\\triangle\\mathrm{OA}_k\\mathrm A_{k+1}=\\frac12|\\sin\\theta_k|$（$\\theta_k$ は弧の中心角）なので，面積がそろうことは $|\\sin\\theta_k|$ がそろうこと．各 $\\theta_k$ は $\\alpha$ か $\\pi-\\alpha$ で，$\\pi$ を超えるものは高々1つ．中心角の和 $2\\pi$ が個数の1次の条件になる．原題は五角形で O が内部の場合が主だが，捻りでは一般の $n$ で O が外部にある型（1つの中心角が $\\pi$ を超える）を含めて3つの型を決め，面積を符号つきの和 $\\frac12\\sum\\sin\\theta_k$ で求めて比べる．"
+   "tex": "中心角 $\\theta$ の三角形の面積は $\\frac12r^2|\\sin\\theta|$．$|\\sin|$ が等しい角は $\\varphi,\\pi-\\varphi,\\pi+\\varphi$ の形に限られ，和が $2\\pi$ という条件から個数の組合せを絞る．$\\pi$ を超える角があると O は外部で，面積は向きを込めた和になる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 記述\n(2) (n/2) sin(2π/n)>(n/2) sin(π/(n-2))>((n-2)/2) sin(π/n)"
+   "spec": "(1) 記述\n(2) 14 sin(2π/7)>14 sin(π/5)>10 sin(π/7)"
   },
   "technique_main": "場合分け",
   "technique_support": [
@@ -5893,7 +5895,8 @@
    "大小比較"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

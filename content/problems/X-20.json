@@ -2003,38 +2003,39 @@
   "field": "X-20",
   "level": 4,
   "minutes": 30,
-  "theme": "接点を中点とする接線の線分が掃く領域",
-  "topic": "接点を中点とする接線の線分が掃く領域",
+  "theme": "接点を中点とする接線の線分が掃く領域（長さ $2\\sqrt3$）",
+  "topic": "接点を中点とする接線の線分が掃く領域（長さ $2\\sqrt3$）",
   "statement": {
-   "tex": "$xy$ 平面上に四分円 $C:x^2+y^2=1$（$x\\geqq0$，$y\\geqq0$）がある．$C$ 上の点 T に対し，T における $C$ の接線上にあって T を中点とする長さ2の線分を $L_{\\mathrm T}$ とする．T が $C$ 上全体（両端を含む）を動くとき，線分 $L_{\\mathrm T}$ が通過する領域の面積を求めよ．"
+   "tex": "$xy$ 平面上に四分円 $C:x^2+y^2=1$（$x\\geqq0$，$y\\geqq0$）がある．$C$ 上の点 T に対し，T における $C$ の接線上にあって T を中点とする長さ $2\\sqrt3$ の線分を $L_{\\mathrm T}$ とする．T が $C$ 上全体（両端を含む）を動くとき，線分 $L_{\\mathrm T}$ が通過する領域の面積を求めよ．"
   },
   "answer": {
-   "tex": "$\\dfrac{3}{4}\\pi-1$"
+   "tex": "$\\dfrac74\\pi-1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "T$(\\cos t,\\sin t)$（$0\\leqq t\\leqq\\frac\\pi2$）とすると，接線の向きの単位ベクトルは $(-\\sin t,\\cos t)$ で，$L_{\\mathrm T}$ は点 $(\\cos t-s\\sin t,\\ \\sin t+s\\cos t)$（$-1\\leqq s\\leqq1$）全体である．\n$s$ に対して $\\alpha$ を $\\cos\\alpha=\\dfrac1{\\sqrt{1+s^2}}$，$\\sin\\alpha=\\dfrac s{\\sqrt{1+s^2}}$，$-\\frac\\pi4\\leqq\\alpha\\leqq\\frac\\pi4$ で定めると，加法定理より\n\\[\n(\\cos t-s\\sin t,\\ \\sin t+s\\cos t)=\\sqrt{1+s^2}\\,\\bigl(\\cos(t+\\alpha),\\ \\sin(t+\\alpha)\\bigr).\n\\]\n\n\\textbf{点を固定して条件を求める．}点 X の原点からの距離を $\\rho$，X の方向の角を $\\psi$（$-\\pi<\\psi\\leqq\\pi$）とする．X がある $L_{\\mathrm T}$ 上にあるための条件は，$\\rho=\\sqrt{1+s^2}$，$\\psi=t+\\alpha$ をみたす $-1\\leqq s\\leqq1$，$0\\leqq t\\leqq\\frac\\pi2$ があることである（$t+\\alpha$ は $-\\frac\\pi4$ 以上 $\\frac{3\\pi}4$ 以下なので，角の一致は $2\\pi$ の整数倍のずれを考えなくてよい）．これは $1\\leqq\\rho\\leqq\\sqrt2$ であり，$\\alpha_0$ を $\\cos\\alpha_0=\\frac1\\rho$，$0\\leqq\\alpha_0\\leqq\\frac\\pi4$ で定めると $\\alpha=\\pm\\alpha_0$ だから，\n\\[\n\\psi-\\alpha_0\\in\\left[0,\\tfrac\\pi2\\right]\\ \\text{または}\\ \\psi+\\alpha_0\\in\\left[0,\\tfrac\\pi2\\right]\n\\iff -\\alpha_0\\leqq\\psi\\leqq\\frac\\pi2+\\alpha_0\n\\]\n（$\\alpha_0\\leqq\\frac\\pi4$ より2つの区間 $[\\alpha_0,\\frac\\pi2+\\alpha_0]$，$[-\\alpha_0,\\frac\\pi2-\\alpha_0]$ はつながる）．\n\n\\textbf{領域の形．}通過領域 $W$ を $\\psi$ の範囲で3つに分ける．\n\\begin{itemize}\n  \\item $0\\leqq\\psi\\leqq\\frac\\pi2$：$1\\leqq\\rho\\leqq\\sqrt2$ の円環の4分の1で，面積 $\\frac14\\pi(2-1)=\\frac\\pi4$．\n  \\item $-\\alpha_0\\leqq\\psi<0$：$-\\frac\\pi2<\\psi<0$ では $\\cos\\psi\\geqq\\cos\\alpha_0=\\frac1\\rho\\iff\\rho\\cos\\psi\\geqq1$，すなわち $x\\geqq1$．よってこの部分は $\\{x\\geqq1,\\ y<0,\\ x^2+y^2\\leqq2\\}$（$x\\geqq1$ なら $\\rho\\geqq1$ は自動的）．これは中心角 $\\frac\\pi4$，半径 $\\sqrt2$ の扇形（$(\\sqrt2,0)$ から $(1,-1)$ まで）から，原点，$(1,0)$，$(1,-1)$ の直角三角形を除いたもので，面積 $\\frac12\\cdot2\\cdot\\frac\\pi4-\\frac12=\\frac\\pi4-\\frac12$．\n  \\item $\\frac\\pi2<\\psi\\leqq\\frac\\pi2+\\alpha_0$：直線 $y=x$ に関する対称性より，$\\{y\\geqq1,\\ x<0,\\ x^2+y^2\\leqq2\\}$ で面積 $\\frac\\pi4-\\frac12$．\n\\end{itemize}\nよって求める面積は\n\\[\n\\frac\\pi4+2\\left(\\frac\\pi4-\\frac12\\right)=\\boldsymbol{\\frac34\\pi-1}.\n\\]\n\\hfill$\\square$"
+    "tex": "\\textbf{点を固定して考える}　点 X を極座標 $(\\rho,\\varphi)$ で表す．X がある $L_{\\mathrm T}$ 上にあるには，X から円 $x^2+y^2=1$ に引いた接線の接点 T が $C$ 上にあり，$\\mathrm{TX}\\leqq\\sqrt3$ であればよい．$\\mathrm{TX}=\\sqrt{\\rho^2-1}\\leqq\\sqrt3$ より $1\\leqq\\rho\\leqq2$．このとき $\\angle\\mathrm{XOT}=\\alpha$，$\\cos\\alpha=\\frac1\\rho$（$0\\leqq\\alpha\\leqq\\frac\\pi3$）で，接点の偏角は $\\varphi-\\alpha$ と $\\varphi+\\alpha$．\nT の偏角は $0$ 以上 $\\frac\\pi2$ 以下なので，X が通過領域に入る条件は\n\\[\\alpha\\leqq\\varphi\\leqq\\frac\\pi2+\\alpha\\quad\\text{または}\\quad-\\alpha\\leqq\\varphi\\leqq\\frac\\pi2-\\alpha.\\]\nこの2つの区間（長さはどちらも $\\frac\\pi2$）は，$\\alpha\\leqq\\frac\\pi2-\\alpha$（$\\alpha\\leqq\\frac\\pi4$，すなわち $\\rho\\leqq\\sqrt2$）なら重なって $[-\\alpha,\\frac\\pi2+\\alpha]$（長さ $\\frac\\pi2+2\\alpha$）となり，$\\rho>\\sqrt2$ なら離れていて長さの合計は $\\pi$．\n\n\\textbf{面積}　半径 $\\rho$ の円周上の部分の中心角を積分して\n\\[S=\\int_1^{\\sqrt2}\\rho\\left(\\frac\\pi2+2\\alpha\\right)d\\rho+\\int_{\\sqrt2}^2\\rho\\,\\pi\\,d\\rho.\\]\n第2項は $\\pi\\cdot\\frac{4-2}2=\\pi$．\n第1項：$\\alpha=\\arccos\\frac1\\rho$ で，$\\cos\\alpha=\\frac1\\rho$ を微分して $\\alpha'(\\rho)=\\frac1{\\rho\\sqrt{\\rho^2-1}}$．部分積分して\n\\[\\int_1^{\\sqrt2}\\rho\\,\\alpha\\,d\\rho=\\left[\\frac{\\rho^2}2\\alpha\\right]_1^{\\sqrt2}-\\int_1^{\\sqrt2}\\frac{\\rho}{2\\sqrt{\\rho^2-1}}d\\rho=\\frac\\pi4-\\frac12\\left[\\sqrt{\\rho^2-1}\\right]_1^{\\sqrt2}=\\frac\\pi4-\\frac12.\\]\nよって第1項は $\\frac\\pi2\\cdot\\frac12+2\\left(\\frac\\pi4-\\frac12\\right)=\\frac{3\\pi}4-1$．\n\\[S=\\frac{3\\pi}4-1+\\pi=\\boldsymbol{\\frac74\\pi-1}.\\]"
    }
   ],
   "idea": {
-   "tex": "線分を動かす代わりに点 X を固定し，「X を通る接線の接点が弧の上にあり，接点から X までの長さが1以下」と言い換える．X の原点からの距離を $\\rho$ とすると接線の長さは $\\sqrt{\\rho^2-1}$，接点の方向は X の方向から $\\pm\\alpha$（$\\cos\\alpha=\\frac1\\rho$）ずれる．2つの向きの条件を合わせると，弧の両端の外側に「接線 $x=1$，$y=1$ と半径 $\\sqrt2$ の円で囲まれた角」が付け加わる．"
+   "tex": "動く線分の通過領域は「点を固定して，その点を通る線分があるか」を考える．円外の点からの2本の接線の接点の偏角は $\\varphi\\pm\\arccos\\frac1\\rho$．2つの偏角の条件の区間が，原点から遠い所では離れて「すき間」ができる点に注意し，極座標で半径ごとの弧の長さを積分する．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(3/4)π-1"
+   "spec": "(7/4)π-1"
   },
   "methods": [],
   "tags": [
    "通過領域",
    "接線",
    "点を固定する",
-   "扇形",
-   "弓形"
+   "極座標と面積",
+   "部分積分"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -2053,33 +2054,34 @@
   "field": "X-20",
   "level": 4,
   "minutes": 35,
-  "theme": "少数派が勝つ投票で最後に投票する人",
-  "topic": "少数派が勝つ投票で最後に投票する人",
+  "theme": "少数派が勝つ投票で最後に投票する人（$2n+1$ 人）",
+  "topic": "少数派が勝つ投票で最後に投票する人（$2n+1$ 人）",
   "statement": {
-   "tex": "$n$ を2以上の整数とする．$2n$ 人が順に，Yes と書かれたカードか No と書かれたカードのどちらかに投票し，人数が少ない方に投票した人を勝者とする．ただし，どちらかが0人のとき，またはどちらも同じ人数のときは勝者なし（引き分け）とする．最初の $2n-1$ 人は，それぞれ独立に確率 $\\dfrac12$ ずつで Yes，No を選ぶ．最後の1人は，それまでの $2n-1$ 人の投票結果をすべて見てから投票する．\n\\begin{enumerate}\n  \\item 最後の人が，見た結果に応じて自分が勝者となる確率が最も大きくなるように投票するとき，最後の人が勝者となる確率 $p_n$ を求めよ．\n  \\item 最後の人が，結果を見ずに確率 $\\dfrac12$ ずつで Yes，No を選ぶとき，最後の人が勝者となる確率を $q_n$ とする．$p_n=2q_n$ を示せ．\n  \\item $p_n<p_{n+1}$ を示し，$\\displaystyle\\lim_{n\\to\\infty}p_n$ を求めよ．\n\\end{enumerate}"
+   "tex": "$n$ を1以上の整数とする．$2n+1$ 人が順に，Yes と書かれたカードか No と書かれたカードのどちらかに投票し，人数が少ない方に投票した人を勝者とする．ただし，どちらかが0人のときは勝者なし（引き分け）とする．最初の $2n$ 人は，それぞれ独立に確率 $\\dfrac12$ ずつで Yes，No を選ぶ．最後の1人は，それまでの $2n$ 人の投票結果をすべて見てから投票する．\n\\begin{enumerate}\n  \\item 最後の人が，見た結果に応じて自分が勝者となる確率が最も大きくなるように投票するとき，最後の人が勝者となる確率 $p_n$ を求めよ．\n  \\item 最後の人が，結果を見ずに確率 $\\dfrac12$ ずつで Yes，No を選ぶとき，最後の人が勝者となる確率を $q_n$ とする．$p_n=2q_n$ を示せ．\n  \\item $p_n<p_{n+1}$ を示し，$\\displaystyle\\lim_{n\\to\\infty}p_n$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $p_n=1-\\dfrac{{}_{2n}\\mathrm C_n}{2^{2n-1}}$　(2) 証明　(3) 証明，$\\displaystyle\\lim_{n\\to\\infty}p_n=1$"
+   "tex": "(1) $p_n=1-\\dfrac{{}_{2n}\\mathrm C_n}{4^n}$　(2) 証明　(3) 証明，$\\displaystyle\\lim_{n\\to\\infty}p_n=1$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "最初の $2n-1$ 人のうち Yes に投票した人数を $Y$ とする．$Y=y$ となる確率は $\\dfrac{{}_{2n-1}\\mathrm C_y}{2^{2n-1}}$ で，${}_{2n-1}\\mathrm C_y={}_{2n-1}\\mathrm C_{2n-1-y}$ より $Y=y$ と $Y=2n-1-y$ の確率は等しい．最後の人が Yes に投票すると Yes は $Y+1$ 人（1人以上），No は $2n-1-Y$ 人．Yes が勝つ $\\iff Y+1<2n-1-Y$ かつ $2n-1-Y\\geqq1$ $\\iff Y\\leqq n-2$．同様に No に投票して勝つ $\\iff$ $2n-Y<Y$ かつ $Y\\geqq1$ $\\iff Y\\geqq n+1$．\n\n(1) $Y\\leqq n-2$ なら Yes，$Y\\geqq n+1$ なら No に投票すれば必ず勝ち，$Y=n-1,n$ のときはどちらに投票しても勝てない．よって $Y$ の各値で勝てるときに必ず勝つこの選び方が最善で，\n\\[p_n=1-P(Y=n-1)-P(Y=n)=1-\\frac{2\\,{}_{2n-1}\\mathrm C_{n-1}}{2^{2n-1}}=\\boldsymbol{1-\\frac{{}_{2n}\\mathrm C_n}{2^{2n-1}}}\\]\n（${}_{2n}\\mathrm C_n={}_{2n-1}\\mathrm C_{n-1}+{}_{2n-1}\\mathrm C_n=2\\,{}_{2n-1}\\mathrm C_{n-1}$）．\n\n(2) 最後の人の選択は $Y$ と独立なので $q_n=\\frac12P(Y\\leqq n-2)+\\frac12P(Y\\geqq n+1)$．対称性より $P(Y\\geqq n+1)=P(Y\\leqq n-2)$ だから $q_n=P(Y\\leqq n-2)$．一方 (1) より $p_n=P(Y\\leqq n-2)+P(Y\\geqq n+1)=2P(Y\\leqq n-2)$．よって $p_n=2q_n$．\n\n(3) $c_n=\\dfrac{{}_{2n}\\mathrm C_n}{4^n}$ とおくと $p_n=1-2c_n$，$\\dfrac{c_{n+1}}{c_n}=\\dfrac{(2n+2)(2n+1)}{4(n+1)^2}=\\dfrac{2n+1}{2n+2}<1$．よって $c_{n+1}<c_n$，$p_n<p_{n+1}$．\n\n次に $c_n\\leqq\\dfrac1{\\sqrt{3n+1}}$ を帰納法で示す．$n=1$ では $c_1=\\frac12=\\frac1{\\sqrt4}$．$n$ で成り立てば\n\\[c_{n+1}^2=c_n^2\\frac{(2n+1)^2}{(2n+2)^2}\\leqq\\frac{(2n+1)^2}{(3n+1)(2n+2)^2}\\]\nで，$(2n+1)^2(3n+4)=12n^3+28n^2+19n+4<12n^3+28n^2+20n+4=(3n+1)(2n+2)^2$ より右辺 $<\\dfrac1{3n+4}$．よって $n+1$ でも成り立つ．$0<c_n\\leqq\\dfrac1{\\sqrt{3n+1}}\\to0$ より，はさみうちの原理で $c_n\\to0$，$\\displaystyle\\lim_{n\\to\\infty}p_n=\\boldsymbol1$．\\hfill$\\square$"
+    "tex": "最初の $2n$ 人のうち Yes が $k$ 人である確率は $\\frac{{}_{2n}\\mathrm C_k}{4^n}$．\n最後の人が Yes に入れると Yes $k+1$ 人，No $2n-k$ 人．勝者になる $\\iff k+1<2n-k\\iff k\\leqq n-1$（Yes は1人以上，No も $2n-k\\geqq n+1\\geqq1$ 人）．\nNo に入れると勝者になる $\\iff2n-k+1<k\\iff k\\geqq n+1$．\n\n(1) $k\\neq n$ なら少ない側に入れて必ず勝てる．$k=n$ ならどちらに入れても自分の側が $n+1$ 人で多数派となり勝てない．よって\n\\[p_n=1-\\frac{{}_{2n}\\mathrm C_n}{4^n}.\\]\n\n(2) 結果を見ずに入れるとき，$k\\neq n$ なら勝てる側を選ぶ確率は $\\frac12$，$k=n$ なら勝てない．よって $q_n=\\frac12\\left(1-\\frac{{}_{2n}\\mathrm C_n}{4^n}\\right)=\\frac{p_n}2$．$\\blacksquare$\n\n(3) $a_n=\\frac{{}_{2n}\\mathrm C_n}{4^n}$ とおくと $\\frac{a_{n+1}}{a_n}=\\frac{(2n+2)(2n+1)}{4(n+1)^2}=\\frac{2n+1}{2n+2}<1$．よって $a_n$ は減少し $p_n=1-a_n$ は増加．$\\blacksquare$\nまた $a_n=\\prod_{k=1}^n\\frac{2k-1}{2k}$ で，$\\frac{2k-1}{2k}<\\frac{2k}{2k+1}$ より\n$a_n^2<\\prod_{k=1}^n\\frac{2k-1}{2k}\\cdot\\frac{2k}{2k+1}=\\frac1{2n+1}$．$0<a_n<\\frac1{\\sqrt{2n+1}}\\to0$ なので $\\displaystyle\\lim_{n\\to\\infty}p_n=\\boldsymbol1$．"
    }
   ],
   "idea": {
-   "tex": "最後の人の勝敗は，それまでの $2n-1$ 人の Yes の人数 $Y$ だけで決まる．最善の選び方では負けるのは $Y=n-1,n$ のときだけ．でたらめに選ぶ場合は，Yes を選んで勝つ確率と No を選んで勝つ確率が $Y$ の分布の対称性で等しく，最善の場合のちょうど半分になる．極限は $\\dfrac{{}_{2n}\\mathrm C_n}{4^n}\\leqq\\dfrac1{\\sqrt{3n+1}}$ の帰納法による評価で求める．"
+   "tex": "最後の人が勝てないのは，それまでがちょうど半々に割れているときだけ．その確率は中央の二項係数 ${}_{2n}\\mathrm C_n/4^n$ で，隣どうしの比と「$\\frac{2k-1}{2k}<\\frac{2k}{2k+1}$」の積で評価すると0に収束することがわかる．"
   },
   "methods": [],
   "tags": [
    "確率",
-   "二項係数の対称性",
+   "二項係数",
    "最適な選び方",
    "極限"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -2096,39 +2098,40 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "X-20",
-  "level": 5,
+  "level": 4,
   "minutes": 40,
-  "theme": "微分と積分をコインで選ぶ指数関数の列",
-  "topic": "微分と積分をコインで選ぶ指数関数の列",
+  "theme": "微分と積分をコインで選ぶ指数関数の列（$e^x-1-x$ から始める）",
+  "topic": "微分と積分をコインで選ぶ指数関数の列（$e^x-1-x$ から始める）",
   "statement": {
-   "tex": "表と裏が等確率で出る硬貨がある．$f_0(x)=e^x$ とし，自然数 $n$ に対して $f_n(x)$ を\n\\begin{center}\n硬貨を投げて表が出たら $f_n(x)=f_{n-1}{}'(x)$，\\qquad 裏が出たら $f_n(x)=\\displaystyle\\int_0^xf_{n-1}(t)\\,dt$\n\\end{center}\nと定める．また $T_0(x)=0$，$T_m(x)=\\displaystyle\\sum_{k=0}^{m-1}\\frac{x^k}{k!}$（$m\\geqq1$）とおく．\n\\begin{enumerate}\n  \\item 各 $n$ に対して $f_n(x)=e^x-T_{m}(x)$ となる0以上の整数 $m=m_n$ がただ1つ定まることを示し，$m_n$ を $m_{n-1}$ と $n$ 回目の硬貨の結果で表せ．\n  \\item $f_{10}(x)=e^x$ となる確率を求めよ．\n  \\item $f_{10}(x)=e^x-1-x$ となる確率を求めよ．\n\\end{enumerate}"
+   "tex": "表と裏が等確率で出る硬貨がある．$f_0(x)=e^x-1-x$ とし，自然数 $n$ に対して $f_n(x)$ を\n\\begin{center}\n硬貨を投げて表が出たら $f_n(x)=f_{n-1}{}'(x)$，\\qquad 裏が出たら $f_n(x)=\\displaystyle\\int_0^xf_{n-1}(t)\\,dt$\n\\end{center}\nと定める．また $T_0(x)=0$，$T_m(x)=\\displaystyle\\sum_{k=0}^{m-1}\\frac{x^k}{k!}$（$m\\geqq1$）とおく．\n\\begin{enumerate}\n  \\item 各 $n$ に対して $f_n(x)=e^x-T_{m}(x)$ となる0以上の整数 $m=m_n$ がただ1つ定まることを示し，$m_n$ を $m_{n-1}$ と $n$ 回目の硬貨の結果で表せ．\n  \\item $f_8(x)=e^x$ となる確率を求めよ．\n  \\item $f_8(x)=e^x-1-x$ となる確率を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明，表なら $m_n=m_{n-1}-1$（ただし $m_{n-1}=0$ なら $m_n=0$），裏なら $m_n=m_{n-1}+1$　(2) $\\dfrac{63}{256}$　(3) $\\dfrac{105}{512}$"
+   "tex": "(1) 証明，表なら $m_n=m_{n-1}-1$（ただし $m_{n-1}=0$ なら $m_n=0$），裏なら $m_n=m_{n-1}+1$　(2) $\\dfrac7{32}$　(3) $\\dfrac{35}{128}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $m\\geqq1$ のとき $T_m'(x)=\\sum_{k=1}^{m-1}\\frac{x^{k-1}}{(k-1)!}=T_{m-1}(x)$，また $T_1'=0=T_0$，$T_0'=0$．さらに $\\int_0^xT_m(t)\\,dt=\\sum_{k=0}^{m-1}\\frac{x^{k+1}}{(k+1)!}=T_{m+1}(x)-1$．よって\n\\[(e^x-T_m)'=\\begin{cases}e^x-T_{m-1}&(m\\geqq1)\\\\ e^x&(m=0)\\end{cases},\\qquad \\int_0^x\\bigl(e^t-T_m(t)\\bigr)dt=(e^x-1)-(T_{m+1}(x)-1)=e^x-T_{m+1}(x).\\]\n$f_0=e^x-T_0$ から帰納的に，各 $f_n$ は $e^x-T_m$ の形で，表なら $\\boldsymbol{m_n=m_{n-1}-1}$（ただし $\\boldsymbol{m_{n-1}=0}$ なら $\\boldsymbol{m_n=0}$），裏なら $\\boldsymbol{m_n=m_{n-1}+1}$．また $m\\neq m'$ なら $T_m$ と $T_{m'}$ は次数（$T_0=0$ を含む）が異なる別の多項式なので $e^x-T_m\\neq e^x-T_{m'}$ で，$m_n$ はただ1つに定まる．\n\n(2) $n$ 回目が裏なら $\\varepsilon_n=1$，表なら $\\varepsilon_n=-1$ とおく．(1) は $m_n=$「$m_{n-1}+\\varepsilon_n$ と $0$ のうち小さくない方」と書ける．$n$ 以下の各 $j$（$0\\leqq j\\leqq n$）に対する後ろの和 $\\varepsilon_{j+1}+\\cdots+\\varepsilon_n$（$j=n$ のときは0）のうち最大のものを $M_n$ とすると $m_n=M_n$ である．実際 $n=0$ で $m_0=0=M_0$ であり，$m_{n-1}=M_{n-1}$ なら，後ろの和の最大値に $\\varepsilon_n$ を加えたものと $0$（$j=n$ の分）のうち小さくない方が $M_n$ となるので $m_n=M_n$．\n\n$\\delta_i=\\varepsilon_{11-i}$，$R_0=0$，$R_i=\\delta_1+\\cdots+\\delta_i$ とおくと $m_{10}$ は $R_0,R_1,\\dots,R_{10}$ の最大値で，$(\\delta_1,\\dots,\\delta_{10})$ の $2^{10}$ 通りは同様に確からしい．以下，$\\pm1$ の列を折れ線 $(i,R_i)$ とみる．\n\n$j\\geqq1$ に対し，最大値が $j$ 以上で $R_{10}<j$ の折れ線と，$R_{10}>j$ の折れ線は1対1に対応する．初めて $R_i=j$ となる $i$ 以降の部分を直線 $R=j$ に関して折り返せばよい（折り返した後も初めて $j$ に達する位置は同じなので逆の操作で戻る；$R_{10}>j$ の折れ線は必ず $j$ を通る）．よって最大値が $j$ 以上の折れ線の数を $A_j$，$R_{10}=s$ の折れ線の数を $B_s$ とすると\n\\[A_j=\\sum_{s\\geqq j}B_s+\\sum_{s>j}B_s\\quad(j\\geqq1).\\]\n$B_s={}_{10}\\mathrm C_{\\frac{10+s}2}$（$s$ が偶数のとき），$s$ が奇数なら $B_s=0$．$m_{10}=0$ の個数は $2^{10}-A_1=\\sum_sB_s-\\sum_{s\\geqq1}B_s-\\sum_{s\\geqq2}B_s$．$B_s=B_{-s}$ より $\\sum_{s\\geqq2}B_s=\\sum_{s\\leqq-2}B_s$ なので，これは $B_0+B_{-1}=252$．確率は $\\dfrac{252}{1024}=\\boldsymbol{\\dfrac{63}{256}}$．\n\n(3) $f_{10}=e^x-1-x=e^x-T_2$ $\\iff m_{10}=2$．その個数は $A_2-A_3=B_2+B_3={}_{10}\\mathrm C_6+0=210$．確率は $\\dfrac{210}{1024}=\\boldsymbol{\\dfrac{105}{512}}$．\\hfill$\\square$"
+    "tex": "(1) $e^x-T_m(x)$ は $x=0$ のまわりで $\\frac{x^m}{m!}+\\frac{x^{m+1}}{(m+1)!}+\\cdots$ と振る舞い，異なる $m$ では異なる関数（$e^x-T_m(x)$ の差 $T_{m'}-T_m$ は $0$ でない多項式）なので，$m$ は存在すればただ1つ．$f_0=e^x-T_2$ で $m_0=2$．\n$f_{n-1}=e^x-T_m$ とする．\n・表：$(e^x-T_m)'=e^x-T_{m-1}$（$m\\geqq1$，$T_m'=T_{m-1}$），$m=0$ なら $(e^x)'=e^x$．\n・裏：$\\int_0^x(e^t-T_m(t))dt=e^x-1-\\sum_{k=0}^{m-1}\\frac{x^{k+1}}{(k+1)!}=e^x-T_{m+1}(x)$．\n帰納的に $m_n$ が定まり，\\textbf{表なら $m_n=\\max(m_{n-1}-1,0)$，裏なら $m_n=m_{n-1}+1$}．\n\n(2)(3) $m_0=2$ から8回の推移を，各 $m$ に到達する硬貨の出方の数（全 $2^8=256$ 通り）で表にする．$m$ から表で $\\max(m-1,0)$，裏で $m+1$ へ移る．\n\\begin{center}\n\\begin{tabular}{c|ccccccccccc}\n$n\\backslash m$&0&1&2&3&4&5&6&7&8&9&10\\\\\\hline\n0&&&1&&&&&&&&\\\\\n1&&1&&1&&&&&&&\\\\\n2&1&&2&&1&&&&&&\\\\\n3&1&3&&3&&1&&&&&\\\\\n4&4&1&6&&4&&1&&&&\\\\\n5&5&10&1&10&&5&&1&&&\\\\\n6&15&6&20&1&15&&6&&1&&\\\\\n7&21&35&7&35&1&21&&7&&1&\\\\\n8&56&28&70&8&56&1&28&&8&&1\n\\end{tabular}\n\\end{center}\n（例：$n=4$ の $m=0$ は，$n=3$ の $m=0$ からの表 $1$ と $m=1$ からの表 $3$ の和で $4$．）\n(2) $f_8=e^x\\iff m_8=0$：$\\frac{56}{256}=\\boldsymbol{\\dfrac7{32}}$．\n(3) $f_8=e^x-1-x\\iff m_8=2$：$\\frac{70}{256}=\\boldsymbol{\\dfrac{35}{128}}$．"
    }
   ],
   "idea": {
-   "tex": "$f_n=e^x-T_m(x)$（$T_m$ は $e^x$ の展開の最初の $m$ 項）の形が保たれ，積分は $m$ を1増やし，微分は $m$ を1減らす（ただし $m=0$ のときは $0$ のまま）．$0$ で止まる移動の位置は「後ろから数えた部分和の最大値」に等しく，順序を逆にした移動の最大値の分布を鏡像の原理で数える．"
+   "tex": "$e^x$ からテイラー多項式の最初の $m$ 項を引いた形は，微分で $m$ が1減り（$0$ で止まる），積分で1増える．問題は「0で止まる数直線上の移動」になり，到達の仕方の数を表で順に足していけば確率が求まる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 記述\n(2) 63/256\n(3) 105/512"
+   "spec": "(1) 記述\n(2) 7/32\n(3) 35/128"
   },
   "methods": [],
   "tags": [
    "確率",
    "指数関数の微分と積分",
    "0で止まる移動",
-   "鏡像の原理"
+   "漸化式"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

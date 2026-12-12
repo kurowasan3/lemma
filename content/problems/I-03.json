@@ -4534,35 +4534,40 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "I-03",
-  "level": 4,
+  "level": 3,
   "minutes": 30,
-  "theme": "角の三等分線が対辺を切る比",
-  "topic": "角の三等分線が対辺を切る比",
+  "theme": "二等辺三角形の頂角の三等分線が底辺を切る比",
+  "topic": "二等辺三角形の頂角の三等分線が底辺を切る比",
   "statement": {
-   "tex": "三角形 ABC の辺 BC 上に，B に近い方から順に2点 D，E があり，\n\\[\\angle\\mathrm{BAD}=\\angle\\mathrm{DAE}=\\angle\\mathrm{EAC}=\\theta\\]\nが成り立っている．$\\mathrm{BD}:\\mathrm{DE}:\\mathrm{EC}=p:q:r$（$p,q,r$ は正の実数）とする．\n\\begin{enumerate}\n  \\item $\\cos^2\\theta$ と $\\dfrac{\\mathrm{AB}}{\\mathrm{AC}}$ を $p,q,r$ で表せ．\n  \\item 正の実数 $p,q,r$ が与えられたとき，$\\mathrm{BD}:\\mathrm{DE}:\\mathrm{EC}=p:q:r$ となるこのような三角形 ABC が存在するための，$p,q,r$ についての必要十分条件を求めよ．\n  \\item $\\mathrm{BD}=\\mathrm{DE}=\\mathrm{EC}$ となることはないことを示せ．また，$\\mathrm{BD}:\\mathrm{DE}:\\mathrm{EC}=2:1:2$ のとき $\\cos\\angle\\mathrm{BAC}$ を求めよ．\n\\end{enumerate}"
+   "tex": "$\\mathrm{AB}=\\mathrm{AC}$ の二等辺三角形 ABC の辺 BC 上に，B に近い方から順に2点 D，E があり，\n\\[\\angle\\mathrm{BAD}=\\angle\\mathrm{DAE}=\\angle\\mathrm{EAC}=\\theta\\]\nが成り立っている．\n\\begin{enumerate}\n  \\item $\\mathrm{BD}:\\mathrm{DE}=\\cos\\dfrac\\theta2:\\cos\\dfrac{3\\theta}2$ であることを示せ．\n  \\item $\\mathrm{BD}=\\mathrm{DE}$ となることはないことを示せ．\n  \\item $\\mathrm{BD}:\\mathrm{DE}:\\mathrm{EC}=3:1:3$ のとき，$\\cos\\theta$ と $\\cos\\angle\\mathrm{BAC}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\cos^2\\theta=\\dfrac{(p+q)(q+r)}{4pr}$，$\\dfrac{\\mathrm{AB}}{\\mathrm{AC}}=\\sqrt{\\dfrac{p(p+q)}{r(q+r)}}$　(2) $(p+q)(q+r)<4pr$　(3) 証明；$\\cos\\angle\\mathrm{BAC}=-\\dfrac9{16}$"
+   "tex": "(1) 証明　(2) 証明　(3) $\\cos\\theta=\\dfrac23$，$\\cos\\angle\\mathrm{BAC}=-\\dfrac{22}{27}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x=\\dfrac{\\mathrm{AB}}{\\mathrm{AC}}$，$u=2\\cos\\theta$ とおく．$\\angle\\mathrm{BAC}=3\\theta<180^\\circ$ より $0<\\theta<60^\\circ$ で，$1<u<2$．また $\\sin2\\theta=u\\sin\\theta$．\n\n(1) D は辺 BC 上にあるので，$\\triangle$ABD と $\\triangle$ADC は高さ（A から直線 BC までの距離）が共通で\n\\[\\frac{\\mathrm{BD}}{\\mathrm{DC}}=\\frac{\\triangle\\mathrm{ABD}}{\\triangle\\mathrm{ADC}}=\\frac{\\frac12\\mathrm{AB}\\cdot\\mathrm{AD}\\sin\\theta}{\\frac12\\mathrm{AD}\\cdot\\mathrm{AC}\\sin2\\theta}=\\frac x u.\\]\n同様に $\\angle\\mathrm{BAE}=2\\theta$，$\\angle\\mathrm{EAC}=\\theta$ から\n\\[\\frac{\\mathrm{BE}}{\\mathrm{EC}}=\\frac{\\mathrm{AB}\\sin2\\theta}{\\mathrm{AC}\\sin\\theta}=xu.\\]\n$\\mathrm{BD}:\\mathrm{DC}=p:(q+r)$，$\\mathrm{BE}:\\mathrm{EC}=(p+q):r$ だから\n\\[\\frac xu=\\frac p{q+r},\\qquad xu=\\frac{p+q}r.\\qquad\\cdots(*)\\]\n辺々掛けて $x^2=\\dfrac{p(p+q)}{r(q+r)}$，辺々割って $u^2=\\dfrac{(p+q)(q+r)}{pr}$．$x,u>0$ より\n\\[\\boldsymbol{\\cos^2\\theta=\\frac{(p+q)(q+r)}{4pr}},\\qquad\\boldsymbol{\\frac{\\mathrm{AB}}{\\mathrm{AC}}=\\sqrt{\\frac{p(p+q)}{r(q+r)}}}.\\]\n\n(2) \\textbf{必要性．} $0<\\theta<60^\\circ$ より $\\cos^2\\theta<1$，すなわち $(p+q)(q+r)<4pr$．\n\n\\textbf{十分性．} $(p+q)(q+r)<4pr$ とする．$(p+q)(q+r)>pr$ も成り立つから $c_0=\\sqrt{\\dfrac{(p+q)(q+r)}{4pr}}$ は $\\dfrac12<c_0<1$ を満たし，$\\cos\\theta=c_0$ となる $\\theta$ が $0<\\theta<60^\\circ$ にただ1つある．$x=\\sqrt{\\dfrac{p(p+q)}{r(q+r)}}$，$u=2c_0$ とおくと，$\\dfrac xu=\\sqrt{\\dfrac{p(p+q)}{r(q+r)}\\cdot\\dfrac{pr}{(p+q)(q+r)}}=\\dfrac p{q+r}$，$xu=\\sqrt{\\dfrac{p(p+q)}{r(q+r)}\\cdot\\dfrac{(p+q)(q+r)}{pr}}=\\dfrac{p+q}r$ で $(*)$ が成り立つ．\n\n点 A から，なす角 $3\\theta\\ (<180^\\circ)$ の2本の半直線を引き，その上に $\\mathrm{AB}=x$，$\\mathrm{AC}=1$ となる B，C をとって三角形 ABC を作る．$\\angle$BAC の内部の半直線で $\\angle\\mathrm{BAD}=\\theta$，$\\angle\\mathrm{BAE}=2\\theta$ となるものは線分 BC とそれぞれ両端以外の1点 D，E で交わる．E が線分 BD 上にあれば半直線 AE は $\\angle$BAD の内部または周上にあり $2\\theta\\leqq\\theta$ となって矛盾するので，B，D，E，C の順に並ぶ．(1) と同じ計算で $\\dfrac{\\mathrm{BD}}{\\mathrm{DC}}=\\dfrac xu=\\dfrac p{q+r}$，$\\dfrac{\\mathrm{BE}}{\\mathrm{EC}}=xu=\\dfrac{p+q}r$ となるので，$\\mathrm{BC}=p+q+r$ の長さを単位にとれば $\\mathrm{BD}=p$，$\\mathrm{BE}=p+q$，すなわち $\\mathrm{BD}:\\mathrm{DE}:\\mathrm{EC}=p:q:r$ である．\n\n以上より求める条件は $\\boldsymbol{(p+q)(q+r)<4pr}$．\n\n(3) $p=q=r$ なら $(p+q)(q+r)=4p^2=4pr$ で (2) の条件をみたさないので，$\\mathrm{BD}=\\mathrm{DE}=\\mathrm{EC}$ となる三角形はない．\n\n$p=r=2$，$q=1$ のとき $(p+q)(q+r)=9<16=4pr$ で存在し，$\\cos^2\\theta=\\dfrac9{16}$，$\\cos\\theta=\\dfrac34$（$\\theta$ は鋭角）．\n\\[\\cos\\angle\\mathrm{BAC}=\\cos3\\theta=4\\cos^3\\theta-3\\cos\\theta=\\frac{27}{16}-\\frac{36}{16}=\\boldsymbol{-\\frac9{16}}.\\]\n\\hfill$\\square$"
+    "tex": "$0<3\\theta<\\pi$ である．対称性から AD$=$AE．\n\n(1) $\\triangle\\mathrm{ABD}$ と $\\triangle\\mathrm{ADE}$ は高さが共通なので\n$\\frac{\\mathrm{BD}}{\\mathrm{DE}}=\\frac{\\triangle\\mathrm{ABD}}{\\triangle\\mathrm{ADE}}=\\frac{\\frac12\\mathrm{AB}\\cdot\\mathrm{AD}\\sin\\theta}{\\frac12\\mathrm{AD}\\cdot\\mathrm{AE}\\sin\\theta}=\\frac{\\mathrm{AB}}{\\mathrm{AE}}=\\frac{\\mathrm{AB}}{\\mathrm{AD}}$．\nA から BC に下ろした垂線の足を H とすると，AH は $\\angle\\mathrm{BAC}$ を二等分し，$\\angle\\mathrm{BAH}=\\frac{3\\theta}2$，$\\angle\\mathrm{DAH}=\\frac\\theta2$．\n$\\mathrm{AH}=\\mathrm{AB}\\cos\\frac{3\\theta}2=\\mathrm{AD}\\cos\\frac\\theta2$ より $\\frac{\\mathrm{AB}}{\\mathrm{AD}}=\\frac{\\cos\\frac\\theta2}{\\cos\\frac{3\\theta}2}$．よって BD:DE$=\\cos\\frac\\theta2:\\cos\\frac{3\\theta}2$．$\\blacksquare$\n\n(2) $0<\\frac\\theta2<\\frac{3\\theta}2<\\frac\\pi2$ で $\\cos$ は減少するので $\\cos\\frac\\theta2>\\cos\\frac{3\\theta}2$，すなわち BD$>$DE．$\\blacksquare$\n\n(3) $c=\\cos\\frac\\theta2$ とおくと $\\cos\\frac{3\\theta}2=4c^3-3c$．$c=3(4c^3-3c)$ より $12c^2=10$，$c^2=\\frac56$．\n$\\cos\\theta=2c^2-1=\\boldsymbol{\\dfrac23}$，$\\cos\\angle\\mathrm{BAC}=\\cos3\\theta=4\\cos^3\\theta-3\\cos\\theta=\\frac{32}{27}-2=\\boldsymbol{-\\dfrac{22}{27}}$．\n（$\\cos\\frac{3\\theta}2=\\frac c3>0$ なので $3\\theta<\\pi$ もみたされる．）"
    }
   ],
   "idea": {
-   "tex": "頂点から引いた線分が対辺を分ける比は，2つの三角形の面積比 $\\frac12\\cdot(\\text{2辺})\\cdot\\sin(\\text{角})$ で「辺の比 $\\times$ 角の正弦の比」になる．三等分線では $\\sin2\\theta=2\\cos\\theta\\sin\\theta$ により比が $\\mathrm{AB}/\\mathrm{AC}$ と $2\\cos\\theta$ の積・商で書け，2式を掛け・割りして2つの未知数を分離する．角の範囲 $0<3\\theta<\\pi$ が存在条件を与える．"
+   "tex": "底辺上の比は，頂点 A を共有する三角形の面積比 $\\frac12ab\\sin\\theta$ で辺の比に直せる．二等辺三角形では頂角の二等分線（高さ）を使うと $\\frac{\\mathrm{AB}}{\\mathrm{AD}}$ が $\\cos$ の比で表せ，3倍角の公式で $\\cos\\theta$ が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) 証明\n(3) $\\cos\\theta$：2/3 ; $\\cos\\angle\\mathrm{BAC}$：-22/27"
   },
   "methods": [],
   "tags": [
    "正弦定理",
    "面積比",
    "三等分線",
-   "存在条件"
+   "3倍角"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
