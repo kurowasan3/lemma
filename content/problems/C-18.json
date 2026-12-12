@@ -15546,23 +15546,23 @@
   "field": "C-18",
   "level": 4,
   "minutes": 30,
-  "theme": "対角線の長さが決まった平行四辺形と重みつきの辺の和",
-  "topic": "対角線の長さが決まった平行四辺形と重みつきの辺の和",
+  "theme": "対角線の長さが決まった平行四辺形と重みつきの辺の和（$3|\\vec a|+|\\vec b|$）",
+  "topic": "対角線の長さが決まった平行四辺形と重みつきの辺の和（$3|\\vec a|+|\\vec b|$）",
   "statement": {
-   "tex": "$p$ を正の定数とする．平面上のベクトル $\\vec a$，$\\vec b$ が $|\\vec a+\\vec b|=p$，$|\\vec a-\\vec b|=1$ をみたしながら動くとき，$2|\\vec a|+|\\vec b|$ のとりうる値の範囲を $p$ で表せ．"
+   "tex": "$p$ を正の定数とする．平面上のベクトル $\\vec a$，$\\vec b$ が $|\\vec a+\\vec b|=p$，$|\\vec a-\\vec b|=1$ をみたしながら動くとき，$3|\\vec a|+|\\vec b|$ のとりうる値の範囲を $p$ で表せ．"
   },
   "answer": {
-   "tex": "最小値は $0<p<1$ のとき $\\dfrac{3-p}2$，$p\\geqq1$ のとき $\\dfrac{3p-1}2$．最大値は $0<p<\\dfrac13$ のとき $\\dfrac{p+3}2$，$\\dfrac13\\leqq p\\leqq3$ のとき $\\dfrac{\\sqrt{10(p^2+1)}}2$，$p>3$ のとき $\\dfrac{3p+1}2$．とりうる値の範囲は最小値以上最大値以下"
+   "tex": "最小値は $0<p<1$ のとき $2-p$，$p\\geqq1$ のとき $2p-1$．最大値は $0<p<\\dfrac12$ のとき $p+2$，$\\dfrac12\\leqq p\\leqq2$ のとき $\\sqrt{5(p^2+1)}$，$p>2$ のとき $2p+1$．とりうる値の範囲は最小値以上最大値以下"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x=|\\vec a|$，$y=|\\vec b|$ とおく．$|\\vec a+\\vec b|^2=p^2$，$|\\vec a-\\vec b|^2=1$ の和と差から\n\\[\nx^2+y^2=\\frac{p^2+1}2,\\qquad \\vec a\\cdot\\vec b=\\frac{p^2-1}4 .\n\\]\n$|\\vec a\\cdot\\vec b|\\leqq xy$ より $xy\\geqq\\dfrac{|p^2-1|}4$．逆に $x,y\\geqq0$ が $x^2+y^2=\\frac{p^2+1}2$，$xy\\geqq\\frac{|p^2-1|}4$ をみたせば，$xy>0$ のときはなす角 $\\theta$ を $\\cos\\theta=\\dfrac{p^2-1}{4xy}$（$|\\cdot|\\leqq1$）となるようにとり，$xy=0$（このとき $p=1$）のときは一方を零ベクトルにとれば条件をみたす $\\vec a,\\vec b$ が作れる．よって $(x,y)$ の動く範囲は\n\\[\nE:\\ x^2+y^2=\\rho^2\\ \\left(\\rho^2=\\tfrac{p^2+1}2\\right),\\quad x\\geqq0,\\ y\\geqq0,\\quad xy\\geqq\\frac{|p^2-1|}4 .\n\\]\n$xy=\\frac{|p^2-1|}4$ と $x^2+y^2=\\rho^2$ を連立すると $(x+y)^2=\\rho^2+\\frac{|p^2-1|}2$，$(x-y)^2=\\rho^2-\\frac{|p^2-1|}2$．$p\\geqq1$ なら右辺はそれぞれ $p^2$，$1$，$0<p<1$ なら $1$，$p^2$ なので，いずれの場合も $x+y=\\dfrac{p+1}2+\\dfrac{|p-1|}2$，$|x-y|=\\dfrac{p+1}2-\\dfrac{|p-1|}2$ となり，\n$\\{x,y\\}=\\left\\{\\dfrac{p+1}2,\\dfrac{|p-1|}2\\right\\}$（$\\vec a\\parallel\\vec b$ の場合）．\n$x=\\rho\\cos\\varphi$，$y=\\rho\\sin\\varphi$ とおくと $xy=\\frac{\\rho^2}2\\sin2\\varphi$ なので，$E$ は $\\varphi_0\\leqq\\varphi\\leqq\\frac\\pi2-\\varphi_0$ の円弧で，端点は\n\\[\n\\mathrm E_1=\\left(\\tfrac{p+1}2,\\tfrac{|p-1|}2\\right),\\qquad \\mathrm E_2=\\left(\\tfrac{|p-1|}2,\\tfrac{p+1}2\\right)\n\\]\nである（$\\varphi_0\\leqq\\frac\\pi4$）．\n\n$z=2x+y=\\sqrt5\\rho\\cos(\\varphi-\\omega)$（$\\cos\\omega=\\frac2{\\sqrt5}$，$\\sin\\omega=\\frac1{\\sqrt5}$，$0<\\omega<\\frac\\pi4$）は，$\\varphi$ の区間 $[\\varphi_0,\\frac\\pi2-\\varphi_0]$ 上で $\\varphi\\leqq\\omega$ では増加，$\\varphi\\geqq\\omega$ では減少する．\n\n\\textbf{最小値．}\\ 端点で最小となる．$z(\\mathrm E_1)-z(\\mathrm E_2)=\\dfrac{p+1}2-\\dfrac{|p-1|}2>0$ なので最小値は\n$z(\\mathrm E_2)=|p-1|+\\dfrac{p+1}2$，すなわち $0<p<1$ で $\\boldsymbol{\\dfrac{3-p}2}$，$p\\geqq1$ で $\\boldsymbol{\\dfrac{3p-1}2}$．\n\n\\textbf{最大値．}\\ $\\omega$ が区間内にある $\\iff\\varphi_0\\leqq\\omega\\iff$ 点 $\\rho(\\cos\\omega,\\sin\\omega)$ が $E$ 上 $\\iff\\dfrac{\\rho^2}2\\cdot\\dfrac45\\geqq\\dfrac{|p^2-1|}4\\iff4(p^2+1)\\geqq5|p^2-1|\\iff\\dfrac19\\leqq p^2\\leqq9$．\nこのとき最大値は $\\sqrt5\\rho=\\boldsymbol{\\dfrac{\\sqrt{10(p^2+1)}}2}$（$\\frac13\\leqq p\\leqq3$）．\nそれ以外（$\\omega<\\varphi_0$）では区間上で $z$ は減少し，最大値は $\\varphi_0$ に対応する端点 $\\mathrm E_1$ での値 $p+1+\\dfrac{|p-1|}2$：$0<p<\\frac13$ で $\\boldsymbol{\\dfrac{p+3}2}$，$p>3$ で $\\boldsymbol{\\dfrac{3p+1}2}$．\n\n$z$ は弧 $E$ 上で連続なので，最小値以上最大値以下のすべての値をとる．\n\\hfill$\\square$"
+    "tex": "$\\vec s=\\vec a+\\vec b$，$\\vec d=\\vec a-\\vec b$ とおくと $|\\vec s|=p$，$|\\vec d|=1$ で，$\\vec a=\\frac{\\vec s+\\vec d}2$，$\\vec b=\\frac{\\vec s-\\vec d}2$．$\\vec s$ と $\\vec d$ のなす角を $\\varphi$（$0\\leqq\\varphi\\leqq\\pi$）とすると\n\\[|\\vec a|^2=\\frac{p^2+1+2p\\cos\\varphi}4,\\qquad|\\vec b|^2=\\frac{p^2+1-2p\\cos\\varphi}4.\\]\n$u=|\\vec a|$，$v=|\\vec b|$ とおくと $u^2+v^2=\\frac{p^2+1}2=:\\rho^2$ で，$\\varphi$ が $0$ から $\\pi$ まで動くと $u$ は $\\frac{p+1}2$ から $\\frac{|p-1|}2$ まで連続的に減少する．\nよって点 $(u,v)$ は，原点中心・半径 $\\rho$ の円の，端点 $E_1\\left(\\frac{p+1}2,\\frac{|p-1|}2\\right)$，$E_2\\left(\\frac{|p-1|}2,\\frac{p+1}2\\right)$ を結ぶ弧（第1象限）全体を動く．$u=\\rho\\cos t$，$v=\\rho\\sin t$ とすると，$t$ は区間 $t_1\\leqq t\\leqq t_2$（$\\tan t_1=\\frac{|p-1|}{p+1}$，$\\tan t_2=\\frac{p+1}{|p-1|}$）を動き，\n\\[3u+v=\\sqrt{10}\\rho\\cos(t-\\gamma),\\qquad\\tan\\gamma=\\frac13\\ \\left(0<\\gamma<\\frac\\pi2\\right).\\]\n\\textbf{最小値}　$\\cos(t-\\gamma)$ は区間の端で最小になる．\n$E_1$：$\\frac{3(p+1)+|p-1|}2$，$E_2$：$\\frac{3|p-1|+p+1}2$．\n$p\\geqq1$：$E_1$ は $2p+1$，$E_2$ は $2p-1$．$0<p<1$：$E_1$ は $p+2$，$E_2$ は $2-p$．いずれも $E_2$ の方が小さい．\n最小値は $0<p<1$ で $\\boldsymbol{2-p}$，$p\\geqq1$ で $\\boldsymbol{2p-1}$．\n\\textbf{最大値}　$t_1\\leqq\\gamma\\leqq t_2\\iff\\frac{|p-1|}{p+1}\\leqq\\frac13$（$\\frac13\\leqq\\frac{p+1}{|p-1|}$ は常に成立）．\n$p\\geqq1$：$3(p-1)\\leqq p+1\\iff p\\leqq2$．$p<1$：$3(1-p)\\leqq p+1\\iff p\\geqq\\frac12$．\n・$\\frac12\\leqq p\\leqq2$：最大値 $\\sqrt{10}\\rho=\\sqrt{10\\cdot\\frac{p^2+1}2}=\\boldsymbol{\\sqrt{5(p^2+1)}}$．\n・それ以外では $\\gamma<t_1$ で，最大は $\\gamma$ に近い端点 $E_1$：$0<p<\\frac12$ で $\\boldsymbol{p+2}$，$p>2$ で $\\boldsymbol{2p+1}$．\n$3u+v$ は弧の上で連続なので，とりうる値の範囲は最小値以上最大値以下．"
    }
   ],
   "idea": {
-   "tex": "$|\\vec a+\\vec b|$，$|\\vec a-\\vec b|$ を与えると $|\\vec a|^2+|\\vec b|^2$ と $\\vec a\\cdot\\vec b$ が決まり，$(|\\vec a|,|\\vec b|)$ の動く範囲は円弧 $x^2+y^2=\\text{一定}$ のうち $xy\\geqq|\\vec a\\cdot\\vec b|$ の部分になる．弧の端点は $\\vec a\\parallel\\vec b$ の場合で，端点の座標は $\\frac{p+1}2$，$\\frac{|p-1|}2$．1次式の最大は円の接点が弧に入るかどうかで場合分けする．"
+   "tex": "2本の対角線 $\\vec a\\pm\\vec b$ を基本にとると，$|\\vec a|^2+|\\vec b|^2$ が一定（中線定理）で，$(|\\vec a|,|\\vec b|)$ は円弧上を動く．1次式 $3u+v$ の最大・最小は合成で，極値をとる角が弧に含まれるかで場合分けする．"
   },
   "methods": [],
   "tags": [
@@ -15573,7 +15573,8 @@
    "端点での最大最小"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -15592,38 +15593,35 @@
   "field": "C-18",
   "level": 4,
   "minutes": 35,
-  "theme": "四面体の2本の垂線が交わる条件",
-  "topic": "四面体の2本の垂線が交わる条件",
+  "theme": "四面体の2本の垂線が交わる条件と垂心（別の数値）",
+  "topic": "四面体の2本の垂線が交わる条件と垂心（別の数値）",
   "statement": {
-   "tex": "四面体 ABCD の頂点 A から平面 BCD に下ろした垂線（A を通り平面 BCD に垂直な直線）を $l_{\\mathrm A}$ とし，同様に $l_{\\mathrm B}$，$l_{\\mathrm C}$，$l_{\\mathrm D}$ を定める．\n\\begin{enumerate}\n  \\item 4本の直線から2本を選ぶ6通りの組のうち，2本が交わる組の個数としてありうる値をすべて求めよ．\n  \\item 四面体 OABC において，$\\vec a=\\overrightarrow{\\mathrm{OA}}$，$\\vec b=\\overrightarrow{\\mathrm{OB}}$，$\\vec c=\\overrightarrow{\\mathrm{OC}}$ とし，OA$\\perp$BC，OB$\\perp$CA，OA$=1$，OB$=2$，OC$=3$，$\\angle\\mathrm{AOB}=120^\\circ$ とする．O，A，B，C から対面に下ろした4本の垂線は1点 H で交わることを示し，$\\overrightarrow{\\mathrm{OH}}$ を $\\vec a,\\vec b,\\vec c$ で表せ．また OH を求めよ．\n\\end{enumerate}"
+   "tex": "四面体 ABCD の頂点 A から平面 BCD に下ろした垂線（A を通り平面 BCD に垂直な直線）を $l_{\\mathrm A}$ とし，同様に $l_{\\mathrm B}$，$l_{\\mathrm C}$，$l_{\\mathrm D}$ を定める．\n\\begin{enumerate}\n  \\item $l_{\\mathrm A}$ と $l_{\\mathrm B}$ が交わるならば，$\\mathrm{AB}\\perp\\mathrm{CD}$ であることを示せ．\n  \\item 四面体 OABC において，$\\vec a=\\overrightarrow{\\mathrm{OA}}$，$\\vec b=\\overrightarrow{\\mathrm{OB}}$，$\\vec c=\\overrightarrow{\\mathrm{OC}}$ とし，OA$\\perp$BC，OB$\\perp$CA，OA$=1$，OB$=$OC$=2$，$\\angle\\mathrm{AOB}=120^\\circ$ とする．O，A，B，C から対面に下ろした4本の垂線は1点 H で交わることを示し，$\\overrightarrow{\\mathrm{OH}}$ を $\\vec a,\\vec b,\\vec c$ で表せ．また OH を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $0,\\ 2,\\ 6$　(2) 証明；$\\overrightarrow{\\mathrm{OH}}=-\\dfrac52\\vec a-\\vec b-\\dfrac12\\vec c$，$\\mathrm{OH}=2$"
+   "tex": "(1) 証明　(2) 証明；$\\overrightarrow{\\mathrm{OH}}=-5\\vec a-2\\vec b-2\\vec c$，$\\mathrm{OH}=3$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) \\textbf{補題．}\\ $l_{\\mathrm A}$ と $l_{\\mathrm B}$ が交わる $\\iff$ AB$\\perp$CD．\n\n（$\\Rightarrow$）交点を X とする．$\\overrightarrow{\\mathrm{XA}}$ は平面 BCD に垂直（X$=$A なら零ベクトル）なので $\\overrightarrow{\\mathrm{XA}}\\cdot\\overrightarrow{\\mathrm{CD}}=0$，同様に $\\overrightarrow{\\mathrm{XB}}\\cdot\\overrightarrow{\\mathrm{CD}}=0$．差をとって $\\overrightarrow{\\mathrm{AB}}\\cdot\\overrightarrow{\\mathrm{CD}}=0$．\n\n（$\\Leftarrow$）AB$\\perp$CD とし，A を通り直線 CD に垂直な平面を $\\pi$ とする．B は $\\overrightarrow{\\mathrm{AB}}\\cdot\\overrightarrow{\\mathrm{CD}}=0$ より $\\pi$ 上にある．$l_{\\mathrm A}$ の方向は CD に垂直なので $l_{\\mathrm A}\\subset\\pi$，同様に $l_{\\mathrm B}\\subset\\pi$．もし $l_{\\mathrm A}\\parallel l_{\\mathrm B}$（一致も含む）なら，両者に垂直な2平面 BCD，ACD は平行になるが，2平面は直線 CD を共有し，A は平面 BCD 上にないので異なる平面であり矛盾．よって同一平面 $\\pi$ 上の平行でない2直線 $l_{\\mathrm A},l_{\\mathrm B}$ は交わる．\n\n同様に，$l_{\\mathrm C}$ と $l_{\\mathrm D}$ が交わる $\\iff$ CD$\\perp$AB．したがって6組は3つの対\n\\[\n\\{l_{\\mathrm A},l_{\\mathrm B}\\},\\{l_{\\mathrm C},l_{\\mathrm D}\\}\\ (\\text{AB}\\perp\\text{CD}),\\quad\n\\{l_{\\mathrm A},l_{\\mathrm C}\\},\\{l_{\\mathrm B},l_{\\mathrm D}\\}\\ (\\text{AC}\\perp\\text{BD}),\\quad\n\\{l_{\\mathrm A},l_{\\mathrm D}\\},\\{l_{\\mathrm B},l_{\\mathrm C}\\}\\ (\\text{AD}\\perp\\text{BC})\n\\]\nに分かれ，交わる組の個数は「垂直な対辺の組の個数」の2倍である．位置ベクトルで展開すると\n\\[\n\\overrightarrow{\\mathrm{AB}}\\cdot\\overrightarrow{\\mathrm{CD}}+\\overrightarrow{\\mathrm{AC}}\\cdot\\overrightarrow{\\mathrm{DB}}+\\overrightarrow{\\mathrm{AD}}\\cdot\\overrightarrow{\\mathrm{BC}}=0\n\\]\nが成り立つ（$(\\vec b-\\vec a)\\cdot(\\vec d-\\vec c)+(\\vec c-\\vec a)\\cdot(\\vec b-\\vec d)+(\\vec d-\\vec a)\\cdot(\\vec c-\\vec b)$ を展開すると各項が打ち消し合う）．よって3組のうち2組が垂直なら残りも垂直で，垂直な対辺の組は0，1，3組のいずれか．交わる組の個数は $0,2,6$ のいずれかである．\n\n実例：A$(0,0,0)$，B$(1,0,0)$，C$(0,1,0)$，D$(1,2,1)$ では3つの内積がそれぞれ $1,-2,1$ で0組（個数0）．A$(1,0,0)$，B$(-1,0,0)$，C$(0,1,0)$，D$(0,0,1)$ では AB$\\cdot$CD$=0$，AC$\\cdot$BD$=-1$ で1組（個数2）．A$(0,0,0)$，B$(1,0,0)$，C$(0,1,0)$，D$(0,0,1)$ では3組とも垂直（個数6）．\nよって答えは $\\boldsymbol{0,\\ 2,\\ 6}$．\n\n(2) $\\vec a\\cdot\\vec b=1\\cdot2\\cos120^\\circ=-1$．OA$\\perp$BC より $\\vec a\\cdot(\\vec c-\\vec b)=0$，OB$\\perp$CA より $\\vec b\\cdot(\\vec a-\\vec c)=0$ で，\n\\[\n\\vec a\\cdot\\vec b=\\vec b\\cdot\\vec c=\\vec c\\cdot\\vec a=-1,\\quad|\\vec a|^2=1,\\ |\\vec b|^2=4,\\ |\\vec c|^2=9 .\n\\]\n（このような四面体は存在する：$\\vec a=(1,0,0)$，$\\vec b=(-1,\\sqrt3,0)$，$\\vec c=\\left(-1,-\\frac2{\\sqrt3},\\sqrt{\\frac{20}3}\\right)$．）\n\n点 H を $\\overrightarrow{\\mathrm{OH}}\\cdot\\vec a=\\overrightarrow{\\mathrm{OH}}\\cdot\\vec b=\\overrightarrow{\\mathrm{OH}}\\cdot\\vec c=-1$ となるようにとる．$\\overrightarrow{\\mathrm{OH}}=x\\vec a+y\\vec b+z\\vec c$ とおくと\n\\[\nx-y-z=-1,\\qquad -x+4y-z=-1,\\qquad -x-y+9z=-1 .\n\\]\n第1式と第2式の和から $3y-2z=-2$，第1式と第3式の和から $-2y+8z=-2$．これを解いて $y=-1$，$z=-\\frac12$，$x=-\\frac52$．よって\n$\\overrightarrow{\\mathrm{OH}}=\\boldsymbol{-\\dfrac52\\vec a-\\vec b-\\dfrac12\\vec c}$（実際，3つの内積がすべて $-1$ になることが代入で確かめられる）．\n\nこの H が4本の垂線上にあることを示す．\n\\begin{itemize}\n  \\item $\\overrightarrow{\\mathrm{OH}}\\cdot(\\vec b-\\vec a)=0$，$\\overrightarrow{\\mathrm{OH}}\\cdot(\\vec c-\\vec a)=0$ より OH$\\perp$平面 ABC で，H は O からの垂線上．\n  \\item $\\overrightarrow{\\mathrm{AH}}\\cdot\\vec b=\\overrightarrow{\\mathrm{OH}}\\cdot\\vec b-\\vec a\\cdot\\vec b=0$，$\\overrightarrow{\\mathrm{AH}}\\cdot\\vec c=0$ より AH$\\perp$平面 OBC．\n  \\item $\\overrightarrow{\\mathrm{BH}}\\cdot\\vec a=-1-(-1)=0$，$\\overrightarrow{\\mathrm{BH}}\\cdot\\vec c=0$ より BH$\\perp$平面 OAC．\n  \\item $\\overrightarrow{\\mathrm{CH}}\\cdot\\vec a=0$，$\\overrightarrow{\\mathrm{CH}}\\cdot\\vec b=0$ より CH$\\perp$平面 OAB．\n\\end{itemize}\nよって4本の垂線は1点 H で交わる．また\n\\[\n\\mathrm{OH}^2=\\overrightarrow{\\mathrm{OH}}\\cdot\\left(-\\tfrac52\\vec a-\\vec b-\\tfrac12\\vec c\\right)=\\tfrac52+1+\\tfrac12=4,\n\\]\n$\\mathrm{OH}=\\boldsymbol2$．\n\\hfill$\\square$"
+    "tex": "(1) $l_{\\mathrm A}$ と $l_{\\mathrm B}$ の交点を X とする．$l_{\\mathrm A}\\perp$ 平面 BCD より $\\overrightarrow{\\mathrm{AX}}\\perp\\overrightarrow{\\mathrm{CD}}$，$l_{\\mathrm B}\\perp$ 平面 ACD より $\\overrightarrow{\\mathrm{BX}}\\perp\\overrightarrow{\\mathrm{CD}}$．\n（X が A や B と一致しても，その成分は $\\vec0$ なので以下は成り立つ．）\nよって $\\overrightarrow{\\mathrm{AB}}\\cdot\\overrightarrow{\\mathrm{CD}}=(\\overrightarrow{\\mathrm{AX}}-\\overrightarrow{\\mathrm{BX}})\\cdot\\overrightarrow{\\mathrm{CD}}=0$，すなわち $\\mathrm{AB}\\perp\\mathrm{CD}$．$\\blacksquare$\n\n(2) OA$\\perp$BC：$\\vec a\\cdot(\\vec c-\\vec b)=0$．OB$\\perp$CA：$\\vec b\\cdot(\\vec a-\\vec c)=0$．よって $\\vec a\\cdot\\vec b=\\vec b\\cdot\\vec c=\\vec c\\cdot\\vec a$．$\\angle\\mathrm{AOB}=120^\\circ$ より $\\vec a\\cdot\\vec b=1\\cdot2\\cdot\\left(-\\frac12\\right)=-1$．したがって3つの内積はすべて $-1$．\n点 H を $\\overrightarrow{\\mathrm{OH}}=\\vec h$ が\n\\[\\vec h\\cdot\\vec a=\\vec h\\cdot\\vec b=\\vec h\\cdot\\vec c=-1\\qquad(\\ast)\\]\nをみたす点とする（$\\vec a,\\vec b,\\vec c$ は1次独立なので，このような $\\vec h$ はただ1つ）．\n・$\\vec h\\cdot(\\vec b-\\vec a)=0$，$\\vec h\\cdot(\\vec c-\\vec a)=0$ より OH $\\perp$ 平面 ABC：H は O からの垂線上．\n・$(\\vec h-\\vec a)\\cdot\\vec b=-1-(-1)=0$，$(\\vec h-\\vec a)\\cdot\\vec c=0$ より AH $\\perp$ 平面 OBC：H は A からの垂線上．B，C についても同様（$(\\vec h-\\vec b)\\cdot\\vec a=(\\vec h-\\vec b)\\cdot\\vec c=0$ など）．\nよって4本の垂線は1点 H で交わる．$\\blacksquare$\n$\\vec h=x\\vec a+y\\vec b+z\\vec c$ とおき，$|\\vec a|^2=1$，$|\\vec b|^2=|\\vec c|^2=4$，内積 $-1$ を用いて $(\\ast)$ を書くと\n\\[x-y-z=-1,\\qquad -x+4y-z=-1,\\qquad -x-y+4z=-1.\\]\n第2式と第3式の差から $5y-5z=0$，$y=z$．第2式に代入 $-x+3y=-1$，第1式 $x-2y=-1$．辺々足して $y=-2$，$x=-5$．\n$\\overrightarrow{\\mathrm{OH}}=\\boldsymbol{-5\\vec a-2\\vec b-2\\vec c}$．\n$\\mathrm{OH}^2=\\vec h\\cdot\\vec h=\\vec h\\cdot(-5\\vec a-2\\vec b-2\\vec c)=(-5-2-2)(-1)=9$ より $\\mathrm{OH}=\\boldsymbol3$．"
    }
   ],
   "idea": {
-   "tex": "頂点 A，B から対面への垂線 $l_{\\mathrm A}$，$l_{\\mathrm B}$ が交わる $\\iff$ AB$\\perp$CD．交点 X があれば XA，XB はともに CD に垂直なので AB$\\perp$CD．逆に AB$\\perp$CD なら A，B を通り CD に垂直な平面に2本の垂線がともに含まれ，平行にはなれないので交わる．対辺の内積の和 $\\overrightarrow{\\mathrm{AB}}\\cdot\\overrightarrow{\\mathrm{CD}}+\\overrightarrow{\\mathrm{AC}}\\cdot\\overrightarrow{\\mathrm{DB}}+\\overrightarrow{\\mathrm{AD}}\\cdot\\overrightarrow{\\mathrm{BC}}=0$ から，垂直な対辺の組は0組・1組・3組のいずれか．"
-  },
-  "grading": {
-   "format": "lemma-input/1",
-   "spec": "(1) {0, 2, 6}\n(2) 記述"
+   "tex": "2本の垂線が交われば，交点へのベクトルの差が辺 AB になり，どちらも CD と垂直なので AB$\\perp$CD．対辺が垂直な四面体では内積がそろい，「3つのベクトルとの内積がすべて同じ値」という条件で垂心を一気に決められる．$|\\overrightarrow{\\mathrm{OH}}|^2$ も同じ条件から計算が速い．"
   },
   "methods": [],
   "tags": [
    "四面体",
    "垂線",
    "対辺の垂直",
-   "内積の恒等式",
+   "内積",
    "垂心"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -15642,27 +15640,27 @@
   "field": "C-18",
   "level": 4,
   "minutes": 30,
-  "theme": "正四面体の切り口で垂心へ向かう線分が掃く部分",
-  "topic": "正四面体の切り口で垂心へ向かう線分が掃く部分",
+  "theme": "正四面体の切り口で垂心へ向かう線分が掃く部分（1辺2）",
+  "topic": "正四面体の切り口で垂心へ向かう線分が掃く部分（1辺2）",
   "statement": {
-   "tex": "1辺の長さが $\\sqrt2$ の正四面体 OABC の辺 OA，辺 BC の中点をそれぞれ M，N とする．半直線 NC 上に点 S を $\\mathrm{NS}=\\sqrt3\\,\\mathrm{MN}$ となるようにとり，点 P が線分 NS（端点を含む）上を動くとする．△OAP の垂心を H とする．\n\\begin{enumerate}\n  \\item $\\angle\\mathrm{PMN}=\\theta$ とするとき，線分 MH の長さを $\\theta$ で表せ．\n  \\item 線分 PH が通過する部分の面積を求めよ．\n\\end{enumerate}"
+   "tex": "1辺の長さが $2$ の正四面体 OABC の辺 OA，辺 BC の中点をそれぞれ M，N とする．半直線 NC 上に点 S を $\\mathrm{NS}=\\mathrm{MN}$ となるようにとり，点 P が線分 NS（端点を含む）上を動くとする．△OAP の垂心を H とする．\n\\begin{enumerate}\n  \\item $\\angle\\mathrm{PMN}=\\theta$ とするとき，線分 MH の長さを $\\theta$ で表せ．\n  \\item 線分 PH が通過する部分の面積を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathrm{MH}=\\dfrac12\\cos\\theta$　(2) $\\dfrac{31\\sqrt3}{64}-\\dfrac{\\pi}{48}$"
+   "tex": "(1) $\\mathrm{MH}=\\dfrac{\\sqrt2}2\\cos\\theta$　(2) $\\dfrac{15}{16}-\\dfrac{\\pi}{32}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "O$(0,0,0)$，A$(1,1,0)$，B$(1,0,1)$，C$(0,1,1)$ とすると，どの2点間の距離も $\\sqrt2$ で正四面体になる．M$\\left(\\frac12,\\frac12,0\\right)$，N$\\left(\\frac12,\\frac12,1\\right)$，$\\mathrm{MN}=1$．$\\overrightarrow{\\mathrm{MN}}=(0,0,1)$，$\\overrightarrow{\\mathrm{BC}}=(-1,1,0)$，$\\overrightarrow{\\mathrm{OA}}=(1,1,0)$ は互いに垂直である．\n\n(1) 直線 BC 上の点は $x+y=1$ をみたし，これは $|\\overrightarrow{\\mathrm{OP}}|^2=|\\overrightarrow{\\mathrm{AP}}|^2$（$x^2+y^2+z^2=(x-1)^2+(y-1)^2+z^2$）と同値なので $\\mathrm{PO}=\\mathrm{PA}$．よって △OAP は二等辺三角形で，$\\mathrm{PM}\\perp\\mathrm{OA}$．また P は直線 BC 上，$\\mathrm{MN}\\perp\\mathrm{BC}$ なので △PMN は $\\angle\\mathrm{N}=90^\\circ$ の直角三角形で，$\\mathrm{PM}=\\dfrac1{\\cos\\theta}$，$\\mathrm{NP}=\\tan\\theta$．P が N から S まで動くとき $\\mathrm{NP}$ は $0$ から $\\sqrt3$ まで動くので $0\\leqq\\theta\\leqq\\frac\\pi3$．\n\n平面 OAP 内で M を原点，$\\overrightarrow{\\mathrm{MA}}$ の向きを第1軸にとると O$\\left(-\\frac{\\sqrt2}2,0\\right)$，A$\\left(\\frac{\\sqrt2}2,0\\right)$，P$(0,h)$，$h=\\frac1{\\cos\\theta}$．垂心 H は P からの垂線（第2軸）上にあり，H$(0,y)$ が O からの垂線上にある条件は\n\\[\n\\left(\\tfrac{\\sqrt2}2,\\ y\\right)\\cdot\\left(-\\tfrac{\\sqrt2}2,\\ h\\right)=-\\frac12+yh=0,\\qquad y=\\frac1{2h}.\n\\]\n$h\\geqq1$ より $0<\\frac1{2h}<h$ で，H は線分 MP 上にあり\n\\[\n\\boldsymbol{\\mathrm{MH}=\\frac{\\cos\\theta}{2}}.\n\\]\n\n(2) 線分 PH は，M，N，S を含む平面 $\\Pi$（直線 BC と M を含む平面）の上にあり，M から P へ向かう半直線上で，M からの距離が $\\frac{\\cos\\theta}2$ 以上 $\\frac1{\\cos\\theta}$ 以下の部分である．$\\theta$ が異なれば半直線も異なるので，通過する部分は\n「$\\Pi$ 上の点 X で，M から見て S 側にあり $\\angle\\mathrm{XMN}=\\varphi$ が $0\\leqq\\varphi\\leqq\\frac\\pi3$ をみたし，かつ $\\dfrac{\\cos\\varphi}2\\leqq\\mathrm{MX}\\leqq\\dfrac1{\\cos\\varphi}$ をみたすもの」全体 $D$ である．$\\Pi$ 上に M を原点，$\\overrightarrow{\\mathrm{MN}}$ の向きに $u$ 軸，$\\overrightarrow{\\mathrm{NS}}$ の向きに $v$ 軸をとる．X$(u,v)$ について $u=\\mathrm{MX}\\cos\\varphi$ だから，\n\\begin{itemize}\n  \\item $\\mathrm{MX}\\leqq\\dfrac1{\\cos\\varphi}\\iff u\\leqq1$，\n  \\item $\\mathrm{MX}<\\dfrac{\\cos\\varphi}2\\iff \\mathrm{MX}^2<\\dfrac u2\\iff\\left(u-\\dfrac14\\right)^2+v^2<\\dfrac1{16}$．\n\\end{itemize}\nよって $D$ は，直角三角形 MNS（$\\angle\\mathrm N=90^\\circ$，$\\mathrm{MN}=1$，$\\mathrm{NS}=\\sqrt3$）から，K$\\left(\\frac14,0\\right)$ を中心とする半径 $\\frac14$ の円の内部のうち $0\\leqq\\varphi\\leqq\\frac\\pi3$ の部分 $E$ を除いたものである（$E$ は $u\\leqq\\frac12$ にあり三角形に含まれる）．\n\n$\\varphi=\\frac\\pi3$ の半直線は円と M 以外に T で交わり，$\\mathrm{MT}=\\frac12\\cos\\frac\\pi3=\\frac14$．$\\mathrm{KM}=\\mathrm{KT}=\\mathrm{MT}=\\frac14$ より △MKT は正三角形．$E$ は △MKT と，中心角 $\\angle\\mathrm{TKD}=\\pi-\\frac\\pi3=\\frac{2\\pi}3$ の扇形 KTD（D$\\left(\\frac12,0\\right)$）を合わせたものなので\n\\[\n(E\\text{ の面積})=\\frac{\\sqrt3}4\\cdot\\frac1{16}+\\frac12\\cdot\\frac1{16}\\cdot\\frac{2\\pi}3=\\frac{\\sqrt3}{64}+\\frac\\pi{48}.\n\\]\nしたがって求める面積は\n\\[\n\\frac{\\sqrt3}2-\\frac{\\sqrt3}{64}-\\frac\\pi{48}=\\boldsymbol{\\frac{31\\sqrt3}{64}-\\frac{\\pi}{48}}.\n\\]\n\\hfill$\\square$"
+    "tex": "\\textbf{配置}　正四面体では BO$=$BA，CO$=$CA なので，B，C は OA の垂直二等分面上にあり，直線 BC 全体がこの平面上にある．よって P（BC 上）について PO$=$PA で，△OAP は PM を対称軸とする二等辺三角形．同様に MB$=$MC より MN$\\perp$BC．\nMN の長さ：MB$=\\sqrt3$（正三角形 OAB の中線），BN$=1$ より $\\mathrm{MN}=\\sqrt{3-1}=\\sqrt2$．\nP，M，N，S はすべて平面 MBC 上にあり，$\\angle\\mathrm{MNP}=90^\\circ$，$\\mathrm{MP}=\\dfrac{\\mathrm{MN}}{\\cos\\theta}=\\dfrac{\\sqrt2}{\\cos\\theta}$．$\\theta$ は $0$（P$=$N）から $45^\\circ$（P$=$S，NS$=$MN）まで動く．\n\n(1) 二等辺三角形 OAP の垂心 H は対称軸 PM 上にある．OH$\\perp$AP より $\\angle\\mathrm{HOM}=90^\\circ-\\angle\\mathrm{OAP}=\\angle\\mathrm{MPA}$ なので，直角三角形 HMO と AMP は相似で $\\frac{\\mathrm{MH}}{\\mathrm{MO}}=\\frac{\\mathrm{MA}}{\\mathrm{MP}}$．\n$\\mathrm{MH}=\\dfrac{\\mathrm{MO}\\cdot\\mathrm{MA}}{\\mathrm{MP}}=\\dfrac{1\\cdot1}{\\sqrt2/\\cos\\theta}=\\boldsymbol{\\dfrac{\\sqrt2}2\\cos\\theta}$．\n（$\\mathrm{MH}<\\mathrm{MP}$ なので H は線分 MP 上にある．）\n\n(2) 平面 MBC 上で M を中心に考える．H は半直線 MP 上で $\\mathrm{MH}=\\frac{\\sqrt2}2\\cos\\theta$ の点なので，M と点 K（線分 MN 上，$\\mathrm{MK}=\\frac{\\sqrt2}2$）を直径の両端とする円の上にある．\n線分 PH は，半直線 MP 上で M からの距離が $\\frac{\\sqrt2}2\\cos\\theta$ 以上 $\\frac{\\sqrt2}{\\cos\\theta}$ 以下の部分．$\\theta$ を $0$ から $\\frac\\pi4$ まで動かすと，通過する部分は\n\\[\\text{直角三角形 MNS}\\ \\text{から}\\ \\left\\{\\text{M からの距離が}\\ \\tfrac{\\sqrt2}2\\cos\\varphi\\ \\text{未満の部分}\\ (0\\leqq\\varphi\\leqq\\tfrac\\pi4)\\right\\}\\ \\text{を除いたもの}.\\]\n△MNS の面積は $\\frac12\\cdot\\sqrt2\\cdot\\sqrt2=1$．\n除く部分の面積は $\\displaystyle\\int_0^{\\pi/4}\\frac12\\left(\\frac{\\sqrt2}2\\cos\\varphi\\right)^2d\\varphi=\\frac14\\int_0^{\\pi/4}\\cos^2\\varphi\\,d\\varphi=\\frac14\\left(\\frac\\pi8+\\frac14\\right)=\\frac\\pi{32}+\\frac1{16}$．\nよって求める面積は $1-\\frac1{16}-\\frac\\pi{32}=\\boldsymbol{\\dfrac{15}{16}-\\dfrac{\\pi}{32}}$．"
    }
   ],
   "idea": {
-   "tex": "直線 BC は OA の垂直二等分面に含まれるので △OAP は PO$=$PA の二等辺三角形で，垂心 H は PM 上にあり $\\mathrm{MH}\\cdot\\mathrm{MP}=\\mathrm{MO}\\cdot\\mathrm{MA}$（一定）．よって H は MN を直径の一部とする円 $\\mathrm{MH}=\\frac12\\cos\\theta$ を描き，掃く部分は「直角三角形 $-$（円の一部）」で，円の一部は正三角形と扇形に分けて求まる．"
+   "tex": "P が BC 上にあると，P は OA の垂直二等分面上にあり △OAP は二等辺三角形．垂心は対称軸上にあり，相似から $\\mathrm{MH}\\cdot\\mathrm{MP}=\\mathrm{MO}^2$．H は M を通る円周上を動くので，通過部分は三角形から極座標の小さな部分を除いたもの．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) $\\mathrm{MH}$：(1/2) cos(θ)\n(2) 31sqrt(3)/64-π/48"
+   "spec": "(1) $\\mathrm{MH}$：(sqrt(2)/2) cos(θ)\n(2) 15/16-π/32"
   },
   "methods": [],
   "tags": [
@@ -15670,11 +15668,12 @@
    "垂心",
    "二等辺三角形",
    "円",
-   "扇形",
+   "極座標と面積",
    "通過領域"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -15691,40 +15690,40 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "C-18",
-  "level": 5,
+  "level": 4,
   "minutes": 40,
-  "theme": "2頂点が面の外に出た四面体の切り分け",
-  "topic": "2頂点が面の外に出た四面体の切り分け",
+  "theme": "1頂点が面の外に出た四面体の切り分け",
+  "topic": "1頂点が面の外に出た四面体の切り分け",
   "statement": {
-   "tex": "四面体 OABC があり，$\\overrightarrow{\\mathrm{OA}}=\\vec a$，$\\overrightarrow{\\mathrm{OB}}=\\vec b$，$\\overrightarrow{\\mathrm{OC}}=\\vec c$ とする．実数 $p,q,r$ は $p>1$，$q>1$，$0<r<1$ をみたし，\n\\[\n\\overrightarrow{\\mathrm{OP}}=p\\vec a,\\qquad \\overrightarrow{\\mathrm{OQ}}=q\\vec b,\\qquad \\overrightarrow{\\mathrm{OR}}=r\\vec c\n\\]\nで3点 P，Q，R を定める．四面体 OPQR の体積を $V$，四面体 OPQR のうち平面 ABC に関して O と反対側にある部分（平面 ABC 上の点も含む）の体積を $W$ とする．\n\\begin{enumerate}\n  \\item $\\dfrac WV$ を $p,q,r$ で表せ．\n  \\item $p=q$ とし，さらに $\\overrightarrow{\\mathrm{OG}}=\\dfrac14\\left(\\overrightarrow{\\mathrm{OP}}+\\overrightarrow{\\mathrm{OQ}}+\\overrightarrow{\\mathrm{OR}}\\right)$ で定まる点 G が平面 ABC 上にあるように $p,r$ を動かす．このとき $\\dfrac WV$ のとりうる値の範囲を求めよ．\n\\end{enumerate}"
+   "tex": "四面体 OABC があり，$\\overrightarrow{\\mathrm{OA}}=\\vec a$，$\\overrightarrow{\\mathrm{OB}}=\\vec b$，$\\overrightarrow{\\mathrm{OC}}=\\vec c$ とする．実数 $p,q,r$ は $p>1$，$0<q<1$，$0<r<1$ をみたし，\n\\[\\overrightarrow{\\mathrm{OP}}=p\\vec a,\\qquad\\overrightarrow{\\mathrm{OQ}}=q\\vec b,\\qquad\\overrightarrow{\\mathrm{OR}}=r\\vec c\\]\nで3点 P，Q，R を定める．四面体 OPQR の体積を $V$，四面体 OPQR のうち平面 ABC に関して O と反対側にある部分（平面 ABC 上の点も含む）の体積を $W$ とする．\n\\begin{enumerate}\n  \\item $\\dfrac WV$ を $p,q,r$ で表せ．\n  \\item $q=r$ とし，さらに $\\overrightarrow{\\mathrm{OG}}=\\dfrac14\\left(\\overrightarrow{\\mathrm{OP}}+\\overrightarrow{\\mathrm{OQ}}+\\overrightarrow{\\mathrm{OR}}\\right)$ で定まる点 G が平面 ABC 上にあるように $p,q$ を動かす．このとき $\\dfrac WV$ のとりうる値の範囲を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\dfrac WV=\\dfrac{p^2q^2-p^2qr-pq^2r+3pqr-3pq+p+q-r}{pq(p-r)(q-r)}$　(2) $\\dfrac12<\\dfrac WV<\\dfrac59$"
+   "tex": "(1) $\\dfrac WV=\\dfrac{(p-1)^3}{p(p-q)(p-r)}$　(2) $\\dfrac{27}{64}<\\dfrac WV<\\dfrac12$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "空間の点 X を $\\overrightarrow{\\mathrm{OX}}=x\\vec a+y\\vec b+z\\vec c$ と表し（表し方はただ1通り），$\\phi(\\mathrm X)=x+y+z$ とおく．X が平面 ABC 上 $\\iff\\phi(\\mathrm X)=1$ で，O と同じ側 $\\iff\\phi(\\mathrm X)<1$ である（$\\phi(\\mathrm O)=0$）．2点 $\\mathrm X_1,\\mathrm X_2$ を $1-\\lambda:\\lambda$ に分ける点 X では $\\phi(\\mathrm X)=(1-\\lambda)\\phi(\\mathrm X_1)+\\lambda\\phi(\\mathrm X_2)$ が成り立つ．\n\n$\\phi(\\mathrm O)=0$，$\\phi(\\mathrm P)=p>1$，$\\phi(\\mathrm Q)=q>1$，$\\phi(\\mathrm R)=r<1$．よって平面 ABC は四面体 OPQR の辺のうち OP，OQ，RP，RQ と交わり，OR，PQ とは交わらない．交点は\n\\[\n\\text{OP 上の A}\\ \\ \\Bigl(\\frac{\\mathrm{OA}}{\\mathrm{OP}}=\\frac1p\\Bigr),\\quad \\text{OQ 上の B}\\ \\ \\Bigl(\\frac{\\mathrm{OB}}{\\mathrm{OQ}}=\\frac1q\\Bigr),\n\\]\n\\[\n\\text{RP 上の X}\\ \\ \\Bigl(\\frac{\\mathrm{RX}}{\\mathrm{RP}}=\\frac{1-r}{p-r}\\Bigr),\\quad \\text{RQ 上の Y}\\ \\ \\Bigl(\\frac{\\mathrm{RY}}{\\mathrm{RQ}}=\\frac{1-r}{q-r}\\Bigr)\n\\]\nである（たとえば RP 上では $r+\\lambda(p-r)=1$ から $\\lambda=\\frac{1-r}{p-r}$）．\n\n(1) 四面体 OPQR のうち O の側の部分を $I$ とする．$I$ は四面体と半空間の共通部分で，頂点 O，A，B，R，X，Y をもつ立体であり，その面は $\\triangle$OAB（面 OPQ の一部），四角形 OAXR（面 OPR の一部），四角形 OBYR（面 OQR の一部），$\\triangle$RXY（面 RPQ の一部），四角形 ABYX（平面 ABC 上の切り口）である．R を含まない面は $\\triangle$OAB と四角形 ABYX だけなので，$I$ は R を頂点としこれらを底面とする2つの錐に分けられ，さらに四角形 ABYX を対角線 AY で分けると\n\\[\nI=(\\text{四面体 ROAB})\\cup(\\text{四面体 RABY})\\cup(\\text{四面体 RAYX})\n\\]\n（内部は重ならない）．頂点 R と底面が平面 OPQ 上にある四面体どうしの体積比は底面積の比であり，$\\triangle\\mathrm{OAQ}=\\frac1p\\triangle\\mathrm{OPQ}$，$\\triangle\\mathrm{OAB}=\\frac1{pq}\\triangle\\mathrm{OPQ}$ から\n\\[\n\\triangle\\mathrm{ABQ}=\\triangle\\mathrm{OAQ}-\\triangle\\mathrm{OAB}=\\frac{q-1}{pq}\\triangle\\mathrm{OPQ},\\qquad\n\\triangle\\mathrm{AQP}=\\triangle\\mathrm{OPQ}-\\triangle\\mathrm{OAQ}=\\frac{p-1}p\\triangle\\mathrm{OPQ}.\n\\]\nまた，1つの頂点を共有する四面体で，その頂点から出る辺を縮めると体積は縮小率の積だけ変わる．よって\n\\begin{align*}\nV(\\mathrm{ROAB})&=\\frac1{pq}V,\\\\\nV(\\mathrm{RABY})&=\\frac{\\mathrm{RY}}{\\mathrm{RQ}}V(\\mathrm{RABQ})=\\frac{1-r}{q-r}\\cdot\\frac{q-1}{pq}V,\\\\\nV(\\mathrm{RAYX})&=\\frac{\\mathrm{RY}}{\\mathrm{RQ}}\\cdot\\frac{\\mathrm{RX}}{\\mathrm{RP}}V(\\mathrm{RAQP})=\\frac{(1-r)^2}{(q-r)(p-r)}\\cdot\\frac{p-1}pV.\n\\end{align*}\n$W=V-V(I)$ なので，分母を $pq(p-r)(q-r)$ にそろえて\n\\[\n\\frac WV=\\frac{pq(p-r)(q-r)-(p-r)(q-r)-(1-r)(q-1)(p-r)-q(1-r)^2(p-1)}{pq(p-r)(q-r)} .\n\\]\n分子を展開すると\n\\begin{align*}\npq(p-r)(q-r)&=p^2q^2-p^2qr-pq^2r+pqr^2,\\\\\n(p-r)(q-r)&=pq-pr-qr+r^2,\\\\\n(1-r)(q-1)(p-r)&=pq-q r-p+r-pqr+qr^2+pr-r^2,\\\\\nq(1-r)^2(p-1)&=pq-q-2pqr+2qr+pqr^2-qr^2\n\\end{align*}\nで，第1式から残りの3式を引くと $p^2q^2-p^2qr-pq^2r+3pqr-3pq+p+q-r$．よって\n\\[\n\\boldsymbol{\\frac WV=\\frac{p^2q^2-p^2qr-pq^2r+3pqr-3pq+p+q-r}{pq(p-r)(q-r)}} .\n\\]\n\n(2) $\\phi(\\mathrm G)=\\dfrac{p+q+r}4$ なので，G が平面 ABC 上 $\\iff p+q+r=4$．$p=q$ では $r=4-2p$ で，$0<r<1$ より $\\dfrac32<p<2$（このとき $p>1$ もみたす）．逆にこの範囲の $p$ と $r=4-2p$ は条件をみたす．\n\n$q=p$ のとき (1) の分子は $p^4-2p^3r+3p^2r-3p^2+2p-r=(p-1)^2(p^2-2pr+2p-r)$（右辺を展開すると一致）で，\n\\[\n\\frac WV=\\frac{(p-1)^2(p^2-2pr+2p-r)}{p^2(p-r)^2}.\n\\]\n$r=4-2p$ を代入すると $p^2-2pr+2p-r=5p^2-4p-4$，$p-r=3p-4$ で\n\\[\ng(p)=\\frac WV=\\frac{(p-1)^2(5p^2-4p-4)}{p^2(3p-4)^2}\\qquad\\left(\\frac32<p<2\\right).\n\\]\n$U=(p-1)^2(5p^2-4p-4)$，$D=p^2(3p-4)^2$ とおくと\n\\[\nU'=2(p-1)(5p^2-4p-4)+(p-1)^2(10p-4)=2(p-1)(10p^2-11p-2),\n\\]\n\\[\nD'=2p(3p-4)^2+6p^2(3p-4)=4p(3p-4)(3p-2),\n\\]\n\\[\nU'D-UD'=2p(p-1)(3p-4)\\{(10p^2-11p-2)p(3p-4)-2(p-1)(5p^2-4p-4)(3p-2)\\}.\n\\]\n中かっこ内の2つの項は\n\\[\n(10p^2-11p-2)(3p^2-4p)=30p^4-73p^3+38p^2+8p,\n\\]\n\\[\n\\begin{aligned}2(p-1)(3p-2)(5p^2-4p-4)&=2(3p^2-5p+2)(5p^2-4p-4)=2(15p^4-37p^3+18p^2+12p-8)\\\\&=30p^4-74p^3+36p^2+24p-16\\end{aligned}\n\\]\nなので，中かっこ内は\n\\[\np^3+2p^2-16p+16=(p-2)(p^2+4p-8).\n\\]\nよって $g'(p)=\\dfrac{2(p-1)(p-2)(p^2+4p-8)}{p^3(3p-4)^3}$．$\\dfrac32<p<2$ では $p-1>0$，$p-2<0$，$3p-4>0$，$p^2+4p-8=(p+2)^2-12>\\left(\\dfrac72\\right)^2-12=\\dfrac14>0$ なので $g'(p)<0$ で，$g$ はこの区間で連続かつ狭義減少．\n\\[\ng(2)=\\frac{1\\cdot8}{4\\cdot4}=\\frac12,\\qquad g\\!\\left(\\frac32\\right)=\\frac{\\frac14\\cdot\\frac54}{\\frac94\\cdot\\frac14}=\\frac59\n\\]\nであり，端点は含まれないので，中間値の定理とあわせて\n\\[\n\\boldsymbol{\\frac12<\\frac WV<\\frac59}.\n\\]"
+    "tex": "点 X$=x\\vec a+y\\vec b+z\\vec c$（位置ベクトル）が平面 ABC 上 $\\iff x+y+z=1$，O と反対側 $\\iff x+y+z>1$．\n四面体 OPQR の点は $\\alpha p\\vec a+\\beta q\\vec b+\\gamma r\\vec c$（$\\alpha,\\beta,\\gamma\\geqq0$，$\\alpha+\\beta+\\gamma\\leqq1$）で，$x+y+z=\\alpha p+\\beta q+\\gamma r$．\n\n(1) 4頂点について $x+y+z$ は O：$0$，P：$p>1$，Q：$q<1$，R：$r<1$．よって平面 ABC は，P だけを O と反対側に分ける．切り取られる部分は，P と，平面 ABC と辺 PO，PQ，PR の交点 $\\mathrm P_1,\\mathrm P_2,\\mathrm P_3$ を頂点とする四面体．\n・辺 PO 上：$t\\,p\\vec a$ で $tp=1$，$\\frac{\\mathrm{PP_1}}{\\mathrm{PO}}=1-\\frac1p=\\frac{p-1}p$．\n・辺 PQ 上：$(1-s)p\\vec a+sq\\vec b$ で $(1-s)p+sq=1$，$s=\\frac{p-1}{p-q}=\\frac{\\mathrm{PP_2}}{\\mathrm{PQ}}$．\n・辺 PR 上：同様に $\\frac{\\mathrm{PP_3}}{\\mathrm{PR}}=\\frac{p-1}{p-r}$．\n頂点 P を共有する2つの四面体の体積比は，P から出る3辺の比の積なので\n\\[\\frac WV=\\boldsymbol{\\frac{(p-1)^3}{p(p-q)(p-r)}}.\\]\n\n(2) $\\overrightarrow{\\mathrm{OG}}=\\frac p4\\vec a+\\frac q4\\vec b+\\frac r4\\vec c$ が平面 ABC 上 $\\iff p+q+r=4$．$q=r$ より $q=\\frac{4-p}2$．$0<q<1$ より $2<p<4$（$p>1$ もみたす）．$p-q=\\frac{3p-4}2$ で\n\\[\\frac WV=\\varphi(p)=\\frac{4(p-1)^3}{p(3p-4)^2}.\\]\n$\\log\\varphi$ を微分すると $\\frac3{p-1}-\\frac1p-\\frac6{3p-4}=\\frac{3p(3p-4)-(p-1)(3p-4)-6p(p-1)}{p(p-1)(3p-4)}=\\frac{p-4}{p(p-1)(3p-4)}$．\n$2<p<4$ で負なので $\\varphi$ は減少．$\\varphi(2)=\\frac{4}{2\\cdot4}=\\frac12$，$\\varphi(4)=\\frac{4\\cdot27}{4\\cdot64}=\\frac{27}{64}$．\n端点はとらないので $\\boldsymbol{\\dfrac{27}{64}<\\dfrac WV<\\dfrac12}$．"
    }
   ],
   "idea": {
-   "tex": "$\\overrightarrow{\\mathrm{OX}}=x\\vec a+y\\vec b+z\\vec c$ に対し $x+y+z$ は線分上で1次的に変わるので，平面 ABC（$x+y+z=1$）が各辺を切る比が直ちに出る．原題は1頂点だけが外に出て，外側が小さな三角形（相似）になる．捻りでは2頂点 P，Q が外に出るので切り口は四角形になり，内側の立体を頂点 R から見た3つの四面体に分割して，共有する頂点からの辺の比の積で体積比を求める．"
+   "tex": "「平面 ABC のどちら側か」は係数の和 $x+y+z$ と1の大小で判定できる．O と反対側に出る頂点が P だけなら，切り取られるのは P を頂点とする小さな四面体で，体積比は P から出る3辺の比の積．(2) は1変数関数の単調性．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 記述\n(2) 1/2<W/V<5/9"
+   "spec": "(1) (p-1)^3/(p(p-q)(p-r))\n(2) 27/64<W/V<1/2"
   },
   "methods": [],
   "tags": [
    "空間ベクトル",
    "体積比",
    "平面による切断",
-   "分割",
    "微分"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

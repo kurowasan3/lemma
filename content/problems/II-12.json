@@ -11736,23 +11736,23 @@
   "field": "II-12",
   "level": 3,
   "minutes": 25,
-  "theme": "直交する2本の弦と5つの長さの積",
-  "topic": "直交する2本の弦と5つの長さの積",
+  "theme": "直交する2本の弦と長さの積（$\\mathrm{OP}^2$ を含む）",
+  "topic": "直交する2本の弦と長さの積（$\\mathrm{OP}^2$ を含む）",
   "statement": {
-   "tex": "$a$ は $0<a<1$ をみたす定数とする．点 O を中心とする半径1の円の弦 AB の長さは $2a$ である．線分 AB 上（両端を除く）の動点 P に対し，P を通り AB に垂直な弦を CD とする．\n\\[\n  T=\\mathrm{OP}\\cdot\\mathrm{PA}\\cdot\\mathrm{PB}\\cdot\\mathrm{PC}\\cdot\\mathrm{PD}\n\\]\nの最大値 $M$ を求めよ．また，最大値を与えるときの OP の長さを求めよ．"
+   "tex": "$a$ は $0<a<1$ をみたす定数とする．点 O を中心とする半径1の円の弦 AB の長さは $2a$ である．線分 AB 上（両端を除く）の動点 P に対し，P を通り AB に垂直な弦を CD とする．\n\\[T=\\mathrm{OP}^2\\cdot\\mathrm{PA}\\cdot\\mathrm{PB}\\cdot\\mathrm{PC}\\cdot\\mathrm{PD}\\]\nの最大値 $M$ を求めよ．また，最大値を与えるときの OP の長さを求めよ．"
   },
   "answer": {
-   "tex": "$a\\geqq\\dfrac{2}{\\sqrt5}$ のとき $M=\\dfrac{16\\sqrt5}{125}$，$\\mathrm{OP}=\\dfrac{\\sqrt5}{5}$；$0<a<\\dfrac2{\\sqrt5}$ のとき $M=a^4\\sqrt{1-a^2}$，$\\mathrm{OP}=\\sqrt{1-a^2}$"
+   "tex": "$a\\geqq\\dfrac{\\sqrt6}3$ のとき $M=\\dfrac4{27}$，$\\mathrm{OP}=\\dfrac{\\sqrt3}3$；$0<a<\\dfrac{\\sqrt6}3$ のとき $M=a^4(1-a^2)$，$\\mathrm{OP}=\\sqrt{1-a^2}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "\\textbf{方べき．} 円の内部の点 P を通る弦 XY について，O から直線 XY に下ろした垂線の足を H，$d=\\mathrm{OH}$ とすると，H は XY の中点で $\\mathrm{HX}=\\mathrm{HY}=\\sqrt{1-d^2}$．P が線分 HX 上にあるとすると（HY 上でも同様）\n\\[\n  \\mathrm{PX}\\cdot\\mathrm{PY}=(\\mathrm{HX}-\\mathrm{HP})(\\mathrm{HY}+\\mathrm{HP})=\\mathrm{HX}^2-\\mathrm{HP}^2=(1-d^2)-(\\mathrm{OP}^2-d^2)=1-\\mathrm{OP}^2.\n\\]\n\nAB の中点を M，$h=\\mathrm{OM}=\\sqrt{1-a^2}$（$0<h<1$），$r=\\mathrm{OP}$ とする．上の結果を弦 AB，CD に用いると $\\mathrm{PA}\\cdot\\mathrm{PB}=\\mathrm{PC}\\cdot\\mathrm{PD}=1-r^2$ なので\n\\[\n  T=\\varphi(r),\\qquad \\varphi(r)=r(1-r^2)^2.\n\\]\n$\\mathrm{MP}=s$ とおくと $0\\leqq s<a$，$r^2=h^2+s^2$ で，P が線分 AB 上（両端を除く）を動くとき $r$ は $h\\leqq r<\\sqrt{h^2+a^2}=1$ の範囲のすべての値をとる．\n$\\varphi(r)=r-2r^3+r^5$ より\n\\[\n  \\varphi'(r)=1-6r^2+5r^4=(1-r^2)(1-5r^2)\n\\]\nで，$0<r<1$ では $1-r^2>0$ だから，$\\varphi$ は $0\\leqq r\\leqq\\frac1{\\sqrt5}$ で増加，$\\frac1{\\sqrt5}\\leqq r<1$ で減少する．\n\n\\begin{itemize}\n  \\item $h\\leqq\\frac1{\\sqrt5}$，すなわち $a^2\\geqq\\frac45$，$a\\geqq\\frac2{\\sqrt5}$ のとき：$r=\\frac1{\\sqrt5}$ は範囲内にあり，最大値は $\\varphi\\left(\\frac1{\\sqrt5}\\right)=\\frac1{\\sqrt5}\\cdot\\frac{16}{25}=\\boldsymbol{\\dfrac{16\\sqrt5}{125}}$，$\\boldsymbol{\\mathrm{OP}=\\dfrac{\\sqrt5}5}$．\n  \\item $h>\\frac1{\\sqrt5}$，すなわち $0<a<\\frac2{\\sqrt5}$ のとき：$\\varphi$ は $h\\leqq r<1$ で減少するので，最大値は $r=h$（P$=$M）での $\\varphi(h)=h(1-h^2)^2=\\boldsymbol{a^4\\sqrt{1-a^2}}$，$\\boldsymbol{\\mathrm{OP}=\\sqrt{1-a^2}}$．\n\\end{itemize}\n\\hfill$\\square$"
+    "tex": "$\\mathrm{OP}=x$ とおく．方べきの定理より，P を通る弦について $\\mathrm{PA}\\cdot\\mathrm{PB}=\\mathrm{PC}\\cdot\\mathrm{PD}=1-x^2$．よって\n\\[T=x^2(1-x^2)^2=\\{x(1-x^2)\\}^2.\\]\nO から AB までの距離は $h=\\sqrt{1-a^2}$ で，P が AB 上（両端を除く）を動くとき $x$ のとる値の範囲は $h\\leqq x<1$（$x=h$ は P が AB の中点のとき）．\n$\\varphi(x)=x(1-x^2)$（$0<x<1$ で正）を最大にすればよい．$\\varphi'(x)=1-3x^2$ より，$\\varphi$ は $0<x\\leqq\\frac1{\\sqrt3}$ で増加，$\\frac1{\\sqrt3}\\leqq x<1$ で減少．\n・$h\\leqq\\frac1{\\sqrt3}$，すなわち $1-a^2\\leqq\\frac13$，$a\\geqq\\frac{\\sqrt6}3$ のとき：$x=\\frac1{\\sqrt3}$ で最大，$\\varphi=\\frac1{\\sqrt3}\\cdot\\frac23=\\frac2{3\\sqrt3}$，$M=\\frac4{27}$．\n・$h>\\frac1{\\sqrt3}$，すなわち $0<a<\\frac{\\sqrt6}3$ のとき：$x=h$ で最大，$M=h^2(1-h^2)^2=(1-a^2)a^4$．\n\\textbf{$a\\geqq\\dfrac{\\sqrt6}3$ のとき $M=\\dfrac4{27}$（$\\mathrm{OP}=\\dfrac{\\sqrt3}3$），$0<a<\\dfrac{\\sqrt6}3$ のとき $M=a^4(1-a^2)$（$\\mathrm{OP}=\\sqrt{1-a^2}$）}．"
    }
   ],
   "idea": {
-   "tex": "円の内部の点 P を通る弦 XY では，どの向きの弦でも $\\mathrm{PX}\\cdot\\mathrm{PY}=1-\\mathrm{OP}^2$（方べき）．2本の弦の4つの長さの積は $(1-\\mathrm{OP}^2)^2$ となり，積は $r=\\mathrm{OP}$ だけの関数 $r(1-r^2)^2$ に帰着する．$r$ の動く範囲 $\\sqrt{1-a^2}\\leqq r<1$ と極大点 $r=\\frac1{\\sqrt5}$ の位置関係で場合分けする．"
+   "tex": "直交する2本の弦でも，P を通る弦の長さの積はどちらも方べき $1-\\mathrm{OP}^2$．すべてを $x=\\mathrm{OP}$ の関数にし，$x$ の動く範囲 $[\\sqrt{1-a^2},1)$ と極大点の位置関係で場合分けする．"
   },
   "methods": [],
   "tags": [
@@ -11761,7 +11761,8 @@
    "場合分け"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -11780,41 +11781,41 @@
   "field": "II-12",
   "level": 4,
   "minutes": 35,
-  "theme": "片側だけ開いた区間で最大値と最小値をともにもつ条件",
-  "topic": "片側だけ開いた区間で最大値と最小値をともにもつ条件",
+  "theme": "片側だけ開いた区間で最大値と最小値をともにもつ条件（$0<\\theta\\leqq\\pi$）",
+  "topic": "片側だけ開いた区間で最大値と最小値をともにもつ条件（$0<\\theta\\leqq\\pi$）",
   "statement": {
-   "tex": "$a$，$b$ は実数の定数とする．$\\theta$ が $0\\leqq\\theta<\\pi$ をみたして動くとき，\n\\[\n  y=\\cos3\\theta+a\\cos2\\theta+b\\cos\\theta\n\\]\nが最大値と最小値をともにもつような $a$，$b$ の条件を求め，点 $(a,b)$ の存在範囲を図示せよ．また，その存在範囲のうち $-2\\leqq a\\leqq6$ をみたす部分の面積を求めよ．"
+   "tex": "$a$，$b$ は実数の定数とする．$\\theta$ が $0<\\theta\\leqq\\pi$ をみたして動くとき，\n\\[y=\\cos3\\theta+a\\cos2\\theta+b\\cos\\theta\\]\nが最大値と最小値をともにもつような $a$，$b$ の条件を求め，点 $(a,b)$ の存在範囲を図示せよ．また，その存在範囲のうち $-6\\leqq a\\leqq0$ をみたす部分の面積を求めよ．"
   },
   "answer": {
-   "tex": "条件：$4t^2+(2a-4)t+1-2a+b=0$ が $-1<t\\leqq1$ に解をもつこと．すなわち $a<-2$ のとき $4a-9<b\\leqq-1$，$-2\\leqq a<2$ のとき $4a-9<b\\leqq\\dfrac{a(a+4)}4$，$2\\leqq a<6$ のとき $-1\\leqq b\\leqq\\dfrac{a(a+4)}4$，$a\\geqq6$ のとき $-1\\leqq b<4a-9$．面積 $\\dfrac{224}{3}$"
+   "tex": "条件：$4t^2+(4+2a)t+1+2a+b=0$ が $-1\\leqq t<1$ に解をもつこと．すなわち $a\\leqq-6$ のとき $-1\\leqq b<-4a-9$，$-6<a\\leqq-2$ のとき $-1\\leqq b\\leqq\\dfrac{a(a-4)}4$，$-2<a\\leqq2$ のとき $-4a-9<b\\leqq\\dfrac{a(a-4)}4$，$a>2$ のとき $-4a-9<b\\leqq-1$．面積 $50$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$t=\\cos\\theta$ とおくと，$\\theta$ が $0\\leqq\\theta<\\pi$ を動くとき $t$ は $-1<t\\leqq1$ のすべての値をちょうど1回ずつとる．$\\cos3\\theta=4t^3-3t$，$\\cos2\\theta=2t^2-1$ より\n\\[\n  y=f(t)=4t^3+2at^2+(b-3)t-a\\qquad(-1<t\\leqq1).\n\\]\n$L=f(-1)=a-b-1$ とおくと\n\\[\n  f(t)-L=4(t^3+1)+2a(t^2-1)+(b-3)(t+1)=(t+1)q(t),\\quad q(t)=4t^2+(2a-4)t+1-2a+b.\n\\]\n$-1<t\\leqq1$ では $t+1>0$ なので，$f(t)-L$ と $q(t)$ は同符号．\n\n\\textbf{最大値について．} 最大値が存在する $\\iff$ $q(t)\\geqq0$ となる $t\\in(-1,1]$ が存在する，を示す．\n($\\Leftarrow$) $f$ は閉区間 $[-1,1]$ で連続なので最大値 $M$ をとる．$M$ をとる点が $(-1,1]$ にあれば，それが $(-1,1]$ での最大値．$M$ をとる点が $t=-1$ だけなら，$(-1,1]$ のすべての $t$ で $f(t)<f(-1)=L$，すなわち $q(t)<0$ となり仮定に反する．\n($\\Rightarrow$) $(-1,1]$ のすべての $t$ で $q(t)<0$ とする．任意の $t_0\\in(-1,1]$ に対し $f(t_0)<L$ であり，$f(t)\\to L$（$t\\to-1$）なので，$t_0$ より $-1$ に近い $t$ で $f(t)>f(t_0)$ となるものがある．よって $f(t_0)$ は最大値でなく，最大値は存在しない．\n\n\\textbf{最小値について．} 同様に，最小値が存在する $\\iff$ $q(t)\\leqq0$ となる $t\\in(-1,1]$ が存在する．\n\n\\textbf{両方．} $q(t_1)\\geqq0$，$q(t_2)\\leqq0$ となる $t_1,t_2\\in(-1,1]$ があれば，中間値の定理により $t_1$ と $t_2$ の間（$(-1,1]$ に含まれる）に $q(t)=0$ の解がある．逆に $q(t_3)=0$ なら $t_1=t_2=t_3$ とできる．よって求める条件は\n\\[\n  \\boldsymbol{q(t)=0\\ \\text{が}\\ -1<t\\leqq1\\ \\text{に解をもつこと}}.\n\\]\n\n\\textbf{図示．} $q(t)=0\\iff b=h(t)$，\n\\[\n  h(t)=-4t^2+(4-2a)t+2a-1=-4\\left(t-\\frac{2-a}4\\right)^2+\\frac{a(a+4)}4.\n\\]\n$h(1)=-1$（とる値），$h(-1)=4a-9$（$t=-1$ は区間外なのでとらない値）．$a$ を固定して $h$ の $(-1,1]$ での値域を求める．頂点の $t$ 座標 $\\frac{2-a}4$ が $(-1,1]$ にある $\\iff$ $-2\\leqq a<6$．\n\\begin{itemize}\n  \\item $a<-2$：頂点が $t>1$ にあり $h$ は増加．値域 $4a-9<b\\leqq-1$．\n  \\item $-2\\leqq a<6$：最大値 $\\frac{a(a+4)}4$（頂点）．最小側は $h(1)=-1$ と $h(-1)=4a-9$ の比較で，$a<2$ なら $4a-9<b$（等号なし），$a\\geqq2$ なら $-1\\leqq b$．よって $-2\\leqq a<2$ で $4a-9<b\\leqq\\frac{a(a+4)}4$，$2\\leqq a<6$ で $-1\\leqq b\\leqq\\frac{a(a+4)}4$．\n  \\item $a\\geqq6$：頂点が $t\\leqq-1$ にあり $h$ は減少．値域 $-1\\leqq b<4a-9$．\n\\end{itemize}\n図示すると，存在範囲は\n上側の境界が「$a\\leqq-2$ で直線 $b=-1$，$-2\\leqq a\\leqq6$ で放物線 $b=\\frac{a(a+4)}4$，$a\\geqq6$ で直線 $b=4a-9$」，\n下側の境界が「$a\\leqq2$ で直線 $b=4a-9$，$a\\geqq2$ で直線 $b=-1$」\nである帯状の部分である．放物線は点 $(-2,-1)$ で直線 $b=-1$ に，点 $(6,15)$ で直線 $b=4a-9$ に接し，2直線は点 $(2,-1)$ で交わる．境界のうち直線 $b=4a-9$ 上の点（$a<2$ の部分と $a\\geqq6$ の部分）は含まず，それ以外の境界は含む（とくに点 $(2,-1)$ は含み，点 $(6,15)$ は含まない）．\n\n\\textbf{面積．}\n\\[\n  \\int_{-2}^{2}\\left\\{\\frac{a(a+4)}4-(4a-9)\\right\\}da+\\int_{2}^{6}\\left\\{\\frac{a(a+4)}4+1\\right\\}da\n  =\\left(\\frac43+36\\right)+\\left(\\frac{52}3+16+4\\right)=\\boldsymbol{\\frac{224}{3}}.\n\\]\n（第1項は $\\int_{-2}^2\\left(\\frac{a^2}4-3a+9\\right)da=\\frac{4}{3}+36$，第2項は $\\left[\\frac{a^3}{12}+\\frac{a^2}2+a\\right]_2^6=\\frac{208}{12}+16+4$．）\\hfill$\\square$"
+    "tex": "$t=\\cos\\theta$ とおくと，$0<\\theta\\leqq\\pi$ で $t$ は $-1\\leqq t<1$ を動き，$\\theta$ と $t$ は1対1に対応する．\n$y=f(t)=4t^3-3t+a(2t^2-1)+bt=4t^3+2at^2+(b-3)t-a$．\n\n\\textbf{条件の言い換え．} $f$ は閉区間 $[-1,1]$ で最大値・最小値をとる．$[-1,1)$ で最大値をもつ $\\iff$ ある $t_1\\in[-1,1)$ で $f(t_1)\\geqq f(1)$（そうでなければ上限 $f(1)$ に近づくだけでとらない．逆にこのとき $[-1,1]$ での最大値は $[-1,1)$ 内でとられる）．最小値についても同様に，ある $t_2\\in[-1,1)$ で $f(t_2)\\leqq f(1)$．\n$f(t)-f(1)=(t-1)q(t)$，\n\\[q(t)=4(t^2+t+1)+2a(t+1)+b-3=4t^2+(4+2a)t+1+2a+b\\]\nと因数分解でき，$t<1$ では $f(t)-f(1)$ と $q(t)$ は符号が逆．よって条件は「$q$ が $[-1,1)$ で $0$ 以上の値と $0$ 以下の値をともにとる」．$q$ は連続なので，これは中間値の定理により\n\\[\\boldsymbol{q(t)=0\\ \\text{が}\\ -1\\leqq t<1\\ \\text{に解をもつこと}}\\]\nと同値（逆に解 $t_0$ があれば $t_1=t_2=t_0$ とできる）．\n\n\\textbf{図示．} $q(t)=0\\iff b=h(t)$，\n\\[h(t)=-4t^2-(4+2a)t-1-2a=-4\\left(t+\\frac{2+a}4\\right)^2+\\frac{a(a-4)}4.\\]\n$h(-1)=-1$（とる値），$h(1)=-4a-9$（$t=1$ は区間外なのでとらない値）．$a$ を固定して $h$ の $[-1,1)$ での値域を求める．頂点の $t$ 座標 $-\\frac{2+a}4$ が $[-1,1)$ にある $\\iff-6<a\\leqq2$．\n\\begin{itemize}\n  \\item $a\\leqq-6$：頂点が $t\\geqq1$ にあり $h$ は増加．値域 $-1\\leqq b<-4a-9$．\n  \\item $-6<a\\leqq2$：最大値 $\\frac{a(a-4)}4$（頂点）．最小側は $h(-1)=-1$ と $h(1)=-4a-9$ の比較で，$a\\leqq-2$ なら $-1\\leqq b$，$a>-2$ なら $-4a-9<b$（等号なし）．\n  \\item $a>2$：頂点が $t<-1$ にあり $h$ は減少．値域 $-4a-9<b\\leqq-1$．\n\\end{itemize}\n存在範囲は，上側の境界が「$a\\leqq-6$ で直線 $b=-4a-9$，$-6\\leqq a\\leqq2$ で放物線 $b=\\frac{a(a-4)}4$，$a\\geqq2$ で直線 $b=-1$」，下側の境界が「$a\\leqq-2$ で直線 $b=-1$，$a\\geqq-2$ で直線 $b=-4a-9$」である帯状の部分．放物線は点 $(2,-1)$ で直線 $b=-1$ に，点 $(-6,15)$ で直線 $b=-4a-9$ に接し，2直線は点 $(-2,-1)$ で交わる．境界のうち直線 $b=-4a-9$ 上の点（$a\\leqq-6$ の部分と $a>-2$ の部分）は含まず，それ以外の境界は含む（点 $(-2,-1)$ は含み，点 $(-6,15)$ は含まない）．\n\n\\textbf{面積．} $-6\\leqq a\\leqq-2$ では上が放物線，下が $b=-1$；$-2\\leqq a\\leqq0$ では上が放物線，下が $b=-4a-9$．\n\\[\\int_{-6}^{-2}\\left\\{\\frac{a(a-4)}4+1\\right\\}da+\\int_{-2}^{0}\\left\\{\\frac{a(a-4)}4+4a+9\\right\\}da=\\int_{-6}^{-2}\\frac{(a-2)^2}4da+\\int_{-2}^{0}\\frac{(a+6)^2}4da\\]\n\\[=\\left[\\frac{(a-2)^3}{12}\\right]_{-6}^{-2}+\\left[\\frac{(a+6)^3}{12}\\right]_{-2}^{0}=\\frac{-64+512}{12}+\\frac{216-64}{12}=\\frac{448+152}{12}=\\boldsymbol{50}.\\]"
    }
   ],
   "idea": {
-   "tex": "$t=\\cos\\theta$ とおくと，$0\\leqq\\theta<\\pi$ は $-1<t\\leqq1$ となり，区間の一方の端だけが開いている．閉じた端 $t=1$ では値が実際にとられるので，最大・最小の存在を妨げるのは開いた端での極限値 $L=f(-1)$ だけ．$f(t)-L=(t+1)q(t)$ と因数分解すると，「最大値がない $\\iff$ $q<0$ が区間全体」「最小値がない $\\iff$ $q>0$ が区間全体」となり，両方存在 $\\iff$ $q(t)=0$ が $-1<t\\leqq1$ に解をもつ．これを $b=h(t)$ と分離して $h$ の値域を $a$ ごとに求める．"
+   "tex": "$t=\\cos\\theta$ で区間は片側だけ開いた $[-1,1)$ になる．最大・最小をともにもつ条件は「$f(t)-f(\\text{開いた端})$ が区間内で符号を変える（$0$ になる）こと」で，因数定理で2次方程式の解の存在に帰着する．$b=h(t)$ と分離して値域で図示する．"
   },
   "answer_figures": [
    {
     "mode": "2d",
     "exprs": [
-     "y<4x-9+10(6-x+abs(6-x)), y>4x-9-10(x-2+abs(x-2)), y>=-1-10(2-x+abs(2-x)), y<=(x-2+abs(x+2))((x-2+abs(x+2))/2+4)/8",
-     "(-2,-1)",
+     "y<-4x-9+10(6+x+abs(6+x)), y>-4x-9-10(-x-2+abs(x+2)), y>=-1-10(2+x+abs(2+x)), y<=(-x-2+abs(x-2))((-x-2+abs(x-2))/2+4)/8",
      "(2,-1)",
-     "(6,15)"
+     "(-2,-1)",
+     "(-6,15)"
     ],
     "title": "点 $(a,b)$ の存在範囲",
     "view": [
-     -10,
-     14,
+     -14,
+     10,
      -10,
      18
     ],
-    "note": "横軸が $a$，縦軸が $b$．上側の境界は $a\\leqq-2$ で $b=-1$，$-2\\leqq a\\leqq6$ で放物線 $b=\\frac{a(a+4)}4$，$a\\geqq6$ で $b=4a-9$；下側の境界は $a<2$ で $b=4a-9$，$a\\geqq2$ で $b=-1$．直線 $b=4a-9$ 上の境界（破線）は含まず，それ以外の境界（実線）は含む．点 $(2,-1)$ は含み，点 $(6,15)$ は含まない．"
+    "note": "横軸が $a$，縦軸が $b$．上側の境界は $a\\leqq-6$ で $b=-4a-9$，$-6\\leqq a\\leqq2$ で放物線 $b=\\frac{a(a-4)}4$，$a\\geqq2$ で $b=-1$；下側の境界は $a\\leqq-2$ で $b=-1$，$a>-2$ で $b=-4a-9$．直線 $b=-4a-9$ 上の境界（破線）は含まず，それ以外の境界（実線）は含む．点 $(-2,-1)$ は含み，点 $(-6,15)$ は含まない．"
    }
   ],
   "methods": [],
@@ -11826,7 +11827,8 @@
    "面積"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -11845,23 +11847,23 @@
   "field": "II-12",
   "level": 4,
   "minutes": 30,
-  "theme": "接線と直線のなす角が一定のときの面積の最小",
-  "topic": "接線と直線のなす角が一定のときの面積の最小",
+  "theme": "原点での接線と直線のなす角が一定のときの面積の最小",
+  "topic": "原点での接線と直線のなす角が一定のときの面積の最小",
   "statement": {
-   "tex": "$\\varphi$ は $0<\\varphi<\\dfrac\\pi2$ をみたす定数とする．曲線 $C:y=x^3-ax$ と直線 $l:y=bx$ が原点以外の2つの交点をもち，その交点における $C$ の接線と $l$ のなす角が $\\varphi$ であるように実数の定数 $a$，$b$ が動く．$C$ と $l$ で囲まれる2つの部分の面積の和 $S$ の最小値を $\\varphi$ で表せ．また，最小値を与える $a$，$b$ を求めよ．"
+   "tex": "$\\varphi$ は $0<\\varphi<\\dfrac\\pi2$ をみたす定数とする．曲線 $C:y=x^3-ax$ と直線 $l:y=bx$ が原点以外の2つの交点をもち，原点における $C$ の接線と $l$ のなす角が $\\varphi$ であるように実数の定数 $a$，$b$ が動く．$C$ と $l$ で囲まれる2つの部分の面積の和 $S$ の最小値を $\\varphi$ で表せ．また，最小値を与える $a$，$b$ を求めよ．"
   },
   "answer": {
-   "tex": "最小値 $\\dfrac12\\tan^2\\dfrac\\varphi2$（$=\\dfrac{1-\\cos\\varphi}{2(1+\\cos\\varphi)}$），このとき $a=2\\tan\\dfrac\\varphi2$，$b=-\\tan\\dfrac\\varphi2$"
+   "tex": "最小値 $2\\tan^2\\dfrac\\varphi2$，このとき $a=b=\\tan\\dfrac\\varphi2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$C$ と $l$ の交点の $x$ 座標は $x^3-ax=bx$，$x(x^2-a-b)=0$ の解．原点以外に2交点をもつ条件は $u=a+b>0$ で，交点は $x=\\pm\\sqrt u$．$C$ は原点対称なので $x=\\pm\\sqrt u$ での接線の傾きはともに\n\\[\n  k=3u-a=3u-(u-b)=2u+b.\n\\]\n\\textbf{面積．} $0\\leqq x\\leqq\\sqrt u$ で $bx-(x^3-ax)=ux-x^3=x(u-x^2)\\geqq0$ なので，原点対称性より\n\\[\n  S=2\\int_0^{\\sqrt u}(ux-x^3)dx=2\\left(\\frac{u^2}2-\\frac{u^2}4\\right)=\\frac{u^2}2.\n\\]\nよって $u$ の最小値を求めればよい．\n\n\\textbf{角の条件．} $T=\\tan\\varphi>0$ とする．傾き $k$，$b$ の2直線のなす角が $\\varphi$（$\\ne\\frac\\pi2$）であることは，$1+kb\\neq0$ かつ $\\left|\\dfrac{k-b}{1+kb}\\right|=T$ と同値．$k-b=2u>0$ だから条件は\n\\[\n  2u=T|1+kb|=T\\left|b^2+2ub+1\\right|\n  \\iff b^2+2ub+1=\\frac{2u}T\\ \\ \\text{または}\\ \\ b^2+2ub+1=-\\frac{2u}T\n\\]\n（このとき $1+kb=\\pm\\frac{2u}T\\neq0$ は自動的にみたされる）．\n\n\\textbf{逆手流．} $u>0$ を固定したとき，条件をみたす実数 $b$ が存在する（そのとき $a=u-b$ と定めればよい）ための条件は，2つの2次方程式の少なくとも一方が実数解をもつこと：\n\\[\n  u^2-1+\\frac{2u}T\\geqq0\\quad\\text{または}\\quad u^2-1-\\frac{2u}T\\geqq0.\n\\]\n$u>0$ では後者が成り立てば前者も成り立つので，条件は $u^2+\\frac2Tu-1\\geqq0$．$u>0$ と合わせて\n\\[\n  u\\geqq-\\frac1T+\\sqrt{\\frac1{T^2}+1}=\\frac{\\sqrt{1+T^2}-1}{T}=\\frac{\\frac1{\\cos\\varphi}-1}{\\frac{\\sin\\varphi}{\\cos\\varphi}}=\\frac{1-\\cos\\varphi}{\\sin\\varphi}=\\tan\\frac\\varphi2\n\\]\n（最後は $1-\\cos\\varphi=2\\sin^2\\frac\\varphi2$，$\\sin\\varphi=2\\sin\\frac\\varphi2\\cos\\frac\\varphi2$）．\nよって $u$ の最小値は $\\tan\\frac\\varphi2$ で，\n\\[\n  S\\ \\text{の最小値}=\\boldsymbol{\\frac12\\tan^2\\frac\\varphi2}\\ \\left(=\\frac{1-\\cos\\varphi}{2(1+\\cos\\varphi)}\\right).\n\\]\nこのとき $u=\\tan\\frac\\varphi2$ で $b^2+2ub+1-\\frac{2u}T=0$ は重解 $b=-u$ をもつので $\\boldsymbol{b=-\\tan\\dfrac\\varphi2}$，$\\boldsymbol{a=u-b=2\\tan\\dfrac\\varphi2}$．\n（確認：$k=2u+b=u$，$\\frac{k-b}{1+kb}=\\frac{2u}{1-u^2}=\\tan\\varphi$．）\\hfill$\\square$"
+    "tex": "$x^3-ax=bx\\iff x(x^2-(a+b))=0$．原点以外の2交点をもつ条件は $c=a+b>0$ で，交点の $x$ 座標は $\\pm\\sqrt c$．\n面積は（$C$ と $l$ は原点対称）\n\\[S=2\\int_0^{\\sqrt c}\\{bx-(x^3-ax)\\}dx=2\\int_0^{\\sqrt c}(cx-x^3)dx=2\\left(\\frac{c^2}2-\\frac{c^2}4\\right)=\\frac{c^2}2.\\]\nよって $c$ の最小値を求めればよい．\n原点における $C$ の接線の傾きは $-a=b-c$．$l$ の傾きは $b$．2直線のなす角が $\\varphi$ $\\iff$\n\\[\\tan\\varphi=\\left|\\frac{b-(b-c)}{1+b(b-c)}\\right|=\\frac{c}{|b^2-cb+1|}\\]\n（分母が $0$ なら直交で $\\varphi=\\frac\\pi2$ となるので除く）．すなわち $|b^2-cb+1|=c\\cot\\varphi$．\n$c>0$ を固定したとき，これをみたす実数 $b$ が存在する条件を考える．$b^2-cb+1=\\left(b-\\frac c2\\right)^2+1-\\frac{c^2}4$ は $1-\\frac{c^2}4$ 以上のすべての値をとる．\n・$c>2$ なら $0$ を含むすべての正の値をとるので，$c\\cot\\varphi>0$ をとる $b$ がある．\n・$0<c\\leqq2$ なら $|b^2-cb+1|$ のとる値は $1-\\frac{c^2}4$ 以上のすべての値なので，条件は $c\\cot\\varphi\\geqq1-\\frac{c^2}4$，すなわち $c^2+4c\\cot\\varphi-4\\geqq0$，$c\\geqq2(-\\cot\\varphi+\\csc\\varphi)$．\n$-\\cot\\varphi+\\csc\\varphi=\\dfrac{1-\\cos\\varphi}{\\sin\\varphi}=\\tan\\dfrac\\varphi2$ であり，$2\\tan\\frac\\varphi2<2$．\nよって $c$ の最小値は $2\\tan\\dfrac\\varphi2$ で，このとき $b=\\frac c2=\\tan\\frac\\varphi2$，$a=c-b=\\tan\\frac\\varphi2$．\n$S$ の最小値は $\\dfrac{c^2}2=\\boldsymbol{2\\tan^2\\dfrac\\varphi2}$，このとき $\\boldsymbol{a=b=\\tan\\dfrac\\varphi2}$．"
    }
   ],
   "idea": {
-   "tex": "面積は $u=a+b$ だけで決まる（$S=\\frac{u^2}2$）ので，$u$ を固定して「条件をみたす $b$ が存在するか」を問う（逆手流）．なす角の条件 $\\tan\\varphi=\\left|\\frac{k-b}{1+kb}\\right|$ は絶対値のため $b$ の2次方程式2本に分かれ，どちらかが実数解をもてばよい．弱い方の判別式条件から $u\\geqq\\tan\\frac\\varphi2$ が出る．"
+   "tex": "面積は交点の位置 $c=a+b$ だけで決まる．角の条件を $c$ と $b$ の関係式にし，「$c$ を固定して条件をみたす $b$ が存在するか」（逆手流）で $c$ の範囲を出す．"
   },
   "methods": [],
   "tags": [
@@ -11871,7 +11873,8 @@
    "3次関数と直線の面積"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -11890,34 +11893,35 @@
   "field": "II-12",
   "level": 4,
   "minutes": 35,
-  "theme": "3次曲線の共有点すべてと定点を通る直線",
-  "topic": "3次曲線の共有点すべてと定点を通る直線",
+  "theme": "3次曲線と放物線の共有点すべてと定点を通る直線",
+  "topic": "3次曲線と放物線の共有点すべてと定点を通る直線",
   "statement": {
-   "tex": "$xy$ 平面上に2曲線\n\\[\nC_1:\\ y=x^3-3x,\\qquad C_2:\\ y=-x^3+3ax^2+3x+b\n\\]\nがある（$a,b$ は実数の定数）．$C_1$ と $C_2$ の共有点すべてと点 $(1,-2)$ を通る直線が存在するための $a,b$ の条件を求めよ．"
+   "tex": "$xy$ 平面上に2曲線\n\\[C_1:\\ y=x^3-3x,\\qquad C_2:\\ y=x^2+px+q\\]\nがある（$p,q$ は実数の定数）．$C_1$ と $C_2$ の共有点すべてと点 $(1,-2)$ を通る直線が存在するための $p,q$ の条件を求めよ．"
   },
   "answer": {
-   "tex": "$(2b+a^3+6a)^2>(a^2+4)^3$，または $(a,b)=(0,-4),\\ \\left(-\\dfrac83,\\ 36\\right)$"
+   "tex": "$27q^2+2(9p+29)q>(p+3)^2(4p+13)$，または $(p,q)=\\left(-\\dfrac{10}3,\\dfrac1{27}\\right),\\ (-2,-1),\\ (-3,0),\\ (5,-12)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "共有点の $x$ 座標は\n\\[\nF(x)=(x^3-3x)-(-x^3+3ax^2+3x+b)=2x^3-3ax^2-6x-b=0\n\\]\nの実数解である．共有点 $(x,y)$ では $2x^3=3ax^2+6x+b$ だから $y=x^3-3x=\\dfrac{3a}2x^2+3x+\\dfrac b2-3x$，すなわち\n\\[\ny=Q(x),\\qquad Q(x)=Ax^2+B,\\quad A=\\frac{3a}2,\\ B=\\frac b2\n\\]\nとなり，共有点はすべて曲線 $K:\\ y=Q(x)$ 上にある．共有点の個数は $F(x)=0$ の相異なる実数解の個数 $N$ に等しい．\n\n\\textbf{$N$ の判定．}\\ $F'(x)=6(x^2-ax-1)$ は判別式 $a^2+4>0$ より相異なる2解 $\\alpha<\\beta$ をもち，$\\alpha\\beta=-1$ より $\\alpha<0<\\beta$，$\\alpha+\\beta=a$，$\\beta-\\alpha=\\sqrt{a^2+4}$．$f(x)=2x^3-3ax^2-6x$（$F=f-b$）は $x=\\alpha$ で極大，$x=\\beta$ で極小をとる．$t$ が $t^2-at-1=0$ をみたすとき $a=t-\\dfrac1t$ で\n\\[\nf(t)=2t^3-3\\left(t-\\frac1t\\right)t^2-6t=-t^3-3t .\n\\]\nよって $f(\\alpha)+f(\\beta)=-(\\alpha^3+\\beta^3)-3(\\alpha+\\beta)=-(a^3+3a)-3a=-a^3-6a$，\n$f(\\alpha)-f(\\beta)=(\\beta-\\alpha)(\\alpha^2+\\alpha\\beta+\\beta^2+3)=(\\beta-\\alpha)(a^2+4)=(a^2+4)^{\\frac32}$．\nしたがって\n\\begin{itemize}\n  \\item $N=1\\iff b>f(\\alpha)$ または $b<f(\\beta)\\iff|2b+a^3+6a|>(a^2+4)^{\\frac32}\\iff(2b+a^3+6a)^2>(a^2+4)^3$，\n  \\item $N=3\\iff f(\\beta)<b<f(\\alpha)$，\n  \\item $N=2\\iff b=f(\\alpha)$ または $b=f(\\beta)$，すなわち $F$ が重解 $t$ をもつ場合で，このとき $t\\neq0$，$a=t-\\dfrac1t$，$b=-t^3-3t$．\n\\end{itemize}\n\n\\textbf{$N=1$ のとき．}\\ 共有点はただ1つなので，それと $(1,-2)$ を通る直線は存在する（2点が一致すればその点を通る任意の直線でよい）．\n\n\\textbf{$N=3$ のとき．}\\ $a\\neq0$ なら $K$ は放物線で，直線と $K$ の共有点は高々2個（$x$ 軸に垂直な直線とは1個，それ以外の直線 $y=ux+v$ とは2次方程式 $Ax^2-ux+B-v=0$ の解の個数）なので，3つの共有点を通る直線はない．$a=0$ なら共有点はすべて直線 $y=\\frac b2$ 上にあり，3点を通る直線はこれだけで，$(1,-2)$ を通るのは $b=-4$ のときに限る．しかし $a=0$，$b=-4$ では $F(x)=2x^3-6x+4=2(x-1)^2(x+2)$ で $N=2$ となり矛盾．よって $N=3$ の場合は条件をみたさない．\n\n\\textbf{$N=2$ のとき．}\\ 重解を $t$，他の解を $\\gamma$ とすると $F(x)=2(x-t)^2(x-\\gamma)$ で，解と係数の関係から $2t+\\gamma=\\dfrac{3a}2$，\n\\[\n\\gamma=\\frac32\\left(t-\\frac1t\\right)-2t=-\\frac{t^2+3}{2t},\\qquad \\gamma-t=-\\frac{3(t^2+1)}{2t}\\neq0 .\n\\]\n共有点は $K$ 上の $x$ 座標 $t,\\gamma$ の2点で，それらを通る直線は傾き $\\dfrac{Q(\\gamma)-Q(t)}{\\gamma-t}=A(t+\\gamma)$ より\n$y=A(t+\\gamma)x-At\\gamma+B$．これが $(1,-2)$ を通る条件は $A(t+\\gamma)-At\\gamma+B+2=0$．ここで\n\\[\nA=\\frac{3(t^2-1)}{2t},\\quad B=-\\frac{t^3+3t}2,\\quad t+\\gamma=\\frac{t^2-3}{2t},\\quad t\\gamma=-\\frac{t^2+3}2\n\\]\nを代入して $4t^2$ 倍すると\n\\[\n3(t^2-1)(t^2-3)+3t(t^2-1)(t^2+3)-2t^2(t^3+3t-4)=0,\n\\]\n展開して $t^5+3t^4-4t^2-9t+9=0$，すなわち\n\\[\n(t-1)^2(t+3)(t^2+2t+3)=0 .\n\\]\n$t^2+2t+3=(t+1)^2+2>0$ より $t=1$ または $t=-3$．$t=1$ のとき $(a,b)=(0,-4)$，$t=-3$ のとき $(a,b)=\\left(-\\dfrac83,36\\right)$．\n（確認：$t=-3$ では $\\gamma=2$，$Q(x)=-4x^2+18$ で2点 $(-3,-18)$，$(2,2)$ を通る直線 $y=4x-6$ は $(1,-2)$ を通る．）\n\n以上より求める条件は\n\\[\n\\boldsymbol{(2b+a^3+6a)^2>(a^2+4)^3}\\ \\ \\text{または}\\ \\ \\boldsymbol{(a,b)=(0,-4),\\ \\left(-\\tfrac83,\\ 36\\right)}.\n\\]\n\\hfill$\\square$"
+    "tex": "共有点の $x$ 座標は\n\\[g(x)=x^3-x^2-(p+3)x-q=0\\]\nの実数解．点 $(1,-2)$ は $C_1$ 上にある．$(1,-2)$ を通る直線のうち $y$ 軸に平行な $x=1$ は $C_1$ と $(1,-2)$ でしか交わらない．それ以外の直線 $y+2=m(x-1)$ と $C_1$ の共有点の $x$ 座標は\n\\[x^3-3x+2=m(x-1)\\iff(x-1)(x^2+x-2-m)=0.\\]\nよって，ある直線上に $C_1$ 上の点がいくつかあるとき，その $x$ 座標は「$1$ と，和が $-1$ の2数 $s,t$」のうちのどれか．\n\n$g(x)=0$ の異なる実数解の個数で分ける（3解の和は $1$）．\n\\textbf{(i) 異なる実数解が1個}　共有点は1点なので，その点と $(1,-2)$ を通る直線がある（同じ点なら任意の直線）．条件をみたす．これは $g$ の判別式が負，または3重解のとき．\n$g$ の判別式は $\\Delta=-4q-18(p+3)q-27q^2+(p+3)^2+4(p+3)^3$ で，$\\Delta<0\\iff27q^2+2(9p+29)q>(p+3)^2(4p+13)$．\n3重解は $(x-\\frac13)^3=x^3-x^2+\\frac13x-\\frac1{27}$ より $p+3=-\\frac13$，$q=\\frac1{27}$，すなわち $(p,q)=\\left(-\\frac{10}3,\\frac1{27}\\right)$．\n\\textbf{(ii) 異なる実数解が3個}　3解は $\\{1,s,t\\}$（$s+t=-1$）に含まれる相異なる3数なので，ちょうど $1,s,t$ で，和は $0$．しかし和は $1$ なので不可能．\n\\textbf{(iii) 異なる実数解が2個}　$g(x)=(x-u)^2(x-v)$，$2u+v=1$，$u\\neq v$．2点の $x$ 座標 $u,v$ が $\\{1,s,t\\}$ に含まれる条件は，$u=1$ または $v=1$ または $u+v=-1$（どちらも $1$ でないとき $\\{u,v\\}=\\{s,t\\}$）．\n・$u=1$：$v=-1$，$g=(x-1)^2(x+1)=x^3-x^2-x+1$ より $p=-2$，$q=-1$．\n・$v=1$：$u=0$，$g=x^2(x-1)$ より $p=-3$，$q=0$．\n・$u+v=-1$：$u=2$，$v=-3$，$g=(x-2)^2(x+3)=x^3-x^2-8x+12$ より $p=5$，$q=-12$．\n逆にこれらのとき，$m$ を $s,t$（または $1$ と他方）に合わせて選べば，共有点すべてと $(1,-2)$ が1直線上にある．\n\n以上より求める条件は\n\\[\\boldsymbol{27q^2+2(9p+29)q>(p+3)^2(4p+13)\\ \\ \\text{または}\\ \\ (p,q)=\\left(-\\frac{10}3,\\frac1{27}\\right),(-2,-1),(-3,0),(5,-12)}.\\]"
    }
   ],
   "idea": {
-   "tex": "共有点では2つの式が等しいので，$x^3$ を消去すると共有点はすべてある放物線 $y=\\frac{3a}2x^2+\\frac b2$ 上にある．放物線上の相異なる3点は一直線上にないから，共有点の個数（3次方程式の相異なる実数解の個数）で場合分けする．重解をもつ場合は重解 $t$ で $a,b$ を媒介変数表示し，2つの共有点と定点の共線条件を $t$ の方程式にする．"
+   "tex": "直線上にある $C_1$ の点の $x$ 座標は「直線との交点の3次方程式」の解で，定点 $(1,-2)$ を通るなら $x=1$ をくくり出せて残り2解の和が一定．共有点の $x$ 座標の集合がこれに収まるかを，異なる実数解の個数（判別式・重解）で場合分けする．"
   },
   "methods": [],
   "tags": [
    "共有点",
-   "次数下げ",
-   "重解",
    "3次方程式の実数解の個数",
+   "重解",
+   "判別式",
    "共線条件"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -11936,34 +11940,35 @@
   "field": "II-12",
   "level": 5,
   "minutes": 40,
-  "theme": "外接円と内接円の半径から決まる三角形の面積の範囲",
-  "topic": "外接円と内接円の半径から決まる三角形の面積の範囲",
+  "theme": "外接円と内接円の半径から決まる三角形の面積の範囲（$R=8,\\ r=3$）",
+  "topic": "外接円と内接円の半径から決まる三角形の面積の範囲（$R=8,\\ r=3$）",
   "statement": {
-   "tex": "三角形 ABC の3辺の長さを $a,b,c$，半周長を $s=\\dfrac{a+b+c}2$，面積を $S$，外接円の半径を $R$，内接円の半径を $r$ とする．\n\\begin{enumerate}\n  \\item $ab+bc+ca=s^2+r^2+4Rr$ を示せ．\n  \\item $R=9$，$r=4$ である三角形の面積 $S$ のとりうる値の範囲を求めよ．また，$S$ が最大となる三角形と最小となる三角形の3辺の長さをそれぞれ求めよ．\n\\end{enumerate}"
+   "tex": "三角形 ABC の3辺の長さを $a,b,c$，半周長を $s=\\dfrac{a+b+c}2$，面積を $S$，外接円の半径を $R$，内接円の半径を $r$ とする．\n\\begin{enumerate}\n  \\item $ab+bc+ca=s^2+r^2+4Rr$ を示せ．\n  \\item $R=8$，$r=3$ である三角形の面積 $S$ のとりうる値の範囲を求めよ．また，$S$ が最大となる三角形と最小となる三角形の3辺の長さをそれぞれ求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $40\\sqrt5\\leqq S\\leqq64\\sqrt2$；最大は3辺 $12\\sqrt2,\\ 12\\sqrt2,\\ 8\\sqrt2$，最小は3辺 $6\\sqrt5,\\ 6\\sqrt5,\\ 8\\sqrt5$"
+   "tex": "(1) 証明　(2) $21\\sqrt7\\leqq S\\leqq15\\sqrt{15}$；最大は3辺 $4\\sqrt{15},\\ 4\\sqrt{15},\\ 2\\sqrt{15}$，最小は3辺 $4\\sqrt7,\\ 4\\sqrt7,\\ 6\\sqrt7$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x=s-a$，$y=s-b$，$z=s-c$ とおく（三角形の成立条件よりすべて正）．ヘロンの公式 $S^2=sxyz$ と $S=rs$ から $xyz=r^2s$．また $S=\\frac12ab\\sin C$，正弦定理 $\\sin C=\\frac c{2R}$ より $abc=4RS=4Rrs$．\n\\[\nxyz=(s-a)(s-b)(s-c)=s^3-(a+b+c)s^2+(ab+bc+ca)s-abc=-s^3+(ab+bc+ca)s-4Rrs\n\\]\nを $r^2s$ とおいて $s>0$ で割ると $ab+bc+ca=s^2+r^2+4Rr$．\n\\hfill$\\square$\n\n(2) (1) より $x+y+z=s$，\n$xy+yz+zx=3s^2-2s(a+b+c)+(ab+bc+ca)=r^2+4Rr$，$xyz=r^2s$．$R=9$，$r=4$ では $x,y,z$ は\n\\[\ng(t)=t^3-st^2+160t-16s\n\\]\nの3解（重解は重複して数える）である．\n\n逆に，$s>0$ に対して $g(t)=0$ が3つの実数解 $x,y,z$（重複を許す）をもてば，$t\\leqq0$ で $g(t)<0$ だから3解はすべて正で，$a=y+z$，$b=z+x$，$c=x+y$ は三角形の3辺をなし（$a<b+c$ など），半周長は $s$，$S=\\sqrt{sxyz}=\\sqrt{16s^2}=4s$ より $r=\\frac Ss=4$，$abc=(s-x)(s-y)(s-z)=s^3-s^3+160s-16s=144s$ より $R=\\frac{abc}{4S}=9$．\n\nよって求めるのは「$g(t)=0$ が重複を含めて3つの実数解をもつ」ような $s>0$ の範囲である．$g'(t)=3t^2-2st+160$．\n\\begin{itemize}\n  \\item $s^2\\leqq480$ のとき $g'(t)\\geqq0$ で $g$ は増加し，実数解は1つ．3重解となるには $s^2=480$ かつ $g\\left(\\frac s3\\right)=0$ が必要だが，$g\\left(\\frac s3\\right)=s\\left(-\\frac{2s^2}{27}+\\frac{112}3\\right)=\\frac{48s}{27}\\neq0$．よって不適．\n  \\item $s^2>480$ のとき $g'$ の2解を $\\alpha<\\beta$ とすると，$g$ は $\\alpha$ で極大，$\\beta$ で極小をとり（$g(\\alpha)>g(\\beta)$），3実数解をもつ $\\iff g(\\alpha)\\geqq0\\geqq g(\\beta)\\iff g(\\alpha)g(\\beta)\\leqq0$．\n\\end{itemize}\n$g(t)=g'(t)\\left(\\dfrac t3-\\dfrac s9\\right)+\\dfrac29\\{(480-s^2)t+8s\\}$ より，$\\alpha+\\beta=\\frac{2s}3$，$\\alpha\\beta=\\frac{160}3$ を用いて\n\\[\ng(\\alpha)g(\\beta)=\\frac4{81}\\left\\{(480-s^2)^2\\alpha\\beta+8s(480-s^2)(\\alpha+\\beta)+64s^2\\right\\}\n=\\frac{64}{27}(s^2-500)(s^2-512).\n\\]\n（$u=s^2$ として $160(480-u)^2+16u(480-u)+192u=144(u^2-1012u+256000)=144(u-500)(u-512)$．）\nよって $500\\leqq s^2\\leqq512$（これは $s^2>480$ をみたす），$10\\sqrt5\\leqq s\\leqq16\\sqrt2$ で，$S=4s$ より\n\\[\n\\boldsymbol{40\\sqrt5\\leqq S\\leqq64\\sqrt2}.\n\\]\n端では $g$ が重解をもつ．$s=16\\sqrt2$ のとき $g(t)=(t-4\\sqrt2)^2(t-8\\sqrt2)$（展開して係数が $-16\\sqrt2,\\ 160,\\ -256\\sqrt2$ となることで確かめられる）で $(x,y,z)=(4\\sqrt2,4\\sqrt2,8\\sqrt2)$，3辺は $\\boldsymbol{12\\sqrt2,\\ 12\\sqrt2,\\ 8\\sqrt2}$（最大）．$s=10\\sqrt5$ のとき $g(t)=(t-4\\sqrt5)^2(t-2\\sqrt5)$ で $(x,y,z)=(4\\sqrt5,4\\sqrt5,2\\sqrt5)$，3辺は $\\boldsymbol{6\\sqrt5,\\ 6\\sqrt5,\\ 8\\sqrt5}$（最小）．\n\\hfill$\\square$"
+    "tex": "(1) $S=rs$，$abc=4RS=4Rrs$，ヘロンの公式 $S^2=s(s-a)(s-b)(s-c)$ より $(s-a)(s-b)(s-c)=r^2s$．\n左辺を展開すると $s^3-(a+b+c)s^2+(ab+bc+ca)s-abc=-s^3+(ab+bc+ca)s-4Rrs$．\nよって $-s^2+(ab+bc+ca)-4Rr=r^2$，$ab+bc+ca=s^2+r^2+4Rr$．$\\blacksquare$\n\n(2) $x_1=s-a$，$x_2=s-b$，$x_3=s-c$ とおく．$x_1+x_2+x_3=s$，\n$x_1x_2+x_2x_3+x_3x_1=3s^2-2s\\cdot2s+(ab+bc+ca)=r^2+4Rr$，$x_1x_2x_3=r^2s$．\nよって $x_1,x_2,x_3$ は\n\\[x^3-sx^2+(r^2+4Rr)x-r^2s=0\\iff s=\\frac{x(x^2+r^2+4Rr)}{x^2+r^2}\\]\nの3解．逆に，$s>0$ に対してこの方程式が（重複を込めて）3つの実数解をもてば，3解の和・2つずつの積の和・積がすべて正なので3解はすべて正で，$a=s-x_1$ などとおくと $a,b,c>0$，$b+c-a=2x_1>0$ などから三角形ができ，ヘロンの公式から面積は $\\sqrt{s\\cdot x_1x_2x_3}=rs$ で内接円の半径は $r$，また $abc=(s-x_1)(s-x_2)(s-x_3)=s^3-s\\cdot s^2+(r^2+4Rr)s-r^2s=4Rrs$ より外接円の半径は $\\frac{abc}{4rs}=R$ となる．\n$R=8$，$r=3$ のとき，$\\psi(x)=\\dfrac{x(x^2+105)}{x^2+9}=x+\\dfrac{96x}{x^2+9}$（$x>0$）．\n$\\psi'(x)=1+\\dfrac{96(9-x^2)}{(x^2+9)^2}=\\dfrac{x^4-78x^2+945}{(x^2+9)^2}=\\dfrac{(x^2-15)(x^2-63)}{(x^2+9)^2}$．\n$\\psi$ は $0<x\\leqq\\sqrt{15}$ で増加，$\\sqrt{15}\\leqq x\\leqq3\\sqrt7$ で減少，$x\\geqq3\\sqrt7$ で増加．\n$\\psi(\\sqrt{15})=\\sqrt{15}+\\frac{96\\sqrt{15}}{24}=5\\sqrt{15}$，$\\psi(3\\sqrt7)=3\\sqrt7+\\frac{288\\sqrt7}{72}=7\\sqrt7$．\n直線 $y=s$ と $y=\\psi(x)$（$x>0$）が（接点を2重に数えて）3点を共有する条件は $7\\sqrt7\\leqq s\\leqq5\\sqrt{15}$．\n$S=rs=3s$ より $\\boldsymbol{21\\sqrt7\\leqq S\\leqq15\\sqrt{15}}$．\n最大（$s=5\\sqrt{15}$）：$x=\\sqrt{15}$ が2重解，残りは $5\\sqrt{15}-2\\sqrt{15}=3\\sqrt{15}$．3辺は $s-x$ で $\\boldsymbol{4\\sqrt{15},\\ 4\\sqrt{15},\\ 2\\sqrt{15}}$．\n最小（$s=7\\sqrt7$）：$x=3\\sqrt7$ が2重解，残りは $\\sqrt7$．3辺は $\\boldsymbol{4\\sqrt7,\\ 4\\sqrt7,\\ 6\\sqrt7}$．"
    }
   ],
   "idea": {
-   "tex": "$s$ を半周長とすると $a+b+c=2s$，$abc=4RS=4Rrs$，$ab+bc+ca=s^2+r^2+4Rr$．$x=s-a$ などは $t^3-st^2+(r^2+4Rr)t-r^2s=0$ の3つの正の解で，逆に3つの正の解から三角形が復元できる．よって $R,r$ を固定したときの $s$ の範囲は「3次方程式が3実解をもつ条件」＝極大値と極小値の積が0以下，になる．"
+   "tex": "$s-a,s-b,s-c$ は和・2つずつの積の和・積が $s,r,R$ で書けるので，ある3次方程式の3解になる．$s$ について解いた形 $s=\\psi(x)$ にすると，3つの正の実数解をもつ条件が「水平線と曲線の共有点の個数」になり，極値で $s$ の範囲が決まる．端は2重解で二等辺三角形．"
   },
   "methods": [],
   "tags": [
    "ヘロンの公式",
    "基本対称式",
    "3次方程式の実数解",
-   "極値の積",
+   "極値",
    "三角形の存在条件"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -11982,38 +11987,38 @@
   "field": "II-12",
   "level": 4,
   "minutes": 30,
-  "theme": "3次関数と2直線の6通りの大小関係",
-  "topic": "3次関数と2直線の6通りの大小関係",
+  "theme": "3次関数と2直線の6通りの大小関係（水平線と $y=x$）",
+  "topic": "3次関数と2直線の6通りの大小関係（水平線と $y=x$）",
   "statement": {
-   "tex": "$k$ を実数とし，$f(x)=x^3-3x$，$g(x)=x+k$，$h(x)=-x$ とする．$x$ が全実数を動くとき，$f(x),g(x),h(x)$ について次の6通りの大小関係\n\\begin{center}\n\\begin{tabular}{lll}\nア\\ $f(x)<g(x)<h(x)$ & イ\\ $g(x)<h(x)<f(x)$ & ウ\\ $h(x)<f(x)<g(x)$\\\\\nエ\\ $g(x)<f(x)<h(x)$ & オ\\ $f(x)<h(x)<g(x)$ & カ\\ $h(x)<g(x)<f(x)$\n\\end{tabular}\n\\end{center}\nを考える．\n\\begin{enumerate}\n  \\item 6通りの大小関係がすべて実現できるような $k$ の範囲を求めよ．\n  \\item $k=3$ のとき，実現できる大小関係をすべて答えよ．\n\\end{enumerate}"
+   "tex": "$k$ を実数とし，$f(x)=x^3-3x$，$g(x)=k$，$h(x)=x$ とする．$x$ が全実数を動くとき，$f(x),g(x),h(x)$ について次の6通りの大小関係\n\\begin{center}\n\\begin{tabular}{lll}\nア\\ $f(x)<g(x)<h(x)$ & イ\\ $g(x)<h(x)<f(x)$ & ウ\\ $h(x)<f(x)<g(x)$\\\\\nエ\\ $g(x)<f(x)<h(x)$ & オ\\ $f(x)<h(x)<g(x)$ & カ\\ $h(x)<g(x)<f(x)$\n\\end{tabular}\n\\end{center}\nを考える．\n\\begin{enumerate}\n  \\item 6通りの大小関係がすべて実現できるような $k$ の範囲を求めよ．\n  \\item $k=3$ のとき，実現できる大小関係をすべて答えよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $-2\\sqrt2<k<2\\sqrt2$　(2) ア，ウ，オ，カ"
+   "tex": "(1) $-2<k<2$　(2) イ，ウ，オ，カ"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$D_1=f-g=x^3-4x-k$，$D_2=f-h=x(x^2-2)$，$D_3=g-h=2x+k$ とおく．大小関係は3つの差の符号で決まり，$c=-\\frac k2$ とすると $g>h\\iff x>c$．\n$x>c$ で現れうるのは カ（$D_1>0$），ウ（$D_1<0<D_2$），オ（$D_2<0$），$x<c$ で現れうるのは イ（$D_2>0$），エ（$D_1>0>D_2$），ア（$D_1<0$）である．\n\n\\textbf{対称性．}\\ $f,h$ は奇関数で，$k$ を $-k$ にした $g$ を $g_{-k}$ とすると $g_{-k}(-x)=-(x+k)=-g(x)$．よって $(x,k)$ での3つの値の符号を変えたものが $(-x,-k)$ での値となり，大小関係は逆順になる．逆順にする対応は6通りの間の1対1対応なので，「6通りすべて実現」は $k$ と $-k$ で同時に成り立つ．以下 $k\\geqq0$（$c\\leqq0$）とする．\n\n\\textbf{$x>c$ の側．}\\ $x\\to\\infty$ で $D_1>0$ よりカ．$0<x<\\sqrt2$ では $D_2<0$ かつ $x>0\\geqq c$ よりオ．$D_1(\\sqrt2)=-2\\sqrt2-k<0$ と連続性から $\\sqrt2$ より少し大きい $x$ で $D_1<0<D_2$，$x>c$ でウ．よって カ，ウ，オ はつねに実現する．また $x\\to-\\infty$ で $D_1<0$，$x<c$ よりアもつねに実現する．\n\n\\textbf{イ．}\\ $x<c\\leqq0$ で $D_2>0$ となるのは $-\\sqrt2<x<0$ の部分なので，イが実現する $\\iff$ $-\\sqrt2<c$ $\\iff$ $k<2\\sqrt2$．\n\n\\textbf{エ．}\\ $x<c\\leqq0$ で $D_2<0$ となるのは $x<-\\sqrt2$ の部分．$k<2\\sqrt2$ なら $c>-\\sqrt2$ で，$D_1(-\\sqrt2)=2\\sqrt2-k>0$ と連続性から $-\\sqrt2$ より少し小さい $x$ で $D_1>0>D_2$，$x<c$ となりエが実現する．\n\nよって $k\\geqq0$ では，6通りすべて実現 $\\iff 0\\leqq k<2\\sqrt2$．対称性と合わせて $\\boldsymbol{-2\\sqrt2<k<2\\sqrt2}$．\n\n(2) $k=3$ では $c=-\\frac32<-\\sqrt2$ なのでイは実現しない．エには $x<-\\frac32$ で $D_1>0$ となる $x$ が必要だが，$D_1'=3x^2-4>0$（$x<-\\frac32$）より $D_1$ は $x<-\\frac32$ で増加し $D_1<D_1\\left(-\\frac32\\right)=-\\frac{27}8+6-3=-\\frac38<0$．よってエも実現しない．ア，ウ，オ，カは上で示したとおり実現するので，答えは \\textbf{ア，ウ，オ，カ}．\n\\hfill$\\square$"
+    "tex": "$f(x)-h(x)=x^3-4x=x(x-2)(x+2)$ より\n$f<h$ となる $x$ の集合は $A=(-\\infty,-2)\\cup(0,2)$，$f>h$ となる集合は $B=(-2,0)\\cup(2,\\infty)$．\n$f$ は $x=-1$ で極大値 $2$，$x=1$ で極小値 $-2$ をとり，$f(\\pm2)=\\pm2$，$f(0)=0$．\n\n\\textbf{$f<h$ のときの3通り}（$x\\in A$）\n・エ $k<f(x)$：$A$ 上の $f$ の上限は $2$（$(0,2)$ で $x\\to2$，とらない），$(-\\infty,-2)$ では $f<-2$．よって \\textbf{エ $\\iff k<2$}．\n・オ $k>h(x)=x$：$A$ は限りなく小さい $x$ を含むので，\\textbf{オは常に実現}．\n・ア $f(x)<k<x$：区間 $(f(x),x)$ の $x\\in A$ にわたる和集合は，$x<-2$ の部分から $(-\\infty,-2)$，$0<x<2$ の部分から $(-2,2)$（$x=1$ で $(-2,1)$，$x\\to2$ で上端は $2$ に近づき，$x\\to0$ で $0$ 付近）．$k=-2$ は，$x<-2$ では $x<-2$，$0<x<2$ では $f(x)\\geqq-2$ なので含まれない．\\textbf{ア $\\iff k<-2$ または $-2<k<2$}．\n\n\\textbf{$f>h$ のときの3通り}（$x\\in B$）\n・ウ $k>f(x)$：$B$ 上の $f$ の下限は $-2$（$(-2,0)$ で $x\\to-2$，とらない），$(2,\\infty)$ では $f>2$．\\textbf{ウ $\\iff k>-2$}．\n・イ $k<x$：\\textbf{常に実現}．\n・カ $x<k<f(x)$：$-2<x<0$ の部分から $(-2,2)$（$x=-1$ で $(-1,2)$），$x>2$ の部分から $(2,\\infty)$．$k=2$ は含まれない（$-2<x<0$ では $f\\leqq2$，$x>2$ では $x>2$）．\\textbf{カ $\\iff -2<k<2$ または $k>2$}．\n\n(1) すべて実現 $\\iff k<2$ かつ $k>-2$ かつ（ア，カの条件）$\\iff\\boldsymbol{-2<k<2}$．\n\n(2) $k=3$：エ（$k<2$）は不可，ア（$k<2$ の範囲）は不可，オ・イは可，ウ（$k>-2$）は可，カ（$k>2$）は可．\n実現できるのは \\textbf{イ，ウ，オ，カ}．"
    }
   ],
   "idea": {
-   "tex": "3つの大小関係は差 $f-g$，$f-h$，$g-h$ の符号の組で決まる．まず1次式 $g-h$ の符号で $x$ を2つの範囲に分け，それぞれの範囲で残り2つの差の符号の組が3通りとも現れるかを調べる．3次式の差は交点が多いので「交点の個数$+1$」の議論では足りず，符号の区間の位置関係（$-\\frac k2$ と $\\pm\\sqrt2$ の大小）が効く．"
+   "tex": "まず $f$ と $h$ の大小で $x$ の範囲を2つに分ける．それぞれで $g=k$ が「下・間・上」のどこにあるかを考えると，各大小関係は「$k$ がある値の上限より小さい」「区間 $(f(x),h(x))$ の和集合に入る」などの条件になる．端点がとられるかに注意する．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) -2 sqrt(2)<k<2sqrt(2)\n(2) 記述"
+   "spec": "(1) -2<k<2\n(2) 記述"
   },
   "methods": [],
   "tags": [
    "大小関係",
-   "符号の表",
    "3次関数のグラフ",
-   "対称性",
-   "存在証明"
+   "存在条件",
+   "場合分け"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -12032,27 +12037,27 @@
   "field": "II-12",
   "level": 4,
   "minutes": 30,
-  "theme": "区間 $[x,1-x]$ 上の積分を含む関数方程式",
-  "topic": "区間 $[x,1-x]$ 上の積分を含む関数方程式",
+  "theme": "区間 $[x,2-x]$ 上の積分を含む関数方程式",
+  "topic": "区間 $[x,2-x]$ 上の積分を含む関数方程式",
   "statement": {
-   "tex": "$a$ を実数の定数とする．多項式で表される関数 $f(x)$ と定数 $c$ が，すべての実数 $x$ に対して\n\\[\nx\\int_x^{1-x}f(t)\\,dt=f(x)+x^3+ax^2+c\n\\]\nをみたしているとする．$h(x)=\\displaystyle\\int_x^{1-x}f(t)\\,dt$ とおく．\n\\begin{enumerate}\n  \\item $h(1-x)=-h(x)$ を示し，$h'(x)+(2x-1)h(x)$ を $a,c,x$ で表せ．\n  \\item $h(x)$ は定数 $m$ を用いて $h(x)=m(1-2x)$ と表せることを示せ．\n  \\item このような $f(x)$ と $c$ の組がすべての実数 $a$ に対してただ1組存在することを示し，それを $a$ で表せ．\n\\end{enumerate}"
+   "tex": "$a$ を実数の定数とする．多項式で表される関数 $f(x)$ と定数 $c$ が，すべての実数 $x$ に対して\n\\[x\\int_x^{2-x}f(t)\\,dt=f(x)+x^3+ax^2+c\\]\nをみたしているとする．$h(x)=\\displaystyle\\int_x^{2-x}f(t)\\,dt$ とおく．\n\\begin{enumerate}\n  \\item $h(2-x)=-h(x)$ を示し，$h'(x)+2(x-1)h(x)$ を $a,c,x$ で表せ．\n  \\item $h(x)$ は定数 $m$ を用いて $h(x)=m(x-1)$ と表せることを示せ．\n  \\item このような $f(x)$ と $c$ の組がすべての実数 $a$ に対してただ1組存在することを示し，それを $a$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $h'(x)+(2x-1)h(x)=(3+2a)x^2-(3+2a)x+1+a+2c$　(2) 証明　(3) $f(x)=-x^3+\\dfrac32x^2-\\dfrac{3+2a}4x-\\dfrac{5+2a}8$，$c=\\dfrac{5+2a}8$"
+   "tex": "(1) $h'(x)+2(x-1)h(x)=2(a+3)(x-1)^2+2(1+a+c)$　(2) 証明　(3) $f(x)=-x^3+3x^2-(a+3)x+\\dfrac{a-1}2$，$c=\\dfrac{1-a}2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$P(x)=x^3+ax^2+c$ とおくと，条件は $xh(x)=f(x)+P(x)$，すなわち $f(x)=xh(x)-P(x)$．$f$ の原始関数の1つを $F$ とすると $h(x)=F(1-x)-F(x)$．\n\n(1) $h(1-x)=\\displaystyle\\int_{1-x}^{x}f(t)\\,dt=-\\int_x^{1-x}f(t)\\,dt=-h(x)$．また，正の整数 $n$ に対し，二項定理と $j\\,{}_n\\mathrm C_j=n\\,{}_{n-1}\\mathrm C_{j-1}$（$1\\leqq j\\leqq n$）より\n\\[\n\\{(1-x)^n\\}'=\\sum_{j=1}^{n}j\\,{}_n\\mathrm C_j(-1)^jx^{j-1}=-n\\sum_{j=1}^{n}{}_{n-1}\\mathrm C_{j-1}(-x)^{j-1}=-n(1-x)^{n-1}\n\\]\nである．$F(x)=\\displaystyle\\sum_k\\gamma_kx^k$ と書くと $F(1-x)=\\displaystyle\\sum_k\\gamma_k(1-x)^k$ なので，$x$ で微分して $\\{F(1-x)\\}'=-\\displaystyle\\sum_k k\\gamma_k(1-x)^{k-1}=-F'(1-x)=-f(1-x)$．よって $h'(x)=-f(1-x)-f(x)$．ここで\n\\[\nf(1-x)=(1-x)h(1-x)-P(1-x)=-(1-x)h(x)-P(1-x)\n\\]\nなので\n\\[\nh'(x)=(1-x)h(x)+P(1-x)-xh(x)+P(x)=(1-2x)h(x)+P(x)+P(1-x).\n\\]\n$P(x)+P(1-x)=x^3+(1-x)^3+a\\{x^2+(1-x)^2\\}+2c=(1-3x+3x^2)+a(2x^2-2x+1)+2c$ より\n\\[\n\\boldsymbol{h'(x)+(2x-1)h(x)=(3+2a)x^2-(3+2a)x+1+a+2c}.\n\\]\n\n(2) $h(x)$ は多項式である．$h$ が恒等的に0でないとし，その次数を $k\\ (\\geqq0)$，最高次の係数を $e\\ (\\ne0)$ とすると，$(2x-1)h(x)$ は $k+1$ 次で最高次の係数 $2e$，$h'(x)$ は $k$ 次未満なので，左辺は $k+1$ 次．右辺は2次以下なので $k+1\\leqq2$，$k\\leqq1$．よって $h$ は1次以下（恒等的に0の場合も含む）．さらに (1) で $x=\\frac12$ とすると $h(\\frac12)=-h(\\frac12)$，$h(\\frac12)=0$．1次以下の多項式で $x=\\frac12$ で0になるものは $m(1-2x)$ の形である．\\hfill$\\square$\n\n(3) （必要条件）$h(x)=m(1-2x)$ を (1) の左辺に代入すると\n\\[\n-2m+(2x-1)m(1-2x)=-2m-m(4x^2-4x+1)=-4mx^2+4mx-3m .\n\\]\n右辺と係数を比べて $-4m=3+2a$，$4m=-(3+2a)$，$-3m=1+a+2c$．よって\n\\[\nm=-\\frac{3+2a}4,\\qquad c=\\frac{-3m-1-a}2=\\frac{5+2a}8,\n\\]\n\\[\nf(x)=xh(x)-P(x)=mx-2mx^2-x^3-ax^2-c=-x^3+\\frac32x^2-\\frac{3+2a}4x-\\frac{5+2a}8 .\n\\]\n（$-2m-a=\\frac{3+2a}2-a=\\frac32$．）\n\n（十分性）この $f,c$ が条件をみたすことを確かめる．$t=v+\\frac12$ とおくと\n\\[\nf\\!\\left(v+\\tfrac12\\right)=-\\left(v^3+\\tfrac32v^2+\\tfrac34v+\\tfrac18\\right)+\\tfrac32\\left(v^2+v+\\tfrac14\\right)-\\tfrac{3+2a}4\\left(v+\\tfrac12\\right)-\\tfrac{5+2a}8\n=-v^3-\\frac a2v-\\frac{3+2a}4 .\n\\]\n$t$ が $x$ から $1-x$ まで動くとき $v$ は $-w$ から $w$（$w=\\frac12-x$）まで動き，$-v^3-\\frac a2v$ は奇関数なので\n\\[\n\\int_x^{1-x}f(t)\\,dt=\\int_{-w}^{w}\\left(-v^3-\\frac a2v-\\frac{3+2a}4\\right)dv=-\\frac{3+2a}4\\cdot2w=m(1-2x).\n\\]\nよって $x\\int_x^{1-x}f(t)\\,dt=mx(1-2x)$ で，$f(x)+P(x)=mx(1-2x)$（$f$ の定め方そのもの）と一致する．したがって，すべての実数 $a$ に対してただ1組\n\\[\n\\boldsymbol{f(x)=-x^3+\\frac32x^2-\\frac{3+2a}4x-\\frac{5+2a}8,\\qquad c=\\frac{5+2a}8}\n\\]\nが存在する．"
+    "tex": "(1) $h(2-x)=\\int_{2-x}^{x}f(t)dt=-h(x)$．\n$f$ の原始関数を $F$ とすると $h(x)=F(2-x)-F(x)$，$h'(x)=-f(2-x)-f(x)$．\n与式より $f(x)=xh(x)-x^3-ax^2-c$．$x$ を $2-x$ にして $h(2-x)=-h(x)$ を使うと $f(2-x)=-(2-x)h(x)-(2-x)^3-a(2-x)^2-c$．\n\\[h'(x)=-f(2-x)-f(x)=(2-x)h(x)+(2-x)^3+a(2-x)^2+c-xh(x)+x^3+ax^2+c.\\]\n$(2-x)^3+x^3=8-12x+6x^2$，$(2-x)^2+x^2=2x^2-4x+4$ より\n$h'(x)+2(x-1)h(x)=(6+2a)x^2-(12+4a)x+8+4a+2c=\\boldsymbol{2(a+3)(x-1)^2+2(1+a+c)}$．\n\n(2) $h$ は多項式．$h$ の次数を $d$，最高次の係数を $k\\neq0$ とする（$h=0$ なら $m=0$ でよい）．左辺の最高次は $2kx^{d+1}$（$h'$ は次数 $d-1$）で，右辺は2次以下なので $d+1\\leqq2$，$d\\leqq1$．$h(x)=mx+n$ とすると $h(2-x)=-h(x)$ より $2m+2n=0$，$n=-m$．よって $h(x)=m(x-1)$．$\\blacksquare$\n\n(3) $h=m(x-1)$ を (1) に代入：$m+2m(x-1)^2=2(a+3)(x-1)^2+2(1+a+c)$．係数を比べて $m=a+3$，$m=2(1+a+c)$．よって $c=\\frac{a+3}2-1-a=\\boldsymbol{\\dfrac{1-a}2}$．\n$f(x)=xh(x)-x^3-ax^2-c=(a+3)(x^2-x)-x^3-ax^2-\\frac{1-a}2=\\boldsymbol{-x^3+3x^2-(a+3)x+\\dfrac{a-1}2}$．\n\\textbf{確認}　$t=1+\\sigma$ とおくと $f(t)=-\\sigma^3-a\\sigma-\\frac{a+3}2$（展開して確かめられる）．$\\int_x^{2-x}f(t)dt$ は $\\sigma$ が $x-1$ から $1-x$ までの積分で，奇関数部分 $-\\sigma^3-a\\sigma$ の積分は $0$ なので\n$h(x)=-\\frac{a+3}2\\{(1-x)-(x-1)\\}=(a+3)(x-1)$．このとき $xh(x)=(a+3)(x^2-x)=f(x)+x^3+ax^2+c$ が成り立つ．\nしたがってすべての $a$ に対してただ1組存在する．"
    }
   ],
   "idea": {
-   "tex": "原題は $\\int_{-x}^x$ が奇関数になることを使い，$x$ と $-x$ の式を足して $f(x)+f(-x)$ を導関数に置きかえ，次数を比べる．捻りでは積分区間が $[x,1-x]$ で，$h(x)=\\int_x^{1-x}f$ は $h(1-x)=-h(x)$ をみたす．$x$ と $1-x$ の式から $f(x)+f(1-x)=-h'(x)$ を作ると $h'+(2x-1)h$ が既知の多項式になり，次数比較で $h$ は1次以下，さらに $h(\\frac12)=0$．最後に得た $f$ が実際に条件をみたすことを確かめる．"
+   "tex": "積分区間 $[x,2-x]$ は $x=1$ に関して対称なので，$h$ は $x=1$ について奇関数．微分すると $h'=-f(2-x)-f(x)$ で $f$ を消去でき，$h$ だけの関係式になる．次数を比べると $h$ は1次以下に決まる．最後は十分性の確認を忘れない．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 記述\n(2) 証明\n(3) $f(x)$：-x^3+(3/2)x^2-((3+2a)/4)x-(5+2a)/8 ; $c$：(5+2a)/8"
+   "spec": "(1) 記述\n(2) 証明\n(3) $f(x)$：-x^3+3x^2-(a+3)x+(a-1)/2 ; $c$：(1-a)/2"
   },
   "methods": [],
   "tags": [
@@ -12062,7 +12067,8 @@
    "十分性の確認"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -12081,34 +12087,34 @@
   "field": "II-12",
   "level": 4,
   "minutes": 40,
-  "theme": "最大の実数解がとびうつる3次方程式",
-  "topic": "最大の実数解がとびうつる3次方程式",
+  "theme": "最大の実数解がとびうつる3次方程式（$x^3-3t^2x+t^3+4t=0$）",
+  "topic": "最大の実数解がとびうつる3次方程式（$x^3-3t^2x+t^3+4t=0$）",
   "statement": {
-   "tex": "$s=\\sqrt2-1$，$u=\\dfrac{7-\\sqrt{17}}2$ とおく（$0<s<1<u<2$ である）．$s\\leqq t\\leqq u$ をみたす実数 $t$ に対し，$x$ の3次方程式\n\\[\nx^3-3t^2x+t^3+t=0\n\\]\nの実数解のうち最大のものを $M(t)$ とする．\n\\begin{enumerate}\n  \\item $s\\leqq t<1$ のときこの方程式の実数解はただ1つであり，$1<t\\leqq u$ のとき相異なる3つの実数解をもつことを示せ．\n  \\item $t$ が $s\\leqq t\\leqq u$ を動くとき，$M(t)$ のとりうる値の範囲を求めよ．また，$M(t)$ の最大値と最小値は存在するか．存在するならばその値を求めよ．\n\\end{enumerate}"
+   "tex": "$s=2\\sqrt2-2$，$u=7-\\sqrt{17}$ とおく（$0<s<2<u<4$ である）．$s\\leqq t\\leqq u$ をみたす実数 $t$ に対し，$x$ の3次方程式\n\\[x^3-3t^2x+t^3+4t=0\\]\nの実数解のうち最大のものを $M(t)$ とする．\n\\begin{enumerate}\n  \\item $s\\leqq t<2$ のときこの方程式の実数解はただ1つであり，$2<t\\leqq u$ のとき相異なる3つの実数解をもつことを示せ．\n  \\item $t$ が $s\\leqq t\\leqq u$ を動くとき，$M(t)$ のとりうる値の範囲を求めよ．また，$M(t)$ の最大値と最小値は存在するか．存在するならばその値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 値の範囲は $-2<M(t)\\leqq-1$ または $1\\leqq M(t)\\leqq2$；最大値 $2$（$t=u$），最小値は存在しない"
+   "tex": "(1) 証明　(2) 値の範囲は $-4<M(t)\\leqq-2$ または $2\\leqq M(t)\\leqq4$；最大値 $4$（$t=u$），最小値は存在しない"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$f(x)=x^3-3t^2x+t^3+t$ とおく．$f'(x)=3(x-t)(x+t)$ より（$t>0$），$f$ は $x\\leqq-t$ で増加，$-t\\leqq x\\leqq t$ で減少，$x\\geqq t$ で増加し，\n\\[\nf(-t)=3t^3+t>0,\\qquad f(t)=t-t^3=t(1-t)(1+t).\n\\]\nまた $s^2=3-2\\sqrt2$，$s^3=5\\sqrt2-7$ であり，$\\sqrt{17}>3$ から $u<2$，$\\sqrt{17}<5$ から $u>1$，さらに $u$ は $t^2-7t+8=0$ の小さい方の解である．\n\n(1) $s\\leqq t<1$ のとき $f(t)>0$．$x\\geqq-t$ では $f(x)\\geqq f(t)>0$（$-t\\leqq x\\leqq t$ で $f(x)\\geqq f(t)$，$x\\geqq t$ で $f(x)\\geqq f(t)$）なので解はない．$x<-t$ では $f$ は増加で，$x\\to-\\infty$ のとき $f(x)\\to-\\infty$，$f(-t)>0$ だから解はちょうど1つ．よって実数解はただ1つ．\n\n$1<t\\leqq u$ のとき $f(t)<0<f(-t)$ で，$f$ の増減から $(-\\infty,-t)$，$(-t,t)$，$(t,\\infty)$ に1つずつ，計3つの相異なる実数解をもつ．\\hfill$\\square$\n\n（$t=1$ では $f(x)=x^3-3x+2=(x-1)^2(x+2)$ で $M(1)=1$．）\n\n(2) \\textbf{$s\\leqq t<1$ の部分}．$M(t)$ はただ1つの実数解で $M(t)<-t$．\n\\[\nf(-1)=t^3+3t^2+t-1=(t+1)(t^2+2t-1)=(t+1)\\{(t+1)^2-2\\}\\geqq0\\quad(t\\geqq s),\n\\]\n\\[\nf(-2)=t^3+6t^2+t-8=(t-1)(t^2+7t+8)<0\\quad(t<1).\n\\]\n$-2<-1<-t$ で $f$ は $x\\leqq-t$ で増加なので $-2<M(t)\\leqq-1$．\n\n逆に $-2<x_0\\leqq-1$ を任意にとり，$H(t)=t^3-3x_0t^2+t+x_0^3$（$x=x_0$ での $f$ の値を $t$ の式とみたもの）とおく．$H(1)=x_0^3-3x_0+2=(x_0-1)^2(x_0+2)>0$．また\n\\[\nH(s)=x_0^3-3s^2x_0+s^3+s=x_0^3-3(3-2\\sqrt2)x_0+6\\sqrt2-8=k(x_0)\n\\]\nで，$k(-1)=-1+9-6\\sqrt2+6\\sqrt2-8=0$，$k'(x)=3(x^2-s^2)>0$（$x\\leqq-1$）より $k$ は $x\\leqq-1$ で増加し $k(x_0)\\leqq0$．$H$ は $t$ の多項式なので中間値の定理により $s\\leqq t_1<1$ で $H(t_1)=0$ となる $t_1$ がある．このとき $x_0$ は $t=t_1$ での唯一の実数解で $M(t_1)=x_0$．よってこの部分の値の範囲は $-2<M(t)\\leqq-1$ のすべて．\n\n\\textbf{$1\\leqq t\\leqq u$ の部分}．$t>1$ では $M(t)$ は $(t,\\infty)$ にある解で $M(t)>t>1$，$t=1$ では $M=1$．\n\\[\nf(2)=t^3-6t^2+t+8=(t+1)(t^2-7t+8)\\geqq0\\quad(t\\leqq u)\n\\]\nで，$2>u\\geqq t$，$f$ は $x\\geqq t$ で増加なので $M(t)\\leqq2$．よって $1\\leqq M(t)\\leqq2$．\n\n逆に $1\\leqq x_0\\leqq2$ をとり，同じ $H(t)$ を考える．$H(1)=(x_0-1)^2(x_0+2)\\geqq0$．$H(u)=k_2(x_0)$，$k_2(x)=x^3-3u^2x+u^3+u$（$t=u$ のときの $f$）について，$k_2$ は $-u\\leqq x\\leqq u$ で減少，$x\\geqq u$ で増加し，\n\\[\nk_2(1)=u^3-3u^2+u+1=(u-1)\\{(u-1)^2-2\\}<0\\quad(1<u<1+\\sqrt2),\\qquad k_2(2)=0 .\n\\]\nよって $1\\leqq x\\leqq u$ では $k_2(x)\\leqq k_2(1)<0$，$u\\leqq x\\leqq2$ では $k_2(x)\\leqq k_2(2)=0$．ゆえに $H(u)\\leqq0$ で，中間値の定理により $1\\leqq t_1\\leqq u$ で $H(t_1)=0$ となる $t_1$ がある．$t_1=1$ なら解は $1,-2$ で $x_0=1=M(1)$．$t_1>1$ なら $f(1)=(t_1-1)(t_1^2-2t_1-1)<0$ で，$f$ は $[-t_1,t_1]$ で減少だから $1\\leqq x\\leqq t_1$ では $f(x)\\leqq f(1)<0$；よって $x_0>t_1$ で，$x_0$ は最大の解，$M(t_1)=x_0$．よってこの部分の値の範囲は $1\\leqq M(t)\\leqq2$ のすべて．\n\n以上より，$M(t)$ のとりうる値の範囲は\n\\[\n\\boldsymbol{-2<M(t)\\leqq-1\\ \\ \\text{または}\\ \\ 1\\leqq M(t)\\leqq2}.\n\\]\n最大値は $\\boldsymbol2$（$t=u$ のとき）．最小値については，とりうる値 $m$ を任意にとると，$m\\leqq-1$ なら $m'=\\dfrac{m-2}2$ が $-2<m'<m$，$m'\\leqq-1$ をみたし，$m\\geqq1$ なら $m'=-\\dfrac32$ が $m'<m$ をみたす．どちらの $m'$ もとりうる値で $m$ より小さいので，\\textbf{最小値は存在しない}．"
+    "tex": "$g(x)=x^3-3t^2x+t^3+4t$ とおく（$t>0$）．$g'(x)=3(x-t)(x+t)$ で，極大値 $g(-t)=3t^3+4t>0$，極小値 $g(t)=-t^3+4t=t(2-t)(2+t)$．\n\n(1) $s\\leqq t<2$ では極小値 $>0$ なので，実数解は $x<-t$ にただ1つ．$2<t\\leqq u$ では極大値 $>0>$ 極小値なので，相異なる3つの実数解（$x<-t$，$-t<x<t$，$x>t$ に1つずつ）．$\\blacksquare$\n\n(2) $\\frac{\\partial g}{\\partial t}=-6tx+3t^2+4$ を使って，解が $t$ とともにどう動くかを調べる．\n\\textbf{$s\\leqq t<2$}　$M(t)$ はただ1つの解で $M<-t<0$．このとき $\\frac{\\partial g}{\\partial t}=-6tM+3t^2+4>0$ で，解のところで $g'(M)>0$．$t$ を増やすと $g(M)$ が正になり，解は左へ動く．すなわち $M(t)$ は減少（陰関数の微分で $M'(t)=-\\frac{\\partial g/\\partial t}{g'(M)}<0$）．\n$t=s$：$s^2+4s-4=0$ をみたすので，$g(-2)=-8+6s^2+s^3+4s=(s+2)(s^2+4s-4)=0$．$M(s)=-2$．\n$t\\to2-0$：$t=2$ で $g=x^3-12x+16=(x-2)^2(x+4)$ なので，$x<-t$ にある解は $-4$ に近づく（$t<2$ ではとらない）．\nよってこの範囲で $-4<M(t)\\leqq-2$．\n\\textbf{$t=2$}：解は $2$（2重解）と $-4$ で $M(2)=2$．\n\\textbf{$2<t\\leqq u$}　$M(t)>t$．$\\frac{\\partial g}{\\partial t}=3t^2-6tM+4\\leqq3t^2-6t^2+4=4-3t^2<0$，$g'(M)>0$ なので $M(t)$ は増加．\n$t=u$：$u^2-14u+32=0$ をみたすので $g(4)=64-12u^2+u^3+4u=(u+2)(u^2-14u+32)=0$，$M(u)=4$．$t\\to2+0$ で $M\\to2$．\nよってこの範囲で $2<M(t)\\leqq4$．\n以上より値の範囲は $\\boldsymbol{-4<M(t)\\leqq-2\\ \\text{または}\\ 2\\leqq M(t)\\leqq4}$．\n最大値は $\\boldsymbol{4}$（$t=u$）．$M(t)$ は $-4$ にいくらでも近づくがとらないので，\\textbf{最小値は存在しない}．"
    }
   ],
   "idea": {
-   "tex": "原題は係数に $t,t^2$ を含む3次方程式の最大解を，$x$ を固定して $t$ の関数とみたときの符号（$t$ が増えると $f$ が減る）で単調性を示し，端点で最大・最小を得る．捻りでは $t$ の範囲が「極小値が0になる $t=1$」をまたぐので，$t<1$ では実数解が1つ（負）で，$t=1$ で右側に重解が生じて最大解が正の側へとびうつる．値域は2つの区間に分かれ，各値が実際にとられることは $t$ についての方程式の中間値の定理で示す．"
+   "tex": "極大・極小の符号で解の個数が変わる $t=2$ を境に，最大の解が「左の山の外側」から「右の谷の外側」へとびうつる．各範囲での解の動きは $g$ の $t$ による偏微分の符号（陰関数の微分）で決まり，端の値は因数分解で求める．"
   },
   "methods": [],
   "tags": [
    "3次方程式",
    "極値",
    "解の個数",
-   "パラメータの単調性",
-   "中間値の定理"
+   "パラメータの単調性"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

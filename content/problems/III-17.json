@@ -23998,37 +23998,38 @@
   "field": "III-17",
   "level": 5,
   "minutes": 40,
-  "theme": "4分円の周への最も近い点との中点が描く図形",
-  "topic": "4分円の周への最も近い点との中点が描く図形",
+  "theme": "半円板の周への最も近い点との中点が描く図形",
+  "topic": "半円板の周への最も近い点との中点が描く図形",
   "statement": {
-   "tex": "$xy$ 平面で，領域 $x^2+y^2\\leqq1$，$x\\geqq0$，$y\\geqq0$ で表される図形を $D$，$D$ の周を $C$ とする．$C$ は線分 OA，線分 OB，弧 AB からなる（O は原点，A$(1,0)$，B$(0,1)$）．$D$ 内の任意の点 P に対して，P に最も近い $C$ 上の点を Q とし，R を $\\overrightarrow{\\mathrm{QR}}=\\dfrac12\\overrightarrow{\\mathrm{QP}}$ で定まる点とする．P が $D$ 全体を動くとき，R が動いてできる図形の面積 $S$ を求めよ．なお，1つの P に対して Q が複数あるときにはそのすべてについて考えるものとする．"
+   "tex": "$xy$ 平面で，領域 $x^2+y^2\\leqq1$，$y\\geqq0$ で表される図形（半円板）を $D$，$D$ の周を $C$ とする．$C$ は線分 AB と弧 AB からなる（A$(1,0)$，B$(-1,0)$）．$D$ 内の任意の点 P に対して，P に最も近い $C$ 上の点を Q とし，R を $\\overrightarrow{\\mathrm{QR}}=\\dfrac12\\overrightarrow{\\mathrm{QP}}$ で定まる点とする．P が $D$ 全体を動くとき，R が動いてできる図形の面積 $S$ を求めよ．なお，1つの P に対して Q が複数あるときにはそのすべてについて考えるものとする．"
   },
   "answer": {
-   "tex": "$S=\\dfrac{3\\pi}{16}+\\dfrac{\\sqrt2}6-\\dfrac5{12}$"
+   "tex": "$S=\\dfrac{3\\pi}8-\\dfrac13$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "P$(x,y)\\in D$，$r=\\mathrm{OP}$ とする．P と線分 OA の距離は $y$（垂線の足 $(x,0)$ は OA 上），線分 OB の距離は $x$，弧 AB の距離は $1-r$（P$\\neq$O なら最も近い点は $\\frac1r\\overrightarrow{\\mathrm{OP}}$ の点，P$=$O なら距離 $1$ で $y=0$ より大きい）．\n\n\\textbf{分類．} Q が OA 上にとれるのは $y\\leqq x$ かつ $y\\leqq1-r$ のとき（領域 $D_1$）で，このとき Q$(x,0)$，R$\\left(x,\\frac y2\\right)$．Q が OB 上にとれる領域 $D_2$ は $D_1$ を直線 $y=x$ で折り返したもの．Q が弧上にとれるのは $1-r\\leqq y$ かつ $1-r\\leqq x$ のとき（領域 $D_3$）で，Q$=\\frac1r\\overrightarrow{\\mathrm{OP}}$，$\\overrightarrow{\\mathrm{OR}}=\\frac{1+r}{2r}\\overrightarrow{\\mathrm{OP}}$（R は OP の延長方向で $\\mathrm{OR}=\\frac{1+r}2$）．\n\n\\textbf{$D_1$ の像 $E_1$．}（以下，図形 $F$ の面積を $|F|$ で表す．）R$(X,V)$ とすると $X=x$，$y=2V$．$y\\leqq1-r\\iff\\sqrt{x^2+y^2}\\leqq1-y\\iff x^2\\leqq1-2y$（$1-y\\geqq0$ に注意）．よって\n\\[\n  E_1=\\left\\{(X,V)\\;\\middle|\\;0\\leqq X\\leqq1,\\ 0\\leqq V,\\ V\\leqq\\frac X2,\\ V\\leqq\\frac{1-X^2}4\\right\\}.\n\\]\n$\\frac X2=\\frac{1-X^2}4\\iff X^2+2X-1=0\\iff X=\\sqrt2-1$ なので\n\\[\n  |E_1|=\\int_0^{\\sqrt2-1}\\frac X2dX+\\int_{\\sqrt2-1}^1\\frac{1-X^2}4dX=\\frac{3-2\\sqrt2}4+\\frac{\\sqrt2-1}6=\\frac7{12}-\\frac{\\sqrt2}3.\n\\]\n$E_2$ は $E_1$ を $y=x$ で折り返したもので面積は同じ．$E_1\\subset\\{V\\leqq\\frac X2\\}$，$E_2\\subset\\{X\\leqq\\frac V2\\}$ なので共通部分は原点のみ．\n\n\\textbf{$E_3$ と $E_1$ が重ならないこと．} $D_3$ の点で $y>0$ のもの（$y=0$ なら $r=1$ で P$=$A）の像 R では，$1-\\mathrm{OR}=\\frac{1-r}2\\leqq\\frac y2<\\frac{1+r}{2r}y=$（R の $y$ 座標）．一方 $D_1$ の点で $y>0$ のものの像 R では，$\\mathrm{OR}=\\sqrt{x^2+\\frac{y^2}4}<r$ より $1-\\mathrm{OR}>1-r\\geqq y>\\frac y2=$（R の $y$ 座標）．よって $E_1$ と $E_3$ は $x$ 軸上の点を除いて共通点をもたない．同様に $E_2$ と $E_3$ も．したがって $S=2|E_1|+|E_3|$．\n\n\\textbf{$E_3$．} 偏角 $\\theta$（$0\\leqq\\theta\\leqq\\frac\\pi4$）の半直線上で，$D_3$ の条件は $r\\sin\\theta\\geqq1-r$（$y\\leqq x$ なので $x$ の条件はこれに含まれる），すなわち $\\frac1{1+\\sin\\theta}\\leqq r\\leqq1$．$\\mathrm{OR}=\\frac{1+r}2$ は $r$ の増加関数なので，この半直線上で R は「放物線 $x^2=1-2y$ 上の点 P の像」から弧上の点までの線分全体を動く．$\\frac\\pi4\\leqq\\theta\\leqq\\frac\\pi2$ も対称．よって $E_3$ は4分円の板から，原点側の部分 $G$ とその $y=x$ に関する折り返しを除いたもの：$|E_3|=\\frac\\pi4-2|G|$．\n\n$G$ の境界の曲線は，放物線上の点 P$\\left(u,\\frac{1-u^2}2\\right)$（$\\sqrt2-1\\leqq u\\leqq1$，このとき $y\\leqq x$）の像である．$r=1-y=\\frac{1+u^2}2$，$\\frac{1+r}{2r}=\\frac{3+u^2}{2(1+u^2)}$ より\n\\[\n  X(u)=\\frac{u(3+u^2)}{2(1+u^2)},\\qquad Y(u)=\\frac{(1-u^2)(3+u^2)}{4(1+u^2)}.\n\\]\n$X'(u)=\\frac{u^4+3}{2(1+u^2)^2}>0$ で $X$ は増加，偏角は $\\tan\\theta=\\frac{1-u^2}{2u}$ で $u$ について減少．$u=\\sqrt2-1$ で $X=Y=X_0=\\frac{3\\sqrt2-2}4$，$u=1$ で $(1,0)$．\nしたがって $G$ は，$0\\leqq X\\leqq X_0$ では $0\\leqq V\\leqq X$，$X_0\\leqq X\\leqq1$ では $0\\leqq V\\leqq$（曲線の高さ）の部分で\n\\[\n  |G|=\\frac{X_0^2}2+\\int_{\\sqrt2-1}^1Y(u)X'(u)\\,du.\n\\]\n$X_0^2=\\frac{22-12\\sqrt2}{16}$ より $\\frac{X_0^2}2=\\frac{11}{16}-\\frac{3\\sqrt2}8$．被積分関数は\n\\[\n  Y X'=\\frac{(1-u^2)(3+u^2)(u^4+3)}{8(1+u^2)^3}=\\frac{1-u^2}8-\\frac1{(1+u^2)^2}+\\frac2{(1+u^2)^3}.\n\\]\n$\\int_{\\sqrt2-1}^1\\frac{1-u^2}8du=\\frac18\\left\\{\\frac23-\\frac{4-2\\sqrt2}3\\right\\}=\\frac{\\sqrt2-1}{12}$（$(\\sqrt2-1)^3=5\\sqrt2-7$ を用いた）．\n残りは $u=\\tan\\tau$（$\\frac\\pi8\\leqq\\tau\\leqq\\frac\\pi4$，$\\tan\\frac\\pi8=\\sqrt2-1$）とおくと $du=\\frac{d\\tau}{\\cos^2\\tau}$，$\\frac1{1+u^2}=\\cos^2\\tau$ より\n\\begin{align*}\n  \\int_{\\frac\\pi8}^{\\frac\\pi4}\\left(-\\cos^2\\tau+2\\cos^4\\tau\\right)d\\tau\n  &=\\int_{\\frac\\pi8}^{\\frac\\pi4}\\left(\\frac14+\\frac12\\cos2\\tau+\\frac14\\cos4\\tau\\right)d\\tau\\\\\n  &=\\frac\\pi{32}+\\frac14\\left(1-\\frac{\\sqrt2}2\\right)-\\frac1{16}=\\frac\\pi{32}+\\frac3{16}-\\frac{\\sqrt2}8.\n\\end{align*}\n（$2\\cos^4\\tau=\\frac{3+4\\cos2\\tau+\\cos4\\tau}4$，$\\cos^2\\tau=\\frac{1+\\cos2\\tau}2$．）\nよって $\\int YX'du=\\frac\\pi{32}+\\frac5{48}-\\frac{\\sqrt2}{24}$，\n\\[\n  |G|=\\frac{19}{24}+\\frac\\pi{32}-\\frac{5\\sqrt2}{12},\\qquad |E_3|=\\frac\\pi4-2|G|=\\frac{3\\pi}{16}-\\frac{19}{12}+\\frac{5\\sqrt2}6.\n\\]\n以上より\n\\[\n  S=2\\left(\\frac7{12}-\\frac{\\sqrt2}3\\right)+\\frac{3\\pi}{16}-\\frac{19}{12}+\\frac{5\\sqrt2}6=\\boldsymbol{\\frac{3\\pi}{16}+\\frac{\\sqrt2}6-\\frac5{12}}.\n\\]\n\\hfill$\\square$"
+    "tex": "P$(x,y)$ と C との距離を考える．P から線分 AB までの距離は $y$（垂線の足は線分 AB 上），弧までの距離は $1-r$（$r=\\mathrm{OP}$）．\n$y\\leqq1-r\\iff x^2+y^2\\leqq(1-y)^2\\iff y\\leqq\\frac{1-x^2}2$．\nよって $D$ を\n$D_1$：$y\\leqq\\frac{1-x^2}2$（線分 AB が最も近い），$D_2$：$y\\geqq\\frac{1-x^2}2$（弧が最も近い）\nに分ける（境界の放物線上では両方）．\n\n\\textbf{$D_1$ の像}　Q$=(x,0)$，R$=\\left(x,\\frac y2\\right)$．$D_1$ は $-1\\leqq x\\leqq1$，$0\\leqq y\\leqq\\frac{1-x^2}2$ なので，像は $0\\leqq y\\leqq\\frac{1-x^2}4$，面積は $\\frac12\\int_{-1}^1\\frac{1-x^2}2dx=\\frac12\\cdot\\frac23=\\frac13$．\n\n\\textbf{$D_2$ の像}　極座標 P$(r\\cos\\theta,r\\sin\\theta)$（$0\\leqq\\theta\\leqq\\pi$）とすると Q$=(\\cos\\theta,\\sin\\theta)$，R は同じ半直線上で OR$=1-\\frac{1-r}2$．$D_2$ は $1-r\\leqq r\\sin\\theta$，すなわち $\\frac1{1+\\sin\\theta}\\leqq r\\leqq1$．\nよって像は $\\rho(\\theta)\\leqq\\mathrm{OR}\\leqq1$，$\\rho(\\theta)=1-\\frac12\\cdot\\frac{\\sin\\theta}{1+\\sin\\theta}=\\frac{2+\\sin\\theta}{2(1+\\sin\\theta)}$ の部分で，面積は\n\\[\\int_0^\\pi\\frac{1-\\rho^2}2d\\theta,\\qquad 1-\\rho^2=\\frac{4\\sin\\theta+3\\sin^2\\theta}{4(1+\\sin\\theta)^2}=\\frac14\\left\\{3-\\frac2{1+\\sin\\theta}-\\frac1{(1+\\sin\\theta)^2}\\right\\}.\\]\n$\\theta=\\frac\\pi2-\\varphi$ とおくと $1+\\sin\\theta=1+\\cos\\varphi=2\\cos^2\\frac\\varphi2$ で，$u=\\tan\\frac\\varphi2$（$d\\varphi=\\frac{2du}{1+u^2}$）を用いて\n$\\int_0^\\pi\\frac{d\\theta}{1+\\sin\\theta}=\\int_{-\\pi/2}^{\\pi/2}\\frac{d\\varphi}{2\\cos^2\\frac\\varphi2}=\\left[\\tan\\frac\\varphi2\\right]_{-\\pi/2}^{\\pi/2}=2$，\n$\\int_0^\\pi\\frac{d\\theta}{(1+\\sin\\theta)^2}=\\int_{-1}^1\\frac{(1+u^2)^2}4\\cdot\\frac{2du}{1+u^2}=\\frac12\\int_{-1}^1(1+u^2)du=\\frac43$．\nよって $D_2$ の像の面積は $\\frac18\\left(3\\pi-4-\\frac43\\right)=\\frac{3\\pi}8-\\frac23$．\n\n\\textbf{重なり}　R は線分 PQ 上にあり，R に最も近い C 上の点も Q である（Q を中心とし P を通る円の内部に C の点はなく，R を中心とし Q を通る円はその内部に含まれるから）．よって $D_1$ の像と $D_2$ の像は境界（R に最も近い点が2つある点の集合）でしか重ならず，その面積は $0$．\n\\[S=\\frac13+\\frac{3\\pi}8-\\frac23=\\boldsymbol{\\frac{3\\pi}8-\\frac13}.\\]"
    }
   ],
   "idea": {
-   "tex": "4分円の周は2本の半径と弧の3つの部分からなる．点 P から半径（座標軸上の線分）までの距離は座標そのもの，弧までの距離は $1-\\mathrm{OP}$ なので，どの部分が最も近いかの境界は直線 $y=x$ と放物線（焦点 O，準線が座標軸）．各部分での R の動きは「軸方向に $\\frac12$ 倍」と「原点からの放射方向の移動」で，像どうしが重ならないことを距離の大小で示す．放射方向の像の内側の境界は放物線の像で，媒介変数表示の面積として計算する．"
+   "tex": "「どの部分が最も近いか」で領域を分ける．直径と弧から等距離の点は放物線 $y=\\frac{1-x^2}2$ をなす．直径に近い部分は縦に $\\frac12$ 倍，弧に近い部分は動径方向に弧へ寄せる写像で，像の面積は極座標の積分．R の最も近い点も Q のままなので，像どうしは重ならない．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "$S$：3π/16+sqrt(2)/6-5/12"
+   "spec": "$S$：3π/8-1/3"
   },
   "methods": [],
   "tags": [
    "最も近い点",
    "放物線",
    "領域の分割",
-   "媒介変数表示の面積"
+   "極座標と面積"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -24047,27 +24048,27 @@
   "field": "III-17",
   "level": 4,
   "minutes": 30,
-  "theme": "接線上に弧の長さだけ進んだ点が描くサイクロイド",
-  "topic": "接線上に弧の長さだけ進んだ点が描くサイクロイド",
+  "theme": "接線上に弧の長さだけ戻った点が描くサイクロイド（半径2）",
+  "topic": "接線上に弧の長さだけ戻った点が描くサイクロイド（半径2）",
   "statement": {
-   "tex": "$xy$ 平面上の曲線\n\\[\n  C:\\ x=\\theta-\\sin\\theta,\\quad y=1-\\cos\\theta\\qquad(0\\leqq\\theta\\leqq\\pi)\n\\]\nを考え，A$(\\pi,2)$（$\\theta=\\pi$ の点）とする．$0<\\theta<\\pi$ に対し，$C$ 上の点 P$(\\theta-\\sin\\theta,\\,1-\\cos\\theta)$ における $C$ の接線上の点 Q で，線分 PQ の長さが $C$ の弧 PA の長さと等しく，Q の $y$ 座標が P の $y$ 座標より大きいものをとる．$\\theta$ を $0<\\theta<\\pi$ で動かすときに Q の描く曲線を $E$ とする．\n\\begin{enumerate}\n  \\item 弧 PA の長さを $\\theta$ で表せ．\n  \\item Q の座標を $\\theta$ で表せ．また，$E$ は，曲線 $x=\\psi-\\sin\\psi$，$y=1-\\cos\\psi$（$\\pi<\\psi<2\\pi$）を平行移動したものであることを示せ．\n  \\item $C$，$E$，および $y$ 軸で囲まれた図形の面積を求めよ．\n\\end{enumerate}"
+   "tex": "$xy$ 平面上の曲線\n\\[C:\\ x=2(\\theta-\\sin\\theta),\\quad y=2(1-\\cos\\theta)\\qquad(\\pi\\leqq\\theta\\leqq2\\pi)\\]\nを考え，A$(2\\pi,4)$（$\\theta=\\pi$ の点）とする．$\\pi<\\theta<2\\pi$ に対し，$C$ 上の点 P$(2(\\theta-\\sin\\theta),\\,2(1-\\cos\\theta))$ における $C$ の接線上の点 Q で，線分 PQ の長さが $C$ の弧 AP の長さと等しく，Q の $y$ 座標が P の $y$ 座標より大きいものをとる．$\\theta$ を $\\pi<\\theta<2\\pi$ で動かすときに Q の描く曲線を $E$ とする．\n\\begin{enumerate}\n  \\item 弧 AP の長さを $\\theta$ で表せ．\n  \\item Q の座標を $\\theta$ で表せ．また，$E$ は，曲線 $x=2(\\psi-\\sin\\psi)$，$y=2(1-\\cos\\psi)$（$0<\\psi<\\pi$）を平行移動したものであることを示せ．\n  \\item $C$，$E$，および直線 $x=4\\pi$ で囲まれた図形の面積を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $4\\cos\\dfrac\\theta2$　(2) $\\mathrm Q(\\theta+\\sin\\theta,\\ 3+\\cos\\theta)$；$x$ 軸方向に $-\\pi$，$y$ 軸方向に $2$ だけ平行移動したもの　(3) $2\\pi$"
+   "tex": "(1) $-8\\cos\\dfrac\\theta2$　(2) $\\mathrm Q(2(\\theta+\\sin\\theta),\\ 2(3+\\cos\\theta))$；$x$ 軸方向に $2\\pi$，$y$ 軸方向に $4$ だけ平行移動したもの　(3) $8\\pi$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\frac{dx}{d\\theta}=1-\\cos\\theta=2\\sin^2\\frac\\theta2$，$\\frac{dy}{d\\theta}=\\sin\\theta=2\\sin\\frac\\theta2\\cos\\frac\\theta2$ より，$0<\\theta<\\pi$ で\n\\[\n  \\sqrt{\\left(\\tfrac{dx}{d\\theta}\\right)^2+\\left(\\tfrac{dy}{d\\theta}\\right)^2}=2\\sin\\frac\\theta2\\sqrt{\\sin^2\\tfrac\\theta2+\\cos^2\\tfrac\\theta2}=2\\sin\\frac\\theta2.\n\\]\n弧 PA の長さは $\\displaystyle\\int_\\theta^\\pi2\\sin\\frac\\phi2\\,d\\phi=\\left[-4\\cos\\frac\\phi2\\right]_\\theta^\\pi=\\boldsymbol{4\\cos\\frac\\theta2}$．\n\n(2) P における接線の方向の単位ベクトルは $\\vec e=\\frac1{2\\sin\\frac\\theta2}\\left(2\\sin^2\\frac\\theta2,\\,2\\sin\\frac\\theta2\\cos\\frac\\theta2\\right)=\\left(\\sin\\frac\\theta2,\\cos\\frac\\theta2\\right)$．Q は $\\overrightarrow{\\mathrm{PQ}}=\\pm4\\cos\\frac\\theta2\\,\\vec e$ のどちらか．$\\cos\\frac\\theta2>0$ だから，$y$ 座標が増えるのは $+$ の方．\n\\[\n  x_{\\mathrm Q}=\\theta-\\sin\\theta+4\\sin\\frac\\theta2\\cos\\frac\\theta2=\\theta+\\sin\\theta,\\qquad\n  y_{\\mathrm Q}=1-\\cos\\theta+4\\cos^2\\frac\\theta2=3+\\cos\\theta.\n\\]\n$\\boldsymbol{\\mathrm Q(\\theta+\\sin\\theta,\\ 3+\\cos\\theta)}$．\n\n$\\psi=\\theta+\\pi$（$\\pi<\\psi<2\\pi$）とおくと $\\sin\\theta=-\\sin\\psi$，$\\cos\\theta=-\\cos\\psi$ より\n\\[\n  x_{\\mathrm Q}=(\\psi-\\sin\\psi)-\\pi,\\qquad y_{\\mathrm Q}=(1-\\cos\\psi)+2.\n\\]\n$\\theta$ が $0<\\theta<\\pi$ を動くとき $\\psi$ は $\\pi<\\psi<2\\pi$ をちょうど動くので，$E$ は曲線 $x=\\psi-\\sin\\psi$，$y=1-\\cos\\psi$（$\\pi<\\psi<2\\pi$）を \\textbf{$x$ 軸方向に $-\\pi$，$y$ 軸方向に $2$ だけ平行移動したもの}である．\n\n(3) $C$ について $x=\\theta-\\sin\\theta$ は $\\frac{dx}{d\\theta}=1-\\cos\\theta>0$（$0<\\theta<\\pi$）で増加し，$x$ は $0$ から $\\pi$ まで動く．$E$ について $x=\\theta+\\sin\\theta$ は $\\frac{dx}{d\\theta}=1+\\cos\\theta>0$ で増加し，$\\theta\\to+0$ で Q$\\to(0,4)$，$\\theta\\to\\pi-0$ で Q$\\to(\\pi,2)=\\mathrm A$．$C$ 上で $y\\leqq2$，$E$ 上で $y=3+\\cos\\theta>2$ だから，同じ $x$ では $E$ が $C$ より上にあり，囲まれた図形は O から A への $C$，A から $(0,4)$ への $E$，$y$ 軸上の線分で囲まれる．\n\\[\n  \\int_{E}y\\,dx=\\int_0^\\pi(3+\\cos\\theta)(1+\\cos\\theta)d\\theta=\\int_0^\\pi(3+4\\cos\\theta+\\cos^2\\theta)d\\theta=3\\pi+\\frac\\pi2,\n\\]\n\\[\n  \\int_{C}y\\,dx=\\int_0^\\pi(1-\\cos\\theta)^2d\\theta=\\int_0^\\pi(1-2\\cos\\theta+\\cos^2\\theta)d\\theta=\\pi+\\frac\\pi2.\n\\]\n求める面積は $\\frac{7\\pi}2-\\frac{3\\pi}2=\\boldsymbol{2\\pi}$．\\hfill$\\square$"
+    "tex": "(1) $\\frac{dx}{d\\theta}=2(1-\\cos\\theta)=4\\sin^2\\frac\\theta2$，$\\frac{dy}{d\\theta}=2\\sin\\theta=4\\sin\\frac\\theta2\\cos\\frac\\theta2$ より\n$\\sqrt{\\left(\\frac{dx}{d\\theta}\\right)^2+\\left(\\frac{dy}{d\\theta}\\right)^2}=4\\left|\\sin\\frac\\theta2\\right|=4\\sin\\frac\\theta2$（$\\pi\\leqq\\theta\\leqq2\\pi$）．\n弧 AP $=\\int_\\pi^\\theta4\\sin\\frac t2dt=\\left[-8\\cos\\frac t2\\right]_\\pi^\\theta=\\boldsymbol{-8\\cos\\dfrac\\theta2}$（$\\cos\\frac\\theta2<0$ なので正）．\n\n(2) 接ベクトル $\\left(\\frac{dx}{d\\theta},\\frac{dy}{d\\theta}\\right)=4\\sin\\frac\\theta2\\left(\\sin\\frac\\theta2,\\cos\\frac\\theta2\\right)$ なので，単位接ベクトルは $\\vec t=\\left(\\sin\\frac\\theta2,\\cos\\frac\\theta2\\right)$．$\\pi<\\theta<2\\pi$ では $\\cos\\frac\\theta2<0$ なので，$y$ 座標が増えるのは $-\\vec t$ の向き．\n$\\overrightarrow{\\mathrm{OQ}}=\\overrightarrow{\\mathrm{OP}}-\\left(-8\\cos\\frac\\theta2\\right)\\vec t=\\overrightarrow{\\mathrm{OP}}+8\\cos\\frac\\theta2\\left(\\sin\\frac\\theta2,\\cos\\frac\\theta2\\right)$．\n$8\\cos\\frac\\theta2\\sin\\frac\\theta2=4\\sin\\theta$，$8\\cos^2\\frac\\theta2=4(1+\\cos\\theta)$ より\n\\[\\mathrm Q\\bigl(2\\theta-2\\sin\\theta+4\\sin\\theta,\\ 2-2\\cos\\theta+4+4\\cos\\theta\\bigr)=\\boldsymbol{\\bigl(2(\\theta+\\sin\\theta),\\ 2(3+\\cos\\theta)\\bigr)}.\\]\n$\\psi=\\theta-\\pi$（$0<\\psi<\\pi$）とおくと $\\sin\\theta=-\\sin\\psi$，$\\cos\\theta=-\\cos\\psi$ で\n$x=2(\\psi-\\sin\\psi)+2\\pi$，$y=2(1-\\cos\\psi)+4$．\nよって $E$ は曲線 $x=2(\\psi-\\sin\\psi)$，$y=2(1-\\cos\\psi)$（$0<\\psi<\\pi$）を \\textbf{$x$ 軸方向に $2\\pi$，$y$ 軸方向に $4$} だけ平行移動したもの．\n\n(3) $E$ は A$(2\\pi,4)$（$\\psi\\to0$）から $(4\\pi,8)$（$\\psi\\to\\pi$）へ，$C$ は A から $(4\\pi,0)$ へ向かう．どちらも $x$ について単調増加．\n求める面積 $=\\int_{2\\pi}^{4\\pi}(E\\text{ の }y)dx-\\int_{2\\pi}^{4\\pi}(C\\text{ の }y)dx$．\n$E$：$\\int_0^\\pi\\{2(1-\\cos\\psi)+4\\}\\cdot2(1-\\cos\\psi)d\\psi=\\int_0^\\pi\\{4(1-\\cos\\psi)^2+8(1-\\cos\\psi)\\}d\\psi=4\\cdot\\frac{3\\pi}2+8\\pi=14\\pi$．\n$C$：$\\int_\\pi^{2\\pi}2(1-\\cos\\theta)\\cdot2(1-\\cos\\theta)d\\theta=4\\int_\\pi^{2\\pi}(1-\\cos\\theta)^2d\\theta=4\\cdot\\frac{3\\pi}2=6\\pi$．\n（$\\int(1-\\cos t)^2dt$ は $1-2\\cos t+\\frac{1+\\cos2t}2$ を積分して，長さ $\\pi$ の区間 $[0,\\pi]$，$[\\pi,2\\pi]$ でともに $\\frac{3\\pi}2$．）\nよって面積は $14\\pi-6\\pi=\\boldsymbol{8\\pi}$．"
    }
   ],
   "idea": {
-   "tex": "Q は P から接線方向に「弧 PA の長さ」だけ進んだ点．サイクロイドでは速さが $2\\sin\\frac\\theta2$，単位接ベクトルが $\\left(\\sin\\frac\\theta2,\\cos\\frac\\theta2\\right)$ と半角で簡単になり，弧の長さは $4\\cos\\frac\\theta2$．これらを合わせると Q は同じ形のサイクロイドを平行移動したものの上を動く．面積はどちらの曲線も $x$ の増加関数なので $\\int y\\,dx$ を $\\theta$ に置換して計算できる．"
+   "tex": "弧の長さは半角の公式で $\\sqrt{\\ }$ が外れる．単位接ベクトルが $\\left(\\sin\\frac\\theta2,\\cos\\frac\\theta2\\right)$ になるので，Q の座標は倍角の公式できれいにまとまり，$\\psi=\\theta-\\pi$ でサイクロイドの形が見える（サイクロイドの伸開線はサイクロイド）．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 4cos(θ/2)\n(2) 記述\n(3) 2π"
+   "spec": "(1) -8cos(θ/2)\n(2) 記述\n(3) 8π"
   },
   "methods": [],
   "tags": [
@@ -24077,7 +24078,8 @@
    "媒介変数表示の面積"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -24096,38 +24098,39 @@
   "field": "III-17",
   "level": 4,
   "minutes": 30,
-  "theme": "減衰振動の山を中央の縦線のまわりに回した立体の和",
-  "topic": "減衰振動の山を中央の縦線のまわりに回した立体の和",
+  "theme": "減衰振動の山を左端の縦線のまわりに回した立体の和",
+  "topic": "減衰振動の山を左端の縦線のまわりに回した立体の和",
   "statement": {
-   "tex": "$n$ を自然数とする．$(n-1)\\pi\\leqq x\\leqq n\\pi$ において曲線 $y=e^{-x}\\sin x$ と $x$ 軸とで囲まれた部分を $D_n$ とし，$D_n$ を直線 $x=\\left(n-\\frac12\\right)\\pi$ のまわりに1回転させてできる立体の体積を $V(n)$ とする．\n\\begin{enumerate}\n  \\item $V(n)$ を $n$ の式で表せ．\n  \\item $\\displaystyle\\sum_{n=1}^{\\infty}V(n)$ を求めよ．\n\\end{enumerate}"
+   "tex": "$n$ を自然数とする．$(n-1)\\pi\\leqq x\\leqq n\\pi$ において曲線 $y=e^{-x}\\sin x$ と $x$ 軸とで囲まれた部分を $D_n$ とし，$D_n$ を直線 $x=(n-1)\\pi$ のまわりに1回転させてできる立体の体積を $V(n)$ とする．\n\\begin{enumerate}\n  \\item $V(n)$ を $n$ の式で表せ．\n  \\item $\\displaystyle\\sum_{n=1}^{\\infty}V(n)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $V(n)=\\dfrac{\\pi(\\pi-2)}{2}e^{-(n-1)\\pi}$　(2) $\\dfrac{\\pi(\\pi-2)e^{\\pi}}{2(e^{\\pi}-1)}$"
+   "tex": "(1) $V(n)=\\pi\\left\\{1+(1+\\pi)e^{-\\pi}\\right\\}e^{-(n-1)\\pi}$　(2) $\\dfrac{\\pi(e^{\\pi}+1+\\pi)}{e^{\\pi}-1}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $m=\\left(n-\\frac12\\right)\\pi$ とおく．$0\\leqq r\\leqq\\frac\\pi2$ に対し $\\sin(m\\pm r)=\\sin m\\cos r\\pm\\cos m\\sin r=(-1)^{n-1}\\cos r$ なので，$x=m\\pm r$ での $D_n$ の縦の長さは $e^{-(m\\pm r)}\\cos r$．$D_n$ の点 $(x,y)$ は，回転軸からの距離 $r=|x-m|$ と $y$ 座標を保って回るから，立体は\n\\[\n\\left\\{\\text{軸からの距離 }r\\ (0\\leqq r\\leqq\\tfrac\\pi2)\\text{，}|y|\\leqq h(r)\\text{ で }y\\text{ が }D_n\\text{ と同じ符号の点}\\right\\},\\quad h(r)=e^{-(m-r)}\\cos r\n\\]\nである．ここで $e^{-(m-r)}\\cos r\\geqq e^{-(m+r)}\\cos r$ なので，左右の半分のうち高い方の左側だけで立体が決まる．以下 $w=|y|$ とする．\n\n$h'(r)=e^{-(m-r)}(\\cos r-\\sin r)$ より，$h$ は $\\left[0,\\frac\\pi4\\right]$ で増加，$\\left[\\frac\\pi4,\\frac\\pi2\\right]$ で減少し，$h(0)=e^{-m}$，$h\\left(\\frac\\pi4\\right)=H$，$h\\left(\\frac\\pi2\\right)=0$．$0\\leqq w\\leqq H$ に対し，$h(r_2)=w$ となる $r_2\\in\\left[\\frac\\pi4,\\frac\\pi2\\right]$ がただ1つあり，$e^{-m}\\leqq w\\leqq H$ に対し $h(r_1)=w$ となる $r_1\\in\\left[0,\\frac\\pi4\\right]$ がただ1つある．$0\\leqq w<e^{-m}$ では $r_1=0$ とする．軸に垂直な平面 $|y|=w$ による切り口は，$r_1\\leqq r\\leqq r_2$ の円環（または円板）で，面積 $\\pi(r_2^2-r_1^2)$．よって\n\\[\nV(n)=\\pi\\int_0^H r_2^2\\,dw-\\pi\\int_{e^{-m}}^H r_1^2\\,dw .\n\\]\nそれぞれ $w=h(r)$ と置換すると（第1式では $r$ は $\\frac\\pi2$ から $\\frac\\pi4$，第2式では $0$ から $\\frac\\pi4$）\n\\begin{align*}\n\\frac{V(n)}\\pi&=\\int_{\\frac\\pi2}^{\\frac\\pi4}r^2h'(r)\\,dr-\\int_0^{\\frac\\pi4}r^2h'(r)\\,dr=-\\int_0^{\\frac\\pi2}r^2h'(r)\\,dr\\\\\n&=-\\Bigl[r^2h(r)\\Bigr]_0^{\\frac\\pi2}+2\\int_0^{\\frac\\pi2}rh(r)\\,dr=2\\int_0^{\\frac\\pi2}rh(r)\\,dr .\n\\end{align*}\n$h(r)=e^{-m}e^r\\cos r$ である．$\\left\\{\\frac{e^r(\\cos r+\\sin r)}2\\right\\}'=e^r\\cos r$，$\\left\\{\\frac{e^r(\\sin r-\\cos r)}2\\right\\}'=e^r\\sin r$ より，部分積分で\n\\begin{align*}\n\\int re^r\\cos r\\,dr&=\\frac{re^r(\\cos r+\\sin r)}2-\\frac12\\int e^r(\\cos r+\\sin r)\\,dr\\\\\n&=\\frac{re^r(\\cos r+\\sin r)}2-\\frac{e^r\\sin r}2+(\\text{定数}).\n\\end{align*}\nよって $\\displaystyle\\int_0^{\\frac\\pi2}re^r\\cos r\\,dr=\\frac\\pi4e^{\\frac\\pi2}-\\frac12e^{\\frac\\pi2}=\\frac{(\\pi-2)e^{\\frac\\pi2}}4$ で，\n\\[\nV(n)=2\\pi e^{-m}\\cdot\\frac{(\\pi-2)e^{\\frac\\pi2}}4=\\boldsymbol{\\frac{\\pi(\\pi-2)}2e^{-(n-1)\\pi}}.\n\\]\n\n(2) 公比 $e^{-\\pi}$（$0<e^{-\\pi}<1$）の無限等比級数なので\n\\[\n\\sum_{n=1}^\\infty V(n)=\\frac{\\pi(\\pi-2)}2\\cdot\\frac1{1-e^{-\\pi}}=\\boldsymbol{\\frac{\\pi(\\pi-2)e^{\\pi}}{2(e^{\\pi}-1)}}.\n\\]\n\\hfill$\\square$"
+    "tex": "(1) 回転軸 $x=(n-1)\\pi$ からの距離 $x-(n-1)\\pi$ を半径とする円筒を考える（バームクーヘン積分）と\n\\[V(n)=\\int_{(n-1)\\pi}^{n\\pi}2\\pi\\{x-(n-1)\\pi\\}\\,|e^{-x}\\sin x|\\,dx.\\]\n$x=(n-1)\\pi+t$ とおくと $|\\sin x|=\\sin t$（$0\\leqq t\\leqq\\pi$），$e^{-x}=e^{-(n-1)\\pi}e^{-t}$ より\n\\[V(n)=2\\pi e^{-(n-1)\\pi}J,\\qquad J=\\int_0^\\pi te^{-t}\\sin t\\,dt.\\]\n$\\dfrac{d}{dt}\\left\\{-\\dfrac{e^{-t}(\\sin t+\\cos t)}2\\right\\}=e^{-t}\\sin t$ なので，部分積分して\n\\[J=\\left[-\\frac{te^{-t}(\\sin t+\\cos t)}2\\right]_0^\\pi+\\frac12\\int_0^\\pi e^{-t}(\\sin t+\\cos t)\\,dt=\\frac{\\pi e^{-\\pi}}2+\\frac12\\int_0^\\pi e^{-t}(\\sin t+\\cos t)\\,dt.\\]\n$\\dfrac{d}{dt}(-e^{-t}\\cos t)=e^{-t}(\\cos t+\\sin t)$ より $\\int_0^\\pi e^{-t}(\\sin t+\\cos t)\\,dt=\\left[-e^{-t}\\cos t\\right]_0^\\pi=e^{-\\pi}+1$．\nよって $J=\\frac{\\pi e^{-\\pi}}2+\\frac{1+e^{-\\pi}}2=\\frac{1+(1+\\pi)e^{-\\pi}}2$，\n\\[V(n)=\\boldsymbol{\\pi\\left\\{1+(1+\\pi)e^{-\\pi}\\right\\}e^{-(n-1)\\pi}}.\\]\n\n(2) 公比 $e^{-\\pi}$（$0<e^{-\\pi}<1$）の無限等比級数なので\n\\[\\sum_{n=1}^\\infty V(n)=\\frac{\\pi\\{1+(1+\\pi)e^{-\\pi}\\}}{1-e^{-\\pi}}=\\boldsymbol{\\frac{\\pi(e^\\pi+1+\\pi)}{e^\\pi-1}}.\\]"
    }
   ],
   "idea": {
-   "tex": "山の中央の縦線のまわりに回すと左右の半分が重なり，立体は各距離 $r$ で高い方 $e^{-(m-r)}\\cos r$（左側）の回転で決まる．軸に垂直な平面で切って円板・円環の面積を積分し，逆関数の置換と部分積分で $V=2\\pi\\int_0^{\\pi/2}r\\,h(r)\\,dr$ の形を導く．各山の体積は公比 $e^{-\\pi}$ の等比数列．"
+   "tex": "縦の軸のまわりの回転体はバームクーヘン積分．$x=(n-1)\\pi+t$ と平行移動すると各山は $e^{-(n-1)\\pi}$ 倍の相似形になり，積分は1つ計算すれば済む．和は無限等比級数．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) $V(n)$：(π(π-2)/2)e^(-(n-1)π)\n(2) π(π-2)e^π/(2(e^π-1))"
+   "spec": "(1) $V(n)$：π(1+(1+π)e^(-π))e^(-(n-1)π)\n(2) π(e^π+1+π)/(e^π-1)"
   },
   "methods": [],
   "tags": [
    "回転体",
    "体積",
-   "置換積分",
+   "バームクーヘン積分",
    "部分積分",
    "無限等比級数"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -24146,38 +24149,38 @@
   "field": "III-17",
   "level": 4,
   "minutes": 35,
-  "theme": "動く円と直線の「上側の交点」が描く曲線",
-  "topic": "動く円と直線の「上側の交点」が描く曲線",
+  "theme": "動く円と直線の「上側の交点」が描く曲線（半径 $\\sqrt2$）",
+  "topic": "動く円と直線の「上側の交点」が描く曲線（半径 $\\sqrt2$）",
   "statement": {
-   "tex": "実数 $t$ に対し，$xy$ 平面上の円 $C_t:\\ x^2+y^2-2ty+t^2-1=0$ と直線 $l_t:\\ y=tx$ を考える．$C_t$ と $l_t$ の共有点のうち $y$ 座標が大きい方を P とする．ただし，2つの共有点の $y$ 座標が等しいときは $x$ 座標が小さい方を P とする．\n\\begin{enumerate}\n  \\item $C_t$ と $l_t$ はつねに異なる2点で交わることを示せ．\n  \\item $t$ が実数全体を動くときの P の軌跡を，$x,y$ の方程式と不等式で表せ．\n  \\item P の軌跡のうち $x\\leqq0$ の部分と $x$ 軸とで囲まれた図形の面積を求めよ．\n\\end{enumerate}"
+   "tex": "実数 $t$ に対し，$xy$ 平面上の円 $C_t:\\ x^2+(y-t)^2=2$ と直線 $l_t:\\ y=tx$ を考える．$C_t$ と $l_t$ の共有点のうち $y$ 座標が大きい方を P とする．ただし，2つの共有点の $y$ 座標が等しいときは $x$ 座標が小さい方を P とする．\n\\begin{enumerate}\n  \\item $C_t$ と $l_t$ はつねに異なる2点で交わることを示せ．\n  \\item $t$ が実数全体を動くときの P の軌跡を，$x,y$ の方程式と不等式で表せ．\n  \\item P の軌跡のうち $x\\leqq0$ の部分と $x$ 軸とで囲まれた図形の面積を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 半直線 $x=1$，$y>0$ と，曲線 $y^2(1-x)=x^2(1+x)$ のうち $-1\\leqq x<1$ かつ $xy\\leqq0$ をみたす部分　(3) $1-\\dfrac\\pi4$"
+   "tex": "(1) 証明　(2) 曲線 $y^2(x-1)^2=x^2(2-x^2)$ のうち，「$-\\sqrt2\\leqq x<1$ かつ $xy\\leqq0$」または「$1<x<\\sqrt2$ かつ $y>0$」をみたす部分　(3) $\\sqrt2-\\log(1+\\sqrt2)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $y=tx$ を $C_t$ の式に代入すると\n\\[\nx^2+t^2x^2-2t^2x+t^2-1=0\\iff (1+t^2)x^2-2t^2x+(t^2-1)=0 .\n\\]\n左辺は $(x-1)\\{(1+t^2)x-(t^2-1)\\}$ に等しい（展開すると $(1+t^2)x^2-(t^2-1)x-(1+t^2)x+t^2-1$ で一致）．よって共有点の $x$ 座標は\n\\[\nx=1,\\qquad x=x_N=\\frac{t^2-1}{t^2+1}\n\\]\nで，$x_N=1-\\dfrac2{t^2+1}<1$ だから2つは異なる．したがって $C_t$ と $l_t$ はつねに異なる2点\n\\[\n\\mathrm M(1,\\ t),\\qquad \\mathrm N\\left(\\frac{t^2-1}{t^2+1},\\ \\frac{t(t^2-1)}{t^2+1}\\right)\n\\]\nで交わる．\\hfill$\\square$\n\n(2) $y$ 座標の差は\n\\[\nt-\\frac{t(t^2-1)}{t^2+1}=\\frac{2t}{t^2+1}.\n\\]\n$t>0$ なら M の方が上で P$=$M$=(1,t)$．$t<0$ なら N の方が上で P$=$N．$t=0$ のとき2点は $(1,0)$，$(-1,0)$ で $y$ 座標が等しく，$x$ 座標の小さい $(-1,0)$，すなわち N が P になる．よって\n軌跡は，$t>0$ に対する点 $(1,t)$ 全体と，$t\\leqq0$ に対する点 $\\mathrm N(t)$ 全体を合わせたものである．前者は半直線 $x=1$，$y>0$ である．\n\n後者を調べる．$t\\leqq0$ のとき $x=\\dfrac{t^2-1}{t^2+1}$ は $-1\\leqq x<1$ をみたし，$t^2=\\dfrac{1+x}{1-x}$，$y=tx$ である．よって $y^2=t^2x^2=\\dfrac{x^2(1+x)}{1-x}$，すなわち $y^2(1-x)=x^2(1+x)$．また $t\\leqq0$ より $xy=tx^2\\leqq0$．\n\n逆に，$-1\\leqq x<1$，$xy\\leqq0$，$y^2(1-x)=x^2(1+x)$ をみたす点 $(x,y)$ をとる．$x\\ne0$ のとき $t=\\dfrac yx$ とおくと $t=\\dfrac{xy}{x^2}\\leqq0$，$t^2=\\dfrac{y^2}{x^2}=\\dfrac{1+x}{1-x}$ で，これから $x=\\dfrac{t^2-1}{t^2+1}$，$y=tx$ となり，点は $\\mathrm N(t)$ に一致する．$x=0$ のとき $y^2=0$ で点は原点であり，$t=-1$ のとき $\\mathrm N(-1)=(0,0)$ である．\n\n以上より，P の軌跡は\n\\[\n\\boldsymbol{\\text{半直線 }x=1,\\ y>0\\ \\text{ と，曲線 }y^2(1-x)=x^2(1+x)\\text{ のうち }-1\\leqq x<1,\\ xy\\leqq0\\text{ の部分}}\n\\]\nである．（後者は $(-1,0)$ から $x$ 軸の上側を通って原点に至り，原点から $x$ 軸の下側を通って直線 $x=1$ に近づいていく曲線である．）\n\n(3) 軌跡のうち $x\\leqq0$ の部分は，(2) により $-1\\leqq x\\leqq0$，$y\\geqq0$，$y^2=\\dfrac{x^2(1+x)}{1-x}$ の部分で，\n\\[\ny=g(x)=-x\\sqrt{\\frac{1+x}{1-x}}\\qquad(-1\\leqq x\\leqq0)\n\\]\nというグラフであり，$g(-1)=g(0)=0$，$g(x)\\geqq0$．求める面積は $A=\\displaystyle\\int_{-1}^0 g(x)\\,dx$．\n\n$x=\\cos\\theta$（$\\theta$ は $\\pi$ から $\\dfrac\\pi2$ まで）とおく．$0<\\theta<\\pi$ では $\\sin\\dfrac\\theta2>0$，$\\cos\\dfrac\\theta2>0$ で\n\\[\n\\sqrt{\\frac{1+\\cos\\theta}{1-\\cos\\theta}}=\\sqrt{\\frac{2\\cos^2\\frac\\theta2}{2\\sin^2\\frac\\theta2}}=\\frac{\\cos\\frac\\theta2}{\\sin\\frac\\theta2},\\qquad dx=-\\sin\\theta\\,d\\theta=-2\\sin\\frac\\theta2\\cos\\frac\\theta2\\,d\\theta .\n\\]\nよって\n\\[\nA=\\int_\\pi^{\\frac\\pi2}(-\\cos\\theta)\\cdot\\frac{\\cos\\frac\\theta2}{\\sin\\frac\\theta2}\\cdot\\left(-2\\sin\\frac\\theta2\\cos\\frac\\theta2\\right)d\\theta\n=\\int_\\pi^{\\frac\\pi2}2\\cos\\theta\\cos^2\\frac\\theta2\\,d\\theta\n=-\\int_{\\frac\\pi2}^{\\pi}\\cos\\theta(1+\\cos\\theta)\\,d\\theta .\n\\]\nここで $\\displaystyle\\int_{\\frac\\pi2}^{\\pi}\\cos\\theta\\,d\\theta=\\Big[\\sin\\theta\\Big]_{\\frac\\pi2}^{\\pi}=-1$，$\\displaystyle\\int_{\\frac\\pi2}^{\\pi}\\cos^2\\theta\\,d\\theta=\\int_{\\frac\\pi2}^{\\pi}\\frac{1+\\cos2\\theta}2\\,d\\theta=\\frac\\pi4+\\Big[\\frac{\\sin2\\theta}4\\Big]_{\\frac\\pi2}^{\\pi}=\\frac\\pi4$．したがって\n\\[\nA=-\\left(-1+\\frac\\pi4\\right)=\\boldsymbol{1-\\frac\\pi4}.\n\\]"
+    "tex": "(1) $C_t$ の中心 $(0,t)$ と直線 $tx-y=0$ の距離は $\\dfrac{|t|}{\\sqrt{t^2+1}}<1<\\sqrt2$（半径）なので，つねに異なる2点で交わる．$\\blacksquare$\n\n(2) $y=tx$ を代入して $x^2+t^2(x-1)^2=2$，すなわち\n\\[(1+t^2)x^2-2t^2x+t^2-2=0,\\qquad x=\\frac{t^2\\pm\\sqrt{t^2+2}}{1+t^2}\\]\n（判別式 $/4$：$t^4-(1+t^2)(t^2-2)=t^2+2$）．\n・$t>0$：$y=tx$ は $x$ が大きいほど大きいので，P は $x_+=\\frac{t^2+\\sqrt{t^2+2}}{1+t^2}$ の点．$x_+-1=\\frac{\\sqrt{t^2+2}-1}{1+t^2}>0$，$t\\to+0$ で $x_+\\to\\sqrt2$，$t\\to\\infty$ で $x_+\\to1$．$y>0$．\n・$t=0$：2点 $(\\pm\\sqrt2,0)$ の $y$ 座標が等しいので P$=(-\\sqrt2,0)$．\n・$t<0$：P は $x_-=\\frac{t^2-\\sqrt{t^2+2}}{1+t^2}$ の点．$x_-<0\\iff t^4<t^2+2\\iff t^2<2$．$-\\sqrt2<t<0$ では $x<0$，$y=tx>0$；$t=-\\sqrt2$ で原点；$t<-\\sqrt2$ では $0<x_-<1$，$y<0$．\nP$(x,y)$ は $x\\neq1$（$x=1$ を代入すると $-1\\neq0$）をみたし，$x\\neq0$ なら $t=\\frac yx$ を代入して $x^2+\\frac{y^2}{x^2}(x-1)^2=2$，すなわち\n\\[y^2(x-1)^2=x^2(2-x^2)\\]\n（原点もこれをみたす）．$x,t$ の対応（上の各範囲で $x$ は $t$ の連続関数で端から端まで動く）を合わせると，軌跡は\n\\[\\boldsymbol{y^2(x-1)^2=x^2(2-x^2)\\ \\text{のうち，}\\ -\\sqrt2\\leqq x<1\\ \\text{かつ}\\ xy\\leqq0,\\ \\text{または}\\ 1<x<\\sqrt2\\ \\text{かつ}\\ y>0\\ \\text{の部分}}.\\]\n（$-\\sqrt2\\leqq x\\leqq0$ では $y\\geqq0$，$0\\leqq x<1$ では $y\\leqq0$．）\n\n(3) $x\\leqq0$ の部分は $y=\\dfrac{-x\\sqrt{2-x^2}}{1-x}$（$-\\sqrt2\\leqq x\\leqq0$）で，両端で $y=0$，間で $y>0$．\n\\[S=\\int_{-\\sqrt2}^0\\frac{-x\\sqrt{2-x^2}}{1-x}dx=\\int_{-\\sqrt2}^0\\sqrt{2-x^2}\\,dx-\\int_{-\\sqrt2}^0\\frac{\\sqrt{2-x^2}}{1-x}dx\\]\n（$\\frac{-x}{1-x}=1-\\frac1{1-x}$）．第1項は半径 $\\sqrt2$ の四分円で $\\frac\\pi2$．\n第2項 $K$：$x=\\sqrt2\\sin\\theta$（$-\\frac\\pi2\\leqq\\theta\\leqq0$）とおくと $K=\\int_{-\\pi/2}^0\\frac{2\\cos^2\\theta}{1-\\sqrt2\\sin\\theta}d\\theta$．$s=\\sin\\theta$ として $2-2s^2=(1-\\sqrt2s)(1+\\sqrt2s)+1$ なので\n$K=\\int_{-\\pi/2}^0\\left(1+\\sqrt2\\sin\\theta\\right)d\\theta+\\int_{-\\pi/2}^0\\frac{d\\theta}{1-\\sqrt2\\sin\\theta}=\\left(\\frac\\pi2-\\sqrt2\\right)+L$．\n$L$：$u=\\tan\\frac\\theta2$（$-1\\leqq u\\leqq0$）とおくと $\\sin\\theta=\\frac{2u}{1+u^2}$，$d\\theta=\\frac{2du}{1+u^2}$ で\n$L=\\int_{-1}^0\\frac{2du}{u^2-2\\sqrt2u+1}=\\int_{-1}^0\\left(\\frac1{u-\\gamma}-\\frac1{u-\\delta}\\right)du$（$\\gamma=\\sqrt2+1$，$\\delta=\\sqrt2-1$，$\\gamma-\\delta=2$）\n$=\\left[\\log\\frac{\\gamma-u}{\\delta-u}\\right]_{-1}^0=\\log\\frac\\gamma\\delta-\\log\\frac{\\gamma+1}{\\delta+1}=\\log(\\sqrt2+1)^2-\\log\\frac{2+\\sqrt2}{\\sqrt2}=\\log(1+\\sqrt2)$．\nよって $S=\\frac\\pi2-\\left(\\frac\\pi2-\\sqrt2+\\log(1+\\sqrt2)\\right)=\\boldsymbol{\\sqrt2-\\log(1+\\sqrt2)}$．"
    }
   ],
   "idea": {
-   "tex": "円と直線がどちらも $t$ によって動くが，両方がつねに通る動点 $\\mathrm M(1,t)$ があるので，代入した2次方程式は $x-1$ を因数にもち，もう一方の交点 N が有理式で表せる．「どちらの交点を選ぶか」は $t$ の符号で切り替わり，軌跡は半直線と，N が描く3次曲線（ループをもつ）の一部をつないだものになる．ループの半分の面積は $x=\\cos\\theta$ の置換で求まる．"
+   "tex": "「$y$ 座標が大きい方」は傾き $t$ の符号で「$x$ の大きい解か小さい解か」に言い換えられる．軌跡の方程式は $t=\\frac yx$ を代入して得られ，どの部分を通るかは $t$ の範囲ごとの $x$ の範囲と $y$ の符号で決める．面積は円の置換と $\\tan\\frac\\theta2$ 置換．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 証明\n(2) 記述\n(3) 1-π/4"
+   "spec": "(1) 証明\n(2) 記述\n(3) sqrt(2)-log(1+sqrt(2))"
   },
   "methods": [],
   "tags": [
    "軌跡",
    "共有点",
-   "因数分解",
    "場合分け",
    "置換積分"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -24196,37 +24199,38 @@
   "field": "III-17",
   "level": 3,
   "minutes": 25,
-  "theme": "4つの数の隣どうしの和でできる点の範囲",
-  "topic": "4つの数の隣どうしの和でできる点の範囲",
+  "theme": "4つの数の隣どうしの差でできる点の範囲",
+  "topic": "4つの数の隣どうしの差でできる点の範囲",
   "statement": {
-   "tex": "$0\\leqq a\\leqq1$，$0\\leqq b\\leqq1$，$0\\leqq c\\leqq1$，$0\\leqq d\\leqq1$ をみたす実数 $a,b,c,d$ に対して，点 $(a+b,\\ b+c,\\ c+d)$ が存在しうる範囲を $K$ とする．\n\\begin{enumerate}\n  \\item $0\\leqq u\\leqq2$ とする．$K$ を平面 $z=u$ で切った切り口の面積 $S(u)$ を求めよ．\n  \\item $K$ の体積を求めよ．\n\\end{enumerate}"
+   "tex": "$0\\leqq a\\leqq1$，$0\\leqq b\\leqq1$，$0\\leqq c\\leqq1$，$0\\leqq d\\leqq1$ をみたす実数 $a,b,c,d$ に対して，点 $(a-b,\\ b-c,\\ c-d)$ が存在しうる範囲を $K$ とする．\n\\begin{enumerate}\n  \\item $-1\\leqq u\\leqq1$ とする．$K$ を平面 $z=u$ で切った切り口の面積 $S(u)$ を求めよ．\n  \\item $K$ の体積を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $0\\leqq u\\leqq1$ のとき $S(u)=1+2u$，$1\\leqq u\\leqq2$ のとき $S(u)=5-2u$　(2) $4$"
+   "tex": "(1) $S(u)=3-2|u|$　(2) $4$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$0\\leqq w\\leqq2$ に対し，$0\\leqq s\\leqq1$ かつ $0\\leqq w-s\\leqq1$ をみたす $s$ の集合を $I(w)$ とすると，\n\\[\nI(w)\\ \\text{は}\\ \\begin{cases}0\\leqq s\\leqq w&(0\\leqq w\\leqq1\\text{ のとき})\\\\ w-1\\leqq s\\leqq1&(1\\leqq w\\leqq2\\text{ のとき})\\end{cases}\n\\]\nで，その長さを $\\ell(w)$ とすると $0\\leqq w\\leqq1$ で $\\ell(w)=w$，$1\\leqq w\\leqq2$ で $\\ell(w)=2-w$．$w$ が $[0,2]$ の外なら $I(w)$ は空である．\n\n(1) 点 $(x,y,u)$ が $K$ に属する $\\iff$ $a+b=x$，$b+c=y$，$c+d=u$ をみたす $a,b,c,d\\in[0,1]$ がある．$d=u-c\\in[0,1]$ は $c\\in I(u)$，$a=x-b\\in[0,1]$ は $b\\in I(x)$ と同値なので，\n\\[\n(x,y,u)\\in K\\iff 0\\leqq x\\leqq2\\ \\text{かつ}\\ y=b+c\\ \\text{となる}\\ b\\in I(x),\\ c\\in I(u)\\ \\text{がある}.\n\\]\n$b,c$ はそれぞれの区間を互いに無関係に動くので，$x$（$0\\leqq x\\leqq2$）を固定したとき $y=b+c$ は（$I(x)$ の左端 $+$ $I(u)$ の左端）から（右端 $+$ 右端）までのすべての値をとり，それ以外の値はとらない．よって切り口を直線 $x=$ 一定で切った線分の長さは $\\ell(x)+\\ell(u)$ で，\n\\[\nS(u)=\\int_0^2\\{\\ell(x)+\\ell(u)\\}\\,dx=\\int_0^1x\\,dx+\\int_1^2(2-x)\\,dx+2\\ell(u)=1+2\\ell(u).\n\\]\nすなわち\n\\[\n\\boldsymbol{S(u)=1+2u\\ \\ (0\\leqq u\\leqq1),\\qquad S(u)=5-2u\\ \\ (1\\leqq u\\leqq2)}.\n\\]\n\n(2) $K$ の点の $z$ 座標 $c+d$ は $0$ 以上 $2$ 以下なので，体積は\n\\[\n\\int_0^2S(u)\\,du=\\int_0^1(1+2u)\\,du+\\int_1^2(5-2u)\\,du=2+2=\\boldsymbol{4}.\n\\]"
+    "tex": "(1) 平面 $z=u$ 上では $c-d=u$．これをみたす $c$（$d=c-u$ も $[0,1]$ に入る）の範囲は $\\max(0,u)\\leqq c\\leqq\\min(1,1+u)$ で，長さ $L=1-|u|$ の区間 $I$．\n切り口は $\\{(a-b,\\ b-c)\\mid a,b\\in[0,1],\\ c\\in I\\}$．$(x,y)=(a-b,b-c)$ に対し $(X,Y)=(x+y,\\ y)=(a-c,\\ b-c)$ とおく．この変換は面積を変えない（$x=X-Y$，$y=Y$ で，行列式1）．\n$(X,Y)=(a,b)-(c,c)$ なので，$(X,Y)$ の範囲は，正方形 $[0,1]\\times[0,1]$ を直線 $X=Y$ の方向に $-c$ だけずらしたものを，$c\\in I$ についてすべて合わせたもの．すなわち単位正方形を対角線方向に長さ $\\sqrt2L$ だけ平行移動したときに通過する部分で，その面積は\n\\[1+\\sqrt2L\\times(\\text{正方形の，対角線に垂直な方向の幅 }\\sqrt2)=1+2L.\\]\nよって $S(u)=1+2(1-|u|)=\\boldsymbol{3-2|u|}$．\n\n(2) $z=c-d$ は $-1$ 以上 $1$ 以下なので\n\\[\\int_{-1}^1(3-2|u|)\\,du=2\\int_0^1(3-2u)\\,du=2(3-1)=\\boldsymbol4.\\]"
    }
   ],
   "idea": {
-   "tex": "原題は3つの数の「2つずつの和」で，対応が1対1なので立方体の像（平行六面体）になる．捻りでは4つの数 $a,b,c,d$ から3つの座標を作るので対応は1対1でなく，像を直接つかめない．$z=c+d$ を固定すると $c$ の動く区間が決まり，さらに $x=a+b$ を固定すると $y=b+c$ は「$b$ の区間と $c$ の区間の和」という1つの区間を動く．こうして切り口の切り口の長さから断面積・体積が求まる．"
+   "tex": "切り口では1つの変数（$c$）が区間を動き，残りの2変数が正方形を動く．差 $(a-c,b-c)$ の形にすると「正方形を対角線方向にずらした通過部分」になり，面積は「もとの面積＋移動距離×幅」で求まる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 場合分け{ 0<=u<=1 → 1+2u | 1<=u<=2 → 5-2u }\n(2) 4"
+   "spec": "(1) 場合分け{ -1<=u<=0 → 3+2u | 0<=u<=1 → 3-2u }\n(2) 4"
   },
   "methods": [],
   "tags": [
    "存在範囲",
    "断面積",
    "体積",
-   "区間の和"
+   "平行移動の通過領域"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
