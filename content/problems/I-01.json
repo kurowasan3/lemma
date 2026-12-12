@@ -2472,36 +2472,38 @@
   "field": "I-01",
   "level": 3,
   "minutes": 20,
-  "theme": "和集合が実数全体になる瞬間",
-  "topic": "和集合が実数全体になる瞬間",
+  "theme": "補集合で見る包含・共通部分・和集合",
+  "topic": "補集合で見る包含・共通部分・和集合",
   "statement": {
-   "tex": "$k$ を実数の定数とし，$A=\\{x\\mid -1<x\\leqq2\\}$，$B=\\{x\\mid x\\leqq k\\ \\text{または}\\ x\\geqq k^2-2\\}$ とする．\n\\begin{enumerate}\n  \\item $A\\subset B$ となる $k$ の値の範囲を求めよ．\n  \\item $A\\cap B=\\varnothing$ となる $k$ の値の範囲を求めよ．\n  \\item $A\\cup B=\\mathbb R$ となる $k$ の値の範囲を求めよ．\n\\end{enumerate}"
+   "tex": "$k$ を実数の定数とし，$A=\\{x\\mid 0\\leqq x<3\\}$，$B=\\{x\\mid x\\leqq 2k\\ \\text{または}\\ x\\geqq k^2\\}$ とする．\n\\begin{enumerate}\n  \\item $A\\subset B$ となる $k$ の値の範囲を求めよ．\n  \\item $A\\cap B=\\varnothing$ となる $k$ の値の範囲を求めよ．\n  \\item $A\\cup B=\\mathbb R$ となる $k$ の値の範囲を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $k\\geqq-1$　(2) $k<-2$　(3) $-1\\leqq k\\leqq2$"
+   "tex": "(1) $k\\geqq0$　(2) $k\\leqq-\\sqrt3$　(3) $0\\leqq k\\leqq2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\overline B=\\{x\\mid k<x<k^2-2\\}$．$k^2-2\\leqq k\\iff-1\\leqq k\\leqq2$ のとき $\\overline B=\\varnothing$（$B=\\mathbb R$）．\n\n(1) $A\\subset B\\iff A\\cap\\overline B=\\varnothing$．$-1\\leqq k\\leqq2$ なら成立．$k>2$ では $\\overline B\\subset(2,\\infty)$ で成立．$k<-1$ では $k<-1<k^2-2$ より $\\overline B$ は $-1$ の少し右の点を含み不成立．$\\boldsymbol{k\\geqq-1}$．\n\n(2) $A\\subset\\overline B$：$k\\leqq-1$ かつ $k^2-2>2$．$\\boldsymbol{k<-2}$（$k=-2$ では $x=2\\in B$）．\n\n(3) $\\overline B\\subset A$．$\\overline B=\\varnothing$ なら成立．$\\overline B\\neq\\varnothing$（$k<-1$ または $k>2$）では $k\\geqq-1$ かつ $k^2-2\\leqq2$ が必要で，$-1\\leqq k\\leqq2$ と矛盾．$\\boldsymbol{-1\\leqq k\\leqq2}$（$B$ が全体のときだけ）．"
+    "tex": "$B$ の補集合は $\\overline B=\\{x\\mid 2k<x<k^2\\}$ である．$2k<k^2\\iff k<0\\ \\text{または}\\ k>2$ なので，$0\\leqq k\\leqq2$ のとき $\\overline B=\\varnothing$（$B=\\mathbb R$）．\n\n(1) $A\\subset B\\iff A\\cap\\overline B=\\varnothing$．$0\\leqq k\\leqq2$ なら成り立つ．$k>2$ では $2k>4$ より $\\overline B\\subset(4,\\infty)$ で，$A$ と交わらないので成り立つ．$k<0$ では $2k<0<k^2$ より $0\\in\\overline B$ かつ $0\\in A$ で成り立たない．よって $\\boldsymbol{k\\geqq0}$．\n\n(2) $A\\cap B=\\varnothing\\iff A\\subset\\overline B$．$0\\in\\overline B$ が必要なので $2k<0$，すなわち $k<0$．さらに $A=[0,3)$ が開区間 $(2k,k^2)$ に含まれるには $k^2\\geqq3$（右端 $3$ は $A$ に含まれないので等号でよい）．$k<0$ とあわせて $\\boldsymbol{k\\leqq-\\sqrt3}$．\n\n(3) $A\\cup B=\\mathbb R\\iff\\overline B\\subset A$．$\\overline B=\\varnothing$（$0\\leqq k\\leqq2$）なら成り立つ．$\\overline B\\neq\\varnothing$ のときは $2k\\geqq0$ かつ $k^2\\leqq3$ が必要だが，$k\\geqq0$ で $\\overline B\\neq\\varnothing$ なのは $k>2$ のときで $k^2>4>3$ となり不適．よって $\\boldsymbol{0\\leqq k\\leqq2}$（$B$ が実数全体のときだけ）．"
    }
   ],
   "idea": {
-   "tex": "$A\\subset B$ は $\\forall x(x\\in A\\Rightarrow x\\in B)$．$B$ の補集合 $\\{x\\mid k<x<k^2-2\\}$ が空になる場合（$B=\\mathbb R$）を落とさない．包含・共通部分・和集合をすべて補集合で言い換える．"
+   "tex": "包含・共通部分・和集合を，補集合 $\\overline B=\\{x\\mid 2k<x<k^2\\}$ を使って「$A\\cap\\overline B=\\varnothing$」「$A\\subset\\overline B$」「$\\overline B\\subset A$」と言い換える．$\\overline B$ が空になる場合（$B=\\mathbb R$）と，区間の端が含まれるかどうかを落とさない．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) k>=-1\n(2) k<-2\n(3) -1<=k<=2"
+   "spec": "(1) k>=0\n(2) k<=-sqrt(3)\n(3) 0<=k<=2"
   },
   "methods": [],
   "tags": [
    "集合",
    "包含関係",
+   "補集合",
    "空集合"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -2520,35 +2522,36 @@
   "field": "I-01",
   "level": 4,
   "minutes": 25,
-  "theme": "下限・最小値・値域を論理式で区別する",
-  "topic": "下限・最小値・値域を論理式で区別する",
+  "theme": "最大値と上限を論理式で区別する",
+  "topic": "最大値と上限を論理式で区別する",
   "statement": {
-   "tex": "$f(x)$ はすべての実数 $x$ に対して定義された関数，$m$ は実数とする．次の条件を考える．\n\\begin{center}\n\\begin{tabular}{ll}\n(a) $f(x)$ の値はつねに $m$ 以上である． & (b) $f(x)=m$ となる $x$ がある．\\\\\n(c) $f(x)$ は $m$ 以上のすべての実数値をとり得る． & (d) $f(x)$ のとりうる値の範囲は $m$ 以上の実数全体である．\\\\\n\\multicolumn{2}{l}{(e) どんな正の数 $\\varepsilon$ に対しても，$f(x)<m+\\varepsilon$ となる $x$ がある．}\n\\end{tabular}\n\\end{center}\n\\begin{enumerate}\n  \\item (a)，(b)，(c)，(e) を，「すべての $x$ について」「ある $x$ が存在して」という言葉を用いて言い換えよ．\n  \\item (d) $\\iff$ (a) かつ (c) を示せ．\n  \\item 「(a) かつ (e) ならば (b)」は正しいか．正しければ証明し，正しくなければ反例をあげよ．\n  \\item (c) $\\Rightarrow$ (e) を示せ．また，(c) かつ (e) であっても (a) が成り立たない例をあげよ．\n\\end{enumerate}"
+   "tex": "$f(x)$ はすべての実数 $x$ に対して定義された関数，$M$ は実数とする．次の条件を考える．\n\\begin{center}\n\\begin{tabular}{l}\n(a) すべての $x$ について $f(x)\\leqq M$ である．\\\\\n(b) $f(x)=M$ となる $x$ がある．\\\\\n(c) どんな正の数 $\\varepsilon$ に対しても，$f(x)>M-\\varepsilon$ となる $x$ がある．\n\\end{tabular}\n\\end{center}\n\\begin{enumerate}\n  \\item (a)，(b)，(c) を，記号 $\\forall$，$\\exists$ を用いて書け．\n  \\item 「$f(x)$ の最大値は $M$ である」は (a) かつ (b) と同じ意味であることを説明せよ．\n  \\item $f(x)=1-\\dfrac1{x^2+1}$，$M=1$ のとき，(a)，(b)，(c) のそれぞれが成り立つかどうかを答えよ．\n  \\item 関数 $f(x)$ を1つ固定する．(a) かつ (c) をみたす実数 $M$ は，存在すればただ1つであることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) (a) $\\forall x[f(x)\\geqq m]$，(b) $\\exists x[f(x)=m]$，(c) $\\forall y[y\\geqq m\\Rightarrow\\exists x(f(x)=y)]$，(e) $\\forall\\varepsilon[\\varepsilon>0\\Rightarrow\\exists x(f(x)<m+\\varepsilon)]$　(2) 証明　(3) 正しくない（反例 $f(x)=e^x$，$m=0$）　(4) 証明（例 $f(x)=x$，$m=0$）"
+   "tex": "(1) (a) $\\forall x\\,[f(x)\\leqq M]$，(b) $\\exists x\\,[f(x)=M]$，(c) $\\forall\\varepsilon\\,[\\varepsilon>0\\Rightarrow\\exists x\\,(f(x)>M-\\varepsilon)]$　(2) 説明　(3) (a) 成り立つ，(b) 成り立たない，(c) 成り立つ　(4) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) (a) $\\forall x[f(x)\\geqq m]$，(b) $\\exists x[f(x)=m]$，(c) $\\forall y[y\\geqq m\\Rightarrow\\exists x(f(x)=y)]$，(e) $\\forall\\varepsilon[\\varepsilon>0\\Rightarrow\\exists x(f(x)<m+\\varepsilon)]$．\n\n(2) (d) は $\\forall y[\\exists x(f(x)=y)\\iff y\\geqq m]$．$\\Leftarrow$ 向きが (c)．$\\Rightarrow$ 向き $\\forall y[\\exists x(f(x)=y)\\Rightarrow y\\geqq m]$ は $\\forall x[f(x)\\geqq m]$ すなわち (a) と同値．$\\blacksquare$\n\n(3) \\textbf{正しくない}．反例 $f(x)=e^x$，$m=0$：(a)(e) は成り立つが $e^x=0$ となる $x$ はない．\n\n(4) (c) で $y=m$ とすれば $f(x_0)=m<m+\\varepsilon$．$\\blacksquare$\\ 例：$f(x)=x$，$m=0$（(c)(e) は真，(a) は偽）．"
+    "tex": "(1) (a) $\\forall x\\,[f(x)\\leqq M]$，(b) $\\exists x\\,[f(x)=M]$，(c) $\\forall\\varepsilon\\,[\\varepsilon>0\\Rightarrow\\exists x\\,(f(x)>M-\\varepsilon)]$．\n\n(2) 「最大値が $M$」とは「$f(x)$ のとる値の中で $M$ が最も大きい」ことで，「$M$ が実際にとられる値である」（(b)）と「どの値も $M$ を超えない」（(a)）の両方を意味する．どちらかが欠けると最大値とはいえない．\n\n(3) $\\frac1{x^2+1}>0$ より $f(x)<1$ なので (a) は\\textbf{成り立ち}，(b) は\\textbf{成り立たない}．(c)：$\\varepsilon>0$ に対し，$x^2+1>\\frac1\\varepsilon$ となる $x$ をとれば $\\frac1{x^2+1}<\\varepsilon$，すなわち $f(x)>1-\\varepsilon$ なので\\textbf{成り立つ}．（$1$ は最大値ではないが，値はいくらでも $1$ に近づく．）\n\n(4) $M_1<M_2$ がともに (a) かつ (c) をみたすとする．$M_2$ について (c) を $\\varepsilon=M_2-M_1\\ (>0)$ で使うと，$f(x_0)>M_2-\\varepsilon=M_1$ となる $x_0$ がある．これは $M_1$ についての (a)（すべての $x$ で $f(x)\\leqq M_1$）に反する．よって (a) かつ (c) をみたす $M$ は高々1つである．$\\blacksquare$"
    }
   ],
   "idea": {
-   "tex": "「最小値が $m$」は $\\forall x[f(x)\\geqq m]\\wedge\\exists x[f(x)=m]$．「$m$ 以上の値をすべてとる」は $\\forall y[y\\geqq m\\Rightarrow\\exists x(f(x)=y)]$ で，値域 $=[m,\\infty)$ は両者の「かつ」．いくらでも近づくことと到達することは別．"
+   "tex": "「最大値が $M$」は $\\forall x[f(x)\\leqq M]\\wedge\\exists x[f(x)=M]$．(b) のかわりに「いくらでも $M$ に近い値をとる」(c) を使うと，値が $M$ に届かなくてもよくなる（上限）．近づくことと到達することは別．"
   },
   "technique_main": null,
   "technique_support": [],
   "methods": [],
   "tags": [
    "量化記号",
-   "最小値",
-   "値域",
+   "最大値",
+   "上限",
    "反例"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -2567,23 +2570,23 @@
   "field": "I-01",
   "level": 4,
   "minutes": 30,
-  "theme": "開区間か閉区間かで変わる1次の全称条件",
-  "topic": "開区間か閉区間かで変わる1次の全称条件",
+  "theme": "閉区間と開区間で変わる全称条件",
+  "topic": "閉区間と開区間で変わる全称条件",
   "statement": {
-   "tex": "$a$ は定数とする．\n\\begin{enumerate}\n  \\item $0\\leqq m\\leqq1$ であるどんな $m$ に対しても $(m-a)x<m+1$ が成り立つような $x$ の値の範囲を，$a$ の値によって場合分けして求めよ．\n  \\item $0<m<1$ であるどんな $m$ に対しても $(m-a)x<m+1$ が成り立つような $x$ の値の範囲を求め，(1) との違いを述べよ．\n\\end{enumerate}"
+   "tex": "$a$ は $a\\geqq0$ をみたす定数とし，$x$ についての条件「$x^2+mx-a<0$」を考える．\n\\begin{enumerate}\n  \\item $-1\\leqq m\\leqq1$ であるどんな $m$ に対しても条件が成り立つような $x$ の値の範囲を求めよ．\n  \\item $-1<m<1$ であるどんな $m$ に対しても条件が成り立つような $x$ の値の範囲を求め，(1) との違いを述べよ．\n\\end{enumerate}\nただし，(1)，(2) とも $a>0$ と $a=0$ の場合に分けて答えよ．"
   },
   "answer": {
-   "tex": "(1) $a>1$：$x>-\\dfrac1a$，$a=1$：$x>-1$，$0<a<1$：$-\\dfrac1a<x<\\dfrac2{1-a}$，$a=0$：$x<2$，$-1\\leqq a<0$：$x<\\dfrac2{1-a}$，$a<-1$：$x<-\\dfrac1a$　(2) (1) の不等号 $<,>$ を $\\leqq,\\geqq$ に変えたもの（ただし $a=-1$ のときは $x<1$ で (1) と同じ）"
+   "tex": "$c=\\dfrac{\\sqrt{1+4a}-1}2$ とおく．(1) $a>0$：$-c<x<c$，$a=0$：存在しない　(2) $a>0$：$-c\\leqq x\\leqq c$，$a=0$：存在しない（$a>0$ では端点 $x=\\pm c$ が新たに含まれる）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$g(m)=(m-a)x-(m+1)=(x-1)m-ax-1$ とおくと，条件は $g(m)<0$．$g(0)=-ax-1$，$g(1)=(1-a)x-2$ で，$g(m)=(1-m)g(0)+mg(1)$．\n\n(1) $0\\leqq m\\leqq1$ で $g(m)$ は $g(0)$ と $g(1)$ の間の値をとるので，条件 $\\iff g(0)<0$ かつ $g(1)<0\\iff ax>-1$ かつ $(1-a)x<2$．\n\\begin{itemize}\n  \\item $a>1$：$x>-\\frac1a$ かつ $x>-\\frac2{a-1}$．$-\\frac1a-\\left(-\\frac2{a-1}\\right)=\\frac{a+1}{a(a-1)}>0$ より $x>-\\frac1a$．$a=1$：第2式は $0<2$ で常に成立し $x>-1$．\n  \\item $0<a<1$：$-\\frac1a<x<\\frac2{1-a}$．$a=0$：第1式は常に成立し $x<2$．\n  \\item $a<0$：$x<-\\frac1a$ かつ $x<\\frac2{1-a}$．$-\\frac1a-\\frac2{1-a}=\\frac{-(a+1)}{a(1-a)}$ は $-1\\leqq a<0$ で $\\geqq0$，$a<-1$ で $<0$．よって $-1\\leqq a<0$：$x<\\frac2{1-a}$．$a<-1$：$x<-\\frac1a$．\n\\end{itemize}\n\n(2) $0<m<1$ で常に $g(m)<0$ $\\iff$ $g(0)\\leqq0$，$g(1)\\leqq0$ で，かつ $g(0)=g(1)=0$ でない．\n（$g(0),g(1)\\leqq0$ で一方が負なら $0<m<1$ で $g(m)=(1-m)g(0)+mg(1)<0$．$g(0)=g(1)=0$ なら $g(m)\\equiv0$ で不成立．$g(0)>0$ や $g(1)>0$ なら，$g$ の連続性から $m$ が0や1に十分近いとき $g(m)>0$ で不成立．）\n両方0は $ax=-1$，$(1-a)x=2$ で，辺々加えて $x=1$，$a=-1$ のときのみ．\nよって答えは (1) の各不等号 $<,>$ を $\\leqq,\\geqq$ に変えたもの（大小比較は (1) と同じ）．ただし $a=-1$ のときは $x\\leqq1$ から $x=1$ を除いて $x<1$ となり，(1) と一致する．\n\\textbf{(1) との違い}：$a\\neq-1$ では端点（$x=-\\frac1a$，$\\frac2{1-a}$，$-1$，$2$）が新たに含まれる．$a=-1$ では (1) と同じ．"
+    "tex": "$g(m)=mx+x^2-a$ とおくと，$g$ は $m$ の1次式（または定数）で，$g(m)=\\frac{1-m}2g(-1)+\\frac{1+m}2g(1)$．$g(-1)=x^2-x-a$，$g(1)=x^2+x-a$．\n\n(1) $-1\\leqq m\\leqq1$ で $g(m)$ は $g(-1)$ と $g(1)$ の間の値をとるので，条件 $\\iff g(-1)<0$ かつ $g(1)<0$．\n$x^2-x-a<0\\iff\\frac{1-\\sqrt{1+4a}}2<x<\\frac{1+\\sqrt{1+4a}}2$，$x^2+x-a<0\\iff\\frac{-1-\\sqrt{1+4a}}2<x<\\frac{-1+\\sqrt{1+4a}}2$．\n共通部分は $-c<x<c$（$c=\\frac{\\sqrt{1+4a}-1}2$）．$a>0$ なら $c>0$ で，答えは $\\boldsymbol{-c<x<c}$．$a=0$ なら $c=0$ で\\textbf{存在しない}．\n\n(2) $-1<m<1$ で常に $g(m)<0\\iff g(-1)\\leqq0,\\ g(1)\\leqq0$ で，かつ $g(-1)=g(1)=0$ ではない．\n（一方が負なら $-1<m<1$ で $g(m)<0$．両方 $0$ なら $g\\equiv0$ で不成立．$g(-1)>0$ や $g(1)>0$ なら，$m$ を $-1$ や $1$ に十分近くとると $g(m)>0$ で不成立．）\n$g(-1)\\leqq0$ かつ $g(1)\\leqq0\\iff -c\\leqq x\\leqq c$．両方 $0$ になるのは $x^2-x-a=x^2+x-a=0$，すなわち $x=0$ かつ $a=0$ のときだけ．\nよって $a>0$ のとき $\\boldsymbol{-c\\leqq x\\leqq c}$．$a=0$ のときは $x=0$ だけが候補で，それが除かれるので\\textbf{存在しない}．\n\\textbf{(1) との違い}：$a>0$ では端点 $x=\\pm c$ が新たに含まれる．$a=0$ ではどちらも存在しない．"
    }
   ],
   "idea": {
-   "tex": "$m$ の1次式 $g(m)$ について，$\\forall m\\in[0,1]\\,(g(m)<0)\\iff g(0)<0\\wedge g(1)<0$．開区間 $(0,1)$ では $g(0)\\leqq0\\wedge g(1)\\leqq0$ から「$g(0)=g(1)=0$」だけを除く．"
+   "tex": "$m$ の1次式 $g(m)$ について，$\\forall m\\in[-1,1]\\,(g(m)<0)\\iff g(-1)<0\\wedge g(1)<0$．開区間 $(-1,1)$ では $g(-1)\\leqq0\\wedge g(1)\\leqq0$ から「両端とも $0$」の場合だけを除く．"
   },
   "methods": [],
   "tags": [
@@ -2592,7 +2595,8 @@
    "端点"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -2611,35 +2615,36 @@
   "field": "I-01",
   "level": 3,
   "minutes": 25,
-  "theme": "原像は共通部分を保つ",
-  "topic": "原像は共通部分を保つ",
+  "theme": "像は和集合を保ち，全射なら原像の像がもとに戻る",
+  "topic": "像は和集合を保ち，全射なら原像の像がもとに戻る",
   "statement": {
-   "tex": "集合 $X$ から集合 $Y$ への写像 $f$ がある．$A\\subset X$，$C\\subset Y$ に対し，$f(A)=\\{f(x)\\mid x\\in A\\}$，$f^{-1}(C)=\\{x\\in X\\mid f(x)\\in C\\}$ と定める．\n\\begin{enumerate}\n  \\item $f^{-1}(C\\cap D)=f^{-1}(C)\\cap f^{-1}(D)$，$f^{-1}(C\\cup D)=f^{-1}(C)\\cup f^{-1}(D)$ を示せ．\n  \\item $A\\subset f^{-1}(f(A))$ を示せ．また，等号が成り立たない例をあげよ．\n  \\item 「$X$ のすべての部分集合 $A,B$ について $f(A\\cap B)=f(A)\\cap f(B)$」が成り立つことは，$f$ が単射（$x\\neq x'\\Rightarrow f(x)\\neq f(x')$）であることと同値であることを示せ．\n\\end{enumerate}"
+   "tex": "集合 $X$ から集合 $Y$ への写像 $f$ がある．$A\\subset X$，$C\\subset Y$ に対し，$f(A)=\\{f(x)\\mid x\\in A\\}$，$f^{-1}(C)=\\{x\\in X\\mid f(x)\\in C\\}$ と定める．\n\\begin{enumerate}\n  \\item $f(A\\cup B)=f(A)\\cup f(B)$ を示せ．\n  \\item $f(f^{-1}(C))\\subset C$ を示せ．また，等号が成り立たない例をあげよ．\n  \\item 「$Y$ のすべての部分集合 $C$ について $f(f^{-1}(C))=C$」が成り立つことは，$f$ が全射（$Y$ のどの $y$ にも $f(x)=y$ となる $x\\in X$ がある）であることと同値であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) 証明"
+   "tex": "(1) 証明　(2) 証明（例：$f(x)=x^2$（実数から実数へ），$C=\\{-1,1\\}$ で $f(f^{-1}(C))=\\{1\\}$）　(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x\\in f^{-1}(C\\cap D)\\iff f(x)\\in C\\wedge f(x)\\in D\\iff x\\in f^{-1}(C)\\cap f^{-1}(D)$．$\\cup$ も同様．$\\blacksquare$\n\n(2) $x\\in A$ なら $f(x)\\in f(A)$．$\\blacksquare$\\ 例：$f(x)=x^2$，$A=\\{1\\}$ で $f^{-1}(f(A))=\\{-1,1\\}$．\n\n(3) $f$ が単射なら，$y\\in f(A)\\cap f(B)$ で $y=f(a)=f(b)$（$a\\in A$，$b\\in B$）のとき $a=b\\in A\\cap B$ なので $y\\in f(A\\cap B)$．逆向きの $f(A\\cap B)\\subset f(A)\\cap f(B)$ は $A\\cap B\\subset A$，$A\\cap B\\subset B$ から常に成り立つ．よって等号．\n逆に単射でないとき $f(x)=f(x')$，$x\\neq x'$ をとり $A=\\{x\\}$，$B=\\{x'\\}$ とすると，$f(A\\cap B)=\\varnothing\\neq f(A)\\cap f(B)$．$\\blacksquare$"
+    "tex": "(1) $y\\in f(A\\cup B)\\iff\\exists x\\,[x\\in A\\cup B\\wedge f(x)=y]\\iff\\exists x\\,[x\\in A\\wedge f(x)=y]\\vee\\exists x\\,[x\\in B\\wedge f(x)=y]\\iff y\\in f(A)\\cup f(B)$．（$\\exists$ は「または」に分配できる．）$\\blacksquare$\n\n(2) $y\\in f(f^{-1}(C))$ なら $y=f(x)$，$x\\in f^{-1}(C)$ となる $x$ があり，$f(x)\\in C$ なので $y\\in C$．$\\blacksquare$\n例：実数から実数への $f(x)=x^2$，$C=\\{-1,1\\}$ とすると $f^{-1}(C)=\\{-1,1\\}$，$f(f^{-1}(C))=\\{1\\}\\neq C$．\n\n(3) $f$ が全射とする．$y\\in C$ に対し $f(x)=y$ となる $x$ があり，$x\\in f^{-1}(C)$ なので $y\\in f(f^{-1}(C))$．(2) とあわせて等号．\n逆に，すべての $C$ で等号が成り立つとする．$C=Y$ とすると $f^{-1}(Y)=X$ より $f(X)=Y$，すなわち $f$ は全射．$\\blacksquare$"
    }
   ],
   "idea": {
-   "tex": "$x\\in f^{-1}(C)\\iff f(x)\\in C$ は $x$ ごとの命題なので，$\\wedge$，$\\vee$ をそのまま通す．像では $\\exists$ が $\\wedge$ に分配できず，単射のときだけ等号．"
+   "tex": "像の定義には $\\exists$ が入っている．$\\exists$ は「または」には分配できる（和集合は保たれる）が，「かつ」には分配できない．$f(f^{-1}(C))$ は $C$ のうち「実際にとられる値」だけを残すので，全射のときだけ $C$ に戻る．"
   },
   "methods": [],
   "tags": [
    "写像",
    "像と原像",
-   "単射"
+   "全射"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
-   "status": "hidden",
+   "status": "published",
    "checks": {
     "dual": false,
     "sympy": true,
@@ -2655,23 +2660,23 @@
   "field": "I-01",
   "level": 4,
   "minutes": 30,
-  "theme": "4つの量化文の含意関係",
-  "topic": "4つの量化文の含意関係",
+  "theme": "「近くにある」の4つの量化文の含意関係",
+  "topic": "「近くにある」の4つの量化文の含意関係",
   "statement": {
-   "tex": "$\\mathbb R$ の空でない部分集合 $M,N$ に関する次の4つの文を考える．\n\\begin{center}\n\\begin{tabular}{ll}\nP：$\\forall x\\in M\\ \\exists y\\in N\\ [x<y]$ & Q：$\\exists y\\in N\\ \\forall x\\in M\\ [x<y]$\\\\\nR：$\\forall y\\in N\\ \\exists x\\in M\\ [x<y]$ & S：$\\exists x\\in M\\ \\forall y\\in N\\ [x<y]$\n\\end{tabular}\n\\end{center}\n\\begin{enumerate}\n  \\item P，Q，R，S のうち異なる2つ X，Y について「X $\\Rightarrow$ Y」の形の12個の文のうち，$M,N$ によらず成り立つものをすべて求めよ．成り立たないものには反例をあげよ．\n  \\item P と Q の否定をそれぞれ論理記号で表し，日常語でも述べよ．\n  \\item $M=N=\\{x\\mid0<x<1\\}$ のとき，P，Q，R，S の真偽を判定せよ．\n\\end{enumerate}"
+   "tex": "$\\mathbb R$ の空でない部分集合 $M,N$ に関する次の4つの文を考える．\n\\begin{center}\n\\begin{tabular}{ll}\nP：$\\forall x\\in M\\ \\exists y\\in N\\ [\\,|x-y|<1\\,]$ & Q：$\\exists y\\in N\\ \\forall x\\in M\\ [\\,|x-y|<1\\,]$\\\\\nR：$\\forall y\\in N\\ \\exists x\\in M\\ [\\,|x-y|<1\\,]$ & S：$\\exists x\\in M\\ \\forall y\\in N\\ [\\,|x-y|<1\\,]$\n\\end{tabular}\n\\end{center}\n\\begin{enumerate}\n  \\item P，Q，R，S のうち異なる2つ X，Y について「X $\\Rightarrow$ Y」の形の12個の文のうち，$M,N$ によらず成り立つものをすべて求めよ．成り立たないものには反例をあげよ．\n  \\item P と S の否定をそれぞれ論理記号で表し，日常語でも述べよ．\n  \\item $M=\\{x\\mid0<x<2\\}$，$N=\\{x\\mid0\\leqq x\\leqq2\\}$ のとき，P，Q，R，S の真偽を判定せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 成り立つのは Q$\\Rightarrow$P，S$\\Rightarrow$R のみ　(2) $\\overline{\\mathrm P}$：$\\exists x\\in M\\ \\forall y\\in N\\ [y\\leqq x]$，$\\overline{\\mathrm Q}$：$\\forall y\\in N\\ \\exists x\\in M\\ [x\\geqq y]$　(3) P：真，Q：偽，R：真，S：偽"
+   "tex": "(1) 成り立つのは Q$\\Rightarrow$P，S$\\Rightarrow$R のみ　(2) $\\overline{\\mathrm P}$：$\\exists x\\in M\\ \\forall y\\in N\\ [\\,|x-y|\\geqq1\\,]$，$\\overline{\\mathrm S}$：$\\forall x\\in M\\ \\exists y\\in N\\ [\\,|x-y|\\geqq1\\,]$　(3) P：真，Q：真，R：真，S：偽"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) \\textbf{Q $\\Rightarrow$ P，S $\\Rightarrow$ R の2つだけ}（Q の $y$ を P の各 $x$ に共通に使う．S も同様）．反例：\n\\begin{itemize}\n  \\item 例1 $M=\\{0\\}$，$N=\\{-1,1\\}$：P，Q 真，R，S 偽．P$\\Rightarrow$R，P$\\Rightarrow$S，Q$\\Rightarrow$R，Q$\\Rightarrow$S を否定．\n  \\item 例2 $M=\\{-1,1\\}$，$N=\\{0\\}$：P，Q 偽，R，S 真．R$\\Rightarrow$P，R$\\Rightarrow$Q，S$\\Rightarrow$P，S$\\Rightarrow$Q を否定．\n  \\item 例3 $M=N=(0,1)$：P，R 真，Q，S 偽．P$\\Rightarrow$Q，R$\\Rightarrow$S を否定．\n\\end{itemize}\n\n(2) $\\overline{\\mathrm P}$：$\\exists x\\in M\\ \\forall y\\in N\\ [y\\leqq x]$（$M$ のある要素は $N$ のどの要素以上）．\n$\\overline{\\mathrm Q}$：$\\forall y\\in N\\ \\exists x\\in M\\ [x\\geqq y]$（$N$ のどの要素に対しても，それ以上の $M$ の要素がある）．\n\n(3) \\textbf{P：真，Q：偽，R：真，S：偽}（P は $y=\\frac{x+1}2$，R は $x=\\frac y2$）．"
+    "tex": "(1) \\textbf{Q $\\Rightarrow$ P，S $\\Rightarrow$ R の2つだけ}が成り立つ．Q の $y$ を，P のどの $x$ に対しても共通に使えばよい（S $\\Rightarrow$ R も同様）．\n反例は次の3つで足りる．\n\\begin{itemize}\n  \\item 例1 $M=\\{0\\}$，$N=\\{0,2\\}$：P，Q は真（$y=0$），R，S は偽（$y=2$ に近い $x$ がない）．P$\\Rightarrow$R，P$\\Rightarrow$S，Q$\\Rightarrow$R，Q$\\Rightarrow$S を否定する．\n  \\item 例2 $M=\\{0,2\\}$，$N=\\{0\\}$：P，Q は偽，R，S は真．R$\\Rightarrow$P，R$\\Rightarrow$Q，S$\\Rightarrow$P，S$\\Rightarrow$Q を否定する．\n  \\item 例3 $M=N=\\{0,2\\}$：P，R は真，Q，S は偽（$0$ と $2$ の両方から距離 $1$ 未満の点はない）．P$\\Rightarrow$Q，R$\\Rightarrow$S を否定する．\n\\end{itemize}\n\n(2) $\\overline{\\mathrm P}$：$\\exists x\\in M\\ \\forall y\\in N\\ [\\,|x-y|\\geqq1\\,]$（$M$ のある要素は，$N$ のどの要素からも1以上離れている）．\n$\\overline{\\mathrm S}$：$\\forall x\\in M\\ \\exists y\\in N\\ [\\,|x-y|\\geqq1\\,]$（$M$ のどの要素に対しても，それから1以上離れた $N$ の要素がある）．\n\n(3) P：$y=x$ とすればよく\\textbf{真}．Q：$y=1$ とすると $0<x<2$ のすべての $x$ で $|x-1|<1$ なので\\textbf{真}．R：$y\\in[0,2]$ に対し，$x$ を $(0,2)$ の中で $y$ に十分近くとれるので\\textbf{真}．S：$y=0$ に対し $x<1$，$y=2$ に対し $x>1$ が必要で両立しないので\\textbf{偽}．"
    }
   ],
   "idea": {
-   "tex": "$\\exists y\\forall x\\Rightarrow\\forall x\\exists y$ は常に正しいが逆は偽．どの含意が偽かは，少数の反例（1点集合や開区間）で一気に判定できる．否定は量化記号を入れ替え，$<$ を $\\geqq$ に．"
+   "tex": "$\\exists y\\forall x\\Rightarrow\\forall x\\exists y$ は常に正しいが，逆は成り立たない．どの含意が偽かは，1点や2点の集合の反例でまとめて判定できる．否定は量化記号を入れかえ，$<$ を $\\geqq$ に．端を含むかどうかで真偽が変わる例（(3) の S）にも注意．"
   },
   "methods": [],
   "tags": [
@@ -2680,7 +2685,8 @@
    "否定"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -2699,27 +2705,27 @@
   "field": "I-01",
   "level": 4,
   "minutes": 30,
-  "theme": "双線形関数のマックスミン",
-  "topic": "双線形関数のマックスミン",
+  "theme": "それぞれ1次の関数のマックスミン",
+  "topic": "それぞれ1次の関数のマックスミン",
   "statement": {
-   "tex": "変数 $x,y,u,v$ は0以上の実数で，$x+y=1$，$u+v=1$ をみたして変化する．\n\\[f=xu-2xv-3yu+4yv\\]\n\\begin{enumerate}\n  \\item $f$ のとり得る値の最大値と最小値を求めよ．\n  \\item 次の2条件がともに成り立つような $k$ の値を求めよ．\n  \\begin{enumerate}\n    \\item 適当な $x,y$ の値をとれば，$u,v$ の値をどのように決めても $f\\geqq k$ となる．\n    \\item 適当な $u,v$ の値をとれば，$x,y$ の値をどのように決めても $f\\leqq k$ となる．\n  \\end{enumerate}\n\\end{enumerate}"
+   "tex": "変数 $x,y,u,v$ は0以上の実数で，$x+y=1$，$u+v=1$ をみたして変化する．\n\\[f=2xu-xv-yu+3yv\\]\n\\begin{enumerate}\n  \\item $f$ のとり得る値の最大値と最小値を求めよ．\n  \\item 次の2条件がともに成り立つような $k$ の値を求めよ．\n  \\begin{enumerate}\n    \\item 適当な $x,y$ の値をとれば，$u,v$ の値をどのように決めても $f\\geqq k$ となる．\n    \\item 適当な $u,v$ の値をとれば，$x,y$ の値をどのように決めても $f\\leqq k$ となる．\n  \\end{enumerate}\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 最大値 $4$，最小値 $-3$　(2) $k=-\\dfrac15$"
+   "tex": "(1) 最大値 $3$，最小値 $-1$　(2) $k=\\dfrac57$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$f=xu-2x(1-u)-3(1-x)u+4(1-x)(1-u)=10xu-6x-7u+4$．\n\n(1) $x,u$ それぞれ1次なので四隅で：$f(1,1)=1$，$f(1,0)=-2$，$f(0,1)=-3$，$f(0,0)=4$．\\textbf{最大値 $4$，最小値 $-3$}．\n\n(2) (a) $\\min_uf=\\min(4x-3,\\ 4-6x)$ の最大は $x=\\frac7{10}$ で $-\\frac15$．よって (a) $\\iff k\\leqq-\\frac15$．\n(b) $\\max_xf=\\max(3u-2,\\ 4-7u)$ の最小は $u=\\frac35$ で $-\\frac15$．(b) $\\iff k\\geqq-\\frac15$．$\\boldsymbol{k=-\\dfrac15}$．"
+    "tex": "$y=1-x$，$v=1-u$（$0\\leqq x\\leqq1$，$0\\leqq u\\leqq1$）を代入して整理すると $f=7xu-4x-4u+3$．\n\n(1) $x$ を固定すると $u$ の1次式，$u$ を固定すると $x$ の1次式なので，最大・最小は四隅でとる．$f(1,1)=2$，$f(1,0)=-1$，$f(0,1)=-1$，$f(0,0)=3$．\\textbf{最大値 $3$，最小値 $-1$}．\n\n(2) (a) $x$ を固定したときの $u$ についての最小値は $\\min(f|_{u=0},f|_{u=1})=\\min(3-4x,\\ 3x-1)$．これを最大にする $x$ は $3-4x=3x-1$ の $x=\\frac47$ で，最大値 $\\frac57$．よって (a) $\\iff k\\leqq\\frac57$．\n(b) $u$ を固定したときの $x$ についての最大値は $\\max(f|_{x=0},f|_{x=1})=\\max(3-4u,\\ 3u-1)$．これを最小にする $u$ は $u=\\frac47$ で，最小値 $\\frac57$．よって (b) $\\iff k\\geqq\\frac57$．\n以上から $\\boldsymbol{k=\\dfrac57}$．"
    }
   ],
   "idea": {
-   "tex": "$y=1-x$，$v=1-u$ を代入すると $f$ は $x,u$ それぞれについて1次．「$\\exists x\\forall u\\ f\\geqq k$」は $\\max_x\\min_uf\\geqq k$，「$\\exists u\\forall x\\ f\\leqq k$」は $\\min_u\\max_xf\\leqq k$．端点同士でなく，2本の1次関数の交点が答えになる．"
+   "tex": "$y=1-x$，$v=1-u$ を代入すると $f$ は $x,u$ それぞれについて1次．「$\\exists x\\forall u\\ f\\geqq k$」は $\\max_x\\min_uf\\geqq k$，「$\\exists u\\forall x\\ f\\leqq k$」は $\\min_u\\max_xf\\leqq k$．答えは四隅ではなく，2本の1次関数の交点で決まる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 最大値：4 ; 最小値：-3\n(2) $k$：-1/5"
+   "spec": "(1) 最大値：3 ; 最小値：-1\n(2) $k$：5/7"
   },
   "methods": [],
   "tags": [
@@ -2728,7 +2734,8 @@
    "量化の順序"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

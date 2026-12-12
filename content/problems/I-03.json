@@ -3645,20 +3645,24 @@
   "theme": "$x^2+xy+y^2$ の連立方程式と $120^\\circ$",
   "topic": "$x^2+xy+y^2$ の連立方程式と $120^\\circ$",
   "statement": {
-   "tex": "正の数 $x,y,z$ が\n\\[x^2+xy+y^2=3,\\qquad y^2+yz+z^2=4,\\qquad z^2+zx+x^2=7\\]\nをみたす．\n\\begin{enumerate}\n  \\item 点Oから長さ $x,y,z$ の線分OA，OB，OCを互いに $120^\\circ$ の角をなすようにとると，三角形ABCの3辺の長さはいくらか．また，三角形ABCの形を答えよ．\n  \\item $xy+yz+zx$ の値を求めよ．\n  \\item $x+y+z$ の値を求め，$x,y,z$ を求めよ．\n\\end{enumerate}"
+   "tex": "正の数 $x,y,z$ が\n\\[x^2+xy+y^2=9,\\qquad y^2+yz+z^2=16,\\qquad z^2+zx+x^2=25\\]\nをみたす．\n\\begin{enumerate}\n  \\item 点Oから長さ $x,y,z$ の線分OA，OB，OCを互いに $120^\\circ$ の角をなすようにとると，三角形ABCの3辺の長さはいくらか．また，三角形ABCの形を答えよ．\n  \\item $xy+yz+zx$ の値を求めよ．\n  \\item $x+y+z$ の値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathrm{AB}=\\sqrt3$，$\\mathrm{BC}=2$，$\\mathrm{CA}=\\sqrt7$，$\\angle\\mathrm B=90^\\circ$ の直角三角形　(2) $xy+yz+zx=4$　(3) $x+y+z=\\sqrt{13}，\\ x=\\dfrac5{\\sqrt{13}},\\ y=\\dfrac2{\\sqrt{13}},\\ z=\\dfrac6{\\sqrt{13}}$"
+   "tex": "(1) $\\mathrm{AB}=3$，$\\mathrm{BC}=4$，$\\mathrm{CA}=5$，$\\angle\\mathrm B=90^\\circ$ の直角三角形　(2) $8\\sqrt3$　(3) $\\sqrt{25+12\\sqrt3}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 余弦定理 $\\mathrm{AB}^2=x^2+y^2-2xy\\cos120^\\circ=x^2+xy+y^2$．\\textbf{AB$=\\sqrt3$，BC$=2$，CA$=\\sqrt7$}．$3+4=7$ より \\textbf{$\\angle\\mathrm{B}=90^\\circ$ の直角三角形}．\n\n(2) $\\triangle\\mathrm{ABC}=\\frac12\\cdot\\sqrt3\\cdot2=\\sqrt3$．3つの三角形の和として $\\frac12\\sin120^\\circ(xy+yz+zx)=\\frac{\\sqrt3}4(xy+yz+zx)$．$\\boldsymbol{xy+yz+zx=4}$．\n\n(3) 3式の和から $2(x^2+y^2+z^2)+4=14$，$x^2+y^2+z^2=5$．$(x+y+z)^2=5+8=13$．$\\boldsymbol{x+y+z=\\sqrt{13}}$．\n第1式と第3式の差 $(z-y)(x+y+z)=4$ から $z-y=\\frac4{\\sqrt{13}}$，第3式と第2式の差から $x-y=\\frac3{\\sqrt{13}}$．\n$\\boldsymbol{x=\\dfrac5{\\sqrt{13}},\\ y=\\dfrac2{\\sqrt{13}},\\ z=\\dfrac6{\\sqrt{13}}}$（3式をみたすことは代入で確かめられる）．"
+    "tex": "(1) 余弦定理より $\\mathrm{AB}^2=x^2+y^2-2xy\\cos120^\\circ=x^2+xy+y^2=9$．同様に $\\mathrm{BC}^2=16$，$\\mathrm{CA}^2=25$．\\textbf{AB$=3$，BC$=4$，CA$=5$} で，$9+16=25$ より \\textbf{$\\angle\\mathrm B=90^\\circ$ の直角三角形}．（3つの $120^\\circ$ の和は $360^\\circ$ なので，O は三角形の内部にある．）\n\n(2) $\\triangle\\mathrm{ABC}=\\frac12\\cdot3\\cdot4=6$．一方，これは $\\triangle\\mathrm{OAB}$，$\\triangle\\mathrm{OBC}$，$\\triangle\\mathrm{OCA}$ の和で $\\frac12\\sin120^\\circ(xy+yz+zx)=\\frac{\\sqrt3}4(xy+yz+zx)$．\nよって $xy+yz+zx=\\frac{24}{\\sqrt3}=\\boldsymbol{8\\sqrt3}$．\n\n(3) 3式の和から $2(x^2+y^2+z^2)+(xy+yz+zx)=50$，$x^2+y^2+z^2=25-4\\sqrt3$．\n$(x+y+z)^2=x^2+y^2+z^2+2(xy+yz+zx)=25-4\\sqrt3+16\\sqrt3=25+12\\sqrt3$．\n$x+y+z>0$ より $\\boldsymbol{x+y+z=\\sqrt{25+12\\sqrt3}}$．"
    }
   ],
   "idea": {
    "tex": "$x^2+xy+y^2$ は $120^\\circ$ をはさむ2辺 $x,y$ の対辺の長さの2乗．3つの式を1点から $120^\\circ$ ずつ開いた3本の線分で実現すると，外側の三角形の面積と辺から $xy+yz+zx$ が出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述\n(2) 8sqrt(3)\n(3) sqrt(25+12sqrt(3))"
   },
   "methods": [],
   "tags": [
@@ -3667,7 +3671,8 @@
    "フェルマー点"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

@@ -3854,20 +3854,24 @@
   "theme": "整数値多項式と連続する4つの値",
   "topic": "整数値多項式と連続する4つの値",
   "statement": {
-   "tex": "$f(x)$ を実数係数の3次以下の多項式とし，$\\binom x1=x$，$\\binom x2=\\dfrac{x(x-1)}2$，$\\binom x3=\\dfrac{x(x-1)(x-2)}6$ とおく．\n\\begin{enumerate}\n  \\item $f(x)=A\\binom x3+B\\binom x2+C\\binom x1+D$ をみたす実数 $A,B,C,D$ がただ1組存在することを示せ．\n  \\item 「すべての整数 $n$ に対して $f(n)$ が整数」であることは，「$f(0),f(1),f(2),f(3)$ がすべて整数」であることと同値であることを示せ．\n  \\item $f(0)=0$，$f(1)=1$，$f(2)=3$，$f(3)=7$ をみたす $f(x)$ を求め，$x^3$ の係数を答えよ．\n\\end{enumerate}"
+   "tex": "$f(x)$ を実数係数の3次以下の多項式とし，$\\binom x1=x$，$\\binom x2=\\dfrac{x(x-1)}2$，$\\binom x3=\\dfrac{x(x-1)(x-2)}6$ とおく．\n\\begin{enumerate}\n  \\item $f(x)=A\\binom{x-1}3+B\\binom{x-1}2+C\\binom{x-1}1+D$ をみたす実数 $A,B,C,D$ がただ1組存在することを示せ．\n  \\item 「すべての整数 $n$ に対して $f(n)$ が整数」であることは，「$f(1),f(2),f(3),f(4)$ がすべて整数」であることと同値であることを示せ．\n  \\item $f(1)=1$，$f(2)=1$，$f(3)=2$，$f(4)=5$ をみたす $f(x)$ を求め，$f(10)$ の値を答えよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $f(x)=\\dbinom x3+\\dbinom x2+x=\\dfrac{x^3+5x}6，\\ \\dfrac16$"
+   "tex": "(1) 証明　(2) 証明　(3) $f(x)=\\dbinom{x-1}3+\\dbinom{x-1}2+1$，$f(10)=121$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\binom x3,\\binom x2,\\binom x1,1$ は次数が3，2，1，0 なので，上の次数から係数を順に決められる．$\\blacksquare$\n\n(2) $\\Rightarrow$ は明らか．$\\Leftarrow$：$D=f(0)$，$C=f(1)-D$，$B=f(2)-2C-D$，$A=f(3)-3B-3C-D$ はすべて整数．\n$\\binom nk$ は任意の整数 $n$ で整数（$n<0$ でも連続整数の積が $k!$ で割り切れる）．$\\blacksquare$\n\n(3) $D=0,C=1,B=1,A=1$．$\\boldsymbol{f(x)=\\dbinom x3+\\dbinom x2+x=\\dfrac{x^3+5x}6}$，$x^3$ の係数 $\\boldsymbol{\\dfrac16}$．"
+    "tex": "(1) $\\binom{x-1}3,\\binom{x-1}2,\\binom{x-1}1,1$ の次数はそれぞれ $3,2,1,0$ で，最高次の係数は $0$ でない．よって $f(x)$ の $x^3$ の係数から $A$ が，次に $x^2$ の係数から $B$ が，…と上の次数から順にただ1通りに決まる．$\\blacksquare$\n\n(2) $\\Rightarrow$ は明らか．$\\Leftarrow$：$x=1,2,3,4$ を代入すると，$\\binom{x-1}k$ の値は順に決まり，\n$f(1)=D$，$f(2)=C+D$，$f(3)=B+2C+D$，$f(4)=A+3B+3C+D$．\nよって $D=f(1)$，$C=f(2)-D$，$B=f(3)-2C-D$，$A=f(4)-3B-3C-D$ はすべて整数．\nまた $\\binom mk$ は任意の整数 $m$ で整数である（$m\\geqq k$ なら組合せの数．$0\\leqq m<k$ なら $0$．$m<0$ なら $\\binom mk=(-1)^k\\binom{k-m-1}k$）．よってすべての整数 $n$ で $f(n)$ は整数．$\\blacksquare$\n\n(3) $D=1$，$C=0$，$B=2-0-1=1$，$A=5-3-0-1=1$．$\\boldsymbol{f(x)=\\dbinom{x-1}3+\\dbinom{x-1}2+1}$．\n$f(10)=\\binom93+\\binom92+1=84+36+1=\\boldsymbol{121}$．"
    }
   ],
   "idea": {
-   "tex": "$f(x)=A\\binom x3+B\\binom x2+C\\binom x1+D$ と表すと，$f(0),f(1),f(2),f(3)$ から $D,C,B,A$ が順に整数と決まる．$\\binom n k$ はすべての整数 $n$ で整数．"
+   "tex": "$f(x)$ を $\\binom{x-1}k$ の組合せで表すと，$f(1),f(2),f(3),f(4)$ から係数が順に整数と決まる．$\\binom mk$ はすべての整数 $m$ で整数なので，連続する4つの整数での値が整数なら，すべての整数で整数になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 証明\n(2) 証明\n(3) 記述"
   },
   "methods": [],
   "tags": [
@@ -3876,7 +3880,8 @@
    "階差"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

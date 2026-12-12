@@ -3546,27 +3546,27 @@
   "field": "II-08",
   "level": 4,
   "minutes": 30,
-  "theme": "消えた変数が隠す条件",
-  "topic": "消えた変数が隠す条件",
+  "theme": "置き換えで消えた実数条件を連立する",
+  "topic": "置き換えで消えた実数条件を連立する",
   "statement": {
-   "tex": "連立方程式\n\\[x+y+z=a,\\qquad xy=z,\\qquad x^2+y^2=4\\]\nが実数解 $(x,y,z)$ をもつような実数 $a$ の値の範囲を求めよ．"
+   "tex": "連立方程式\n\\[x+y-z=a,\\qquad xy=z,\\qquad x^2+y^2=2\\]\nが実数解 $(x,y,z)$ をもつような実数 $a$ の値の範囲を求めよ．"
   },
   "answer": {
-   "tex": "$-\\dfrac52\\leqq a\\leqq2+2\\sqrt2$"
+   "tex": "$-3\\leqq a\\leqq\\dfrac32$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x+y=a-z$，$xy=z$．第3式は $(a-z)^2-2z=4$ ……①．$x,y$ 実数 $\\iff(a-z)^2\\geqq4z$ ……②．\n①のもとで②は $4+2z\\geqq4z$，$z\\leqq2$．①から $(a-z)^2=4+2z$，$z\\geqq-2$ で $a=z\\pm\\sqrt{4+2z}$（$-2\\leqq z\\leqq2$）．\n$z+\\sqrt{4+2z}$ は増加で $[-2,\\ 2+2\\sqrt2]$．$z-\\sqrt{4+2z}$ は $z=-\\frac32$ で最小 $-\\frac52$，最大は $z=2$ で $2-2\\sqrt2$．\n$\\boldsymbol{-\\dfrac52\\leqq a\\leqq2+2\\sqrt2}$．"
+    "tex": "$x+y=a+z$，$xy=z$ と書ける．第3式は $(x+y)^2-2xy=2$ より $(a+z)^2-2z=2$ ……①．\n$x,y$ が実数 $\\iff(x+y)^2-4xy\\geqq0\\iff(a+z)^2\\geqq4z$ ……②．\n①のもとで②は $2+2z\\geqq4z$，すなわち $z\\leqq1$．また①から $(a+z)^2=2+2z\\geqq0$ で $z\\geqq-1$，$a=-z\\pm\\sqrt{2+2z}$（$-1\\leqq z\\leqq1$）．\n$g(z)=-z+\\sqrt{2+2z}$ は $g'(z)=-1+\\frac1{\\sqrt{2+2z}}$ より $z=-\\frac12$ で最大値 $\\frac32$，$g(-1)=1$，$g(1)=1$ なので値域は $\\left[1,\\frac32\\right]$．\n$h(z)=-z-\\sqrt{2+2z}$ は減少で，$h(-1)=1$，$h(1)=-3$ なので値域は $[-3,1]$．\nよって $\\boldsymbol{-3\\leqq a\\leqq\\dfrac32}$．"
    }
   ],
   "idea": {
-   "tex": "$x+y=a-z$，$xy=z$ と書き直すと，$x,y$ が実数である条件 $(x+y)^2-4xy\\geqq0$ は第3式には現れない．$z$ の範囲に効く隠れた条件を連立して，$a=z\\pm\\sqrt{\\cdots}$ の値域を調べる．"
+   "tex": "$x+y$ と $xy$ で書き直すと，$x,y$ が実数である条件 $(x+y)^2-4xy\\geqq0$ は式から消えてしまう．消えた条件を $z$ の範囲として連立し，$a=-z\\pm\\sqrt{\\cdots}$ の値域を調べる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "-5/2<=a<=2+2sqrt(2)"
+   "spec": "-3<=a<=3/2"
   },
   "methods": [],
   "tags": [
@@ -3575,7 +3575,8 @@
    "解と係数の関係"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -3592,29 +3593,29 @@
   "schema": "lemma.problem/1",
   "kind": "written",
   "field": "II-08",
-  "level": 4,
+  "level": 3,
   "minutes": 30,
-  "theme": "入れ替え対称な連立3次方程式の解がすべて実数",
-  "topic": "入れ替え対称な連立3次方程式の解がすべて実数",
+  "theme": "入れ替え対称な連立2次方程式の解がすべて実数",
+  "topic": "入れ替え対称な連立2次方程式の解がすべて実数",
   "statement": {
-   "tex": "$x,y$ についての連立方程式\n\\[x^3+ax-y=0,\\qquad y^3+ay-x=0\\]\nの解（複素数の範囲で考える）がすべて実数であるための，実数 $a$ の条件を求めよ．"
+   "tex": "$x,y$ についての連立方程式\n\\[x^2+y=a,\\qquad y^2+x=a\\]\nの解（複素数の範囲で考える）がすべて実数であるための，実数 $a$ の条件を求めよ．"
   },
   "answer": {
-   "tex": "$a\\leqq-2$"
+   "tex": "$a\\geqq\\dfrac34$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "和：$(x+y)(x^2-xy+y^2+a-1)=0$．差：$(x-y)(x^2+xy+y^2+a+1)=0$．\n(i) $x+y=0,x-y=0$：$(0,0)$．(ii) $x=y$，$x^2=1-a$．(iii) $x=-y$，$x^2=-a-1$．\n(iv) $x^2-xy+y^2=1-a$，$x^2+xy+y^2=-1-a$：$xy=-1$，$x^2+y^2=-a$．複素数の範囲で必ず解をもち，実数となるのは $(x\\pm y)^2=-a\\mp2\\geqq0$ すなわち $a\\leqq-2$．\nすべて実数 $\\iff a\\leqq1,\\ a\\leqq-1,\\ a\\leqq-2$．$\\boldsymbol{a\\leqq-2}$．"
+    "tex": "2式の差をとると $x^2-y^2-(x-y)=0$，すなわち $(x-y)(x+y-1)=0$．\n(i) $x=y$ のとき：$x^2+x-a=0$．複素数の範囲で必ず解をもち，実数解である条件は $1+4a\\geqq0$．\n(ii) $x+y=1$ のとき：$y=1-x$ を代入して $x^2-x+1-a=0$．複素数の範囲で必ず解をもち，実数解である条件は $1-4(1-a)\\geqq0$，すなわち $a\\geqq\\frac34$．\n逆に (i)(ii) で得た $(x,y)$ はもとの連立方程式をみたす．すべての解が実数 $\\iff a\\geqq-\\frac14$ かつ $a\\geqq\\frac34$．よって $\\boldsymbol{a\\geqq\\dfrac34}$．"
    }
   ],
   "idea": {
-   "tex": "$f(x,y)=0$，$f(y,x)=0$ 型は和と差をとって $(x+y)(\\cdots)=0$，$(x-y)(\\cdots)=0$ に分解．「すべての解が実数」は，複素数の範囲で現れる解をもれなく調べる全称命題．"
+   "tex": "$f(x,y)=0$，$f(y,x)=0$ 型は差をとって $(x-y)(\\cdots)=0$ と分ける．「すべての解が実数」は，複素数の範囲で現れる解をもれなく調べる全称命題で，どちらの場合の解も実数でなければならない．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "a<=-2"
+   "spec": "a>=3/4"
   },
   "methods": [],
   "tags": [
@@ -3623,7 +3624,8 @@
    "複素数解"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -5356,20 +5358,20 @@
   "theme": "偶奇で有理数解の候補を絞る",
   "topic": "偶奇で有理数解の候補を絞る",
   "statement": {
-   "tex": "$f(x)=8x^4-2x^3-5x^2-13x-3$ とする．\n\\begin{enumerate}\n  \\item $f(0)$，$f(1)$ がともに奇数であることを用いて，$f(x)=0$ は整数解をもたないことを示せ．\n  \\item 有理数解の候補 $\\pm\\frac pq$（$p\\in\\{1,3\\}$，$q\\in\\{1,2,4,8\\}$）は全部で何個あるか．\n  \\item 既約分数 $\\frac pq$（$p$ は奇数）が解ならば $q$ は偶数であることを，$q^4f\\left(\\frac pq\\right)=0$ の各項の偶奇を調べて示せ．\n  \\item $f(x)=0$ の有理数解をすべて求め，$f(x)=0$ を解け．\n\\end{enumerate}"
+   "tex": "$f(x)=8x^4-6x^3+3x^2+5x-3$ とする．\n\\begin{enumerate}\n  \\item $f(0)$，$f(1)$ がともに奇数であることを用いて，$f(x)=0$ は整数解をもたないことを示せ．\n  \\item 有理数解の候補 $\\pm\\frac pq$（$p\\in\\{1,3\\}$，$q\\in\\{1,2,4,8\\}$）は全部で何個あるか．\n  \\item 既約分数 $\\frac pq$（$p$ は奇数）が解ならば $q$ は偶数であることを，$q^4f\\left(\\frac pq\\right)=0$ の各項の偶奇を調べて示せ．\n  \\item $f(x)=0$ の有理数解をすべて求め，$f(x)=0$ を解け．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $16$　(3) 証明　(4) $x=\\dfrac32,\\ -\\dfrac14,\\ \\dfrac{-1\\pm\\sqrt3\\,i}2$"
+   "tex": "(1) 証明　(2) $16$　(3) 証明　(4) $x=\\dfrac12,\\ -\\dfrac34,\\ \\dfrac{1\\pm\\sqrt3\\,i}2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 整数 $n$ について $f(n)$ の偶奇は，$n$ が偶数なら $f(0)=-3$，奇数なら $f(1)=-15$ と同じでいずれも奇数．よって $f(n)\\neq0$．$\\blacksquare$\n\n(2) $\\pm\\frac pq$ は $\\frac11,\\frac12,\\frac14,\\frac18,\\frac31,\\frac32,\\frac34,\\frac38$ とその符号違いで $\\boldsymbol{16}$ 個．\n\n(3) $8p^4-2p^3q-5p^2q^2-13pq^3-3q^4=0$．$q$ が奇数なら（$p$ も奇数で）前の2項は偶数，後の3項は奇数なので，左辺は奇数で0にならない．$\\blacksquare$\n\n(4) (3) より $q\\in\\{2,4,8\\}$ で候補は12個に減る．代入すると $f\\left(\\frac32\\right)=0$，$f\\left(-\\frac14\\right)=0$ で，他は0にならない．\\textbf{有理数解 $\\dfrac32,\\ -\\dfrac14$}．\n$f(x)=(2x-3)(4x+1)(x^2+x+1)$．$\\boldsymbol{x=\\dfrac32,\\ -\\dfrac14,\\ \\dfrac{-1\\pm\\sqrt3\\,i}2}$．"
+    "tex": "(1) 整数 $n$ について，$f(n)$ の偶奇は，$n$ が偶数なら $f(0)=-3$ と，奇数なら $f(1)=7$ と同じで，いずれも奇数．よって $f(n)\\neq0$．$\\blacksquare$\n\n(2) $\\frac pq$ は $\\frac11,\\frac12,\\frac14,\\frac18,\\frac31,\\frac32,\\frac34,\\frac38$ の8通りで，符号を合わせて $\\boldsymbol{16}$ 個．\n\n(3) $q^4f\\left(\\frac pq\\right)=8p^4-6p^3q+3p^2q^2+5pq^3-3q^4=0$．$q$ が奇数なら（$p$ も奇数なので）前の2項は偶数，後の3項はいずれも奇数で，和は奇数となり $0$ にならない．よって $q$ は偶数．$\\blacksquare$\n\n(4) (3) より $q\\in\\{2,4,8\\}$ で，候補は12個に減る．代入すると $f\\left(\\frac12\\right)=0$，$f\\left(-\\frac34\\right)=0$ で，他は $0$ にならない．\\textbf{有理数解 $\\dfrac12,\\ -\\dfrac34$}．\n$f(x)=(2x-1)(4x+3)(x^2-x+1)$ より $\\boldsymbol{x=\\dfrac12,\\ -\\dfrac34,\\ \\dfrac{1\\pm\\sqrt3\\,i}2}$．"
    }
   ],
   "idea": {
-   "tex": "整数係数の方程式の有理数解 $\\frac pq$ は「$p\\mid$ 定数項，$q\\mid$ 最高次の係数」．候補が多いときは，$\\frac pq$ を代入して分母を払った式の偶奇（や余り）を見て，代入する前に候補をまとめて消す．"
+   "tex": "整数係数の方程式の有理数解 $\\frac pq$ は「$p\\mid$ 定数項，$q\\mid$ 最高次の係数」．候補が多いときは，$\\frac pq$ を代入して分母を払った式の偶奇を見て，代入する前に候補をまとめて消す．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -5382,7 +5384,8 @@
    "候補の削減"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -5404,24 +5407,24 @@
   "theme": "因数分解できる3次方程式の「異なる3個」",
   "topic": "因数分解できる3次方程式の「異なる3個」",
   "statement": {
-   "tex": "$k$ を実数として，3次方程式 $x^3+(k-2)x^2-kx-2k=0$ ……① を考える．\n\\begin{enumerate}\n  \\item ①は $k$ によらず $x=2$ を解にもつことを示し，左辺を因数分解せよ．\n  \\item ①が異なる3個の実数解をもつような $k$ の範囲を求めよ．\n  \\item ①の異なる実数解がちょうど2個となる $k$ をすべて求め，それぞれの解を答えよ．\n\\end{enumerate}"
+   "tex": "$k$ を実数として，3次方程式 $x^3+(k-1)x^2-3kx+2k=0$ ……① を考える．\n\\begin{enumerate}\n  \\item ①は $k$ によらず $x=1$ を解にもつことを示し，左辺を因数分解せよ．\n  \\item ①が異なる3個の実数解をもつような $k$ の範囲を求めよ．\n  \\item ①の異なる実数解がちょうど2個となる $k$ をすべて求め，それぞれの解を答えよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(x-2)(x^2+kx+k)$　(2) $k<-\\dfrac43,\\ -\\dfrac43<k<0,\\ k>4$　(3) $k=0$（$x=0,2$），$k=4$（$x=-2,2$），$k=-\\dfrac43$（$x=2,-\\dfrac23$）"
+   "tex": "(1) $(x-1)(x^2+kx-2k)$　(2) $k<-8,\\ 0<k<1,\\ k>1$　(3) $k=0$（$x=0,1$），$k=-8$（$x=1,4$），$k=1$（$x=1,-2$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x=2$ を代入して $8+4k-8-2k-2k=0$．$\\boldsymbol{(x-2)(x^2+kx+k)}$．\n\n(2) $x^2+kx+k=0$ が異なる2実数解をもち，$x=2$ を解にもたない：$k^2-4k>0$，$4+3k\\neq0$．\n$\\boldsymbol{k<-\\dfrac43,\\ -\\dfrac43<k<0,\\ k>4}$．\n\n(3) 2次式が重解（$k=0,4$）か，$x=2$ を解にもつ（$k=-\\frac43$）とき．\n$\\boldsymbol{k=0}$：$x=0,2$．$\\boldsymbol{k=4}$：$x=-2,2$．$\\boldsymbol{k=-\\dfrac43}$：$x^2-\\frac43x-\\frac43=(x-2)\\left(x+\\frac23\\right)$ で $x=2,-\\dfrac23$．"
+    "tex": "(1) $x=1$ を代入すると $1+k-1-3k+2k=0$．よって左辺は $x-1$ で割り切れ，$\\boldsymbol{(x-1)(x^2+kx-2k)}$．\n\n(2) $x^2+kx-2k=0$ が異なる2つの実数解をもち，それが $x=1$ でない条件．判別式 $k^2+8k>0$ より $k<-8$ または $k>0$．$x=1$ を代入すると $1-k$ なので $k\\neq1$．\n$\\boldsymbol{k<-8,\\ 0<k<1,\\ k>1}$．\n\n(3) 2次式が重解をもつ（$k=0,-8$）か，$x=1$ を解にもつ（$k=1$）とき．\n$\\boldsymbol{k=0}$：$x^2=0$ より解は $x=0,1$．$\\boldsymbol{k=-8}$：$x^2-8x+16=(x-4)^2$ より $x=1,4$．$\\boldsymbol{k=1}$：$x^2+x-2=(x-1)(x+2)$ より $x=1,-2$．"
    }
   ],
   "idea": {
-   "tex": "1つの解 $x=2$ が見つかれば残りは2次方程式．「異なる3個」には判別式 $>0$ に加え，2次方程式が $x=2$ を解にもたない条件が必要．重解の可能性は2通り（2次式自身の重解と $x=2$ との重なり）．"
+   "tex": "1つの解 $x=1$ が見つかれば残りは2次方程式．「異なる3個」には判別式 $>0$ に加え，2次方程式が $x=1$ を解にもたない条件が要る．解が重なるのは，2次式自身の重解と $x=1$ との重なりの2通り．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) (x-2)(x^2+kx+k)\n(2) 記述\n(3) $k$：{0, 4, -4/3}"
+   "spec": "(1) (x-1)(x^2+kx-2k)\n(2) 記述\n(3) $k$：{0, -8, 1}"
   },
   "methods": [],
   "tags": [
@@ -5430,7 +5433,8 @@
    "実数解の個数"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -5452,16 +5456,16 @@
   "theme": "解の積を関数の値で読む",
   "topic": "解の積を関数の値で読む",
   "statement": {
-   "tex": "4次方程式 $x^4-3x^3+2x^2+5x-1=0$ の4つの解を $\\alpha,\\beta,\\gamma,\\delta$ とする．次の値を求めよ．\n\\begin{enumerate}\n  \\item $(2-\\alpha)(2-\\beta)(2-\\gamma)(2-\\delta)$\n  \\item $(\\alpha^2+1)(\\beta^2+1)(\\gamma^2+1)(\\delta^2+1)$\n  \\item $(\\alpha^2-\\alpha+1)(\\beta^2-\\beta+1)(\\gamma^2-\\gamma+1)(\\delta^2-\\delta+1)$\n\\end{enumerate}"
+   "tex": "4次方程式 $x^4+2x^3-x^2+3x-2=0$ の4つの解を $\\alpha,\\beta,\\gamma,\\delta$ とする．次の値を求めよ．\n\\begin{enumerate}\n  \\item $(1-\\alpha)(1-\\beta)(1-\\gamma)(1-\\delta)$\n  \\item $(\\alpha^2+4)(\\beta^2+4)(\\gamma^2+4)(\\delta^2+4)$\n  \\item $(\\alpha^2+\\alpha+1)(\\beta^2+\\beta+1)(\\gamma^2+\\gamma+1)(\\delta^2+\\delta+1)$\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $9$　(2) $68$　(3) $36$"
+   "tex": "(1) $3$　(2) $424$　(3) $21$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$f(x)=x^4-3x^3+2x^2+5x-1=(x-\\alpha)(x-\\beta)(x-\\gamma)(x-\\delta)$．\n\n(1) $f(2)=16-24+8+10-1=\\boldsymbol9$．\n\n(2) $\\alpha^2+1=(\\alpha-i)(\\alpha+i)$．積 $=f(i)f(-i)$．$f(i)=1+3i-2+5i-1=-2+8i$，$f(-i)=-2-8i$．$\\boldsymbol{68}$．\n\n(3) $t^2-t+1=0$ の解 $\\rho,\\bar\\rho$（$\\rho=\\frac{1+\\sqrt3i}2$，$\\rho^3=-1$）で $\\alpha^2-\\alpha+1=(\\alpha-\\rho)(\\alpha-\\bar\\rho)$．積 $=f(\\rho)f(\\bar\\rho)=|f(\\rho)|^2$．\n$\\rho^2=\\rho-1$，$\\rho^3=-1$，$\\rho^4=-\\rho$ より $f(\\rho)=-\\rho+3+2(\\rho-1)+5\\rho-1=6\\rho$．$|f(\\rho)|^2=\\boldsymbol{36}$．"
+    "tex": "$f(x)=x^4+2x^3-x^2+3x-2=(x-\\alpha)(x-\\beta)(x-\\gamma)(x-\\delta)$．\n\n(1) $f(1)=1+2-1+3-2=\\boldsymbol3$．\n\n(2) $\\alpha^2+4=(\\alpha-2i)(\\alpha+2i)$ なので，積は $f(2i)f(-2i)$．\n$f(2i)=16-16i+4+6i-2=18-10i$，$f(-2i)=18+10i$．積は $18^2+10^2=\\boldsymbol{424}$．\n\n(3) $t^2+t+1=0$ の解を $\\omega,\\bar\\omega$ とすると $\\alpha^2+\\alpha+1=(\\alpha-\\omega)(\\alpha-\\bar\\omega)$ で，積は $f(\\omega)f(\\bar\\omega)$．\n$\\omega^3=1$，$\\omega^2=-\\omega-1$ より $f(\\omega)=\\omega+2-\\omega^2+3\\omega-2=4\\omega-\\omega^2=5\\omega+1$．\n$f(\\omega)f(\\bar\\omega)=(5\\omega+1)(5\\bar\\omega+1)=25\\omega\\bar\\omega+5(\\omega+\\bar\\omega)+1=25-5+1=\\boldsymbol{21}$．"
    }
   ],
   "idea": {
@@ -5469,7 +5473,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 9\n(2) 68\n(3) 36"
+   "spec": "(1) 3\n(2) 424\n(3) 21"
   },
   "methods": [],
   "tags": [
@@ -5478,7 +5482,8 @@
    "複素数"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -5500,24 +5505,24 @@
   "theme": "$x^2-yz$ 型の巡回連立方程式と比の公式",
   "topic": "$x^2-yz$ 型の巡回連立方程式と比の公式",
   "statement": {
-   "tex": "$a=x^2-yz$，$b=y^2-zx$，$c=z^2-xy$ とおく．\n\\begin{enumerate}\n  \\item $a-b=(x-y)(x+y+z)$ を示せ．\n  \\item $a^2-bc=x(x^3+y^3+z^3-3xyz)$ を示せ．同様に $b^2-ca$，$c^2-ab$ も表せ．\n  \\item 連立方程式 $x^2-yz=7$，$y^2-zx=-5$，$z^2-xy=1$ を，$x+y+z>0$ のもとで解け．\n\\end{enumerate}"
+   "tex": "$a=x^2-yz$，$b=y^2-zx$，$c=z^2-xy$ とおく．\n\\begin{enumerate}\n  \\item $a-c=(x-z)(x+y+z)$ を示せ．\n  \\item $b^2-ca=y(x^3+y^3+z^3-3xyz)$ を示せ．同様に $a^2-bc$，$c^2-ab$ も表せ．\n  \\item 連立方程式 $x^2-yz=1$，$y^2-zx=-5$，$z^2-xy=7$ を，$x+y+z>0$ のもとで解け．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $(x,y,z)=(3,1,2)$"
+   "tex": "(1) 証明　(2) 証明（$a^2-bc=x(x^3+y^3+z^3-3xyz)$，$c^2-ab=z(x^3+y^3+z^3-3xyz)$）　(3) $(x,y,z)=(2,1,3)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $a-b=x^2-y^2+z(x-y)=(x-y)(x+y+z)$．$\\blacksquare$\n\n(2) 展開すると $a^2-bc=x^4-2x^2yz+y^2z^2-(y^2z^2-xy^3-xz^3+x^2yz)=x^4+xy^3+xz^3-3x^2yz=x(x^3+y^3+z^3-3xyz)$．$\\blacksquare$\n同様に $b^2-ca=y(x^3+y^3+z^3-3xyz)$，$c^2-ab=z(x^3+y^3+z^3-3xyz)$．\n\n(3) $a=7$，$b=-5$，$c=1$．$a^2-bc=54$，$b^2-ca=18$，$c^2-ab=36$．\n$K=x^3+y^3+z^3-3xyz$ について，$K=0$ なら $a^2=bc$ となるが $49\\neq-5$ なので $K\\neq0$．よって $x:y:z=54:18:36=3:1:2$．\n$x=3t$，$y=t$，$z=2t$ を第1式に代入：$9t^2-2t^2=7$，$t=\\pm1$．$x+y+z=6t>0$ より $t=1$．$\\boldsymbol{(x,y,z)=(3,1,2)}$．"
+    "tex": "(1) $a-c=x^2-z^2+y(x-z)=(x-z)(x+y+z)$．$\\blacksquare$\n\n(2) $ca=(z^2-xy)(x^2-yz)=x^2z^2-yz^3-x^3y+xy^2z$．\n$b^2=y^4-2xy^2z+x^2z^2$．\n$b^2-ca=y^4+yz^3+x^3y-3xy^2z=y(x^3+y^3+z^3-3xyz)$．$\\blacksquare$\n文字を巡回させて $a^2-bc=x(x^3+y^3+z^3-3xyz)$，$c^2-ab=z(x^3+y^3+z^3-3xyz)$．\n\n(3) $a=1$，$b=-5$，$c=7$．$a^2-bc=1+35=36$，$b^2-ca=25-7=18$，$c^2-ab=49+5=54$．\n$K=x^3+y^3+z^3-3xyz$ について，$K=0$ なら $a^2=bc$ となるが $1\\neq-35$ なので $K\\neq0$．よって $x:y:z=36:18:54=2:1:3$．\n$x=2t$，$y=t$，$z=3t$ を第1式に代入して $4t^2-3t^2=1$，$t=\\pm1$．$x+y+z=6t>0$ より $t=1$．\n$\\boldsymbol{(x,y,z)=(2,1,3)}$（第2式 $1-6=-5$，第3式 $9-2=7$ もみたす）．"
    }
   ],
   "idea": {
-   "tex": "$a=x^2-yz$，$b=y^2-zx$，$c=z^2-xy$ について，差は $(x-y)(x+y+z)$ などで共通因数をもつ．さらに $a^2-bc=x(x^3+y^3+z^3-3xyz)$ が成り立つので，$x:y:z=(a^2-bc):(b^2-ca):(c^2-ab)$ と一気に比が出る．"
+   "tex": "$a=x^2-yz$，$b=y^2-zx$，$c=z^2-xy$ について，差は $(x-z)(x+y+z)$ などの共通因数をもつ．さらに $a^2-bc=x(x^3+y^3+z^3-3xyz)$ などが成り立つので，$x:y:z=(a^2-bc):(b^2-ca):(c^2-ab)$ と一気に比が出る．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 証明\n(2) 証明\n(3) $(x,y,z)$：(3, 1, 2)"
+   "spec": "(1) 証明\n(2) 証明\n(3) $(x,y,z)$：(2, 1, 3)"
   },
   "methods": [],
   "tags": [
@@ -5526,7 +5531,8 @@
    "恒等式"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

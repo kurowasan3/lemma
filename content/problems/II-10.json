@@ -1637,20 +1637,20 @@
   "theme": "楕円の弧と線分になる2つの像",
   "topic": "楕円の弧と線分になる2つの像",
   "statement": {
-   "tex": "$\\theta$ が $0\\leqq\\theta\\leqq\\dfrac\\pi2$ の範囲を変化するとき，$u=2\\cos\\theta+\\sin\\theta$，$v=\\cos\\theta+2\\sin\\theta$ とする．\n\\begin{enumerate}\n  \\item 点 $(u+v,\\ u-v)$ の描く図形を求めよ．\n  \\item 点 $(uv,\\ u^2+v^2)$ の描く図形を求めよ．\n\\end{enumerate}"
+   "tex": "$\\theta$ が $0\\leqq\\theta\\leqq\\dfrac\\pi2$ の範囲を変化するとき，$u=3\\cos\\theta+\\sin\\theta$，$v=\\cos\\theta+3\\sin\\theta$ とする．\n\\begin{enumerate}\n  \\item 点 $(u+v,\\ u-v)$ の描く図形を求めよ．\n  \\item 点 $(uv,\\ u^2+v^2)$ の描く図形を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 楕円 $\\dfrac{x^2}{18}+\\dfrac{y^2}2=1$ のうち $|y|\\leqq\\dfrac x3$ の弧　(2) 線分 $y=\\dfrac85x+\\dfrac95$（$2\\leqq x\\leqq\\dfrac92$）"
+   "tex": "(1) 楕円 $\\dfrac{x^2}{32}+\\dfrac{y^2}8=1$ のうち $|y|\\leqq\\dfrac x2$ の弧　(2) 線分 $y=\\dfrac65x+\\dfrac{32}5$（$3\\leqq x\\leqq8$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $X=3(\\cos\\theta+\\sin\\theta)$，$Y=\\cos\\theta-\\sin\\theta$．$\\cos\\theta=\\frac{X/3+Y}2$，$\\sin\\theta=\\frac{X/3-Y}2$．\n\\textbf{楕円 $\\dfrac{x^2}{18}+\\dfrac{y^2}2=1$ のうち $|y|\\leqq\\dfrac x3$ の弧}．\n\n(2) $uv=2+\\frac52\\sin2\\theta$，$u^2+v^2=5+4\\sin2\\theta$，$\\sin2\\theta\\in[0,1]$．\n\\textbf{線分 $y-5=\\dfrac85(x-2)$，$2\\leqq x\\leqq\\dfrac92$（端点 $(2,5)$，$\\left(\\tfrac92,9\\right)$）}．"
+    "tex": "(1) $X=u+v=4(\\cos\\theta+\\sin\\theta)$，$Y=u-v=2(\\cos\\theta-\\sin\\theta)$．$\\cos\\theta=\\frac12\\left(\\frac X4+\\frac Y2\\right)$，$\\sin\\theta=\\frac12\\left(\\frac X4-\\frac Y2\\right)$．\n$\\cos^2\\theta+\\sin^2\\theta=1$ より $\\frac12\\left(\\frac{X^2}{16}+\\frac{Y^2}4\\right)=1$，すなわち $\\frac{X^2}{32}+\\frac{Y^2}8=1$．\n$\\cos\\theta\\geqq0$，$\\sin\\theta\\geqq0\\iff\\frac X4\\geqq\\left|\\frac Y2\\right|\\iff|Y|\\leqq\\frac X2$．\n\\textbf{楕円 $\\dfrac{x^2}{32}+\\dfrac{y^2}8=1$ のうち $|y|\\leqq\\dfrac x2$ の弧}（端点 $(4,2)$，$(4,-2)$）．\n\n(2) $uv=3\\cos^2\\theta+10\\sin\\theta\\cos\\theta+3\\sin^2\\theta=3+5\\sin2\\theta$，$u^2+v^2=10+12\\sin\\theta\\cos\\theta=10+6\\sin2\\theta$．\n$\\sin2\\theta$ は $[0,1]$ のすべての値をとる．$x=3+5s$，$y=10+6s$（$0\\leqq s\\leqq1$）より $y=\\frac65x+\\frac{32}5$，$3\\leqq x\\leqq8$．\n\\textbf{線分 $y=\\dfrac65x+\\dfrac{32}5$（$3\\leqq x\\leqq8$）}（端点 $(3,10)$，$(8,16)$）．"
    }
   ],
   "idea": {
-   "tex": "$(u+v,u-v)$ は $(\\cos\\theta,\\sin\\theta)$ の1次式で楕円の弧．$(uv,u^2+v^2)$ はどちらも $\\sin2\\theta$ の1次式になり，像は線分．$\\cos\\theta,\\sin\\theta\\geqq0$ を新しい座標の不等式として残す．"
+   "tex": "$(u+v,u-v)$ は $(\\cos\\theta,\\sin\\theta)$ の1次式で楕円の弧になる．$(uv,u^2+v^2)$ はどちらも $\\sin2\\theta$ の1次式になり，像は線分．$\\cos\\theta,\\sin\\theta\\geqq0$ を新しい座標の不等式として残す．"
   },
   "methods": [],
   "tags": [
@@ -1659,7 +1659,8 @@
    "媒介変数"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

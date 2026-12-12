@@ -3860,47 +3860,48 @@
   "field": "II-12",
   "level": 4,
   "minutes": 30,
-  "theme": "正方形から和と積へ",
-  "topic": "正方形から和と積へ",
+  "theme": "円板から和と積へ",
+  "topic": "円板から和と積へ",
   "statement": {
-   "tex": "点 $(x,y)$ が正方形 $-1\\leqq x\\leqq1$，$-1\\leqq y\\leqq1$ を動くとき，点 $(x+y,\\ xy)$ の動く範囲を図示し，その面積を求めよ．"
+   "tex": "点 $(x,y)$ が円板 $x^2+y^2\\leqq1$ を動くとき，点 $(x+y,\\ xy)$ の動く範囲を図示し，その面積を求めよ．"
   },
   "answer": {
-   "tex": "範囲は $|u|-1\\leqq v\\leqq\\dfrac{u^2}4$，$-2\\leqq u\\leqq2$（$u=x+y,\\ v=xy$），面積 $\\dfrac43$"
+   "tex": "範囲は $\\dfrac{u^2-1}2\\leqq v\\leqq\\dfrac{u^2}4$（$u=x+y,\\ v=xy$），面積 $\\dfrac{2\\sqrt2}3$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$u=x+y$，$v=xy$．$(u,v)$ が範囲に入る $\\iff$ $t^2-ut+v=0$ の2解（重解を含む）がともに $-1\\leqq t\\leqq1$ にある $\\iff$\n\\[u^2-4v\\geqq0,\\quad -1\\leqq\\frac u2\\leqq1,\\quad 1-u+v\\geqq0,\\quad 1+u+v\\geqq0.\\]\n\\textbf{$|u|-1\\leqq v\\leqq\\dfrac{u^2}4$，$-2\\leqq u\\leqq2$}．\n（$\\frac{u^2}4-(|u|-1)=\\left(\\frac{|u|}2-1\\right)^2\\geqq0$ なので $|u|>2$ でも $|u|-1\\leqq v\\leqq\\frac{u^2}4$ はみたされ得る．軸の条件 $|u|\\leqq2$ は省けない．）\n境界は放物線 $v=\\frac{u^2}4$ と2直線 $v=\\pm u-1$ で，直線は放物線に $u=\\pm2$ で接する．\n面積 $2\\int_0^2\\left\\{\\frac{u^2}4-(u-1)\\right\\}du=2\\left[\\frac{u^3}{12}-\\frac{u^2}2+u\\right]_0^2=\\boldsymbol{\\dfrac43}$．"
+    "tex": "$u=x+y$，$v=xy$ とおく．$(u,v)$ が範囲に入る $\\iff$ $t^2-ut+v=0$ の2解（重解を含む）がともに実数で，$x^2+y^2=u^2-2v\\leqq1$ をみたす．\nよって条件は $u^2-4v\\geqq0$ かつ $u^2-2v\\leqq1$，すなわち \\textbf{$\\dfrac{u^2-1}2\\leqq v\\leqq\\dfrac{u^2}4$}．\n2つの放物線 $v=\\frac{u^2}4$，$v=\\frac{u^2-1}2$ は $\\frac{u^2-1}2=\\frac{u^2}4$，$u=\\pm\\sqrt2$ で交わり，$|u|\\leqq\\sqrt2$ でこの間の部分が範囲である．\n面積は $\\int_{-\\sqrt2}^{\\sqrt2}\\left(\\frac{u^2}4-\\frac{u^2-1}2\\right)du=\\int_{-\\sqrt2}^{\\sqrt2}\\left(\\frac12-\\frac{u^2}4\\right)du=2\\left[\\frac u2-\\frac{u^3}{12}\\right]_0^{\\sqrt2}=\\boldsymbol{\\dfrac{2\\sqrt2}3}$．"
    }
   ],
   "idea": {
-   "tex": "$(u,v)=(x+y,xy)$ が像に入る $\\iff t^2-ut+v=0$ の2解がともに条件をみたす．「2解が区間 $[-1,1]$ にある」は判別式・軸・端点の値の連立．"
+   "tex": "$(u,v)=(x+y,xy)$ が像に入る $\\iff t^2-ut+v=0$ の2解が実数で，もとの条件をみたす．もとの条件 $x^2+y^2\\leqq1$ は $u,v$ で $u^2-2v\\leqq1$ と書け，実数条件 $u^2\\geqq4v$ と連立する．"
   },
   "answer_figures": [
    {
     "mode": "2d",
     "exprs": [
-     "abs(x)-1<=y<=x^2/4, -2<=x<=2"
+     "(x^2-1)/2<=y<=x^2/4"
     ],
     "view": [
-     -3,
-     3,
-     -1.6,
-     1.6
+     -2.2,
+     2.2,
+     -0.8,
+     0.9
     ],
-    "note": "横軸が $u=x+y$，縦軸が $v=xy$。放物線 $v=\\frac{u^2}4$ と2直線 $v=\\pm u-1$ で囲まれた部分（直線は $u=\\pm2$ で放物線に接する）。境界を含む。"
+    "note": "横軸が $u=x+y$，縦軸が $v=xy$。放物線 $v=\\frac{u^2}4$ と $v=\\frac{u^2-1}2$ で囲まれた部分（2曲線は $u=\\pm\\sqrt2$ で交わる）。境界を含む。"
    }
   ],
   "methods": [],
   "tags": [
-   "解の配置",
    "和と積",
+   "実数条件",
    "面積"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -3919,27 +3920,27 @@
   "field": "II-12",
   "level": 4,
   "minutes": 30,
-  "theme": "面積 $\\frac43$ を切り取る直線の存在",
-  "topic": "面積 $\\frac43$ を切り取る直線の存在",
+  "theme": "放物線から面積 $\\frac{32}3$ を切り取る直線の存在",
+  "topic": "放物線から面積 $\\frac{32}3$ を切り取る直線の存在",
   "statement": {
-   "tex": "$xy$ 平面上の点Pを通る直線で，放物線 $y=x^2$ とで囲まれた部分の面積が $\\frac43$ となるものを考える．\n\\begin{enumerate}\n  \\item そのような直線が存在する点Pの範囲を求めよ．\n  \\item そのような直線がちょうど1本存在する点Pの範囲を求めよ．\n  \\item 傾きが0以上のそのような直線が存在する点Pの範囲を求めよ．\n\\end{enumerate}"
+   "tex": "$xy$ 平面上の点Pを通る直線で，放物線 $y=x^2$ とで囲まれた部分の面積が $\\frac{32}3$ となるものを考える．\n\\begin{enumerate}\n  \\item そのような直線が存在する点Pの範囲を求めよ．\n  \\item そのような直線がちょうど1本存在する点Pの範囲を求めよ．\n  \\item 傾きが負のそのような直線が存在する点Pの範囲を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $y\\leqq x^2+1$　(2) 放物線 $y=x^2+1$ 上　(3) $y\\leqq1$，または $x>0$ かつ $y\\leqq x^2+1$"
+   "tex": "(1) $y\\leqq x^2+4$　(2) 放物線 $y=x^2+4$ 上　(3) $y<4$，または $x<0$ かつ $4\\leqq y\\leqq x^2+4$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "P$(X,Y)$ を通る傾き $m$ の直線と放物線の交点は $x^2-mx+mX-Y=0$ の2解 $\\alpha<\\beta$．面積 $\\frac{(\\beta-\\alpha)^3}6=\\frac43\\iff\\beta-\\alpha=2$．\n$\\iff m^2-4mX+4Y=4$ ……①（$m$ の2次方程式）．\n\n(1) ①が実数解をもつ：$16X^2-4(4Y-4)\\geqq0$．$\\boldsymbol{y\\leqq x^2+1}$．\n\n(2) 重解：\\textbf{放物線 $y=x^2+1$ 上}．\n\n(3) ①が0以上の解をもつ．解の積 $4Y-4\\leqq0$ なら可．積 $>0$ なら2解同符号で，和 $4X>0$ かつ判別式 $\\geqq0$．\n\\textbf{$y\\leqq1$，または $x>0$ かつ $y\\leqq x^2+1$}．"
+    "tex": "P$(X,Y)$ を通る傾き $m$ の直線 $y=m(x-X)+Y$ と放物線の交点の $x$ 座標は，$x^2-mx+mX-Y=0$ の2解 $\\alpha<\\beta$．囲まれた部分の面積は $\\frac{(\\beta-\\alpha)^3}6$ なので，面積 $\\frac{32}3\\iff\\beta-\\alpha=4\\iff(\\beta-\\alpha)^2=m^2-4(mX-Y)=16$，すなわち\n\\[m^2-4Xm+4Y-16=0\\ \\text{……①}\\]\n（$y$ 軸に平行な直線は放物線と囲む部分をつくらない）．\n\n(1) ①が実数解 $m$ をもつ条件：$16X^2-4(4Y-16)\\geqq0$．\\textbf{$y\\leqq x^2+4$}．\n\n(2) ①が重解をもつとき：\\textbf{放物線 $y=x^2+4$ 上}．\n\n(3) ①が負の解をもつ条件．解の積 $4Y-16<0$ なら正と負の解を1つずつもち成り立つ．積 $=0$（$Y=4$）なら解は $0$ と $4X$ で，$X<0$ のとき成り立つ．積 $>0$（$Y>4$）なら2解は同符号で，判別式 $\\geqq0$ かつ和 $4X<0$ が条件．\nまとめて \\textbf{$y<4$，または $x<0$ かつ $4\\leqq y\\leqq x^2+4$}．"
    }
   ],
   "idea": {
-   "tex": "直線と $y=x^2$ で囲む面積は $\\frac{(\\beta-\\alpha)^3}6$．面積の条件は $\\beta-\\alpha$ 一定すなわち判別式一定で，傾き $m$ の2次方程式の実数解の存在（さらに解の符号）に帰着．"
+   "tex": "直線と $y=x^2$ で囲む面積は $\\frac{(\\beta-\\alpha)^3}6$．面積の条件は $\\beta-\\alpha$ 一定，すなわち判別式一定で，傾き $m$ の2次方程式の実数解の存在（さらに解の符号）に帰着する．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) y<=x^2+1\n(2) 記述\n(3) 記述"
+   "spec": "(1) y<=x^2+4\n(2) 記述\n(3) 記述"
   },
   "methods": [],
   "tags": [
@@ -3948,7 +3949,8 @@
    "解の配置"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -3967,27 +3969,27 @@
   "field": "II-12",
   "level": 4,
   "minutes": 30,
-  "theme": "接線をたどって直交する",
-  "topic": "接線をたどって直交する",
+  "theme": "接線が再び交わる点と，2本の接線の直交",
+  "topic": "接線が再び交わる点と，2本の接線の直交",
   "statement": {
-   "tex": "3次曲線 $y=x^3-kx$ 上の点P（$x$ 座標 $t\\neq0$）における接線が曲線と再び交わる点をQ，Qにおける接線が曲線と再び交わる点をRとする．\n\\begin{enumerate}\n  \\item Q，Rの $x$ 座標を $t$ で表せ．\n  \\item Pにおける接線とRにおける接線が直交するような $t$ が存在する $k$ の範囲を求めよ．\n\\end{enumerate}"
+   "tex": "3次曲線 $y=x^3-kx$ 上の点P（$x$ 座標 $t\\neq0$）における接線が曲線と再び交わる点をQとする．\n\\begin{enumerate}\n  \\item Qの $x$ 座標を $t$ で表せ．また，Pにおける接線と曲線で囲まれた部分の面積を $t$ で表せ．\n  \\item Pにおける接線とQにおける接線が直交するような $t$ が存在する $k$ の範囲を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\mathrm Q:\\,-2t,\\quad\\mathrm R:\\,4t$　(2) $k\\geqq\\dfrac8{15}$"
+   "tex": "(1) $-2t$，面積 $\\dfrac{27}4t^4$　(2) $k\\geqq\\dfrac43$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 点 $t$ での接線と連立すると $x^3-3t^2x+2t^3=(x-t)^2(x+2t)=0$．$\\boldsymbol{\\mathrm Q:\\,-2t,\\quad\\mathrm R:\\,4t}$．\n\n(2) $(3t^2-k)(48t^2-k)=-1$．$u=t^2>0$ で $144u^2-51ku+k^2+1=0$．\n積 $>0$ なので2解は同符号．正の解 $\\iff k>0$ かつ $(51k)^2-576(k^2+1)\\geqq0$．$2025k^2\\geqq576$．$\\boldsymbol{k\\geqq\\dfrac8{15}}$．"
+    "tex": "(1) 点 $x=t$ での接線は $y=(3t^2-k)(x-t)+t^3-kt$．曲線の式との差は $x^3-3t^2x+2t^3=(x-t)^2(x+2t)$ なので，Qの $x$ 座標は $\\boldsymbol{-2t}$．\n面積は $\\left|\\int_{-2t}^t(x-t)^2(x+2t)\\,dx\\right|$．$x-t=w$ とおくと $\\int_{-3t}^0w^2(w+3t)\\,dw=\\left[\\frac{w^4}4+tw^3\\right]_{-3t}^0=-\\frac{81t^4}4+27t^4=\\frac{27}4t^4$．\\textbf{面積 $\\dfrac{27}4t^4$}．\n\n(2) 傾きは P で $3t^2-k$，Q で $12t^2-k$．直交 $\\iff(3t^2-k)(12t^2-k)=-1$．$u=t^2>0$ とおくと\n\\[36u^2-15ku+k^2+1=0.\\]\n解の積 $\\frac{k^2+1}{36}>0$ なので2解は同符号．正の解をもつ $\\iff$ 和 $\\frac{15k}{36}>0$ かつ判別式 $(15k)^2-144(k^2+1)\\geqq0$．後者は $81k^2\\geqq144$．$k>0$ とあわせて $\\boldsymbol{k\\geqq\\dfrac43}$．"
    }
   ],
   "idea": {
-   "tex": "$y=x^3-kx$ の点 $x=t$ での接線は $x=-2t$ で再び交わる．2回たどると $x=4t$．傾きの積 $-1$ を $u=t^2>0$ の2次方程式とみて正の解の存在を調べる．"
+   "tex": "$y=x^3-kx$ の点 $x=t$ での接線は $x=-2t$ で再び交わる（差が $(x-t)^2(x+2t)$）．傾きの積 $-1$ を $u=t^2>0$ の2次方程式とみて，正の解の存在を解の積・和・判別式で調べる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 記述\n(2) k>=8/15"
+   "spec": "(1) 記述\n(2) k>=4/3"
   },
   "methods": [],
   "tags": [
@@ -3996,7 +3998,8 @@
    "存在条件"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -4015,19 +4018,19 @@
   "field": "II-12",
   "level": 4,
   "minutes": 30,
-  "theme": "放物線上の中心から放物線に接する円",
-  "topic": "放物線上の中心から放物線に接する円",
+  "theme": "放物線上の点を中心とし，放物線に接する円",
+  "topic": "放物線上の点を中心とし，放物線に接する円",
   "statement": {
-   "tex": "放物線 $y=x^2$ 上の点 $\\mathrm P(x,x^2)$ を中心とし，この放物線とP以外の点Qで接する円を考える．\n\\begin{enumerate}\n  \\item そのような円が描けるPの $x$ 座標の範囲を求めよ．\n  \\item そのような円の半径の最小値と，そのときのPの座標を求めよ．\n\\end{enumerate}"
+   "tex": "放物線 $y=\\dfrac{x^2}4$ 上の点 $\\mathrm P\\left(x,\\dfrac{x^2}4\\right)$ を中心とし，この放物線とP以外の点Qで接する円を考える．\n\\begin{enumerate}\n  \\item そのような円が描けるPの $x$ 座標の範囲を求めよ．\n  \\item そのような円の半径の最小値と，そのときのPの座標を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x\\leqq-\\sqrt2\\ \\text{または}\\ x\\geqq\\sqrt2$　(2) 最小値 $\\dfrac{3\\sqrt3}2$，P$(\\pm\\sqrt2,\\ 2)$"
+   "tex": "(1) $x\\leqq-4\\sqrt2\\ \\text{または}\\ x\\geqq4\\sqrt2$　(2) 最小値 $6\\sqrt3$，P$(\\pm4\\sqrt2,\\ 8)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) Q$(t,t^2)$，$t\\neq x$．PQ の傾き $t+x$ と接線の傾き $2t$ の積 $-1$：$2t^2+2xt+1=0$（$t=x$ は解にならない）．\n判別式 $4x^2-8\\geqq0$．$\\boldsymbol{x\\leqq-\\sqrt2\\ \\text{または}\\ x\\geqq\\sqrt2}$．\n\n(2) $x=-t-\\frac1{2t}$ で $r^2=(t-x)^2\\{1+(t+x)^2\\}=\\left(2t+\\frac1{2t}\\right)^2\\left(1+\\frac1{4t^2}\\right)=\\frac{(4w+1)^3}{16w^2}$（$w=t^2$）．\n微分して $w=\\frac12$ で最小 $\\frac{27}4$．\\textbf{最小値 $\\dfrac{3\\sqrt3}2$，P$(\\pm\\sqrt2,\\ 2)$}．"
+    "tex": "(1) Q$\\left(t,\\frac{t^2}4\\right)$（$t\\neq x$）とする．Pを中心としQで接する円が描ける $\\iff$ PQ がQにおける法線 $\\iff$ 直線PQの傾き $\\frac{t+x}4$ と接線の傾き $\\frac t2$ の積が $-1$：\n\\[t^2+xt+8=0\\ \\text{……①}\\]\n（$t=x$ は $2x^2+8=0$ となり解にならない）．①をみたす実数 $t$ がある条件は $x^2-32\\geqq0$．$\\boldsymbol{x\\leqq-4\\sqrt2\\ \\text{または}\\ x\\geqq4\\sqrt2}$．\n\n(2) ①より $x=-t-\\frac8t$ で，$t-x=2t+\\frac8t$，$t+x=-\\frac8t$．半径を $r$ とすると\n\\[r^2=(t-x)^2\\left\\{1+\\frac{(t+x)^2}{16}\\right\\}=\\left(2t+\\frac8t\\right)^2\\left(1+\\frac4{t^2}\\right)=\\frac{4(t^2+4)^3}{t^4}.\\]\n$w=t^2>0$ として $g(w)=\\frac{4(w+4)^3}{w^2}$ とおくと $g'(w)=\\frac{4(w+4)^2(w-8)}{w^3}$ で，$w=8$ で最小値 $g(8)=\\frac{4\\cdot12^3}{64}=108$．\nよって最小値 $r=\\sqrt{108}=6\\sqrt3$．このとき $t=\\pm2\\sqrt2$，$x=-t-\\frac8t=-2t=\\mp4\\sqrt2$，$\\frac{x^2}4=8$．\\textbf{最小値 $6\\sqrt3$，P$(\\pm4\\sqrt2,\\ 8)$}．"
    }
   ],
   "idea": {
@@ -4035,7 +4038,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) x<=-sqrt(2) または x>=sqrt(2)\n(2) 記述"
+   "spec": "(1) x<=-4sqrt(2) または x>=4sqrt(2)\n(2) 記述"
   },
   "methods": [],
   "tags": [
@@ -4044,7 +4047,8 @@
    "最小値"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -7522,24 +7526,24 @@
   "theme": "中心をずらして見る3次式の積分と和",
   "topic": "中心をずらして見る3次式の積分と和",
   "statement": {
-   "tex": "$f(x)=x^3-6x^2+13x-7$ とする．\n\\begin{enumerate}\n  \\item $f(x)=(x-2)^3+a(x-2)+b$ をみたす定数 $a,b$ を求めよ．\n  \\item $\\displaystyle\\int_{-998}^{1002}f(x)\\,dx$ を求めよ．\n  \\item $\\displaystyle\\sum_{k=-50}^{54}f(k)$ を求めよ．\n\\end{enumerate}"
+   "tex": "$f(x)=x^3+9x^2+29x+32$ とする．\n\\begin{enumerate}\n  \\item $f(x)=(x+3)^3+a(x+3)+b$ をみたす定数 $a,b$ を求めよ．\n  \\item $\\displaystyle\\int_{-503}^{497}f(x)\\,dx$ を求めよ．\n  \\item $\\displaystyle\\sum_{k=-40}^{34}f(k)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a=1,\\ b=3$　(2) $6000$　(3) $315$"
+   "tex": "(1) $a=2,\\ b=-1$　(2) $-1000$　(3) $-75$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(x-2)^3=x^3-6x^2+12x-8$ より $f(x)-(x-2)^3=x+1=(x-2)+3$．$\\boldsymbol{a=1,\\ b=3}$．\n\n(2) $u=x-2$ で区間は $[-1000,1000]$．$u^3+u$ は奇関数なので積分0．$3\\cdot2000=\\boldsymbol{6000}$．\n\n(3) $m=k-2$ は $-52$ から $52$ まで．$m^3+m$ の和は0で，$3\\times105=\\boldsymbol{315}$．"
+    "tex": "(1) $(x+3)^3=x^3+9x^2+27x+27$ より $f(x)-(x+3)^3=2x+5=2(x+3)-1$．$\\boldsymbol{a=2,\\ b=-1}$．\n\n(2) $u=x+3$ とおくと区間は $[-500,500]$．$u^3+2u$ は奇関数なので，その積分は $0$．残りは $-1\\times1000=\\boldsymbol{-1000}$．\n\n(3) $m=k+3$ は $-37$ から $37$ までの $75$ 個．$m^3+2m$ の和は $m$ と $-m$ で打ち消し合って $0$．残りは $-1\\times75=\\boldsymbol{-75}$．"
    }
   ],
   "idea": {
-   "tex": "区間の中点 $p$ のまわりに $x-p=u$ と書き直すと，奇数次の項は対称な区間で消える．3次式は $(x-p)^3+a(x-p)+b$ の形に「見えれば」，巨大な区間の積分も和も定数項だけで決まる．"
+   "tex": "区間の中点 $p$ のまわりに $x-p=u$ と書き直すと，奇数次の項は対称な区間で消える．3次式が $(x-p)^3+a(x-p)+b$ の形に見えれば，巨大な区間の積分も和も定数項だけで決まる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) $a$：1 ; $b$：3\n(2) 6000\n(3) 315"
+   "spec": "(1) $a$：2 ; $b$：-1\n(2) -1000\n(3) -75"
   },
   "methods": [],
   "tags": [
@@ -7548,7 +7552,8 @@
    "計算の工夫"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

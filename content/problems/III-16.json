@@ -5835,35 +5835,37 @@
   "field": "III-16",
   "level": 4,
   "minutes": 30,
-  "theme": "$e$ をはさむ指数の最良定数",
-  "topic": "$e$ をはさむ指数の最良定数",
+  "theme": "$\\left(1+\\frac1x\\right)^x$ と $e$ の差の速さ",
+  "topic": "$\\left(1+\\frac1x\\right)^x$ と $e$ の差の速さ",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $t>0$ のとき $\\dfrac{2t}{2+t}<\\log(1+t)<t$ を示せ．\n  \\item $x>0$ のとき $\\left(1+\\dfrac1x\\right)^x<e<\\left(1+\\dfrac1x\\right)^{x+\\frac12}$ を示せ．\n  \\item 「すべての $x>0$ に対して $\\left(1+\\dfrac1x\\right)^{x+c}>e$」が成り立つような定数 $c$ の最小値を求めよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n  \\item $t>0$ のとき $t-\\dfrac{t^2}2<\\log(1+t)<t-\\dfrac{t^2}2+\\dfrac{t^3}3$ を示せ．\n  \\item $x>0$ のとき $e^{1-\\frac1{2x}}<\\left(1+\\dfrac1x\\right)^x<e^{1-\\frac1{2x}+\\frac1{3x^2}}$ を示せ．\n  \\item $\\displaystyle\\lim_{x\\to\\infty}x\\left\\{e-\\left(1+\\frac1x\\right)^x\\right\\}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $c=\\dfrac12$"
+   "tex": "(1) 証明　(2) 証明　(3) $\\dfrac e2$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $u(t)=\\log(1+t)-\\frac{2t}{2+t}$：$u'=\\frac1{1+t}-\\frac4{(2+t)^2}=\\frac{t^2}{(1+t)(2+t)^2}>0$，$u(0)=0$．$v(t)=t-\\log(1+t)$：$v'=\\frac t{1+t}>0$，$v(0)=0$．$\\blacksquare$\n\n(2) $t=\\frac1x$．左側：$x\\log\\left(1+\\frac1x\\right)<x\\cdot\\frac1x=1$．右側：$\\left(x+\\frac12\\right)\\log\\left(1+\\frac1x\\right)>\\left(x+\\frac12\\right)\\frac{2/x}{2+1/x}=\\left(x+\\frac12\\right)\\frac2{2x+1}=1$．$\\blacksquare$\n\n(3) $c\\geqq\\frac12$ なら，$1+\\frac1x>1$ と (2) より $\\left(1+\\frac1x\\right)^{x+c}\\geqq\\left(1+\\frac1x\\right)^{x+\\frac12}>e$ で条件をみたす．\n$c<\\frac12$ とする．$t>0$，$1+ct>0$ に対し $w(t)=\\frac t{1+ct}-\\log(1+t)$ とおくと $w(0)=0$，\n$w'(t)=\\frac1{(1+ct)^2}-\\frac1{1+t}=\\frac{t\\{(1-2c)-c^2t\\}}{(1+ct)^2(1+t)}$．\n$1-2c>0$ なので，$t_0>0$ を $0<t<t_0$ で $1+ct>0$ かつ $c^2t<1-2c$ となるようにとれる（$c=0$ なら $t_0=1$，$c\\neq0$ なら $t_0=\\min\\left\\{\\frac{1-2c}{c^2},\\ \\frac1{|c|}\\right\\}$）．$0<t<t_0$ で $w'(t)>0$ より $w(t)>0$．\nそこで $x>\\frac1{t_0}$ を1つとり $t=\\frac1x$ とすると $x+c=\\frac{1+ct}t>0$ で，$\\log\\left(1+\\frac1x\\right)<\\frac t{1+ct}=\\frac1{x+c}$，すなわち $\\left(1+\\frac1x\\right)^{x+c}<e$ となり不適．\\textbf{最小値 $c=\\dfrac12$}．"
+    "tex": "(1) $u(t)=\\log(1+t)-t+\\frac{t^2}2$ とすると $u(0)=0$，$u'(t)=\\frac1{1+t}-1+t=\\frac{t^2}{1+t}>0$（$t>0$）．よって $u(t)>0$．\n$v(t)=t-\\frac{t^2}2+\\frac{t^3}3-\\log(1+t)$ とすると $v(0)=0$，$v'(t)=1-t+t^2-\\frac1{1+t}=\\frac{t^3}{1+t}>0$．よって $v(t)>0$．$\\blacksquare$\n\n(2) (1) で $t=\\frac1x$ とし，各辺に $x\\ (>0)$ を掛けると $1-\\frac1{2x}<x\\log\\left(1+\\frac1x\\right)<1-\\frac1{2x}+\\frac1{3x^2}$．指数をとればよい．$\\blacksquare$\n\n(3) (2) より\n\\[e\\left(1-e^{-\\frac1{2x}+\\frac1{3x^2}}\\right)<e-\\left(1+\\frac1x\\right)^x<e\\left(1-e^{-\\frac1{2x}}\\right).\\]\n$h\\to0$ のとき $\\frac{1-e^{-h}}h\\to1$（$e^x$ の $x=0$ での微分係数）なので，$x\\to\\infty$ で\n$x\\left(1-e^{-\\frac1{2x}}\\right)=\\frac{1-e^{-h}}h\\cdot\\frac12\\to\\frac12$（$h=\\frac1{2x}$），\n$x\\left(1-e^{-\\frac1{2x}+\\frac1{3x^2}}\\right)=\\frac{1-e^{-k}}k\\cdot\\left(\\frac12-\\frac1{3x}\\right)\\to\\frac12$（$k=\\frac1{2x}-\\frac1{3x^2}>0$）．\nはさみうちの原理により $\\boldsymbol{\\dfrac e2}$．"
    }
   ],
   "idea": {
-   "tex": "対数をとり $t=\\frac1x$ とおくと $\\log(1+t)$ を有理式ではさむ問題になる．$\\frac{2t}{2+t}<\\log(1+t)<t$（$t>0$）は差を微分すると平方の形．$c<\\frac12$ では，$t$ が小さい範囲で $\\log(1+t)<\\frac t{1+ct}$ となることを差の微分で示して最良定数を決める．"
+   "tex": "対数をとり $t=\\frac1x$ とおくと，$\\log(1+t)$ を多項式ではさむ問題になる．差を微分すると $\\frac{t^2}{1+t}$，$\\frac{t^3}{1+t}$ のように符号の決まった形になる．はさむ式の差が $\\frac1x$ より速く0に近づくので，$e$ との差の主要部が $\\frac e{2x}$ とわかる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 証明\n(2) 証明\n(3) $c$：1/2"
+   "spec": "(1) 証明\n(2) 証明\n(3) e/2"
   },
   "methods": [],
   "tags": [
    "対数不等式",
-   "e"
+   "e",
+   "はさみうち"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -5882,10 +5884,10 @@
   "field": "III-16",
   "level": 4,
   "minutes": 30,
-  "theme": "$e^{-x}$ を掛けてから3回微分する不等式",
-  "topic": "$e^{-x}$ を掛けてから3回微分する不等式",
+  "theme": "$e^{-x}$ を掛けてから何回も微分する不等式",
+  "topic": "$e^{-x}$ を掛けてから何回も微分する不等式",
   "statement": {
-   "tex": "$x>0$ のとき，次の不等式を示せ．\n\\[e^{-x}\\sin x<x-x^2+\\frac{x^3}3\\]"
+   "tex": "$x>0$ のとき，次の不等式を示せ．\n\\[e^{-x}\\cos x<1-x+\\frac{x^3}3\\]"
   },
   "answer": {
    "tex": "証明"
@@ -5894,11 +5896,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$g(x)=x-x^2+\\frac{x^3}3-e^{-x}\\sin x$．$(e^{-x}\\sin x)'=e^{-x}(\\cos x-\\sin x)$，$''=-2e^{-x}\\cos x$，$'''=2e^{-x}(\\cos x+\\sin x)$．\n$g(0)=g'(0)=g''(0)=0$（$g'(0)=1-1$，$g''(0)=-2+2$），$g'''(x)=2-2h(x)$，$h(x)=e^{-x}(\\cos x+\\sin x)$．\n$0<x\\leqq\\pi$：$h'(x)=-2e^{-x}\\sin x\\leqq0$ で，$(0,\\pi)$ で負なので $h(x)<h(0)=1$．\n$x>\\pi$：$h(x)\\leqq\\sqrt2e^{-x}<\\sqrt2e^{-\\pi}<1$．\nよって $x>0$ で $g'''>0$．順に $g''>0$，$g'>0$，$g>0$．$\\blacksquare$"
+    "tex": "$g(x)=1-x+\\frac{x^3}3-e^{-x}\\cos x$ とおく．\n$(e^{-x}\\cos x)'=-e^{-x}(\\cos x+\\sin x)$，$(e^{-x}\\cos x)''=2e^{-x}\\sin x$，$(e^{-x}\\cos x)'''=2e^{-x}(\\cos x-\\sin x)$．\nよって $g(0)=1-1=0$，$g'(x)=-1+x^2+e^{-x}(\\cos x+\\sin x)$ で $g'(0)=0$，$g''(x)=2x-2e^{-x}\\sin x$ で $g''(0)=0$，\n$g'''(x)=2-2h(x)$，$h(x)=e^{-x}(\\cos x-\\sin x)$．\n$h'(x)=-2e^{-x}\\cos x$．$0<x\\leqq\\frac\\pi2$ では $h'(x)\\leqq0$ で，$\\left(0,\\frac\\pi2\\right)$ では $h'(x)<0$ なので $h(x)<h(0)=1$．\n$x>\\frac\\pi2$ では $|h(x)|=\\sqrt2e^{-x}\\left|\\cos\\left(x+\\frac\\pi4\\right)\\right|\\leqq\\sqrt2e^{-x}<\\sqrt2e^{-\\frac\\pi2}<1$（$\\frac\\pi2>1$ より $e^{\\frac\\pi2}>e>2>\\sqrt2$）．\nよって $x>0$ で $g'''(x)>0$．$g''(0)=0$ より $x>0$ で $g''>0$，同様に $g'>0$，$g>0$．$\\blacksquare$"
    }
   ],
   "idea": {
-   "tex": "$e^x$ との積・商は $e^{-x}$ を掛けて片側にまとめると，微分のたびに $e^{-x}(\\cos x\\pm\\sin x)$ の形が巡回する．$x=0$ で高階まで一致するので，最初に符号が決まる導関数までさかのぼる．"
+   "tex": "$e^{-x}$ と三角関数の積は，微分のたびに $e^{-x}(\\cos x\\pm\\sin x)$ の形が巡回する．$x=0$ で高階まで一致するので，最初に符号が決まる導関数までさかのぼり，そこから順に符号を決める．"
   },
   "methods": [],
   "tags": [
@@ -5908,7 +5910,8 @@
    "指数関数"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -5930,24 +5933,24 @@
   "theme": "$\\log$ を孤立させて符号を決める",
   "topic": "$\\log$ を孤立させて符号を決める",
   "statement": {
-   "tex": "$x>1$ で $f(x)=\\dfrac{(x+1)\\log x}{x-1}$ とする．\n\\begin{enumerate}\n  \\item $\\displaystyle\\lim_{x\\to1+0}f(x)$ を求めよ．\n  \\item $f(x)$ は $x>1$ で単調に増加することを示せ．\n  \\item $x>1$ のとき $\\log x>\\dfrac{2(x-1)}{x+1}$ を示せ．\n\\end{enumerate}"
+   "tex": "$x>1$ で $f(x)=\\dfrac{\\sqrt x\\,\\log x}{x-1}$ とする．\n\\begin{enumerate}\n  \\item $\\displaystyle\\lim_{x\\to1+0}f(x)$ を求めよ．\n  \\item $f(x)$ は $x>1$ で単調に減少することを示せ．\n  \\item $x>1$ のとき $\\log x<\\dfrac{x-1}{\\sqrt x}$ を示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $2$　(2) 証明　(3) 証明"
+   "tex": "(1) $1$　(2) 証明　(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\frac{\\log x}{x-1}\\to1$（$\\log x$ の $x=1$ での微分係数）．$\\boldsymbol2$．\n\n(2) $f'(x)=\\frac{x^2-1-2x\\log x}{x(x-1)^2}$．分子 $=x\\,g(x)$，$g(x)=x-\\frac1x-2\\log x$ と $\\log$ を孤立させると $g'(x)=\\left(1-\\frac1x\\right)^2>0$，$g(1)=0$．$x>1$ で $g>0$，$f'>0$．$\\blacksquare$\n\n(3) (1)(2) より $f(x)>2$，すなわち $(x+1)\\log x>2(x-1)$．$\\blacksquare$"
+    "tex": "(1) $\\frac{\\log x}{x-1}\\to1$（$\\log x$ の $x=1$ での微分係数），$\\sqrt x\\to1$ より $\\boldsymbol1$．\n\n(2) $f'(x)=\\frac{\\left(\\frac{\\log x}{2\\sqrt x}+\\frac1{\\sqrt x}\\right)(x-1)-\\sqrt x\\log x}{(x-1)^2}=\\frac{2(x-1)-(x+1)\\log x}{2\\sqrt x\\,(x-1)^2}$．\n分子を $(x+1)k(x)$，$k(x)=\\frac{2(x-1)}{x+1}-\\log x$ と $\\log$ を孤立させると，$k'(x)=\\frac4{(x+1)^2}-\\frac1x=-\\frac{(x-1)^2}{x(x+1)^2}<0$（$x>1$），$k(1)=0$．\nよって $x>1$ で $k(x)<0$，$f'(x)<0$ で，$f$ は単調に減少する．$\\blacksquare$\n\n(3) (1)(2) より $x>1$ で $f(x)<1$，すなわち $\\sqrt x\\log x<x-1$．$\\blacksquare$"
    }
   ],
   "idea": {
-   "tex": "$\\log x$ を含む商の導関数は，分子を「（有理式）$-\\log x$」の形に整理してから微分すると $\\log$ が消える．符号の決まった関数と端の値から単調性が出る．"
+   "tex": "$\\log x$ を含む商の導関数は，分子を「（有理式）$-\\log x$」の形に整理してから微分すると $\\log$ が消える．符号の決まった関数と端の値（極限）から単調性と不等式が出る．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 2\n(2) 証明\n(3) 証明"
+   "spec": "(1) 1\n(2) 証明\n(3) 証明"
   },
   "methods": [],
   "tags": [
@@ -5957,7 +5960,8 @@
    "極限"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -5976,27 +5980,27 @@
   "field": "III-16",
   "level": 3,
   "minutes": 25,
-  "theme": "根号の差の対数を微分する前に",
-  "topic": "根号の差の対数を微分する前に",
+  "theme": "根号の和と差の比の対数を微分する前に",
+  "topic": "根号の和と差の比の対数を微分する前に",
   "statement": {
-   "tex": "$y=\\log\\dfrac{\\sqrt{x+5}-\\sqrt x}{\\sqrt{x+5}+\\sqrt x}$（$x>0$）とする．\n\\begin{enumerate}\n  \\item $\\dfrac{dy}{dx}$ を求め，できるだけ簡単な形で表せ．\n  \\item 曲線の $x=4$ における接線の方程式を求めよ．\n  \\item $\\displaystyle\\int_4^{20}\\frac{dx}{\\sqrt{x(x+5)}}$ を求めよ．\n\\end{enumerate}"
+   "tex": "$y=\\log\\dfrac{\\sqrt{x+4}+\\sqrt x}{\\sqrt{x+4}-\\sqrt x}$（$x>0$）とする．\n\\begin{enumerate}\n  \\item $\\dfrac{dy}{dx}$ を求め，できるだけ簡単な形で表せ．\n  \\item 曲線の $x=\\frac94$ における接線の方程式を求めよ．\n  \\item $\\displaystyle\\int_{\\frac94}^{12}\\frac{dx}{\\sqrt{x(x+4)}}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $y'=-\\dfrac1{\\sqrt{x(x+5)}}$　(2) $y=-\\dfrac16(x-4)-\\log5$　(3) $\\log\\dfrac{9+4\\sqrt5}5$"
+   "tex": "(1) $y'=\\dfrac1{\\sqrt{x(x+4)}}$　(2) $y=\\dfrac4{15}\\left(x-\\dfrac94\\right)+2\\log2$　(3) $\\log\\dfrac{7+4\\sqrt3}4$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\frac{\\sqrt{x+5}-\\sqrt x}{\\sqrt{x+5}+\\sqrt x}=\\frac{(\\sqrt{x+5}-\\sqrt x)^2}5$．$y=2\\log(\\sqrt{x+5}-\\sqrt x)-\\log5$．\n$y'=2\\cdot\\frac{\\frac1{2\\sqrt{x+5}}-\\frac1{2\\sqrt x}}{\\sqrt{x+5}-\\sqrt x}=\\frac{\\sqrt x-\\sqrt{x+5}}{\\sqrt x\\sqrt{x+5}(\\sqrt{x+5}-\\sqrt x)}$．$\\boldsymbol{y'=-\\dfrac1{\\sqrt{x(x+5)}}}$．\n\n(2) $y'(4)=-\\frac16$，$y(4)=\\log\\frac{3-2}{3+2}=-\\log5$．$\\boldsymbol{y=-\\dfrac16(x-4)-\\log5}$．\n\n(3) $=y(4)-y(20)$．$y(20)=\\log\\frac{5-2\\sqrt5}{5+2\\sqrt5}=\\log(9-4\\sqrt5)$．$-\\log5-\\log(9-4\\sqrt5)=\\boldsymbol{\\log\\dfrac{9+4\\sqrt5}5}$．"
+    "tex": "(1) $\\frac{\\sqrt{x+4}+\\sqrt x}{\\sqrt{x+4}-\\sqrt x}=\\frac{(\\sqrt{x+4}+\\sqrt x)^2}4$ より $y=2\\log(\\sqrt{x+4}+\\sqrt x)-\\log4$．\n$y'=2\\cdot\\frac{\\frac1{2\\sqrt{x+4}}+\\frac1{2\\sqrt x}}{\\sqrt{x+4}+\\sqrt x}=\\frac{\\sqrt x+\\sqrt{x+4}}{\\sqrt x\\sqrt{x+4}\\,(\\sqrt{x+4}+\\sqrt x)}$．$\\boldsymbol{y'=\\dfrac1{\\sqrt{x(x+4)}}}$．\n\n(2) $x=\\frac94$ で $\\sqrt x=\\frac32$，$\\sqrt{x+4}=\\frac52$．$y'=\\frac1{\\frac32\\cdot\\frac52}=\\frac4{15}$，$y=\\log\\frac{4}{1}=2\\log2$．$\\boldsymbol{y=\\dfrac4{15}\\left(x-\\dfrac94\\right)+2\\log2}$．\n\n(3) (1) より原始関数は $y$ なので，積分 $=y(12)-y\\left(\\frac94\\right)$．$y(12)=\\log\\frac{4+2\\sqrt3}{4-2\\sqrt3}=\\log\\frac{2+\\sqrt3}{2-\\sqrt3}=\\log(2+\\sqrt3)^2=\\log(7+4\\sqrt3)$．\nよって $\\log(7+4\\sqrt3)-\\log4=\\boldsymbol{\\log\\dfrac{7+4\\sqrt3}4}$．"
    }
   ],
   "idea": {
-   "tex": "$\\dfrac{\\sqrt{x+a}-\\sqrt x}{\\sqrt{x+a}+\\sqrt x}=\\dfrac{(\\sqrt{x+a}-\\sqrt x)^2}a$ と先に変形してから対数を分解すると，導関数は $-\\dfrac1{\\sqrt{x(x+a)}}$ に簡単になる．逆にこれは積分の原始関数になる．"
+   "tex": "$\\dfrac{\\sqrt{x+a}+\\sqrt x}{\\sqrt{x+a}-\\sqrt x}=\\dfrac{(\\sqrt{x+a}+\\sqrt x)^2}a$ と先に変形してから対数を分解すると，導関数は $\\dfrac1{\\sqrt{x(x+a)}}$ に簡単になる．逆にこれは積分の原始関数になる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 記述\n(2) $y$：-1/6(x-4)-log(5)\n(3) log((9+4sqrt(5))/5)"
+   "spec": "(1) 記述\n(2) $y$：4/15(x-9/4)+2log(2)\n(3) log((7+4sqrt(3))/4)"
   },
   "technique_main": null,
   "technique_support": [
@@ -6010,7 +6014,8 @@
    "積分"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -6032,16 +6037,16 @@
   "theme": "分子が単項式の分数関数の最大・最小",
   "topic": "分子が単項式の分数関数の最大・最小",
   "statement": {
-   "tex": "$f(x)=\\dfrac x{x^2-2x+4}$，$g(x)=\\dfrac{x^2}{x^2-2x+4}$ とする．\n\\begin{enumerate}\n  \\item $f(x)$ の最大値と最小値を求めよ．\n  \\item $g(x)$ の最大値と最小値を求めよ．\n  \\item $f(x)+g(x)=\\dfrac{x^2+x}{x^2-2x+4}$ の最大値は，(1)(2) の最大値の和より小さいことを示し，実際の最大値を求めよ．\n\\end{enumerate}"
+   "tex": "$f(x)=\\dfrac x{x^2-4x+9}$，$g(x)=\\dfrac{x^2}{x^2-4x+9}$ とする．\n\\begin{enumerate}\n  \\item $f(x)$ の最大値と最小値を求めよ．\n  \\item $g(x)$ の最大値と最小値を求めよ．\n  \\item $f(x)+g(x)=\\dfrac{x^2+x}{x^2-4x+9}$ の最大値は，(1)(2) の最大値の和より小さいことを示し，実際の最大値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 最大値 $\\dfrac12$（$x=2$），最小値 $-\\dfrac16$（$x=-2$）　(2) 最大値 $\\dfrac43$（$x=4$），最小値 0（$x=0$）　(3) $\\dfrac{5+2\\sqrt7}6$"
+   "tex": "(1) 最大値 $\\dfrac12$（$x=3$），最小値 $-\\dfrac1{10}$（$x=-3$）　(2) 最大値 $\\dfrac95$（$x=\\dfrac92$），最小値 0（$x=0$）　(3) $\\dfrac{11+3\\sqrt{14}}{10}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f(0)=0$．$x>0$：$f=\\frac1{x+\\frac4x-2}$，$x+\\frac4x\\geqq4$（$x=2$）で $f\\leqq\\frac12$．\n$x<0$：$x+\\frac4x\\leqq-4$（$x=-2$）で分母 $\\leqq-6$，$f\\geqq-\\frac16$．\n\\textbf{最大値 $\\dfrac12$（$x=2$），最小値 $-\\dfrac16$（$x=-2$）}．\n\n(2) $g\\geqq0$，$g(0)=0$．$x\\neq0$ で $u=\\frac1x$：$g=\\frac1{4u^2-2u+1}$，分母の最小値 $\\frac34$（$u=\\frac14$）．\n\\textbf{最大値 $\\dfrac43$（$x=4$），最小値 0（$x=0$）}．\n\n(3) $f(x)\\leqq\\frac12$ の等号は $x=2$ のみ，$g(x)\\leqq\\frac43$ の等号は $x=4$ のみで，同時には成り立たない．よってすべての $x$ で $f(x)+g(x)<\\frac12+\\frac43=\\frac{11}6$．$\\blacksquare$\n$h(x)=\\frac{x^2+x}{x^2-2x+4}$ について $h'(x)=\\frac{-3x^2+8x+4}{(x^2-2x+4)^2}$．$3x^2-8x-4=0$ の解を $x_1<x_2$（$x_1=\\frac{4-2\\sqrt7}3<0$，$x_2=\\frac{4+2\\sqrt7}3$）とすると，$h$ は $x\\leqq x_1$ で減少，$x_1\\leqq x\\leqq x_2$ で増加，$x\\geqq x_2$ で減少．また $h(x)-1=\\frac{3x-4}{x^2-2x+4}$ より $x\\leqq x_1$ で $h(x)<1$，一方 $h(x_2)>h(\\frac43)=1$．よって最大値は $h(x_2)$ で，$\\boldsymbol{\\dfrac{5+2\\sqrt7}6}$（$\\fallingdotseq1.715<\\frac{11}6$）．"
+    "tex": "分母は $(x-2)^2+5>0$．\n\n(1) $f(0)=0$．$x>0$ では $f=\\frac1{x+\\frac9x-4}$ で，$x+\\frac9x\\geqq6$（等号は $x=3$）より $0<f\\leqq\\frac12$．\n$x<0$ では $x+\\frac9x\\leqq-6$（等号は $x=-3$）で分母 $\\leqq-10$，$-\\frac1{10}\\leqq f<0$．\n\\textbf{最大値 $\\dfrac12$（$x=3$），最小値 $-\\dfrac1{10}$（$x=-3$）}．\n\n(2) $g\\geqq0$，$g(0)=0$．$x\\neq0$ で $u=\\frac1x$ とおくと $g=\\frac1{9u^2-4u+1}$，分母は $u=\\frac29$ で最小値 $\\frac59$．\n\\textbf{最大値 $\\dfrac95$（$x=\\dfrac92$），最小値 0（$x=0$）}．\n\n(3) $f(x)\\leqq\\frac12$ の等号は $x=3$ のみ，$g(x)\\leqq\\frac95$ の等号は $x=\\frac92$ のみで，同時には成り立たない．よってすべての $x$ で $f(x)+g(x)<\\frac12+\\frac95=\\frac{23}{10}$．$\\blacksquare$\n$h(x)=\\frac{x^2+x}{x^2-4x+9}$ について $h'(x)=\\frac{-5x^2+18x+9}{(x^2-4x+9)^2}$．$5x^2-18x-9=0$ の解を $x_1<x_2$（$x_1=\\frac{9-3\\sqrt{14}}5<0$，$x_2=\\frac{9+3\\sqrt{14}}5$）とすると，$h$ は $x\\leqq x_1$ で減少，$x_1\\leqq x\\leqq x_2$ で増加，$x\\geqq x_2$ で減少．\n$h(x)-1=\\frac{5x-9}{x^2-4x+9}$ より $x\\leqq x_1$ で $h(x)<1$，一方 $h(x_2)>h\\left(\\frac95\\right)=1$．よって最大値は $h(x_2)$．\n$h'(x_2)=0$ のとき $h(x_2)=\\frac{2x_2+1}{2x_2-4}$（分子と分母の導関数の比）で，計算すると $\\frac{23+6\\sqrt{14}}{6\\sqrt{14}-2}=\\boldsymbol{\\dfrac{11+3\\sqrt{14}}{10}}$（$\\fallingdotseq2.22<\\frac{23}{10}$）．"
    }
   ],
   "idea": {
@@ -6049,7 +6054,7 @@
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 最大値：1/2 ; 最小値：-1/6\n(2) 記述\n(3) (5+2sqrt(7))/6"
+   "spec": "(1) 最大値：1/2 ; 最小値：-1/10\n(2) 記述\n(3) (11+3sqrt(14))/10"
   },
   "methods": [],
   "tags": [
@@ -6058,7 +6063,8 @@
    "置き換え"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
