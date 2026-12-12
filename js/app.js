@@ -32,7 +32,7 @@ import {
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 import { currentView, archivedOf, logTag, statTag, currentStat, isCurrentLog } from './revisions.js';
 
-const VERSION = '0.70.15';
+const VERSION = '0.70.16';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -263,10 +263,10 @@ function relTime(t) {
 
 const view = $('#view');
 
-// 問題数の表記（計画 v3 §3.4）。「問題数」は出題できる全部（入試問題＋内蔵の練習問題）。内訳が要る所ではこれを使う
+// 問題数の表記（計画 v3 §3.4）。「問題数」は出題できる全部（演習問題＋内蔵の練習問題）。v0.70.16：実際の入試問題ではないので「入試問題」と書かない。内訳が要る所ではこれを使う
 function countLabel() {
   const bank = ENTRIES.filter(e => e.kind === 'bank').length, builtin = ENTRIES.length - bank, n = (x) => x.toLocaleString('ja-JP');
-  return builtin && bank ? `${n(ENTRIES.length)}問（入試問題 ${n(bank)}・内蔵の練習問題 ${n(builtin)}）` : `${n(ENTRIES.length)}問`;
+  return builtin && bank ? `${n(ENTRIES.length)}問（演習問題 ${n(bank)}・内蔵の練習問題 ${n(builtin)}）` : `${n(ENTRIES.length)}問`;
 }
 
 // 切り替えのボタン（難易度・自信・自己採点・想起・テーマ・選択肢など）は、見た目の「選んだ状態」（class="on"）と
@@ -1088,7 +1088,7 @@ async function drawSearch({ restoreY = 0 } = {}) {
   const total = BANK().length.toLocaleString('ja-JP');
   const narrowed = chips.length || q;
   const freshN = res.filter(e => !cur().problems[e.id]).length;
-  const head = `<p class="s-count">入試問題 ${total}問${narrowed ? `から <b>${res.length.toLocaleString('ja-JP')}問</b>` : ''}${res.length && st.status !== 'fresh' ? `（未着手 ${freshN.toLocaleString('ja-JP')}問）` : ''}</p>`;
+  const head = `<p class="s-count">演習問題 ${total}問${narrowed ? `から <b>${res.length.toLocaleString('ja-JP')}問</b>` : ''}${res.length && st.status !== 'fresh' ? `（未着手 ${freshN.toLocaleString('ja-JP')}問）` : ''}</p>`;
   const exactRow = exact ? `<button class="c-row s-exact" id="sexact" data-pid="${esc(exact.id)}"><span class="c-row__body"><span class="c-row__title">${esc(exact.id)} を開く</span><span class="c-row__desc">${exact.th || ''}</span></span><span class="c-row__chev" aria-hidden="true">›</span></button>` : '';
   const hiddenNote = hiddenByLevel ? `<p class="s-note">選んでいない難易度に、ほかに ${hiddenByLevel}問あります（「絞り込み」の難易度で広げられます）。</p>` : '';
   if (!res.length) {

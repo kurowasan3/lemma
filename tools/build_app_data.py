@@ -120,7 +120,7 @@ def load_content(content):
 
 def data_version(files, tax_path):
     h = hashlib.sha256()
-    extra = [tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json', tax_path.parent / 'revisions.json'] + sorted((tax_path.parent / 'collections').glob('*.json'))
+    extra = [tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json', tax_path.parent / 'revisions.json', tax_path.parent / 'rights.json'] + sorted((tax_path.parent / 'collections').glob('*.json'))
     for p in [tax_path] + list(files) + [x for x in extra if x.exists()]:
         h.update(p.name.encode())
         h.update(p.read_bytes())
@@ -253,6 +253,14 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
     techs = tdoc['techniques']
     # 内容の版の台帳（v0.70.14。tools/check_revisions.py）：本質的に改題した問題に版 ep と時刻 rs（ミリ秒）を付ける。
     #   アプリは ep の版より前の学習記録を「旧版の記録」として残し、習熟度・復習・統計には使わない（js/revisions.js）
+    # 権利・公開の台帳（v0.70.16。tools/check_rights.py）：publish が hidden の問題は配信しない（データ・学習記録は残す）
+    gpath = content / 'rights.json'
+    rights_doc = json.loads(gpath.read_text(encoding='utf-8')) if gpath.exists() else None
+    def published(pid):
+        if not rights_doc:
+            return True
+        e = {**rights_doc.get('default', {}), **rights_doc.get('problems', {}).get(pid, {})}
+        return e.get('publish') != 'hidden'
     rpath = content / 'revisions.json'
     revs = json.loads(rpath.read_text(encoding='utf-8')).get('problems', {}) if rpath.exists() else {}
     tag2tech, tname = {}, {}   # タグ（正規名）→ [(解法 ID, 補助だけか)]、名前・ID・旧 ID → 解法 ID
@@ -270,7 +278,7 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
     manual, nomain, bad_tech, links = [], [], [], {}
     index, bodies, hidden, search = [], {}, 0, []
     for p in problems:
-        if p['quality']['status'] != 'published':
+        if p['quality']['status'] != 'published' or not published(p['id']):
             hidden += 1
             continue
         e, b = entry_and_body(p, unknown)

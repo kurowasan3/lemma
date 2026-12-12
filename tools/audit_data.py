@@ -149,6 +149,12 @@ def audit(xlsx=None):
             t = next((x for x in tax['fields'] if x['key'] == f['key']), None)
             if not t or (t['subject'], t['name']) != (f['subject'], f['name']):
                 E.append(f'分野 {f["key"]} が taxonomy.json と index.json で違う')
+        # 権利・公開の台帳（v0.70.16）で配信しない問題も「非表示」として扱う（ID は消えていない）
+        rpath = ROOT / 'content' / 'rights.json'
+        rdoc = json.loads(rpath.read_text(encoding='utf-8')) if rpath.exists() else {}
+        rights_hidden = {i for i, e in rdoc.get('problems', {}).items() if {**rdoc.get('default', {}), **e}.get('publish') == 'hidden'}
+        if rdoc.get('default', {}).get('publish') == 'hidden':
+            rights_hidden |= {p['id'] for _, p in content if p['id'] not in rdoc.get('problems', {})}
         cids = Counter(p['id'] for _, p in content)
         for i, n in cids.items():
             if n > 1:
@@ -156,11 +162,11 @@ def audit(xlsx=None):
         for stem, p in content:
             if stem != 'builtin' and p['field'] != stem:
                 E.append(f'{p["id"]}: content/problems/{stem}.json にあるが field は {p["field"]}')
-            if p['quality']['status'] == 'hidden':
+            if p['quality']['status'] == 'hidden' or p['id'] in rights_hidden:
                 hidden.add(p['id'])
             for iss in p['quality'].get('issues', []):
                 W[f'正規データの注意 {iss}'] += 1
-        published = {p['id'] for s, p in content if s != 'builtin' and p['quality']['status'] == 'published'}
+        published = {p['id'] for s, p in content if s != 'builtin' and p['quality']['status'] == 'published' and p['id'] not in rights_hidden}
         if published != set(ids):
             E.append(f'content/ の公開問題と data/ の問題が合わない（content のみ {len(published - set(ids))}件、'
                      f'data のみ {len(set(ids) - published)}件）→ python3 tools/build_app_data.py で作り直す')
