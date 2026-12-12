@@ -12634,24 +12634,24 @@
   "theme": "根号の中に隠れた絶対値",
   "topic": "根号の中に隠れた絶対値",
   "statement": {
-   "tex": "次の定積分・極限を求めよ．\n\\begin{enumerate}\n  \\item $\\displaystyle\\int_0^{4\\pi}\\sqrt{1+\\sin2x}\\,dx$\n  \\item $\\displaystyle\\int_0^{2\\pi}\\sqrt{(\\cos x-1)^2+\\sin^2x}\\,dx$（単位円上の点 $(\\cos x,\\sin x)$ と点 $(1,0)$ の距離の積分である）\n  \\item $\\displaystyle\\int_0^{\\frac{3\\pi}2}\\sqrt{1-\\cos2x}\\,dx$\n  \\item $\\displaystyle\\lim_{x\\to-\\infty}\\left(\\sqrt{4x^2+x}+2x\\right)$\n\\end{enumerate}"
+   "tex": "次の定積分・極限を求めよ．\n\\begin{enumerate}\n  \\item $\\displaystyle\\int_0^{3\\pi}\\sqrt{1-\\sin2x}\\,dx$\n  \\item $\\displaystyle\\int_0^{3\\pi}\\sqrt{(\\cos x+1)^2+\\sin^2x}\\,dx$\n  \\item $\\displaystyle\\int_0^{\\frac{5\\pi}4}\\sqrt{1+\\cos2x}\\,dx$\n  \\item $\\displaystyle\\lim_{x\\to-\\infty}\\left(\\sqrt{9x^2-2x}+3x\\right)$\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $8\\sqrt2$　(2) $8$　(3) $3\\sqrt2$　(4) $-\\dfrac14$"
+   "tex": "(1) $6\\sqrt2$　(2) $12$　(3) $2\\sqrt2+1$　(4) $\\dfrac13$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $|\\sin x+\\cos x|=\\sqrt2\\left|\\sin\\left(x+\\frac\\pi4\\right)\\right|$．周期 $\\pi$ で1周期の積分は2．$\\sqrt2\\cdot4\\cdot2=\\boldsymbol{8\\sqrt2}$．\n\n(2) $2-2\\cos x=4\\sin^2\\frac x2$ で被積分関数は $2\\sin\\frac x2$（$0\\leqq x\\leqq2\\pi$）．$\\left[-4\\cos\\frac x2\\right]_0^{2\\pi}=\\boldsymbol8$．\n\n(3) $\\sqrt2|\\sin x|$．$\\sqrt2\\left(2+1\\right)=\\boldsymbol{3\\sqrt2}$．\n\n(4) $x=-t$：$\\sqrt{4t^2-t}-2t=\\frac{-t}{\\sqrt{4t^2-t}+2t}\\to\\boldsymbol{-\\dfrac14}$．（$\\sqrt{x^2}=|x|=-x$ に注意．）"
+    "tex": "(1) $1-\\sin2x=(\\sin x-\\cos x)^2$ より被積分関数は $|\\sin x-\\cos x|=\\sqrt2\\left|\\sin\\left(x-\\frac\\pi4\\right)\\right|$．これは周期 $\\pi$ で，1周期の積分は $\\sqrt2\\int_0^\\pi\\sin u\\,du=2\\sqrt2$．区間の長さは $3\\pi$ なので $3\\cdot2\\sqrt2=\\boldsymbol{6\\sqrt2}$．\n\n(2) $(\\cos x+1)^2+\\sin^2x=2+2\\cos x=4\\cos^2\\frac x2$ より被積分関数は $2\\left|\\cos\\frac x2\\right|$．$u=\\frac x2$ とおくと $4\\int_0^{\\frac{3\\pi}2}|\\cos u|\\,du=4\\left(\\int_0^{\\frac\\pi2}\\cos u\\,du-\\int_{\\frac\\pi2}^{\\frac{3\\pi}2}\\cos u\\,du\\right)=4(1+2)=\\boldsymbol{12}$．\n\n(3) $1+\\cos2x=2\\cos^2x$ より被積分関数は $\\sqrt2|\\cos x|$．$\\sqrt2\\left(\\int_0^{\\frac\\pi2}\\cos x\\,dx-\\int_{\\frac\\pi2}^{\\frac{5\\pi}4}\\cos x\\,dx\\right)=\\sqrt2\\left\\{1+\\left(1+\\frac{\\sqrt2}2\\right)\\right\\}=\\boldsymbol{2\\sqrt2+1}$．\n\n(4) $x=-t$（$t\\to\\infty$）とおくと $\\sqrt{9t^2+2t}-3t=\\frac{2t}{\\sqrt{9t^2+2t}+3t}=\\frac2{\\sqrt{9+\\frac2t}+3}\\to\\boldsymbol{\\dfrac13}$．（$\\sqrt{x^2}=|x|=-x$ に注意．）"
    }
   ],
   "idea": {
-   "tex": "$\\sqrt{1+\\sin2x}=|\\sin x+\\cos x|$，$\\sqrt{(\\cos x-1)^2+\\sin^2x}=2\\left|\\sin\\frac x2\\right|$，$\\sqrt{1-\\cos2x}=\\sqrt2|\\sin x|$．根号を外すと絶対値が残り，区間を符号で分ける．"
+   "tex": "$\\sqrt{1-\\sin2x}=|\\sin x-\\cos x|$，$\\sqrt{2+2\\cos x}=2\\left|\\cos\\frac x2\\right|$，$\\sqrt{1+\\cos2x}=\\sqrt2|\\cos x|$．根号を外すと絶対値が残るので，区間を符号で分ける．$x\\to-\\infty$ では $\\sqrt{x^2}=-x$．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 8sqrt(2)\n(2) 8\n(3) 3sqrt(2)\n(4) -1/4"
+   "spec": "(1) 6sqrt(2)\n(2) 12\n(3) 2sqrt(2)+1\n(4) 1/3"
   },
   "methods": [],
   "tags": [
@@ -12660,7 +12660,8 @@
    "積分"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -12682,20 +12683,20 @@
   "theme": "判別式の符号で形が変わる定積分の連続性",
   "topic": "判別式の符号で形が変わる定積分の連続性",
   "statement": {
-   "tex": "$k>0$ に対して $I(k)=\\displaystyle\\int_0^1\\frac{dx}{x^2+2x+k}$ とする．\n\\begin{enumerate}\n  \\item $I(1)$，$I\\left(\\frac34\\right)$ を求めよ．また，$x+1=\\tan\\theta$ と置換することにより，$\\tan\\alpha=1$，$\\tan\\beta=2$，$0<\\alpha<\\beta<\\frac\\pi2$ をみたす $\\alpha,\\beta$ を用いて $I(2)=\\beta-\\alpha$ と表されることを示し，$\\tan I(2)$ の値を求めよ．\n  \\item $0<k<1$ のとき $s=\\sqrt{1-k}$ とおいて $I(k)$ を $s$ で表せ．また，$k>1$ のとき $u=\\sqrt{k-1}$ とおき，$\\tan\\alpha_k=\\frac1u$，$\\tan\\beta_k=\\frac2u$，$0<\\alpha_k<\\beta_k<\\frac\\pi2$ をみたす $\\alpha_k,\\beta_k$ を用いて $I(k)$ を表せ．\n  \\item $\\displaystyle\\lim_{k\\to1-0}I(k)$ と $\\displaystyle\\lim_{k\\to1+0}I(k)$ がともに $I(1)$ に等しいことを示せ．また，$\\displaystyle\\lim_{k\\to+0}I(k)$ を調べよ．\n\\end{enumerate}"
+   "tex": "$k>0$ に対して $J(k)=\\displaystyle\\int_0^1\\frac{dx}{x^2+4x+k}$ とする．\n\\begin{enumerate}\n  \\item $J(4)$，$J(3)$ を求めよ．また，$x+2=\\tan\\theta$ と置換することにより，$\\tan\\alpha=2$，$\\tan\\beta=3$，$0<\\alpha<\\beta<\\frac\\pi2$ をみたす $\\alpha,\\beta$ を用いて $J(5)=\\beta-\\alpha$ と表されることを示し，$\\tan J(5)$ の値を求めよ．\n  \\item $0<k<4$ のとき $s=\\sqrt{4-k}$ とおいて $J(k)$ を $s$ で表せ．また，$k>4$ のとき $u=\\sqrt{k-4}$ とおき，$\\tan\\alpha_k=\\frac2u$，$\\tan\\beta_k=\\frac3u$，$0<\\alpha_k<\\beta_k<\\frac\\pi2$ をみたす $\\alpha_k,\\beta_k$ を用いて $J(k)$ を表せ．\n  \\item $\\displaystyle\\lim_{k\\to4-0}J(k)$ と $\\displaystyle\\lim_{k\\to4+0}J(k)$ がともに $J(4)$ に等しいことを示せ．また，$\\displaystyle\\lim_{k\\to+0}J(k)$ を調べよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $I(1)=\\dfrac12，\\ I\\left(\\dfrac34\\right)=\\log\\dfrac95，\\ \\tan I(2)=\\dfrac13$　(2) $I=\\dfrac1{2s}\\log\\dfrac{(2-s)(1+s)}{(2+s)(1-s)}，\\ I=\\dfrac{\\beta_k-\\alpha_k}u$　(3) ともに $\\dfrac12$（証明），$\\displaystyle\\lim_{k\\to+0}I(k)=\\infty$"
+   "tex": "(1) $J(4)=\\dfrac16，\\ J(3)=\\dfrac12\\log\\dfrac32，\\ \\tan J(5)=\\dfrac17$　(2) $J=\\dfrac1{2s}\\log\\dfrac{(3-s)(2+s)}{(3+s)(2-s)}，\\ J=\\dfrac{\\beta_k-\\alpha_k}u$　(3) ともに $\\dfrac16$（証明），$\\displaystyle\\lim_{k\\to+0}J(k)=\\infty$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $I(1)=\\int_0^1\\frac{dx}{(x+1)^2}=\\left[-\\frac1{x+1}\\right]_0^1=\\boldsymbol{\\dfrac12}$．\n$I\\left(\\frac34\\right)=\\int_0^1\\frac{dx}{(x+\\frac12)(x+\\frac32)}=\\left[\\log\\frac{x+\\frac12}{x+\\frac32}\\right]_0^1=\\log\\frac35-\\log\\frac13=\\boldsymbol{\\log\\dfrac95}$．\n$I(2)=\\int_0^1\\frac{dx}{(x+1)^2+1}$ で $x+1=\\tan\\theta$ とおくと $dx=\\frac{d\\theta}{\\cos^2\\theta}$，$(x+1)^2+1=\\frac1{\\cos^2\\theta}$ で，$x=0,1$ に $\\theta=\\alpha,\\beta$ が対応するから $I(2)=\\int_\\alpha^\\beta d\\theta=\\beta-\\alpha$．\n加法定理で $\\tan I(2)=\\frac{2-1}{1+2\\cdot1}=\\boldsymbol{\\dfrac13}$．\n\n(2) $0<k<1$：$x^2+2x+k=(x+1-s)(x+1+s)$ で，$0\\leqq x\\leqq1$ では $x+1-s>0$．$\\frac1{(x+1-s)(x+1+s)}=\\frac1{2s}\\left(\\frac1{x+1-s}-\\frac1{x+1+s}\\right)$ より\n$I=\\frac1{2s}\\left[\\log\\frac{x+1-s}{x+1+s}\\right]_0^1=\\boldsymbol{\\dfrac1{2s}\\log\\dfrac{(2-s)(1+s)}{(2+s)(1-s)}}$．\n$k>1$：$x^2+2x+k=(x+1)^2+u^2$ で $x+1=u\\tan\\theta$ とおくと $dx=\\frac{u\\,d\\theta}{\\cos^2\\theta}$，$(x+1)^2+u^2=\\frac{u^2}{\\cos^2\\theta}$ で，$x=0,1$ に $\\theta=\\alpha_k,\\beta_k$ が対応するから $\\boldsymbol{I=\\dfrac{\\beta_k-\\alpha_k}u}$．\n\n(3) $k\\to1-0$ のとき $s\\to+0$．\n$I=\\frac12\\left\\{\\frac{\\log(1+s)}s+\\frac{\\log(1-s)}{-s}+\\frac{\\log(2-s)-\\log2}s-\\frac{\\log(2+s)-\\log2}s\\right\\}$\nで，$\\log x$ の $x=1$，$x=2$ における微分係数がそれぞれ $1$，$\\frac12$ であることから，括弧内の4項はそれぞれ $1,\\ 1,\\ -\\frac12,\\ -\\frac12$ に近づく．よって $I\\to\\frac12$．\n$k\\to1+0$ のとき $u\\to+0$．$\\gamma=\\beta_k-\\alpha_k$ とおくと $0<\\gamma<\\frac\\pi2$ で，加法定理より $\\tan\\gamma=\\frac{\\frac2u-\\frac1u}{1+\\frac2{u^2}}=\\frac u{u^2+2}$．\n$0<\\gamma<\\tan\\gamma\\to0$ より $\\gamma\\to+0$ で，$\\frac\\gamma{\\tan\\gamma}=\\frac\\gamma{\\sin\\gamma}\\cdot\\cos\\gamma\\to1$．\nよって $I=\\frac\\gamma u=\\frac\\gamma{\\tan\\gamma}\\cdot\\frac1{u^2+2}\\to\\frac12$．ともに $I(1)$ に等しい．$\\blacksquare$\n$k\\to+0$ のとき $s\\to1-0$ で，$\\frac1{2s}\\to\\frac12$，$\\frac{(2-s)(1+s)}{2+s}\\to\\frac23$，$\\frac1{1-s}\\to\\infty$ より \\textbf{$I(k)\\to\\infty$}．"
+    "tex": "(1) $J(4)=\\int_0^1\\frac{dx}{(x+2)^2}=\\left[-\\frac1{x+2}\\right]_0^1=\\frac12-\\frac13=\\boldsymbol{\\dfrac16}$．\n$J(3)=\\int_0^1\\frac{dx}{(x+1)(x+3)}=\\frac12\\left[\\log\\frac{x+1}{x+3}\\right]_0^1=\\frac12\\left(\\log\\frac12-\\log\\frac13\\right)=\\boldsymbol{\\dfrac12\\log\\dfrac32}$．\n$J(5)=\\int_0^1\\frac{dx}{(x+2)^2+1}$ で $x+2=\\tan\\theta$ とおくと $dx=\\frac{d\\theta}{\\cos^2\\theta}$，$(x+2)^2+1=\\frac1{\\cos^2\\theta}$ で，$x=0,1$ に $\\theta=\\alpha,\\beta$ が対応するから $J(5)=\\int_\\alpha^\\beta d\\theta=\\beta-\\alpha$．\n加法定理で $\\tan J(5)=\\frac{3-2}{1+3\\cdot2}=\\boldsymbol{\\dfrac17}$．\n\n(2) $0<k<4$：$x^2+4x+k=(x+2-s)(x+2+s)$ で，$0\\leqq x\\leqq1$ では $x+2-s>0$（$s<2$）．\n$\\frac1{(x+2-s)(x+2+s)}=\\frac1{2s}\\left(\\frac1{x+2-s}-\\frac1{x+2+s}\\right)$ より\n$J=\\frac1{2s}\\left[\\log\\frac{x+2-s}{x+2+s}\\right]_0^1=\\boldsymbol{\\dfrac1{2s}\\log\\dfrac{(3-s)(2+s)}{(3+s)(2-s)}}$．\n$k>4$：$x^2+4x+k=(x+2)^2+u^2$ で $x+2=u\\tan\\theta$ とおくと，$dx=\\frac{u\\,d\\theta}{\\cos^2\\theta}$，$(x+2)^2+u^2=\\frac{u^2}{\\cos^2\\theta}$ で，$x=0,1$ に $\\theta=\\alpha_k,\\beta_k$ が対応するから $\\boldsymbol{J=\\dfrac{\\beta_k-\\alpha_k}u}$．\n\n(3) $k\\to4-0$ のとき $s\\to+0$．\n$J=\\frac12\\left\\{\\frac{\\log(3-s)-\\log3}s-\\frac{\\log(3+s)-\\log3}s+\\frac{\\log(2+s)-\\log2}s-\\frac{\\log(2-s)-\\log2}s\\right\\}$\nで，$\\log x$ の $x=3$，$x=2$ における微分係数がそれぞれ $\\frac13$，$\\frac12$ であることから，括弧内の4項はそれぞれ $-\\frac13,\\ -\\frac13,\\ \\frac12,\\ \\frac12$ に近づく．よって $J\\to\\frac12\\cdot\\frac13=\\frac16$．\n$k\\to4+0$ のとき $u\\to+0$．$\\gamma=\\beta_k-\\alpha_k$ とおくと $0<\\gamma<\\frac\\pi2$ で，加法定理より $\\tan\\gamma=\\frac{\\frac3u-\\frac2u}{1+\\frac6{u^2}}=\\frac u{u^2+6}$．\n$0<\\gamma<\\tan\\gamma\\to0$ より $\\gamma\\to+0$ で，$\\frac\\gamma{\\tan\\gamma}\\to1$．よって $J=\\frac\\gamma u=\\frac\\gamma{\\tan\\gamma}\\cdot\\frac1{u^2+6}\\to\\frac16$．ともに $J(4)$ に等しい．$\\blacksquare$\n$k\\to+0$ のとき $s\\to2-0$ で，$\\frac1{2s}\\to\\frac14$，$\\frac{(3-s)(2+s)}{3+s}\\to\\frac45$，$\\frac1{2-s}\\to\\infty$ より \\textbf{$J(k)\\to\\infty$}．"
    }
   ],
   "idea": {
-   "tex": "$\\int\\frac{dx}{x^2+2x+k}$ は判別式の符号で，$D>0$ なら部分分数（対数），$D=0$ なら $\\frac1{(x+1)^2}$，$D<0$ なら $\\tan$ 置換（角の差）と全く違う形になる．しかし定積分の値は $k$ の関数として連続につながり，極限は微分係数の定義や $\\frac{\\tan\\gamma}\\gamma\\to1$ で確かめられる．"
+   "tex": "$\\int\\frac{dx}{x^2+4x+k}$ は判別式の符号で，$D>0$ なら部分分数（対数），$D=0$ なら $\\frac1{(x+2)^2}$，$D<0$ なら $\\tan$ 置換（角の差）と全く違う形になる．しかし定積分の値は $k$ の関数として連続につながり，それは微分係数の定義や $\\frac{\\tan\\gamma}\\gamma\\to1$ で確かめられる．"
   },
   "methods": [],
   "tags": [
@@ -12704,7 +12705,8 @@
    "連続性"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

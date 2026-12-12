@@ -4918,27 +4918,27 @@
   "field": "C-18",
   "level": 4,
   "minutes": 25,
-  "theme": "空間の正方形と平面上の頂点",
-  "topic": "空間の正方形と平面上の頂点",
+  "theme": "1つの頂点が平面上にある空間の正方形",
+  "topic": "1つの頂点が平面上にある空間の正方形",
   "statement": {
-   "tex": "空間内に A$(0,0,3)$，B$(a,1,2)$ がある．$xy$ 平面上に点Cを，空間内に点Dを適当にとって正方形 ABCD が作れるとする．\n\\begin{enumerate}\n  \\item このような $a$ の値の範囲を求めよ．\n  \\item $a=\\sqrt3$ のとき，C，Dの座標を求めよ．\n\\end{enumerate}"
+   "tex": "空間内に A$(0,0,4)$，B$(a,1,3)$ がある．$xy$ 平面上に点Cを，空間内に点Dを適当にとって正方形 ABCD が作れるとする．\n\\begin{enumerate}\n  \\item このような $a$ の値の範囲を求めよ．\n  \\item $a=2\\sqrt2$ のとき，C，Dの座標を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a\\leqq-\\sqrt3\\ \\text{または}\\ a\\geqq\\sqrt3$　(2) $\\mathrm C\\left(\\tfrac{\\sqrt3}2,\\tfrac12,0\\right)，\\ \\mathrm D\\left(-\\tfrac{\\sqrt3}2,-\\tfrac12,1\\right)$"
+   "tex": "(1) $a\\leqq-2\\sqrt2\\ \\text{または}\\ a\\geqq2\\sqrt2$　(2) $\\mathrm C\\left(\\tfrac{4\\sqrt2}3,\\tfrac23,0\\right)，\\ \\mathrm D\\left(-\\tfrac{2\\sqrt2}3,-\\tfrac13,1\\right)$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\mathrm C(x,y,0)$，$X=x-a$，$Y=y-1$．$\\overrightarrow{\\mathrm{BA}}=(-a,-1,1)$，$\\overrightarrow{\\mathrm{BC}}=(X,Y,-2)$．\n直交：$aX+Y+2=0$．等長：$X^2+Y^2=a^2-2$．原点から直線までの距離 $\\frac2{\\sqrt{a^2+1}}\\leqq\\sqrt{a^2-2}$（$a^2>2$）．\n$(a^2-3)(a^2+2)\\geqq0$．$\\boldsymbol{a\\leqq-\\sqrt3\\ \\text{または}\\ a\\geqq\\sqrt3}$．\n\n(2) 接する場合で $(X,Y)=\\left(-\\frac{\\sqrt3}2,-\\frac12\\right)$．$\\boldsymbol{\\mathrm C\\left(\\tfrac{\\sqrt3}2,\\tfrac12,0\\right)}$，$\\overrightarrow{\\mathrm{OD}}=\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{BC}}$ より $\\boldsymbol{\\mathrm D\\left(-\\tfrac{\\sqrt3}2,-\\tfrac12,1\\right)}$．"
+    "tex": "(1) $\\mathrm C(x,y,0)$ とし，$X=x-a$，$Y=y-1$ とおく．$\\overrightarrow{\\mathrm{BA}}=(-a,-1,1)$，$\\overrightarrow{\\mathrm{BC}}=(X,Y,-3)$．\n正方形 ABCD が作れる $\\iff\\overrightarrow{\\mathrm{BA}}\\perp\\overrightarrow{\\mathrm{BC}}$ かつ $|\\overrightarrow{\\mathrm{BA}}|=|\\overrightarrow{\\mathrm{BC}}|$（Dは $\\overrightarrow{\\mathrm{OD}}=\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{BC}}$ で決まる）．\n直交：$-aX-Y-3=0$，すなわち $aX+Y=-3$．等長：$X^2+Y^2+9=a^2+2$，すなわち $X^2+Y^2=a^2-7$．\n$XY$ 平面で，直線 $aX+Y=-3$ と円 $X^2+Y^2=a^2-7$（$a^2>7$ が必要）が共有点をもつ条件は，原点から直線までの距離について $\\frac3{\\sqrt{a^2+1}}\\leqq\\sqrt{a^2-7}$．\n2乗して $9\\leqq(a^2+1)(a^2-7)$，$a^4-6a^2-16\\geqq0$，$(a^2-8)(a^2+2)\\geqq0$．よって $\\boldsymbol{a\\leqq-2\\sqrt2\\ \\text{または}\\ a\\geqq2\\sqrt2}$．\n\n(2) $a=2\\sqrt2$ では直線と円が接し，接点は原点から直線に下ろした垂線の足 $(X,Y)=\\frac{-3}{a^2+1}(a,1)=\\left(-\\frac{2\\sqrt2}3,-\\frac13\\right)$．\nよって $\\boldsymbol{\\mathrm C\\left(\\tfrac{4\\sqrt2}3,\\tfrac23,0\\right)}$，$\\overrightarrow{\\mathrm{OD}}=\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{BC}}=(0,0,4)+\\left(-\\frac{2\\sqrt2}3,-\\frac13,-3\\right)$ より $\\boldsymbol{\\mathrm D\\left(-\\tfrac{2\\sqrt2}3,-\\tfrac13,1\\right)}$．"
    }
   ],
   "idea": {
-   "tex": "正方形 ABCD が作れる $\\iff$ $\\angle\\mathrm B=90^\\circ$ かつ BA$=$BC（Dは $\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{BC}}$ で決まる）．C の条件は $xy$ 平面上の「円と直線の共有点」の存在条件．"
+   "tex": "正方形 ABCD が作れる $\\iff\\angle\\mathrm B=90^\\circ$ かつ BA$=$BC（Dは $\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{BC}}$ で決まる）．C の条件は $xy$ 平面上の「円と直線の共有点」の存在条件になる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) a<=-sqrt(3) または a>=sqrt(3)\n(2) 記述"
+   "spec": "(1) a<=-2sqrt(2) または a>=2sqrt(2)\n(2) 記述"
   },
   "methods": [],
   "tags": [
@@ -4947,7 +4947,8 @@
    "円と直線"
   ],
   "provenance": {
-   "created": "2026-10-29"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
