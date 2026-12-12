@@ -9407,38 +9407,38 @@
   "field": "III-15",
   "level": 4,
   "minutes": 30,
-  "theme": "二項係数の逆数の交代和と和の精密な極限",
-  "topic": "二項係数の逆数の交代和と和の精密な極限",
+  "theme": "二項係数の逆数の和の漸化式と精密な極限",
+  "topic": "二項係数の逆数の和の漸化式と精密な極限",
   "statement": {
-   "tex": "自然数 $n$ に対して $f(n)=\\displaystyle\\sum_{k=0}^{n}\\frac{1}{{}_n\\mathrm C_k}$ とおく．\n\\begin{enumerate}\n  \\item 自然数 $m$ に対して，$\\displaystyle\\sum_{k=0}^{2m}\\frac{(-1)^k}{{}_{2m}\\mathrm C_k}$ を $m$ の式で表せ．\n  \\item 極限 $\\displaystyle\\lim_{n\\to\\infty}n^2\\left\\{f(n)-2-\\frac2n\\right\\}$ を求めよ．\n\\end{enumerate}"
+   "tex": "自然数 $n$ に対して $f(n)=\\displaystyle\\sum_{k=0}^{n}\\frac{1}{{}_n\\mathrm C_k}$ とおく．\n\\begin{enumerate}\n  \\item $0\\leqq k\\leqq n$ のとき $\\dfrac1{{}_{n+1}\\mathrm C_k}+\\dfrac1{{}_{n+1}\\mathrm C_{k+1}}=\\dfrac{n+2}{n+1}\\cdot\\dfrac1{{}_n\\mathrm C_k}$ を示し，$f(n+1)=\\dfrac{n+2}{2(n+1)}f(n)+1$ が成り立つことを示せ．\n  \\item 極限 $\\displaystyle\\lim_{n\\to\\infty}n^3\\left\\{f(n)-2-\\frac2n-\\frac4{n^2}\\right\\}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\dfrac{2m+1}{m+1}$　(2) $4$"
+   "tex": "(1) 証明　(2) $16$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "まず，$0\\leqq k\\leqq n$ に対して\n\\begin{align*}\n\\frac1{{}_{n+1}\\mathrm C_k}+\\frac1{{}_{n+1}\\mathrm C_{k+1}}\n&=\\frac{k!\\,(n+1-k)!+(k+1)!\\,(n-k)!}{(n+1)!}\\\\\n&=\\frac{k!\\,(n-k)!\\,(n+2)}{(n+1)!}\n=\\frac{n+2}{n+1}\\cdot\\frac1{{}_n\\mathrm C_k}.\n\\end{align*}\nすなわち $\\dfrac1{{}_n\\mathrm C_k}=\\dfrac{n+1}{n+2}\\left(u_k+u_{k+1}\\right)$，$u_j=\\dfrac1{{}_{n+1}\\mathrm C_j}$．\n\n(1) $n=2m$ として\n\\begin{align*}\n\\sum_{k=0}^{n}\\frac{(-1)^k}{{}_n\\mathrm C_k}\n&=\\frac{n+1}{n+2}\\sum_{k=0}^{n}\\left\\{(-1)^ku_k-(-1)^{k+1}u_{k+1}\\right\\}\\\\\n&=\\frac{n+1}{n+2}\\left\\{u_0-(-1)^{n+1}u_{n+1}\\right\\}\n=\\frac{n+1}{n+2}\\left\\{1+(-1)^n\\right\\}.\n\\end{align*}\n$n=2m$ では $\\dfrac{2(2m+1)}{2m+2}=\\boldsymbol{\\dfrac{2m+1}{m+1}}$．\n\n\n(2) $n\\geqq8$ とする．${}_n\\mathrm C_{k+1}\\div{}_n\\mathrm C_k=\\dfrac{n-k}{k+1}$ は $k\\leqq\\frac{n-1}2$ のとき1以上なので，${}_n\\mathrm C_k$ は $0\\leqq k\\leqq\\frac n2$ で $k$ について増加し，${}_n\\mathrm C_k={}_n\\mathrm C_{n-k}$ と合わせて，$4\\leqq k\\leqq n-4$ では ${}_n\\mathrm C_k\\geqq{}_n\\mathrm C_4$ である．$k=0,n$ の2項の和は $2$，$k=1,n-1$ の和は $\\dfrac2n$，$k=2,n-2$ の和は $\\dfrac{4}{n(n-1)}$，$k=3,n-3$ の和は $\\dfrac{12}{n(n-1)(n-2)}$ で，残りの $n-7$ 個の項はそれぞれ $\\dfrac1{{}_n\\mathrm C_4}=\\dfrac{24}{n(n-1)(n-2)(n-3)}$ 以下で正である．よって\n\\[\n0<f(n)-2-\\frac2n-\\frac{4}{n(n-1)}-\\frac{12}{n(n-1)(n-2)}\\leqq\\frac{24(n-7)}{n(n-1)(n-2)(n-3)}.\n\\]\n各辺に $n^2$ を掛けると\n\\[\n0<n^2\\left\\{f(n)-2-\\frac2n\\right\\}-\\frac{4n}{n-1}-\\frac{12n}{(n-1)(n-2)}\\leqq\\frac{24n(n-7)}{(n-1)(n-2)(n-3)}.\n\\]\n$n\\to\\infty$ で $\\dfrac{4n}{n-1}\\to4$，$\\dfrac{12n}{(n-1)(n-2)}\\to0$，右辺 $\\to0$ なので，はさみうちの原理により\n\\[\n\\lim_{n\\to\\infty}n^2\\left\\{f(n)-2-\\frac2n\\right\\}=\\boldsymbol4.\n\\]\n\\hfill$\\square$"
+    "tex": "(1) $\\dfrac1{{}_{n+1}\\mathrm C_k}+\\dfrac1{{}_{n+1}\\mathrm C_{k+1}}=\\dfrac{k!(n+1-k)!+(k+1)!(n-k)!}{(n+1)!}=\\dfrac{k!(n-k)!\\{(n+1-k)+(k+1)\\}}{(n+1)!}=\\dfrac{(n+2)\\,k!(n-k)!}{(n+1)\\cdot n!}=\\dfrac{n+2}{n+1}\\cdot\\dfrac1{{}_n\\mathrm C_k}$．\n$k=0,1,\\dots,n$ で足すと，左辺は $\\sum_{k=0}^{n}\\frac1{{}_{n+1}\\mathrm C_k}+\\sum_{k=1}^{n+1}\\frac1{{}_{n+1}\\mathrm C_k}=\\{f(n+1)-1\\}+\\{f(n+1)-1\\}$．\nよって $2\\{f(n+1)-1\\}=\\frac{n+2}{n+1}f(n)$，すなわち $f(n+1)=\\dfrac{n+2}{2(n+1)}f(n)+1$．$\\blacksquare$\n\n(2) $n\\geqq10$ とする．${}_n\\mathrm C_k={}_n\\mathrm C_{n-k}$ より両端から組にして\n\\[f(n)=2+\\frac2n+\\frac{2\\cdot2}{n(n-1)}+\\frac{2\\cdot6}{n(n-1)(n-2)}+\\frac2{{}_n\\mathrm C_4}+\\sum_{k=5}^{n-5}\\frac1{{}_n\\mathrm C_k}.\\]\n$5\\leqq k\\leqq n-5$ では ${}_n\\mathrm C_k\\geqq{}_n\\mathrm C_5$ なので $0<\\sum_{k=5}^{n-5}\\frac1{{}_n\\mathrm C_k}\\leqq\\frac{n}{{}_n\\mathrm C_5}$，$n^3\\cdot\\frac n{{}_n\\mathrm C_5}=\\frac{120n^4}{n(n-1)(n-2)(n-3)(n-4)}\\to0$．同様に $n^3\\cdot\\frac2{{}_n\\mathrm C_4}\\to0$．\n残りは\n$n^3\\left\\{\\frac4{n(n-1)}-\\frac4{n^2}\\right\\}=n^3\\cdot\\frac4{n^2(n-1)}=\\frac{4n}{n-1}\\to4$，$n^3\\cdot\\frac{12}{n(n-1)(n-2)}\\to12$．\nよって極限は $4+12=\\boldsymbol{16}$．"
    }
   ],
   "idea": {
-   "tex": "$\\dfrac{1}{{}_{n+1}\\mathrm C_k}+\\dfrac{1}{{}_{n+1}\\mathrm C_{k+1}}=\\dfrac{n+2}{n+1}\\cdot\\dfrac{1}{{}_n\\mathrm C_k}$ を自分で見つけると，符号を交互につけた和は隣り合う項が打ち消し合って両端だけが残る．和そのものの極限は，両端から4項ずつ（$k=0,1,2,3$ と $k=n,n-1,n-2,n-3$）を取り出し，残りの $n-7$ 項を $\\dfrac{1}{{}_n\\mathrm C_4}$ で一様に上から抑えてはさみうちにする．"
+   "tex": "逆数の和は両端から組にすると $2+\\frac2n+\\frac4{n(n-1)}+\\cdots$ と速く小さくなる項の和．何次の項まで残すかを決め，中央部分は「最小の二項係数で割った個数」で上から押さえて，はさみうちで消す．(1) の恒等式は階乗で通分すると $(n+1-k)+(k+1)$ がまとまる．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) (2m+1)/(m+1)\n(2) 4"
+   "spec": "(1) 証明\n(2) 16"
   },
   "methods": [],
   "tags": [
    "二項係数",
-   "望遠鏡和",
-   "交代和",
+   "漸化式",
    "はさみうち",
    "極限"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -9457,23 +9457,23 @@
   "field": "III-15",
   "level": 4,
   "minutes": 30,
-  "theme": "4次曲線の2接線の交点が弦のどこに来るか",
-  "topic": "4次曲線の2接線の交点が弦のどこに来るか",
+  "theme": "4次曲線の2接線の交点が弦のどこに来るか（$x^4-6x^2$）",
+  "topic": "4次曲線の2接線の交点が弦のどこに来るか（$x^4-6x^2$）",
   "statement": {
-   "tex": "$f(x)=x^4-4x^3$ とし，曲線 $C:y=f(x)$ 上に2点 $\\mathrm A(a,f(a))$，$\\mathrm B(b,f(b))$（$a<b$）をとる．$b$ が $a$ に十分近いとき，A における $C$ の接線と B における $C$ の接線は1点で交わる．その交点の $x$ 座標を $p$ とする．\n\\begin{enumerate}\n  \\item 各実数 $a$ に対して，$\\alpha(a)=\\displaystyle\\lim_{b\\to a+0}\\frac{p-a}{b-a}$ を求めよ．\n  \\item 各実数 $a$ に対して，$\\beta(a)=\\displaystyle\\lim_{b\\to a+0}\\frac{1}{b-a}\\left\\{\\frac{p-a}{b-a}-\\alpha(a)\\right\\}$ を求めよ．\n\\end{enumerate}"
+   "tex": "$f(x)=x^4-6x^2$ とし，曲線 $C:y=f(x)$ 上に2点 $\\mathrm A(a,f(a))$，$\\mathrm B(b,f(b))$（$a<b$）をとる．$b$ が $a$ に十分近いとき，A における $C$ の接線と B における $C$ の接線は1点で交わる．その交点の $x$ 座標を $p$ とする．\n\\begin{enumerate}\n  \\item 各実数 $a$ に対して，$\\alpha(a)=\\displaystyle\\lim_{b\\to a+0}\\frac{p-a}{b-a}$ を求めよ．\n  \\item 各実数 $a$ に対して，$\\beta(a)=\\displaystyle\\lim_{b\\to a+0}\\frac{1}{b-a}\\left\\{\\frac{p-a}{b-a}-\\alpha(a)\\right\\}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a\\neq0,2$ のとき $\\alpha(a)=\\dfrac12$，$a=0,2$ のとき $\\alpha(a)=\\dfrac23$　(2) $a\\neq0,2$ のとき $\\beta(a)=\\dfrac{a-1}{6a(a-2)}$，$\\beta(0)=-\\dfrac1{36}$，$\\beta(2)=\\dfrac1{36}$"
+   "tex": "(1) $a\\neq\\pm1$ のとき $\\alpha(a)=\\dfrac12$，$a=\\pm1$ のとき $\\alpha(a)=\\dfrac23$　(2) $a\\neq\\pm1$ のとき $\\beta(a)=\\dfrac{a}{6(a^2-1)}$，$\\beta(1)=\\dfrac1{36}$，$\\beta(-1)=-\\dfrac1{36}$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "A，B における接線は $y=f'(a)(x-a)+f(a)$，$y=f'(b)(x-b)+f(b)$．$x=p$ で値が等しい条件は\n\\[\n\\{f'(a)-f'(b)\\}(p-a)=f(b)-f(a)-f'(b)(b-a).\n\\]\n$b=a+h$（$h>0$），$f'(x)=4x^3-12x^2$ として計算する．\n\\[\nf(b)-f(a)=4a^3h+6a^2h^2+4ah^3+h^4-4(3a^2h+3ah^2+h^3),\n\\]\n\\[\nf'(b)h=4h(a^3+3a^2h+3ah^2+h^3)-12h(a^2+2ah+h^2)\n\\]\nより\n\\[\nf(b)-f(a)-f'(b)h=-h^2(6a^2-12a+8ah-8h+3h^2),\n\\]\n\\[\nf'(a)-f'(b)=-4\\{(3a^2h+3ah^2+h^3)-3(2ah+h^2)\\}=-4h(3a^2-6a+3ah-3h+h^2).\n\\]\n$A=6a(a-2)$ とおくと\n\\[\nf'(a)-f'(b)=-2h\\{A+(6a-6)h+2h^2\\}.\n\\]\n右辺の $\\{\\ \\}$ は $A\\neq0$ なら $h\\to0$ で $A\\neq0$ に近づき，$a=0$ では $-6h+2h^2=-2h(3-h)$，$a=2$ では $6h+2h^2$ で，いずれも $h$ が十分小さい正の数なら0でない．このとき接線は1点で交わり，\n\\[\nR(h)=\\frac{p-a}{h}=\\frac{A+(8a-8)h+3h^2}{2\\{A+(6a-6)h+2h^2\\}}.\n\\]\n\n(1)・(2) \\textbf{$a\\neq0,2$（$A\\neq0$）のとき．}$R(h)\\to\\dfrac A{2A}=\\dfrac12$．また\n\\[\nR(h)-\\frac12=\\frac{(8a-8)h+3h^2-(6a-6)h-2h^2}{2\\{A+(6a-6)h+2h^2\\}}=\\frac{h\\{(2a-2)+h\\}}{2\\{A+(6a-6)h+2h^2\\}}\n\\]\nより $\\dfrac1h\\left\\{R(h)-\\dfrac12\\right\\}\\to\\dfrac{2a-2}{2A}=\\dfrac{a-1}{6a(a-2)}$．\n\n\\textbf{$a=0$ のとき．}$A=0$ で $R(h)=\\dfrac{-8h+3h^2}{2(-6h+2h^2)}=\\dfrac{8-3h}{4(3-h)}\\to\\dfrac23$．\n\\[\nR(h)-\\frac23=\\frac{3(8-3h)-8(3-h)}{12(3-h)}=\\frac{-h}{12(3-h)}\n\\]\nより $\\dfrac1h\\left\\{R(h)-\\dfrac23\\right\\}\\to-\\dfrac1{36}$．\n\n\\textbf{$a=2$ のとき．}$A=0$ で $R(h)=\\dfrac{8h+3h^2}{2(6h+2h^2)}=\\dfrac{8+3h}{4(3+h)}\\to\\dfrac23$．\n\\[\nR(h)-\\frac23=\\frac{3(8+3h)-8(3+h)}{12(3+h)}=\\frac{h}{12(3+h)}\n\\]\nより $\\dfrac1h\\left\\{R(h)-\\dfrac23\\right\\}\\to\\dfrac1{36}$．\n\n以上より\n\\[\n\\boldsymbol{\\alpha(a)=\\frac12\\ (a\\neq0,2),\\quad \\alpha(0)=\\alpha(2)=\\frac23},\n\\]\n\\[\n\\boldsymbol{\\beta(a)=\\frac{a-1}{6a(a-2)}\\ (a\\neq0,2),\\quad\\beta(0)=-\\frac1{36},\\quad\\beta(2)=\\frac1{36}}.\n\\]\n（$x=0,2$ は $f''(x)=12x(x-2)=0$ となる変曲点であり，そこで比の極限が $\\frac12$ から $\\frac23$ に変わる．）\\hfill$\\square$"
+    "tex": "$f'(x)=4x^3-12x$．2接線 $y=f'(a)(x-a)+f(a)$，$y=f'(b)(x-b)+f(b)$ の交点では\n\\[\\{f'(a)-f'(b)\\}(p-a)=f(b)-f(a)-f'(b)(b-a).\\]\n$h=b-a$ とする．\n$f'(a)-f'(b)=-4h(a^2+ab+b^2-3)$．\n$f(b)-f(a)=(b^2-a^2)(a^2+b^2-6)=h(a+b)(a^2+b^2-6)$ より\n$f(b)-f(a)-f'(b)h=h\\{a^3+a^2b+ab^2-3b^3-6a+6b\\}=h(a-b)(a^2+2ab+3b^2-6)=-h^2(a^2+2ab+3b^2-6)$\n（$a^3+a^2b+ab^2-3b^3=(a-b)(a^2+2ab+3b^2)$）．\n$b$ が $a$ に近いとき $a^2+ab+b^2-3\\neq0$（$a^2\\neq1$ なら極限 $3(a^2-1)\\neq0$，$a=\\pm1$ なら $\\pm3h+h^2\\neq0$）で，\n\\[\\frac{p-a}h=\\frac{a^2+2ab+3b^2-6}{4(a^2+ab+b^2-3)}=\\frac{6a^2-6+8ah+3h^2}{4(3a^2-3+3ah+h^2)}=:g(h).\\]\n\n(1) $a^2\\neq1$：$g(h)\\to\\frac{6(a^2-1)}{12(a^2-1)}=\\frac12$．$a=\\pm1$：$g(h)=\\frac{\\pm8h+3h^2}{4(\\pm3h+h^2)}=\\frac{\\pm8+3h}{4(\\pm3+h)}\\to\\frac23$．\n\\textbf{$a\\neq\\pm1$ のとき $\\alpha(a)=\\dfrac12$，$a=\\pm1$ のとき $\\alpha(a)=\\dfrac23$}．\n\n(2) $\\beta(a)=\\lim_{h\\to+0}\\frac{g(h)-g(0)}h=g'(0)$（$g$ は $h=0$ の近くで微分可能な分数関数）．\n$a^2\\neq1$：$g(h)=\\frac{N(h)}{D(h)}$，$N=6a^2-6+8ah+3h^2$，$D=4(3a^2-3+3ah+h^2)$ として\n$g'(0)=\\frac{N'(0)D(0)-N(0)D'(0)}{D(0)^2}=\\frac{8a\\cdot12(a^2-1)-6(a^2-1)\\cdot12a}{144(a^2-1)^2}=\\frac{24a(a^2-1)}{144(a^2-1)^2}=\\frac{a}{6(a^2-1)}$．\n$a=1$：$g(h)=\\frac{8+3h}{12+4h}$，$g'(0)=\\frac{3\\cdot12-8\\cdot4}{144}=\\frac1{36}$．$a=-1$：$g(h)=\\frac{-8+3h}{4(-3+h)}=\\frac{8-3h}{12-4h}$，$g'(0)=\\frac{-3\\cdot12+8\\cdot4}{144}=-\\frac1{36}$．\n\\textbf{$a\\neq\\pm1$ のとき $\\beta(a)=\\dfrac a{6(a^2-1)}$，$\\beta(1)=\\dfrac1{36}$，$\\beta(-1)=-\\dfrac1{36}$}．"
    }
   ],
   "idea": {
-   "tex": "2接線の交点は $(f'(a)-f'(b))(p-a)=f(b)-f(a)-f'(b)(b-a)$ で，$b=a+h$ として $h$ で展開すると比 $\\frac{p-a}{h}$ は $h$ の分数式．$f''(a)\\neq0$ なら極限 $\\frac12$，変曲点（$f''(a)=0$，$f'''(a)\\neq0$）では分子分母の最低次がずれて $\\frac23$ になり，次の項の極限も場合ごとに変わる．"
+   "tex": "2接線の交点の式を $h=b-a$ の分数関数に整理し，$h\\to0$ の値と $h$ の1次の係数を読む．ふつうの点では交点は弦の中点に近づくが，変曲点（$f''=0$）では分母分子の最低次がずれて $\\frac23$ になる．"
   },
   "methods": [],
   "tags": [
@@ -9484,7 +9484,8 @@
    "場合分け"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

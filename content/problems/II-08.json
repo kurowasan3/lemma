@@ -8910,34 +8910,35 @@
   "theme": "絶対値の大小で縛られた3次式",
   "topic": "絶対値の大小で縛られた3次式",
   "statement": {
-   "tex": "$f(x)$ は $x^3$ の係数が $1$ である実数係数の3次式で，すべての実数 $x$ に対して\n\\[|f(x)|\\leqq|x^3-3x^2+4x-2|\\]\nが成り立つとする．\n\\begin{enumerate}\n  \\item このような $f(x)$ をすべて求めよ．\n  \\item (1) の $f(x)$ のうち，方程式 $f(x)=0$ が異なる3つの実数解をもつものについて，最大の解と最小の解の差がとり得る値の範囲を求めよ．\n\\end{enumerate}"
+   "tex": "$f(x)$ は $x^3$ の係数が $1$ である実数係数の3次式で，すべての実数 $x$ に対して\n\\[|f(x)|\\leqq|x^3+3x^2+5x+3|\\]\nが成り立つとする．\n\\begin{enumerate}\n  \\item このような $f(x)$ をすべて求めよ．\n  \\item (1) の $f(x)$ のうち，方程式 $f(x)=0$ が異なる3つの実数解をもつものについて，最大の解と最小の解の差がとり得る値の範囲を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $f(x)=(x-1)\\{(x-1)^2+1-c\\}=x^3-3x^2+(4-c)x+c-2$（$c$ は $0\\leqq c\\leqq2$ の定数）　(2) $0$ より大きく $2$ 以下（差の最大値 $2$ は $c=2$，$f(x)=x(x-1)(x-2)$ のとき）"
+   "tex": "(1) $f(x)=(x+1)\\{(x+1)^2+2-c\\}$（$c$ は $0\\leqq c\\leqq4$ の定数）　(2) $0$ より大きく $2\\sqrt2$ 以下"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$g(x)=x^3-3x^2+4x-2=(x-1)G(x)$，$G(x)=x^2-2x+2=(x-1)^2+1>0$ と因数分解できる．\n\n(1) \\textbf{必要条件．} $x=1$ とすると $|f(1)|\\leqq0$ より $f(1)=0$．因数定理より $f(x)=(x-1)Q(x)$ で，$Q(x)$ は $x^2$ の係数1の2次式．$x\\neq1$ では $|x-1|>0$ で割って\n\\[|Q(x)|\\leqq G(x)\\qquad(x\\neq1).\\qquad\\cdots(*)\\]\n$G(x)-Q(x)$ は $x^2$ の項が消えて1次以下の式 $\\alpha x+\\beta$ になる．$(*)$ より $x\\neq1$ で $\\alpha x+\\beta\\geqq0$．もし $\\alpha>0$ なら $x=-\\dfrac{|\\beta|+1}\\alpha$（$<0$ で $\\neq1$）で $\\alpha x+\\beta=-|\\beta|-1+\\beta<0$，$\\alpha<0$ なら $x=\\dfrac{|\\beta|+1}{|\\alpha|}+1$（$>1$）で $\\alpha x+\\beta=-|\\beta|-1-|\\alpha|+\\beta<0$ となり矛盾．よって $\\alpha=0$ で，$c=\\beta$ とおくと $Q(x)=G(x)-c$，また $x=0$ で $c\\geqq0$．\n\nさらに $(*)$ から $G(x)+Q(x)=2(x-1)^2+2-c\\geqq0$（$x\\neq1$）．もし $c>2$ なら $x=1+\\dfrac{\\sqrt{c-2}}2$（$\\neq1$）で $2\\cdot\\dfrac{c-2}4+2-c=-\\dfrac{c-2}2<0$ となり矛盾．よって $0\\leqq c\\leqq2$．\n\n\\textbf{十分条件．} $0\\leqq c\\leqq2$ のとき，すべての $x$ で $G(x)\\geqq1$ だから\n\\[G(x)-c\\leqq G(x),\\qquad G(x)-c\\geqq-G(x)\\ \\ (\\because\\ 2G(x)\\geqq2\\geqq c).\\]\nよって $|G(x)-c|\\leqq G(x)$，両辺に $|x-1|$ を掛けて $|f(x)|\\leqq|g(x)|$．\n\n以上より\n\\[\\boldsymbol{f(x)=(x-1)\\{(x-1)^2+1-c\\}=x^3-3x^2+(4-c)x+c-2\\quad(0\\leqq c\\leqq2)}.\\]\n\n(2) $f(x)=0$ の解は $x=1$ と $(x-1)^2=c-1$ の解．$c<1$ なら後者は実数解をもたず，$c=1$ なら $x=1$ のみ．$1<c\\leqq2$ なら $x=1\\pm\\sqrt{c-1}$ で，$1$ と異なるので異なる3つの実数解 $1-\\sqrt{c-1}<1<1+\\sqrt{c-1}$ をもつ．最大と最小の解の差は $2\\sqrt{c-1}$ で，$1<c\\leqq2$ を動くとき $0<2\\sqrt{c-1}\\leqq2$ のすべての値をとる．よって求める範囲は\n\\[\\boldsymbol{0<(\\text{差})\\leqq2}\\]\n（最大値 $2$ は $c=2$，$f(x)=(x-1)\\{(x-1)^2-1\\}=x(x-1)(x-2)$ のとき）．\n\\hfill$\\square$"
+    "tex": "$x^3+3x^2+5x+3=(x+1)(x^2+2x+3)=(x+1)\\{(x+1)^2+2\\}$．\n\n(1) $x=-1$ を代入すると $|f(-1)|\\leqq0$ より $f(-1)=0$．よって $f(x)=(x+1)g(x)$，$g(x)=x^2+px+q$ と書ける．\n$x\\neq-1$ で両辺を $|x+1|$ で割ると $|g(x)|\\leqq x^2+2x+3$．$g$ は連続なので $x=-1$ でも成り立ち，すべての $x$ で\n$-(x^2+2x+3)\\leqq g(x)\\leqq x^2+2x+3$．\n右側：$(2-p)x+3-q\\geqq0$ がすべての $x$ で成り立つので $p=2$，$q\\leqq3$．\n左側：$2x^2+4x+q+3\\geqq0$ がすべての $x$ で成り立つので，判別式 $16-8(q+3)\\leqq0$，$q\\geqq-1$．\n$q=3-c$ とおくと $0\\leqq c\\leqq4$ で，$g(x)=(x+1)^2+2-c$．逆にこのとき条件をみたす．\n\\textbf{$f(x)=(x+1)\\{(x+1)^2+2-c\\}$（$0\\leqq c\\leqq4$）}．\n\n(2) 異なる3つの実数解をもつ $\\iff(x+1)^2=c-2$ が $0$ でない2解をもつ $\\iff c>2$．解は $-1$，$-1\\pm\\sqrt{c-2}$ で，最大と最小の差は $2\\sqrt{c-2}$．$2<c\\leqq4$ より \\textbf{$0$ より大きく $2\\sqrt2$ 以下}（最大値 $2\\sqrt2$ は $c=4$，$f(x)=(x+1)\\{(x+1)^2-2\\}$ のとき）．"
    }
   ],
   "idea": {
-   "tex": "$|f|\\leqq|g|$ がすべての $x$ で成り立てば，$g$ の実数解は $f$ の解でもある．共通の1次因数で割ると，$x^3$ の係数がそろっているので $g$ 側の商と $f$ 側の商の差は1次以下の式になり，「すべての $x$（1点を除く）で0以上の1次以下の式は定数」から差が定数 $c$ に決まる．残る条件 $2G-c\\geqq0$ は除いた1点のまわりの値で判定する．"
+   "tex": "右辺が $0$ になる点 $x=-1$ で $f$ も $0$ になるので，$x+1$ を因数にもつ．残りの2次式について「$|g|\\leqq$ 正の2次式」は，上側・下側の2つの恒等的な不等式に分けて係数を決める．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) $f(x)$：x^3-3x^2+(4-c)x+c-2\n(2) 記述"
+   "spec": "(1) 記述\n(2) 記述"
   },
   "methods": [],
   "tags": [
    "整式",
    "因数定理",
    "恒等的な不等式",
-   "1次式の符号"
+   "判別式"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -8956,27 +8957,27 @@
   "field": "II-08",
   "level": 4,
   "minutes": 35,
-  "theme": "隣どうしの積を加えた4変数の2次式の非負条件",
-  "topic": "隣どうしの積を加えた4変数の2次式の非負条件",
+  "theme": "隣どうしの積を加えた5変数の2次式の非負条件",
+  "topic": "隣どうしの積を加えた5変数の2次式の非負条件",
   "statement": {
-   "tex": "実数の定数 $\\alpha$ に対して，実数 $x_1,x_2,x_3,x_4$ の式\n\\[\nQ=x_1^2+x_2^2+x_3^2+x_4^2+\\alpha\\,(x_1x_2+x_2x_3+x_3x_4)\n\\]\nを考える．\n\\begin{enumerate}\n  \\item $\\alpha=1$ のとき，すべての実数 $x_1,x_2,x_3,x_4$ に対して $Q\\geqq0$ であることを示し，等号が成り立つ条件を求めよ．\n  \\item すべての実数 $x_1,x_2,x_3,x_4$ に対して $Q\\geqq0$ が成り立つような $\\alpha$ の値の範囲を求めよ．\n  \\item $\\alpha$ が (2) で求めた範囲の端の値であるとき，$Q=0$ となる条件を求めよ．\n\\end{enumerate}"
+   "tex": "実数の定数 $\\alpha$ に対して，実数 $x_1,x_2,x_3,x_4,x_5$ の式\n\\[Q=x_1^2+x_2^2+x_3^2+x_4^2+x_5^2+\\alpha\\,(x_1x_2+x_2x_3+x_3x_4+x_4x_5)\\]\nを考える．$\\beta=\\dfrac{2\\sqrt3}3$ とする．\n\\begin{enumerate}\n  \\item $\\alpha=\\beta$ のとき，\n  \\[Q=\\left(x_1+\\frac{x_2}{\\sqrt3}\\right)^2+\\frac23\\left(x_2+\\frac{\\sqrt3}2x_3\\right)^2+\\frac12\\left(x_3+\\frac2{\\sqrt3}x_4\\right)^2+\\frac13\\left(x_4+\\sqrt3x_5\\right)^2\\]\n  が成り立つことを示し，$Q=0$ となる条件を求めよ．\n  \\item すべての実数 $x_1,\\dots,x_5$ に対して $Q\\geqq0$ が成り立つような $\\alpha$ の値の範囲を求めよ．\n  \\item $-\\beta<\\alpha<\\beta$ のとき，$Q=0$ となるのは $x_1=x_2=x_3=x_4=x_5=0$ のときに限ることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明；等号は $x_1=x_2=x_3=x_4=0$ のときに限る　(2) $1-\\sqrt5\\leqq\\alpha\\leqq\\sqrt5-1$　(3) $\\varphi=\\dfrac{1+\\sqrt5}2$ として，$\\alpha=\\sqrt5-1$ のとき $(x_1,x_2,x_3,x_4)=k(1,-\\varphi,\\varphi,-1)$，$\\alpha=1-\\sqrt5$ のとき $(x_1,x_2,x_3,x_4)=k(1,\\varphi,\\varphi,1)$（$k$ は実数）"
+   "tex": "(1) 証明；$(x_1,x_2,x_3,x_4,x_5)=k(1,-\\sqrt3,2,-\\sqrt3,1)$（$k$ は実数）　(2) $-\\dfrac{2\\sqrt3}3\\leqq\\alpha\\leqq\\dfrac{2\\sqrt3}3$　(3) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\beta=\\dfrac{\\alpha^2}4$ とおく．$x_1$ から順に平方完成する．\n\\[\nx_1^2+\\alpha x_1x_2=\\left(x_1+\\frac\\alpha2x_2\\right)^2-\\beta x_2^2\n\\]\nより $Q=\\left(x_1+\\frac\\alpha2x_2\\right)^2+(1-\\beta)x_2^2+\\alpha x_2x_3+x_3^2+\\alpha x_3x_4+x_4^2$．$d_2=1-\\beta>0$ のとき\n\\[\nd_2x_2^2+\\alpha x_2x_3=d_2\\left(x_2+\\frac\\alpha{2d_2}x_3\\right)^2-\\frac\\beta{d_2}x_3^2,\n\\]\n$x_3^2$ の係数は $d_3=1-\\dfrac\\beta{1-\\beta}=\\dfrac{1-2\\beta}{1-\\beta}$．$d_3>0$ のとき同様に $x_4^2$ の係数は $d_4=1-\\dfrac\\beta{d_3}=\\dfrac{1-3\\beta+\\beta^2}{1-2\\beta}$．よって $\\beta<\\frac12$ のとき\n\\[\nQ=\\left(x_1+\\frac\\alpha2x_2\\right)^2+d_2\\left(x_2+\\frac\\alpha{2d_2}x_3\\right)^2+d_3\\left(x_3+\\frac\\alpha{2d_3}x_4\\right)^2+d_4x_4^2 .\\qquad(\\dagger)\n\\]\n\n(1) $\\alpha=1$ では $\\beta=\\frac14$，$d_2=\\frac34$，$d_3=\\frac23$，$d_4=\\frac58$ で\n\\[\nQ=\\left(x_1+\\frac12x_2\\right)^2+\\frac34\\left(x_2+\\frac23x_3\\right)^2+\\frac23\\left(x_3+\\frac34x_4\\right)^2+\\frac58x_4^2\\geqq0 .\n\\]\n等号は4つの平方がすべて0のとき，すなわち $x_4=0$，$x_3=0$，$x_2=0$，$x_1=0$ のときに限る．\\hfill$\\square$\n\n(2) $\\beta_0=\\dfrac{3-\\sqrt5}2$ とおく．$\\beta^2-3\\beta+1=(\\beta-\\beta_0)\\left(\\beta-\\frac{3+\\sqrt5}2\\right)$ である．また $|\\alpha|\\leqq\\sqrt5-1\\iff\\beta\\leqq\\dfrac{(\\sqrt5-1)^2}4=\\dfrac{6-2\\sqrt5}4=\\beta_0$．\n\n（十分性）$|\\alpha|\\leqq\\sqrt5-1$ なら $\\beta\\leqq\\beta_0<\\frac12$ で $d_2>0$，$d_3>0$，$d_4=\\dfrac{(\\beta_0-\\beta)\\left(\\frac{3+\\sqrt5}2-\\beta\\right)}{1-2\\beta}\\geqq0$．$(\\dagger)$ より $Q\\geqq0$．\n\n（必要性）$\\varphi=\\dfrac{1+\\sqrt5}2$ とおくと $\\varphi^2=\\varphi+1$．\n\\[\nQ(1,\\varphi,\\varphi,1)=2+2\\varphi^2+\\alpha(2\\varphi+\\varphi^2)=4+2\\varphi+\\alpha(3\\varphi+1)=(5+\\sqrt5)+\\alpha\\cdot\\frac{5+3\\sqrt5}2,\n\\]\n\\[\nQ(1,-\\varphi,\\varphi,-1)=(5+\\sqrt5)-\\alpha\\cdot\\frac{5+3\\sqrt5}2 .\n\\]\n$\\dfrac{2(5+\\sqrt5)}{5+3\\sqrt5}=\\dfrac{2(5+\\sqrt5)(3\\sqrt5-5)}{45-25}=\\dfrac{2(10\\sqrt5-10)}{20}=\\sqrt5-1$ なので，$\\alpha<1-\\sqrt5$ なら前者が，$\\alpha>\\sqrt5-1$ なら後者が負になる．\n\nよって求める範囲は\n\\[\n\\boldsymbol{1-\\sqrt5\\leqq\\alpha\\leqq\\sqrt5-1}.\n\\]\n\n(3) $|\\alpha|=\\sqrt5-1$ では $\\beta=\\beta_0$，$d_4=0$ で，$(\\dagger)$ より\n\\[\nQ=0\\iff x_1+\\frac\\alpha2x_2=0,\\quad x_2+\\frac\\alpha{2d_2}x_3=0,\\quad x_3+\\frac\\alpha{2d_3}x_4=0 .\n\\]\n$x_4=k$ は自由に選べ，$x_3,x_2,x_1$ が順に決まる．$\\beta_0^2=3\\beta_0-1$ に注意して，$d_2=1-\\beta_0=\\dfrac{\\sqrt5-1}2=\\dfrac1\\varphi$，$d_3=\\dfrac{1-2\\beta_0}{1-\\beta_0}=\\dfrac{\\sqrt5-2}{\\frac{\\sqrt5-1}2}=\\dfrac{2(\\sqrt5-2)(\\sqrt5+1)}4=\\dfrac{3-\\sqrt5}2=\\dfrac1{\\varphi^2}$．\n\n$\\alpha=1-\\sqrt5=-\\dfrac2\\varphi$ のとき：$\\dfrac\\alpha{2d_3}=-\\dfrac1\\varphi\\cdot\\varphi^2=-\\varphi$，$\\dfrac\\alpha{2d_2}=-\\dfrac1\\varphi\\cdot\\varphi=-1$，$\\dfrac\\alpha2=-\\dfrac1\\varphi$ なので $x_3=\\varphi k$，$x_2=\\varphi k$，$x_1=\\dfrac1\\varphi\\cdot\\varphi k=k$．\n\n$\\alpha=\\sqrt5-1=\\dfrac2\\varphi$ のとき：符号が逆になり $x_3=-\\varphi k$，$x_2=\\varphi k$，$x_1=-k$，すなわち $(x_1,x_2,x_3,x_4)=-k(1,-\\varphi,\\varphi,-1)$．\n\nしたがって，$\\varphi=\\dfrac{1+\\sqrt5}2$ として\n\\[\n\\begin{gathered}\\boldsymbol{\\alpha=\\sqrt5-1\\text{ のとき }(x_1,x_2,x_3,x_4)=k(1,-\\varphi,\\varphi,-1),}\\\\ \\boldsymbol{\\alpha=1-\\sqrt5\\text{ のとき }(x_1,x_2,x_3,x_4)=k(1,\\varphi,\\varphi,1)}\\end{gathered}\n\\]\n（$k$ は任意の実数）．"
+    "tex": "$\\alpha=\\beta$ のときの $Q$ を $Q_\\beta$ と書く．\n\n(1) 右辺を展開する．$x_k^2$ の係数：$x_1^2$ は $1$；$x_2^2$ は $\\frac13+\\frac23=1$；$x_3^2$ は $\\frac23\\cdot\\frac34+\\frac12=1$；$x_4^2$ は $\\frac12\\cdot\\frac43+\\frac13=1$；$x_5^2$ は $\\frac13\\cdot3=1$．\n交差項：$x_1x_2$ は $\\frac2{\\sqrt3}$，$x_2x_3$ は $\\frac23\\cdot\\sqrt3=\\frac2{\\sqrt3}$，$x_3x_4$ は $\\frac12\\cdot\\frac4{\\sqrt3}=\\frac2{\\sqrt3}$，$x_4x_5$ は $\\frac13\\cdot2\\sqrt3=\\frac2{\\sqrt3}$．$\\frac2{\\sqrt3}=\\beta$ なので左辺に一致．$\\blacksquare$\n$Q_\\beta=0\\iff$ 4つの括弧がすべて $0$：$x_4=-\\sqrt3x_5$，$x_3=-\\frac2{\\sqrt3}x_4=2x_5$，$x_2=-\\frac{\\sqrt3}2x_3=-\\sqrt3x_5$，$x_1=-\\frac{x_2}{\\sqrt3}=x_5$．\n\\textbf{$(x_1,\\dots,x_5)=k(1,-\\sqrt3,2,-\\sqrt3,1)$（$k$ は実数）}．\n\n(2) \\textbf{必要性}　$x=(1,-\\sqrt3,2,-\\sqrt3,1)$ とすると $\\sum x_k^2=12$，$x_1x_2+x_2x_3+x_3x_4+x_4x_5=-\\sqrt3-2\\sqrt3-2\\sqrt3-\\sqrt3=-6\\sqrt3$ で $Q=12-6\\sqrt3\\alpha$．$x=(1,\\sqrt3,2,\\sqrt3,1)$ では $Q=12+6\\sqrt3\\alpha$．ともに $0$ 以上より $|\\alpha|\\leqq\\frac2{\\sqrt3}=\\beta$．\n\\textbf{十分性}　$x_k$ を $(-1)^kx_k$ に替えると交差項の符号だけが変わるので，$Q_{-\\beta}(x_1,\\dots,x_5)=Q_\\beta(-x_1,x_2,-x_3,x_4,-x_5)\\geqq0$．$|\\alpha|\\leqq\\beta$ のとき，$\\alpha\\geqq0$ なら\n\\[Q=\\left(1-\\frac\\alpha\\beta\\right)\\sum x_k^2+\\frac\\alpha\\beta Q_\\beta\\geqq0,\\]\n$\\alpha<0$ なら $Q=\\left(1-\\frac{|\\alpha|}\\beta\\right)\\sum x_k^2+\\frac{|\\alpha|}\\beta Q_{-\\beta}\\geqq0$．\n求める範囲は $\\boldsymbol{-\\dfrac{2\\sqrt3}3\\leqq\\alpha\\leqq\\dfrac{2\\sqrt3}3}$．\n\n(3) $|\\alpha|<\\beta$ なら (2) の式で $1-\\frac{|\\alpha|}\\beta>0$，$Q_{\\pm\\beta}\\geqq0$ なので $Q\\geqq\\left(1-\\frac{|\\alpha|}\\beta\\right)\\sum x_k^2$．$Q=0$ なら $\\sum x_k^2=0$，すなわちすべて $0$．$\\blacksquare$"
    }
   ],
   "idea": {
-   "tex": "原題は部分和 $S_k=x_1+\\cdots+x_k$ を使って式を $S_4^2+\\frac{\\alpha-1}2(S_3^2+\\cdots)$ の形にまとめ，非負の条件を読む．捻りでは「隣どうしの積」だけを含む式で，部分和ではまとまらない．$x_1$ から順に平方完成をくり返すと，係数が $d_2=1-\\beta$，$d_3=1-\\frac\\beta{d_2}$，$d_4=1-\\frac\\beta{d_3}$（$\\beta=\\frac{\\alpha^2}4$）と連分数のように決まり，すべて0以上になる条件が $\\beta^2-3\\beta+1\\geqq0$．境界では黄金比の成分をもつベクトルで等号が成立し，それより外ではそのベクトルで負になる．"
+   "tex": "境目の値 $\\alpha=\\pm\\beta$ では平方完成がちょうど最後の係数 $0$ で終わり，等号が成り立つ0でないベクトルがある．そのベクトルを代入すると必要条件，境目の式と $\\sum x_k^2$ の「内分」で十分条件が出る．符号の入れかえ $x_k\\to(-1)^kx_k$ で $\\alpha$ の正負をまとめて扱える．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) 記述\n(2) 1-sqrt(5)<=α<=sqrt(5)-1\n(3) 記述"
+   "spec": "(1) 記述\n(2) -2sqrt(3)/3<=α<=2sqrt(3)/3\n(3) 証明"
   },
   "methods": [],
   "tags": [
@@ -8986,7 +8987,8 @@
    "等号成立条件"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -9005,27 +9007,27 @@
   "field": "II-08",
   "level": 4,
   "minutes": 30,
-  "theme": "4乗した多項式の係数とその偶奇・4で割った余り",
-  "topic": "4乗した多項式の係数とその偶奇・4で割った余り",
+  "theme": "4乗した多項式の係数とその偶奇・4で割った余り（$x^{14}$ まで）",
+  "topic": "4乗した多項式の係数とその偶奇・4で割った余り（$x^{14}$ まで）",
   "statement": {
-   "tex": "$g(x)=1+x+x^2+\\cdots+x^{20}$ とし，$g(x)^4=\\displaystyle\\sum_{n=0}^{80}c_nx^n$ と表す．\n\\begin{enumerate}\n  \\item $c_{40}$ を求めよ．\n  \\item $c_n$（$0\\leqq n\\leqq80$）のうち奇数であるものの個数を求めよ．\n  \\item $c_n$（$0\\leqq n\\leqq80$）のうち4で割った余りが3であるものの個数を求めよ．\n\\end{enumerate}"
+   "tex": "$g(x)=1+x+x^2+\\cdots+x^{14}$ とし，$g(x)^4=\\displaystyle\\sum_{n=0}^{56}c_nx^n$ と表す．\n\\begin{enumerate}\n  \\item $c_{28}$ を求めよ．\n  \\item $c_n$（$0\\leqq n\\leqq56$）のうち奇数であるものの個数を求めよ．\n  \\item $c_n$（$0\\leqq n\\leqq56$）のうち4で割った余りが3であるものの個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $c_{40}=6181$　(2) $21$ 個　(3) $10$ 個"
+   "tex": "(1) $c_{28}=2255$　(2) $15$ 個　(3) $7$ 個"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "$c_n$ は $k_1+k_2+k_3+k_4=n$，$0\\leqq k_i\\leqq20$ をみたす整数の組 $(k_1,k_2,k_3,k_4)$ の個数である．\n\n(1) 上限を考えないと $k_1+\\cdots+k_4=40$ の非負整数解は ${}_{43}\\mathrm C_3=12341$ 個．$k_1\\geqq21$ のものは $k_1-21$ に置き換えて和19の非負整数解 ${}_{22}\\mathrm C_3=1540$ 個，他も同様．2つ以上が21以上になると和が42以上となり不可能．よって $c_{40}=12341-4\\cdot1540=\\boldsymbol{6181}$．\n\n(2) $h(x)=\\displaystyle\\sum_{0\\leqq i<j\\leqq20}x^{i+j}$ とおくと，$g(x)^2=\\displaystyle\\sum_{i=0}^{20}x^{2i}+2h(x)=g(x^2)+2h(x)$．同じ式の $x$ を $x^2$ にすると $g(x^2)^2=g(x^4)+2h(x^2)$．よって\n\\[g(x)^4=\\bigl(g(x^2)+2h(x)\\bigr)^2=g(x^4)+2h(x^2)+4\\bigl(h(x)g(x^2)+h(x)^2\\bigr).\\]\n$h(x)g(x^2)+h(x)^2$ は整数係数なので，$c_n$ は「$g(x^4)$ の $x^n$ の係数」$+2\\times$「$h(x^2)$ の $x^n$ の係数」に4の倍数を加えたもの．$g(x^4)$ の $x^n$ の係数は $n$ が80以下の4の倍数なら1，そうでなければ0．よって $c_n$ が奇数 $\\iff$ $n=0,4,\\dots,80$ で，$\\boldsymbol{21}$ 個．\n\n(3) $c_n\\equiv3\\pmod4$ となるには $c_n$ が奇数で $n=4m$（$0\\leqq m\\leqq20$）．このとき $c_n\\equiv1+2p_m\\pmod 4$，ただし $p_m$ は $h(x^2)$ の $x^{4m}$ の係数，すなわち $h(x)$ の $x^{2m}$ の係数で，$0\\leqq i<j\\leqq20$，$i+j=2m$ をみたす $(i,j)$ の個数．$c_n\\equiv3\\iff p_m$ が奇数．\n\\begin{itemize}\n  \\item $m\\leqq10$：$j=2m-i\\leqq20$ は常に成り立ち，$i<j\\iff i<m$．$p_m=m$．\n  \\item $m\\geqq10$：$j\\leqq20\\iff i\\geqq2m-20$ で，$2m-20\\leqq i\\leqq m-1$ より $p_m=20-m$．\n\\end{itemize}\n$p_m$ が奇数となるのは $m=1,3,5,7,9$ と $m=11,13,15,17,19$ の $\\boldsymbol{10}$ 個．\\hfill$\\square$"
+    "tex": "(1) $c_{28}$ は $a+b+c+d=28$，$0\\leqq a,b,c,d\\leqq14$ の整数解の個数．上限を無視すると ${}_{31}\\mathrm C_3=4495$．$a\\geqq15$ となるものは $a'=a-15$ として $a'+b+c+d=13$ で ${}_{16}\\mathrm C_3=560$，4変数で $2240$．2つが15以上は和が30以上で不可．\n$c_{28}=4495-2240=\\boldsymbol{2255}$．\n\n(2) 係数を2で割った余りで考える．整数係数の多項式 $A$ について $A(x)^2=A(x^2)+2(\\cdots)$（交差項は2倍）なので，$\\bmod2$ で $A(x)^2\\equiv A(x^2)$．2回使って $g(x)^4\\equiv g(x^2)^2\\equiv g(x^4)\\pmod2$．\n$g(x^4)=1+x^4+\\cdots+x^{56}$ なので，$c_n$ が奇数 $\\iff n$ が4の倍数（$0\\leqq n\\leqq56$）．\\textbf{15個}．\n\n(3) $g(x)^2=g(x^2)+2E(x)$（$E$ は整数係数）とおくと $g(x)^4=g(x^2)^2+4E(x)g(x^2)+4E(x)^2\\equiv g(x^2)^2\\pmod4$．\n$g(x^2)^2=\\left(\\sum_{i=0}^{14}x^{2i}\\right)^2$ の $x^{2k}$ の係数は $i+j=k$（$0\\leqq i,j\\leqq14$）の組の数 $15-|k-14|$（$0\\leqq k\\leqq28$），奇数乗の係数は0．\nよって $c_{2k}\\equiv15-|k-14|\\pmod4$．値 $1,2,\\dots,15,\\dots,2,1$ のうち4で割って3余るのは $3,7,11$（各2回）と $15$（1回）．\\textbf{7個}．"
    }
   ],
   "idea": {
-   "tex": "係数は「上限つきの和の分け方」の個数で，上限を超える分を引いて数える．偶奇と4で割った余りは，$g(x)^2=g(x^2)+2h(x)$（$h$ は異なる2項の積の和）を2回使って，係数を「余りが見える部分」と4の倍数に分けて調べる．"
+   "tex": "係数そのものは重複組合せと包除原理．偶奇や $\\bmod4$ は「$A^2\\equiv A(x^2)\\pmod2$」「$(A+2B)^2\\equiv A^2\\pmod4$」で式を単純な形に直すと，係数の分布がすぐに読める．"
   },
   "grading": {
    "format": "lemma-input/1",
-   "spec": "(1) $c_{40}$：6181\n(2) 21個\n(3) 10個"
+   "spec": "(1) $c_{28}$：2255\n(2) 15個\n(3) 7個"
   },
   "methods": [],
   "tags": [
@@ -9035,7 +9037,8 @@
    "係数の偶奇"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",

@@ -4,8 +4,8 @@
 
 - **目的**：計算トレーニング（タブ `#drill`）の**現行の仕様**を、実装に合わせて一か所にまとめる。あわせて、改善の余地と将来構想を、現行仕様と分けて書く。
 - **基準**：
-  - アプリの版は v0.70.14（`js/app.js` の `VERSION`、`sw.js` の `lemma-v0.70.14`、`css/style.css` の `--lemma-version`）。
-  - 計算機能の版も v0.70.14（`js/drill.js`・`js/drillfeel.js`・`js/store.js` の `FILE_VERSION`）。計算機能に独自の版番号は無く、アプリと同じ版で管理している。v0.70.1〜v0.70.14 は解法カードと問題の結びつきの修正・問題データ・学習記録の版の扱いだけで、計算機能（テンプレート・計算帯・採点・記録）は v0.70.0 と同じ。
+  - アプリの版は v0.70.15（`js/app.js` の `VERSION`、`sw.js` の `lemma-v0.70.15`、`css/style.css` の `--lemma-version`）。
+  - 計算機能の版も v0.70.15（`js/drill.js`・`js/drillfeel.js`・`js/store.js` の `FILE_VERSION`）。計算機能に独自の版番号は無く、アプリと同じ版で管理している。v0.70.1〜v0.70.15 は解法カードと問題の結びつきの修正・問題データ・学習記録の版の扱いだけで、計算機能（テンプレート・計算帯・採点・記録）は v0.70.0 と同じ。
   - 調べたコミットは main の `b763a1e`（2026-12-08、PR #52 のマージ）。計算機能の本文（第2・3・5〜11章）はこのコミットのまま正しい。解法カードの数え方（第1章・4.1 節）は、PR #54 のマージ `b348961` の後の作業ブランチ `fix/technique-audit-remaining`（v0.70.2）で数え直した。
 - **最終更新日**：2026-12-08。
 - **書き方の約束**：
@@ -673,6 +673,7 @@
 | v0.70.6 | 解法カード「数列・確率の最大の項（隣どうしの比・差）」（term-max）を足した（87 枚）。タグを持たず、管理表で指定した 17 問にだけ結びつく | v0.70.5 で max-min-param を外した、隣どうしの比較で最大の項を決める問題の受け皿 | `content/techniques.json`・`content/problems` | 計算機能は変えていない |
 | v0.70.7 | 対称性の利用（symmetry）を、対称性を使わない 17 問から外した（主な解法 4 問を指定し直し、補助 13 問から外した） | 「対称性」タグで、直接計算・場合分けで解く問題にも付いていたため | `content/problems` | 計算機能は変えていない |
 | v0.70.8 | 数え上げの基本（count）の結びつきを調べ、個数を数えない1問から外した | 分野外の警告の多いカードの見直し | `content/problems` | 計算機能は変えていない |
+| v0.70.15 | 権利区分 D のうち，「考え抜く数学」由来 19問・「もっと考え抜く数学」由来 24問・「新作問題集」由来 22問の計65問を，同じIDのまま独自の類題に作り直した（問題文・答え・解説・考え方・入力用の答え・答えの図．答えはすべて計算や全数探索で照合．人による確認は未実施）．内容の版の台帳に本質的な改題（major）として記録したので，改題前の学習記録は旧版の記録として残り，正答率・復習・習熟度には使われない | 総合監査 Q-02（P0） | `content/problems/*.json`・`content/revisions.json`・`content/choices.json`・`content/figures.json`・`content/quality/auto.json` | 計算機能は変えていない |
 | v0.70.14 | 問題の内容の版の台帳（`content/revisions.json`・`tools/check_revisions.py`）を作り，v0.70.12 で作り直した56問を本質的な改題として記録した．改題前の学習記録を消さずに「旧版の記録」として残し，正答率・復習・解法の習熟度・推薦に使わないようにした（`js/revisions.js`．新しい解答の記録・メモに問題の版 `v` を書き，版は時刻でなく版の印だけで判定する＝古いアプリの記録は改題後の時刻でも混ぜない．2台の記録の合わせ方も版を見る．想起の回答には尋ねた解法 `rk` を残す．学習の履歴・CSV では旧版の記録に印を付ける）．内容を変えて重さを記録しないと CI が失敗する | 品質・権利・学習履歴整合性改善 Phase 1 | `js/revisions.js`・`js/app.js`・`js/store.js`・`tools/check_revisions.py`・`tools/build_app_data.py`・`tests/revisions.test.mjs`・`tests/revisions_audit.test.mjs`・`js/mastery.js`・`docs/content-revisions.md` | 計算トレーニングの記録（`drill.log`）は変えていない |
 | v0.70.12 | 権利区分 D（出版社・著者のオリジナル問題とみられるもの）275問のうち，「論理学で学ぶ数学」由来 39問・「計算のエチュード」由来 17問の計56問を，同じIDのまま独自の類題に作り直した（問題文・答え・解説・考え方・入力用の答え．答えはすべて計算で照合．人による確認は未実施） | 総合監査 Q-02（P0） | `content/problems/*.json`・`content/choices.json`・`content/figures.json`・`content/quality/auto.json` | 計算機能は変えていない |
 | v0.70.11 | 配信を CI の検査が通ったあとだけにした（GitHub Pages の配信元を GitHub Actions にし、`dist/` だけを置く）。GitHub Pages はヘッダーを付けられないので、CSP を `dist/` の HTML の meta にも書く | 総合監査 Q-01（P0） | `.github/workflows/ci.yml`・`tools/build_dist.py`・`tests/e2e_dist.mjs`・`README.md` | 計算機能は変えていない |

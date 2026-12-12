@@ -11215,23 +11215,23 @@
   "field": "III-16",
   "level": 4,
   "minutes": 30,
-  "theme": "$e^{x^\\alpha}$ の変曲点が直線 $y=x$ 上にある $\\alpha$",
-  "topic": "$e^{x^\\alpha}$ の変曲点が直線 $y=x$ 上にある $\\alpha$",
+  "theme": "$e^{-x^\\alpha}$ の変曲点が直線 $y=x$ 上にある $\\alpha$",
+  "topic": "$e^{-x^\\alpha}$ の変曲点が直線 $y=x$ 上にある $\\alpha$",
   "statement": {
-   "tex": "以下，$\\log x$ は自然対数を表す．$\\alpha$ は $0<\\alpha<1$ をみたす定数とし，$x>0$ で定義された関数\n\\[\n  f_\\alpha(x)=e^{x^\\alpha}\n\\]\nを考える．\n\\begin{enumerate}\n  \\item 曲線 $y=f_\\alpha(x)$ はただ1つの変曲点をもつことを示し，その座標 $(x_\\alpha,y_\\alpha)$ を求めよ．\n  \\item $x_\\alpha=y_\\alpha$ となる $\\alpha$（$0<\\alpha<1$）がただ1つ存在することを示せ．また，その $\\alpha$ は $\\dfrac13<\\alpha<\\dfrac25$ をみたすことを示せ．ただし $\\log2>0.69$ であることは用いてよい．\n\\end{enumerate}"
+   "tex": "以下，$\\log x$ は自然対数を表す．$\\alpha$ は $\\alpha>1$ をみたす定数とし，$x>0$ で定義された関数\n\\[f_\\alpha(x)=e^{-x^\\alpha}\\]\nを考える．\n\\begin{enumerate}\n  \\item 曲線 $y=f_\\alpha(x)$ はただ1つの変曲点をもつことを示し，その座標 $(x_\\alpha,y_\\alpha)$ を求めよ．\n  \\item $x_\\alpha=y_\\alpha$ となる $\\alpha$（$\\alpha>1$）がただ1つ存在することを示せ．また，その $\\alpha$ は $\\dfrac53<\\alpha<2$ をみたすことを示せ．ただし $2<e<3$ であることは用いてよい．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $x_\\alpha=\\left(\\dfrac{1-\\alpha}\\alpha\\right)^{\\frac1\\alpha}$，$y_\\alpha=e^{\\frac{1-\\alpha}\\alpha}$　(2) 証明"
+   "tex": "(1) $x_\\alpha=\\left(\\dfrac{\\alpha-1}\\alpha\\right)^{\\frac1\\alpha}$，$y_\\alpha=e^{-\\frac{\\alpha-1}\\alpha}$　(2) 証明"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x>0$ で\n\\[\n  f_\\alpha'(x)=\\alpha x^{\\alpha-1}e^{x^\\alpha},\\qquad\n  f_\\alpha''(x)=\\alpha e^{x^\\alpha}\\left\\{(\\alpha-1)x^{\\alpha-2}+\\alpha x^{2\\alpha-2}\\right\\}=\\alpha x^{\\alpha-2}e^{x^\\alpha}\\left(\\alpha x^\\alpha-(1-\\alpha)\\right).\n\\]\n$\\alpha x^{\\alpha-2}e^{x^\\alpha}>0$ で，$\\alpha x^\\alpha-(1-\\alpha)$ は $x$ の増加関数（$\\alpha>0$）であり，$x^\\alpha=\\frac{1-\\alpha}\\alpha$ の前後で負から正に変わる．よって $f_\\alpha''$ の符号が変わる点はただ1つで，変曲点はただ1つ：\n\\[\n  \\boldsymbol{x_\\alpha=\\left(\\frac{1-\\alpha}\\alpha\\right)^{\\frac1\\alpha}},\\qquad \\boldsymbol{y_\\alpha=e^{\\frac{1-\\alpha}\\alpha}}.\n\\]\n\n(2) $x_\\alpha,y_\\alpha>0$ なので，$x_\\alpha=y_\\alpha\\iff\\log x_\\alpha=\\log y_\\alpha\\iff\\frac1\\alpha\\log\\frac{1-\\alpha}\\alpha=\\frac{1-\\alpha}\\alpha\\iff\\log\\frac{1-\\alpha}\\alpha=1-\\alpha$．\n\n$t=\\frac{1-\\alpha}\\alpha$ とおくと，$\\alpha=\\frac1{1+t}$ であり，$\\alpha$ が $0<\\alpha<1$ を動くとき $t$ は $t>0$ を動き，$\\alpha$ と $t$ は1対1に対応する（$\\alpha$ が増えると $t$ は減る）．$1-\\alpha=\\frac t{1+t}$ なので，条件は\n\\[\n  \\phi(t)=\\log t-\\frac t{1+t}=0.\n\\]\n$\\phi'(t)=\\frac1t-\\frac1{(1+t)^2}=\\frac{t^2+t+1}{t(1+t)^2}>0$ より $\\phi$ は $t>0$ で増加．よって解は高々1つ．\n\n$\\log(1+x)\\leqq x$（$x\\geqq0$）を示す：$k(x)=x-\\log(1+x)$ は $k'(x)=\\frac x{1+x}\\geqq0$，$k(0)=0$ より $k(x)\\geqq0$．\n\n\\[\n  \\phi\\left(\\tfrac32\\right)=\\log\\left(1+\\tfrac12\\right)-\\tfrac35\\leqq\\tfrac12-\\tfrac35<0,\\qquad\n  \\phi(2)=\\log2-\\tfrac23>0.69-\\tfrac23=\\tfrac{7}{300}>0.\n\\]\n$\\phi$ は連続なので中間値の定理により $\\frac32<t<2$ に解がある．以上より解 $t$ はただ1つで $\\frac32<t<2$．対応する $\\alpha$ もただ1つで，$\\alpha=\\frac1{1+t}$ は $t$ の減少関数だから\n\\[\n  \\frac1{1+2}<\\alpha<\\frac1{1+\\frac32},\\qquad\\text{すなわち}\\quad \\frac13<\\alpha<\\frac25.\n\\]\n\\hfill$\\square$"
+    "tex": "(1) $f_\\alpha'(x)=-\\alpha x^{\\alpha-1}e^{-x^\\alpha}$，\n\\[f_\\alpha''(x)=e^{-x^\\alpha}\\left\\{\\alpha^2x^{2\\alpha-2}-\\alpha(\\alpha-1)x^{\\alpha-2}\\right\\}=\\alpha x^{\\alpha-2}e^{-x^\\alpha}\\left\\{\\alpha x^\\alpha-(\\alpha-1)\\right\\}.\\]\n$x>0$ で $\\alpha x^{\\alpha-2}e^{-x^\\alpha}>0$，$\\alpha x^\\alpha-(\\alpha-1)$ は増加で，$x^\\alpha=\\frac{\\alpha-1}\\alpha$ の前後で負から正に符号を変える．よって変曲点はただ1つで\n\\[x_\\alpha=\\left(\\frac{\\alpha-1}\\alpha\\right)^{\\frac1\\alpha},\\qquad y_\\alpha=e^{-\\frac{\\alpha-1}\\alpha}.\\]\n\n(2) $x_\\alpha=y_\\alpha\\iff\\frac1\\alpha\\log\\frac{\\alpha-1}\\alpha=-\\frac{\\alpha-1}\\alpha\\iff\\log\\frac{\\alpha-1}\\alpha=-(\\alpha-1)$．\n$\\beta=\\alpha-1>0$ とおくと $\\log\\frac\\beta{\\beta+1}=-\\beta$，すなわち\n\\[\\log\\left(1+\\frac1\\beta\\right)=\\beta.\\]\n$g(\\beta)=\\log\\left(1+\\frac1\\beta\\right)-\\beta$ は $\\beta>0$ で減少（第1項も減少）し，$\\beta\\to+0$ で $+\\infty$，$\\beta\\to\\infty$ で $-\\infty$．よって $g(\\beta)=0$ の解はただ1つで，$\\alpha$ もただ1つ．\n$\\beta=\\frac23$：$g=\\log\\frac52-\\frac23$．$\\left(\\frac52\\right)^3=\\frac{125}8>9>e^2$ より $\\log\\frac52>\\frac23$，$g\\left(\\frac23\\right)>0$．\n$\\beta=1$：$g=\\log2-1<0$（$2<e$）．\n$g$ は減少なので解は $\\frac23<\\beta<1$，すなわち $\\dfrac53<\\alpha<2$．$\\blacksquare$"
    }
   ],
   "idea": {
-   "tex": "$f''$ を共通因数でくくると符号を決める部分が $\\alpha x^\\alpha-(1-\\alpha)$ となり，変曲点はただ1つ．条件 $x_\\alpha=y_\\alpha$ は対数をとって $\\log\\frac{1-\\alpha}\\alpha=1-\\alpha$ となり，$t=\\frac{1-\\alpha}\\alpha$ と置き換えると $\\log t=\\frac t{1+t}$ という単調な関数の零点の問題になる．評価は $\\log2>0.69$ と $\\log(1+x)\\leqq x$ で，$t$ を $\\frac32$ と $2$ ではさむ．"
+   "tex": "$f''$ を $e^{-x^\\alpha}$ と $x$ のべきでくくると，符号は1次式 $\\alpha x^\\alpha-(\\alpha-1)$ だけで決まる．$x_\\alpha=y_\\alpha$ は対数をとって $\\beta=\\alpha-1$ の方程式 $\\log(1+\\frac1\\beta)=\\beta$ にし，単調性と端点の値で解を1つに絞る．"
   },
   "methods": [],
   "tags": [
@@ -11241,7 +11241,8 @@
    "対数の評価"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
@@ -11260,23 +11261,23 @@
   "field": "III-16",
   "level": 4,
   "minutes": 30,
-  "theme": "$x\\sin y>\\sin xy$ が崩れる角",
-  "topic": "$x\\sin y>\\sin xy$ が崩れる角",
+  "theme": "$x\\sin y>\\sin xy$ が崩れる角（$\\frac{3}{4}\\pi$ と $\\frac{11}{12}\\pi$）",
+  "topic": "$x\\sin y>\\sin xy$ が崩れる角（$\\frac{3}{4}\\pi$ と $\\frac{11}{12}\\pi$）",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $x>1$，$0<y\\leqq\\dfrac56\\pi$ のとき，$x\\sin y>\\sin xy$ が成り立つことを示せ．\n  \\item $y=\\dfrac9{10}\\pi$ とする．$x>1$ であって $x\\sin y\\leqq\\sin xy$ となる $x$ の例を1つあげ，それが確かにこの不等式をみたすことを示せ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n  \\item $x>1$，$0<y\\leqq\\dfrac34\\pi$ のとき，$x\\sin y>\\sin xy$ が成り立つことを示せ．\n  \\item $y=\\dfrac{11}{12}\\pi$ とする．$x>1$ であって $x\\sin y\\leqq\\sin xy$ となる $x$ の例を1つあげ，それが確かにこの不等式をみたすことを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 例：$x=\\dfrac{25}9$（$\\sin xy=1>\\dfrac{25(\\sqrt5-1)}{36}=x\\sin y$）"
+   "tex": "(1) 証明　(2) 例：$x=\\dfrac{30}{11}$（$\\sin xy=1>\\dfrac{15(\\sqrt6-\\sqrt2)}{22}=x\\sin y$）"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\varphi(t)=\\dfrac{\\sin t}t$（$0<t\\leqq\\pi$）とおく．$\\varphi'(t)=\\dfrac{\\psi(t)}{t^2}$，$\\psi(t)=t\\cos t-\\sin t$．$\\psi'(t)=-t\\sin t<0$（$0<t<\\pi$），$\\psi(0)=0$ より $0<t\\leqq\\pi$ で $\\psi(t)<0$．よって $\\varphi$ は $0<t\\leqq\\pi$ で減少する．$0<y\\leqq\\frac56\\pi$ より $\\sin y>0$．\n\\begin{itemize}\n  \\item $xy\\leqq\\pi$ のとき：$0<y<xy\\leqq\\pi$ より $\\varphi(xy)<\\varphi(y)$，すなわち $\\dfrac{\\sin xy}{xy}<\\dfrac{\\sin y}y$．両辺に $xy>0$ を掛けて $\\sin xy<x\\sin y$．\n  \\item $\\pi<xy\\leqq2\\pi$ のとき：$\\sin xy\\leqq0<x\\sin y$．\n  \\item $xy>2\\pi$ のとき：$\\varphi$ の減少性より $\\varphi(y)\\geqq\\varphi\\left(\\frac56\\pi\\right)=\\dfrac{1/2}{5\\pi/6}=\\dfrac3{5\\pi}$ で，\n  $x\\sin y=xy\\cdot\\varphi(y)>2\\pi\\cdot\\dfrac3{5\\pi}=\\dfrac65>1\\geqq\\sin xy$．\n\\end{itemize}\nいずれの場合も $x\\sin y>\\sin xy$．\n\\hfill$\\square$\n\n(2) $x=\\dfrac{25}9\\ (>1)$ とすると $xy=\\dfrac52\\pi$ で $\\sin xy=1$．一方 $\\sin y=\\sin\\dfrac{9}{10}\\pi=\\sin\\dfrac\\pi{10}$．$\\theta=\\frac\\pi{10}$ とおくと $2\\theta=\\frac\\pi2-3\\theta$ より $\\sin2\\theta=\\cos3\\theta$，$2\\sin\\theta\\cos\\theta=4\\cos^3\\theta-3\\cos\\theta$．$\\cos\\theta>0$ で割って $2\\sin\\theta=1-4\\sin^2\\theta$，$\\sin\\theta>0$ より $\\sin\\theta=\\dfrac{\\sqrt5-1}4$．よって\n\\[\nx\\sin y=\\frac{25(\\sqrt5-1)}{36}<1\\iff25\\sqrt5<61\\iff3125<3721\n\\]\nで成り立つ．したがって $\\boldsymbol{x=\\dfrac{25}9}$ は $x\\sin y<\\sin xy$ をみたし，(1) の不等式は $y=\\frac9{10}\\pi$ では成り立たない．\n\\hfill$\\square$"
+    "tex": "$g(t)=\\dfrac{\\sin t}t$（$t>0$）とおく．$xy>0$ で両辺を割ると，$x\\sin y>\\sin xy\\iff\\dfrac{\\sin y}y>\\dfrac{\\sin xy}{xy}$，すなわち $t=xy$ として $g(y)>g(t)$ と同値．$x>1$ より $t>y$．\n\n(1) \\textbf{$g$ は $0<t\\leqq\\pi$ で減少}：$g'(t)=\\dfrac{t\\cos t-\\sin t}{t^2}$．$k(t)=t\\cos t-\\sin t$ は $k(0)=0$，$k'(t)=-t\\sin t<0$（$0<t<\\pi$）なので $k(t)<0$．\n$0<y\\leqq\\frac34\\pi$，$t=xy>y$ として場合分けする．\n・$t\\leqq\\pi$：$g$ の減少性より $g(t)<g(y)$．\n・$\\pi<t\\leqq2\\pi$：$\\sin t\\leqq0<\\sin y$ なので $g(t)\\leqq0<g(y)$．\n・$t>2\\pi$：$g(t)\\leqq\\frac1t<\\frac1{2\\pi}$．一方 $g$ は $(0,\\pi]$ で減少なので $g(y)\\geqq g\\left(\\frac34\\pi\\right)=\\frac{\\sqrt2/2}{3\\pi/4}=\\frac{2\\sqrt2}{3\\pi}$．$\\frac{2\\sqrt2}{3\\pi}>\\frac1{2\\pi}\\iff4\\sqrt2>3$ は正しい．よって $g(t)<g(y)$．\nいずれの場合も $g(y)>g(t)$，すなわち $x\\sin y>\\sin xy$．$\\blacksquare$\n\n(2) $xy=\\frac52\\pi$ となる $x=\\frac{5\\pi/2}{11\\pi/12}=\\boldsymbol{\\dfrac{30}{11}}$（$>1$）をとる．$\\sin xy=\\sin\\frac52\\pi=1$．\n$\\sin\\frac{11}{12}\\pi=\\sin\\frac\\pi{12}=\\sin(45^\\circ-30^\\circ)=\\frac{\\sqrt6-\\sqrt2}4$ なので\n$x\\sin y=\\frac{30}{11}\\cdot\\frac{\\sqrt6-\\sqrt2}4=\\frac{15(\\sqrt6-\\sqrt2)}{22}$．\n$\\sqrt6-\\sqrt2<2.45-1.41=1.04$ より $\\frac{15(\\sqrt6-\\sqrt2)}{22}<\\frac{15\\cdot1.04}{22}=\\frac{15.6}{22}<1$．\nよって $x\\sin y<1=\\sin xy$ で，不等式 $x\\sin y\\leqq\\sin xy$ をみたす．"
    }
   ],
   "idea": {
-   "tex": "$\\varphi(t)=\\frac{\\sin t}t$ が $0<t\\leqq\\pi$ で減少することから，$xy\\leqq\\pi$ なら $\\varphi(xy)<\\varphi(y)$ で $\\sin xy<x\\sin y$．$xy>\\pi$ では $\\sin xy$ の符号と，$x\\sin y=xy\\cdot\\varphi(y)$ の大きさで処理する．$y$ が $\\pi$ に近いと $\\varphi(y)$ が小さく，$\\sin xy=1$ となる $x$ で不等式が崩れる．"
+   "tex": "両辺を $xy$ で割ると $\\frac{\\sin t}t$ の比較になる．$\\frac{\\sin t}t$ は $(0,\\pi]$ で減少し，その後は $\\frac1t$ 以下の小さな波．$y$ が $\\pi$ に近いと $\\frac{\\sin y}y$ が小さくなり，$t=\\frac52\\pi$ の山が上回る．"
   },
   "methods": [],
   "tags": [
@@ -11284,11 +11285,11 @@
    "単調性",
    "sinx/x",
    "場合分け",
-   "反例",
-   "三角関数の値"
+   "反例"
   ],
   "provenance": {
-   "created": "2026-11-19"
+   "created": "2026-12-12",
+   "rights": "独自（類題として作り直し）"
   },
   "quality": {
    "status": "published",
