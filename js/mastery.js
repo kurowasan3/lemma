@@ -89,12 +89,15 @@ export function techMastery(state, tech, entryById, now = Date.now(), ctx = null
     const last = ls[ls.length - 1];
     const w = (main.has(pid) ? 1 : 0.5) * (1 + 0.25 * e.lv);
     sw += w; ss += w * (last.g >= 3 ? 1 : last.g === 2 ? 0.5 : 0);
+    // 想起の回答 r は、そのとき尋ねた解法 rk（v0.70.14〜）がこの解法と違えば、この解法については「未回答」とみなす
+    //   （問題と解法カードの結びつきが後で変わったとき、別の解法について答えた想起を数えないため。rk の無い古い記録はそのまま）
+    const rOf = (l) => (l.rk && l.rk !== tech.id ? undefined : l.r);
     const fulls = ls.filter(l => l.g >= 3);
     const fullSelf = fulls.filter(l => l.k !== 't');
-    if (fullSelf.some(l => l.r !== 3)) solo.push(pid);
-    if (fullSelf.some(l => RECALLED(l.r))) recalled.push(pid);
-    if (fulls.some(l => l.r === 3)) noRecall.push(pid);
-    if (fullSelf.length && fullSelf.every(l => l.r === undefined)) unanswered.push(pid);
+    if (fullSelf.some(l => rOf(l) !== 3)) solo.push(pid);
+    if (fullSelf.some(l => RECALLED(rOf(l)))) recalled.push(pid);
+    if (fulls.some(l => rOf(l) === 3)) noRecall.push(pid);
+    if (fullSelf.length && fullSelf.every(l => rOf(l) === undefined)) unanswered.push(pid);
     if (last.g >= 3) {
       full.push(pid); fields.add(e.f);
       // 間をあけて（3日以上）もう一度完答した問題があるか
@@ -102,7 +105,7 @@ export function techMastery(state, tech, entryById, now = Date.now(), ctx = null
       if (prev.length && last.t - prev[prev.length - 1].t >= 3 * DAY) retained = true;
     } else {
       wrong.push(pid);
-      if (RECALLED(last.r)) missed.push(pid);
+      if (RECALLED(rOf(last))) missed.push(pid);
       if (fulls.length && now - last.t <= 30 * DAY) lapses.push(pid);
     }
   }

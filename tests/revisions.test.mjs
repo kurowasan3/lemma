@@ -89,10 +89,9 @@ const fresh = () => ({ ...ST.freshState(), log: [], pstat: {}, problems: {}, boo
   ok(v2.log.filter(l => l.p === 'r1').length === 1 && v2.problems.r1.n === 1, '2. 改題後の記録だけを数える（解いた回数は 1）');
   ok(s.problems.r1.n === 5, '2. 保存上の解いた回数は減らさない（同期サーバーが減らす書き込みを拒むため）');
   ok(latestByProblem(v2.log).get('r1').g === 2, '2. 最後の結果は改題後の記録');
-  // 版の印 v が無い記録でも、改題の時刻より後なら今の版（v0.70.12・13 のアプリで新しい問題を解いた記録）
-  ok(isCurrentLog({ p: 'r1', t: RS + 1 }, E.get('r1')) && !isCurrentLog({ p: 'r1', t: RS - 1 }, E.get('r1')), '2. 版の印の無い記録は改題の時刻で分ける');
-  // 版の印があれば時刻より優先（改題後に古いアプリで旧版を解いた記録は v を持たないが、新しいアプリの記録は v で確実に分かる）
-  ok(!isCurrentLog({ p: 'r1', t: RS + D, v: 1 }, E.get('r1')) && isCurrentLog({ p: 'r1', t: RS - D, v: 2 }, E.get('r1')), '2. 版の印 v は時刻より優先');
+  // 版は時刻ではなく印 v で決める：v の無い記録（v0.70.13 までのアプリ）は、改題の時刻より後でも旧版
+  ok(!isCurrentLog({ p: 'r1', t: RS + 1 }, E.get('r1')) && !isCurrentLog({ p: 'r1', t: RS - 1 }, E.get('r1')), '2. 版の印の無い記録は、改題の時刻の前後によらず旧版');
+  ok(!isCurrentLog({ p: 'r1', t: RS + D, v: 1 }, E.get('r1')) && isCurrentLog({ p: 'r1', t: RS - D, v: 2 }, E.get('r1')), '2. 版の印 v で決める（時刻は見ない）');
 }
 
 // ---------------------------------------------------------------- 3. ブックマーク

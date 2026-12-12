@@ -30,7 +30,7 @@ import {
   subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques,
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
-import { currentView, archivedOf, logTag, statTag, currentStat } from './revisions.js';
+import { currentView, archivedOf, logTag, statTag, currentStat, isCurrentLog } from './revisions.js';
 
 const VERSION = '0.70.14';
 const KEY = 'lemma.v2';
@@ -646,7 +646,7 @@ function transferHTML(m, cx) {
 let NEXT_ACTS = [];
 function nextActions() {
   const acts = [];
-  const n = state.log.length;
+  const n = cur().log.length;
   if (n < 10) return [{ text: `まだ判定に使える記録が少ないため（${n}回）、得意・苦手や解法の習熟は保留しています。あと${10 - n}問ほど解くと判定が始まります。`, label: '今日の演習へ', href: '#today' }];
   const now = Date.now(), cut = now - 14 * 86400000;
   const recent = cur().log.filter(l => l.t >= cut), before = cur().log.filter(l => l.t < cut);
@@ -991,7 +991,7 @@ function filterResults(res, st) {
   if (k === 'fresh') return res.filter(e => !cur().problems[e.id]);
   if (k === 'marked') return res.filter(e => isMarked(e.id));
   if (k === 'due') { const d = new Set(dueEntries(cur()).map(e => e.id)); return res.filter(e => d.has(e.id)); }
-  const last = new Map(); for (const l of state.log) last.set(l.p, l);
+  const last = new Map(); for (const l of cur().log) last.set(l.p, l);
   return res.filter(e => { const l = last.get(e.id); return l && l.g < 3; });
 }
 function sortResults(res, st) {
@@ -1750,7 +1750,7 @@ function renderProblem(step) {
     $('#next').addEventListener('click', () => {
       const t = $('#explain').value.trim();
       if (t) {
-        state.explains[p.id] = [...(state.explains[p.id] || []), { t: Date.now(), text: t }].slice(-5);
+        state.explains[p.id] = [...(state.explains[p.id] || []), { t: Date.now(), text: t, ...logTag(entryById.get(p.id)) }].slice(-5);
         if (a.log) a.log.note = t;
         save();
       }
@@ -1783,7 +1783,7 @@ function archivedNote(e) {
   const ar = archivedOf(state, e);
   if (!ar) return '';
   const d = new Date(ar.since).toLocaleDateString('ja-JP');
-  return `<p class="muted pen archived-note">この問題は ${esc(d)} に内容を作り直しました。それより前に解いた ${ar.count}回の記録は旧版の記録として残し、正答率・復習・解法の習熟度には使っていません。</p>`;
+  return `<p class="muted pen archived-note">この問題は ${esc(d)} に内容を作り直しました。作り直す前の問題（旧版）の解答の記録 ${ar.count}回は記録として残し、今の問題の正答率・復習・解法の習熟度には使っていません。</p>`;
 }
 function renderWritten(step, e) {
   const b = getBody(e.id);
@@ -2184,7 +2184,7 @@ function renderWritten(step, e) {
     $('#next').addEventListener('click', () => {
       const t = $('#explain').value.trim();
       if (a.log) { if (t) a.log.note = t; if (a.feel) a.log.feel = a.feel; if (a.disputes.length) a.log.disp = a.disputes.slice(); }
-      if (t) state.explains[e.id] = [...(state.explains[e.id] || []), { t: Date.now(), text: t }].slice(-5);
+      if (t) state.explains[e.id] = [...(state.explains[e.id] || []), { t: Date.now(), text: t, ...logTag(e) }].slice(-5);   // メモにも問題の版 v（v0.70.14）
       save();
       nextStep();
     });
@@ -2222,7 +2222,7 @@ function bindRecall(pid, sg) {
     const v = +b.dataset.r;
     const l = [...cur().log].reverse().find(x => x.p === pid);
     if (!l) return;
-    l.r = v; save();
+    l.r = v; l.rk = t.id; save();   // v0.70.14：どの解法について答えたか（結びつきが後で変わっても取り違えない）
     $$('#recall [data-r]').forEach(x => x.classList.toggle('on', x === b));
     const full = sg === 'full';
     const tn = techText(t.name);
@@ -2744,7 +2744,7 @@ function trendHTML(now = Date.now()) {
 
 function renderMap() {
   if (!TECH) loadTechniques().then(t => { TECH = t; if (location.hash.startsWith('#map')) renderMap(); }).catch(() => {});
-  const total = cur().log.length;
+  const total = state.log.length;   // 履歴は旧版の記録も含めて出す（今の版の評価は下で cur() から）
   const head = `<div class="kicker">${FIELDS.length}分野・${countLabel()}</div><h1>定着度</h1>`;
   // 記録が0：4つの数・履歴などは出さず、まず今日の演習へ（計画 v3 §6.1）
   if (!total) {
@@ -2779,7 +2779,7 @@ const nf = (x) => x.toLocaleString('ja-JP');
 const pctOf = (a, b) => (b ? Math.round(a / b * 100) + '%' : '—');
 // 4つの数（§6.1-2・§6.7.2）：出題できる全問題について、問題ごとの最後の結果
 function countsHTML() {
-  const c = fourCounts(cur().log, ENTRIES.map(e => e.id), state.problems);
+  const c = fourCounts(cur().log, ENTRIES.map(e => e.id), cur().problems);
   const box = (k, label) => `<div class="c4-i c4-${k}"><b>${nf(c[k])}</b><span>${label}</span></div>`;
   return `<section class="rec-counts" aria-labelledby="c4-h">
     <h2 id="c4-h">問題ごとの最後の結果</h2>
@@ -2852,8 +2852,11 @@ function drawHistory(days, shown) {
       const e = entryById.get(p.p), f = e && fieldByKey[e.f];
       const flow = p.results.length > 1 ? `<span class="day-flow">${p.results.length}回：${p.results.map(r => RESULT_NAME[r]).join(' → ')}</span>` : '';
       const tech = p.logs.some(l => l.k === 't') ? '<span class="day-flow">解法の演習</span>' : '';
+      // 改題前の問題を解いた記録（v0.70.14）：学習の履歴としては残すが、今の問題の記録ではないことを示す
+      const oldN = e ? p.logs.filter(l => !isCurrentLog(l, e)).length : 0;
+      const arch = oldN ? `<span class="day-flow">${oldN === p.logs.length ? '改題前の旧版' : `うち${oldN}回は改題前の旧版`}</span>` : '';
       const inner = `<span class="day-p-nm">${e ? (e.th || esc(e.id)) : esc(p.p)}</span>
-        <span class="day-p-meta"><span class="rid">${esc(p.p)}</span>${f ? `<span>${esc(subjLabel(f.subject))}・${esc(f.name)}</span>` : '<span>今の問題データに無い問題</span>'}<span class="r-${p.last}">${RESULT_NAME[p.last]}</span>${flow}${tech}</span>`;
+        <span class="day-p-meta"><span class="rid">${esc(p.p)}</span>${f ? `<span>${esc(subjLabel(f.subject))}・${esc(f.name)}</span>` : '<span>今の問題データに無い問題</span>'}<span class="r-${p.last}">${RESULT_NAME[p.last]}</span>${flow}${tech}${arch}</span>`;
       return e ? `<button class="day-p" data-pid="${esc(p.p)}">${inner}</button>` : `<div class="day-p">${inner}</div>`;
     }).join('');
     math(body);
@@ -2947,7 +2950,8 @@ function renderPractice(arg = '') {
 // ---------- 設定 ----------
 // 問題管理表の「弟テスト記録」シートと同じ列で書き出す
 function testLogCSV(since = 0) {
-  const head = ['日付', '問題ID', '科目', '分野', '難易度', '正誤', '所要時間(分)', '手応え(1-5)', 'どこで詰まったか', '感想・改善点'];
+  // v0.70.14：最後の列「問題の版」に、改題前の旧版の問題を解いた記録かどうかを書く（管理表の列の並びは変えない）
+  const head = ['日付', '問題ID', '科目', '分野', '難易度', '正誤', '所要時間(分)', '手応え(1-5)', 'どこで詰まったか', '感想・改善点', '問題の版'];
   const q = (v) => { const t = v == null ? '' : String(v); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
   const mark = (l) => l.sg ? { full: '○', part: '△', none: '×' }[l.sg] : (l.g >= 3 ? '○' : l.g === 2 ? '△' : '×');
   const rows = state.log.filter(l => l.t > since).map(l => {
@@ -2956,7 +2960,7 @@ function testLogCSV(since = 0) {
     const date = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
     const disp = l.disp && l.disp.length ? `判定に異議：${l.disp.join(' / ')}` : '';
     const comment = [l.sg === 'full' ? (l.note || '') : '', disp].filter(Boolean).join('　');
-    return [date, l.p, f ? f.subject : '', f ? f.name : '', e ? e.lv : '', mark(l), l.min || '', l.feel || '', l.sg === 'full' ? '' : (l.note || ''), comment].map(q).join(',');
+    return [date, l.p, f ? f.subject : '', f ? f.name : '', e ? e.lv : '', mark(l), l.min || '', l.feel || '', l.sg === 'full' ? '' : (l.note || ''), comment, e && !isCurrentLog(l, e) ? '旧版（改題前）' : ''].map(q).join(',');
   });
   return '﻿' + [head.join(','), ...rows].join('\r\n');
 }

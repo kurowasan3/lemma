@@ -21,6 +21,14 @@
   python3 tools/check_revisions.py --record major ID [ID...] --reason "類題として作り直し" [--at 2026-12-12T08:24:22Z]
   python3 tools/check_revisions.py --record new  ID [ID...]       新しく追加した問題を台帳に載せる
   python3 tools/check_revisions.py --init       台帳を今の内容で作る（最初の1回だけ。既にあれば失敗）
+  python3 tools/check_revisions.py --record major ID --force --reason "…"
+        内容の値が変わらない変更（解説・考え方だけ）でも、学習記録を分けるべきときに版を上げる。
+        例：前の解説・答えの説明が誤っていて、それを見て自己採点した記録を今の問題の記録として使えないとき。
+
+内容の値の対象にしないもの（学習記録の意味を変えないため。docs/content-revisions.md §2）
+  解説・考え方：問題と答えが同じなら、解けた・解けなかったの記録はそのまま有効。必要なら --force で major にする。
+  難易度・タグ・分野・解法カードとの結びつき：問題そのものは同じ。推薦・統計はその時点の値で計算し直す
+    （想起の回答は、どの解法について答えたかを記録 rk に残す：js/mastery.js）。
 
 --at を省くと major の since は記録した時刻（UTC）。公開の時刻に合わせたいときは --at を使う。
 """
@@ -113,7 +121,7 @@ def check(problems, led):
     return err, new, changed, gone + gone_rev
 
 
-def record(problems, led, level, ids, reason, at=None):
+def record(problems, led, level, ids, reason, at=None, force=False):
     at = at or now_iso()
     if not valid_iso(at):
         sys.exit(f'--at {at} が ISO 8601（タイムゾーンつき）ではありません')
@@ -129,8 +137,8 @@ def record(problems, led, level, ids, reason, at=None):
         if pid not in led['hashes']:
             sys.exit(f'{pid} は台帳にありません（新しい問題なら --record new）')
         old = led['hashes'][pid]
-        if old == h:
-            sys.exit(f'{pid} の内容は台帳と同じです（記録することがありません）')
+        if old == h and not (force and level == 'major'):
+            sys.exit(f'{pid} の内容は台帳と同じです（記録することがありません。解説の変更などで版を上げるなら --record major --force）')
         if not reason:
             sys.exit('--reason（変更の理由）を書いてください')
         r = led['problems'].setdefault(pid, {'epoch': 1, 'history': []})
@@ -148,6 +156,7 @@ def main():
     ap.add_argument('--reason', default='')
     ap.add_argument('--at')
     ap.add_argument('--init', action='store_true')
+    ap.add_argument('--force', action='store_true', help='内容の値が同じでも major を記録する')
     a = ap.parse_args()
     problems = load_problems()
     if a.init:
@@ -163,7 +172,7 @@ def main():
     if a.record:
         if not a.ids:
             sys.exit('問題 ID を指定してください')
-        record(problems, led, a.record, a.ids, a.reason, a.at)
+        record(problems, led, a.record, a.ids, a.reason, a.at, a.force)
         save_ledger(led)
         print(f'{a.record} として {len(a.ids)}問を記録しました')
         return
