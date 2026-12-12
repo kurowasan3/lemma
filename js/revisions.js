@@ -20,7 +20,7 @@
 //   ・軽微な修正（minor）は版を変えないので、記録はそのまま今の版として使う。
 //   ・ブックマーク・解法カードの復習状態は、版で分けない（消えない・持ち越す）。メモは版ごとに分けて見せる（explainsOf）。
 //   ・問題データに無い ID（削除・改名）の記録は、今までどおりそのまま通す（点検の警告は store.js の audit）。
-export const FILE_VERSION = '0.70.15';
+export const FILE_VERSION = '0.70.16';
 
 const fin = (v) => typeof v === 'number' && Number.isFinite(v);
 export const epochOf = (entry) => (entry && Number.isInteger(entry.ep) && entry.ep > 1 ? entry.ep : 1);

@@ -164,6 +164,8 @@ cards = json.loads((ROOT / 'content/techniques.json').read_text())['techniques']
 name2id = {x: t['id'] for t in cards for x in [t['id'], t['name'], *t.get('former', [])]}
 for w in (NO_MAIN, NO_SUPPORT):
     expect(w not in name2id, f'予約語「{w}」が解法カードの ID・名前・旧 ID にある')
+_rd = json.loads((ROOT / 'content/rights.json').read_text()) if (ROOT / 'content/rights.json').exists() else {}
+rights_hidden = {i for i, e in _rd.get('problems', {}).items() if {**_rd.get('default', {}), **e}.get('publish') == 'hidden'}
 probs = {}
 for f in (ROOT / 'content/problems').glob('*.json'):
     for p in json.loads(f.read_text()):
@@ -199,6 +201,8 @@ for rel in REVIEWS:
         n += 1
         latest[(r['問題ID'], r['解法ID'])] = r  # 同じ問題・解法の判定は後の記録を使う（前の記録は履歴として残す）
 for r in latest.values():
+    if r['問題ID'] in rights_hidden:   # 権利の台帳で配信を止めた問題（v0.70.16）は照合しない
+        continue
     got = (main.get(r['問題ID']) or [None])[0]
     how = r.get('対応', '外した')
     if r['判定'] == '誤り' and how.startswith('外した'):
@@ -217,6 +221,8 @@ k, recorded, latest_spec = 0, set(), {}
 for rel in SPECS:
     for r in csv.DictReader(open(ROOT / rel, encoding='utf-8-sig')):
         k += 1
+        if r['問題ID'] in rights_hidden:   # 権利の台帳で配信を止めた問題（v0.70.16）は照合しない
+            continue
         recorded.add(r['問題ID'])
         latest_spec[r['問題ID']] = (rel, r)   # 同じ問題は後の記録で照合する（前の記録は履歴として残す。v0.70.4 の fig-area など）
 for i, (rel, r) in latest_spec.items():
@@ -272,6 +278,8 @@ for rel in EXCEL:
     for r in body:
         expect(len(r) == len(head), f'{rel}：列の数が違う行 {r[:1]}')
         i, m, sp_ = r[0], r[1], r[2]
+        if i in rights_hidden:   # 権利の台帳で配信を止めた問題（v0.70.16）：記録としての CSV は残すが、照合はしない
+            continue
         expect(i in probs, f'{rel}：無い問題 {i}')
         expect(seen.get(i) != rel, f'{rel}：{i} が重複')
         seen[i] = rel
