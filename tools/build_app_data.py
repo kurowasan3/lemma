@@ -18,6 +18,7 @@
 quality.status が "hidden" の問題は出さない。
 """
 import hashlib
+from datetime import datetime
 import json
 import sys
 from pathlib import Path
@@ -119,7 +120,7 @@ def load_content(content):
 
 def data_version(files, tax_path):
     h = hashlib.sha256()
-    extra = [tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json'] + sorted((tax_path.parent / 'collections').glob('*.json'))
+    extra = [tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json', tax_path.parent / 'revisions.json'] + sorted((tax_path.parent / 'collections').glob('*.json'))
     for p in [tax_path] + list(files) + [x for x in extra if x.exists()]:
         h.update(p.name.encode())
         h.update(p.read_bytes())
@@ -250,6 +251,10 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
     tpath = content / 'techniques.json'
     tdoc = json.loads(tpath.read_text(encoding='utf-8')) if tpath.exists() else {'groups': [], 'techniques': []}
     techs = tdoc['techniques']
+    # 内容の版の台帳（v0.70.14。tools/check_revisions.py）：本質的に改題した問題に版 ep と時刻 rs（ミリ秒）を付ける。
+    #   アプリは ep の版より前の学習記録を「旧版の記録」として残し、習熟度・復習・統計には使わない（js/revisions.js）
+    rpath = content / 'revisions.json'
+    revs = json.loads(rpath.read_text(encoding='utf-8')).get('problems', {}) if rpath.exists() else {}
     tag2tech, tname = {}, {}   # タグ（正規名）→ [(解法 ID, 補助だけか)]、名前・ID・旧 ID → 解法 ID
     for t in techs:
         for x in [t['id'], t['name'], *t.get('former', [])]:
@@ -269,6 +274,10 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
             hidden += 1
             continue
         e, b = entry_and_body(p, unknown)
+        rv = revs.get(p['id'])
+        if rv and rv.get('epoch', 1) > 1:
+            e['ep'] = rv['epoch']
+            e['rs'] = int(datetime.fromisoformat(rv['since'].replace('Z', '+00:00')).timestamp() * 1000)
         if e.get('tg'):
             e['tg'] = list(dict.fromkeys(TG.to_canonical(t, cmap) for t in e['tg']))
         words = [p.get('theme', ''), fname.get(p['field'], '')] + e.get('tg', []) + [a for t in e.get('tg', []) for a in alias.get(t, [])]
