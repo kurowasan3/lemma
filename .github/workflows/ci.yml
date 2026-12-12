@@ -6,8 +6,12 @@
 #     volume   空間の断面の体積の照合（node だけ。ブラウザは使わない）
 #   test の --skip と、solid・volume の --only には同じ一覧（env の SPLIT_SOLID・SPLIT_VOLUME）を使うので、工程が抜けることはない
 #   （名前がどの工程にも一致しないと run.mjs が失敗する）。手元では今までどおり node tests/run.mjs --e2e で全部を実行する。
-#   main への push で、3つとも通ったら dist/（アプリ本体と data/ だけ）を Cloudflare Pages に配置する。
-#   配置を有効にするには、リポジトリの Settings → Secrets and variables → Actions で次を登録する：
+#   main への push で、3つとも通ったら dist/（アプリ本体と data/ だけ）を配置する（v0.70.11）：
+#     pages   GitHub Pages。リポジトリの Settings → Pages の「Source」を「GitHub Actions」にしておくこと。
+#             （「Deploy from a branch」のままだと、テストの前にリポジトリ全体がそのまま配信されてしまう。
+#               GitHub Pages はヘッダーを付けられないので、CSP は dist の HTML の meta に書いてある）
+#     deploy  Cloudflare Pages（下の変数を登録したときだけ。登録していない間はとばす）
+#   Cloudflare への配置を有効にするには、リポジトリの Settings → Secrets and variables → Actions で次を登録する：
 #     Variables：CF_PAGES_PROJECT（Cloudflare Pages のプロジェクト名）
 #     Secrets  ：CLOUDFLARE_API_TOKEN（Pages の編集権限だけを付けたトークン）、CLOUDFLARE_ACCOUNT_ID
 #   登録していない間は、検査だけが動く（配置はとばす）。
@@ -106,6 +110,33 @@ jobs:
           node-version: '22'
       - name: 空間の断面の体積の照合（典型例・問題の答え・安全弁）
         run: node tests/run.mjs --only="$SPLIT_VOLUME"
+
+  pages:
+    needs: [test, solid, volume]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: 配信用の dist/ を GitHub Pages に渡す
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: GitHub Pages に配置
+        id: deployment
+        uses: actions/deploy-pages@v4
 
   deploy:
     needs: [test, solid, volume]

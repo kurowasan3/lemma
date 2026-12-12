@@ -14,6 +14,7 @@
 | P1 引き継ぎコード | 未（Edge Function が必要） |
 | P2 ブックマーク・ログイン中の消去・ログイン時の確認・読み込みの検査・ログアウト時の消去 | ✓ アプリ側（JSONB のまま、`resetAt` と `bookmarks` を追加） |
 | P2 `study_state`・`study_events` への移行 | 未 |
+| 配信をテスト通過後だけにする（GitHub Pages の配信元を GitHub Actions に。CI の `pages`） | ✓ v0.70.11（2026-12-12。Settings → Pages の切り替えは運営者の作業） |
 
 リポジトリは非公開にする方針（2026-11-19）。GitHub の無料プランでは非公開リポジトリから Pages を配信できないので、**非公開にする前に Cloudflare Pages への配置（P1）を済ませる**こと。
 

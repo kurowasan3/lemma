@@ -151,7 +151,13 @@ python3 tools/build_app_data.py    # data/ に反映
 
 ## 公開する（配信用の dist/）
 
-リポジトリは非公開にし、**アプリが動くのに必要なファイルだけ**を配信します。GitHub Pages はリポジトリ全体（`content/`・`tools/`・`tests/` も）を配信してしまい、無料プランでは非公開のリポジトリから配信できないため使いません。
+**アプリが動くのに必要なファイルだけ**を、CI の検査が通ったときだけ配信します（v0.70.11）。
+
+- **GitHub Pages**：リポジトリの Settings → Pages の「Source」を **「GitHub Actions」** にする。main に push すると、CI（`.github/workflows/ci.yml` の `pages`）が検査を通った `dist/` だけを配置する。
+  「Deploy from a branch」のままにすると、検査の前にリポジトリ全体（`content/`・`tools/`・`tests/` も）がそのまま配信されるので使わない。
+  GitHub Pages はヘッダーを付けられないため、CSP は `dist/` の HTML の `<meta http-equiv="Content-Security-Policy">` にも書く（`frame-ancestors` は meta では効かないので、埋め込みの禁止は Cloudflare に移したときに効く）。
+  なお、GitHub の無料プランでは非公開のリポジトリから Pages を配信できない。リポジトリを非公開にするときは、先に Cloudflare Pages（下）へ移す。
+- **Cloudflare Pages**：下の「Cloudflare Pages に自動で配置する」。
 
 ```sh
 python3 tools/build_dist.py        # dist/ を作る（index.html・privacy.html・terms.html・sw.js・css/・js/・vendor/・icons/・data/ だけ）
@@ -161,7 +167,7 @@ python3 tools/build_dist.py        # dist/ を作る（index.html・privacy.html
   `script-src` の `'unsafe-eval'` は、`js/parser.js` が式を関数にする（`new Function`）ために必要
 - `dist/robots.txt`：検索・収集ツールに読ませない。アプリの HTML にも `noindex`
 - 配信してはいけないもの（`content/`・`tools/`・`.py`・`.md` など）が入っていたら、`build_dist.py` が失敗する
-- `node tests/e2e_dist.mjs`：dist を CSP つきで配信して、採点・グラフ・KaTeX が動くこと、`content/` などが取れないことを確かめる
+- `node tests/e2e_dist.mjs`：dist を CSP つきで配信して、採点・グラフ・KaTeX が動くこと、`content/` などが取れないことを確かめる。ヘッダーなしの配信（GitHub Pages の代わり）でも、meta の CSP が効いてアプリが動くことを確かめる
 
 ### 画面の見た目を変えるとき
 
