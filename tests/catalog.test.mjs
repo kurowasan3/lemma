@@ -30,7 +30,10 @@ ok(meta.warnings.length === 0, `形式の警告がないこと ${meta.warnings}`
 ok(CAT.FIELDS.every(f => idx.fields.some(x => x.key === f.key)), '内蔵問題のために余分な分野（b-番号）が作られていないこと');
 
 // 既存の API がそのまま動くこと
-ok(CAT.pool({ levels: [0] }).length > 0, 'pool() で基礎の問題がとれる');
+// 難易度：権利の台帳で配信を止めた問題（v0.70.16）があるので、6問以上ある最もやさしい難易度で確かめる
+const LV = [0, 1, 2, 3, 4, 5].find(l => CAT.ENTRIES.filter(e => e.lv === l).length >= 6);
+ok(CAT.pool({ levels: [LV] }).length > 0 && CAT.pool({ levels: [LV] }).every(e => e.lv === LV), `pool() で難易度 ${LV} の問題がとれる`);
+ok(Array.isArray(CAT.pool({ levels: [99] })) && CAT.pool({ levels: [99] }).length === 0, 'pool()：問題の無い難易度を選ぶと空（落ちない）');
 const st = JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/state-v0.6.json'), 'utf8'));
 ok(CAT.pickPractice(st, { size: 8 }).length === 8, 'pickPractice()');
 ok(Array.isArray(CAT.pickReview(st, { size: 5 })), 'pickReview()');
@@ -47,12 +50,12 @@ ok(Array.isArray(CAT.pickReview(st, { size: 5 })), 'pickReview()');
   ok(plan.due === 3 && plan.fresh === 5 && got.length === 8 && new Set(got).size === 8, `今日の演習：復習3問＋新しい問題5問（${plan.due}+${plan.fresh}）`);
   ok(ids.every(id => got.includes(id)), '今日の演習に復習待ちがすべて入る');
   ok(got.filter(id => CAT.entryById.get(id).f === weak && !ids.includes(id)).length >= 2, '今日の演習に苦手分野の新しい問題が2問入る');
-  const only = CAT.pickToday({ problems: {}, pstat: {}, log: [] }, { size: 6, levels: [0] });
-  ok(only.due === 0 && only.steps.length === 6 && only.steps.every(x => CAT.entryById.get(x.pid).lv === 0), '今日の演習：難易度の選択を守る');
+  const only = CAT.pickToday({ problems: {}, pstat: {}, log: [] }, { size: 6, levels: [LV] });
+  ok(only.due === 0 && only.steps.length === 6 && only.steps.every(x => CAT.entryById.get(x.pid).lv === LV), '今日の演習：難易度の選択を守る');
 }
 // 類題（v0.16）：同じ分野・難易度の差1以内・共通タグあり
 {
-  const e0 = CAT.ENTRIES.find(e => e.kind === 'bank' && (e.tg || []).length >= 2);
+  const e0 = CAT.ENTRIES.find(e => e.kind === 'bank' && e.f === 'III-17' && (e.tg || []).length >= 2);   // 問題の多い分野で
   const sim = CAT.similarTo({ problems: {} }, e0.id);
   ok(sim && sim.id !== e0.id && sim.f === e0.f && Math.abs(sim.lv - e0.lv) <= 1 && sim.tg.some(t => e0.tg.includes(t)), `類題：${e0.id} → ${sim && sim.id}`);
   const sim2 = CAT.similarTo({ problems: {} }, e0.id, [sim.id]);
@@ -63,7 +66,10 @@ ok(Array.isArray(CAT.pickReview(st, { size: 5 })), 'pickReview()');
 {
   const T = await CAT.loadTechniques();
   ok(T.list.length >= 60, `解法カードが ${T.list.length}枚`);
-  ok(T.list.every(t => t.ids.length > 0 && t.summary && t.essence && t.when && t.cue), 'どのカードにも問題と説明がある');
+  ok(T.list.every(t => t.summary && t.essence && t.when && t.cue), 'どのカードにも説明がある');
+  // v0.70.16：権利の台帳で配信を止めた問題が多いため、結びつく問題が今のデータに1問も無いカードがある（三角関数による置換）
+  const empty = T.list.filter(t => !t.ids.length).map(t => t.id);
+  ok(empty.length <= 1, `結びつく問題が1問も無いカードは1枚まで（${empty.join(', ')}）`);
   ok(T.list.every(t => [...t.pre, ...t.rel].every(x => T.byId.has(x))), '前提・関連の参照先がある');
   ok(T.list.every(t => t.ids.every((id, i) => i === 0 || CAT.entryById.get(t.ids[i - 1]).lv <= CAT.entryById.get(id).lv)), 'カードの問題はやさしい順');
   const bank = CAT.ENTRIES.filter(e => e.kind === 'bank').length;
@@ -115,7 +121,7 @@ ok(Array.isArray(CAT.pickReview(st, { size: 5 })), 'pickReview()');
   ok(T.byId.get('ivt-mvt') && T.byId.get('ivt-mvt').id === 'mvt', '旧 ID ivt-mvt は平均値の定理のカードへ');
   ok(T.list.every(t => t.main.every(id => t.ids.includes(id))), '主な解法の問題は結びつく問題に含まれる');
   // 類題：同じ主な解法の問題を優先
-  const e0 = CAT.ENTRIES.find(e => (T.byProblem.get(e.id) || []).some(x => x.main));
+  const e0 = CAT.ENTRIES.find(e => e.f === 'III-17' && (T.byProblem.get(e.id) || []).some(x => x.main));   // 問題の多い分野で
   const m0 = T.byProblem.get(e0.id).find(x => x.main).id;
   const sim = CAT.similarTo({ problems: {} }, e0.id, [], T.byProblem);
   ok(sim && (T.byProblem.get(sim.id) || []).some(x => x.id === m0), `類題は同じ解法を共有する（${e0.id} → ${sim && sim.id}）`);
@@ -150,8 +156,10 @@ ok(CAT.getBody('_meta') === undefined, '_meta を本文として登録しない�
 
 // v0.6 の学習記録が新しいデータでも使えること
 const ids = new Set([...Object.keys(st.pstat), ...Object.keys(st.problems), ...st.log.map(l => l.p), ...Object.keys(st.explains)]);
-const missing = [...ids].filter(i => !CAT.entryById.has(i));
-ok(missing.length === 0, `v0.6 の記録にある問題ID がすべてある（無い ${missing.slice(0, 5)}）`);
+// 権利の台帳で配信を止めた問題（v0.70.16）は今のデータに無いが、問題データ（content/）には ID ごと残っている
+const contentIds = new Set(fs.readdirSync(path.join(root, 'content/problems')).flatMap(f => JSON.parse(fs.readFileSync(path.join(root, 'content/problems', f), 'utf8')).map(p => p.id)));
+const missing = [...ids].filter(i => !CAT.entryById.has(i) && !contentIds.has(i));
+ok(missing.length === 0, `v0.6 の記録にある問題ID がすべて残っている（無い ${missing.slice(0, 5)}）`);
 ok(st.practice.fields.every(k => CAT.fieldByKey[k]), 'v0.6 の記録にある分野ID がすべてある');
 ok(CAT.fieldByKey['I-02'].name === '2次関数' && CAT.fieldByKey['III-17'].name === '積分法', '分野ID の意味が v0.6 と同じ');
 
@@ -189,8 +197,8 @@ ok(r1.length > 10 && r1.every(e => (e.tg || []).includes('数学的帰納法') |
 const r2 = await CAT.searchProblems('帰納法');
 ok(r2.length >= r1.length, '別名「帰納法」でも同じ問題が見つかる');
 ok((r1[0].tg || []).includes('数学的帰納法'), 'タグが一致する問題が先頭');
-const r3 = await CAT.searchProblems('漸化式 確率', { levels: [0, 1, 2] });
-ok(r3.length > 0 && r3.every(e => e.lv <= 2), `複数語・難易度の絞り込み（${r3.length}問）`);
+const r3 = await CAT.searchProblems('漸化式 確率', { levels: [3, 4] });
+ok(r3.length > 0 && r3.every(e => e.lv === 3 || e.lv === 4), `複数語・難易度の絞り込み（${r3.length}問）`);
 ok((await CAT.searchProblems('')).length === 0, '空の検索は0件');
 // 問題番号で探す（表記ゆれ：ハイフン・大文字小文字・全角）
 for (const q of ['III-DIF-374', 'iii-dif-374', 'IIIDIF374', 'ＩＩＩ－ＤＩＦ－３７４']) {
@@ -220,9 +228,13 @@ ok(rb.length > 10 && rb.every(e => CAT.fieldByKey[e.f].subject === '数B'), `「
 const rpre = await CAT.searchProblems('III-DIF-37');
 ok(rpre.slice(0, 5).map(e => e.id).join() === 'III-DIF-370,III-DIF-371,III-DIF-372,III-DIF-373,III-DIF-374' || rpre.every((e, i) => !i || rpre[i - 1].id.localeCompare(e.id, 'en', { numeric: true }) < 0), `番号の前半「III-DIF-37」は番号順（${rpre.slice(0, 6).map(e => e.id).join(' ')}）`);
 const cols = await CAT.loadCollections();
-ok(cols.length >= 1 && cols.every(c => c.items.every(it => CAT.entryById.has(it.id))), `問題セット ${cols.length}件、すべての問題がある`);
-const pc = CAT.pickCollection({ problems: { [cols[0].items[0].id]: { last: 1, n: 1 } } }, cols[0], 5);
-ok(pc.length === Math.min(5, cols[0].items.length) && pc[0].pid === cols[0].items[1].id, 'pickCollection は未着手の問題から順に');
+// v0.70.16：今の問題セットはすべての問題が権利の台帳で配信を止めた区分にあり、空のセットは出さない（0件でも落ちない）
+ok(Array.isArray(cols) && cols.every(c => c.items.length && c.items.every(it => CAT.entryById.has(it.id))), `問題セット ${cols.length}件、すべての問題がある`);
+{
+  const col = { id: 'x', items: CAT.ENTRIES.filter(e => e.kind === 'bank').slice(0, 7).map(e => ({ id: e.id })) };
+  const pc = CAT.pickCollection({ problems: { [col.items[0].id]: { last: 1, n: 1 } } }, col, 5);
+  ok(pc.length === 5 && pc[0].pid === col.items[1].id, 'pickCollection は未着手の問題から順に');
+}
 const tagsInIndex = new Set(CAT.ENTRIES.flatMap(e => e.tg || []));
 ok(!tagsInIndex.has('帰納法') && !tagsInIndex.has('最大最小'), 'アプリ用データのタグは正規名に置き換わっている');
 

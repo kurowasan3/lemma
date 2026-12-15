@@ -19,8 +19,10 @@ export async function startServer(dir = root) {
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (p.endsWith('/')) p += 'index.html';
-    const f = path.join(dir, p);
-    if (!f.startsWith(dir) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+    // e2e では /data/ をテスト用の問題データ（tests/e2e_data.mjs。全問。一時フォルダ）に置き換える（環境変数があるときだけ）
+    const dd = process.env.LEMMA_E2E_DATA_DIR;
+    const f = dd && dir === root && p.startsWith('/data/') ? path.join(dd, p.slice(6)) : path.join(dir, p);
+    if (!(f.startsWith(dir) || (dd && f.startsWith(dd))) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
     fs.createReadStream(f).pipe(res);
   });

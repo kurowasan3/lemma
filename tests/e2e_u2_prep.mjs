@@ -2,6 +2,7 @@
 // G0・Phase 6 のあとの前提（グラフの保存は 0.5秒まとめて route() で書く・演習中に画面を移っても中断の記録は書かれない・
 // sessionStorage の検索の状態）を、今ある画面で確かめる。立体の画面（#solid）はまだ無いので、D1〜D4 そのものは工程5で行う。
 //   node tests/e2e_u2_prep.mjs
+import './e2e_data.mjs';   // /data/ をテスト用の問題データ（全問。一時フォルダ）にする（v0.70.16）
 import { chromium, startServer, openPage } from './ui_screens.mjs';
 import { installGuard, mark, snapshot, callsIn, sameSnapshot } from './storage_guard.mjs';
 

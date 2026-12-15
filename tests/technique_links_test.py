@@ -164,8 +164,10 @@ cards = json.loads((ROOT / 'content/techniques.json').read_text())['techniques']
 name2id = {x: t['id'] for t in cards for x in [t['id'], t['name'], *t.get('former', [])]}
 for w in (NO_MAIN, NO_SUPPORT):
     expect(w not in name2id, f'予約語「{w}」が解法カードの ID・名前・旧 ID にある')
-_rd = json.loads((ROOT / 'content/rights.json').read_text()) if (ROOT / 'content/rights.json').exists() else {}
-rights_hidden = {i for i, e in _rd.get('problems', {}).items() if {**_rd.get('default', {}), **e}.get('publish') == 'hidden'}
+sys.path.insert(0, str(ROOT / 'tools'))
+import check_rights as _CR  # noqa: E402
+_rl = _CR.Ledger(json.loads((ROOT / 'content/rights.json').read_text()), _CR.baseline_ids())
+rights_hidden = {i for i in _rl.base if not _rl.served(i)}   # 権利の台帳で配信しない問題（v0.70.16）
 probs = {}
 for f in (ROOT / 'content/problems').glob('*.json'):
     for p in json.loads(f.read_text()):
@@ -260,6 +262,9 @@ if ct:
         expect('circle-tangent' not in linked.get(i, []), f'{i} に circle-tangent が結びついている（誤分類）')
 # v0.29.0：主なしのまま、circle-tangent だけを補助に（誤りだった「接線」は外す）。期待はここに直接書く
 for i in ('A-GEO-017', 'I-TRI-081', 'II-GEO-254'):
+    if i in rights_hidden:   # 3問とも権利の台帳で配信を止めた（v0.70.16）。今のデータに無いので照合しない（content には残る）
+        expect(i in _rl.base, f'{i}: 既存の問題の一覧から消えている')
+        continue
     expect(not main.get(i) and sorted(linked.get(i, [])) == ['circle-tangent'], f'{i}: 主なし・補助 circle-tangent だけのはず（今は主 {main.get(i)}・{linked.get(i)}）')
     expect(i in data.get('nomain', []) and i in data['manual'], f'{i}: 明示の「主な解法なし」として記録されていない')
 

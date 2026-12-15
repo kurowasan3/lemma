@@ -877,8 +877,12 @@ function renderToday() {
   $('#lvopen').addEventListener('click', () => openLevelSheet(renderToday));
   $('#resume')?.addEventListener('click', () => resumeSession(resume));
   $('#firstgo')?.addEventListener('click', () => {
-    const steps = pickPractice(cur(), { levels: [0, 1, 2], size: 8 }).map(s => ({ ...s, why: 'はじめての演習（基礎〜入試基礎）' }));
-    if (steps.length) startSession(steps, { levels: [0, 1, 2], size: 8 });
+    // 基礎〜入試基礎から。配信している問題が足りないとき（v0.70.16 の権利の台帳で配信を止めた問題が多い）は、やさしい難易度から順に足す
+    let levels = [0, 1, 2];
+    while (levels.length < 6 && pool({ levels }).length < 8) levels = [...levels, levels.length];
+    const why = levels.length > 3 ? 'はじめての演習（やさしい問題から）' : 'はじめての演習（基礎〜入試基礎）';
+    const steps = pickPractice(cur(), { levels, size: 8 }).map(s => ({ ...s, why }));
+    if (steps.length) startSession(steps, { levels, size: 8 }); else toast('今は出題できる問題がありません');
   });
   $('#dropresume')?.addEventListener('click', () => { if (confirm('中断した演習の続きを破棄しますか？（解いた記録は残ります）')) { clearSavedSession(); renderToday(); } });
   $('#weakgo')?.addEventListener('click', () => go([weak.f.key]));

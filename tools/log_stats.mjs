@@ -14,7 +14,14 @@ const S = await import('../js/store.js');
 const R = await import('../js/records.js');
 const C = await import('../js/content.js');
 
+// 書き問題の ID。配信を止めた問題（権利の台帳で非公開。v0.70.16）の記録も書き問題として数えるため、content/ があればそれを使う
 export function bankIds() {
+  const dir = path.join(root, 'content/problems');
+  if (fs.existsSync(dir)) {
+    const ids = new Set();
+    for (const f of fs.readdirSync(dir)) for (const p of JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))) if (p.kind !== 'interactive') ids.add(p.id);
+    return ids;
+  }
   const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
   return new Set(idx.problems.map(p => p.id));
 }

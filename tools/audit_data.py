@@ -151,10 +151,12 @@ def audit(xlsx=None):
                 E.append(f'分野 {f["key"]} が taxonomy.json と index.json で違う')
         # 権利・公開の台帳（v0.70.16）で配信しない問題も「非表示」として扱う（ID は消えていない）
         rpath = ROOT / 'content' / 'rights.json'
-        rdoc = json.loads(rpath.read_text(encoding='utf-8')) if rpath.exists() else {}
-        rights_hidden = {i for i, e in rdoc.get('problems', {}).items() if {**rdoc.get('default', {}), **e}.get('publish') == 'hidden'}
-        if rdoc.get('default', {}).get('publish') == 'hidden':
-            rights_hidden |= {p['id'] for _, p in content if p['id'] not in rdoc.get('problems', {})}
+        rights_hidden = set()
+        if rpath.exists():
+            sys.path.insert(0, str(ROOT / 'tools'))
+            import check_rights as CR
+            _rl = CR.Ledger(json.loads(rpath.read_text(encoding='utf-8')), CR.baseline_ids())
+            rights_hidden = {p['id'] for _, p in content if not _rl.served(p['id'])}
         cids = Counter(p['id'] for _, p in content)
         for i, n in cids.items():
             if n > 1:

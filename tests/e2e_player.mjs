@@ -10,6 +10,7 @@
 //   ・（Phase 5b）「出題の理由」の行があっても問題文の始まりが y ≦ 110px。答え合わせのあと：答え → 解法のカギ → 解説 → 振り返りの順、
 //     「次へ」がスクロールせずに押せて、読み進めても画面の下に残る。答えの面が警告色でない（ライト・ダーク）。44px 未満0
 import { createRequire } from 'module';
+import './e2e_data.mjs';   // /data/ をテスト用の問題データ（全問。一時フォルダ）にする（v0.70.16）
 import { startServer, UI_STATE } from './ui_screens.mjs';
 import { tapTargets } from './ui_measure.mjs';
 

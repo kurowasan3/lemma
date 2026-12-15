@@ -2,6 +2,7 @@
 //   node tests/e2e_modes.mjs [問題ID]      SHOTS=フォルダ を付けるとスクリーンショットを保存
 import http from 'http'; import fs from 'fs'; import path from 'path';
 import { createRequire } from 'module';
+import { mapData } from './e2e_data.mjs';   // テスト用の問題データ（全問。一時フォルダ。v0.70.16）
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -10,7 +11,7 @@ const SHOT = !!out;
 let failed = 0;
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webmanifest':'application/manifest+json', '.png':'image/png' };
 const srv = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
-  const f = path.join(root, p); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+  const f = mapData(p, path.join(root, p)); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise(r => srv.listen(8766, r));
 const U = 'http://localhost:8766/';
 const b = await chromium.launch(); const page = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });

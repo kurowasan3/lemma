@@ -1,6 +1,7 @@
 // 検索（Phase 6・計画 v3 §5）の通し操作：画面の遷移と戻ったときの復元（§5.1.2 の表の 1〜8 と「補」）・前の版の中断データ・
 // practice が変わらないこと・科目と分野の絞り込み・語が空の一覧・番号一致の行・位置と文字の大きさ
 //   node tests/e2e_search.mjs
+import './e2e_data.mjs';   // /data/ をテスト用の問題データ（全問。一時フォルダ）にする（v0.70.16）
 import { chromium, startServer, openPage } from './ui_screens.mjs';
 
 const srv = await startServer();
