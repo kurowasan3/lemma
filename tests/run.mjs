@@ -69,6 +69,8 @@ process.exit(ok ? 0 : 1);`]],
   ['サーバー側の書き込み制限（supabase/guard.sql を PostgreSQL＝PGlite で）', 'node', ['tests/server_guard.test.mjs']],
   ['問題の内容の版と学習記録（台帳の点検・改題前の記録を習熟・復習に使わない・消さない・合わせ方・サーバー制限）', 'node', ['tests/revisions.test.mjs']],
   ['問題の内容の版と学習記録：実データでの監査（解説・解法・難易度の変更・古いアプリ・異なる版の端末・メモ・復元）', 'node', ['tests/revisions_audit.test.mjs']],
+  ['権利状態と公開状態（台帳の点検・C/G/H は暫定配信しない・承認の期限・新しい問題は権利確認なしに配信できない・配信を止めた問題の記録は消さない）', 'node', ['tests/rights.test.mjs']],
+  ['非公開の内部台帳と公開の台帳の照合（ID の一意・全問の対応・不明 ID・区分の空欄・確度）', py, ['tests/internal_ledger_test.py']],
   ['CSS の変数に定義の無いものが無い', 'node', ['tools/css_unused.mjs', '--check']],
   ['解説の小問見出し（全問を画面と同じ関数で組み立てて、崩れが0）', 'node', ['tools/solution_stats.mjs', '--check']],
   ['グラフの標本の取り方（跳び・端・速い振動）と後片付け（graph.js・graph3d.js）', 'node', ['tests/graph_sampling.test.mjs']],
@@ -82,7 +84,7 @@ process.exit(ok ? 0 : 1);`]],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・js がすべて sw.js の FILES に・版が揃う・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['演習画面の配置とキーパッド（Chromium）', 'node', ['tests/e2e_player.mjs']], ['検索の遷移と復元・絞り込み（Phase 6）', 'node', ['tests/e2e_search.mjs']], ['定着度・日ごとの履歴・PC の配置（Phase 7）', 'node', ['tests/e2e_map.mjs']], ['U2 の e2e の準備：保存の見張りと前提', 'node', ['tests/e2e_u2_prep.mjs']], ['空間の断面：画面の操作・後片付け・データの保護 D1〜D4・44px とコントラスト・オフライン・読み込みの失敗・Worker（Chromium）', 'node', ['tests/e2e_solid.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['配信用の data/（権利の台帳で配信を止めた問題を除く）で画面が動き、配信を止めた問題の記録が消えない', 'node', ['tests/e2e_rights_data.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['演習画面の配置とキーパッド（Chromium）', 'node', ['tests/e2e_player.mjs']], ['検索の遷移と復元・絞り込み（Phase 6）', 'node', ['tests/e2e_search.mjs']], ['定着度・日ごとの履歴・PC の配置（Phase 7）', 'node', ['tests/e2e_map.mjs']], ['U2 の e2e の準備：保存の見張りと前提', 'node', ['tests/e2e_u2_prep.mjs']], ['空間の断面：画面の操作・後片付け・データの保護 D1〜D4・44px とコントラスト・オフライン・読み込みの失敗・Worker（Chromium）', 'node', ['tests/e2e_solid.mjs']]);
 
 // 工程の名前：実行するファイル（tests/… や tools/… の最後の部分）。python -c などの式だけの工程は、表示名の頭
 const keyOf = ([name, , args]) => { const f = args.find(a => /\.(mjs|js|py)$/.test(a)); return f ? path.basename(f) : name; };

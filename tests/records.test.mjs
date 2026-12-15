@@ -85,8 +85,9 @@ ok(resultOf({ sg: 'xx', g: 3 }) === 'full', '知らない sg は無いものと�
 // ---------- 記録の分布（logStats）と tools/log_stats.mjs：テスト用の記録（計画 v3 §6.7.4 の表の数と一致すること）
 {
   const v06 = JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/state-v0.6.json'), 'utf8'));
-  const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
-  const bank = new Set(idx.problems.map(p => p.id));
+  // 書き問題の ID（配信を止めた問題も含む。権利の台帳で非公開にしても記録の上では書き問題のまま。v0.70.16）
+  const { bankIds } = await import('../tools/log_stats.mjs');
+  const bank = bankIds();
   const s = logStats(v06.log, { isBank: (id) => bank.has(id) });
   ok(s.total === 43 && s.disp.records === 1, `v0.6 の記録：43件・disp 1件（${s.total}・${s.disp.records}）`);
   ok(sameObj(s.bySgG, { 'full/1': 11, 'full/3': 11, 'part/2': 11, 'part/4': 10 }), `v0.6 の記録の (sg, g)（${JSON.stringify(s.bySgG)}）`);

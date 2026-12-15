@@ -1,0 +1,26 @@
+# 暫定配信の承認の期限の見張り（v0.70.16）
+#   push が無い日も、毎日（日本時間 9:10）tools/check_rights.py で content/rights.json を点検する。
+#   承認の期限を過ぎると失敗する（GitHub がリポジトリの持ち主に失敗を知らせる）。見直し日を過ぎた・期限が 30 日以内の承認は警告を出す。
+#   このジョブは点検だけで、配信のデータは変えない。期限切れの問題は、次にデータを作り直して配置したときに配信から外れる
+#   （tools/build_app_data.py が期限切れの承認を配信しない。main の CI も期限切れでは失敗するので、そのままでは配置されない）。
+name: rights-expiry
+
+on:
+  schedule:
+    - cron: '10 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 権利・公開の台帳と承認の期限の点検
+        run: python3 tools/check_rights.py

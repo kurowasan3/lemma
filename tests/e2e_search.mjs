@@ -1,6 +1,7 @@
 // 検索（Phase 6・計画 v3 §5）の通し操作：画面の遷移と戻ったときの復元（§5.1.2 の表の 1〜8 と「補」）・前の版の中断データ・
 // practice が変わらないこと・科目と分野の絞り込み・語が空の一覧・番号一致の行・位置と文字の大きさ
 //   node tests/e2e_search.mjs
+import './e2e_data.mjs';   // /data/ をテスト用の問題データ（全問。一時フォルダ）にする（v0.70.16）
 import { chromium, startServer, openPage } from './ui_screens.mjs';
 
 const srv = await startServer();
@@ -149,7 +150,7 @@ try {
   const fld = idx.fields.find(f => f.subject === '数III' && f.name === '微分法');
   // 語が空：絞り込みだけで一覧（数III・微分法・入試標準）
   await page.goto(U + '#search='); await wait(page, 1500);
-  ok(await page.locator('.s-count b').count() === 0 && /^入試問題 [\d,]+問（未着手 [\d,]+問）$/.test((await page.locator('.s-count').innerText()).trim()) && await page.locator('.res-row').count() === 30, '語が空でも一覧が出る（30件ずつ・未着手の数）');
+  ok(await page.locator('.s-count b').count() === 0 && /^演習問題 [\d,]+問（未着手 [\d,]+問）$/.test((await page.locator('.s-count').innerText()).trim()) && await page.locator('.res-row').count() === 30, '語が空でも一覧が出る（30件ずつ・未着手の数）');
   await sheetPick(page, '[data-ss="数III"]', `[data-sf="${fld.key}"]`, '[data-sl="0"]', '[data-sl="1"]', '[data-sl="2"]', '[data-sl="4"]', '[data-sl="5"]');
   const want = idx.problems.filter(e => e.f === fld.key && e.lv === 3).length;
   const cnt = (await page.locator('.s-count b').innerText()).replace(/\D/g, '');

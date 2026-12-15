@@ -7,6 +7,7 @@
 // 自動で0件でも、アクセシビリティが完了したとは扱わない（読み上げ・拡大・色覚・実機は別に確かめる）。
 import fs from 'fs';
 import path from 'path';
+import './e2e_data.mjs';   // /data/ をテスト用の問題データ（全問。一時フォルダ）にする（v0.70.16）
 import { chromium, startServer, openPage, SCREENS, root } from './ui_screens.mjs';
 import { EXCEPTIONS, pass1, pass2, tapTargets, inputBorders } from './ui_measure.mjs';
 

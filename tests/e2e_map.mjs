@@ -3,6 +3,7 @@
 //   node tests/e2e_map.mjs
 import fs from 'fs';
 import path from 'path';
+import './e2e_data.mjs';   // /data/ をテスト用の問題データ（全問。一時フォルダ）にする（v0.70.16）
 import { chromium, startServer, openPage, root, UI_STATE } from './ui_screens.mjs';
 
 const srv = await startServer();
@@ -67,7 +68,7 @@ try {
     ok(JSON.stringify(shown) === JSON.stringify(want), `4つの数（${JSON.stringify(shown)}／${JSON.stringify(want)}）`);
     ok((await page.locator('.rec-counts').innerText()).includes('ヒントを使った完答'), '4つの数の注（解法の習熟・検索との数え方の違い）');
     // 分野ごと：完答率は §6.7.2 の数え方
-    const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
+    const idx = JSON.parse(fs.readFileSync(path.join(process.env.LEMMA_E2E_DATA_DIR, 'index.json'), 'utf8'));
     const fOf = new Map(idx.problems.map(p => [p.id, p.f]));
     const lastOf = new Map(); for (const l of [...full.log].sort((a, b) => a.t - b.t)) lastOf.set(l.p, l);
     const rows = await page.$$eval('details.frow', xs => xs.map(x => [x.dataset.f, x.querySelector('.frow-n').textContent]));

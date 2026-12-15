@@ -7,6 +7,8 @@ import path from 'path';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 import { createMockSupabase } from './mock-supabase.mjs';
+import { e2eDataDir, mapData } from './e2e_data.mjs';   // テスト用の問題データ（全問。一時フォルダ。v0.70.16）
+const DD = e2eDataDir();
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -34,12 +36,12 @@ export const SUPABASE_URL = 'http://localhost:${server.address().port}/mock';
 export const SUPABASE_KEY = 'sb_publishable_e2e';`);
   }
   if (fakeDataVersion && p === '/data/index.json') {
-    const d = JSON.parse(fs.readFileSync(path.join(root, p), 'utf8')); d.dataVersion = fakeDataVersion;
+    const d = JSON.parse(fs.readFileSync(mapData(p, path.join(root, p)), 'utf8')); d.dataVersion = fakeDataVersion;
     if (fakeChunk) d.bodies.chunks[fakeChunk] = 'changed000';
     res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(d));
   }
-  const f = path.join(root, p);
-  if (!f.startsWith(root) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+  const f = mapData(p, path.join(root, p));
+  if (!(f.startsWith(root) || f.startsWith(DD)) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
   fs.createReadStream(f).pipe(res);
 });
@@ -500,7 +502,7 @@ try {
     await page.goto(U + '#ids=I-QF-109,q01'); await page.waitForTimeout(1500);
     ok((await page.locator('.chip').allInnerTexts()).some(t => t.includes('2次関数')), '#ids= のリンクで指定の問題が出る');
     await page.goto(U + '#map'); await page.waitForTimeout(800);
-    const fields = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).fields.length;
+    const fields = JSON.parse(fs.readFileSync(path.join(DD, 'index.json'), 'utf8')).fields.length;
     ok(await page.locator('.strength svg.radar').count() === 1 && await page.locator('.strength .tile').count() === fields, `得意・苦手の図（レーダー＋${fields}分野のタイル）`);
     await page.click('.judge-fold > summary'); await page.waitForTimeout(300);
     await page.locator('.strength .tile').first().click(); await page.waitForTimeout(1000);
@@ -514,10 +516,10 @@ try {
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 15000 }).catch(() => {});
     await page.reload(); await page.waitForTimeout(1200);
     await page.evaluate("__lemma.open(['I-EXP-001'])"); await page.waitForTimeout(1200);
-    const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
+    const v = JSON.parse(fs.readFileSync(path.join(DD, 'index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
     ok(keys.includes('lemma-data-' + v) && keys.some(k => k.startsWith('lemma-v')), `コード用とデータ用のキャッシュが分かれる ${keys}`);
-    const idx0 = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
+    const idx0 = JSON.parse(fs.readFileSync(path.join(DD, 'index.json'), 'utf8'));
     const chunkURL = `data/b/I-EXP-0.json?h=${idx0.bodies.chunks['I-EXP-0']}`;
     ok(keys.includes('lemma-chunks') && await page.evaluate(async (u) => !!(await (await caches.open('lemma-chunks')).match(u)), chunkURL), '開いた問題の本文の塊がキャッシュされる');
     ok(!(await page.evaluate(async () => !!(await caches.match('data/f-I-01.json')))), '分野ごとの本文ファイルは読まない');
@@ -532,7 +534,7 @@ try {
     await page.evaluate("__lemma.open(['I-EXP-001'])"); await page.waitForTimeout(1200);
     ok(await page.locator('#inputs input').count() === 7, 'オフラインでも開いた分野の問題が解ける');
     // 前の版（v0.31 まで）のアプリが読む分野ごとの f-*.json：サーバーには無いので，Service Worker が塊から組み立てて返す
-    const nI01 = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).problems.filter(e => e.f === 'I-01').length;
+    const nI01 = JSON.parse(fs.readFileSync(path.join(DD, 'index.json'), 'utf8')).problems.filter(e => e.f === 'I-01').length;
     const legacyOff = await page.evaluate(async () => { const r = await fetch('data/f-I-01.json'); return r.ok ? Object.keys(await r.json()).filter(k => k !== '_meta') : r.status; }).catch(() => 'error');
     ok(legacyOff === 'error', `オフラインで塊がそろわないときは，一部だけの f-I-01.json を返さず失敗にする（${legacyOff}）`);
     await page.context().setOffline(false);
@@ -554,7 +556,7 @@ try {
   }
   // 7b. 本文の分割読み込み（v0.32）：必要な塊だけ・二重に読まない・失敗したら再試行・検索は全問題・戻る
   {
-    const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
+    const idx = JSON.parse(fs.readFileSync(path.join(DD, 'index.json'), 'utf8'));
     const chunkOf = (id) => { const m = /^(.+)-(\d+)$/.exec(id); return m ? `${m[1]}-${Math.floor(+m[2] / idx.bodies.size)}` : null; };   // 内蔵問題（q01 など）は本文ファイルなし
     const page = await newPage();
     const got = [];
@@ -573,8 +575,8 @@ try {
     ok(!read.some(f => f.startsWith('f-')), '分野ごとの大きなファイルは読まない');
     const fieldsMixed = new Set(pids.map(id => idx.problems.find(e => e.id === id)?.f).filter(Boolean)).size;
     ok(fieldsMixed >= 3, `分野を混ぜた出題のまま（${fieldsMixed}分野）`);
-    const kb = (await Promise.all(read.map(f => fs.promises.stat(path.join(root, 'data', f)).then(x => x.size)))).reduce((a, b) => a + b, 0) / 1024;
-    const allKb = fs.readdirSync(path.join(root, 'data/b')).reduce((a, f) => a + fs.statSync(path.join(root, 'data/b', f)).size, 0) / 1024;
+    const kb = (await Promise.all(read.map(f => fs.promises.stat(path.join(DD, f)).then(x => x.size)))).reduce((a, b) => a + b, 0) / 1024;
+    const allKb = fs.readdirSync(path.join(DD, 'b')).reduce((a, f) => a + fs.statSync(path.join(DD, 'b', f)).size, 0) / 1024;
     ok(kb < allKb / 20, `初回8問の本文は全体の1/20未満（${Math.round(kb)}KB / ${Math.round(allKb)}KB）`);
     // 同じ問題をもう一度開いても読み直さない
     got.length = 0;

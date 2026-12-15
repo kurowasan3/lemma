@@ -164,6 +164,10 @@ cards = json.loads((ROOT / 'content/techniques.json').read_text())['techniques']
 name2id = {x: t['id'] for t in cards for x in [t['id'], t['name'], *t.get('former', [])]}
 for w in (NO_MAIN, NO_SUPPORT):
     expect(w not in name2id, f'予約語「{w}」が解法カードの ID・名前・旧 ID にある')
+sys.path.insert(0, str(ROOT / 'tools'))
+import check_rights as _CR  # noqa: E402
+_rl = _CR.Ledger(json.loads((ROOT / 'content/rights.json').read_text()), _CR.baseline_ids())
+rights_hidden = {i for i in _rl.base if not _rl.served(i)}   # 権利の台帳で配信しない問題（v0.70.16）
 probs = {}
 for f in (ROOT / 'content/problems').glob('*.json'):
     for p in json.loads(f.read_text()):
@@ -199,6 +203,8 @@ for rel in REVIEWS:
         n += 1
         latest[(r['問題ID'], r['解法ID'])] = r  # 同じ問題・解法の判定は後の記録を使う（前の記録は履歴として残す）
 for r in latest.values():
+    if r['問題ID'] in rights_hidden:   # 権利の台帳で配信を止めた問題（v0.70.16）は照合しない
+        continue
     got = (main.get(r['問題ID']) or [None])[0]
     how = r.get('対応', '外した')
     if r['判定'] == '誤り' and how.startswith('外した'):
@@ -217,6 +223,8 @@ k, recorded, latest_spec = 0, set(), {}
 for rel in SPECS:
     for r in csv.DictReader(open(ROOT / rel, encoding='utf-8-sig')):
         k += 1
+        if r['問題ID'] in rights_hidden:   # 権利の台帳で配信を止めた問題（v0.70.16）は照合しない
+            continue
         recorded.add(r['問題ID'])
         latest_spec[r['問題ID']] = (rel, r)   # 同じ問題は後の記録で照合する（前の記録は履歴として残す。v0.70.4 の fig-area など）
 for i, (rel, r) in latest_spec.items():
@@ -254,6 +262,9 @@ if ct:
         expect('circle-tangent' not in linked.get(i, []), f'{i} に circle-tangent が結びついている（誤分類）')
 # v0.29.0：主なしのまま、circle-tangent だけを補助に（誤りだった「接線」は外す）。期待はここに直接書く
 for i in ('A-GEO-017', 'I-TRI-081', 'II-GEO-254'):
+    if i in rights_hidden:   # 3問とも権利の台帳で配信を止めた（v0.70.16）。今のデータに無いので照合しない（content には残る）
+        expect(i in _rl.base, f'{i}: 既存の問題の一覧から消えている')
+        continue
     expect(not main.get(i) and sorted(linked.get(i, [])) == ['circle-tangent'], f'{i}: 主なし・補助 circle-tangent だけのはず（今は主 {main.get(i)}・{linked.get(i)}）')
     expect(i in data.get('nomain', []) and i in data['manual'], f'{i}: 明示の「主な解法なし」として記録されていない')
 
@@ -272,6 +283,8 @@ for rel in EXCEL:
     for r in body:
         expect(len(r) == len(head), f'{rel}：列の数が違う行 {r[:1]}')
         i, m, sp_ = r[0], r[1], r[2]
+        if i in rights_hidden:   # 権利の台帳で配信を止めた問題（v0.70.16）：記録としての CSV は残すが、照合はしない
+            continue
         expect(i in probs, f'{rel}：無い問題 {i}')
         expect(seen.get(i) != rel, f'{rel}：{i} が重複')
         seen[i] = rel

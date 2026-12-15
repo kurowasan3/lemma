@@ -61,11 +61,11 @@ try {
   // 入力式の採点（parser.js の compile）。本文は dist の塊（data/b/）から，その問題の分だけ読む
   const got = [];
   page.on('response', r => { const u = new URL(r.url()); if (u.pathname.includes('/data/b/') || u.pathname.includes('/data/f-')) got.push([u.pathname.split('/data/')[1], r.status()]); });
-  await page.evaluate("__lemma.open(['I-QF-109'])"); await page.waitForTimeout(1000);
-  ok(got.length === 1 && got[0][0] === 'b/I-QF-5.json' && got[0][1] === 200, `dist の本文の塊を1つだけ読む（${got.map(x => x.join(':'))}）`);
+  await page.evaluate("__lemma.open(['A-COM-268'])"); await page.waitForTimeout(1000);
+  ok(got.length === 1 && got[0][0] === 'b/A-COM-13.json' && got[0][1] === 200, `dist の本文の塊を1つだけ読む（${got.map(x => x.join(':'))}）`);
   await page.locator('#conf button').nth(1).click();
   const inp = page.locator('#inputs input');
-  await inp.nth(0).fill('x^2-8x+10'); await inp.nth(1).fill('4'); await inp.nth(2).fill('-3');
+  await inp.nth(0).fill('6/5'); await inp.nth(1).fill('49/20'); await inp.nth(2).fill('137/360');
   await page.evaluate(() => document.activeElement?.blur?.()); await page.waitForTimeout(200); await page.click('#judge'); await page.waitForTimeout(600);
   ok(await page.locator('.katex').count() > 0, 'KaTeX で数式が出る');
   ok(await page.locator('#inputs .is-ok, .banner.ok, .ok').count() > 0, '採点できる');
@@ -92,15 +92,15 @@ try {
     await p2.goto(U + '#today'); await p2.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 20000 }).catch(() => {});
     await p2.reload(); await p2.waitForTimeout(1200);
     hits.length = 0;
-    await p2.evaluate("__lemma.open(['I-QF-109','A-COM-038'])"); await p2.waitForTimeout(1200);
+    await p2.evaluate("__lemma.open(['A-COM-268','A-COM-121'])"); await p2.waitForTimeout(1200);
     const first = hits.filter(h => h.includes('/data/b/')).length;
     await p2.goto(U + '#today'); await p2.reload(); await p2.waitForTimeout(1200);
     hits.length = 0;
-    await p2.evaluate("__lemma.open(['I-QF-109','A-COM-038'])"); await p2.waitForTimeout(1200);
+    await p2.evaluate("__lemma.open(['A-COM-268','A-COM-121'])"); await p2.waitForTimeout(1200);
     ok(first === 2 && hits.filter(h => h.includes('/data/b/')).length === 0, `2回目はサーバーに本文を取りに行かない（1回目 ${first}件 → 2回目 ${hits.filter(h => h.includes('/data/b/')).length}件）`);
     await c2.setOffline(true);
     await p2.reload().catch(() => {}); await p2.waitForTimeout(1500);
-    await p2.evaluate("__lemma.open(['I-QF-109'])"); await p2.waitForTimeout(1200);
+    await p2.evaluate("__lemma.open(['A-COM-268'])"); await p2.waitForTimeout(1200);
     ok(await p2.locator('#inputs input').count() > 0, 'dist：オフラインでも開いた問題が開ける');
     ok(e2.length === 0, `Service Worker でも CSP 違反・エラーなし ${e2.join(' / ')}`);
     await c2.close();
@@ -123,10 +123,10 @@ try {
     const probe = (t) => t.includes('data:text/javascript,1');
     await p3.waitForTimeout(1500);
     ok(await p3.locator('#random').count() === 1, 'ヘッダーなし：ホームが出る');
-    await p3.evaluate("__lemma.open(['I-QF-109'])"); await p3.waitForTimeout(1000);
+    await p3.evaluate("__lemma.open(['A-COM-268'])"); await p3.waitForTimeout(1000);
     await p3.locator('#conf button').nth(1).click();
     const i3 = p3.locator('#inputs input');
-    await i3.nth(0).fill('x^2-8x+10'); await i3.nth(1).fill('4'); await i3.nth(2).fill('-3');
+    await i3.nth(0).fill('6/5'); await i3.nth(1).fill('49/20'); await i3.nth(2).fill('137/360');
     await p3.evaluate(() => document.activeElement?.blur?.()); await p3.waitForTimeout(200); await p3.click('#judge'); await p3.waitForTimeout(600);
     ok(await p3.locator('#inputs .is-ok, .banner.ok, .ok').count() > 0, 'ヘッダーなし：採点できる');
     await p3.goto(P + '#solid'); await p3.waitForSelector('.solid-cv', { timeout: 10000 }).catch(() => {}); await p3.waitForTimeout(600);

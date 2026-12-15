@@ -6,6 +6,7 @@
 // 読み込みの途中で画面を移ったとき何も作らない、後片付け（destroy。Worker も止める）、データの保護 D1〜D4、
 // 押せる物 44px・コントラスト（明るい・暗い）、オフライン（Service Worker。Worker の計算も）、読み込みの失敗・古いファイル、1フレームの描画時間（参考）
 import { chromium, webkit } from 'playwright';
+import './e2e_data.mjs';   // /data/ をテスト用の問題データ（全問。一時フォルダ）にする（v0.70.16）
 import { startServer, openPage } from './ui_screens.mjs';
 import { installGuard, mark, callsIn, snapshot, sameSnapshot } from './storage_guard.mjs';
 import { EXCEPTIONS, pass1, tapTargets } from './ui_measure.mjs';

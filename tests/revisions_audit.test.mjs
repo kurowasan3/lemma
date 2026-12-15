@@ -40,7 +40,7 @@ await CAT.loadCatalog();
 const E = CAT.entryById;
 const led = JSON.parse(fs.readFileSync(path.join(root, 'content/revisions.json'), 'utf8'));
 const R1 = E.get('I-EXP-054'), R2 = E.get('I-EXP-055');           // v0.70.12 で作り直した問題（版 2）
-const A1 = E.get('A-COM-001'), A2 = E.get('A-COM-002');           // 改題していない問題（版 1）
+const A1 = E.get('A-COM-121'), A2 = E.get('A-COM-122');           // 改題していない問題（版 1）
 ok(R1 && R1.ep === 2 && R2 && R2.ep === 2 && A1 && !A1.ep, '前提：実データの改題した問題に版 2、そうでない問題に版の印なし');
 const RS = R1.rs;
 ok(RS === Date.parse(led.problems['I-EXP-054'].since), '前提：改題の時刻が台帳と一致');
@@ -101,7 +101,7 @@ const stale = (e) => { const { ep, rs, ...rest } = e; return rest; };   // 改�
 // ---------------------------------------------------------------- 3
 {
   // 問題 p1 の主な解法が A だったときに「浮かんだ」と答えた。あとで結びつきが B に変わった
-  const P = [A1, A2, E.get('A-COM-003'), E.get('A-COM-004')];
+  const P = [A1, A2, E.get('A-COM-268'), E.get('A-COM-269')];
   const s = fresh();
   P.forEach((e, i) => answer(s, e, 4, RS + (i + 1) * D, { r: 1, rk: 'tech-A' }));
   const TA = { id: 'tech-A', ids: P.map(e => e.id), main: P.map(e => e.id) }, TB = { id: 'tech-B', ids: P.map(e => e.id), main: P.map(e => e.id) };
