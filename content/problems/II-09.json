@@ -10,7 +10,7 @@
   "unit": "直線",
   "topic": "なす角",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item 2直線 $y=2x,\\ y=-3x$ のなす角を求めよ．\n  \\item 点 $(1,2)$ を通り，直線 $y=2x$ と $45^\\circ$ の角をなす直線の方程式をすべて求めよ．\n  \\item 直線 $y=2x$ を原点のまわりに $45^\\circ$ 回転した直線の方程式を求めよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n  \\item 2直線 $y=2x,\\ y=-3x$ のなす角を求めよ．\n  \\item 点 $(1,2)$ を通り，直線 $y=2x$ と $45^\\circ$ の角をなす直線の方程式をすべて求めよ．\n  \\item 直線 $y=2x$ を原点のまわりに反時計回りに $45^\\circ$ 回転した直線の方程式を求めよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $45^\\circ$　(2) $y=-3x+5,\\ y=\\frac13x+\\frac53$　(3) $y=-3x$"
