@@ -19,6 +19,7 @@ import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX
 import { ICON, play, setSound, applyTheme, stopPageBounce, BIRD_SVG, BIRD_NAME, birdMessage } from './ui.js';
 import { renderDrillHome } from './drill.js';
 import { bigOps, formatSolution, solutionSections } from './solution.js';
+import { placeFigures, attr as escAttr } from './solfig.js';
 import * as M_REC from './records.js';
 import { resultOf, latestByProblem, fourCounts, dayHistory, RESULT_NAME } from './records.js';
 import * as M_SOL from './solution.js';
@@ -288,21 +289,32 @@ new MutationObserver((muts) => {
 
 let activeGraphs = [];
 function clearGraphs() { activeGraphs.forEach(g => g.destroy()); activeGraphs = []; }
+// 1つのグラフを壊して一覧から外す（解説の図の後片付け：docs/solution-figures-design.md の Phase 2 §4.4）
+function destroyGraph(g) { if (!g) return; g.destroy(); activeGraphs = activeGraphs.filter(x => x !== g); }
 
 // グラフ部品（ツールボタンとスライダー付き）
-function mountGraph(host, exprs, { view: bounds, sliders, sketch = false, hidden = false, height, three = false, mode } = {}) {
+//   static：解説の図。canvas の指・ホイールの操作を付けない（Graph に interactive: false）。拡大などのボタンの代わりに「大きく開く」（onOpen）。
+//           スライダーは使える。label は読み上げの名前、params はスライダーの範囲・刻み・初期値。
+//           初期化で失敗したら、ここでグラフを壊して一覧から外してから例外を投げ直す（呼び出し側はグラフを受け取らない）
+function mountGraph(host, exprs, { view: bounds, sliders, sketch = false, hidden = false, height, three = false, mode, static: still = false, label, params, onOpen } = {}) {
   if (height) host.style.height = height + 'px';
   let g;
-  try { g = three ? new Graph3D(host) : new Graph(host, { mode }); }
+  try { g = three ? new Graph3D(host) : new Graph(host, still ? { mode, interactive: false, label } : { mode }); }
   catch (e) { host.innerHTML = `<p class="graph-error">グラフを表示できませんでした：${esc(e.message)}</p>`; throw e; }
   activeGraphs.push(g);
-  g.setExpressions(exprs.map((src, i) => ({ src, color: COLORS[i % COLORS.length] })));
-  if (bounds) g.setView(bounds);
-  if (hidden) g.setRevealed(false);
-  if (sketch) g.setSketchMode(true);
+  const init = () => {
+    g.setExpressions(exprs.map((src, i) => ({ src, color: COLORS[i % COLORS.length] })));
+    if (bounds) g.setView(bounds);
+    if (hidden) g.setRevealed(false);
+    if (sketch) g.setSketchMode(true);
+    if (params) for (const [k, p] of Object.entries(params)) g.setParam(k, p.init);
+  };
+  if (still) { try { init(); } catch (e) { destroyGraph(g); throw e; } }
+  else init();
   const tools = document.createElement('div');
   tools.className = 'graph-tools';
-  tools.innerHTML = `
+  tools.innerHTML = still ? `
+    <button data-z="open" aria-label="大きく開く"><svg viewBox="0 0 24 24"><path d="M14 4h6v6 M20 4l-7 7 M10 20H4v-6 M4 20l7-7"/></svg></button>` : `
     <button data-z="in" aria-label="拡大">＋</button>
     <button data-z="out" aria-label="縮小">−</button>
     <button data-z="home" aria-label="表示を戻す"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7 M6 10v10h12V10"/></svg></button>`;
@@ -312,16 +324,28 @@ function mountGraph(host, exprs, { view: bounds, sliders, sketch = false, hidden
     if (b.dataset.z === 'in') g.zoomBy(1.4);
     if (b.dataset.z === 'out') g.zoomBy(1 / 1.4);
     if (b.dataset.z === 'home') g.resetView();
+    if (b.dataset.z === 'open' && onOpen) onOpen();
   });
-  if (sliders) renderSliders(sliders, g);
+  if (sliders) {
+    if (still) { try { renderSliders(sliders, g, null, { params }); } catch (e) { destroyGraph(g); throw e; } }
+    else renderSliders(sliders, g);
+  }
   return g;
 }
 
-function renderSliders(box, g, onChange = null) {
+// params：解説の図のスライダーの設定 { 文字: { min, max, step, init } }。そこにある文字だけ範囲・刻みを変え、数の欄の値は範囲の端に丸める。
+//         ない文字（と params を渡さない今までの呼び出し）は今のまま（-10〜10・刻み 0.05、範囲の外の値で範囲を広げる）
+function renderSliders(box, g, onChange = null, { params = null } = {}) {
   const names = g.paramNames();
+  const conf = (n) => (params && Object.prototype.hasOwnProperty.call(params, n) ? params[n] : null);
   box.innerHTML = names.map(n => {
     const v = g.params[n];
-    return `<div class="slider" data-p="${esc(n)}">
+    const p = conf(n);
+    return p ? `<div class="slider" data-p="${esc(n)}">
+      <span class="name">${esc(n)}</span>
+      <input type="range" min="${+p.min}" max="${+p.max}" step="${+p.step}" value="${v}" aria-label="${esc(n)} の値">
+      <input type="number" min="${+p.min}" max="${+p.max}" step="${+p.step}" value="${+v.toFixed(4)}" aria-label="${esc(n)} の値">
+    </div>` : `<div class="slider" data-p="${esc(n)}">
       <span class="name">${esc(n)}</span>
       <input type="range" min="-10" max="10" step="0.05" value="${v}" aria-label="${esc(n)} の値">
       <input type="number" step="0.1" value="${+v.toFixed(2)}" aria-label="${esc(n)} の値">
@@ -329,11 +353,13 @@ function renderSliders(box, g, onChange = null) {
   }).join('');
   $$('.slider', box).forEach(row => {
     const n = row.dataset.p;
+    const p = conf(n);
     const [range, num] = $$('input', row);
-    range.addEventListener('input', () => { g.setParam(n, +range.value); num.value = (+range.value).toFixed(2); onChange && refreshNotes(); });
+    range.addEventListener('input', () => { g.setParam(n, +range.value); num.value = p ? +(+range.value).toFixed(4) : (+range.value).toFixed(2); onChange && refreshNotes(); });
     num.addEventListener('change', () => {
-      const v = parseFloat(num.value); if (!Number.isFinite(v)) return;
-      if (v > +range.max) range.max = Math.ceil(v); if (v < +range.min) range.min = Math.floor(v);
+      let v = parseFloat(num.value); if (!Number.isFinite(v)) return;
+      if (p) { v = Math.min(+p.max, Math.max(+p.min, v)); num.value = v; }
+      else { if (v > +range.max) range.max = Math.ceil(v); if (v < +range.min) range.min = Math.floor(v); }
       range.value = v; g.setParam(n, v); onChange && refreshNotes();
     });
   });
@@ -1369,6 +1395,48 @@ function mountAnswerFigures(root) {
   });
 }
 
+// 解説の図（solution_figures）を描く。枠は placeFigures（js/solfig.js）が解説の中に入れておく
+//   状態：描く前（代わりの文を表示）→ 成功（代わりの文を隠し data-on）／失敗（代わりの文のまま data-err）
+//   グラフの生成と、mountGraph の中での失敗の後片付けは mountGraph。ここは DOM と表示の状態（.sfig-plot・代わりの文・data-on・data-err）を持つ。
+//   mountGraph が返した後の失敗だけ、ここで destroyGraph を1回呼ぶ（Phase 2 設計 §4.4）
+function mountSolutionFigures(root) {
+  $$('.sfig-body:not([data-on]):not([data-err])', root).forEach((body) => {
+    const fallback = $('.sfig-fallback', body);
+    const name = body.closest('.sfig')?.dataset.sfig || '';
+    let fig;
+    try { fig = JSON.parse(decodeURIComponent(body.dataset.sf || '')); }
+    catch (e) { body.dataset.err = 'json'; console.warn(`解説の図（${name}）を読めません`, e); return; }
+    if (!fig || fig.type !== 'plot') { body.dataset.err = fig && fig.type === 'geom' ? 'geom-unavailable' : 'type'; return; }   // 図形は Phase 4
+    const plot = document.createElement('div');
+    plot.className = 'sfig-plot';
+    const host = document.createElement('div');
+    plot.appendChild(host);
+    const hasParams = fig.params && Object.keys(fig.params).length > 0;
+    const sl = hasParams ? Object.assign(document.createElement('div'), { className: 'sliders sfig-sl' }) : null;
+    if (sl) plot.appendChild(sl);
+    body.appendChild(plot);
+    const mode = fig.mode === 'complex' ? 'complex' : 'xy';
+    const view = Array.isArray(fig.view) ? { xmin: fig.view[0], xmax: fig.view[1], ymin: fig.view[2], ymax: fig.view[3], free: !!fig.free_aspect } : undefined;
+    let g = null;
+    try {
+      g = mountGraph(host, fig.exprs || [], {
+        view, mode, static: true, label: fig.alt, params: hasParams ? fig.params : undefined, sliders: sl,
+        onOpen: () => openGraphSheet({ e: fig.exprs, m: fig.mode === 'complex' ? 'complex' : '2d', v: view, p: hasParams ? fig.params : null, s: 'solution', t: fig.title || fig.id, a: fig.alt }),
+      });
+      const bad = (g.items || []).find(it => it.error);
+      if (bad) throw new Error(`式を読めません：${bad.src}`);
+      if (fallback) fallback.hidden = true;
+      body.dataset.on = '1';
+    } catch (e) {
+      if (g) destroyGraph(g);          // mountGraph が返した後の失敗（mountGraph の中の失敗では g は null）
+      plot.remove();
+      if (fallback) fallback.hidden = false;
+      body.dataset.err = 'draw';
+      console.warn(`解説の図（${name}）を描けませんでした`, e);
+    }
+  });
+}
+
 // 大学で習う用語が出てきたら、高校の言葉で説明を添える
 const GLOSSARY = [
   ['有界', 'ある定数 $M$ があって，すべてについて $|\\text{値}|\\leqq M$ となること（ある範囲からはみ出さないこと）。「上に有界」は ある定数以下、「下に有界」は ある定数以上 に収まること。'],
@@ -2060,6 +2128,7 @@ function renderWritten(step, e) {
       </section>`;
     math(fb);
     mountAnswerFigures(fb);
+    mountSolutionFigures(fb);
     bindSolidLink(fb, e.id);
     addDisputeButtons();
     $$('#self button').forEach(btn => btn.addEventListener('click', () => grade(btn.dataset.g)));
@@ -2070,7 +2139,7 @@ function renderWritten(step, e) {
     return `${b.k ? `<section class="c-callout c-callout--key key-callout fade-in" aria-label="解法のカギ"><span class="c-callout__label">解法のカギ</span><div class="qhtml">${b.k}</div></section>` : ''}
       <div class="solution fade-in" id="solbox">
         <div class="title">解説</div>
-        <div class="qhtml sol">${solutionSections(formatSolution(b.s)) || '（解説なし）'}</div>
+        <div class="qhtml sol">${placeFigures(solutionSections(formatSolution(b.s)), b.sf, { pid: e.id }) || '（解説なし）'}</div>
         ${b.af ? answerFigureHTML(b.af) : ''}
         ${solidLinkHTML(e.id)}
         ${e.th || e.tg ? `<div class="methods">${e.th ? `<span class="chip plain">${e.th}</span>` : ''}${(e.tg || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>` : ''}
@@ -2395,7 +2464,7 @@ function graphWorkspace(root, { compact = false, figure = null } = {}) {
   const exprs = figure ? figure.e.map(src => ({ src })) : state[key] && state[key].length ? state[key] : defaults.map(src => ({ src }));
   const modeName = (GMODES.find(([m]) => m === mode) || [, ''])[1];
   root.innerHTML = `
-      ${figure ? `<p class="muted fig-note">${figure.s === 'manual' ? '' : '問題文から自動で取り出した式です。'}${modeName}のグラフ。文字はスライダーで動かせます。式を足したり直したりしても、ここでの変更は保存されません。</p>`
+      ${figure ? `<p class="muted fig-note">${figure.s === 'solution' ? '解説の図です。文字はスライダーで動かせます。式を足したり直したりしても、ここでの変更は保存されません。' : `${figure.s === 'manual' ? '' : '問題文から自動で取り出した式です。'}${modeName}のグラフ。文字はスライダーで動かせます。式を足したり直したりしても、ここでの変更は保存されません。`}</p>`
         : gmodeSwitch(mode, !compact)}
       <div class="gp"></div>
       <div class="expr-list"></div>
@@ -2421,6 +2490,9 @@ function graphWorkspace(root, { compact = false, figure = null } = {}) {
   }));
   g = mountGraph($('.gp', root), [], { three: is3, mode: is3 ? undefined : (mode === '2d' ? 'xy' : mode) });
   let list = exprs.map(e => ({ src: e.src, hidden: !!e.hidden }));
+  // 解説の図（「大きく開く」）：スライダーの範囲・刻み・初期値と表示の範囲を合わせる。問題の図（s が manual・auto）は今のまま
+  const solFig = figure && figure.s === 'solution' ? figure : null;
+  if (solFig && solFig.p) for (const [k, p] of Object.entries(solFig.p)) g.params[k] = p.init;
   const el = $('.expr-list', root);
   // 誤りの文は、打ち終わるまで（0.6秒）待ってから出す（打っている途中の式で毎回誤りを出さない）。直ったときはすぐ消す
   let errTimer = null;
@@ -2442,7 +2514,7 @@ function graphWorkspace(root, { compact = false, figure = null } = {}) {
     const items = g.setExpressions(list.map((e, i) => ({ src: e.src, hidden: e.hidden, color: COLORS[i % COLORS.length] })));
     if (key) { state[key] = list; saveGraphSoon(); }   // 保存は 0.5秒まとめる（1文字ごとに学習記録の全体を書かない）
     showErrors(items, !opts.typing);
-    renderSliders($('.gsl', root), g, apply);
+    renderSliders($('.gsl', root), g, apply, solFig && solFig.p ? { params: solFig.p } : {});
   };
   const renderList = () => {
     el.innerHTML = list.map((e, i) => `
@@ -2459,6 +2531,7 @@ function graphWorkspace(root, { compact = false, figure = null } = {}) {
     });
   };
   renderList(); apply();
+  if (solFig && solFig.v) g.setView(solFig.v);
   $('.gadd', root).addEventListener('click', () => {
     list.push({ src: '' }); renderList(); apply();
     $$('.expr input', el).at(-1).focus();
@@ -2607,9 +2680,12 @@ function openGraphSheet(figure = null) {
   if (graphSheet) return;
   const wrap = document.createElement('div');
   wrap.className = 'gsheet';
-  const title = figure ? '問題の図' : 'グラフ';
-  wrap.innerHTML = `<div class="gsheet-box" role="dialog" aria-modal="true" aria-label="${title}">
-      <div class="gsheet-head"><b>${title}</b><span class="muted">問題はそのまま残っています</span><button class="icon-btn gsheet-close" aria-label="閉じる">✕</button></div>
+  const sol = !!(figure && figure.s === 'solution');   // 解説の図（「大きく開く」から）
+  const title = figure ? (sol ? '解説の図' : '問題の図') : 'グラフ';
+  const label = sol && figure.t ? `${title}：${figure.t}` : title;
+  wrap.innerHTML = `<div class="gsheet-box" role="dialog" aria-modal="true" aria-label="${escAttr(label)}"${sol && figure.a ? ' aria-describedby="gsheet-desc"' : ''}>
+      <div class="gsheet-head"><b>${title}</b><span class="muted">${sol ? '解説' : '問題'}はそのまま残っています</span><button class="icon-btn gsheet-close" aria-label="閉じる">✕</button></div>
+      ${sol && figure.a ? `<p id="gsheet-desc" class="sr-only">${esc(figure.a)}</p>` : ''}
       <div class="gsheet-body graph-page"></div>
     </div>`;
   document.body.appendChild(wrap);
@@ -3161,7 +3237,9 @@ function renderSettings() {
 
 // テスト・確認用：指定した問題IDでセットを始める（例：__lemma.open(['I-EXP-001'])）
 // why：「出題の理由」の行を出して開く（画面の測定用）
-window.__lemma = { open: (ids, why) => startSession(ids.map(pid => ({ kind: 'problem', pid, ...(why ? { why } : {}) })), { size: ids.length }) };
+// solfig：解説の図の e2e 用（tests/e2e_solfig.mjs）。mount は描画の取り付け、graphs は表示中のグラフの一覧（後片付けの確認）
+window.__lemma = { open: (ids, why) => startSession(ids.map(pid => ({ kind: 'problem', pid, ...(why ? { why } : {}) })), { size: ids.length }),
+  solfig: { mount: (root) => mountSolutionFigures(root || document), graphs: () => activeGraphs.slice() } };
 
 // ---------- 起動 ----------
 applyTheme(state.settings.theme || 'auto');

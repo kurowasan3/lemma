@@ -31,7 +31,7 @@ HEADERS = {'ID': 'id', '作成日': 'date', '科目': 'subject', '分野': 'fiel
            '想定時間(分)': 'minutes', '問題文（LaTeX）': 'q', '答え': 'answer', '解答・解説': 'solution',
            '核となるアイデア': 'idea', '参考元（非公開）': 'source', '作成方法': 'method', '検証:二重解答': 'v1',
            '検証:SymPy等': 'v2', '検証:人間確認': 'v3', '検証済み': 'verified', 'タグ': 'tags', 'メモ': 'memo',
-           '入力用の答え': 'input', '図の式': 'figure', '答えの図': 'answer_figures', '頻出度': 'value', '教育的価値': 'value',
+           '入力用の答え': 'input', '図の式': 'figure', '答えの図': 'answer_figures', '解説の図': 'solution_figures', '頻出度': 'value', '教育的価値': 'value',
            '主な解法': 'technique_main', '補助の解法': 'technique_support', '解法': 'legacy_techniques'}
 PRIVATE = {'source', 'memo'}          # 決して書き出さない列
 INCLUDE_METHOD = False                # 「作成方法」を公開データに入れるか（未決定のため入れない）
@@ -197,6 +197,235 @@ def parse_answer_figures(raw):
     return figs or None
 
 
+# ---------------------------------------------------------------- 解説の図（docs/solution-figures-design.md §1・§2）
+# 「解説の図」列：解説の中に置く図。図が2つ以上なら「---」の行で区切る。図ごとに最初の行に「図：名前」を書く。
+#   ここでは書式だけを読む（点の参照・直角・式の解析・置き場所の小問の有無などの意味の点検は tools/solution_figures_check.mjs）。
+SF_NAME = re.compile(r'^[^\s|,;:：，；、]{1,20}$')
+SF_TYPES = {'グラフ': 'plot', 'plot': 'plot', '図形': 'geom', 'geom': 'geom'}
+SF_PLOT_MODES = {'平面': '2d', '2d': '2d', '2D': '2d', 'ベクトル': '2d', '複素平面': 'complex', '複素数平面': 'complex', 'complex': 'complex'}
+SF_AT = {'冒頭': 'start', '先頭': 'start', 'start': 'start', '末尾': 'end', '最後': 'end', 'end': 'end'}
+SF_POS = {'上': 'n', '右上': 'ne', '右': 'e', '右下': 'se', '下': 's', '左下': 'sw', '左': 'w', '左上': 'nw',
+          'n': 'n', 'ne': 'ne', 'e': 'e', 'se': 'se', 's': 's', 'sw': 'sw', 'w': 'w', 'nw': 'nw'}
+SF_STYLE = {'補助': 'aux', '強調': 'hl'}
+SF_KINDS = {'印': 'point', '線分': 'segment', '直線': 'line', '多角形': 'polygon', '円': 'circle', '弧': 'arc',
+            '角': 'angle', '直角': 'right', '文字': 'label', '長さ': 'len'}
+SF_NUM = re.compile(r'^-?\d+(?:\.\d+)?(?:/\d+(?:\.\d+)?)?$')
+
+
+def _sf_num(tok, what):
+    """有限小数か分数（3/2）だけを数として読む"""
+    if not SF_NUM.match(tok):
+        raise ImportFailure(f'{what}「{tok}」は数として読めません（有限小数か分数 3/2 で書く）')
+    if '/' in tok:
+        a, b = tok.split('/')
+        if float(b) == 0:
+            raise ImportFailure(f'{what}「{tok}」の分母が 0 です')
+        v = float(a) / float(b)
+    else:
+        v = float(tok)
+    return int(v) if v == int(v) and '.' not in tok and '/' not in tok else v
+
+
+def _sf_geom_item(kind, toks, where):
+    """図形の要素の1行（見出し語を除いた語の並び）→ 要素。末尾の「補助」「強調」と「#名前」を読む"""
+    item, rest = {'k': kind}, []
+    for t in toks:
+        if t in SF_STYLE:
+            item['style'] = SF_STYLE[t]
+        elif t.startswith('#') and len(t) > 1:
+            item['id'] = t[1:]
+        else:
+            rest.append(t)
+    def need(n, form):
+        if len(rest) != n:
+            raise ImportFailure(f'{where}：「{form}」の形で書いてください（今は「{" ".join(toks)}」）')
+    if kind == 'point':
+        need(1, '印：点'); item['p'] = rest[0]
+    elif kind in ('segment', 'line'):
+        need(2, f'{"線分" if kind == "segment" else "直線"}：点 点'); item['p'] = rest
+    elif kind == 'polygon':
+        if rest and rest[-1] == '塗り':
+            item['fill'] = True; rest = rest[:-1]
+        if len(rest) < 3:
+            raise ImportFailure(f'{where}：多角形は3点以上（今は「{" ".join(toks)}」）')
+        item['p'] = rest
+    elif kind == 'circle':
+        need(3, '円：中心 半径 数 ／ 円：中心 通る 点')
+        item['c'] = rest[0]
+        if rest[1] == '半径':
+            item['r'] = _sf_num(rest[2], f'{where} 円の半径')
+        elif rest[1] in ('通る', '通過'):
+            item['through'] = rest[2]
+        else:
+            raise ImportFailure(f'{where}：円は「円：中心 半径 数」か「円：中心 通る 点」')
+    elif kind == 'arc':
+        d = 'ccw'
+        if rest and rest[-1] in ('時計', '時計回り', 'cw'):
+            d = 'cw'; rest = rest[:-1]
+        elif rest and rest[-1] in ('反時計', '反時計回り', 'ccw'):
+            rest = rest[:-1]
+        need(3, '弧：中心 始点 終点 [時計／反時計]')
+        item.update({'c': rest[0], 'from': rest[1], 'to': rest[2], 'dir': d})
+    elif kind == 'angle':
+        if len(rest) < 3:
+            raise ImportFailure(f'{where}：「角：点 頂点 点 [本数 n] [文字 …]」の形で書いてください')
+        item['p'], opt = rest[:3], rest[3:]
+        while opt:
+            if opt[0] == '本数' and len(opt) >= 2:
+                n = _sf_num(opt[1], f'{where} 角の本数')
+                if n not in (1, 2, 3):
+                    raise ImportFailure(f'{where}：角の本数は 1〜3')
+                item['n'] = n; opt = opt[2:]
+            elif opt[0] == '文字' and len(opt) >= 2:
+                item['label'] = opt[1]; opt = opt[2:]
+            else:
+                raise ImportFailure(f'{where}：角の「{opt[0]}」が読めません（本数 n・文字 …）')
+    elif kind == 'right':
+        need(3, '直角：点 頂点 点'); item['p'] = rest
+    elif kind == 'label':
+        if len(rest) < 3 or rest[1] not in SF_POS:
+            raise ImportFailure(f'{where}：「文字：点 向き 文字」の形で書いてください（向きは 上・右上・右 …）')
+        item.update({'at': rest[0], 'pos': SF_POS[rest[1]], 'text': ' '.join(rest[2:])})
+    elif kind == 'len':
+        if len(rest) < 3:
+            raise ImportFailure(f'{where}：「長さ：点 点 文字」の形で書いてください')
+        item.update({'p': rest[:2], 'text': ' '.join(rest[2:])})
+    return item
+
+
+def parse_solution_figures(raw):
+    """「解説の図」列 → solution_figures（配列）。空なら None"""
+    if raw is None or not str(raw).strip():
+        return None
+    figs = []
+    for bi, block in enumerate(re.split(r'\n\s*-{3,}\s*(?:\n|$)', str(raw).replace('\r\n', '\n')), start=1):
+        lines = [x.strip() for x in block.split('\n') if x.strip()]
+        if not lines:
+            continue
+        m = re.match(r'^図\s*[:：]\s*(.+)$', lines[0])
+        if not m:
+            raise ImportFailure(f'「解説の図」の{bi}つ目の図：最初の行に「図：名前」を書いてください')
+        name = m.group(1).strip()
+        if not SF_NAME.match(name):
+            raise ImportFailure(f'「解説の図」の図の名前「{name}」は使えません（1〜20字。空白と | , ; : は使えない）')
+        where = f'「解説の図」の図「{name}」'
+        fig, exprs, points, items, steps, params = {'id': name}, [], {}, [], [], {}
+        mode = None
+        for t in lines[1:]:
+            m = re.match(r'^([^\s:：]+)\s*[:：]\s*(.*)$', t)
+            head, val = (m.group(1), m.group(2).strip()) if m else (None, t)
+            if head == '種類':
+                if val not in SF_TYPES:
+                    raise ImportFailure(f'{where}：種類「{val}」は使えません（グラフ・図形）')
+                fig['type'] = SF_TYPES[val]
+            elif head == '置き場所':
+                mm = re.match(r'^(\S+)\s+(\S+)$', val)
+                if not mm or mm.group(2) not in SF_AT:
+                    raise ImportFailure(f'{where}：置き場所「{val}」が読めません（例：(2) 冒頭／全体 末尾／別解 冒頭）')
+                part = mm.group(1).replace('（', '(').replace('）', ')')
+                if part == '全体':
+                    part = ''
+                elif part != '別解' and not re.fullmatch(r'\(\d{1,2}\)', part):
+                    raise ImportFailure(f'{where}：置き場所の小問「{mm.group(1)}」が読めません（(1)・(2)・全体・別解）')
+                fig['place'] = {'part': part, 'at': SF_AT[mm.group(2)]}
+            elif head in ('見出し', '代わりの文', '説明', '代替') and not val:
+                raise ImportFailure(f'{where}：「{head}：」の中身が空です（書かないなら行ごと消す）')
+            elif head == '見出し':
+                fig['title'] = val
+            elif head == '説明':
+                fig['caption'] = val
+            elif head == '代替':
+                fig['alt'] = val
+            elif head == '代わりの文':
+                fig['fallback'] = val
+            elif head == 'モード':
+                if val not in SF_PLOT_MODES:
+                    raise ImportFailure(f'{where}：モード「{val}」は使えません（平面・複素数平面）')
+                mode = SF_PLOT_MODES[val]
+            elif head == '範囲':
+                num = r'(-?\d+(?:\.\d+)?)'
+                mx = re.search(r'x\s*[:：]?\s*' + num + r'\s*\.\.\s*' + num, val)
+                my = re.search(r'y\s*[:：]?\s*' + num + r'\s*\.\.\s*' + num, val)
+                if not (mx and my) or float(mx.group(1)) >= float(mx.group(2)) or float(my.group(1)) >= float(my.group(2)):
+                    raise ImportFailure(f'{where}：範囲「{val}」が読めません（例：範囲：x -3..3, y -2..4）')
+                v = [float(mx.group(1)), float(mx.group(2)), float(my.group(1)), float(my.group(2))]
+                fig['view'] = [int(a) if a == int(a) else a for a in v]
+            elif head == '縦横比':
+                if val in ('自由', 'free'):
+                    fig['free_aspect'] = True
+            elif head == 'スライダー':
+                mm = re.match(r'^(\S+)\s+(-?[\d./]+)\s*\.\.\s*(-?[\d./]+)\s*[,，]\s*刻み\s+(\S+)\s*[,，]\s*初期\s+(\S+)$', val)
+                if not mm:
+                    raise ImportFailure(f'{where}：スライダー「{val}」が読めません（例：スライダー：s -4..2, 刻み 0.01, 初期 0）')
+                letter = mm.group(1)
+                if letter in params:
+                    raise ImportFailure(f'{where}：スライダーの文字「{letter}」が2回書かれています')
+                params[letter] = {'min': _sf_num(mm.group(2), where), 'max': _sf_num(mm.group(3), where),
+                                  'step': _sf_num(mm.group(4), where), 'init': _sf_num(mm.group(5), where)}
+            elif head == '段階':
+                mm = re.match(r'^([^|｜]+)[|｜]\s*(.+)$', val)
+                if not mm:
+                    raise ImportFailure(f'{where}：段階「{val}」が読めません（例：段階：1,2 | 2つの放物線）')
+                show = []
+                for tok in re.split(r'[,，、\s]+', mm.group(1).strip()):
+                    if not tok:
+                        continue
+                    if tok.startswith('#') and len(tok) > 1:
+                        show.append(tok[1:])
+                    elif tok.isdigit() and int(tok) >= 1:
+                        show.append(int(tok) - 1)          # 管理表は1始まり、データは0始まり
+                    else:
+                        raise ImportFailure(f'{where}：段階の「{tok}」が読めません（1始まりの番号か #名前）')
+                steps.append({'show': show, 'text': mm.group(2).strip()})
+            elif head == '点':
+                for part in re.split(r'[;；]', val):
+                    tk = part.split()
+                    if not tk:
+                        continue
+                    if len(tk) != 3:
+                        raise ImportFailure(f'{where}：点「{part.strip()}」は「名前 x y」の形で書いてください')
+                    if tk[0] in points:
+                        raise ImportFailure(f'{where}：点「{tk[0]}」が2回書かれています')
+                    points[tk[0]] = [_sf_num(tk[1], f'{where} 点 {tk[0]} の x'), _sf_num(tk[2], f'{where} 点 {tk[0]} の y')]
+            elif head in SF_KINDS:
+                items.append(_sf_geom_item(SF_KINDS[head], val.split(), where))
+            elif head is not None and head in ('図',):
+                raise ImportFailure(f'{where}：1つの図に「図：」が2回あります（図の区切りは「---」の行）')
+            else:
+                exprs.append(t)              # 見出し語の無い行（と未知の見出し語の行）はグラフの式
+        if 'type' not in fig:
+            raise ImportFailure(f'{where}：「種類：グラフ」か「種類：図形」を書いてください')
+        if 'place' not in fig:
+            raise ImportFailure(f'{where}：「置き場所：(2) 冒頭」のように置き場所を書いてください')
+        for k, label in (('caption', '説明'), ('alt', '代替')):
+            if not fig.get(k):
+                raise ImportFailure(f'{where}：「{label}：」を書いてください（必須）')
+        if fig['type'] == 'plot':
+            if points or items:
+                raise ImportFailure(f'{where}：グラフの図に図形の要素（点・線分など）は書けません')
+            if not exprs:
+                raise ImportFailure(f'{where}：グラフの式が1つもありません')
+            fig['mode'] = mode or '2d'
+            fig['exprs'] = exprs
+            if params:
+                fig['params'] = params
+        else:
+            if exprs:
+                raise ImportFailure(f'{where}：図形の図に読めない行があります：「{exprs[0]}」（見出し語は 点・印・線分・直線・多角形・円・弧・角・直角・文字・長さ）')
+            if mode or params or fig.get('free_aspect'):
+                raise ImportFailure(f'{where}：図形の図にはモード・スライダー・縦横比を書けません')
+            fig['points'] = points
+            fig['items'] = items
+        if steps:
+            fig['steps'] = steps
+        figs.append(fig)
+    names = [f['id'] for f in figs]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if dup:
+        raise ImportFailure(f'「解説の図」の図の名前が重なっています：{"・".join(dup)}')
+    return figs or None
+
+
 VALUE_WORDS = {'1': 1, '2': 2, '3': 3, '低': 1, '中': 2, '高': 3, '★': 1, '★★': 2, '★★★': 3}
 
 
@@ -298,6 +527,12 @@ def to_problem(rec, key, issues):
     afigs = parse_answer_figures(rec.get('answer_figures'))
     if afigs:
         p['answer_figures'] = afigs
+    try:
+        sfigs = parse_solution_figures(rec.get('solution_figures'))
+    except ImportFailure as e:
+        raise ImportFailure(f'{pid}: {e}')
+    if sfigs:
+        p['solution_figures'] = sfigs
     val = parse_value(rec.get('value'))
     if val:
         p['value'] = val

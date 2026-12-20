@@ -310,12 +310,16 @@ export class Graph {
   constructor(host, opts = {}) {
     this.host = host;
     this.opts = opts;
+    // 解説の図（Phase 2）：label は読み上げの名前（describe が式の一覧の代わりに使う）。interactive が false なら指・ホイールの操作を付けない
+    this.label = opts.label ?? null;
+    this.interactive = opts.interactive !== false;
     this.mode = opts.mode || 'xy';
     host.classList.add('graph-host');
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'graph-canvas';
     this.canvas.setAttribute('role', 'img');
     this.canvas.setAttribute('aria-label', 'グラフ');
+    if (!this.interactive) this.canvas.classList.add('graph-static');
     host.appendChild(this.canvas);
     this.ctx = this.canvas.getContext('2d');
     this.W = 0; this.H = 0;
@@ -329,7 +333,7 @@ export class Graph {
     this.revealed = true;
     this.trace = null;
     this.ptrs = new Map();
-    this.bindPointers();
+    if (this.interactive) this.bindPointers();
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(host);
     this.resize();
@@ -413,6 +417,7 @@ export class Graph {
 
   // 読み上げ用の名前：表示している式の一覧（canvas は role="img"）
   describe() {
+    if (this.label) { this.canvas.setAttribute('aria-label', this.label); return; }
     const shown = this.items.filter(it => !it.hidden && String(it.src || '').trim()).map(it => String(it.src).trim());
     const name = this.mode === 'complex' ? '複素数平面' : 'グラフ';
     this.canvas.setAttribute('aria-label', shown.length ? `${name}：${shown.slice(0, 8).join('、')}${shown.length > 8 ? ` ほか${shown.length - 8}個` : ''}` : `${name}（式なし）`);
