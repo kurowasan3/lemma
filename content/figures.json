@@ -569,7 +569,7 @@
 "II-EQ-267":{"h":"cf2b5ccb1ed7","mode":"2d","exprs":["y=x^2+2x","y=x^3+px^2+qx+r"],"after":false},
 "II-EQ-268":{"h":"8510957d0a87","mode":"3d","exprs":["x+y+z=0"],"after":false},
 "II-EQ-270":{"h":"12de00bc2179","mode":"2d","exprs":["y=(1/(sqrt(1+x)))+(1/(sqrt(1+a)))+(1/(sqrt(1+b)))+sqrt(((abx)/(abx+81)))"],"after":false},
-"II-GEO-001":{"h":"05960868dc69","mode":"2d","exprs":["y=2x","y=-3x"],"after":false},
+"II-GEO-001":{"h":"c0ee29ab5a20","mode":"2d","exprs":["y=2x","y=-3x"],"after":false},
 "II-GEO-005":{"h":"c1dff234e52d","mode":"2d","exprs":["y=x^2","y=mx+2"],"after":true},
 "II-GEO-006":{"h":"650a4ecd611a","mode":"2d","exprs":["y=x^2"],"after":true},
 "II-GEO-008":{"h":"d3eb3a1eeab1","mode":"2d","exprs":["y=x+1"],"after":false},
