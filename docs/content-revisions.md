@@ -12,6 +12,7 @@ v0.70.12 で、権利区分 D の 56 問を**同じ ID のまま**独自の類�
 | 変更 | 版を上げるか | 理由・扱い |
 | --- | --- | --- |
 | 問題文・答え・入力用の答え・答えの図・ヒント・素材・種類 | 内容の値に入れる。変えたら minor か major を記録（記録しないと CI が失敗） | 問題そのものが変わる |
+| 解説の図（`solution_figures`） | 内容の値に入れない（版は上げない）。代わりに**図の値**（`figure_hashes`）を持ち、変えたら `--record figure` で記録する（記録しないと CI が失敗） | 解説と同じく，問題と答えが同じなら解けた記録はそのまま有効。図の誤りで自己採点が誤った可能性があるときは，別に `--record major --force` を人が判断する |
 | 解説・考え方 | 内容の値に入れない（版は上げない） | 問題と答えが同じなら、解けた記録はそのまま有効。ただし、前の解説が誤っていて、それを見て自己採点した記録を今の問題に使えないときは、`--record major --force` で版を上げる |
 | 難易度 | 入れない | 問題は同じ。推薦・演習の絞り込み・習熟度の重みは、その時点の難易度で計算し直す（記録は残る） |
 | タグ・分野 | 入れない | 問題は同じ。分野別の統計・推薦はその時点の分類で数え直す |
@@ -34,12 +35,15 @@ v0.70.12 で、権利区分 D の 56 問を**同じ ID のまま**独自の類�
 
 - `hashes`：全問題の内容の値
 - `problems`：内容を変えた問題の履歴。`epoch`（版）・`since`（最後の major の時刻）・`history`（`level`・`at`・`from`・`to`・`reason`）
+- `figure_hashes`：解説の図のある問題の図の値（図が1つも記録されていなければ、この項目は無い。記録の後に図が全部外れたときは空の項目として残る）
+- `figures`：解説の図の追加・変更・削除の記録。問題ごとに `history`（`level: "figure"`・`at`・`from`・`to`・`reason`。追加は `from: null`，削除は `to: null`）。`problems` の履歴とは分けて持ち，`epoch`・`since` は変えない（`problems` の「最後の `to`＝`hashes` の値」という点検を保つため）
 
 ```
 python3 tools/check_revisions.py --record minor ID ... --reason "誤字の修正"
 python3 tools/check_revisions.py --record major ID ... --reason "類題として作り直し" --at <公開の時刻（UTC）>
 python3 tools/check_revisions.py --record major ID --force --reason "前の解説が誤っていた"
 python3 tools/check_revisions.py --record new ID ...      # 新しく追加した問題
+python3 tools/check_revisions.py --record figure ID ... --reason "共通接線の図を追加"   # 解説の図の追加・変更・削除（版は変えない）
 ```
 
 問題を削除してはいけない（ID が消えると点検が失敗する）。使わなくなった問題は非公開にする。

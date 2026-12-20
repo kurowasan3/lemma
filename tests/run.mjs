@@ -19,6 +19,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lemma-'));
 const steps = [
   ['データの監査（ID の重複・消えた ID・一覧と本文の一致）', py, ['tools/audit_data.py']],
   ['正規データの Schema', py, ['tools/check_schema.py']],
+  ['解説の図の点検（点の参照・直角・式・スライダー・置き場所・段階）', 'node', ['tools/solution_figures_check.mjs']],
   ['content/ から data/ を作り直すと同じになる', py, ['-c', `
 import json, sys, subprocess
 sys.path.insert(0, 'tools')
@@ -54,6 +55,7 @@ process.exit(ok ? 0 : 1);`]],
   ['品質監査（人の記入の検証・優先順）の単体テスト', py, ['tests/audit_problems_test.py']],
   ['自動検証（verify_math）の単体テスト', py, ['tests/verify_math_test.py']],
   ['管理表の「答えの図」列の読み取り', py, ['tests/answer_figures_test.py']],
+  ['管理表の「解説の図」列の読み取りと Schema', py, ['tests/solution_figures_import_test.py']],
   ['取り込みの安全装置（古い管理表で項目が消えるのを止める）', py, ['tests/import_guard_test.py']],
   ['管理表の解法の列（旧列からの変換・2列の差分更新・止まるべき入力・書いたあとの確かめ）', py, ['tests/xlsx_technique_columns_test.py']],
   ['本文の置き方と監査ツールの異常系（compare_data・check_answers・build_dist・validate_new）', py, ['tests/data_tools_test.py']],
@@ -68,6 +70,7 @@ process.exit(ok ? 0 : 1);`]],
   ['学習記録の点検ツール（v0.6 の実際の記録にエラーが無い）', 'node', ['tools/audit_state.mjs', 'tests/fixtures/state-v0.6.json']],
   ['サーバー側の書き込み制限（supabase/guard.sql を PostgreSQL＝PGlite で）', 'node', ['tests/server_guard.test.mjs']],
   ['問題の内容の版と学習記録（台帳の点検・改題前の記録を習熟・復習に使わない・消さない・合わせ方・サーバー制限）', 'node', ['tests/revisions.test.mjs']],
+  ['台帳の解説の図の値（figure_hashes・level figure・今までの台帳との互換）', 'node', ['tests/solution_figures_ledger.test.mjs']],
   ['問題の内容の版と学習記録：実データでの監査（解説・解法・難易度の変更・古いアプリ・異なる版の端末・メモ・復元）', 'node', ['tests/revisions_audit.test.mjs']],
   ['CSS の変数に定義の無いものが無い', 'node', ['tools/css_unused.mjs', '--check']],
   ['解説の小問見出し（全問を画面と同じ関数で組み立てて、崩れが0）', 'node', ['tools/solution_stats.mjs', '--check']],
@@ -80,9 +83,11 @@ process.exit(ok ? 0 : 1);`]],
   ['空間の断面 P4d-1：曲面の切り口（読み込み・細い切り口・予選決勝法の最小・最大が答えと一致・必ず含む範囲・等高線・曲面のリンク）', 'node', ['tests/solid_surface.test.mjs']],
   ['複素数平面・ベクトルの式（plane.js）の単体テスト', 'node', ['tests/plane.test.mjs']],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
+  ['解説の図の意味の点検（tools/solution_figures_check.mjs）', 'node', ['tests/solution_figures.test.mjs']],
+  ['解説の図の差し込み（js/solfig.js。全問の節の構造・図が無ければ同じ HTML・置ける節が今までと同じ）', 'node', ['tests/solfig.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・js がすべて sw.js の FILES に・版が揃う・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['演習画面の配置とキーパッド（Chromium）', 'node', ['tests/e2e_player.mjs']], ['検索の遷移と復元・絞り込み（Phase 6）', 'node', ['tests/e2e_search.mjs']], ['定着度・日ごとの履歴・PC の配置（Phase 7）', 'node', ['tests/e2e_map.mjs']], ['U2 の e2e の準備：保存の見張りと前提', 'node', ['tests/e2e_u2_prep.mjs']], ['空間の断面：画面の操作・後片付け・データの保護 D1〜D4・44px とコントラスト・オフライン・読み込みの失敗・Worker（Chromium）', 'node', ['tests/e2e_solid.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['演習画面の配置とキーパッド（Chromium）', 'node', ['tests/e2e_player.mjs']], ['検索の遷移と復元・絞り込み（Phase 6）', 'node', ['tests/e2e_search.mjs']], ['定着度・日ごとの履歴・PC の配置（Phase 7）', 'node', ['tests/e2e_map.mjs']], ['U2 の e2e の準備：保存の見張りと前提', 'node', ['tests/e2e_u2_prep.mjs']], ['空間の断面：画面の操作・後片付け・データの保護 D1〜D4・44px とコントラスト・オフライン・読み込みの失敗・Worker（Chromium）', 'node', ['tests/e2e_solid.mjs']], ['解説の図：位置・描画と失敗・後片付け・大きく開く・既存のグラフの動き（Chromium）', 'node', ['tests/e2e_solfig.mjs']]);
 
 // 工程の名前：実行するファイル（tests/… や tools/… の最後の部分）。python -c などの式だけの工程は、表示名の頭
 const keyOf = ([name, , args]) => { const f = args.find(a => /\.(mjs|js|py)$/.test(a)); return f ? path.basename(f) : name; };

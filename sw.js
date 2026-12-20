@@ -27,6 +27,7 @@ const FILES = [
   "js/sync.js",
   "js/config.js",
   "js/solution.js",
+  "js/solfig.js",
   "js/records.js",
   "js/revisions.js",
   "js/solid/camera.js",

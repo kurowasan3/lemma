@@ -53,6 +53,7 @@ data/                          … アプリ用（index.json・b/<塊>.json・se
 | `provenance` | ○ | `{created: "YYYY-MM-DD"}`（作成方法は公開しない設定。`xlsx_to_content.py` の `INCLUDE_METHOD`） | B（M は既定で入れない） |
 | `quality` | ○ | `{status, checks:{dual,sympy,human}, verified, issues?}`。`status` は `published`／`hidden`（タグに「非表示」）など | N・O・P・Q・R |
 | `assets` | | 内蔵問題のグラフ（`graph` `graph3` `view`） | — |
+| `solution_figures[]` | | 解説の中に置く図（`plot`＝式から描くグラフ／`geom`＝図形の記述）。形は `tools/schema/problem.schema.json`、意味の点検は `tools/solution_figures_check.mjs`、設計は `docs/solution-figures-design.md`。内容の値には入れず、台帳の `figure_hashes` で変更を追う（アプリ用データでは本文の塊の `sf` にそのまま出し、`js/solfig.js` が解説の節に差し込む。グラフ（plot）は描く。図形（geom）は Phase 4 まで代わりの文を出す） | 「解説の図」 |
 
 **入れない列**：L「参考元（非公開）」、S「メモ」。`python3 tools/audit_data.py --xlsx 管理表.xlsx` で、
 これらの文字列が公開ファイル（content/・data/・js/）に無いことを確かめられる。
