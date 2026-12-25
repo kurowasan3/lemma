@@ -189,6 +189,17 @@ try {
     await check('テーマ', '.segment.theme button');
     await ctx.close();
   }
+  // 短い知らせ（toast）は起動時から role="status" の領域としてあり、知らせを入れると読み上げに伝わる
+  {
+    const { ctx, page } = await openPage(browser, { scheme: 'light' });
+    await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    const at = await page.evaluate(() => { const t = document.querySelector('.toast'); return t && [t.getAttribute('role'), t.getAttribute('aria-live'), document.querySelectorAll('.toast').length]; });
+    if (!at || at[0] !== 'status' || at[1] !== 'polite' || at[2] !== 1) bad(`知らせの領域が起動時に無い・役割が違う（${JSON.stringify(at)}）`);
+    await page.evaluate(() => { location.hash = 'search=%E0'; }); await page.waitForTimeout(400);
+    const txt = await page.locator('.toast').innerText();
+    if (!txt.includes('リンクの一部を読めませんでした')) bad(`知らせが同じ領域に入らない（「${txt}」）`);
+    await ctx.close();
+  }
 } finally {
   await browser.close(); srv.close();
 }

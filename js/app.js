@@ -247,11 +247,24 @@ function tex(el, src, display = false) {
   if (!window.katex) { el.textContent = src; return; }
   window.katex.render(src, el, { throwOnError: false, displayMode: display });
 }
-function toast(msg) {
+// 短い知らせ。読み上げに伝わるよう role="status" の領域にする（以前は main の外に後から作っていたので、
+//   保存の失敗・同期できなかった などの知らせが読み上げられなかった）。領域は中身を入れる前から置いておく必要が
+//   あるので、起動時に作る。表示時間は長い文ほど長く（1.8〜8秒）、読み切れる長さにする
+function toastEl() {
   let t = $('.toast');
-  if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  if (!t) {
+    t = document.createElement('div');
+    t.className = 'toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); t.setAttribute('aria-atomic', 'true');
+    document.body.appendChild(t);
+  }
+  return t;
+}
+toastEl();
+function toast(msg) {
+  const t = toastEl();
   t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('show'), 1800);
+  clearTimeout(toast.tm);
+  toast.tm = setTimeout(() => { t.classList.remove('show'); toast.tm = setTimeout(() => { t.textContent = ''; }, 300); }, Math.min(8000, Math.max(1800, String(msg).length * 80)));
 }
 function relTime(t) {
   const d = (t - Date.now()) / 86400000;
