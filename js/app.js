@@ -1037,6 +1037,7 @@ async function renderSearch(q) {
   writeSearch(search);
   const restoreY = search.scrollY;
   view.innerHTML = `<div class="fade-in search-page">
+    <h1 class="vh">問題を探す</h1>
     <div class="s-head">
       <form class="search" id="sform" role="search">
         <input type="search" id="sq" value="${esc(q)}" placeholder="例：漸化式 確率、回転体、III-DIF-374" enterkeyhint="search" autocomplete="off" aria-label="検索の言葉">
@@ -1238,7 +1239,8 @@ function playerHead(e, { menu = '', clock = true } = {}) {
   const done = session.i, total = session.steps.length;
   const p = problemView(e);
   const marked = isMarked(e.id);
-  return `<div class="player-top">
+  // 画面の題（目に見せない）。読み上げの見出しの移動で、何問目のどの分野かが分かるように
+  return `<h1 class="vh">問題 ${session.i + 1} / ${total}（${esc(p.subject)}・${esc(p.fieldName)}）</h1><div class="player-top">
       <button class="icon-btn" id="quit" aria-label="中断">×</button>
       <div class="progress" role="progressbar" aria-label="進み具合" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><div style="width:${Math.round(done / total * 100)}%"></div></div>
       <span class="bm-star" data-bmi="${esc(e.id)}" ${marked ? '' : 'hidden'} aria-label="ブックマーク済み">★</span>
@@ -2500,7 +2502,8 @@ function migrateVectorGraphs() {
 }
 
 function renderGraphPage() {
-  view.innerHTML = '<div class="graph-page fade-in" id="gwrap"></div>';
+  // 画面の題は目に見せない（切り替えの帯が題の役をする）。読み上げの見出しの移動で「グラフ」の画面と分かるように
+  view.innerHTML = '<h1 class="vh">グラフ</h1><div class="graph-page fade-in" id="gwrap"></div>';
   graphWorkspace($('#gwrap'));
 }
 // グラフの種類の切り替え。グラフの画面では4つ目に「空間の断面」（#solid へ移るだけで、state.graphMode には入れない）
@@ -2520,7 +2523,7 @@ let solidReq = 0;
 const onSolidHash = (h) => h === '#solid' || h.startsWith('#solid=');
 function renderSolidPage(preset = null) {
   const hash = location.hash;
-  view.innerHTML = `<div class="graph-page solid-page fade-in">${gmodeSwitch('solid', true)}<div class="solid-host"><p class="muted">空間の断面を読み込んでいます…</p></div></div>`;
+  view.innerHTML = `<div class="graph-page solid-page fade-in"><h1 class="vh">空間の断面</h1>${gmodeSwitch('solid', true)}<div class="solid-host"><p class="muted">空間の断面を読み込んでいます…</p></div></div>`;
   // 平面・空間・複素数平面へ戻る（そのときだけ、選んだ種類を保存する。今と同じなら書かない）
   $$('.solid-page .gmode button[data-m]').forEach(b => b.addEventListener('click', () => {
     if (state.graphMode !== b.dataset.m) { state.graphMode = b.dataset.m; save(); }
