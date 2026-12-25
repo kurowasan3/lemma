@@ -151,7 +151,10 @@ export function setLockedLevels(levels) { LOCKED_LEVELS = new Set(levels || []);
 export const isLocked = (e) => !!e && LOCKED_LEVELS.has(e.lv);
 
 export function pool({ fields = null, levels = null } = {}) {
-  const fs = fields && new Set(fields), ls = levels && new Set(levels);
+  const fs = fields && new Set(fields);
+  // 鍵の掛かった難易度しか選んでいないとき（数学探究だけを選んでいた無料の利用者）は、鍵の無い難易度すべてから（設定は変えない）
+  const open = levels && levels.filter(k => !LOCKED_LEVELS.has(k));
+  const ls = !levels ? null : open.length || !levels.length ? new Set(open) : null;
   return ENTRIES.filter(e => (!fs || fs.has(e.f)) && (!ls || ls.has(e.lv)) && !isLocked(e));
 }
 

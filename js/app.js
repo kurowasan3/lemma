@@ -725,12 +725,14 @@ function techStrengthHTML() {
 function levelToolbar(pr, onChange) {
   return {
     html: `<div class="toolbar">
-        <div class="toggles" id="lv">${Object.entries(LEVELS).map(([k, v]) => `<button class="tog lv${k} ${pr.levels.includes(+k) ? 'on' : ''}" data-l="${k}">${v}</button>`).join('')}</div>
+        <div class="toggles" id="lv">${Object.entries(LEVELS).map(([k, v]) => { const lk = isLocked({ lv: +k }); return `<button class="tog lv${k} ${pr.levels.includes(+k) && !lk ? 'on' : ''}${lk ? ' locked' : ''}" data-l="${k}"${lk ? ' aria-disabled="true"' : ''}>${v}${lk ? '<span class="tog-paid">有料</span>' : ''}</button>`; }).join('')}</div>
         <select id="tsize" aria-label="問題数">${[4, 6, 8, 10, 15, 20].map(k => `<option value="${k}" ${k === pr.size ? 'selected' : ''}>${k}問</option>`).join('')}</select>
       </div>`,
     bind() {
       $$('#lv .tog').forEach(b => b.addEventListener('click', () => {
         const k = +b.dataset.l, set = new Set(pr.levels);
+        // 有料の難易度（数学探究）は、無料の利用者には選べない（選んでいた設定は残し、出題では使わない）
+        if (isLocked({ lv: k })) { toast('数学探究は有料会員の機能です'); return; }
         if (set.has(k) && set.size === 1) { toast('難易度は1つ以上選んでください'); return; }
         set.has(k) ? set.delete(k) : set.add(k);
         pr.levels = [...set].sort((x, y) => x - y); save(); onChange();
@@ -740,10 +742,16 @@ function levelToolbar(pr, onChange) {
   };
 }
 
+// 出題に使う難易度：鍵の掛かった難易度を除く。それしか選んでいないとき（数学探究だけを選んでいた無料の利用者）は、
+// 鍵の無い難易度すべてを使う（保存してある設定は変えない）
+function openLevels(levels) {
+  const open = levels.filter(k => !isLocked({ lv: k }));
+  return open.length ? open : Object.keys(LEVELS).map(Number).filter(k => !isLocked({ lv: k }));
+}
 // 今日の演習：復習（scheduler）＋解法の習熟（mastery.js）＋苦手分野＋新しい問題。解法カードを読み込む前は解法の部分なし
 function todayPlan(pr, weak) {
   const tech = TECH ? { ...candidates(), name: plainName, transferWhy: (id, pid) => transferWhy(ctxFor(TECH.byId.get(id)), pid, plainName(id)) } : null;
-  return pickToday(cur(), { levels: pr.levels.slice(), size: pr.size, weak: weak ? weak.f.key : null, weakName: weak ? weak.f.name : '', tech });
+  return pickToday(cur(), { levels: openLevels(pr.levels), size: pr.size, weak: weak ? weak.f.key : null, weakName: weak ? weak.f.name : '', tech });
 }
 function planSummary(plan) {
   const c = plan.count;
@@ -775,7 +783,7 @@ function openLevelSheet(onChange) {
   const draw = () => {
     const bar = levelToolbar(pr, () => { draw(); onChange(); });
     $('#lvsheet').innerHTML = `<p class="sheet-label">難易度（複数選べます）</p>${bar.html}
-      <p class="sheet-note">今日の演習・全分野ランダム・分野から選ぶ演習に使います。いまの範囲：<b>${levelsLabel(pr.levels)}・${pr.size}問</b>（${pool({ levels: pr.levels }).length}問から）</p>`;
+      <p class="sheet-note">今日の演習・全分野ランダム・分野から選ぶ演習に使います。いまの範囲：<b>${levelsLabel(pr.levels)}・${pr.size}問</b>（${pool({ levels: openLevels(pr.levels) }).length}問から）${pr.levels.some(k => isLocked({ lv: k })) ? '。数学探究は有料会員の機能のため、出題に使いません' : ''}</p>`;
     bar.bind();
   };
   draw();
