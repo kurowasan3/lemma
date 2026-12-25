@@ -404,12 +404,12 @@ textarea.explain:focus { border-color: var(--accent); }
 .mode b { font-size: 16px; }
 .mode span { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
 .subject { margin-top: 18px; }
-.subj { border: 0; background: transparent; font-weight: 700; font-size: 15px; padding: 4px 0; color: var(--ink-3); display: inline-flex; align-items: center; gap: 8px; }
+.subj { border: 0; background: transparent; font-weight: 700; font-size: 15px; padding: 4px 0; min-height: var(--tap); color: var(--ink-3); display: inline-flex; align-items: center; gap: 8px; }
 .subj::before { content: ''; width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid var(--line); background: var(--card); }
 .subj.on { color: var(--ink); }
 .subj.on::before { background: var(--accent); border-color: var(--accent); }
 .toggles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.tog { border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+.tog { border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; min-height: var(--tap); font-size: 14px; font-weight: 600; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
 .tog small { font-size: 11px; color: var(--ink-3); font-weight: 600; }
 .tog.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .tog.on small { color: var(--accent); }
@@ -425,7 +425,7 @@ textarea.explain:focus { border-color: var(--accent); }
 /* ---------- today ---------- */
 .toolbar { display: flex; align-items: center; gap: 10px; justify-content: space-between; margin: 6px 0 14px; flex-wrap: wrap; }
 .toolbar .toggles { margin-top: 0; }
-.toolbar select { padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); font-weight: 600; }
+.toolbar select { min-height: var(--tap); padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); font-weight: 600; }
 .hero { width: 100%; text-align: left; border: 0; border-radius: var(--radius); padding: 18px 20px; background: var(--accent); color: var(--on-accent); display: flex; flex-direction: column; gap: 4px; transition: transform .08s; }
 .hero:active { transform: scale(0.99); }
 .hero b { font-size: 20px; font-family: var(--serif); }
@@ -734,12 +734,13 @@ details.howto ol { margin: 8px 0 0; padding-left: 1.2em; line-height: 1.8; }
 /* 検索の絞り込み・並べ方 */
 
 /* 解法カード（v0.17） */
-a.back { display: inline-block; margin: 2px 0 8px; font-size: 13.5px; color: var(--ink-3); text-decoration: none; }
+a.back { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); margin: 0 0 4px; font-size: 13.5px; color: var(--ink-3); text-decoration: none; }
 .tech-page .lead { font-size: 15.5px; line-height: 1.85; margin: 6px 0 14px; }
 .tech-dl { margin: 0; display: grid; grid-template-columns: 6.5em 1fr; gap: 10px 12px; font-size: 14.5px; line-height: 1.8; }
 .tech-dl dt { font-weight: 700; color: var(--ink-2); font-size: 13px; padding-top: 2px; }
 .tech-dl dd { margin: 0; }
 .tech-dl dd.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tech-dl dd.chips .chip.tech { min-height: var(--tap); display: inline-flex; align-items: center; }
 @media (max-width: 480px) { .tech-dl { grid-template-columns: 1fr; gap: 2px; } .tech-dl dd { margin-bottom: 10px; } }
 /* 解法カードの解説の拡張項目（v0.61.0）：公式・使える条件・典型例・よくある誤り */
 .tech-units { font-weight: 400; }
@@ -769,7 +770,7 @@ a.back { display: inline-block; margin: 2px 0 8px; font-size: 13.5px; color: var
 details.tech-lv { border-bottom: 1px solid var(--line); padding: 6px 0; }
 details.tech-lv summary { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 6px 0; list-style: none; }
 details.tech-lv summary::-webkit-details-marker { display: none; }
-details.tech-lv summary .btn { margin-left: auto; min-height: 32px; padding: 4px 14px; font-size: 13px; }
+details.tech-lv summary .btn { margin-left: auto; min-height: var(--tap); padding: 4px 14px; font-size: 13px; }
 details.tech-lv .results { margin: 6px 0 8px; }
 
 /* 解法の習熟・推薦理由（v0.18） */
@@ -1101,7 +1102,7 @@ body[data-tab="today"]:not(.immersive)::before { font-size: 16px; }
 .subj-cell .bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .subj-cell .bar > div { height: 100%; background: var(--ok); }
 .subj-cell:active { background: var(--primary-soft); }
-.back-link { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--primary); text-decoration: none; }
+.back-link { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--primary); text-decoration: none; }
 
 /* 出題の設定のシート */
 .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8); padding: var(--sp-8) var(--sp-16); border-bottom: 1px solid var(--line); }
