@@ -262,6 +262,10 @@ function relTime(t) {
 }
 
 const view = $('#view');
+// 演習の画面（上の段 .player-top がある）かどうかを body の in-player で示す。上部バー「Lemma」を隠すのに使う。
+// 以前は CSS の :has(.player-top) だけで決めていたが、iOS のホーム画面アプリで ::before の表示が切り替わらず、
+// 上部バーが × ボタンと問題文の上に重なって押せないことがあった
+new MutationObserver(() => document.body.classList.toggle('in-player', !!view.querySelector('.player-top'))).observe(view, { childList: true, subtree: true });
 
 // 問題数の表記（計画 v3 §3.4）。「問題数」は出題できる全部（入試問題＋内蔵の練習問題）。内訳が要る所ではこれを使う
 function countLabel() {
