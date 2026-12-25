@@ -464,6 +464,12 @@ textarea.explain:focus { border-color: var(--accent); }
 .qhtml .dm { margin: 6px 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
 .qhtml .katex-display { margin: 4px 0; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+/* 横にはみ出す式・表：続きがある側の端を薄くする（js の ovfMark が ovf-l・ovf-r を付ける） */
+.ovf-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), rgb(0 0 0 / 0.15)); mask-image: linear-gradient(to right, #000 calc(100% - 28px), rgb(0 0 0 / 0.15)); }
+.ovf-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), rgb(0 0 0 / 0.15)); mask-image: linear-gradient(to left, #000 calc(100% - 28px), rgb(0 0 0 / 0.15)); }
+.ovf-l.ovf-r { -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.15), #000 28px, #000 calc(100% - 28px), rgb(0 0 0 / 0.15)); mask-image: linear-gradient(to right, rgb(0 0 0 / 0.15), #000 28px, #000 calc(100% - 28px), rgb(0 0 0 / 0.15)); }
+/* キーボードで動かしているあいだは薄くしない（mask がフォーカスの枠まで消すため） */
+.ovf-l:focus-visible, .ovf-r:focus-visible { -webkit-mask-image: none; mask-image: none; outline: 2px solid var(--accent); outline-offset: 2px; }
 .qhtml .center { text-align: center; margin: 8px 0; }
 .qhtml .quote { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--line); background: color-mix(in srgb, var(--card) 70%, var(--paper)); border-radius: 0 8px 8px 0; }
 .qhtml .tbl { overflow-x: auto; margin: 8px 0; }
