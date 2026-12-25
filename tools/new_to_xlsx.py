@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """validate_new.py で検査した新しい問題（JSON）を、問題管理表に貼り付けられる形の Excel に書き出す。
 
-    python3 tools/new_to_xlsx.py new.json out.xlsx
+    python3 tools/new_to_xlsx.py new.json [new2.json …] out.xlsx
 
 - シート「問題一覧」に、管理表と同じ見出し（import_xlsx.HEADERS の順）で1問1行。管理表へは行をそのまま貼る。
 - ID は分野ごとの接頭辞（例：数II 微分法・積分法 → II-CAL）で、ID の台帳（tests/golden/ids.txt・hidden.txt）に
   ある番号の次から振る。管理表に台帳に無い行（取り込みで飛ばした行など）があると重なることがあるので、
   貼る前に管理表で同じ ID が無いことを確かめる（重なると取り込みで2件目が無視される）。
+  台帳は取り込みのあと audit_data.py --write-golden で更新される。まだ取り込んでいない書き出しが別にあると、
+  次の書き出しが同じ番号を振るので、まとめて入れる下書きは1回の実行に全部渡す（番号が続けて振られる）。
 - 作成方法は「独自作成」、メモに下書きの名前（tid）。参考元・検証の列・検証済みは空にする（人が確かめてから書く）。
 - 入力の JSON・管理表・content/・data/ は変えない。先に validate_new.py で検査しておくこと。
 """
@@ -86,9 +88,11 @@ def build(items, root=ROOT, today=None):
 
 
 def main(argv):
-    if len(argv) != 3:
+    if len(argv) < 3:
         sys.exit(__doc__)
-    items = json.loads(Path(argv[1]).read_text(encoding='utf-8'))
+    items = []
+    for src in argv[1:-1]:
+        items.extend(json.loads(Path(src).read_text(encoding='utf-8')))
     try:
         head, rows, ids = build(items)
     except ValueError as e:
@@ -99,8 +103,13 @@ def main(argv):
     ws.append(head)
     for r in rows:
         ws.append(r)
-    wb.save(argv[2])
-    print(f'{len(rows)}問を書き出しました：{argv[2]}（ID {ids[0]} 〜 {ids[-1]}）' if ids else '問題がありません')
+    # 「=」で始まる文字は Excel が数式として持ち、取り込み（data_only）で空になる。文字として持たせる
+    for row in ws.iter_rows(min_row=2):
+        for c in row:
+            if isinstance(c.value, str) and c.value.startswith('='):
+                c.data_type = 's'
+    wb.save(argv[-1])
+    print(f'{len(rows)}問を書き出しました：{argv[-1]}（ID {ids[0]} 〜 {ids[-1]}）' if ids else '問題がありません')
     print('貼る前に、管理表に同じ ID が無いことを確かめてください。')
 
 

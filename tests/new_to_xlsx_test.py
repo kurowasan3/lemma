@@ -35,20 +35,29 @@ r = rows[0]
 ok(r[col['q']] == item['q'] and r[col['input']] == '1/6' and r[col['level']] == 2, '問題文・入力用の答え・難易度をそのまま入れる')
 ok(r[col['method']] == '独自作成' and r[col['memo']] == '下書き N1' and r[col['verified']] == '' and r[col['v3']] == '', '作成方法・メモを入れ、検証の列は空')
 
-with tempfile.TemporaryDirectory() as d:
-    src, out = Path(d) / 'new.json', Path(d) / 'out.xlsx'
-    import json
-    src.write_text(json.dumps([item], ensure_ascii=False), encoding='utf-8')
-    N.main(['', str(src), str(out)])
-    ws = openpyxl.load_workbook(out)['問題一覧']
-    got = [[c.value for c in row] for row in ws.iter_rows()]
-    ok(got[0] == list(HEADERS) and got[1][col['answer']] == item['answer'], '書き出した Excel を読み直すと同じ（シート「問題一覧」）')
+from xlsx_to_content import read_sheet  # noqa: E402
 
-for bad, why in [({**item, 'field': '存在しない分野'}, '分野'), ({**item, 'input': ''}, '必須')]:
+with tempfile.TemporaryDirectory() as d:
+    import json
+    a, b, out = Path(d) / 'a.json', Path(d) / 'b.json', Path(d) / 'out.xlsx'
+    a.write_text(json.dumps([item], ensure_ascii=False), encoding='utf-8')
+    b.write_text(json.dumps([{**item, 'tid': 'N3', 'minutes': None, 'idea': '', 'input': '=1/6'}], ensure_ascii=False), encoding='utf-8')
+    N.main(['', str(a), str(b), str(out)])
+    ws = openpyxl.load_workbook(out)['問題一覧']
+    ok([c.value for c in ws[1]] == list(HEADERS), '書き出した Excel の見出しが管理表と同じ（シート「問題一覧」）')
+    recs = read_sheet(out)   # 取り込み（xlsx_to_content）と同じ読み方
+    ok([r['id'] for r in recs] == [f'II-CAL-{last + 1:03d}', f'II-CAL-{last + 2:03d}'], '複数の JSON を渡すと、ID を続けて振る')
+    r0, r1 = recs
+    ok(r0['q'] == item['q'] and r0['answer'] == item['answer'] and r0['input'] == '1/6' and r0['level'] == 2 and r0['minutes'] == 8,
+       '取り込みで読むと、問題文・答え・入力用の答え・難易度・時間がそのまま')
+    ok(r1['input'] == '=1/6', f'「=」で始まる入力用の答えも数式にならず文字のまま（{r1["input"]!r}）')
+    ok(r1['minutes'] in (None, '') and r0['verified'] in (None, ''), '空の項目は空のまま')
+
+for bad, want in [({**item, 'field': '存在しない分野'}, 'ID の接頭辞が分かりません'), ({**item, 'input': ''}, '必須の項目がありません：input')]:
     try:
         N.build([bad])
-        ok(False, f'{why}の誤りで止まる')
+        ok(False, f'誤りで止まる：{want}')
     except ValueError as e:
-        ok(why in str(e) or 'ID の接頭辞' in str(e), f'{why}の誤りで止まる（{e}）')
+        ok(want in str(e), f'誤りで止まる：{e}')
 
 sys.exit(1 if fail else 0)
