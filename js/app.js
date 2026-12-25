@@ -1228,7 +1228,7 @@ function renderStep() {
 
 function topBar() {
   const done = session.i, total = session.steps.length;
-  return `<h1 class="vh">演習 ${done + 1} / ${total}</h1><div class="player-top">
+  return `<div class="player-top">
     <button class="icon-btn" id="quit" aria-label="中断">×</button>
     <div class="progress"><div style="width:${Math.round(done / total * 100)}%"></div></div>
   </div>`;
