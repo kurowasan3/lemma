@@ -91,7 +91,7 @@ node tools/check_answers.mjs data   # 入力用の答えが読めるか・自己
 node tools/check_katex.cjs          # 数式がすべて描画できるか
 ```
 
-新しい問題をまとめて作ったときは、管理表に入れる前に `python3 tools/validate_new.py 新しい問題.json` で検査できます（書式・KaTeX・入力用の答え・答え列との SymPy 照合・既存問題との重複）。
+新しい問題をまとめて作ったときは、管理表に入れる前に `python3 tools/validate_new.py 新しい問題.json` で検査できます（書式・KaTeX・入力用の答え・答え列との SymPy 照合・既存問題との重複）。検査を通ったら `python3 tools/new_to_xlsx.py 新しい問題.json 新しい問題.xlsx` で管理表と同じ見出しの Excel に書き出し、行を管理表に貼り付けられます（ID は台帳の次の番号を振る。貼る前に管理表に同じ ID が無いことを確かめる。検証の列は空のまま）。
 
 `tools/build_input_answers.sh` は、「答え」列（LaTeX）から入力用の答えを自動で下書きし、SymPy で元の答えと一致するか照合する一式です（初回の一括作成に使用）。
 
