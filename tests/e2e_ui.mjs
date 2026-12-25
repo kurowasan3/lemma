@@ -189,6 +189,18 @@ try {
     await check('テーマ', '.segment.theme button');
     await ctx.close();
   }
+  // 画面ごとのページの題（ハッシュで移っても題が変わる。履歴・タブ・読み上げで画面を見分けられる）
+  {
+    const { ctx, page } = await openPage(browser, { scheme: 'light' });
+    await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    const want = { today: 'Lemma 受験数学', settings: '設定 – Lemma 受験数学', map: '定着度 – Lemma 受験数学', techs: '解法から選ぶ – Lemma 受験数学', 'search=漸化式': '「漸化式」の検索 – Lemma 受験数学', 'tech=case-split': '場合分け – Lemma 受験数学' };
+    for (const [h, t] of Object.entries(want)) {
+      await page.evaluate((x) => { location.hash = x; }, h); await page.waitForTimeout(900);
+      const got = await page.title();
+      if (got !== t) bad(`ページの題 #${h}：「${got}」（期待「${t}」）`);
+    }
+    await ctx.close();
+  }
 } finally {
   await browser.close(); srv.close();
 }
