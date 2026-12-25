@@ -242,6 +242,32 @@ function math(el) {
     ],
     throwOnError: false,
   });
+  ovfScan(el); setTimeout(() => ovfScan(el), 60);   // 描画直後と、挿入・レイアウトのあと
+}
+// 長い数式・表が横にはみ出すとき、続きがある側の端を薄くして「横に動かせる」ことを知らせる（監査 Q-17）。
+// はみ出しているものだけ tabindex を付け、キーボードの矢印でも動かせるようにする。見た目以外（内容・記録）は変えない
+const OVF_SEL = '.katex-display, .qhtml .dm, .qhtml .tbl';
+// 隠れている（閉じた <details>・切り替え前の画面など）ため幅が 0 のものは、見えて幅が付いたときに付け直す
+const ovfRO = typeof ResizeObserver === 'function' ? new ResizeObserver((es) => es.forEach(({ target: x }) => { if (x.clientWidth > 0) { ovfRO.unobserve(x); ovfMark(x); } })) : null;
+function ovfMark(x) {
+  const w = x.clientWidth, over = w > 0 && x.scrollWidth - w > 1;
+  if (!w && ovfRO) ovfRO.observe(x);
+  x.classList.toggle('ovf-l', over && x.scrollLeft > 1);
+  x.classList.toggle('ovf-r', over && x.scrollLeft + w < x.scrollWidth - 1);
+  if (over && !x.hasAttribute('tabindex')) { x.tabIndex = 0; x.dataset.ovf = '1'; x.setAttribute('role', 'region'); x.setAttribute('aria-label', '横に長い式（左右に動かせます）'); }
+  else if (!over && w && x.dataset.ovf) { x.removeAttribute('tabindex'); x.removeAttribute('role'); x.removeAttribute('aria-label'); delete x.dataset.ovf; }   // 画面の幅が変わって収まったとき
+}
+function ovfScan(root) {
+  if (!root || !root.querySelectorAll) return;
+  if (root.matches && root.matches(OVF_SEL)) ovfMark(root);
+  root.querySelectorAll(OVF_SEL).forEach(ovfMark);
+}
+document.addEventListener('scroll', (ev) => { const x = ev.target; if (x && x.matches && x.matches(OVF_SEL)) ovfMark(x); }, { capture: true, passive: true });
+document.addEventListener('toggle', (ev) => ovfScan(ev.target), true);   // 閉じていた <details> を開いたとき
+{
+  let t = 0;
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => ovfScan(document.body), 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ovfScan(document.body));
 }
 function tex(el, src, display = false) {
   if (!window.katex) { el.textContent = src; return; }
