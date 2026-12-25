@@ -910,9 +910,13 @@ function renderSets() {
 
 // ---------- 問題セット・共有リンク・検索 ----------
 const shareURL = (frag) => location.href.split('#')[0] + '#' + frag;
+// クリップボードに書けないとき（https でない・許可されない・古いブラウザ）は、以前は URL を toast に出していたが、
+//   toast は選べないのでコピーできなかった。選んだ状態の URL を出すブラウザの入力欄（prompt）で渡す。
+//   prompt を出さないアプリ内ブラウザもあるので、閉じたあとは今まで通り toast にも出す
 async function copyLink(url) {
-  try { await navigator.clipboard.writeText(url); toast('リンクをコピーしました'); }
-  catch { toast(url); }
+  try { await navigator.clipboard.writeText(url); toast('リンクをコピーしました'); return; } catch { /* 下で渡す */ }
+  try { window.prompt('このリンクをコピーしてください', url); } catch { /* 出せない環境 */ }
+  toast(url);
 }
 async function drawSets() {
   const box = $('#sets');
