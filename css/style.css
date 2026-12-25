@@ -1134,9 +1134,9 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
    v0.35.0 演習：問題を読む・答える（計画 v3 §4.1、Phase 5a）
    ====================================================================== */
 /* 問題を解いているあいだは上の「Lemma」帯を出さない（問題文を上に）。結果画面には出す */
-body.immersive:has(.player-top) { --appbar-h: 0px; }
-body.immersive:has(.player-top)::before { display: none; }
-body.immersive:has(.player-top) .view { padding-top: calc(env(safe-area-inset-top) + 8px); }
+body.immersive.in-player { --appbar-h: 0px; }
+body.immersive.in-player::before { display: none; }
+body.immersive.in-player .view { padding-top: calc(env(safe-area-inset-top) + 8px); }
 
 /* 上の段：×・進み具合・★・n/N・⋯ */
 .player-top { gap: var(--sp-8); margin-bottom: var(--sp-4); min-height: var(--tap); }
