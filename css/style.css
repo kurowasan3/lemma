@@ -1485,10 +1485,10 @@ body[data-tab="search"] #bird { bottom: calc(var(--tabbar-h) + env(safe-area-ins
 .print-doc { margin-top: 20px; }
 .print-doc .pp { padding: 14px 0; border-top: 1px solid var(--line); }
 .print-doc .pp-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin-bottom: 8px; }
-.print-doc .pp-head span { color: var(--muted); font-size: .9em; }
+.print-doc .pp-head span { color: var(--text-2); font-size: .9em; }
 .print-doc .pp-a, .print-doc .pp-k { margin: 6px 0; }
 .print-doc .pp-cover p { margin: 4px 0; }
-.print-doc .pp-small { color: var(--muted); font-size: .9em; }
+.print-doc .pp-small { color: var(--text-2); font-size: .9em; }
 .print-doc .pp-ans h2 { margin-top: 28px; }
 @media print {
   /* 印刷の画面（#print）だけに効かせる。ほかの画面の印刷は変えない */
