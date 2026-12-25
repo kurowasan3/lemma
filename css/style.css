@@ -1295,6 +1295,7 @@ button.c-row.s-exact { margin-bottom: var(--sp-8); border: 2px solid var(--prima
 .r-st { font-weight: var(--fw-semibold); }
 .r-st.ok { color: var(--ok-ink); }
 .r-st.bm { color: var(--warn-ink); }
+.r-st.paid { color: var(--text-2); border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 6px; font-size: .85em; }
 .s-share { display: block; min-height: var(--tap); margin: var(--sp-8) auto 0; font-size: var(--fs-13); }
 /* 「この条件でN問を演習する」：下に固定（タブバーの上） */
 .s-go {
