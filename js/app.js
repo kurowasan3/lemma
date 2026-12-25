@@ -742,13 +742,16 @@ function levelToolbar(pr, onChange) {
   };
 }
 
+// 出題に使う難易度：鍵の掛かった難易度を除く。それしか選んでいないとき（数学探究だけを選んでいた無料の利用者）は、
+// 鍵の無い難易度すべてを使う（保存してある設定は変えない）
+function openLevels(levels) {
+  const open = levels.filter(k => !isLocked({ lv: k }));
+  return open.length ? open : Object.keys(LEVELS).map(Number).filter(k => !isLocked({ lv: k }));
+}
 // 今日の演習：復習（scheduler）＋解法の習熟（mastery.js）＋苦手分野＋新しい問題。解法カードを読み込む前は解法の部分なし
 function todayPlan(pr, weak) {
   const tech = TECH ? { ...candidates(), name: plainName, transferWhy: (id, pid) => transferWhy(ctxFor(TECH.byId.get(id)), pid, plainName(id)) } : null;
-  // 鍵の掛かった難易度しか選んでいないとき（数学探究だけを選んでいた無料の利用者）は、鍵の無い難易度すべてで出す（設定は変えない）
-  const open = pr.levels.filter(k => !isLocked({ lv: k }));
-  const levels = open.length ? open : Object.keys(LEVELS).map(Number).filter(k => !isLocked({ lv: k }));
-  return pickToday(cur(), { levels, size: pr.size, weak: weak ? weak.f.key : null, weakName: weak ? weak.f.name : '', tech });
+  return pickToday(cur(), { levels: openLevels(pr.levels), size: pr.size, weak: weak ? weak.f.key : null, weakName: weak ? weak.f.name : '', tech });
 }
 function planSummary(plan) {
   const c = plan.count;
@@ -780,7 +783,7 @@ function openLevelSheet(onChange) {
   const draw = () => {
     const bar = levelToolbar(pr, () => { draw(); onChange(); });
     $('#lvsheet').innerHTML = `<p class="sheet-label">難易度（複数選べます）</p>${bar.html}
-      <p class="sheet-note">今日の演習・全分野ランダム・分野から選ぶ演習に使います。いまの範囲：<b>${levelsLabel(pr.levels)}・${pr.size}問</b>（${pool({ levels: pr.levels }).length}問から）${pr.levels.some(k => isLocked({ lv: k })) ? '。数学探究は有料会員の機能のため、出題に使いません' : ''}</p>`;
+      <p class="sheet-note">今日の演習・全分野ランダム・分野から選ぶ演習に使います。いまの範囲：<b>${levelsLabel(pr.levels)}・${pr.size}問</b>（${pool({ levels: openLevels(pr.levels) }).length}問から）${pr.levels.some(k => isLocked({ lv: k })) ? '。数学探究は有料会員の機能のため、出題に使いません' : ''}</p>`;
     bar.bind();
   };
   draw();
