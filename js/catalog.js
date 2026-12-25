@@ -143,9 +143,16 @@ export function getProblem(id) {
 export const subjectsWithFields = () =>
   SUBJECT_ORDER.map(s => ({ name: s, fields: FIELDS.filter(f => f.subject === s) })).filter(x => x.fields.length);
 
+// 有料の難易度（数学探究＝5。docs/architecture/paid-features-2026-12.md の P2・D2 の (a) 画面だけの鍵）。
+// 無料の利用者のときだけ app.js が setLockedLevels([5]) にする。鍵の掛かった難易度の問題は、出題・復習・類題に選ばない。
+// データ・記録は変えない（解いた記録は残り、定着度にも出る）
+export let LOCKED_LEVELS = new Set();
+export function setLockedLevels(levels) { LOCKED_LEVELS = new Set(levels || []); }
+export const isLocked = (e) => !!e && LOCKED_LEVELS.has(e.lv);
+
 export function pool({ fields = null, levels = null } = {}) {
   const fs = fields && new Set(fields), ls = levels && new Set(levels);
-  return ENTRIES.filter(e => (!fs || fs.has(e.f)) && (!ls || ls.has(e.lv)));
+  return ENTRIES.filter(e => (!fs || fs.has(e.f)) && (!ls || ls.has(e.lv)) && !isLocked(e));
 }
 
 // 単元が連続しないように並べる（交互練習）
@@ -176,7 +183,7 @@ export function pickPractice(state, { fields = null, levels = null, size = 8 } =
 // 復習：問題ごとの記憶の見込みが下がったもの
 export function dueEntries(state, { fields = null } = {}, now = Date.now()) {
   const fs = fields && new Set(fields);
-  return ENTRIES.filter(e => state.pstat[e.id] && (!fs || fs.has(e.f)))
+  return ENTRIES.filter(e => state.pstat[e.id] && (!fs || fs.has(e.f)) && !isLocked(e))
     .map(e => ({ e, R: retrievability(state.pstat[e.id], now) }))
     .filter(x => x.R < TARGET_R).sort((a, b) => a.R - b.R).map(x => x.e);
 }
@@ -222,7 +229,7 @@ export function pickToday(state, { levels = null, size = 8, weak = null, weakNam
   };
   // 解法の問題から1問：選んだ難易度の中で、未着手をやさしい順（頻出度の高い順）
   const fromTech = (t, pred = () => true) => {
-    const c = t.main.map(id => entryById.get(id)).filter(e => e && !used.has(e.id) && (!lv || lv.has(e.lv)) && !state.problems[e.id] && fieldN(e.f) < fieldCap && pred(e));
+    const c = t.main.map(id => entryById.get(id)).filter(e => e && !used.has(e.id) && (!lv || lv.has(e.lv)) && !isLocked(e) && !state.problems[e.id] && fieldN(e.f) < fieldCap && pred(e));
     c.sort((a, b) => a.lv - b.lv || ((b.v || 2) - (a.v || 2)));
     return c[0] || null;
   };
@@ -287,7 +294,7 @@ export function similarTo(state, id, exclude = [], techOf = null) {
   const main0 = new Set(mainOf(id));
   let best = null, bestKey = null;
   for (const e of ENTRIES) {
-    if (e.f !== e0.f || ex.has(e.id) || e.kind === 'builtin') continue;
+    if (e.f !== e0.f || ex.has(e.id) || e.kind === 'builtin' || isLocked(e)) continue;
     const d = Math.abs(e.lv - e0.lv);
     if (d > 1) continue;
     const common = (e.tg || []).filter(t => tg0.has(t)).length
