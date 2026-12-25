@@ -210,3 +210,35 @@ export function techCandidates(state, techs, entryById, now = Date.now(), ctxOf 
   }).sort((a, b) => ms.get(b.id).full.length - ms.get(a.id).full.length);
   return { ms, review, fresh, transfer, targets };
 }
+
+// ---------- 解く前に「主な解法」を選ぶ（任意の練習） ----------
+// 管理表で人が主な解法を指定した問題（tech.manual）だけで出す。自動推定の結びつきでは、正解そのものが不確かなので出さない。
+// 誤りの選択肢は、正解と取り違えやすいもの（rel → 同じ分野 → 同じ種類）から選ぶ。次のものは選ばない：
+//   - この問題に結びつく解法（補助の解法を含む。正解とも言えてしまう）
+//   - 正解の別解（alt）・正解を別解に持つ解法
+//   - 「基本の技法」「問題解決の方針」（どの問題にも部分的に当てはまり、誤りと言い切れない）
+//   - 主な解法として結びつく問題が無いカード
+// 並びは問題 ID から決める（開き直しても同じ並び。毎回変わると位置で覚えられない代わりに、比べにくくなるため）
+export const PICK_SIZE = 4;
+const GENERIC_KINDS = new Set(['basic', 'strategy']);
+function seedOf(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+export function pickOptions(tech, pid) {
+  if (!tech || !tech.manual || !tech.manual.has(pid)) return null;
+  const linked = tech.byProblem.get(pid) || [];
+  const mains = linked.filter(x => x.main);
+  if (mains.length !== 1) return null;                 // 主な解法が無い・複数のときは出さない
+  const answer = tech.byId.get(mains[0].id);
+  if (!answer) return null;
+  const skip = new Set([...linked.map(x => x.id), ...(answer.alt || [])]);
+  const usable = t => t && !skip.has(t.id) && !GENERIC_KINDS.has(t.kind) && (t.main || []).length > 0 && !(t.alt || []).includes(answer.id);
+  const out = [];
+  const add = t => { if (out.length < PICK_SIZE - 1 && usable(t) && !out.includes(t)) out.push(t); };
+  for (const id of answer.rel || []) add(tech.byId.get(id));
+  for (const t of tech.list) if (t.group === answer.group) add(t);
+  for (const t of tech.list) if (t.kind === answer.kind) add(t);
+  if (out.length < PICK_SIZE - 1) return null;
+  const opts = [answer, ...out];
+  let s = seedOf(pid);
+  for (let i = opts.length - 1; i > 0; i--) { s = Math.imul(s ^ (s >>> 15), 2246822519) >>> 0; const j = s % (i + 1); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+  return { answer, options: opts };
+}

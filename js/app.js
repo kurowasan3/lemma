@@ -29,7 +29,7 @@ import {
   LEVELS, FIELDS, ENTRIES, META, fieldByKey, entryById, loadCatalog, ensureBodies, getBody,
   subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques,
 } from './catalog.js';
-import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
+import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, pickOptions, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 import { currentView, archivedOf, logTag, statTag, currentStat, isCurrentLog } from './revisions.js';
 
 const VERSION = '0.70.15';
@@ -1795,7 +1795,11 @@ function renderWritten(step, e) {
   const useChoice = mode === 'choice' && !!spec && Array.isArray(b.ch) && b.ch.some(Boolean);
   const t0 = Date.now();
   currentFigure = b.fg ? { fg: b.fg, revealed: () => !!a.revealed } : null;
-  const a = { conf: null, hint: false, revealed: false, sg: null, feel: null, log: null, min: null, attempts: 0, results: null, firstAllOk: null, disputes: [] };
+  const a = { conf: null, hint: false, pick: false, picked: false, revealed: false, sg: null, feel: null, log: null, min: null, attempts: 0, results: null, firstAllOk: null, disputes: [] };
+  // 解く前に主な解法を選ぶ（任意）：解法を知らされていない演習で、人が主な解法を指定した問題だけ。選んだ結果は記録に残さない
+  // 解法カードの読み込みが問題の表示より遅いことがある（共有リンクで開いたときなど）ので、読み込めてから一度だけ決める
+  let pickQ;
+  const pickOf = () => pickQ !== undefined ? pickQ : !TECH ? null : (pickQ = recallMain(e.id) ? pickOptions(TECH, e.id) : null);
   // 入力欄の状態：fields[k] = { f, part, mode: 'plain'|'cases', text, rows }
   const fields = [];
   if (spec) spec.parts.forEach((p, pi) => p.fields.forEach(f => fields.push({ f, part: p.n, pi, mode: 'plain', text: '', rows: [{ cond: '', val: '' }, { cond: '', val: '' }] })));
@@ -1974,7 +1978,8 @@ function renderWritten(step, e) {
     const box = $('#actions');
     $('#abar')?.classList.toggle('is-done', !!a.revealed);
     if (a.revealed) { box.innerHTML = ''; return; }
-    const hintBtn = b.k && !a.hint ? `<button class="btn ghost" id="hint">${ICON.hint} ヒント：考え方</button>` : '';
+    const hintBtn = (b.k && !a.hint ? `<button class="btn ghost" id="hint">${ICON.hint} ヒント：考え方</button>` : '')
+      + (pickOf() && !a.pick ? '<button class="btn ghost" id="pickbtn">解法を選んでみる</button>' : '');
     if (!spec) {
       box.innerHTML = `${hintBtn}<button class="btn primary" id="reveal" ${a.conf ? '' : 'disabled'}>答え合わせ</button>`;
       $('#reveal').addEventListener('click', () => reveal());
@@ -1994,6 +1999,38 @@ function renderWritten(step, e) {
       math(h);
       actions();
     });
+    $('#pickbtn')?.addEventListener('click', openPick);
+  }
+
+  function openPick() {
+    a.pick = true;
+    const h = document.createElement('div');
+    h.className = 'pick fade-in';
+    h.id = 'pick';
+    h.innerHTML = `<p class="small" style="margin:0 0 8px"><b>解法を選ぶ</b>この問題の解説で主に使う解法はどれ？<span class="muted">（任意・選ぶと主な解法が分かるので、ヒントを使ったものとして記録します）</span></p>
+      <div class="pick-opts" role="group" aria-label="解法の選択肢">${pickQ.options.map((t, i) => `<button class="btn" data-i="${i}">${techText(t.name)}</button>`).join('')}</div>
+      <p class="small pick-msg" id="pickmsg" aria-live="polite"></p>`;
+    $('#hints').appendChild(h);
+    math(h);
+    actions();
+    $$('#pick [data-i]').forEach(btn => btn.addEventListener('click', () => {
+      const chosen = pickQ.options[+btn.dataset.i];
+      const right = chosen === pickQ.answer;
+      a.picked = true;   // 主な解法と着眼点を見たので、ヒントを使った回として採点・記録する（h=1。記録の形は変えない）
+      $$('#pick [data-i]').forEach(x => {
+        const t = pickQ.options[+x.dataset.i];
+        x.disabled = true;
+        x.classList.toggle('ok', t === pickQ.answer);
+        x.classList.toggle('ng', x === btn && !right);
+        if (t === pickQ.answer) x.setAttribute('aria-label', `${plainName(t.id)}（解説の主な解法）`);
+        else if (x === btn) x.setAttribute('aria-label', `${plainName(t.id)}（選んだ解法）`);
+      });
+      const tn = techText(pickQ.answer.name);
+      $('#pickmsg').innerHTML = (right ? `<b>そのとおり。</b>解説の主な解法は「${tn}」です。` : `解説で主に使うのは「${tn}」です。選んだ解法で解ける場合もあります。`)
+        + (pickQ.answer.cue ? `<br><span class="muted">着眼点：</span>${techText(pickQ.answer.cue)}` : '');
+      math($('#pickmsg'));
+      play(right ? 'correct' : 'tap');
+    }));
   }
 
   function checkOne(x) {
@@ -2126,7 +2163,7 @@ function renderWritten(step, e) {
   function autoBanner() {
     const autoRes = (a.results || []).filter(r => r && r.ok !== null);
     const autoAll = autoRes.every(r => r.ok);
-    return `<div class="result ${autoAll ? 'ok' : 'ng'} fade-in"><span class="mark">${autoAll ? ICON.ok : ICON.ng}</span><div>${autoAll ? (a.attempts > 1 ? '正解（2回目以降）' : '正解') : `${useChoice ? '答え' : '入力した答え'}：${autoRes.filter(r => r.ok).length} / ${autoRes.length} 正解`}${a.hint ? '<small>ヒントあり</small>' : ''}</div></div>`;
+    return `<div class="result ${autoAll ? 'ok' : 'ng'} fade-in"><span class="mark">${autoAll ? ICON.ok : ICON.ng}</span><div>${autoAll ? (a.attempts > 1 ? '正解（2回目以降）' : '正解') : `${useChoice ? '答え' : '入力した答え'}：${autoRes.filter(r => r.ok).length} / ${autoRes.length} 正解`}${a.hint || a.picked ? '<small>ヒントあり</small>' : ''}</div></div>`;
   }
   // 「判定がおかしい？」で採点が変わったとき：記録と表示を直す（復習の予定は、この回の前の状態から計算し直す）
   function regrade() {
@@ -2148,7 +2185,7 @@ function renderWritten(step, e) {
   function gradeOf(sg) {
     // 選択式で正解したときは、思い出して書けたときより定着が弱いとみて「確実」でも 3 まで。
     // 自信なしで正解したときは「ヒントあり」と同じ 2（早めに復習）
-    return sg === 'full' ? (a.hint || a.attempts > 1 || a.conf === 'low' ? 2 : a.conf === 'high' && !useChoice ? 4 : 3) : sg === 'part' ? 2 : 1;
+    return sg === 'full' ? (a.hint || a.picked || a.attempts > 1 || a.conf === 'low' ? 2 : a.conf === 'high' && !useChoice ? 4 : 3) : sg === 'part' ? 2 : 1;
   }
 
   function grade(selfSg) {
@@ -2159,7 +2196,7 @@ function renderWritten(step, e) {
     a.prevStat = currentStat(state.pstat[e.id], e);
     $$('#self button').forEach(x => { x.disabled = true; x.classList.toggle('on', x.dataset.g === selfSg); });
     play(sg === 'full' ? 'full' : sg === 'part' ? 'part' : 'wrong');
-    a.log = recordResult(e.id, gradeOf(sg), { h: a.hint ? 1 : 0, c: a.conf, ok: sg === 'full', sg, min: a.min, in: spec ? 1 : 0, md: useChoice ? 'choice' : spec ? 'input' : 'self', disp: a.disputes.length ? a.disputes.slice() : undefined });
+    a.log = recordResult(e.id, gradeOf(sg), { h: a.hint || a.picked ? 1 : 0, c: a.conf, ok: sg === 'full', sg, min: a.min, in: spec ? 1 : 0, md: useChoice ? 'choice' : spec ? 'input' : 'self', disp: a.disputes.length ? a.disputes.slice() : undefined });
     const after = $('#after');
     after.innerHTML = `
       <div class="verdict v-${sg} fade-in">${ICON[sg]}<b>${SELF.find(x => x.id === sg).label}</b></div>
