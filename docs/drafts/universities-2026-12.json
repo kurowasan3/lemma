@@ -1,7 +1,7 @@
 {
- "status": "draft",
+ "status": "reviewed",
  "generated": "2026-12-25",
- "purpose": "志望大学に合わせた PDF の問題選び（docs/architecture/paid-features-2026-12.md の D4）。運営者の確認が済むまでアプリは読まない",
+ "purpose": "志望大学に合わせた PDF の問題選び（docs/architecture/paid-features-2026-12.md の D4）",
  "scale": {
   "fieldWeights": "0=まれ・範囲外 1=ときどき 2=よく出る 3=ほぼ毎年",
   "levelBand": "Lemma の難易度 0〜5 の範囲"
@@ -69,7 +69,7 @@
    ],
    "confidence": "low",
    "unverified": "分野別の傾向は予備校の分析を取得できず、背景知識による推定。年ごとの出題分野は未確認。大問数は公式でない記事のみ。",
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "kyoto",
@@ -137,7 +137,7 @@
    ],
    "confidence": "medium",
    "unverified": "150分は時間割表の文字化けからの読み取り。2021〜2024年の分野は未確認。予備校の分析は未取得。",
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "isct",
@@ -200,7 +200,7 @@
    ],
    "confidence": "low",
    "unverified": "180分・300点は検索結果の要約（R9理学院）のみで、R7・R8と他の学院は未確認。2021〜2025年の傾向は旧東工大についての背景知識による推定。統合の前後で出題が続いているかは未確認。",
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "hitotsubashi",
@@ -273,7 +273,7 @@
    ],
    "confidence": "medium",
    "unverified": "学部別の数学の配点は未確認。2021〜2022年の傾向と予備校の分析は未確認。",
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "osaka",
@@ -336,7 +336,7 @@
    ],
    "confidence": "medium",
    "unverified": "150分は理学部のR8時間割だけで確認（工学部・基礎工学部は未確認）。5問はR7だけで確認。2021〜2024年の傾向と予備校の分析は未確認。",
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "nagoya",
@@ -394,7 +394,7 @@
    ],
    "confidence": "low",
    "unverified": "配点（学部別）・年度別の出題内容は未確認。重みは対策サイトと一般知識からの推定。公式集が付くことは公式の要項で未確認。",
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "tohoku",
@@ -452,7 +452,7 @@
    ],
    "confidence": "low",
    "unverified": "配点（学部別の可能性）・年度別の分野の内訳は未確認。重みは対策サイトと一般知識からの推定。",
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "kyushu",
@@ -520,7 +520,7 @@
    ],
    "confidence": "medium",
    "unverified": "配点・2021〜2024年の内容は未確認。2026年の内容は検索結果の要約。対策サイトの『数IIIと複素数平面が最頻出』は2025年の公式の配分と一致しない。重みは推定。",
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "waseda",
@@ -578,7 +578,7 @@
    ],
    "confidence": "low",
    "unverified": "120分・大問4題は一般知識で要項は未確認。配点・2025年以外の内容・公式PDFの全文は未確認。2024年の内容は検索結果の要約。重みは推定。",
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "keio",
@@ -636,7 +636,9 @@
    ],
    "confidence": "low",
    "unverified": "大問数・出題形式・公式の入試要項は未確認（公式 PDF は 404）。年度別の内容は未確認。重みはほぼ一般知識による推定。",
-   "reviewed": false
+   "reviewed": true
   }
- ]
+ ],
+ "reviewedOn": "2026-12-25",
+ "display": "大学名は画面・PDF・公開ページに出さない（運営者の決定 2026-12-25。志望校のレベルを問わず使えるという Lemma の理念のため）。選ぶ・印刷するときは、重みから作る中立の名前（例：「整数・確率・数III積分 重視」）を使う"
 }
