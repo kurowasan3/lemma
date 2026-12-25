@@ -1,0 +1,642 @@
+{
+ "status": "draft",
+ "generated": "2026-12-25",
+ "purpose": "志望大学に合わせた PDF の問題選び（docs/architecture/paid-features-2026-12.md の D4）。運営者の確認が済むまでアプリは読まない",
+ "scale": {
+  "fieldWeights": "0=まれ・範囲外 1=ときどき 2=よく出る 3=ほぼ毎年",
+  "levelBand": "Lemma の難易度 0〜5 の範囲"
+ },
+ "caveat": "大学の過去問ではない。予備校の分析ページは取得できず、重みの多くは公式の出題意図と一般知識からの推定。confidence と unverified を必ず確認すること",
+ "universities": [
+  {
+   "id": "tokyo",
+   "name": "東京大学",
+   "track": "理科",
+   "exam": {
+    "minutes": 150,
+    "questions": 6,
+    "scope": "数Ⅰ・Ⅱ・Ⅲ・A（全範囲）、数B（数列・統計的な推測）、数C（ベクトル・平面上の曲線と複素数平面）。理科一〜三類で120点",
+    "confirmed": false
+   },
+   "fieldWeights": {
+    "I-01": 0,
+    "I-02": 0,
+    "I-03": 0,
+    "I-04": 0,
+    "A-05": 3,
+    "A-06": 1,
+    "A-07": 3,
+    "II-08": 2,
+    "II-09": 2,
+    "II-10": 1,
+    "II-11": 1,
+    "II-12": 1,
+    "B-13": 2,
+    "B-14": 1,
+    "III-15": 2,
+    "III-16": 2,
+    "III-17": 3,
+    "C-18": 2,
+    "C-19": 2,
+    "X-20": 2
+   },
+   "levelBand": [
+    3,
+    5
+   ],
+   "techniques": [
+    "count",
+    "mod",
+    "parity",
+    "prob-recurrence",
+    "integral-bound",
+    "volume-section",
+    "ineq-proof",
+    "max-min-param"
+   ],
+   "notes": "整数・確率・数IIIの微積分（面積・体積・不等式の評価）が主軸。融合的な設問が多く、計算量と論証の両方が重い。統計的な推測は範囲内だが出題はまれとみる。",
+   "sources": [
+    {
+     "url": "https://www.U-Tokyo.ac.jp/content/400227961.pdf",
+     "what": "R7予告・補遺：理科の数学150分・120点、出題範囲",
+     "official": true
+    },
+    {
+     "url": "https://resemom.jp/article/2026/11/19/88375.html",
+     "what": "河合塾講師へのインタビュー：理系150分・6問（大問数の裏付けのみ）",
+     "official": false
+    }
+   ],
+   "confidence": "low",
+   "unverified": "分野別の傾向は予備校の分析を取得できず、背景知識による推定。年ごとの出題分野は未確認。大問数は公式でない記事のみ。",
+   "reviewed": false
+  },
+  {
+   "id": "kyoto",
+   "name": "京都大学",
+   "track": "理系",
+   "exam": {
+    "minutes": 150,
+    "questions": 6,
+    "scope": "数Ⅰ・Ⅱ・Ⅲ・A（全範囲）、数B（数列のみ）、数C（ベクトル・平面上の曲線と複素数平面）。統計的な推測は範囲外",
+    "confirmed": false
+   },
+   "fieldWeights": {
+    "I-01": 0,
+    "I-02": 0,
+    "I-03": 0,
+    "I-04": 0,
+    "A-05": 3,
+    "A-06": 2,
+    "A-07": 3,
+    "II-08": 2,
+    "II-09": 2,
+    "II-10": 1,
+    "II-11": 1,
+    "II-12": 1,
+    "B-13": 1,
+    "B-14": 0,
+    "III-15": 2,
+    "III-16": 3,
+    "III-17": 3,
+    "C-18": 3,
+    "C-19": 2,
+    "X-20": 1
+   },
+   "levelBand": [
+    3,
+    4
+   ],
+   "techniques": [
+    "mod",
+    "parity",
+    "prob-recurrence",
+    "count",
+    "inner-product",
+    "position-vector",
+    "locus",
+    "integral-bound"
+   ],
+   "notes": "確率・整数・空間ベクトルと空間図形・数IIIの微積分がほぼ毎年出る。公式の出題意図（R7・R8）は、答えに至る論理の記述を重視すると明示。",
+   "sources": [
+    {
+     "url": "https://www.kyoto-u.ac.jp/sites/default/files/inline-files/admissionsundergradpast_eqR07_eqdocumentsR07_3M04-fa877291099b827b01bb54be3f57c828.pdf",
+     "what": "R7理系数学の出題意図（複素数と数IIIの積分・整数・数IIIの微分・空間ベクトル・空間座標と2次曲線・確率）",
+     "official": true
+    },
+    {
+     "url": "https://www.kyoto-u.ac.jp/sites/default/files/inline-files/admissionsundergradpast_eqR08_eqdocumentsR08_3_M04-c07252a84dded205bf1b783c16958a54.pdf",
+     "what": "R8理系数学の出題意図（数IIIの微分・空間ベクトル・整数・平面図形・数IIIの積分・確率）",
+     "official": true
+    },
+    {
+     "url": "https://www.kyoto-u.ac.jp/sites/default/files/inline-files/ippanbosyuyokoR8_all-52cb31b1c0bbdc1bcd0b0a9bb4c2e70f.pdf",
+     "what": "R8募集要項：理系数学の範囲（統計を含まない）",
+     "official": true
+    }
+   ],
+   "confidence": "medium",
+   "unverified": "150分は時間割表の文字化けからの読み取り。2021〜2024年の分野は未確認。予備校の分析は未取得。",
+   "reviewed": false
+  },
+  {
+   "id": "isct",
+   "name": "東京科学大学（旧・東京工業大学）",
+   "track": "理工系",
+   "exam": {
+    "minutes": 180,
+    "questions": 5,
+    "scope": "数Ⅰ・Ⅱ・Ⅲ・A、数B（数列）、数C（ベクトル・平面上の曲線と複素数平面）。理学院で300点（R9）",
+    "confirmed": false
+   },
+   "fieldWeights": {
+    "I-01": 0,
+    "I-02": 0,
+    "I-03": 0,
+    "I-04": 0,
+    "A-05": 2,
+    "A-06": 1,
+    "A-07": 2,
+    "II-08": 3,
+    "II-09": 1,
+    "II-10": 1,
+    "II-11": 1,
+    "II-12": 1,
+    "B-13": 2,
+    "B-14": 0,
+    "III-15": 3,
+    "III-16": 2,
+    "III-17": 3,
+    "C-18": 2,
+    "C-19": 3,
+    "X-20": 2
+   },
+   "levelBand": [
+    4,
+    5
+   ],
+   "techniques": [
+    "complex-rotation",
+    "de-moivre",
+    "integral-bound",
+    "squeeze",
+    "parts",
+    "recurrence",
+    "vieta",
+    "count"
+   ],
+   "notes": "統合（2024年10月）後も、前期の数学は旧東工大に近い形式とみられる。複素数平面・数IIIの積分と極限・方程式の論証が目立つ。R8の出題意図は論証力と本質を見抜く力を重視。",
+   "sources": [
+    {
+     "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+     "what": "R8理工系の問題・出題意図へのリンク（2021〜2025年分は掲載なし）",
+     "official": true
+    },
+    {
+     "url": "https://admissions.isct.ac.jp/plugins/cms/component_download_file.php?type=1&pageId=3119&contentsId=&contentsDataId=&prevId=&key=acfc853677e796c3dd7f13ab55af352c.pdf&fileName=【数学】R8一般選抜出題意図",
+     "what": "R8数学の出題意図（5問：論証と方程式・場合の数・初等幾何とベクトル・複素数と漸化式・積分の極限）",
+     "official": true
+    }
+   ],
+   "confidence": "low",
+   "unverified": "180分・300点は検索結果の要約（R9理学院）のみで、R7・R8と他の学院は未確認。2021〜2025年の傾向は旧東工大についての背景知識による推定。統合の前後で出題が続いているかは未確認。",
+   "reviewed": false
+  },
+  {
+   "id": "hitotsubashi",
+   "name": "一橋大学",
+   "track": "前期（商・経済・法・社会・ソーシャル・データサイエンス）",
+   "exam": {
+    "minutes": 120,
+    "questions": 5,
+    "scope": "数Ⅰ・Ⅱ・A（全範囲）、数B（数列）、数C（ベクトル）。前期は数Ⅲを含まない",
+    "confirmed": true
+   },
+   "fieldWeights": {
+    "I-01": 1,
+    "I-02": 1,
+    "I-03": 0,
+    "I-04": 0,
+    "A-05": 3,
+    "A-06": 0,
+    "A-07": 3,
+    "II-08": 2,
+    "II-09": 2,
+    "II-10": 0,
+    "II-11": 1,
+    "II-12": 3,
+    "B-13": 2,
+    "B-14": 0,
+    "III-15": 0,
+    "III-16": 0,
+    "III-17": 0,
+    "C-18": 2,
+    "C-19": 0,
+    "X-20": 1
+   },
+   "levelBand": [
+    2,
+    4
+   ],
+   "techniques": [
+    "diophantine",
+    "mod",
+    "area",
+    "complement",
+    "count",
+    "tangent",
+    "max-min-param",
+    "vieta"
+   ],
+   "notes": "数Ⅲを含まない範囲で、整数・確率と場合の数・数IIの微分積分（面積・最小値）がほぼ毎年出る。空間ベクトルや数列も絡み、完答を目指す記述式。",
+   "sources": [
+    {
+     "url": "https://juken.hit-u.ac.jp/admission/info/guidelines/files/R7ippan_youkou.pdf",
+     "what": "R7要項：前期の数学120分・範囲・数学を課す学部",
+     "official": true
+    },
+    {
+     "url": "https://juken.hit-u.ac.jp/admission/info/files/R7_02_suugaku_zenki_ito.pdf",
+     "what": "R7前期数学の出題意図",
+     "official": true
+    },
+    {
+     "url": "https://juken.hit-u.ac.jp/admission/info/files/R6_02_suugaku_zenki_ito.pdf",
+     "what": "R6の出題意図（整数・放物線と面積・4次式・空間のひし形・確率）",
+     "official": true
+    },
+    {
+     "url": "https://juken.hit-u.ac.jp/admission/info/files/R5-02_suugaku_zenki_ito.pdf",
+     "what": "R5の出題意図（二項係数と整数・接線・四面体の体積・格子点・確率）",
+     "official": true
+    }
+   ],
+   "confidence": "medium",
+   "unverified": "学部別の数学の配点は未確認。2021〜2022年の傾向と予備校の分析は未確認。",
+   "reviewed": false
+  },
+  {
+   "id": "osaka",
+   "name": "大阪大学",
+   "track": "理系（理・工・基礎工など）",
+   "exam": {
+    "minutes": 150,
+    "questions": 5,
+    "scope": "数Ⅰ・Ⅱ・Ⅲ、数A（図形の性質・場合の数と確率）、数B（数列）、数C（ベクトル・平面上の曲線と複素数平面）。統計は範囲外",
+    "confirmed": false
+   },
+   "fieldWeights": {
+    "I-01": 0,
+    "I-02": 0,
+    "I-03": 0,
+    "I-04": 0,
+    "A-05": 2,
+    "A-06": 1,
+    "A-07": 2,
+    "II-08": 1,
+    "II-09": 1,
+    "II-10": 1,
+    "II-11": 1,
+    "II-12": 2,
+    "B-13": 2,
+    "B-14": 0,
+    "III-15": 2,
+    "III-16": 2,
+    "III-17": 3,
+    "C-18": 3,
+    "C-19": 2,
+    "X-20": 2
+   },
+   "levelBand": [
+    3,
+    4
+   ],
+   "techniques": [
+    "inner-product",
+    "prob-recurrence",
+    "recurrence",
+    "integral-bound",
+    "squeeze",
+    "position-vector",
+    "max-min-param",
+    "count"
+   ],
+   "notes": "平面・空間ベクトル、確率と漸化式の融合、数IIIの積分と極限が中心。標準〜やや難の5題で、論証や不等式による評価も問われる。",
+   "sources": [
+    {
+     "url": "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/9o1vy3/@@download/file",
+     "what": "R7理系数学の出題意図（5問）",
+     "official": true
+    },
+    {
+     "url": "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/UOsaka_youkou2026.pdf/@@download/file",
+     "what": "R8要項：理学部の数学の範囲と時間割（9:00〜11:30）",
+     "official": true
+    }
+   ],
+   "confidence": "medium",
+   "unverified": "150分は理学部のR8時間割だけで確認（工学部・基礎工学部は未確認）。5問はR7だけで確認。2021〜2024年の傾向と予備校の分析は未確認。",
+   "reviewed": false
+  },
+  {
+   "id": "nagoya",
+   "name": "名古屋大学",
+   "track": "理系",
+   "exam": {
+    "minutes": 150,
+    "questions": 4,
+    "scope": "数I・II・III・A・B・C（数列・ベクトル・複素数平面を含む）。全問記述式、数学公式集が付く",
+    "confirmed": false
+   },
+   "fieldWeights": {
+    "I-01": 0,
+    "I-02": 0,
+    "I-03": 0,
+    "I-04": 0,
+    "A-05": 3,
+    "A-06": 1,
+    "A-07": 2,
+    "II-08": 1,
+    "II-09": 1,
+    "II-10": 1,
+    "II-11": 1,
+    "II-12": 1,
+    "B-13": 2,
+    "B-14": 0,
+    "III-15": 2,
+    "III-16": 2,
+    "III-17": 3,
+    "C-18": 2,
+    "C-19": 2,
+    "X-20": 3
+   },
+   "levelBand": [
+    3,
+    4
+   ],
+   "techniques": [
+    "integral-func",
+    "prob-recurrence",
+    "count",
+    "mod",
+    "volume-section",
+    "complex-rotation",
+    "recurrence",
+    "ivt"
+   ],
+   "notes": "微積分は毎年、確率・整数・数列も頻出。分野をまたぐ融合問題が多く、後半の大問に難問が置かれる傾向。",
+   "sources": [
+    {
+     "url": "https://jyuke-labo.com/daigakujyukentaisaku/nagoyadaigaku/suugaku/",
+     "what": "150分・大問4題・記述式、微積分と確率が頻出、融合問題、公式集付き（対策サイト）",
+     "official": false
+    }
+   ],
+   "confidence": "low",
+   "unverified": "配点（学部別）・年度別の出題内容は未確認。重みは対策サイトと一般知識からの推定。公式集が付くことは公式の要項で未確認。",
+   "reviewed": false
+  },
+  {
+   "id": "tohoku",
+   "name": "東北大学",
+   "track": "理系",
+   "exam": {
+    "minutes": 150,
+    "questions": 6,
+    "scope": "数I・II・III・A・B・C。全問記述式",
+    "confirmed": false
+   },
+   "fieldWeights": {
+    "I-01": 0,
+    "I-02": 0,
+    "I-03": 0,
+    "I-04": 0,
+    "A-05": 3,
+    "A-06": 1,
+    "A-07": 1,
+    "II-08": 1,
+    "II-09": 2,
+    "II-10": 1,
+    "II-11": 1,
+    "II-12": 1,
+    "B-13": 2,
+    "B-14": 0,
+    "III-15": 2,
+    "III-16": 2,
+    "III-17": 3,
+    "C-18": 2,
+    "C-19": 3,
+    "X-20": 2
+   },
+   "levelBand": [
+    2,
+    3
+   ],
+   "techniques": [
+    "count",
+    "prob-recurrence",
+    "area",
+    "volume-section",
+    "complex-rotation",
+    "recurrence",
+    "inverse-image",
+    "tangent"
+   ],
+   "notes": "大問6題。確率と微積分が頻出で、複素数・数列・図形と方程式も出やすい。標準〜入試標準の問題を多くこなす形式。",
+   "sources": [
+    {
+     "url": "https://jyuke-labo.com/daigakujyukentaisaku/touhokudaigaku/suugaku/",
+     "what": "150分・大問6題・記述式、確率・微積分が頻出、複素数・数列・図形と方程式も出やすい（対策サイト、2026年度入試向け）",
+     "official": false
+    }
+   ],
+   "confidence": "low",
+   "unverified": "配点（学部別の可能性）・年度別の分野の内訳は未確認。重みは対策サイトと一般知識からの推定。",
+   "reviewed": false
+  },
+  {
+   "id": "kyushu",
+   "name": "九州大学",
+   "track": "理系",
+   "exam": {
+    "minutes": 150,
+    "questions": 5,
+    "scope": "数I・II・III・A・B・C。全問記述式",
+    "confirmed": false
+   },
+   "fieldWeights": {
+    "I-01": 0,
+    "I-02": 1,
+    "I-03": 0,
+    "I-04": 0,
+    "A-05": 3,
+    "A-06": 1,
+    "A-07": 2,
+    "II-08": 2,
+    "II-09": 1,
+    "II-10": 1,
+    "II-11": 1,
+    "II-12": 1,
+    "B-13": 1,
+    "B-14": 0,
+    "III-15": 2,
+    "III-16": 2,
+    "III-17": 3,
+    "C-18": 2,
+    "C-19": 2,
+    "X-20": 2
+   },
+   "levelBand": [
+    2,
+    3
+   ],
+   "techniques": [
+    "area",
+    "volume-section",
+    "count",
+    "mod",
+    "complex-rotation",
+    "vieta",
+    "recurrence",
+    "inner-product"
+   ],
+   "notes": "標準レベル中心で計算力も問う。2025年は空間ベクトル・三角関数の積分・整数の剰余・平面幾何・場合分けの数え上げ、2026年は空間ベクトルと2次曲線・複素数と回転体・確率と漸化式など。",
+   "sources": [
+    {
+     "url": "https://www.kyushu-u.ac.jp/f/61089/2025_ito_sugaku_kyudai.pdf",
+     "what": "2025年度の出題意図（大問1〜5の内容）",
+     "official": true
+    },
+    {
+     "url": "https://www.kyushu-u.ac.jp/f/65351/2026_ito_sugaku_kyudai.pdf",
+     "what": "2026年度の出題意図",
+     "official": true
+    },
+    {
+     "url": "https://jyuke-labo.com/daigakujyukentaisaku/kyushudaigaku/suugaku/",
+     "what": "150分・大問5題・記述式、標準中心（対策サイト）",
+     "official": false
+    }
+   ],
+   "confidence": "medium",
+   "unverified": "配点・2021〜2024年の内容は未確認。2026年の内容は検索結果の要約。対策サイトの『数IIIと複素数平面が最頻出』は2025年の公式の配分と一致しない。重みは推定。",
+   "reviewed": false
+  },
+  {
+   "id": "waseda",
+   "name": "早稲田大学",
+   "track": "基幹・創造・先進理工",
+   "exam": {
+    "minutes": 120,
+    "questions": 4,
+    "scope": "数I・II・III・A・B・C。記述式",
+    "confirmed": false
+   },
+   "fieldWeights": {
+    "I-01": 0,
+    "I-02": 0,
+    "I-03": 0,
+    "I-04": 0,
+    "A-05": 2,
+    "A-06": 0,
+    "A-07": 2,
+    "II-08": 2,
+    "II-09": 2,
+    "II-10": 1,
+    "II-11": 1,
+    "II-12": 1,
+    "B-13": 2,
+    "B-14": 0,
+    "III-15": 2,
+    "III-16": 2,
+    "III-17": 3,
+    "C-18": 2,
+    "C-19": 2,
+    "X-20": 3
+   },
+   "levelBand": [
+    3,
+    4
+   ],
+   "techniques": [
+    "area",
+    "integral-func",
+    "recurrence",
+    "prob-recurrence",
+    "complex-rotation",
+    "max-min-param",
+    "inner-product",
+    "contradiction"
+   ],
+   "notes": "大問4題。微積分を軸に、複素数平面・数列と漸化式・確率・ベクトルが入れ替わりで出る。2025年は複素数平面と図形、対数関数と面積の最大化、漸化式、有理点。",
+   "sources": [
+    {
+     "url": "https://www.waseda.jp/inst/admission/assets/uploads/2025/06/262728_2025_ippan_sugaku.pdf",
+     "what": "2025年度の出題意図（大問I〜IIIの内容）",
+     "official": true
+    }
+   ],
+   "confidence": "low",
+   "unverified": "120分・大問4題は一般知識で要項は未確認。配点・2025年以外の内容・公式PDFの全文は未確認。2024年の内容は検索結果の要約。重みは推定。",
+   "reviewed": false
+  },
+  {
+   "id": "keio",
+   "name": "慶應義塾大学",
+   "track": "理工学部",
+   "exam": {
+    "minutes": 120,
+    "questions": 4,
+    "scope": "数I・II・III・A・B・C。結果のみの問題と記述式の混在（未確認）",
+    "confirmed": false
+   },
+   "fieldWeights": {
+    "I-01": 0,
+    "I-02": 0,
+    "I-03": 0,
+    "I-04": 0,
+    "A-05": 2,
+    "A-06": 0,
+    "A-07": 1,
+    "II-08": 1,
+    "II-09": 1,
+    "II-10": 1,
+    "II-11": 1,
+    "II-12": 1,
+    "B-13": 2,
+    "B-14": 0,
+    "III-15": 2,
+    "III-16": 2,
+    "III-17": 3,
+    "C-18": 2,
+    "C-19": 2,
+    "X-20": 2
+   },
+   "levelBand": [
+    2,
+    3
+   ],
+   "techniques": [
+    "area",
+    "volume-section",
+    "integral-func",
+    "prob-recurrence",
+    "count",
+    "recurrence",
+    "complex-rotation",
+    "inner-product"
+   ],
+   "notes": "微積分・確率・数列が中心で、分野横断の問題も出る。標準的な問題を時間内に正確に処理する力が問われる。",
+   "sources": [
+    {
+     "url": "https://study-search.jp/amp/columns/294",
+     "what": "理工学部の数学は120分・150点（予備校系サイトの一覧。検索結果の要約のみで本文は未読）",
+     "official": false
+    }
+   ],
+   "confidence": "low",
+   "unverified": "大問数・出題形式・公式の入試要項は未確認（公式 PDF は 404）。年度別の内容は未確認。重みはほぼ一般知識による推定。",
+   "reviewed": false
+  }
+ ]
+}
