@@ -429,7 +429,24 @@ function route() {
   if (session) return renderStep();
   return renderToday();
 }
-window.addEventListener('hashchange', route);
+// 画面の中のリンク・ボタンで移ると、押した物ごと描き直されて焦点が body に落ち、キーボード・読み上げでは位置を見失う。
+// そのときだけ、新しい画面の始まり（最初の見出し。その前に押せる物があるか見出しが無ければ #view）に焦点を置く。見出しにするのは、画面全体を読み上げ直させないため。
+// 下のタブで移ったとき（タブに焦点が残る）や、新しい画面が自分で焦点を置いたとき（入力欄など）は動かさない。
+// tabindex は焦点が離れたら外す（余白を押しただけで見出しや画面に焦点が入らないように）
+let routeFocusEl = null;   // 仮に tabindex を付けた所（blur が来ない環境でも、次に移るときに外す）
+window.addEventListener('hashchange', () => {
+  const fromView = view.contains(document.activeElement);   // 先に見る（焦点のある所の tabindex を外すと body に落ちるため）
+  routeFocusEl?.removeAttribute('tabindex'); routeFocusEl = null;
+  route();
+  if (!fromView || (document.activeElement && document.activeElement !== document.body)) return;
+  // 見出しより前に押せる物（戻る・モードの切り替えなど）があれば、それを飛ばさないよう #view に置く
+  const h = view.querySelector('h1, h2');
+  const before = h && [...view.querySelectorAll('a[href], button, input, select, textarea')].some(e => h.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING);
+  const target = h && !before ? h : view;
+  target.setAttribute('tabindex', '-1'); routeFocusEl = target;
+  target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+  target.focus({ preventScroll: true });
+});
 
 // ---------- 解法カード（data/techniques.json）と解法の習熟（mastery.js） ----------
 let TECH = null;   // 読みこみ後：{ groups, kinds, list, byId, byProblem, manual }
