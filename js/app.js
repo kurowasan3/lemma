@@ -429,7 +429,45 @@ function route() {
   if (session) return renderStep();
   return renderToday();
 }
-window.addEventListener('hashchange', route);
+// 画面の中のリンク・ボタンで移ると、押した物ごと描き直されて焦点が body に落ち、キーボード・読み上げでは位置を見失う。
+// そのときだけ、新しい画面の始まり（最初の見出し。その前に押せる物があるか見出しが無ければ #view）に焦点を置く。見出しにするのは、画面全体を読み上げ直させないため。
+// 下のタブで移ったとき（タブに焦点が残る）や、新しい画面が自分で焦点を置いたとき（入力欄など）は動かさない。
+// tabindex は焦点が離れたら外す（余白を押しただけで見出しや画面に焦点が入らないように）
+let routeFocusEl = null;   // 仮に tabindex を付けた所（blur が来ない環境でも、次に移るときに外す）
+let routeFocusWatch = null;   // あとから描く画面を待つ見張り（共有リンクの問題セット・解法カードを待つ集中練習）
+function focusViewStart(searchAgain = false) {
+  // 検索欄から検索し直した（PC）：結果の画面の検索欄に焦点を戻し、続けて語を直せるようにする。
+  // 指で使う端末では戻さない（キーボードが出て結果を隠すため）
+  // 結果の画面（検索・解法の一覧）に移ったときだけ。戻るボタンで今日へ戻ったときなどは見出しへ
+  const toResults = /^#(search|techs)\b/.test(location.hash);
+  const sb = searchAgain && toResults && matchMedia('(pointer: fine)').matches && view.querySelector('input[type="search"]');
+  if (sb) { sb.focus({ preventScroll: true }); try { sb.setSelectionRange(sb.value.length, sb.value.length); } catch { /* 選べない型 */ } return; }
+  // 見出しより前に押せる物（戻る・モードの切り替えなど）があれば、それを飛ばさないよう #view に置く
+  const h = view.querySelector('h1, h2');
+  const before = h && [...view.querySelectorAll('a[href], button, input, select, textarea')].some(e => h.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING);
+  const target = h && !before ? h : view;
+  target.setAttribute('tabindex', '-1'); routeFocusEl = target;
+  target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+  target.focus({ preventScroll: true });
+}
+const focusLost = () => !document.activeElement || document.activeElement === document.body;
+window.addEventListener('hashchange', () => {
+  const fromView = view.contains(document.activeElement);   // 先に見る（焦点のある所の tabindex を外すと body に落ちるため）
+  const fromSearch = fromView && document.activeElement.matches('input[type="search"]');
+  routeFocusEl?.removeAttribute('tabindex'); routeFocusEl = null;
+  routeFocusWatch?.(); routeFocusWatch = null;
+  route();
+  if (!fromView) return;
+  if (focusLost()) focusViewStart(fromSearch);
+  else if (!view.contains(document.activeElement)) return;
+  // 画面をあとから描く・描き直すことがある（共有リンクの問題セット、解法カードを読めてからの今日・計算の出し直しなど）。
+  // そのたびに焦点が落ちたら、新しい画面の始まりへ置き直す（5秒まで・次に移ったら止める）
+  const mo = new MutationObserver(() => { if (focusLost()) focusViewStart(fromSearch); });
+  const tm = setTimeout(() => stop(), 5000);
+  const stop = () => { mo.disconnect(); clearTimeout(tm); if (routeFocusWatch === stop) routeFocusWatch = null; };
+  mo.observe(view, { childList: true });
+  routeFocusWatch = stop;
+});
 
 // ---------- 解法カード（data/techniques.json）と解法の習熟（mastery.js） ----------
 let TECH = null;   // 読みこみ後：{ groups, kinds, list, byId, byProblem, manual }

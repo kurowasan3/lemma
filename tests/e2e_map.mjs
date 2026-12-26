@@ -128,6 +128,21 @@ try {
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
     await ctx.close();
   }
+  // ---------- 画面を移ったあとの焦点（画面の中のリンクで移ると、押した物ごと消えて body に落ちていた）
+  {
+    const { ctx, page } = await openPage(browser);
+    await page.goto(U + '#today'); await wait(page, 1200);
+    await page.click('#view a[href="#practice"]'); await wait(page, 800);
+    const f = await page.evaluate(() => { const a = document.activeElement; return { inView: a.id === 'view' || (document.getElementById('view').contains(a) && /^H[12]$/.test(a.tagName)), tag: a.tagName }; });
+    ok(f.inView, `画面の中のリンクで移ると、焦点が新しい画面の始まり（最初の見出しか #view）に移る（${f.tag}）`);
+    await page.keyboard.press('Tab');
+    ok(await page.evaluate(() => { const a = document.activeElement; return document.getElementById('view').contains(a) && !/^H[12]$/.test(a.tagName); }), 'そこから Tab で、新しい画面の最初の部品へ進む');
+    ok(await page.evaluate(() => !document.querySelector('#view [tabindex="-1"], #view[tabindex]')), '焦点が離れたら、仮に付けた tabindex を外す');
+    await page.click('.tabbar a[href="#map"]'); await wait(page, 800);
+    ok(await page.evaluate(() => document.activeElement.closest('.tabbar') !== null), '下のタブで移ったときは、焦点はタブに残る');
+    ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
 }
 catch (e) { fail++; console.log('FAIL 例外', e); }
 
