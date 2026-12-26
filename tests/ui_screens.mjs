@@ -63,16 +63,16 @@ export const SCREENS = [
   } },
   { id: 'search', name: '検索', main: true, go: async (p, U) => { await p.goto(U + '#search=漸化式'); await settle(p, 1400); } },
   { id: 'map', name: '定着度', main: true, go: async (p, U) => { await p.goto(U + '#map'); await settle(p, 1400); } },
-  { id: 'summary', name: '結果', go: async (p, U) => {
+  { id: 'summary', main: true, name: '結果', go: async (p, U) => {
     await p.goto(U + '#today'); await settle(p, 1000); await p.evaluate(() => __lemma.open(['A-COM-020', 'I-EXP-005'])); await settle(p, 1000);
     for (let i = 0; i < 2; i++) { await p.locator('#conf button').nth(2).click(); await p.click('#reveal'); await settle(p, 300); await p.locator('#self button').nth(i ? 1 : 2).click(); await settle(p, 300); await p.click('#next'); await settle(p, 700); }
   } },
-  { id: 'search_id', name: '番号検索', go: async (p, U) => { await p.goto(U + '#search=III-DIF-374'); await settle(p, 1400); } },
-  { id: 'techs', name: '解法', go: async (p, U) => { await p.goto(U + '#techs'); await settle(p, 1400); } },
-  { id: 'settings', name: '設定', go: async (p, U) => { await p.goto(U + '#settings'); await settle(p, 1200); } },
+  { id: 'search_id', main: true, name: '番号検索', go: async (p, U) => { await p.goto(U + '#search=III-DIF-374'); await settle(p, 1400); } },
+  { id: 'techs', main: true, name: '解法', go: async (p, U) => { await p.goto(U + '#techs'); await settle(p, 1400); } },
+  { id: 'settings', main: true, name: '設定', go: async (p, U) => { await p.goto(U + '#settings'); await settle(p, 1200); } },
   { id: 'graph', name: 'グラフ', go: async (p, U) => { await p.goto(U + '#graph'); await settle(p, 1400); } },
   { id: 'solid', name: '空間の断面（くさび・z = 一定）', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await p.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('.solid-more').textContent), null, { timeout: 90000 }); await settle(p, 900); } },
-  { id: 'drill', name: '計算', go: async (p, U) => { await p.goto(U + '#drill'); await settle(p, 1200); } },
+  { id: 'drill', main: true, name: '計算', go: async (p, U) => { await p.goto(U + '#drill'); await settle(p, 1200); } },
   // 空間の断面（v0.50.0 から式で入力だけ）。前の画面の番号をずらさないよう、14〜17 は置き換えた
   { id: 'solid_axes', name: '空間の断面（座標軸を隠す・x = 一定）', go: async (p, U) => { await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await p.click('.solid-vbtn [data-v="axes"]'); await p.click('.solid-coord [data-ax="x"]'); await p.click('.solid-row[data-k="pos"] .sv-step[data-s="-1"]'); await p.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('.solid-more').textContent), null, { timeout: 90000 }); await settle(p, 600); } },
   { id: 'solid_cube', name: '空間の断面（立方体を式で）', go: async (p, U) => { const d = async (p, src, box) => { await p.locator('.iq-src').fill(src); if (box) await p.locator('.iq-box').fill(String(box)); await p.click('.iq-go'); }; await p.goto(U + '#solid'); await p.waitForSelector('.solid-cv'); await d(p, '0<=x<=1, 0<=y<=1, 0<=z<=1'); await p.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('.solid-more').textContent), null, { timeout: 90000 }); await settle(p, 600); } },
@@ -82,5 +82,12 @@ export const SCREENS = [
   { id: 'solid_preset', name: '空間の断面（典型例・3つの円柱の共通部分）', go: async (p, U) => { await p.goto(U + '#solid=cyl3'); await p.waitForSelector('.solid-cv'); await p.evaluate(() => { document.querySelector('.solid-more').open = true; }); await p.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('.solid-more').textContent), null, { timeout: 90000 }); await settle(p, 600); } },
   // P3b：問題の解説の中に開いた空間の断面（末尾に足す）。III-INT-135 を答え合わせまで進め、「空間の断面で見る」を押す
   { id: 'solid_link', name: '問題の解説から開いた空間の断面（III-INT-135）', go: async (p, U) => { await p.goto(U + '#today'); await settle(p, 900); await p.evaluate("__lemma.open(['III-INT-135'])"); await settle(p, 900); await p.locator('#conf button').nth(1).click(); if (await p.locator('#reveal').count()) await p.click('#reveal'); else { const ins = p.locator('#inputs input'); for (let i = 0; i < await ins.count(); i++) await ins.nth(i).fill('1'); await p.evaluate(() => document.activeElement?.blur?.()); await p.click('#judge'); await settle(p, 400); if (await p.locator('#giveup').count()) await p.click('#giveup'); } await settle(p, 700); await p.click('.solid-open'); await p.waitForSelector('#solid-inline .solid-cv'); await p.evaluate(() => document.querySelector('.solid-open').scrollIntoView({ block: 'start' })); await p.waitForFunction(() => /∫ S\(t\) dt (≈|は)/.test(document.querySelector('#solid-inline .solid-more').textContent), null, { timeout: 90000 }); await settle(p, 600); } },
+  // v0.70.x：自動のコントラストの検査で CI を落とす対象を広げた（前は主な6画面だけ）。番号をずらさないよう末尾に足す
+  { id: 'practice', name: '分野を選ぶ', main: true, go: async (p, U) => { await p.goto(U + '#practice'); await settle(p, 1200); } },
+  { id: 'sets', name: '問題セット', main: true, go: async (p, U) => { await p.goto(U + '#sets'); await p.waitForSelector('#sets a, #sets button'); await settle(p, 600); } },
+  { id: 'tech', name: '解法カード', main: true, go: async (p, U) => {
+    await p.goto(U + '#techs'); await p.waitForSelector('#view a[href^="#tech="]'); const h = await p.locator('#view a[href^="#tech="]').first().getAttribute('href');
+    await p.goto(U + h); await settle(p, 1400);
+  } },
 ];
 export { quit };
