@@ -12,7 +12,7 @@ export function bigOps(html) {
 //   ・番号の無い「…のとき，」も，同じ段落に2つ以上並ぶとき（場合分け）だけ同じように改行する
 // 文章（データ）は変えない。表示のときの改行だけ。
 const CASE_LABEL = String.raw`(?:\((?:i{1,3}|iv|vi{0,3}|ix|x)\)|\([アイウエオ]\)|（[アイウエオ]）|\[\d\]|［\d］)`;
-const REF_AFTER = '[よのはをでにとがやも・，、）)]';
+const REF_AFTER = '(?:[よのはをでにとがやも・，、）)〜～~\\-]|または|かつ)';
 function caseLines(t, keep) {
   const isLineTag = (k) => /^<(br|\/?li|\/?ul|\/?ol|\/?div|\/?p)\b/i.test(keep[+k]);
   const isPara = (k) => /^<br\b[^>]*class="p"|^<\/?(ul|ol|div|p)\b/i.test(keep[+k]);
@@ -44,7 +44,8 @@ function caseLines(t, keep) {
     let j = i, line = '';
     while (j < parts.length && parts[j] !== '<br>' && !(parts[j].match(/^\u0000(\d+)\u0000$/) && isLineTag(parts[j].slice(1, -1)))) { line += parts[j]; j++; }
     const c = line.match(CLAUSE);
-    if (c && !/^(この|その|あの|どの|こ|そ)$/.test(c[3].trim())) {
+    // 改行の後が「(3) より」のような小問の番号なら改行しない（小問の見出しと取り違えるため）
+    if (c && !/^(この|その|あの|どの|こ|そ)$/.test(c[3].trim()) && !/^\s*[（(]\d+[)）]/.test(line.slice(c[0].length))) {
       // 改行は「，」の直後。その「，」がこの断片 seg の中にあるときだけ（数式の後の断片なら，その断片に付ける）
       const cut = c[0];
       let acc = '', k = i;
