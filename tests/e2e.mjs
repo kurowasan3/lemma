@@ -790,8 +790,9 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, forcedColors: 'active', serviceWorkers: 'block' });
     const page = await ctx.newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
-    if (!(await page.evaluate(() => matchMedia('(forced-colors: active)').matches))) console.log('（このブラウザは強制カラーを再現できないので 10b を飛ばす）');
-    else {
+    const forced = await page.evaluate(() => matchMedia('(forced-colors: active)').matches);
+    ok(forced, '（前提）Chromium で強制カラーを再現できる');   // 再現できずに黙って飛ばすと、通ったように見えるので失敗にする
+    if (forced) {
       const bg = (loc) => loc.evaluate(e => getComputedStyle(e).backgroundColor);
       await page.evaluate("__lemma.open(['I-EXP-001'])"); await page.waitForTimeout(1000);
       const conf = page.locator('#conf button');
