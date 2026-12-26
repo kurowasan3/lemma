@@ -5,13 +5,70 @@ export const FILE_VERSION = '0.70.15';
 export function bigOps(html) {
   return html.replace(/\$([^$]+)\$/g, (m, body) => /\\(int|iint|sum|prod|lim)\b/.test(body) && !/\\displaystyle/.test(body) ? `$\\displaystyle ${body}$` : m);
 }
+// 場合分けの書き方（ozl.jp の解説に倣う）：
+//   ・場合の番号 (i)(ii)…・(ア)(イ)…・[1][2]… が文の途中（「，」「：」の後）で始まるときは，そこで改行して行の頭に置く
+//     （「(i) より」「(ii) の」のように前の場合を指すときは改行しない）
+//   ・場合の行の「…のとき，」「…の場合，」で改行し，条件を1行，その場合の計算を次の行に置く
+//   ・番号の無い「…のとき，」も，同じ段落に2つ以上並ぶとき（場合分け）だけ同じように改行する
+// 文章（データ）は変えない。表示のときの改行だけ。
+const CASE_LABEL = String.raw`(?:\((?:i{1,3}|iv|vi{0,3}|ix|x)\)|\([アイウエオ]\)|（[アイウエオ]）|\[\d\]|［\d］)`;
+const REF_AFTER = '[よのはをでにとがやも・，、）)]';
+function caseLines(t, keep) {
+  const isLineTag = (k) => /^<(br|\/?li|\/?ul|\/?ol|\/?div|\/?p)\b/i.test(keep[+k]);
+  const isPara = (k) => /^<br\b[^>]*class="p"|^<\/?(ul|ol|div|p)\b/i.test(keep[+k]);
+  // 1) 文の途中の場合の番号の前で改行
+  t = t.replace(new RegExp(String.raw`([，、：:])\s*(${CASE_LABEL})(?=\s*(?:\u0000\d+\u0000|[^\s\u0000]))(?!\s*${REF_AFTER})`, 'g'), '$1<br>$2');
+  // 2) 行ごとに「…のとき，」「…の場合，」の後で改行
+  const parts = t.split(/(<br>|\u0000\d+\u0000)/);
+  // 行の頭か：直前の区切りが <br>・行を作るタグ・文字列の頭
+  const out = []; let atStart = true, para = [];
+  const flush = () => {
+    const unl = para.filter(x => !x.lab);
+    for (const x of para) if (x.lab || unl.length >= 2) out[x.at] = out[x.at].replace(x.cut, x.cut + '<br>');
+    para = [];
+  };
+  const CLAUSE = new RegExp(String.raw`^(\s*)(${CASE_LABEL}\s*)?((?:\u0000\d+\u0000|[^，、。．<\u0000]){1,40}?)(のとき|とき|の場合|場合)([，、])`);
+  for (let i = 0; i < parts.length; i++) {
+    const seg = parts[i];
+    if (seg === '<br>') { out.push(seg); atStart = true; continue; }
+    const m = seg.match(/^\u0000(\d+)\u0000$/);
+    if (m) {
+      out.push(seg);
+      if (isPara(m[1])) flush();
+      if (isLineTag(m[1])) atStart = true;
+      continue;
+    }
+    out.push(seg);
+    if (!atStart || !seg.trim()) { if (seg.trim()) atStart = false; continue; }
+    // 行の頭の断片：数式の置き場所をまたぐので，次の区切り（<br>・行を作るタグ）までをつなげて調べる
+    let j = i, line = '';
+    while (j < parts.length && parts[j] !== '<br>' && !(parts[j].match(/^\u0000(\d+)\u0000$/) && isLineTag(parts[j].slice(1, -1)))) { line += parts[j]; j++; }
+    const c = line.match(CLAUSE);
+    if (c && !/^(この|その|あの|どの|こ|そ)$/.test(c[3].trim())) {
+      // 改行は「，」の直後。その「，」がこの断片 seg の中にあるときだけ（数式の後の断片なら，その断片に付ける）
+      const cut = c[0];
+      let acc = '', k = i;
+      for (; k < j; k++) { if ((acc + parts[k]).length >= cut.length) break; acc += parts[k]; }
+      const local = cut.slice(acc.length);
+      // out は parts と同じ並びなので，断片の番号 k がそのまま out の番号（段落の終わりで付けるときには out に入っている）
+      para.push({ lab: !!c[2], at: k, cut: local });
+    }
+    atStart = false;
+  }
+  flush();
+  return out.join('');
+}
+
 export function formatSolution(html) {
   if (!html) return '';
   const keep = [];
   // 数式とタグを退避してから、文末の「．」「。」の後で改行
   let t = html.replace(/\$[^$]*\$|\\\[[\s\S]*?\\\]|<[^>]+>/g, (m) => { keep.push(m); return `\u0000${keep.length - 1}\u0000`; });
   t = t.replace(/([．。])(?=\s*[^\s<\u0000)）」』．。,，、]|\s*\u0000\d+\u0000\s*[^<\s])/g, '$1<br>');
+  t = caseLines(t, keep);
   t = t.replace(/\u0000(\d+)\u0000/g, (_, k) => keep[+k]);
+  // 「以上より，」「以上から，」が行の頭にあるときは，それだけで1行にする（まとめの前で区切る）
+  t = t.replace(/(^|<br\b[^>]*>|<li>)(\s*以上(?:より|から)[，、])\s*(?!$)/g, '$1$2<br>');
   // 数式の直後の句読点だけが次の行に送られないようにする
   t = t.replace(/\$([^$]+)\$([．。，、])/g, (m, body, p) => `$${body}\\text{${p}}$`);
   t = t.replace(/(<br>\s*){2,}/g, '<br>').replace(/<br>\s*(<\/?(div|ol|ul|li|table)\b)/g, '$1').replace(/<br>\s*$/, '');
