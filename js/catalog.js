@@ -390,12 +390,14 @@ export function loadTechniques() {
 }
 
 // ---------- 問題セット（data/collections.json） ----------
+// 読めないとき（オフラインで未保存・サーバーの失敗）は例外にする。空の一覧として返すと「セットが無い」「見つからない」と区別できない。
+// 失敗は覚えず、次に呼んだときに読み直す
 let collections = null;
 export async function loadCollections() {
   if (!collections) {
-    collections = fetch('data/collections.json').then(r => r.ok ? r.json() : { collections: [] })
+    collections = fetch('data/collections.json').then(r => { if (!r.ok) throw new Error(`data/collections.json を読めません（${r.status}）`); return r.json(); })
       .then(d => (d.collections || []).map(c => ({ ...c, items: c.items.filter(it => entryById.has(it.id)) })).filter(c => c.items.length))
-      .catch(() => { collections = null; return []; });
+      .catch(e => { collections = null; throw e; });
   }
   return collections;
 }

@@ -917,8 +917,18 @@ async function copyLink(url) {
 async function drawSets() {
   const box = $('#sets');
   if (!box || !M_CAT.loadCollections) return;
-  const cols = await M_CAT.loadCollections();
-  if (!cols.length || !document.body.contains(box)) return;
+  let cols;
+  try { cols = await M_CAT.loadCollections(); }
+  catch (e) {
+    // 読めなかった：「読み込んでいます…」のまま止めず、理由と読み直す手段を出す
+    if (!document.body.contains(box)) return;
+    box.innerHTML = `<div class="panel load-failed" role="alert"><p>問題セットを読み込めませんでした。${navigator.onLine === false ? 'オフラインのようです。電波のある場所で、' : '少し待ってから、'}もう一度読み込んでください。</p>
+      <p class="small muted">${esc(e && e.message || '')}</p><button class="btn primary block" id="setsretry">もう一度読み込む</button></div>`;
+    $('#setsretry').addEventListener('click', () => { box.innerHTML = '<p class="muted">読み込んでいます…</p>'; drawSets(); });
+    return;
+  }
+  if (!document.body.contains(box)) return;
+  if (!cols.length) { box.innerHTML = '<p class="muted">いまは問題セットがありません。</p>'; return; }
   box.innerHTML = `${cols.map(c => {
     const done = M_CAT.collectionProgress(cur(), c), n = c.items.length;
     return `<div class="set-card">
@@ -935,7 +945,10 @@ async function drawSets() {
   $$('[data-share]', box).forEach(b => b.addEventListener('click', () => copyLink(shareURL('set=' + b.dataset.share))));
 }
 async function openCollection(id) {
-  const col = (await M_CAT.loadCollections()).find(c => c.id === id);
+  let cols;
+  try { cols = await M_CAT.loadCollections(); }
+  catch { toast(`問題セットを読み込めませんでした。${navigator.onLine === false ? 'オフラインのようです。' : ''}電波のある場所で、もう一度リンクを開いてください`); route(); return; }
+  const col = cols.find(c => c.id === id);
   if (!col) { toast('この問題セットは見つかりません'); route(); return; }
   const steps = M_CAT.pickCollection(cur(), col, state.practice.size);
   startSession(steps, { collection: id, size: state.practice.size });
