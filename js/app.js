@@ -1861,10 +1861,15 @@ function renderWritten(step, e) {
     const res = a.results && a.results[k];
     const mark = res ? (res.ok === true ? `<span class="fmark ok">${ICON.ok}</span>` : res.ok === false ? `<span class="fmark ng">${ICON.ng}</span>` : '') : '';
     // 入力欄の名前：見えている小問のラベル（(1)・a＝ など）を読み上げにも結びつける。無いと、どの欄も「答えを入力」になる
-    //   数式（KaTeX）を指すと記号が二重に読まれるので、TeX を平らにした文字を aria-label にする（例「$x$ 軸方向」→「x 軸方向」）
-    const plain = f.label ? String(f.label).replace(/\$/g, '').replace(/\\(?:frac)\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2').replace(/\\([a-zA-Z]+)/g, '$1').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim() : '';
-    const lab = f.label ? `<span class="flabel">${labelHTML(f.label)}</span>` : '';
-    const named = plain ? `aria-label="${esc(plain)}"` : '';
+    //   TeX の命令（\\mathrm・\\lim など）を含むラベルは、見えているラベル（KaTeX は読み上げ用の MathML を持つ）を指す。
+    //   含まないラベル（「$x$ 軸方向」「$p_n$」など）は、$ と { } を外した文字を aria-label にする
+    const hasCmd = /\\/.test(f.label || '');
+    const lid = `flab-${String(k).replace(/[^\w-]/g, '_')}`;
+    const attr = (t) => esc(t).replace(/"/g, '&quot;');
+    const plain = f.label && !hasCmd ? String(f.label).replace(/\$/g, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim() : '';
+    const lab = f.label ? `<span class="flabel"${hasCmd ? ` id="${lid}"` : ''}>${labelHTML(f.label)}</span>` : '';
+    const named = plain ? `aria-label="${attr(plain)}"` : hasCmd ? `aria-labelledby="${lid}"` : '';
+    const rowName = (n, part) => `aria-label="${plain ? attr(plain) + '：' : ''}${n}つ目の場合の${part}"${hasCmd ? ` aria-describedby="${lid}"` : ''}`;
     if (f.kind === 'self') {
       return `<div class="field self">${lab}<span class="selfnote">${ICON.self} ${esc(f.sub === '証明' ? '証明' : f.sub === '図示' ? '図示' : '記述')}：紙に書いて、答え合わせで自己採点</span></div>`;
     }
@@ -1885,9 +1890,9 @@ function renderWritten(step, e) {
       return `<div class="field cases ${res ? (res.ok ? 'is-ok' : 'is-ng') : ''}" data-k="${k}">
         <div class="frow">${lab}<span class="muted">場合分け</span>${mark}${canCases && !locked ? `<button class="mini" data-act="plain" data-k="${k}">場合分けをやめる</button>` : ''}</div>
         ${x.rows.map((r, i) => `<div class="caserow">
-          <input class="answer-input cond" data-k="${k}" data-row="${i}" data-part="cond" value="${esc(r.cond)}" placeholder="条件　例：a<0" aria-label="${plain ? esc(plain) + '：' : ''}${i + 1}つ目の場合の条件" ${locked ? 'readonly' : ''} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <input class="answer-input cond" data-k="${k}" data-row="${i}" data-part="cond" value="${esc(r.cond)}" placeholder="条件　例：a<0" ${rowName(i + 1, '条件')} ${locked ? 'readonly' : ''} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
           <span class="arrow">→</span>
-          <input class="answer-input val" data-k="${k}" data-row="${i}" data-part="val" value="${esc(r.val)}" placeholder="値" aria-label="${plain ? esc(plain) + '：' : ''}${i + 1}つ目の場合の値" ${locked ? 'readonly' : ''} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <input class="answer-input val" data-k="${k}" data-row="${i}" data-part="val" value="${esc(r.val)}" placeholder="値" ${rowName(i + 1, '値')} ${locked ? 'readonly' : ''} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
           ${!locked && x.rows.length > 1 ? `<button class="mini del" data-act="delrow" data-k="${k}" data-row="${i}" aria-label="この場合を消す">×</button>` : ''}
         </div>`).join('')}
         ${!locked ? `<button class="mini add" data-act="addrow" data-k="${k}">＋ 場合を追加</button>` : ''}
