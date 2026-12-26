@@ -1,6 +1,7 @@
 // 画面の測定（計画 v3 §7.1・§7.5）
-//   node tests/e2e_ui.mjs                 main の付いた14画面（今日・演習・解説・答え合わせのあと・検索・定着度・結果・番号検索・解法・設定・計算・
-//                                         分野を選ぶ・問題セット・解法カード）× ライト・ダーク、390×844。グラフは下の G0 で別に測る
+//   node tests/e2e_ui.mjs                 main の付いた18画面（今日・演習・解説・答え合わせのあと・検索・定着度・結果・番号検索・解法・設定・計算・
+//                                         分野を選ぶ・問題セット・解法カード）と、シート・確認の4つ（シートの中だけを測る）× ライト・ダーク、390×844。
+//                                         グラフの画面は下の G0 で別に測る
 //   node tests/e2e_ui.mjs --all           ほかの画面も測る（数は出すが、合否には使わない）
 //   node tests/e2e_ui.mjs --json OUT.json 結果を書き出す（PR の前後の比較用）
 //   node tests/e2e_ui.mjs --dir DIR       別のフォルダ（前の版など）を測る
@@ -27,7 +28,7 @@ try {
     for (const sc of SCREENS.filter(s => all || s.main)) {
       const { ctx, page } = await openPage(browser, { scheme });
       await sc.go(page, U);
-      const items = await page.evaluate(pass1, { exceptions: EXCEPTIONS.map(x => x.sel) });
+      const items = await page.evaluate(pass1, { exceptions: EXCEPTIONS.map(x => x.sel), root: sc.root || null });
       const texts = items.filter(x => x.kind === 'text');
       const step = Math.max(1, Math.floor(texts.length / SAMPLE));
       // KaTeX の記号は字形の箱が隣と重なり、隣の字を背景と取り違えるので画素では測らない（計算だけ）

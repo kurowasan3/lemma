@@ -89,5 +89,14 @@ export const SCREENS = [
     await p.goto(U + '#techs'); await p.waitForSelector('#view a[href^="#tech="]'); const h = await p.locator('#view a[href^="#tech="]').first().getAttribute('href');
     await p.goto(U + h); await settle(p, 1400);
   } },
+  // シートと確認：測る範囲をシートの中に絞る（root）。出る動き（0.2秒）が終わるまで待つ
+  { id: 'level_sheet', name: '出題の設定（シート）', main: true, root: '.c-sheet__box', go: async (p, U) => { await p.goto(U + '#today'); await settle(p, 1000); await p.click('#lvopen'); await settle(p, 700); } },
+  { id: 'search_sheet', name: '検索の絞り込み（シート）', main: true, root: '.c-sheet__box', go: async (p, U) => { await p.goto(U + '#search=漸化式'); await settle(p, 1200); await p.click('#sopen'); await settle(p, 700); } },
+  { id: 'chooser', name: '確認（記録をすべて消す）', main: true, root: '.chooser-box', go: async (p, U) => { await p.goto(U + '#settings'); await settle(p, 1000); await p.click('#reset'); await settle(p, 500); } },
+  { id: 'graph_sheet', name: 'グラフ（シート）', main: true, root: '.gsheet-box', go: async (p, U) => {
+    await p.goto(U + '#today'); await settle(p, 1000); await p.evaluate(() => __lemma.open(['I-QF-109'])); await settle(p, 1200);
+    if (!(await p.locator('[data-graph-sheet]').first().isVisible())) await p.click('#pmenu-btn');
+    await p.click('[data-graph-sheet]'); await settle(p, 900);
+  } },
 ];
 export { quit };

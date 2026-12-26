@@ -33,7 +33,9 @@ export function pass1(opts) {
   const ownText = (e) => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
   const out = [];
   let id = 0;
-  const targets = [...document.querySelectorAll('body *')].filter(e => ownText(e) || ((e.tagName === 'INPUT' || e.tagName === 'TEXTAREA') && e.placeholder && !e.value));
+  // opts.root：測る範囲（シートなど）。後ろの暗くした画面を測らないように。無ければ body 全体
+  const rootEl = (opts.root && document.querySelector(opts.root)) || document.body;
+  const targets = [...rootEl.querySelectorAll('*')].filter(e => ownText(e) || ((e.tagName === 'INPUT' || e.tagName === 'TEXTAREA') && e.placeholder && !e.value));
   for (const e of targets) {
     if (!visible(e)) continue;
     if (exSel && e.closest(exSel)) { out.push({ kind: 'exception', sel: exSel, text: (e.textContent || '').trim().slice(0, 20) }); continue; }
