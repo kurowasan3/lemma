@@ -429,7 +429,16 @@ function route() {
   if (session) return renderStep();
   return renderToday();
 }
-window.addEventListener('hashchange', route);
+// 画面の中のリンク・ボタンで移ると、押した物ごと描き直されて焦点が body に落ち、キーボード・読み上げでは位置を見失う。
+// そのときだけ、新しい画面の始まり（#view）に焦点を置く。下のタブで移ったとき（タブに焦点が残る）や、
+// 新しい画面が自分で焦点を置いたとき（入力欄など）は動かさない
+window.addEventListener('hashchange', () => {
+  const fromView = view.contains(document.activeElement);
+  route();
+  if (!fromView || (document.activeElement && document.activeElement !== document.body)) return;
+  view.setAttribute('tabindex', '-1');
+  view.focus({ preventScroll: true });
+});
 
 // ---------- 解法カード（data/techniques.json）と解法の習熟（mastery.js） ----------
 let TECH = null;   // 読みこみ後：{ groups, kinds, list, byId, byProblem, manual }

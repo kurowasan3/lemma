@@ -116,6 +116,8 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   padding: calc(env(safe-area-inset-top) + 20px) 16px calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 28px);
   min-height: 100dvh;
 }
+/* 画面を移ったときに焦点を置く入れ物（スクリプトからだけ）。画面全体を枠で囲まない */
+.view:focus { outline: none; }
 
 /* ---------- tab bar ---------- */
 .tabbar {
