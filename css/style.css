@@ -41,7 +41,7 @@
   --focus: var(--primary);
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
   /* 図・グラフ・鳥（トークンではない部品の色） */
-  --g-bg: #ffffff; --g-grid: #eef2f6; --g-major: #d5dde6; --g-axis: #4a4e5a; --g-label: #7b7f8c; --g-sketch: #e08a1e;
+  --g-bg: #ffffff; --g-grid: #eef2f6; --g-major: #d5dde6; --g-axis: #4a4e5a; --g-label: #6b6f7c; --g-sketch: #c4730f;
   --bird-body: #f3efe6; --bird-belly: #fbfaf6; --bird-dark: #5b4a3a; --bird-eye: #1c1d21; --bird-beak: #3a2f25; --bird-cheek: #f2a5a0;
   /* 書体・寸法 */
   --serif: var(--sans);
