@@ -185,6 +185,29 @@ try {
     ok(!(await page.locator('#pmenu').isVisible()), 'Esc でメニューが閉じる');
     await ctx.close();
   }
+  {
+    // キーボードで一周したとき、描き直しのたびに焦点がページの頭（body）に落ちない
+    const { ctx, page } = await open(['I-QF-109', 'A-COM-020']);
+    const act = () => page.evaluate(() => { const a = document.activeElement; return a === document.body ? 'BODY' : (a.id ? '#' + a.id : '.' + String(a.className).split(' ')[0]); });
+    await page.evaluate(() => { for (const i of document.querySelectorAll('#inputs input.answer-input')) { i.value = '1'; i.dispatchEvent(new Event('input', { bubbles: true })); } });
+    await page.locator('#conf button').nth(1).click();
+    await page.locator('#inputs input.answer-input').first().focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+    ok(await page.evaluate(() => document.activeElement.matches('#inputs .is-ng input')), 'Enter で判定して違ったら、× の欄に焦点');
+    await page.locator('#judge').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+    ok(await act() === '#judge', 'ボタンで判定したら「もう一度判定」に焦点が残る');
+    await page.locator('#giveup').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+    ok(await act() === '.c-callout', '答えを見たら「答」の枠に焦点');
+    await page.locator('#next').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(500);
+    ok(await act() === '.question', '次へで次の問題の頭に焦点');
+    await page.locator('#conf button').nth(1).click();
+    await page.locator('#reveal').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+    ok(await act() === '.c-callout', '答え合わせで「答」の枠に焦点');
+    await page.locator('#self button').first().focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+    ok(await act() === '.verdict', '自己採点のあとは結果に焦点');
+    await page.locator('#next').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(500);
+    ok(await page.evaluate(() => document.activeElement.matches('#view h1, #view h2')), '最後の次へで結果の見出しに焦点');
+    await ctx.close();
+  }
 } finally {
   await browser.close(); srv.close();
 }
