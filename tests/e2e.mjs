@@ -728,13 +728,16 @@ try {
     await G.locator('#inputs input').nth(0).fill('x^2-8x+10');
     await menu(G, '[data-graph-sheet]'); await G.click('[data-graph-sheet]'); await G.waitForTimeout(700);
     ok(await G.locator('.gsheet canvas').count() === 1, 'シート：問題の画面からグラフを開ける');
+    ok(await G.evaluate(() => document.activeElement?.classList.contains('gsheet-close')), 'シート：開くと焦点がシートの中（✕）に移る');
     await G.click('.gsheet .gmode button[data-m="complex"]'); await G.waitForTimeout(400);
     ok(await G.locator('.gsheet .gmode button.on').innerText() === '複素数平面', 'シート：モードを切り替えられる');
     await G.keyboard.press('Escape'); await G.waitForTimeout(300);
     ok(await G.locator('.gsheet').count() === 0, 'シート：Esc で閉じる');
+    ok(await G.evaluate(() => document.activeElement?.id) === 'pmenu-btn', 'シート：閉じると焦点が開いた所（⋯）に戻る');
     ok(await G.locator('#inputs input').nth(0).inputValue() === 'x^2-8x+10', 'シートを閉じても、入力中の答えが残る');
     await menu(G, '[data-graph-sheet]'); await G.click('[data-graph-sheet]'); await G.waitForTimeout(500);
     await G.click('.gsheet-close'); await G.waitForTimeout(300);
+    ok(await G.evaluate(() => document.activeElement?.id) === 'pmenu-btn', 'シート：✕ で閉じても焦点が ⋯ に戻る');
     const inp = G.locator('#inputs input');
     await inp.nth(1).fill('4'); await inp.nth(2).fill('-3');
     await G.evaluate(() => document.activeElement?.blur?.()); await G.waitForTimeout(200); await G.click('#judge'); await G.waitForTimeout(500);
