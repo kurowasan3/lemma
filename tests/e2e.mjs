@@ -801,6 +801,10 @@ try {
       const sw = page.locator('#snd'); const before = await bg(sw);
       await sw.click(); await page.waitForTimeout(300);
       ok(before !== await bg(sw), `強制カラーでも、設定のスイッチの入・切が見分けられる（${before} → ${await bg(sw)}）`);
+      const look = () => sw.evaluate(e => { const c = getComputedStyle(e); return { on: e.getAttribute('aria-checked') === 'true', bg: c.backgroundColor, sh: c.boxShadow, page: getComputedStyle(document.body).backgroundColor }; });
+      const a1 = await look(); await sw.click(); await page.waitForTimeout(300); const a2 = await look();
+      const on1 = a1.on ? a1 : a2, off1 = a1.on ? a2 : a1;
+      ok(on1.on && !off1.on && on1.bg !== on1.page && off1.sh !== 'none', `強制カラーでも、スイッチは入で塗られ、切でも輪郭が見える（${JSON.stringify([on1, off1])}）`);
       const tab = page.locator('.tabbar a.on');
       ok(await tab.count() === 1 && await tab.evaluate(e => getComputedStyle(e, '::before').backgroundColor) !== await page.evaluate(() => getComputedStyle(document.body).backgroundColor), '強制カラーでも、いまのタブの印が出る');
     }
