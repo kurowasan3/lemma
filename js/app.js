@@ -2605,6 +2605,7 @@ let graphSheet = null;
 let currentFigure = null;   // 表示中の問題の図（renderWritten が入れる）
 function openGraphSheet(figure = null) {
   if (graphSheet) return;
+  const opener = document.activeElement;   // 閉じたら戻す先（Safari はボタンを押しても焦点を移さないので、無ければ ⋯ へ）
   const wrap = document.createElement('div');
   wrap.className = 'gsheet';
   const title = figure ? '問題の図' : 'グラフ';
@@ -2615,19 +2616,26 @@ function openGraphSheet(figure = null) {
   document.body.appendChild(wrap);
   document.body.classList.add('sheet-open');
   const ws = graphWorkspace($('.gsheet-body', wrap), { compact: true, figure });
-  const close = () => {
+  // restore：開いたボタンへ焦点を戻すか（画面が切り替わって閉じるときは戻さない。前の画面はもう無い）
+  const close = (restore = true) => {
     if (!graphSheet) return;
     ws.destroy(); wrap.remove(); graphSheet = null;
     document.body.classList.remove('sheet-open');
-    window.removeEventListener('hashchange', close);
+    window.removeEventListener('hashchange', onHash);
     document.removeEventListener('keydown', onKey);
+    if (!restore) return;
+    const visible = (el) => el && el !== document.body && el.isConnected && el.offsetParent !== null;
+    (visible(opener) ? opener : $('#pmenu-btn'))?.focus();
   };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
+  const onHash = () => close(false);
   graphSheet = { close };
-  $('.gsheet-close', wrap).addEventListener('click', close);
+  $('.gsheet-close', wrap).addEventListener('click', () => close());
   wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });
-  window.addEventListener('hashchange', close);
+  window.addEventListener('hashchange', onHash);
   document.addEventListener('keydown', onKey);
+  // 開いたら焦点をシートの中へ（入力欄ではなく ✕ に。iPhone でキーボードが勝手に出ないように）
+  $('.gsheet-close', wrap).focus();
 }
 document.addEventListener('click', (ev) => {
   if (!ev.target.closest) return;
