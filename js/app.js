@@ -438,8 +438,10 @@ let routeFocusWatch = null;   // あとから描く画面を待つ見張り（�
 function focusViewStart(searchAgain = false) {
   // 検索欄から検索し直した（PC）：結果の画面の検索欄に焦点を戻し、続けて語を直せるようにする。
   // 指で使う端末では戻さない（キーボードが出て結果を隠すため）
-  const sb = searchAgain && matchMedia('(pointer: fine)').matches && view.querySelector('input[type="search"]');
-  if (sb) { sb.focus({ preventScroll: true }); return; }
+  // 結果の画面（検索・解法の一覧）に移ったときだけ。戻るボタンで今日へ戻ったときなどは見出しへ
+  const toResults = /^#(search|techs)\b/.test(location.hash);
+  const sb = searchAgain && toResults && matchMedia('(pointer: fine)').matches && view.querySelector('input[type="search"]');
+  if (sb) { sb.focus({ preventScroll: true }); try { sb.setSelectionRange(sb.value.length, sb.value.length); } catch { /* 選べない型 */ } return; }
   // 見出しより前に押せる物（戻る・モードの切り替えなど）があれば、それを飛ばさないよう #view に置く
   const h = view.querySelector('h1, h2');
   const before = h && [...view.querySelectorAll('a[href], button, input, select, textarea')].some(e => h.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING);
