@@ -7,7 +7,8 @@ import { parse, compile, splitRelation, freeVars } from './parser.js';
 import { analyzePlane, solveRoots, fmtComplex, fmtNum, holds as holdsEq } from './plane.js';
 
 export const FILE_VERSION = '0.70.15';
-export const COLORS = ['#2f6fdf', '#d9463b', '#2e9d5b', '#8e4fd6', '#e08a1e', '#1a9aa8'];
+// 曲線の色：明るい背景（白）と暗い背景（#121d2e）の両方で、線のコントラスト 3:1 以上（橙は以前 #e08a1e で、白の上 2.68:1 だった）
+export const COLORS = ['#2f6fdf', '#d9463b', '#2e9d5b', '#8e4fd6', '#c4730f', '#1a9aa8'];
 const RESERVED = new Set(['x', 'y', 't', 'θ', 'r']);
 const TAU = Math.PI * 2;
 
@@ -552,7 +553,7 @@ export class Graph {
     const col = {
       bg: this.css('--g-bg', '#fff'), grid: this.css('--g-grid', '#eef0f3'),
       major: this.css('--g-major', '#d9dde3'), axis: this.css('--g-axis', '#5b6270'),
-      label: this.css('--g-label', '#6b7280'), sketch: this.css('--g-sketch', '#e08a1e'),
+      label: this.css('--g-label', '#6b7280'), sketch: this.css('--g-sketch', '#c4730f'),
     };
     ctx.fillStyle = col.bg;
     ctx.fillRect(0, 0, W, H);
