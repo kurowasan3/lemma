@@ -88,6 +88,10 @@ try {
     await page.keyboard.press('Escape'); await page.waitForTimeout(200);
     ok(await page.locator('.c-sheet').count() === 0 && await page.evaluate(() => document.activeElement.id) === 'lvopen', 'Esc でシートを閉じ、フォーカスが「出題の設定」に戻る');
     ok(await page.evaluate(() => !document.getElementById('view').inert && !document.querySelector('.tabbar').inert), 'シートを閉じると、後ろの画面とタブの inert が外れる');
+    // Safari のように、押しても焦点がボタンへ移らない開き方でも、閉じたら「出題の設定」へ戻る
+    await page.evaluate(() => { document.activeElement?.blur?.(); document.getElementById('lvopen').click(); }); await page.waitForTimeout(300);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+    ok(await page.evaluate(() => document.activeElement.id) === 'lvopen', '焦点が移らない押し方でも、閉じると「出題の設定」に戻る');
     ok(await page.locator('.banner').count() === 0, '起動時に警告が出ない');
     await page.evaluate("__lemma.open(['I-EXP-001', 'A-INT-005', 'q01'])"); await page.waitForTimeout(800);
     ok((await page.locator('.chip').allInnerTexts()).some(t => t.includes('入力して採点')), '入力して採点のチップ');

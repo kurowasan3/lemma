@@ -771,6 +771,13 @@ function holdModal(el) {
   return () => { if (held) { held = false; others.forEach(x => { x.inert = false; }); } };
 }
 
+// シートを閉じたとき、開いたボタンへ焦点を戻す。押しても焦点が移らない環境（Safari など）では opener が body になり、
+// メニューの中のボタンは閉じて見えなくなっていることもあるので、そのときは fallback（セレクタ）へ
+function refocus(opener, fallback) {
+  const visible = (el) => el && el !== document.body && el.isConnected && el.offsetParent !== null;
+  (visible(opener) ? opener : $(fallback))?.focus();
+}
+
 // 出題の設定（難易度・問題数）を下から出すシートで変える。保存先は今と同じ practice.levels・practice.size
 function openLevelSheet(onChange) {
   const pr = state.practice;
@@ -789,7 +796,7 @@ function openLevelSheet(onChange) {
   };
   draw();
   const release = holdModal(el);   // 中身を描けてから（途中で失敗して、後ろが inert のまま残らないように）
-  const close = () => { release(); el.remove(); document.removeEventListener('keydown', onKey); if (opener && document.contains(opener)) opener.focus(); else $('#lvopen')?.focus(); };
+  const close = () => { release(); el.remove(); document.removeEventListener('keydown', onKey); refocus(opener, '#lvopen'); };
   const onKey = (ev) => { if (ev.key === 'Escape') close(); };
   document.addEventListener('keydown', onKey);
   el.addEventListener('click', (ev) => { if (ev.target === el) close(); });
@@ -2639,8 +2646,7 @@ function openGraphSheet(figure = null) {
     window.removeEventListener('hashchange', onHash);
     document.removeEventListener('keydown', onKey);
     if (!restore) return;
-    const visible = (el) => el && el !== document.body && el.isConnected && el.offsetParent !== null;
-    (visible(opener) ? opener : $('#pmenu-btn'))?.focus();
+    refocus(opener, '#pmenu-btn');
   };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
   const onHash = () => close(false);
