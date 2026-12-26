@@ -208,6 +208,15 @@ try {
     ok(await page.evaluate(() => document.activeElement.matches('#view h1, #view h2')), '最後の次へで結果の見出しに焦点');
     await ctx.close();
   }
+  {
+    // 指で押したときは焦点を動かさない（iPhone で × の欄に入ってキーボードが出ないように）
+    const { ctx, page } = await open(['I-QF-109']);
+    await page.evaluate(() => { for (const i of document.querySelectorAll('#inputs input.answer-input')) { i.value = '1'; i.dispatchEvent(new Event('input', { bubbles: true })); } });
+    await page.locator('#conf button').nth(1).tap();
+    await page.locator('#judge').tap(); await page.waitForTimeout(300);
+    ok(!(await page.evaluate(() => document.activeElement.matches('#inputs input'))), '指で判定して違っても、入力欄に焦点を移さない');
+    await ctx.close();
+  }
 } finally {
   await browser.close(); srv.close();
 }

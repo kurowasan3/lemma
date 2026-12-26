@@ -1328,8 +1328,13 @@ function nextStep() {
 }
 
 // 演習の画面を描き直すと、押したボタンが消えて焦点がページの頭（body）に落ちる。そのときだけ、次に読む場所へ焦点を移す
+// キーボードで操作しているときだけ焦点を動かす。Safari・Firefox（macOS）・iPhone はボタンを押しても焦点を移さないので、
+// 指やマウスで押したあとも body に焦点がある。そこで動かすと、iPhone では入力欄に入ってキーボードが出てしまう
+let keyNav = false;
+addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Tab') keyNav = true; }, true);
+addEventListener('pointerdown', () => { keyNav = false; }, true);
 // 使えなくなったボタン（disabled）に残った焦点も、消えたものとして扱う（Chrome は少しあとで body へ移す）
-function focusLost() { const el = document.activeElement; return !el || el === document.body || !el.isConnected || el.disabled === true; }
+function focusLost() { if (!keyNav) return false; const el = document.activeElement; return !el || el === document.body || !el.isConnected || el.disabled === true; }
 function placeFocus(el) {
   if (!el) return;
   if (!el.matches('a[href], button, input, select, textarea, summary, [tabindex]')) {
@@ -2012,7 +2017,8 @@ function renderWritten(step, e) {
       math(h);
       actions();
     });
-    if (had && focusLost()) placeFocus($('#' + had) || box.querySelector('button:not([disabled])'));
+    // ヒントを押した（ボタンが消える）ときは、出てきたヒントへ
+    if (had && focusLost()) placeFocus($('#' + had) || (had === 'hint' && $('#hints .hint:last-child')) || box.querySelector('button:not([disabled])'));
   }
 
   function checkOne(x) {
