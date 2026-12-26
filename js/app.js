@@ -434,11 +434,8 @@ function route() {
 // 下のタブで移ったとき（タブに焦点が残る）や、新しい画面が自分で焦点を置いたとき（入力欄など）は動かさない。
 // tabindex は焦点が離れたら外す（余白を押しただけで見出しや画面に焦点が入らないように）
 let routeFocusEl = null;   // 仮に tabindex を付けた所（blur が来ない環境でも、次に移るときに外す）
-window.addEventListener('hashchange', () => {
-  const fromView = view.contains(document.activeElement);   // 先に見る（焦点のある所の tabindex を外すと body に落ちるため）
-  routeFocusEl?.removeAttribute('tabindex'); routeFocusEl = null;
-  route();
-  if (!fromView || (document.activeElement && document.activeElement !== document.body)) return;
+let routeFocusWatch = null;   // あとから描く画面を待つ見張り（共有リンクの問題セット・解法カードを待つ集中練習）
+function focusViewStart() {
   // 見出しより前に押せる物（戻る・モードの切り替えなど）があれば、それを飛ばさないよう #view に置く
   const h = view.querySelector('h1, h2');
   const before = h && [...view.querySelectorAll('a[href], button, input, select, textarea')].some(e => h.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING);
@@ -446,6 +443,22 @@ window.addEventListener('hashchange', () => {
   target.setAttribute('tabindex', '-1'); routeFocusEl = target;
   target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
   target.focus({ preventScroll: true });
+}
+const focusLost = () => !document.activeElement || document.activeElement === document.body;
+window.addEventListener('hashchange', () => {
+  const fromView = view.contains(document.activeElement);   // 先に見る（焦点のある所の tabindex を外すと body に落ちるため）
+  routeFocusEl?.removeAttribute('tabindex'); routeFocusEl = null;
+  routeFocusWatch?.(); routeFocusWatch = null;
+  route();
+  if (!fromView) return;
+  if (focusLost()) { focusViewStart(); return; }
+  // 押した物がまだ画面にある＝新しい画面をあとから描く。描き直されて焦点が落ちたら、そのとき置く（5秒まで）
+  if (!view.contains(document.activeElement)) return;
+  const mo = new MutationObserver(() => { if (focusLost()) { stop(); focusViewStart(); } });
+  const tm = setTimeout(() => stop(), 5000);
+  const stop = () => { mo.disconnect(); clearTimeout(tm); if (routeFocusWatch === stop) routeFocusWatch = null; };
+  mo.observe(view, { childList: true });
+  routeFocusWatch = stop;
 });
 
 // ---------- 解法カード（data/techniques.json）と解法の習熟（mastery.js） ----------
