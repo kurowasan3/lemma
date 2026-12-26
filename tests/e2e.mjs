@@ -510,14 +510,22 @@ try {
   // 7b. オフラインで今日の演習：通信できるときに今日の計画の本文を先に保存し、オフラインでは保存済みの問題だけから出す
   //     （初めての人は先に保存しないので、記録のある端末で）
   {
-    const page = await newPage({ sw: true, state: JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/state-v0.6.json'), 'utf8')) });
+    const page = await newPage({ sw: true });
     const bReq = []; page.on('request', r => { if (r.url().includes('/data/b/')) bReq.push(r.url().split('/data/b/')[1].slice(0, 20)); });
     await page.goto(U + '#today');
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 15000 }).catch(() => {});
+    // 記録を1件つくる（アプリの操作で：1問を開いて間違え、答えを見る）
+    await page.evaluate("__lemma.open(['I-EXP-001'])"); await page.waitForTimeout(1000);
+    await page.locator('#conf button').nth(1).click();
+    { const all = page.locator('#inputs input'); const wrong = ['2', '0', '-10', '0', '9', '-16', '-16<k<9']; for (let q = 0; q < wrong.length; q++) await all.nth(q).fill(wrong[q]); }
+    await page.evaluate(() => document.activeElement?.blur?.()); await page.waitForTimeout(200); await page.click('#judge'); await page.waitForTimeout(300);
+    await page.evaluate(() => document.activeElement?.blur?.()); await page.waitForTimeout(200); await page.click('#giveup'); await page.waitForTimeout(300);
+    await page.goto(U + '#today');
+    await page.evaluate(async () => (await caches.open('lemma-chunks')).keys().then(ks => Promise.all(ks.map(k => caches.open('lemma-chunks').then(c => c.delete(k)))))); bReq.length = 0;   // いま開いた問題の分は数えない
     await page.reload();
     await page.waitForFunction(async () => (await (await caches.open('lemma-chunks')).keys()).length > 0, null, { timeout: 20000, polling: 500 }).catch(() => {});   // 手が空いたときの先読み
     const saved = await page.evaluate(async () => (await (await caches.open('lemma-chunks')).keys()).length);
-    const diag = await page.evaluate(() => ({ ctrl: !!navigator.serviceWorker.controller, plan: !!document.querySelector('#todaygo'), first: !!document.querySelector('#firstgo') }));
+    const diag = await page.evaluate(() => ({ ctrl: !!navigator.serviceWorker.controller, plan: !!document.querySelector('#todaygo'), first: !!document.querySelector('#firstgo'), log: (JSON.parse(localStorage.getItem('lemma.v2') || '{}').log || []).length, h: location.hash, view: (document.querySelector('#view')?.innerText || '').slice(0, 40) }));
     ok(saved > 0, `今日の画面を開くと、計画の問題の本文を先に保存する（${saved} 塊。要求 ${bReq.length}：${bReq.slice(0, 4).join(' ')}、${JSON.stringify(diag)}）`);
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.reload(); await page.waitForTimeout(1500);
