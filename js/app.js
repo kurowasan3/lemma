@@ -761,6 +761,16 @@ function levelsLabel(levels) {
   return run ? `${LEVELS[ls[0]]}〜${LEVELS[ls.at(-1)]}` : ls.map(k => LEVELS[k]).join('・');
 }
 
+// aria-modal のシートを開いているあいだ、後ろ（body のほかの子）を inert にする：Tab の焦点も読み上げもシートの外へ出ないように。
+// toast は知らせが届くよう除く。戻り値を呼ぶと元に戻す（焦点を戻す前に呼ぶこと。inert の物には焦点が入らない）。
+// 重ねて開いても、先に inert だった物には触らないので、閉じる順に戻る
+function holdModal(el) {
+  const others = [...document.body.children].filter(x => x !== el && !x.inert && !x.classList.contains('toast') && x.tagName !== 'SCRIPT');
+  others.forEach(x => { x.inert = true; });
+  let held = true;
+  return () => { if (held) { held = false; others.forEach(x => { x.inert = false; }); } };
+}
+
 // 出題の設定（難易度・問題数）を下から出すシートで変える。保存先は今と同じ practice.levels・practice.size
 function openLevelSheet(onChange) {
   const pr = state.practice;
@@ -778,7 +788,8 @@ function openLevelSheet(onChange) {
     bar.bind();
   };
   draw();
-  const close = () => { el.remove(); document.removeEventListener('keydown', onKey); if (opener && document.contains(opener)) opener.focus(); else $('#lvopen')?.focus(); };
+  const release = holdModal(el);   // 中身を描けてから（途中で失敗して、後ろが inert のまま残らないように）
+  const close = () => { release(); el.remove(); document.removeEventListener('keydown', onKey); if (opener && document.contains(opener)) opener.focus(); else $('#lvopen')?.focus(); };
   const onKey = (ev) => { if (ev.key === 'Escape') close(); };
   document.addEventListener('keydown', onKey);
   el.addEventListener('click', (ev) => { if (ev.target === el) close(); });
@@ -1164,8 +1175,9 @@ function openSearchSheet() {
     $$('[data-sso]', el).forEach(b => b.addEventListener('click', () => { st.sort = b.dataset.sso; upd(); }));
   };
   draw(); count();
+  const release = holdModal(el);   // 中身を描けてから
   const close = () => {
-    el.remove(); document.body.classList.remove('sheet-open'); document.removeEventListener('keydown', onKey);
+    release(); el.remove(); document.body.classList.remove('sheet-open'); document.removeEventListener('keydown', onKey);
     if (search === st) { window.scrollTo(0, 0); drawSearch().then(() => { const o = $('#sopen'); if (o) o.focus(); else if (opener && document.contains(opener)) opener.focus(); }); }
   };
   const onKey = (ev) => { if (ev.key === 'Escape') close(); };
@@ -1476,7 +1488,8 @@ function choose({ title, body, options }) {
         <div class="chooser-btns">${options.map(o => `<button class="btn block ${o.cls || ''}" data-k="${esc(o.key)}">${esc(o.label)}</button>`).join('')}
           <button class="btn ghost block" data-k="">キャンセル</button></div>
       </div>`;
-    const done = (k) => { wrap.remove(); document.removeEventListener('keydown', onKey); resolve(k || null); };
+    let release = () => {};
+    const done = (k) => { release(); wrap.remove(); document.removeEventListener('keydown', onKey); resolve(k || null); };
     const onKey = (e) => { if (e.key === 'Escape') done(null); };
     wrap.addEventListener('click', (e) => {
       if (e.target === wrap) return done(null);
@@ -1485,6 +1498,7 @@ function choose({ title, body, options }) {
     });
     document.addEventListener('keydown', onKey);
     document.body.appendChild(wrap);
+    release = holdModal(wrap);
     wrap.querySelector('button')?.focus();
   });
 }
@@ -2605,6 +2619,7 @@ let graphSheet = null;
 let currentFigure = null;   // 表示中の問題の図（renderWritten が入れる）
 function openGraphSheet(figure = null) {
   if (graphSheet) return;
+  const opener = document.activeElement;   // 閉じたら戻す先（Safari はボタンを押しても焦点を移さないので、無ければ ⋯ へ）
   const wrap = document.createElement('div');
   wrap.className = 'gsheet';
   const title = figure ? '問題の図' : 'グラフ';
@@ -2615,19 +2630,27 @@ function openGraphSheet(figure = null) {
   document.body.appendChild(wrap);
   document.body.classList.add('sheet-open');
   const ws = graphWorkspace($('.gsheet-body', wrap), { compact: true, figure });
-  const close = () => {
+  const release = holdModal(wrap);   // グラフを作れてから
+  // restore：開いたボタンへ焦点を戻すか（画面が切り替わって閉じるときは戻さない。前の画面はもう無い）
+  const close = (restore = true) => {
     if (!graphSheet) return;
-    ws.destroy(); wrap.remove(); graphSheet = null;
+    release(); ws.destroy(); wrap.remove(); graphSheet = null;
     document.body.classList.remove('sheet-open');
-    window.removeEventListener('hashchange', close);
+    window.removeEventListener('hashchange', onHash);
     document.removeEventListener('keydown', onKey);
+    if (!restore) return;
+    const visible = (el) => el && el !== document.body && el.isConnected && el.offsetParent !== null;
+    (visible(opener) ? opener : $('#pmenu-btn'))?.focus();
   };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
+  const onHash = () => close(false);
   graphSheet = { close };
-  $('.gsheet-close', wrap).addEventListener('click', close);
+  $('.gsheet-close', wrap).addEventListener('click', () => close());
   wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });
-  window.addEventListener('hashchange', close);
+  window.addEventListener('hashchange', onHash);
   document.addEventListener('keydown', onKey);
+  // 開いたら焦点をシートの中へ（入力欄ではなく ✕ に。iPhone でキーボードが勝手に出ないように）
+  $('.gsheet-close', wrap).focus();
 }
 document.addEventListener('click', (ev) => {
   if (!ev.target.closest) return;

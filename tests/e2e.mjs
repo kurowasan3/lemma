@@ -80,9 +80,14 @@ try {
     await page.click('#lvopen'); await page.waitForTimeout(300);
     ok(await page.locator('.c-sheet [role="dialog"]').count() === 1 && await page.evaluate(() => document.activeElement.closest('#lv') !== null), '出題の設定のシートが開き、フォーカスがシートの中へ');
     ok(await page.locator('#lv button').count() === 6, '難易度ボタンが6つ（基礎〜数学探究）');
+    ok(await page.evaluate(() => document.getElementById('view').inert && document.querySelector('.tabbar').inert), 'シートを開いているあいだ、後ろの画面とタブは inert');
+    let leaked = 0;   // 1回ごとに見る（一周して body に止まるのは可。後ろの画面・タブに入ったら不可）
+    for (let i = 0; i < 20; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(() => !!document.activeElement.closest('#view, .tabbar'))) leaked++; }
+    ok(leaked === 0, `Tab を何度押しても、焦点は後ろの画面・タブへ出ない（出た回数 ${leaked}）`);
     ok((await page.locator('#lv').innerText()).includes('数学探究') && (await page.locator('#lv').innerText()).includes('入試発展'), '新しい難易度名');
     await page.keyboard.press('Escape'); await page.waitForTimeout(200);
     ok(await page.locator('.c-sheet').count() === 0 && await page.evaluate(() => document.activeElement.id) === 'lvopen', 'Esc でシートを閉じ、フォーカスが「出題の設定」に戻る');
+    ok(await page.evaluate(() => !document.getElementById('view').inert && !document.querySelector('.tabbar').inert), 'シートを閉じると、後ろの画面とタブの inert が外れる');
     ok(await page.locator('.banner').count() === 0, '起動時に警告が出ない');
     await page.evaluate("__lemma.open(['I-EXP-001', 'A-INT-005', 'q01'])"); await page.waitForTimeout(800);
     ok((await page.locator('.chip').allInnerTexts()).some(t => t.includes('入力して採点')), '入力して採点のチップ');
@@ -728,13 +733,18 @@ try {
     await G.locator('#inputs input').nth(0).fill('x^2-8x+10');
     await menu(G, '[data-graph-sheet]'); await G.click('[data-graph-sheet]'); await G.waitForTimeout(700);
     ok(await G.locator('.gsheet canvas').count() === 1, 'シート：問題の画面からグラフを開ける');
+    ok(await G.evaluate(() => document.activeElement?.classList.contains('gsheet-close')), 'シート：開くと焦点がシートの中（✕）に移る');
+    ok(await G.evaluate(() => document.getElementById('view').inert), 'シート：開いているあいだ、問題の画面は inert');
     await G.click('.gsheet .gmode button[data-m="complex"]'); await G.waitForTimeout(400);
     ok(await G.locator('.gsheet .gmode button.on').innerText() === '複素数平面', 'シート：モードを切り替えられる');
     await G.keyboard.press('Escape'); await G.waitForTimeout(300);
     ok(await G.locator('.gsheet').count() === 0, 'シート：Esc で閉じる');
+    ok(await G.evaluate(() => document.activeElement?.id) === 'pmenu-btn', 'シート：閉じると焦点が開いた所（⋯）に戻る');
+    ok(await G.evaluate(() => !document.getElementById('view').inert), 'シート：閉じると問題の画面の inert が外れる');
     ok(await G.locator('#inputs input').nth(0).inputValue() === 'x^2-8x+10', 'シートを閉じても、入力中の答えが残る');
     await menu(G, '[data-graph-sheet]'); await G.click('[data-graph-sheet]'); await G.waitForTimeout(500);
     await G.click('.gsheet-close'); await G.waitForTimeout(300);
+    ok(await G.evaluate(() => document.activeElement?.id) === 'pmenu-btn', 'シート：✕ で閉じても焦点が ⋯ に戻る');
     const inp = G.locator('#inputs input');
     await inp.nth(1).fill('4'); await inp.nth(2).fill('-3');
     await G.evaluate(() => document.activeElement?.blur?.()); await G.waitForTimeout(200); await G.click('#judge'); await G.waitForTimeout(500);
