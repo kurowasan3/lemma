@@ -193,6 +193,8 @@ try {
     await page.locator('#conf button').nth(1).click();
     await page.locator('#inputs input.answer-input').first().focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
     ok(await page.evaluate(() => document.activeElement.matches('#inputs .is-ng input')), 'Enter で判定して違ったら、× の欄に焦点');
+    // 入力欄にいる間はキーパッドが出て、判定の段は隠れる。欄を離れて段が戻ってから押す
+    await page.evaluate(() => document.activeElement.blur()); await page.waitForSelector('#judge', { state: 'visible' });
     await page.locator('#judge').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
     ok(await act() === '#judge', 'ボタンで判定したら「もう一度判定」に焦点が残る');
     await page.locator('#giveup').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
