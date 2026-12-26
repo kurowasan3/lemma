@@ -507,6 +507,29 @@ try {
     ok(await page.locator('#conf button').count() === 3, 'タイルをタップするとその分野の演習');
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
   }
+  // 7b. オフラインで今日の演習：通信できるときに今日の計画の本文を先に保存し、オフラインでは保存済みの問題だけから出す
+  {
+    const page = await newPage({ sw: true });
+    await page.goto(U + '#today');
+    await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 15000 }).catch(() => {});
+    await page.reload(); await page.waitForTimeout(4000);   // 手が空いたときの先読み
+    const saved = await page.evaluate(async () => (await (await caches.open('lemma-chunks')).keys()).length);
+    ok(saved > 0, `今日の画面を開くと、計画の問題の本文を先に保存する（${saved} 塊）`);
+    await page.context().setOffline(true);
+    await page.goto(U + '#today'); await page.reload(); await page.waitForTimeout(1500);
+    // 始める → 出た計画（中断用に保存される session の steps）の問題を、オフラインのまま1問ずつ開けるか
+    await page.locator('#todaygo:not([disabled]), #firstgo').first().click(); await page.waitForTimeout(1500);
+    ok(await page.locator('.load-failed').count() === 0 && await page.locator('#view .question').count() === 1, 'オフラインで今日の演習を始められる');
+    const pids = await page.evaluate(() => (JSON.parse(localStorage.getItem('lemma.session.v1') || '{}').steps || []).map(s => s.pid));
+    const bad = [];
+    for (const pid of pids) {
+      await page.evaluate((id) => __lemma.open([id]), pid); await page.waitForTimeout(700);
+      if (await page.locator('.load-failed').count() || !(await page.locator('#view .question').count())) bad.push(pid);
+    }
+    ok(pids.length > 0 && bad.length === 0, `オフラインの計画の問題はすべて開ける（${pids.length}問、開けない：${bad.join(',') || 'なし'}）`);
+    await page.context().setOffline(false);
+    await page.close();
+  }
   // 7. Service Worker：データ用キャッシュが版で分かれ、版が変わると古い本文が捨てられる。オフラインでも開いた分野は解ける
   {
     const page = await newPage({ sw: true });

@@ -223,6 +223,24 @@ const cols = await CAT.loadCollections();
 ok(cols.length >= 1 && cols.every(c => c.items.every(it => CAT.entryById.has(it.id))), `問題セット ${cols.length}件、すべての問題がある`);
 const pc = CAT.pickCollection({ problems: { [cols[0].items[0].id]: { last: 1, n: 1 } } }, cols[0], 5);
 ok(pc.length === Math.min(5, cols[0].items.length) && pc[0].pid === cols[0].items[1].id, 'pickCollection は未着手の問題から順に');
+// オフライン：avail で出せる問題だけから選ぶ（本文を保存済みの塊の問題）
+{
+  const bank = CAT.ENTRIES.filter(e => e.kind === 'bank');
+  const allowed = new Set(bank.filter(e => /-0$/.test(CAT.bodyFile(e).path.replace(/\.json$/, ''))).map(e => e.id));
+  const st = { problems: {}, pstat: {}, log: [] };
+  const plan = CAT.pickToday(st, { size: 8, avail: (id) => allowed.has(id) });
+  ok(plan.steps.length > 0 && plan.steps.every(s => allowed.has(s.pid)), `オフライン：保存済みの問題だけから出す（${plan.steps.length}問）`);
+  const few = new Set([...allowed].slice(0, 3));
+  const p3 = CAT.pickToday(st, { size: 8, avail: (id) => few.has(id) });
+  ok(p3.steps.length <= 3 && p3.short && p3.short.cause === 'offline' && /オフライン/.test(p3.short.text), 'オフライン：足りないときは保存済みの数だけ出し、理由を添える');
+  // 復習も保存済みのものだけ（期限の来た問題が保存されていなければ出さない）
+  const dueId = bank.find(e => !allowed.has(e.id)).id;
+  const st2 = { problems: { [dueId]: { last: Date.now() - 90 * 86400000, n: 1 } }, pstat: { [dueId]: { S: 1, D: 5, last: Date.now() - 90 * 86400000, reps: 1, lapses: 0 } }, log: [{ p: dueId, t: Date.now() - 90 * 86400000, g: 3 }] };
+  ok(CAT.dueEntries(st2).some(e => e.id === dueId), '（前提）その問題は復習の期限が来ている');
+  ok(!CAT.pickToday(st2, { size: 8, avail: (id) => allowed.has(id) }).steps.some(s => s.pid === dueId), 'オフライン：保存されていない復習は出さない（期限のまま残る）');
+  ok(CAT.pickToday(st2, { size: 8 }).steps.some(s => s.pid === dueId), 'オンライン（avail なし）では、その復習を出す');
+}
+
 const tagsInIndex = new Set(CAT.ENTRIES.flatMap(e => e.tg || []));
 ok(!tagsInIndex.has('帰納法') && !tagsInIndex.has('最大最小'), 'アプリ用データのタグは正規名に置き換わっている');
 

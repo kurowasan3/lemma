@@ -740,9 +740,13 @@ function levelToolbar(pr, onChange) {
 }
 
 // 今日の演習：復習（scheduler）＋解法の習熟（mastery.js）＋苦手分野＋新しい問題。解法カードを読み込む前は解法の部分なし
-function todayPlan(pr, weak) {
+// オフラインで出せる問題（offlineBodyFilter の結果）。通信の状態が変わったら調べ直す
+const OFFLINE_AVAIL = { ready: false, fn: null, prefetched: false, timer: 0 };
+addEventListener('online', () => { OFFLINE_AVAIL.ready = false; OFFLINE_AVAIL.fn = null; });
+addEventListener('offline', () => { OFFLINE_AVAIL.ready = false; OFFLINE_AVAIL.fn = null; if ((location.hash || '#today') === '#today' && !session) renderToday(); });
+function todayPlan(pr, weak, avail = null) {
   const tech = TECH ? { ...candidates(), name: plainName, transferWhy: (id, pid) => transferWhy(ctxFor(TECH.byId.get(id)), pid, plainName(id)) } : null;
-  return pickToday(cur(), { levels: pr.levels.slice(), size: pr.size, weak: weak ? weak.f.key : null, weakName: weak ? weak.f.name : '', tech });
+  return pickToday(cur(), { levels: pr.levels.slice(), size: pr.size, weak: weak ? weak.f.key : null, weakName: weak ? weak.f.name : '', tech, avail });
 }
 function planSummary(plan) {
   const c = plan.count;
@@ -797,7 +801,23 @@ function renderToday() {
   const weak = weakestField();
   // 今日の演習の中身をここで決め、ボタンの説明と実際の出題を一致させる
   if (!TECH) loadTechniques().then(t => { TECH = t; if ((location.hash || '#today') === '#today' && !session) renderToday(); }).catch(() => {});
-  const plan = todayPlan(pr, weak);
+  // オフライン：本文をこの端末に保存済みの問題だけから選ぶ（調べ終わったら描き直す）
+  const offline = navigator.onLine === false;
+  if (offline && !OFFLINE_AVAIL.ready) {
+    M_CAT.offlineBodyFilter().then(f => { OFFLINE_AVAIL.fn = f; OFFLINE_AVAIL.ready = true; if ((location.hash || '#today') === '#today' && !session) renderToday(); });
+  }
+  const plan = todayPlan(pr, weak, offline ? OFFLINE_AVAIL.fn : null);
+  // 通信できるとき：手が空いたら、この計画の問題の本文を先に読んでおく（Service Worker が保存し、あとでオフラインでも解ける）
+  //   今日の画面は読み込みの途中で何度か描き直し、そのたびに計画を選び直すので、落ち着いてから（最後の計画だけ）、ページを開くごとに1回だけ読む
+  if (!offline && !OFFLINE_AVAIL.prefetched && !(navigator.connection && navigator.connection.saveData) && plan.steps.length) {
+    const ids = plan.steps.map(s => s.pid);
+    clearTimeout(OFFLINE_AVAIL.timer);
+    OFFLINE_AVAIL.timer = setTimeout(() => {
+      if (!TECH || OFFLINE_AVAIL.prefetched) return;   // 解法の読み込みのあとに描き直すので、そのときの計画を読む
+      OFFLINE_AVAIL.prefetched = true;
+      (window.requestIdleCallback || ((f) => f()))(() => M_CAT.prefetchBodies(ids));
+    }, 1500);
+  }
   const firstRun = !state.log.length && !resume;   // 初めて：説明と「まず8問」だけを大きく出す
   const planText = planSummary(plan);
   const solved = (list) => list.filter(e => cur().problems[e.id]).length;
@@ -877,7 +897,11 @@ function renderToday() {
   $('#lvopen').addEventListener('click', () => openLevelSheet(renderToday));
   $('#resume')?.addEventListener('click', () => resumeSession(resume));
   $('#firstgo')?.addEventListener('click', () => {
-    const steps = pickPractice(cur(), { levels: [0, 1, 2], size: 8 }).map(s => ({ ...s, why: 'はじめての演習（基礎〜入試基礎）' }));
+    // オフラインでは、本文を保存済みの問題だけから選ぶ
+    const avail = navigator.onLine === false ? OFFLINE_AVAIL.fn : null;
+    let picked = pickPractice(cur(), { levels: [0, 1, 2], size: avail ? Number.MAX_SAFE_INTEGER : 8 });
+    if (avail) picked = picked.filter(s => avail(s.pid)).slice(0, 8);
+    const steps = picked.map(s => ({ ...s, why: 'はじめての演習（基礎〜入試基礎）' }));
     if (steps.length) startSession(steps, { levels: [0, 1, 2], size: 8 });
   });
   $('#dropresume')?.addEventListener('click', () => { if (confirm('中断した演習の続きを破棄しますか？（解いた記録は残ります）')) { clearSavedSession(); renderToday(); } });
