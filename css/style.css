@@ -285,6 +285,8 @@ textarea.explain:focus { border-color: var(--accent); }
 .solid-more summary { min-height: var(--tap); display: flex; align-items: center; font-size: var(--fs-15); font-weight: var(--fw-semibold); color: var(--primary); cursor: pointer; }
 .solid-more p { margin: 4px 2px 0; font-size: var(--fs-15); color: var(--text); font-variant-numeric: tabular-nums; }
 .solid-ineq { margin-top: 4px; display: grid; gap: 6px; }
+/* 立体の不等式の欄も、行を列の幅に合わせて縮める（幅 280px＝拡大表示で横にはみ出していた） */
+.solid-ineq > * { min-width: 0; }
 /* 典型例の選択：不等式のラベルと同じ行（スマホでスライダーを 1画面に収めるため） */
 .iq-top { display: flex; align-items: center; gap: 8px; }
 .iq-top .iq-label { flex: 1 1 auto; min-width: 0; }
@@ -358,6 +360,8 @@ textarea.explain:focus { border-color: var(--accent); }
 .solid-vbtn .btn[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
 .solid-err { padding: 24px 4px; color: var(--bad-ink); font-weight: var(--fw-semibold); }
 .expr-list { margin-top: 12px; display: grid; gap: 8px; }
+/* 式の行は列の幅に合わせて縮める（入力欄の既定の幅＝約20字のままだと、幅 320px＝拡大表示で横にはみ出す） */
+.expr-list > .expr { min-width: 0; }
 .expr { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px; }
 .expr .dot { width: 22px; height: 22px; border-radius: 50%; flex: none; border: 2px solid; }
 .expr .dot.off { background: transparent !important; }
