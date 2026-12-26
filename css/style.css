@@ -1202,6 +1202,8 @@ body.immersive #bird { bottom: calc(var(--abar-h, 0px) + env(safe-area-inset-bot
 .answer-bar #actions .btn.ghost { flex: none; white-space: nowrap; padding: 0 var(--sp-12); }
 /* 演習中、話していないルートは見えないだけでなく押せないようにする（以前は透明のまま下の操作を奪っていた） */
 body.immersive #bird:not(.talk) { visibility: hidden; }
+/* グラフ・立体の画面も同じ：透明なだけだと、グラフの右下の操作を奪い、Tab でも見えないボタンに止まる */
+body[data-tab="graph"] #bird:not(.talk), body[data-tab="solid"] #bird:not(.talk) { visibility: hidden; }
 /* 入力欄の枠（文字以外の 3:1）。正誤の色・フォーカスの色はそのまま */
 .written .field:not(.is-ok):not(.is-ng) .answer-input:not(:focus) { border-color: var(--line-strong); }
 .pmenu-panel .gbtn span, .pmenu-panel .gbtn .lbl { display: inline !important; }
