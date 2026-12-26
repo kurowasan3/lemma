@@ -435,7 +435,11 @@ function route() {
 // tabindex は焦点が離れたら外す（余白を押しただけで見出しや画面に焦点が入らないように）
 let routeFocusEl = null;   // 仮に tabindex を付けた所（blur が来ない環境でも、次に移るときに外す）
 let routeFocusWatch = null;   // あとから描く画面を待つ見張り（共有リンクの問題セット・解法カードを待つ集中練習）
-function focusViewStart() {
+function focusViewStart(searchAgain = false) {
+  // 検索欄から検索し直した（PC）：結果の画面の検索欄に焦点を戻し、続けて語を直せるようにする。
+  // 指で使う端末では戻さない（キーボードが出て結果を隠すため）
+  const sb = searchAgain && matchMedia('(pointer: fine)').matches && view.querySelector('input[type="search"]');
+  if (sb) { sb.focus({ preventScroll: true }); return; }
   // 見出しより前に押せる物（戻る・モードの切り替えなど）があれば、それを飛ばさないよう #view に置く
   const h = view.querySelector('h1, h2');
   const before = h && [...view.querySelectorAll('a[href], button, input, select, textarea')].some(e => h.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING);
@@ -447,15 +451,16 @@ function focusViewStart() {
 const focusLost = () => !document.activeElement || document.activeElement === document.body;
 window.addEventListener('hashchange', () => {
   const fromView = view.contains(document.activeElement);   // 先に見る（焦点のある所の tabindex を外すと body に落ちるため）
+  const fromSearch = fromView && document.activeElement.matches('input[type="search"]');
   routeFocusEl?.removeAttribute('tabindex'); routeFocusEl = null;
   routeFocusWatch?.(); routeFocusWatch = null;
   route();
   if (!fromView) return;
-  if (focusLost()) focusViewStart();
+  if (focusLost()) focusViewStart(fromSearch);
   else if (!view.contains(document.activeElement)) return;
   // 画面をあとから描く・描き直すことがある（共有リンクの問題セット、解法カードを読めてからの今日・計算の出し直しなど）。
   // そのたびに焦点が落ちたら、新しい画面の始まりへ置き直す（5秒まで・次に移ったら止める）
-  const mo = new MutationObserver(() => { if (focusLost()) focusViewStart(); });
+  const mo = new MutationObserver(() => { if (focusLost()) focusViewStart(fromSearch); });
   const tm = setTimeout(() => stop(), 5000);
   const stop = () => { mo.disconnect(); clearTimeout(tm); if (routeFocusWatch === stop) routeFocusWatch = null; };
   mo.observe(view, { childList: true });
