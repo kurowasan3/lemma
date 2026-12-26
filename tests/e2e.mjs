@@ -81,8 +81,9 @@ try {
     ok(await page.locator('.c-sheet [role="dialog"]').count() === 1 && await page.evaluate(() => document.activeElement.closest('#lv') !== null), '出題の設定のシートが開き、フォーカスがシートの中へ');
     ok(await page.locator('#lv button').count() === 6, '難易度ボタンが6つ（基礎〜数学探究）');
     ok(await page.evaluate(() => document.getElementById('view').inert && document.querySelector('.tabbar').inert), 'シートを開いているあいだ、後ろの画面とタブは inert');
-    for (let i = 0; i < 12; i++) await page.keyboard.press('Tab');
-    ok(await page.evaluate(() => !!document.activeElement.closest('.c-sheet')), 'Tab を何度押しても、焦点はシートの外へ出ない');
+    let leaked = 0;   // 1回ごとに見る（一周して body に止まるのは可。後ろの画面・タブに入ったら不可）
+    for (let i = 0; i < 20; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(() => !!document.activeElement.closest('#view, .tabbar'))) leaked++; }
+    ok(leaked === 0, `Tab を何度押しても、焦点は後ろの画面・タブへ出ない（出た回数 ${leaked}）`);
     ok((await page.locator('#lv').innerText()).includes('数学探究') && (await page.locator('#lv').innerText()).includes('入試発展'), '新しい難易度名');
     await page.keyboard.press('Escape'); await page.waitForTimeout(200);
     ok(await page.locator('.c-sheet').count() === 0 && await page.evaluate(() => document.activeElement.id) === 'lvopen', 'Esc でシートを閉じ、フォーカスが「出題の設定」に戻る');

@@ -781,7 +781,6 @@ function openLevelSheet(onChange) {
     <div class="sheet-head"><b id="lvsheet-t">出題の設定</b><button class="c-btn c-btn--ghost" id="lvdone">閉じる</button></div>
     <div class="sheet-body" id="lvsheet"></div></div>`;
   document.body.appendChild(el);
-  const release = holdModal(el);
   const draw = () => {
     const bar = levelToolbar(pr, () => { draw(); onChange(); });
     $('#lvsheet').innerHTML = `<p class="sheet-label">難易度（複数選べます）</p>${bar.html}
@@ -789,6 +788,7 @@ function openLevelSheet(onChange) {
     bar.bind();
   };
   draw();
+  const release = holdModal(el);   // 中身を描けてから（途中で失敗して、後ろが inert のまま残らないように）
   const close = () => { release(); el.remove(); document.removeEventListener('keydown', onKey); if (opener && document.contains(opener)) opener.focus(); else $('#lvopen')?.focus(); };
   const onKey = (ev) => { if (ev.key === 'Escape') close(); };
   document.addEventListener('keydown', onKey);
@@ -1138,7 +1138,6 @@ function openSearchSheet() {
     <div class="sheet-foot"><button class="c-btn c-btn--ghost" id="ssclear">すべて解除</button><button class="c-btn c-btn--primary" id="ssshow">表示する</button></div></div>`;
   document.body.appendChild(el);
   document.body.classList.add('sheet-open');
-  const release = holdModal(el);
   const subs = subjectsWithFields();
   const count = async () => {
     let res;
@@ -1176,6 +1175,7 @@ function openSearchSheet() {
     $$('[data-sso]', el).forEach(b => b.addEventListener('click', () => { st.sort = b.dataset.sso; upd(); }));
   };
   draw(); count();
+  const release = holdModal(el);   // 中身を描けてから
   const close = () => {
     release(); el.remove(); document.body.classList.remove('sheet-open'); document.removeEventListener('keydown', onKey);
     if (search === st) { window.scrollTo(0, 0); drawSearch().then(() => { const o = $('#sopen'); if (o) o.focus(); else if (opener && document.contains(opener)) opener.focus(); }); }
@@ -2629,8 +2629,8 @@ function openGraphSheet(figure = null) {
     </div>`;
   document.body.appendChild(wrap);
   document.body.classList.add('sheet-open');
-  const release = holdModal(wrap);
   const ws = graphWorkspace($('.gsheet-body', wrap), { compact: true, figure });
+  const release = holdModal(wrap);   // グラフを作れてから
   // restore：開いたボタンへ焦点を戻すか（画面が切り替わって閉じるときは戻さない。前の画面はもう無い）
   const close = (restore = true) => {
     if (!graphSheet) return;
