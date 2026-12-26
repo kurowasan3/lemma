@@ -287,6 +287,8 @@ textarea.explain:focus { border-color: var(--accent); }
 .solid-ineq { margin-top: 4px; display: grid; gap: 6px; }
 /* 立体の不等式の欄も、行を列の幅に合わせて縮める（幅 280px＝拡大表示で横にはみ出していた） */
 .solid-ineq > * { min-width: 0; }
+/* 縮めた列で、長い誤りの文（区切りの無い英数字など）は折り返す */
+.expr-err, .iq-err { overflow-wrap: anywhere; }
 /* 典型例の選択：不等式のラベルと同じ行（スマホでスライダーを 1画面に収めるため） */
 .iq-top { display: flex; align-items: center; gap: 8px; }
 .iq-top .iq-label { flex: 1 1 auto; min-width: 0; }
