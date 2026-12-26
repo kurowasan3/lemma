@@ -1321,7 +1321,28 @@ function bindQuit() {
     if (back && location.hash !== back) location.hash = back; else route();
   });
 }
-function nextStep() { lastActivity = Date.now(); stopTimer(); session.i++; saveSession(); clearGraphs(); window.scrollTo(0, 0); renderStep(); }
+function nextStep() {
+  lastActivity = Date.now(); stopTimer(); session.i++; saveSession(); clearGraphs(); window.scrollTo(0, 0); renderStep();
+  // 次の問題（または結果）の頭に焦点を置く。キーボードで「次へ」を押したあと、ページの頭から Tab し直さなくてよいように
+  if (focusLost()) placeFocus($('#view h1, #view h2') || $('#view .question') || $('#view'));
+}
+
+// 演習の画面を描き直すと、押したボタンが消えて焦点がページの頭（body）に落ちる。そのときだけ、次に読む場所へ焦点を移す
+// キーボードで操作しているときだけ焦点を動かす。Safari・Firefox（macOS）・iPhone はボタンを押しても焦点を移さないので、
+// 指やマウスで押したあとも body に焦点がある。そこで動かすと、iPhone では入力欄に入ってキーボードが出てしまう
+let keyNav = false;
+addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Tab') keyNav = true; }, true);
+addEventListener('pointerdown', () => { keyNav = false; }, true);
+// 使えなくなったボタン（disabled）に残った焦点も、消えたものとして扱う（Chrome は少しあとで body へ移す）
+function focusLost() { if (!keyNav) return false; const el = document.activeElement; return !el || el === document.body || !el.isConnected || el.disabled === true; }
+function placeFocus(el) {
+  if (!el) return;
+  if (!el.matches('a[href], button, input, select, textarea, summary, [tabindex]')) {
+    el.setAttribute('tabindex', '-1');
+    el.addEventListener('blur', () => el.removeAttribute('tabindex'), { once: true });
+  }
+  el.focus({ preventScroll: true });
+}
 
 function renderIntro(step) {
   const c = cardById[step.cid];
@@ -1974,6 +1995,8 @@ function renderWritten(step, e) {
     const box = $('#actions');
     $('#abar')?.classList.toggle('is-done', !!a.revealed);
     if (a.revealed) { box.innerHTML = ''; return; }
+    // 描き直す前に焦点があったボタン（判定 → もう一度判定 など）に、描き直したあとも焦点を戻す
+    const had = box.contains(document.activeElement) ? document.activeElement.id : '';
     const hintBtn = b.k && !a.hint ? `<button class="btn ghost" id="hint">${ICON.hint} ヒント：考え方</button>` : '';
     if (!spec) {
       box.innerHTML = `${hintBtn}<button class="btn primary" id="reveal" ${a.conf ? '' : 'disabled'}>答え合わせ</button>`;
@@ -1994,6 +2017,8 @@ function renderWritten(step, e) {
       math(h);
       actions();
     });
+    // ヒントを押した（ボタンが消える）ときは、出てきたヒントへ
+    if (had && focusLost()) placeFocus($('#' + had) || (had === 'hint' && $('#hints .hint:last-child')) || box.querySelector('button:not([disabled])'));
   }
 
   function checkOne(x) {
@@ -2007,6 +2032,7 @@ function renderWritten(step, e) {
     if (res.some(r => r.syntax)) {
       a.results = res.map(r => r.syntax ? r : null);
       drawInputs(); actions(); play('wrong');
+      if (focusLost()) placeFocus($('#inputs .is-ng input:not([readonly])') || $('#judge'));
       return;
     }
     a.attempts++;
@@ -2022,6 +2048,8 @@ function renderWritten(step, e) {
     const nOk = auto.filter(r => r.ok).length;
     fb.innerHTML = `<div class="result ng fade-in"><span class="mark">${ICON.ng}</span><div>${nOk ? `${auto.length}つのうち${nOk}つ正解` : '違うようです'}<small>×の欄を見直して、もう一度判定できます。</small></div></div>`;
     actions();
+    // Enter で判定したとき（入力欄が描き直されて焦点が消える）：最初の × の欄へ
+    if (focusLost()) placeFocus($('#inputs .is-ng input:not([readonly])') || $('#judge'));
   }
 
   function reveal() {
@@ -2064,6 +2092,8 @@ function renderWritten(step, e) {
     addDisputeButtons();
     $$('#self button').forEach(btn => btn.addEventListener('click', () => grade(btn.dataset.g)));
     if (spec && !selfParts.length) grade(null);
+    // 答えを見た（判定・答えを見る のボタンは消える）：「答」の枠へ。続けて Tab で解説・振り返りへ進む
+    if (focusLost()) placeFocus($('#feedback .ans-callout'));
   }
 
   function solutionHTML() {
@@ -2188,6 +2218,8 @@ function renderWritten(step, e) {
       save();
       nextStep();
     });
+    // 自己採点のボタンは押すと使えなくなり、焦点が消える：結果（○・△・×）へ。続けて Tab で手応え・次へ
+    if (selfSg && focusLost()) placeFocus($('#after .verdict'));
   }
 
   drawInputs();
