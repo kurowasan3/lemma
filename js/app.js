@@ -451,10 +451,11 @@ window.addEventListener('hashchange', () => {
   routeFocusWatch?.(); routeFocusWatch = null;
   route();
   if (!fromView) return;
-  if (focusLost()) { focusViewStart(); return; }
-  // 押した物がまだ画面にある＝新しい画面をあとから描く。描き直されて焦点が落ちたら、そのとき置く（5秒まで）
-  if (!view.contains(document.activeElement)) return;
-  const mo = new MutationObserver(() => { if (focusLost()) { stop(); focusViewStart(); } });
+  if (focusLost()) focusViewStart();
+  else if (!view.contains(document.activeElement)) return;
+  // 画面をあとから描く・描き直すことがある（共有リンクの問題セット、解法カードを読めてからの今日・計算の出し直しなど）。
+  // そのたびに焦点が落ちたら、新しい画面の始まりへ置き直す（5秒まで・次に移ったら止める）
+  const mo = new MutationObserver(() => { if (focusLost()) focusViewStart(); });
   const tm = setTimeout(() => stop(), 5000);
   const stop = () => { mo.disconnect(); clearTimeout(tm); if (routeFocusWatch === stop) routeFocusWatch = null; };
   mo.observe(view, { childList: true });
