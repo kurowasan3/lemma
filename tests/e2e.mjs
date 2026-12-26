@@ -785,6 +785,32 @@ try {
     ok(G.errors.length === 0, `ページのエラーなし ${G.errors}`);
     await G.evaluate(() => { const s = JSON.parse(localStorage.getItem('lemma.v2')); s.graphMode = '2d'; localStorage.setItem('lemma.v2', JSON.stringify(s)); });
   }
+  // 10b. Windows のハイコントラスト（強制カラー）：選んだ状態が背景色だけに頼らず見分けられる
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, forcedColors: 'active', serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    const forced = await page.evaluate(() => matchMedia('(forced-colors: active)').matches);
+    ok(forced, '（前提）Chromium で強制カラーを再現できる');   // 再現できずに黙って飛ばすと、通ったように見えるので失敗にする
+    if (forced) {
+      const bg = (loc) => loc.evaluate(e => getComputedStyle(e).backgroundColor);
+      await page.evaluate("__lemma.open(['I-EXP-001'])"); await page.waitForTimeout(1000);
+      const conf = page.locator('#conf button');
+      await conf.nth(1).click(); await page.waitForTimeout(200);
+      ok(await bg(conf.nth(1)) !== await bg(conf.nth(0)), `強制カラーでも、選んだ自信のボタンは背景で見分けられる（${await bg(conf.nth(1))} / ${await bg(conf.nth(0))}）`);
+      await page.goto(U + '#settings'); await page.waitForTimeout(800);
+      const sw = page.locator('#snd'); const before = await bg(sw);
+      await sw.click(); await page.waitForTimeout(300);
+      ok(before !== await bg(sw), `強制カラーでも、設定のスイッチの入・切が見分けられる（${before} → ${await bg(sw)}）`);
+      const look = () => sw.evaluate(e => { const c = getComputedStyle(e); return { on: e.getAttribute('aria-checked') === 'true', bg: c.backgroundColor, sh: c.boxShadow, page: getComputedStyle(document.body).backgroundColor }; });
+      const a1 = await look(); await sw.click(); await page.waitForTimeout(300); const a2 = await look();
+      const on1 = a1.on ? a1 : a2, off1 = a1.on ? a2 : a1;
+      ok(on1.on && !off1.on && on1.bg !== on1.page && off1.sh !== 'none', `強制カラーでも、スイッチは入で塗られ、切でも輪郭が見える（${JSON.stringify([on1, off1])}）`);
+      const tab = page.locator('.tabbar a.on');
+      ok(await tab.count() === 1 && await tab.evaluate(e => getComputedStyle(e, '::before').backgroundColor) !== await page.evaluate(() => getComputedStyle(document.body).backgroundColor), '強制カラーでも、いまのタブの印が出る');
+    }
+    await ctx.close();
+  }
   // 9. ブックマーク・記録の消去（ログイン中も効く）・バックアップの読み込み・ログイン時に端末の記録を使わない
   {
     mock.users.clear(); mock.rows.clear();
