@@ -512,7 +512,8 @@ try {
     const page = await newPage({ sw: true });
     await page.goto(U + '#today');
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 15000 }).catch(() => {});
-    await page.reload(); await page.waitForTimeout(4000);   // 手が空いたときの先読み
+    await page.reload();
+    await page.waitForFunction(async () => (await (await caches.open('lemma-chunks')).keys()).length > 0, null, { timeout: 20000, polling: 500 }).catch(() => {});   // 手が空いたときの先読み
     const saved = await page.evaluate(async () => (await (await caches.open('lemma-chunks')).keys()).length);
     ok(saved > 0, `今日の画面を開くと、計画の問題の本文を先に保存する（${saved} 塊）`);
     await page.context().setOffline(true);
@@ -528,7 +529,7 @@ try {
     }
     ok(pids.length > 0 && bad.length === 0, `オフラインの計画の問題はすべて開ける（${pids.length}問、開けない：${bad.join(',') || 'なし'}）`);
     await page.context().setOffline(false);
-    await page.close();
+    await page.context().close();
   }
   // 7. Service Worker：データ用キャッシュが版で分かれ、版が変わると古い本文が捨てられる。オフラインでも開いた分野は解ける
   {

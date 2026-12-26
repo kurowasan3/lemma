@@ -741,7 +741,7 @@ function levelToolbar(pr, onChange) {
 
 // 今日の演習：復習（scheduler）＋解法の習熟（mastery.js）＋苦手分野＋新しい問題。解法カードを読み込む前は解法の部分なし
 // オフラインで出せる問題（offlineBodyFilter の結果）。通信の状態が変わったら調べ直す
-const OFFLINE_AVAIL = { ready: false, fn: null, prefetched: false, timer: 0 };
+const OFFLINE_AVAIL = { ready: false, fn: null, prefetched: false, waited: false, timer: 0 };
 addEventListener('online', () => { OFFLINE_AVAIL.ready = false; OFFLINE_AVAIL.fn = null; });
 addEventListener('offline', () => { OFFLINE_AVAIL.ready = false; OFFLINE_AVAIL.fn = null; if ((location.hash || '#today') === '#today' && !session) renderToday(); });
 function todayPlan(pr, weak, avail = null) {
@@ -812,11 +812,14 @@ function renderToday() {
   if (!offline && !OFFLINE_AVAIL.prefetched && !(navigator.connection && navigator.connection.saveData) && plan.steps.length) {
     const ids = plan.steps.map(s => s.pid);
     clearTimeout(OFFLINE_AVAIL.timer);
-    OFFLINE_AVAIL.timer = setTimeout(() => {
-      if (!TECH || OFFLINE_AVAIL.prefetched) return;   // 解法の読み込みのあとに描き直すので、そのときの計画を読む
+    const run = () => {
+      if (OFFLINE_AVAIL.prefetched) return;
+      // 解法の読み込みのあとに描き直すので、そのときの計画を読む。解法が読めない（失敗した）ときも、一度待ってから読む
+      if (!TECH && !OFFLINE_AVAIL.waited) { OFFLINE_AVAIL.waited = true; OFFLINE_AVAIL.timer = setTimeout(run, 4000); return; }
       OFFLINE_AVAIL.prefetched = true;
       (window.requestIdleCallback || ((f) => f()))(() => M_CAT.prefetchBodies(ids));
-    }, 1500);
+    };
+    OFFLINE_AVAIL.timer = setTimeout(run, 1500);
   }
   const firstRun = !state.log.length && !resume;   // 初めて：説明と「まず8問」だけを大きく出す
   const planText = planSummary(plan);
@@ -2315,7 +2318,7 @@ function renderSummary() {
     const cfg = session.cfg || { size: 8 };
     if (cfg.collection) { openCollection(cfg.collection); return; }
     if (cfg.ids) { openIds(cfg.ids, cfg.from === 'search' ? { from: 'search', q: cfg.q } : null); return; }
-    const steps = cfg.today ? todayPlan({ levels: cfg.levels, size: cfg.size }, weakestField()).steps : cfg.review ? pickReview(cur(), cfg) : pickPractice(cur(), cfg);
+    const steps = cfg.today ? todayPlan({ levels: cfg.levels, size: cfg.size }, weakestField(), navigator.onLine === false ? OFFLINE_AVAIL.fn : null).steps : cfg.review ? pickReview(cur(), cfg) : pickPractice(cur(), cfg);
     if (!steps.length) { toast('今は出題できる問題がありません'); return; }
     startSession(steps, cfg);
   });
