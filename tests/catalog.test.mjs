@@ -219,6 +219,14 @@ ok(rb.length > 10 && rb.every(e => CAT.fieldByKey[e.f].subject === '数B'), `「
 // 問題番号の前半で探すと番号順
 const rpre = await CAT.searchProblems('III-DIF-37');
 ok(rpre.slice(0, 5).map(e => e.id).join() === 'III-DIF-370,III-DIF-371,III-DIF-372,III-DIF-373,III-DIF-374' || rpre.every((e, i) => !i || rpre[i - 1].id.localeCompare(e.id, 'en', { numeric: true }) < 0), `番号の前半「III-DIF-37」は番号順（${rpre.slice(0, 6).map(e => e.id).join(' ')}）`);
+// 読めないとき（オフライン）は例外にし、失敗を覚えない（次に呼ぶと読み直せる）
+{
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => { if (String(url).includes('collections.json')) throw new TypeError('Failed to fetch'); return realFetch(url); };
+  let threw = false;
+  try { await CAT.loadCollections(); } catch { threw = true; } finally { globalThis.fetch = realFetch; }
+  ok(threw, '問題セットを読めないときは、空の一覧ではなく例外になる');
+}
 const cols = await CAT.loadCollections();
 ok(cols.length >= 1 && cols.every(c => c.items.every(it => CAT.entryById.has(it.id))), `問題セット ${cols.length}件、すべての問題がある`);
 const pc = CAT.pickCollection({ problems: { [cols[0].items[0].id]: { last: 1, n: 1 } } }, cols[0], 5);
