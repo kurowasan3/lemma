@@ -508,14 +508,17 @@ try {
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
   }
   // 7b. オフラインで今日の演習：通信できるときに今日の計画の本文を先に保存し、オフラインでは保存済みの問題だけから出す
+  //     （初めての人は先に保存しないので、記録のある端末で）
   {
-    const page = await newPage({ sw: true });
+    const page = await newPage({ sw: true, state: JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/state-v0.6.json'), 'utf8')) });
+    const bReq = []; page.on('request', r => { if (r.url().includes('/data/b/')) bReq.push(r.url().split('/data/b/')[1].slice(0, 20)); });
     await page.goto(U + '#today');
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 15000 }).catch(() => {});
     await page.reload();
     await page.waitForFunction(async () => (await (await caches.open('lemma-chunks')).keys()).length > 0, null, { timeout: 20000, polling: 500 }).catch(() => {});   // 手が空いたときの先読み
     const saved = await page.evaluate(async () => (await (await caches.open('lemma-chunks')).keys()).length);
-    ok(saved > 0, `今日の画面を開くと、計画の問題の本文を先に保存する（${saved} 塊）`);
+    const diag = await page.evaluate(() => ({ ctrl: !!navigator.serviceWorker.controller, plan: !!document.querySelector('#todaygo'), first: !!document.querySelector('#firstgo') }));
+    ok(saved > 0, `今日の画面を開くと、計画の問題の本文を先に保存する（${saved} 塊。要求 ${bReq.length}：${bReq.slice(0, 4).join(' ')}、${JSON.stringify(diag)}）`);
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.reload(); await page.waitForTimeout(1500);
     // 始める → 出た計画（中断用に保存される session の steps）の問題を、オフラインのまま1問ずつ開けるか

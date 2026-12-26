@@ -809,7 +809,8 @@ function renderToday() {
   const plan = todayPlan(pr, weak, offline ? OFFLINE_AVAIL.fn : null);
   // 通信できるとき：手が空いたら、この計画の問題の本文を先に読んでおく（Service Worker が保存し、あとでオフラインでも解ける）
   //   今日の画面は読み込みの途中で何度か描き直し、そのたびに計画を選び直すので、落ち着いてから（最後の計画だけ）、ページを開くごとに1回だけ読む
-  if (!offline && !OFFLINE_AVAIL.prefetched && !(navigator.connection && navigator.connection.saveData) && plan.steps.length) {
+  //   初めて（記録が無い）は読まない：初めての「まず8問」は別に選ぶので、二重に読むことになる
+  if (!offline && state.log.length && !OFFLINE_AVAIL.prefetched && !(navigator.connection && navigator.connection.saveData) && plan.steps.length) {
     const ids = plan.steps.map(s => s.pid);
     clearTimeout(OFFLINE_AVAIL.timer);
     const run = () => {
