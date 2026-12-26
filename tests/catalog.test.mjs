@@ -223,9 +223,9 @@ ok(rpre.slice(0, 5).map(e => e.id).join() === 'III-DIF-370,III-DIF-371,III-DIF-3
 {
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url) => { if (String(url).includes('collections.json')) throw new TypeError('Failed to fetch'); return realFetch(url); };
-  let threw = false; try { await CAT.loadCollections(); } catch { threw = true; }
+  let threw = false;
+  try { await CAT.loadCollections(); } catch { threw = true; } finally { globalThis.fetch = realFetch; }
   ok(threw, '問題セットを読めないときは、空の一覧ではなく例外になる');
-  globalThis.fetch = realFetch;
 }
 const cols = await CAT.loadCollections();
 ok(cols.length >= 1 && cols.every(c => c.items.every(it => CAT.entryById.has(it.id))), `問題セット ${cols.length}件、すべての問題がある`);

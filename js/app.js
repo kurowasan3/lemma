@@ -489,10 +489,17 @@ function pickFromIds(ids, { levels = null, size = 8, main = null, pred = null } 
     .sort((a, b) => a.key[0] - b.key[0] || a.key[1] - b.key[1] || a.key[2] - b.key[2] || a.key[3] - b.key[3])
     .slice(0, size).map(x => ({ kind: 'problem', pid: x.e.id }));
 }
+// 必要になってから読むデータ（問題セット・検索の索引・解法カード）を読めなかったとき：
+// 「読み込んでいます…」や灰色の一行で止めず、理由（オフラインか）と「もう一度読み込む」を出す。押すと retry() で読み直す（失敗は覚えていない）
+function dataLoadFailed(box, what, e, retry) {
+  box.innerHTML = `<div class="panel load-failed" role="alert"><p>${what}を読み込めませんでした。${navigator.onLine === false ? 'オフラインのようです。電波のある場所で、' : '少し待ってから、'}もう一度読み込んでください。</p>
+    <p class="small muted">${esc(e && e.message || '')}</p><button class="btn primary block" data-retry>もう一度読み込む</button></div>`;
+  $('[data-retry]', box).addEventListener('click', () => { box.innerHTML = '<p class="muted">読み込んでいます…</p>'; retry(); });
+}
 async function withTech(fn) {
   if (!TECH) {
     view.innerHTML = '<p class="muted" style="padding:40px 4px">解法カードを読み込んでいます…</p>';
-    try { TECH = await loadTechniques(); } catch (e) { view.innerHTML = `<p class="muted" style="padding:40px 4px">解法カードを読み込めませんでした（${esc(e.message)}）。</p>`; return; }
+    try { TECH = await loadTechniques(); } catch (e) { dataLoadFailed(view, '解法カード', e, () => withTech(fn)); return; }
   }
   fn();
 }
@@ -920,11 +927,7 @@ async function drawSets() {
   let cols;
   try { cols = await M_CAT.loadCollections(); }
   catch (e) {
-    // 読めなかった：「読み込んでいます…」のまま止めず、理由と読み直す手段を出す
-    if (!document.body.contains(box)) return;
-    box.innerHTML = `<div class="panel load-failed" role="alert"><p>問題セットを読み込めませんでした。${navigator.onLine === false ? 'オフラインのようです。電波のある場所で、' : '少し待ってから、'}もう一度読み込んでください。</p>
-      <p class="small muted">${esc(e && e.message || '')}</p><button class="btn primary block" id="setsretry">もう一度読み込む</button></div>`;
-    $('#setsretry').addEventListener('click', () => { box.innerHTML = '<p class="muted">読み込んでいます…</p>'; drawSets(); });
+    if (document.body.contains(box)) dataLoadFailed(box, '問題セット', e, () => drawSets());
     return;
   }
   if (!document.body.contains(box)) return;
@@ -1085,7 +1088,7 @@ async function drawSearch({ restoreY = 0 } = {}) {
   let res, hiddenByLevel = 0;
   if (q) {
     try { res = await M_CAT.searchProblems(q, { levels: allLevels(st) ? null : st.levels }); }
-    catch (e) { box.innerHTML = `<p class="muted">検索の索引を読めませんでした（${esc(e.message)}）。</p>`; return; }
+    catch (e) { dataLoadFailed(box, '検索の索引', e, () => drawSearch()); return; }
     hiddenByLevel = res.hiddenByLevel || 0;
   } else {
     const ls = new Set(st.levels);
