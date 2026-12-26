@@ -96,6 +96,25 @@ export async function ensureBodies(ids) {
     return loaded.get(f.path);
   }));
 }
+// 先に保存する：問題の本文を読んでおく（Service Worker が lemma-chunks に入れるので、あとでオフラインでも開ける）。失敗は無視する
+export function prefetchBodies(ids) { return ensureBodies(ids).catch(() => {}); }
+// オフライン用：本文がこの端末にある問題か（読み込み済み・内蔵・Service Worker のキャッシュにある塊）を返す関数。
+// キャッシュを読めない環境では null（絞らない）
+export async function offlineBodyFilter() {
+  if (typeof caches === 'undefined') return null;
+  let have;
+  try {
+    const c = await caches.open('lemma-chunks');
+    have = new Set((await c.keys()).map(r => { const u = new URL(r.url); return `${u.pathname.split('/').pop()}?h=${u.searchParams.get('h')}`; }));
+  } catch { return null; }
+  return (id) => {
+    const e = entryById.get(id);
+    if (!e) return false;
+    if (e.kind !== 'bank' || bodies.has(id)) return true;
+    const f = bodyFile(e);
+    return !!f.h && have.has(`${f.path.split('/').pop()}?h=${f.h}`);
+  };
+}
 // 1つの本文ファイルを読む。塊の中身のハッシュが一覧と違うとき：キャッシュ（Service Worker の lemma-chunks）が壊れているかもしれないので，
 // その項目を消して一度だけ読み直す。それでも違えば「一部だけ古い」として警告に出す（本文は使う）
 async function loadBodyFile(f, retried = false) {
@@ -194,14 +213,16 @@ export function nextReviewTime(state) {
 // → 苦手分野 → 新しい問題。復習以外は、1つの分野から1回の3分の1まで（偏らせない）。
 // 各問題に、選んだ理由（why）を付ける。理由は選んだ規則そのもので、ランダムに選んだものは「新しい問題」とだけ書く。
 // tech（省略可）：mastery.js の techCandidates の結果に { name(id), transferWhy(techId, pid) } を足したもの
-export function pickToday(state, { levels = null, size = 8, weak = null, weakName = '', tech = null } = {}) {
+// avail（省略可）：(id) => 出せるか。オフラインのとき、本文を保存済みの問題だけに絞るのに使う（offlineBodyFilter）
+export function pickToday(state, { levels = null, size = 8, weak = null, weakName = '', tech = null, avail = null } = {}) {
   const lv = levels && new Set(levels);
+  const ok = (e) => !avail || avail(e.id);
   const last = new Map(); for (const l of state.log) last.set(l.p, l);
   const out = [];
   const used = new Set();
   const add = (e, why, tag) => { out.push({ e, why, tag }); used.add(e.id); };
   // 復習が積み上がっても新しい学習が止まらないようにする（残りの復習は「復習だけ」から解ける）
-  const dueAll = dueEntries(state);
+  const dueAll = dueEntries(state).filter(ok);
   // 新しい学習の枠は最低 3問（復習が1回分の4倍より多くたまっているときは 2問）。残りを復習に使う。
   // 復習も1つの分野から1回の半分まで（1分野に偏った過去の記録で、復習が1分野で埋まらないように）
   const newMin = Math.min(size, dueAll.length > 4 * size ? 2 : 3);
@@ -222,7 +243,7 @@ export function pickToday(state, { levels = null, size = 8, weak = null, weakNam
   };
   // 解法の問題から1問：選んだ難易度の中で、未着手をやさしい順（頻出度の高い順）
   const fromTech = (t, pred = () => true) => {
-    const c = t.main.map(id => entryById.get(id)).filter(e => e && !used.has(e.id) && (!lv || lv.has(e.lv)) && !state.problems[e.id] && fieldN(e.f) < fieldCap && pred(e));
+    const c = t.main.map(id => entryById.get(id)).filter(e => e && !used.has(e.id) && (!lv || lv.has(e.lv)) && !state.problems[e.id] && fieldN(e.f) < fieldCap && ok(e) && pred(e));
     c.sort((a, b) => a.lv - b.lv || ((b.v || 2) - (a.v || 2)));
     return c[0] || null;
   };
@@ -247,7 +268,7 @@ export function pickToday(state, { levels = null, size = 8, weak = null, weakNam
     // 分野の上限で飛ばす分があるので、候補は選んだ難易度の問題すべてから順に見る（制限は越えない）
     for (const st of pickPractice(state, { ...cfg, size: Number.MAX_SAFE_INTEGER })) {
       const e = entryById.get(st.pid);
-      if (!e || used.has(e.id) || got.includes(e)) continue;
+      if (!e || !ok(e) || used.has(e.id) || got.includes(e)) continue;
       // 未着手が尽きたときは解いたことのある問題も候補になるが、3日以内に解いた問題は出さない
       if (state.problems[e.id] && Date.now() - state.problems[e.id].last < 3 * 86400000) continue;
       if (fieldN(e.f) + got.filter(x => x.f === e.f).length >= fieldCap) continue;
@@ -267,6 +288,8 @@ export function pickToday(state, { levels = null, size = 8, weak = null, weakNam
     short = { want: size, got: out.length, cause: rest === 0 ? 'pool' : 'field',
       text: rest === 0 ? `選んだ難易度で今出せる問題（未着手か、解いてから3日以上たった問題）がこれ以上ないため ${out.length}問です`
         : `1回の中で同じ分野に偏らないよう（新しい問題は1つの分野から3分の1、復習と合わせて半分まで）、${out.length}問になりました。難易度の選択を広げると増えます` };
+    // オフラインで、保存済みの問題が足りなかったとき
+    if (avail && rest > 0) short = { want: size, got: out.length, cause: 'offline', text: `オフラインなので、この端末に保存済みの問題から ${out.length}問を出します` };
   }
   return {
     short,
