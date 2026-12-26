@@ -523,7 +523,8 @@ try {
     await page.goto(U + '#today');
     await page.evaluate(async () => (await caches.open('lemma-chunks')).keys().then(ks => Promise.all(ks.map(k => caches.open('lemma-chunks').then(c => c.delete(k)))))); bReq.length = 0;   // いま開いた問題の分は数えない
     await page.reload();
-    await page.waitForFunction(async () => (await (await caches.open('lemma-chunks')).keys()).length > 0, null, { timeout: 20000, polling: 500 }).catch(() => {});   // 手が空いたときの先読み
+    // 手が空いたときの先読みを待つ（waitForFunction は async の結果を待たないので、自分で数える）
+    for (let k = 0; k < 40 && !(await page.evaluate(async () => (await (await caches.open('lemma-chunks')).keys()).length)); k++) await page.waitForTimeout(500);
     const saved = await page.evaluate(async () => (await (await caches.open('lemma-chunks')).keys()).length);
     const diag = await page.evaluate(() => ({ ctrl: !!navigator.serviceWorker.controller, plan: !!document.querySelector('#todaygo'), first: !!document.querySelector('#firstgo'), log: (JSON.parse(localStorage.getItem('lemma.v2') || '{}').log || []).length, h: location.hash, view: (document.querySelector('#view')?.innerText || '').slice(0, 40) }));
     ok(saved > 0, `今日の画面を開くと、計画の問題の本文を先に保存する（${saved} 塊。要求 ${bReq.length}：${bReq.slice(0, 4).join(' ')}、${JSON.stringify(diag)}）`);
