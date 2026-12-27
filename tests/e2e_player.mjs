@@ -164,6 +164,22 @@ try {
     await ctx.close();
   }
 
+  // 2b. 横向きのスマホ（高さ 375）：キーパッドを2段にして、端末のキーボードと合わせても入力欄が隠れにくくする
+  for (const [width, height] of [[667, 375], [812, 375]]) {
+    const { ctx, page } = await open(['III-DIF-359'], { width, height });
+    await page.locator('#inputs input').first().tap(); await page.waitForTimeout(400);
+    const k = await page.evaluate(() => {
+      const kp = document.querySelector('#kp'); const rs = [...kp.querySelectorAll('button')].map(b => b.getBoundingClientRect());
+      const inp = document.activeElement.getBoundingClientRect(), kr = kp.getBoundingClientRect();
+      return { rows: new Set(rs.map(r => Math.round(r.top))).size, minW: Math.min(...rs.map(r => r.width)), minH: Math.min(...rs.map(r => r.height)), h: kr.height, overlap: inp.bottom > kr.top, inpBottom: inp.bottom, kpTop: kr.top };
+    });
+    ok(k.rows === 2 && k.h <= 120, `横向き ${width}×${height}：キーパッドは2段（${k.rows}段・高さ ${Math.round(k.h)}px）`);
+    ok(k.minW >= 44 && k.minH >= 44, `横向き ${width}×${height}：全キー 44×44 以上（最小 ${k.minW.toFixed(1)}×${k.minH.toFixed(1)}）`);
+    ok(!k.overlap, `横向き ${width}×${height}：入力欄（下端 ${Math.round(k.inpBottom)}）がキーパッド（上端 ${Math.round(k.kpTop)}）に隠れない`);
+    ok(page.errors.length === 0, `横向き ${width}×${height}：ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
+
   // 3. ギリシャ文字がある問題：4段目にだけ足す
   {
     const { ctx, page } = await open(['III-INT-539']);

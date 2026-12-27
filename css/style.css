@@ -1190,6 +1190,15 @@ body.kp-on .keypad.sticky {
 body.kp-on .answer-bar { display: none; }
 body.kp-on.immersive .view { padding-bottom: calc(var(--kp-h, 160px) + 24px); }
 body.kp-on #bird { display: none; }
+/* 横向きのスマホ（高さが低く幅が広い）：6列×3段（約160px）だと、端末のキーボードと合わせて入力欄が隠れる。
+   列を増やして2段にする（キーの高さ 44px は変えない） */
+@media (max-height: 500px) and (min-width: 600px) {
+  body.kp-on .keypad.sticky {
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    /* ノッチのある iPhone の横向き：端のキーが切り欠きの下に入らないように */
+    padding-left: max(6px, env(safe-area-inset-left)); padding-right: max(6px, env(safe-area-inset-right));
+  }
+}
 #inputs .answer-input { scroll-margin-bottom: calc(var(--kp-h, 160px) + 16px); scroll-margin-top: 16px; }
 
 /* 演習画面の押せる物を 44px 以上に */
