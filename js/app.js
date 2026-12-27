@@ -162,27 +162,32 @@ function drawAccount() {
     box.innerHTML = `
       <p style="margin:0 0 10px">ログインすると、学習記録を複数の端末で使え、サーバーにも保存されます。ログインしなくても、今まで通りこの端末だけで使えます。</p>
       <div id="acct-step1">
-        <input class="field-in" type="email" id="acct-email" placeholder="メールアドレス" autocomplete="email" inputmode="email">
+        <input class="field-in" type="email" id="acct-email" placeholder="メールアドレス" aria-label="メールアドレス" aria-describedby="acct-err" autocomplete="email" inputmode="email">
         <button class="btn primary block" id="acct-send" style="margin-top:8px">ログイン用のコードを送る</button>
       </div>
       <div id="acct-step2" hidden>
-        <p class="muted" style="margin:0 0 6px"><span id="acct-to"></span> に届いたコード（数字）を入れてください（届くまで1分ほどかかることがあります）。</p>
-        <input class="field-in code" type="text" id="acct-code" placeholder="123456" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
+        <p class="muted" style="margin:0 0 6px" id="acct-code-note"><span id="acct-to"></span> に届いたコード（数字）を入れてください（届くまで1分ほどかかることがあります）。</p>
+        <input class="field-in code" type="text" id="acct-code" placeholder="123456" aria-label="ログイン用のコード" aria-describedby="acct-code-note acct-err" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
         <button class="btn primary block" id="acct-verify" style="margin-top:8px">ログイン</button>
         <button class="linkbtn" id="acct-back" style="margin-top:6px">メールアドレスを入れ直す</button>
       </div>
-      <p class="acct-err" id="acct-err">${s.error ? esc(s.error) : ''}</p>
+      <p class="acct-err" id="acct-err" role="alert">${s.error ? esc(s.error) : ''}</p>
       <p class="muted small" style="margin:6px 0 0">保存するのはメールアドレスと学習記録だけです。<a href="privacy.html">プライバシーポリシー</a>・<a href="terms.html">利用規約</a></p>`;
-    const err = (m) => { $('#acct-err').textContent = m || ''; };
+    // 誤りは読み上げ（role=alert）で知らせ、その欄に印（aria-invalid）を付けて焦点を戻す
+    const err = (m, field) => {
+      $('#acct-err').textContent = m || '';
+      for (const id of ['#acct-email', '#acct-code']) { const f = $(id); if (f) f.removeAttribute('aria-invalid'); }
+      if (m && field) { const f = $(field); if (f && !f.closest('[hidden]')) { f.setAttribute('aria-invalid', 'true'); f.focus(); } }
+    };
     $('#acct-send').addEventListener('click', async (ev) => {
       const email = $('#acct-email').value.trim();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err('メールアドレスを確かめてください。'); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err('メールアドレスを確かめてください。', '#acct-email'); return; }
       ev.target.disabled = true; err('');
       try {
         await sync.sendCode(email);
         $('#acct-step1').hidden = true; $('#acct-step2').hidden = false; $('#acct-to').textContent = email;
         $('#acct-code').focus();
-      } catch (e) { err(e.message); }
+      } catch (e) { err(e.message, '#acct-email'); }
       ev.target.disabled = false;
     });
     $('#acct-email').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('#acct-send').click(); });
@@ -194,7 +199,7 @@ function drawAccount() {
         await sync.verify($('#acct-email').value.trim(), $('#acct-code').value, { autoSync: false });
         await firstSyncAfterLogin();
         drawAccount();
-      } catch (e) { err(e.message); ev.target.disabled = false; }
+      } catch (e) { ev.target.disabled = false; err(e.message, '#acct-code'); }
     });
     return;
   }
