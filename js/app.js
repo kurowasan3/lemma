@@ -190,6 +190,8 @@ function drawAccount() {
       } catch (e) { err(e.message, '#acct-email'); }
       ev.target.disabled = false;
     });
+    // 直し始めたら、誤りの印を外す
+    for (const id of ['#acct-email', '#acct-code']) $(id).addEventListener('input', (ev) => ev.target.removeAttribute('aria-invalid'));
     $('#acct-email').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('#acct-send').click(); });
     $('#acct-code').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('#acct-verify').click(); });
     $('#acct-back').addEventListener('click', () => { $('#acct-step1').hidden = false; $('#acct-step2').hidden = true; err(''); });
