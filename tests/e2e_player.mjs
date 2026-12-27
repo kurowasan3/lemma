@@ -179,6 +179,25 @@ try {
     await ctx.close();
   }
 
+  // 2g. 横向き：判定を間違えたあと（ヒント・もう一度判定・答えを見る の3つ）も、バーは折り返さず低いまま
+  for (const width of [667, 812]) {
+    const { ctx, page } = await open(['III-DIF-359'], { width, height: 375 });
+    await page.locator('#conf button').first().click();
+    await page.locator('#inputs input').first().fill('12345');
+    await page.evaluate(() => document.activeElement && document.activeElement.blur()); await page.waitForTimeout(300);
+    await page.locator('#judge').click(); await page.waitForTimeout(600);
+    const b = await page.evaluate(() => ({ h: document.getElementById('abar').getBoundingClientRect().height, n: document.querySelectorAll('#actions button').length, ih: innerHeight,
+      small: [...document.querySelectorAll('#abar button')].filter(x => x.offsetParent).map(x => x.getBoundingClientRect()).filter(q => q.width < 44 || q.height < 44).length,
+      tall: [...document.querySelectorAll('#abar button')].filter(x => x.offsetParent && x.getBoundingClientRect().height > 56).length,
+      over: [...document.querySelectorAll('#abar button')].filter(x => x.offsetParent && x.scrollWidth > x.clientWidth + 1).length + (document.getElementById('abar').scrollWidth > document.getElementById('abar').clientWidth + 1 ? 1 : 0) }));
+    ok(b.n >= 2 && b.h < 100 && b.h < b.ih * 0.3 && b.small === 0 && b.over === 0 && b.tall === 0, `横向き ${width}×375：判定を間違えたあともバーは1行で低い（ボタン ${b.n}個・高さ ${Math.round(b.h)}px・小さい物 ${b.small}・はみ出し ${b.over}・文字が2行のボタン ${b.tall}）`);
+    // 答えを見たあと（「次へ」のバーが出る前）は、バーが下に固定されないので、--abar-h は 0 に戻る
+    await page.getByRole('button', { name: '答えを見る' }).click(); await page.waitForTimeout(500);
+    const after = await page.evaluate(() => ({ nbar: !!document.getElementById('nbar'), done: document.getElementById('abar')?.classList.contains('is-done'), h: document.body.style.getPropertyValue('--abar-h') }));
+    ok(after.nbar || (after.done && after.h === '0px'), `横向き ${width}×375：答えを見たあと、下の余白（--abar-h）は 0 に戻る（${after.h}・次へのバー ${after.nbar}）`);
+    await ctx.close();
+  }
+
   // 3. ギリシャ文字がある問題：4段目にだけ足す
   {
     const { ctx, page } = await open(['III-INT-539']);
