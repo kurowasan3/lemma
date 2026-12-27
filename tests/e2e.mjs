@@ -785,6 +785,16 @@ try {
     ok(G.errors.length === 0, `ページのエラーなし ${G.errors}`);
     await G.evaluate(() => { const s = JSON.parse(localStorage.getItem('lemma.v2')); s.graphMode = '2d'; localStorage.setItem('lemma.v2', JSON.stringify(s)); });
   }
+  // 8b. ログインの入力欄：名前があり、誤りは読み上げで知らせ、その欄に印を付けて焦点を戻す
+  {
+    const page = await newPage();
+    await page.goto(U + '#settings'); await page.waitForTimeout(1200);
+    ok(await page.locator('#acct-email').getAttribute('aria-label') === 'メールアドレス' && await page.locator('#acct-code').getAttribute('aria-label') === 'ログイン用のコード', 'ログインの入力欄に名前がある');
+    await page.fill('#acct-email', 'abc'); await page.click('#acct-send'); await page.waitForTimeout(300);
+    ok(await page.locator('#acct-err').getAttribute('role') === 'alert' && (await page.locator('#acct-err').textContent()).includes('メールアドレス'), '誤りを読み上げで知らせる');
+    ok(await page.locator('#acct-email').getAttribute('aria-invalid') === 'true' && await page.evaluate(() => document.activeElement?.id) === 'acct-email', '誤った欄に印を付け、焦点を戻す');
+    await page.context().close();
+  }
   // 9. ブックマーク・記録の消去（ログイン中も効く）・バックアップの読み込み・ログイン時に端末の記録を使わない
   {
     mock.users.clear(); mock.rows.clear();
