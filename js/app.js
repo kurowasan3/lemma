@@ -247,10 +247,31 @@ function tex(el, src, display = false) {
   if (!window.katex) { el.textContent = src; return; }
   window.katex.render(src, el, { throwOnError: false, displayMode: display });
 }
+// 画面の読み上げ（スクリーンリーダー）に短く知らせる。画面全体は読み上げの対象にしない（移るたびに全文が読まれるので）
+function announce(msg) {
+  const el = $('#sr-say'); if (!el) return;
+  el.textContent = '';
+  setTimeout(() => { el.textContent = msg; }, 60);   // 同じ文でも読み直させる
+}
+// 画面を移ったら、その画面の見出しを知らせる。焦点が新しい画面の中へ移ったとき（見出しが読まれる）は知らせない
+let announced = false;
+function announceScreen() {
+  clearTimeout(announceScreen.tm);
+  const first = !announced; announced = true;
+  if (first) return;   // 開いたときはページ全体が読まれる
+  announceScreen.tm = setTimeout(() => {
+    if (view.contains(document.activeElement)) return;
+    const h = $('#view h1');
+    if (h && h.textContent.trim()) announce(`${h.textContent.trim()}の画面`);
+  }, 500);
+}
 function toast(msg) {
   let t = $('.toast');
-  if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
-  t.textContent = msg; t.classList.add('show');
+  const made = !t;
+  if (made) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  // 作ったばかりの知らせの場所は、少し待ってから文を入れないと読まれない
+  if (made) setTimeout(() => { t.textContent = msg; }, 60); else t.textContent = msg;
+  t.classList.add('show');
   clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('show'), 1800);
 }
 function relTime(t) {
@@ -400,6 +421,7 @@ function route() {
   $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab === 'solid' ? 'graph' : tab)));
   document.body.dataset.tab = tab;
   if (tab !== 'search') search = null;
+  announceScreen();
   clearGraphs();
   document.body.classList.remove('immersive', 'kp-on');
   window.scrollTo(0, 0);
@@ -1541,8 +1563,8 @@ function renderProblem(step) {
       <div id="answer"></div>
       <div id="conf"></div>
       <div class="btn-row" id="actions"></div>
-      <div class="hint-list" id="hints"></div>
-      <div id="feedback"></div>
+      <div class="hint-list" id="hints" aria-live="polite"></div>
+      <div id="feedback" aria-live="polite"></div>
     </div>`;
   math($('.question'));
   bindQuit();
@@ -1571,7 +1593,7 @@ function renderProblem(step) {
       </div>
       <div class="preview" id="pv"></div>
       <div class="keypad">${['^', '(', ')', '/', '√', 'π', 'e', 'sin', 'cos', 'log', ','].map(k => `<button type="button" data-k="${k}">${k}</button>`).join('')}</div>
-      <div class="inline-err" id="ierr"></div>`;
+      <div class="inline-err" id="ierr" aria-live="polite"></div>`;
     input = $('#ans');
     const pv = $('#pv');
     const preview = () => {
@@ -1817,13 +1839,13 @@ function renderWritten(step, e) {
       ${archivedNote(e)}
       <div class="question qhtml">${bigOps(b.q)}</div>
       ${spec ? inputNote + '<div id="inputs" class="inputs"></div>' : '<p class="muted pen">この問題は紙に解いてから、答え合わせで自己採点します。</p>'}
-      <div class="hint-list" id="hints"></div>
+      <div class="hint-list" id="hints" aria-live="polite"></div>
       <div class="answer-bar" id="abar">
         <div id="conf"><div class="label">${spec ? '判定の前に' : '答え合わせの前に'}：どのくらい自信がある？</div>
           <div class="segment conf">${CONF.map(c => `<button data-c="${c.id}">${ICON[CONF_ICON[c.id]]}<span>${c.label}</span></button>`).join('')}</div></div>
         <div class="btn-row" id="actions"></div>
       </div>
-      <div id="feedback"></div>
+      <div id="feedback" aria-live="polite"></div>
       <div class="pid muted">${esc(e.id)}</div>
     </div>`;
   math($('.question'));
@@ -2007,6 +2029,7 @@ function renderWritten(step, e) {
     if (res.some(r => r.syntax)) {
       a.results = res.map(r => r.syntax ? r : null);
       drawInputs(); actions(); play('wrong');
+      { const bad = res.filter(r => r.syntax); announce(`書き方を確かめてください（${bad.length}か所）：${bad[0].error || ''}`); }
       return;
     }
     a.attempts++;

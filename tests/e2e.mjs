@@ -785,6 +785,23 @@ try {
     ok(G.errors.length === 0, `ページのエラーなし ${G.errors}`);
     await G.evaluate(() => { const s = JSON.parse(localStorage.getItem('lemma.v2')); s.graphMode = '2d'; localStorage.setItem('lemma.v2', JSON.stringify(s)); });
   }
+  // 10c. 読み上げ：画面全体は読み上げの対象にせず、移った画面の見出し・判定の結果・書き方の誤りを短く知らせる
+  {
+    const page = await newPage();
+    await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    ok(await page.locator('#view').getAttribute('aria-live') === null, '画面全体（#view）は読み上げの対象にしない');
+    await page.click('.tabbar a[href="#map"]'); await page.waitForTimeout(900);
+    ok((await page.locator('#sr-say').textContent()) === '定着度の画面', `下のタブで移ると、画面の見出しを知らせる（${await page.locator('#sr-say').textContent()}）`);
+    await page.evaluate("__lemma.open(['I-EXP-001'])"); await page.waitForTimeout(1000);
+    ok(await page.locator('#feedback').getAttribute('aria-live') === 'polite' && await page.locator('#hints').getAttribute('aria-live') === 'polite', '判定の結果・ヒントの場所は読み上げの対象');
+    await page.locator('#conf button').nth(1).click();
+    const all = page.locator('#inputs input'); const n = await all.count();
+    for (let i = 0; i < n; i++) await all.nth(i).fill(i === 0 ? '2+' : '1');
+    await page.evaluate(() => document.activeElement?.blur?.()); await page.waitForTimeout(200); await page.click('#judge'); await page.waitForTimeout(400);
+    ok(/書き方を確かめてください/.test(await page.locator('#sr-say').textContent()), '書き方の誤りを知らせる');
+    ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
+    await page.context().close();
+  }
   // 9. ブックマーク・記録の消去（ログイン中も効く）・バックアップの読み込み・ログイン時に端末の記録を使わない
   {
     mock.users.clear(); mock.rows.clear();

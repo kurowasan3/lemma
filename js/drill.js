@@ -1006,13 +1006,13 @@ function runDrill(view, ctx, topic, opts = {}) {
         <div class="kicker">${title}</div>
         <div class="dmeta"><span class="chip dlv lv-${bandOf(templateById(p.id).axes).level}">${bandOf(templateById(p.id).axes).label}</span><span class="muted small">目安 ${templateById(p.id).sec}秒</span></div>
         <div class="dq"><div class="dask">${p.ask.replace(/\$([^$]+)\$/g, (_, m) => `<span class="m">$${m}$</span>`)}</div><div class="dexpr" id="dexpr"></div></div>
-        <div class="dhints" id="dh"></div>
+        <div class="dhints" id="dh" aria-live="polite"></div>
         <div class="answer-row"><input class="answer-input" id="dans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${p.form === 'factor' ? '例：(x+1)(2x-3)' : p.form === 'expand' ? '例：x^3+2x^2-x+5' : p.topic === 'seq' ? '例：n(n+1)/2' : '答えを入力'}"></div>
         <div class="preview" id="dpv"></div>
         <div class="keypad" id="dkp">${(p.topic === 'seq' ? KEYS.map(k => (k === 'y' ? 'n' : k)) : KEYS).map(k => `<button type="button" data-k="${k}">${k}</button>`).join('')}</div>
         <div class="btn-row"><button class="btn" id="dhint" aria-describedby="dhintnote">ヒント 1/3</button><button class="btn primary" id="dgo">判定</button></div>
         <p class="muted small dhint-note" id="dhintnote">ヒントを開いて正解しても記録に残ります（段数つき）。3段のあとは答えを見られます（不正解として記録）。</p>
-        <div id="dfb"></div>
+        <div id="dfb" aria-live="polite"></div>
       </div>`;
     ctx.tex(view.querySelector('#dexpr'), p.q, true);
     ctx.math(view.querySelector('.dask'));
