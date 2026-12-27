@@ -805,7 +805,13 @@ try {
     await P.goto(U + '#settings'); await P.waitForTimeout(1000);
     await P.setInputFiles('#imp', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') });
     await P.waitForTimeout(400);
-    ok((await P.locator('.toast').innerText()).includes('Lemma の学習記録のファイルではありません'), '読み込み：別のファイルは断る');
+    ok((await P.locator('.chooser').innerText()).includes('Lemma の学習記録のファイルではありません') && (await P.locator('.chooser').innerText()).includes('学習記録は変わっていません'), '読み込み：別のファイルは断る（閉じるまで残る知らせで、記録が変わっていないことも）');
+    ok(await P.locator('.chooser button').count() === 1, '読み込みの失敗の知らせは「閉じる」だけ');
+    await P.click('.chooser [data-k="ok"]'); await P.waitForTimeout(300);
+    await P.focus('#imp-btn');
+    const fc = await Promise.all([P.waitForEvent('filechooser', { timeout: 3000 }), P.keyboard.press('Enter')]).then(([c]) => c).catch(() => null);
+    ok(fc !== null, '「読み込む」はキーボード（Enter）でファイルを選ぶ欄を開ける');
+    if (fc) await fc.setFiles([]);
     await P.setInputFiles('#imp', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(old)) });
     await P.waitForTimeout(400);
     const askedImp = await P.locator('.chooser [data-k="replace"]').count();
@@ -825,7 +831,8 @@ try {
     const tampered = JSON.parse(JSON.stringify(bk)); tampered.state.log.pop();
     await P.setInputFiles('#imp', { name: 't.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(tampered)) });
     await P.waitForTimeout(400);
-    ok((await P.locator('.toast').innerText()).includes('壊れているか'), '読み込み：中身が欠けたバックアップは断る');
+    ok((await P.locator('.chooser').innerText()).includes('壊れているか'), '読み込み：中身が欠けたバックアップは断る');
+    await P.click('.chooser [data-k="ok"]'); await P.waitForTimeout(300);
     await P.setInputFiles('#imp', { name: 'b2.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(bk)) });
     await P.waitForTimeout(400);
     await P.click('.chooser [data-k="merge"]'); await P.waitForTimeout(600);
