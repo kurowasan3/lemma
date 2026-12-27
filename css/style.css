@@ -364,7 +364,7 @@ textarea.explain:focus { border-color: var(--accent); }
 .expr input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 8px 4px; font-size: 16px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 .expr input:focus { outline-offset: 0; }
 .expr .del { border: 0; background: transparent; color: var(--ink-3); font-size: 20px; width: 32px; height: 32px; }
-.expr-err { font-size: 12px; color: var(--bad-ink); padding: 0 12px 2px 40px; margin-top: -4px; }
+.expr-err { font-size: 12px; color: var(--bad-ink); padding: 0 12px 2px 66px; margin-top: -4px; }
 .sliders { display: grid; gap: 4px; margin-top: 10px; }
 .slider { display: grid; grid-template-columns: 28px 1fr 64px; gap: 10px; align-items: center; padding: 4px 8px; }
 .slider .name { font-family: "KaTeX_Math", var(--serif); font-style: italic; font-size: 18px; text-align: center; }
@@ -1250,6 +1250,8 @@ body.immersive #bird:not(.talk) { visibility: hidden; }
 .expr .dot { width: var(--tap); height: var(--tap); border: 0; border-radius: 0; background: transparent; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
 .expr .dot .dot-i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid; }
 .expr .dot.off .dot-i { background: transparent !important; }
+/* 式の番号（グラフの曲線の横にも同じ番号を描く。色だけで見分けさせない） */
+.expr .expr-n { flex: none; min-width: 1.2em; margin-right: -6px; text-align: right; font-size: var(--fs-13); font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .expr input { min-height: var(--tap); }
 .expr .del { width: var(--tap); height: var(--tap); }
 .slider input[type=range] { height: var(--tap); }

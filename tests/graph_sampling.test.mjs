@@ -149,6 +149,29 @@ const markAt = (r, u, v) => r.marks.find(m => near(m.px, pOf(u), 0.75) && near(m
   ok(ops.length === n && !g.raf, 'Graph：destroy() のあとは描かない・予約しない');
   ok(!g.ro.on, 'Graph：destroy() で大きさの監視を止める');
 }
+{ // 式の一覧と並べるグラフ（numbered）：線の式が2つ以上なら、一覧と同じ番号を曲線の横に描く（色だけで見分けさせない）
+  const nums = (g) => g.canvas.ctx.ops.filter(o => o[0] === 'strokeText' && /^\d+$/.test(o[1])).map(o => o[1]);
+  const fresh = (opts) => { const g = new Graph(host(), opts); g.W = 390; g.H = 300; return g; };
+  let g = fresh({ numbered: true });
+  g.setExpressions([{ src: 'y=x^2' }, { src: 'a=1' }, { src: 'x^2+y^2=4' }]);
+  ok(JSON.stringify(nums(g)) === '["1","3"]', `番号：線の式に一覧の番号（式の値 a=1 は飛ばす・番号は詰めない）（${nums(g)}）`);
+  g = fresh({ numbered: true });
+  g.setExpressions([{ src: 'y=x' }]);
+  ok(nums(g).length === 0, `番号：線が1本だけなら描かない（${nums(g)}）`);
+  g = fresh({ numbered: true });
+  g.setExpressions([{ src: 'y=x' }, { src: 'y=-x', hidden: true }]);
+  ok(nums(g).length === 0, `番号：隠した式は数えない（${nums(g)}）`);
+  g = fresh({ numbered: true });
+  g.setExpressions([{ src: 'y=x' }, { src: '(1,2)' }]);
+  ok(nums(g).length === 0, `番号：点は自分の座標を描くので数えない（${nums(g)}）`);
+  g = fresh();
+  g.setExpressions([{ src: 'y=x' }, { src: 'y=-x' }]);
+  ok(nums(g).length === 0, `番号：問題の図など、一覧のないグラフには描かない（${nums(g)}）`);
+  g = fresh({ numbered: true });
+  g.setExpressions([{ src: 'y=x' }, { src: 'y=x+0.01' }]);
+  const pos = g.canvas.ctx.ops.filter(o => o[0] === 'strokeText' && /^\d+$/.test(o[1])).map(o => [o[2], o[3]]);
+  ok(pos.length === 2 && (Math.abs(pos[0][0] - pos[1][0]) >= 16 || Math.abs(pos[0][1] - pos[1][1]) >= 16), `番号：重なる2本の番号は離して置く（${JSON.stringify(pos)}）`);
+}
 {
   const g = new Graph3D(host());
   g.setExpressions([{ src: 'z=x^2+y^2' }]);
