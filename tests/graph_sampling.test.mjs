@@ -29,7 +29,7 @@ function fakeCtx() {
 globalThis.document = {
   createElement: () => {
     const attrs = {}, ctx = fakeCtx(), listeners = {};
-    return { style: {}, width: 0, height: 0, className: '', ctx, attrs,
+    return { style: {}, width: 0, height: 0, className: '', ctx, attrs, listeners,
       setAttribute: (k, v) => { attrs[k] = String(v); }, getAttribute: (k) => attrs[k] ?? null,
       getContext: () => ctx, addEventListener: (t, f) => { (listeners[t] = listeners[t] || []).push(f); },
       getBoundingClientRect: () => ({ left: 0, top: 0, width: 390, height: 300 }),
@@ -148,6 +148,22 @@ const markAt = (r, u, v) => r.marks.find(m => near(m.px, pOf(u), 0.75) && near(m
   const n = ops.length; g.requestDraw(); g.draw();
   ok(ops.length === n && !g.raf, 'Graph：destroy() のあとは描かない・予約しない');
   ok(!g.ro.on, 'Graph：destroy() で大きさの監視を止める');
+}
+{ // 空間：キーボードで回す（矢印・ドラッグと同じ向き）・＋−・0 で戻す
+  const g = new Graph3D(host());
+  g.setExpressions([{ src: 'z=x^2+y^2' }]);
+  const key = (k, extra = {}) => { let prevented = false; for (const f of g.canvas.listeners.keydown || []) f({ key: k, shiftKey: false, altKey: false, ctrlKey: false, metaKey: false, preventDefault: () => { prevented = true; }, ...extra }); return prevented; };
+  ok(g.canvas.tabIndex === 0 && /Plus/.test(g.canvas.getAttribute('aria-keyshortcuts')), '空間のキー：canvas に Tab で止まり、使えるキーを示す');
+  const y0 = g.yaw, p0 = g.pitch, R0 = g.R;
+  ok(key('ArrowRight') && g.yaw < y0, '空間のキー：→ で右へドラッグしたのと同じ向きに回る');
+  ok(key('ArrowDown') && g.pitch > p0, '空間のキー：↓ で下へドラッグしたのと同じ向きに回る');
+  for (let i = 0; i < 20; i++) key('ArrowDown', { shiftKey: true });
+  ok(g.pitch <= 1.45, `空間のキー：上下の回転はドラッグと同じ範囲で止まる（${g.pitch.toFixed(2)}）`);
+  ok(key('+') && g.R < R0, '空間のキー：＋ で拡大（近づく）');
+  key('0');
+  ok(Math.abs(g.yaw - y0) < 1e-9 && Math.abs(g.pitch - p0) < 1e-9 && Math.abs(g.R - R0) < 1e-9, '空間のキー：0 で表示を戻す');
+  ok(!key('a') && !key('ArrowLeft', { ctrlKey: true }), '空間のキー：ほかのキー・Ctrl との組み合わせは横取りしない');
+  g.destroy();
 }
 {
   const g = new Graph3D(host());
