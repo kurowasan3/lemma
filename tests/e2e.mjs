@@ -785,6 +785,16 @@ try {
     ok(G.errors.length === 0, `ページのエラーなし ${G.errors}`);
     await G.evaluate(() => { const s = JSON.parse(localStorage.getItem('lemma.v2')); s.graphMode = '2d'; localStorage.setItem('lemma.v2', JSON.stringify(s)); });
   }
+  // 8c. 設定：切り替えで画面を描き直しても、焦点が押した物に残る（ページの頭に落ちない）
+  {
+    const page = await newPage();
+    await page.goto(U + '#settings'); await page.waitForTimeout(1200);
+    await page.focus('#snd'); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+    ok(await page.evaluate(() => document.activeElement?.id) === 'snd', '効果音のスイッチを押しても、焦点がスイッチに残る');
+    await page.focus('#theme button[data-t="dark"]'); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+    ok(await page.evaluate(() => document.activeElement?.dataset?.t) === 'dark', 'テーマを選んでも、焦点が選んだボタンに残る');
+    await page.context().close();
+  }
   // 9. ブックマーク・記録の消去（ログイン中も効く）・バックアップの読み込み・ログイン時に端末の記録を使わない
   {
     mock.users.clear(); mock.rows.clear();
