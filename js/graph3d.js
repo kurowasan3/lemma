@@ -187,7 +187,29 @@ export class Graph3D {
   setRevealed() {}
   clearSketch() {}
 
+  // キーボードでも回せるように（ドラッグだけにしない）：矢印で回転（ドラッグと同じ向き）、＋−で拡大縮小、0 で表示を戻す
+  bindKeys() {
+    const c = this.canvas;
+    c.tabIndex = 0;
+    c.setAttribute('aria-keyshortcuts', 'ArrowUp ArrowDown ArrowLeft ArrowRight Plus - 0 Home');   // ＋ は ARIA では Plus と書く
+    c.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const step = (e.shiftKey ? 45 : 15) * Math.PI / 180;
+      const dx = { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0, dy = { ArrowUp: -1, ArrowDown: 1 }[e.key] || 0;
+      if (dx || dy) {
+        this.yaw -= dx * step;
+        this.pitch = Math.max(-1.45, Math.min(1.45, this.pitch + dy * step));
+        this.requestDraw();
+      } else if (e.key === '+' || e.key === '=') this.zoomBy(1.25);
+      else if (e.key === '-' || e.key === '_') this.zoomBy(1 / 1.25);
+      else if (e.key === '0' || e.key === 'Home') this.resetView();
+      else return;
+      e.preventDefault();
+    });
+  }
+
   bindPointers() {
+    this.bindKeys();
     const c = this.canvas;
     const pos = (e) => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     c.addEventListener('pointerdown', (e) => {
