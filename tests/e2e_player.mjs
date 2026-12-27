@@ -164,6 +164,30 @@ try {
     await ctx.close();
   }
 
+  // 2c. キーボード（Tab）で焦点を移しても、押せる物が下の固定バー（答え合わせ）の裏に隠れない（WCAG 2.4.11）
+  //     入力欄から「場合分けする」へ移ると、キーパッドが閉じて（120ms 後）バーが戻る。その後で測る
+  for (const [width, height] of [[390, 844], [320, 568]]) {
+    const { ctx, page } = await open(['I-EXP-001'], { width, height });
+    await page.locator('#inputs input').first().focus(); await page.waitForTimeout(300);
+    const seen = [], covered = [];
+    for (let k = 0; k < 14; k++) {
+      await page.keyboard.press('Tab'); await page.waitForTimeout(300);
+      const r = await page.evaluate(() => {
+        const e = document.activeElement, bar = document.getElementById('abar');
+        if (!e || e === document.body || e.closest('#kp, .answer-bar')) return { stop: true };
+        if (e.matches('input')) return { skip: true };
+        const a = e.getBoundingClientRect(), b = bar.getBoundingClientRect();
+        return { t: (e.getAttribute('aria-label') || e.textContent).trim().slice(0, 12), bottom: Math.round(a.bottom), barTop: Math.round(b.top), barShown: getComputedStyle(bar).display !== 'none' };
+      });
+      if (r.stop) break;
+      if (r.skip) continue;
+      seen.push(r.t);
+      if (r.barShown && r.bottom > r.barTop + 1) covered.push(`${r.t} ${r.bottom}>${r.barTop}`);
+    }
+    ok(seen.length >= 3 && covered.length === 0, `${width}×${height}：Tab で移った物が固定バーに隠れない（${seen.length}個中 ${covered.length}：${covered.slice(0, 3).join('・')}）`);
+    await ctx.close();
+  }
+
   // 3. ギリシャ文字がある問題：4段目にだけ足す
   {
     const { ctx, page } = await open(['III-INT-539']);
