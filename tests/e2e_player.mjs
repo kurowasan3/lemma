@@ -164,6 +164,40 @@ try {
     await ctx.close();
   }
 
+  // 2f. 横向きのスマホ：答え合わせのバーを1行にして、画面の高さの3割未満に抑える。縦向きは今のまま
+  for (const [width, height, landscape] of [[812, 375, true], [667, 375, true], [390, 844, false]]) {
+    const { ctx, page } = await open(['III-DIF-359'], { width, height });
+    const b = await page.evaluate(() => {
+      const bar = document.getElementById('abar'), r = bar.getBoundingClientRect();
+      const conf = document.getElementById('conf').getBoundingClientRect(), act = document.getElementById('actions').getBoundingClientRect();
+      const small = [...bar.querySelectorAll('button')].filter(x => x.offsetParent).map(x => x.getBoundingClientRect()).filter(q => q.width < 44 || q.height < 44).length;
+      return { h: r.height, oneRow: act.top < conf.bottom, small, ih: innerHeight };
+    });
+    if (landscape) ok(b.oneRow && b.h < b.ih * 0.3, `横向き ${width}×${height}：答え合わせのバーは1行・高さ ${Math.round(b.h)}px（画面の ${Math.round(b.h / b.ih * 100)}%）`);
+    else ok(!b.oneRow, `縦向き ${width}×${height}：答え合わせのバーは今のまま2段`);
+    ok(b.small === 0, `${width}×${height}：バーのボタンは 44×44 以上（小さい物 ${b.small}）`);
+    await ctx.close();
+  }
+
+  // 2g. 横向き：判定を間違えたあと（ヒント・もう一度判定・答えを見る の3つ）も、バーは折り返さず低いまま
+  for (const width of [667, 812]) {
+    const { ctx, page } = await open(['III-DIF-359'], { width, height: 375 });
+    await page.locator('#conf button').first().click();
+    await page.locator('#inputs input').first().fill('12345');
+    await page.evaluate(() => document.activeElement && document.activeElement.blur()); await page.waitForTimeout(300);
+    await page.locator('#judge').click(); await page.waitForTimeout(600);
+    const b = await page.evaluate(() => ({ h: document.getElementById('abar').getBoundingClientRect().height, n: document.querySelectorAll('#actions button').length, ih: innerHeight,
+      small: [...document.querySelectorAll('#abar button')].filter(x => x.offsetParent).map(x => x.getBoundingClientRect()).filter(q => q.width < 44 || q.height < 44).length,
+      tall: [...document.querySelectorAll('#abar button')].filter(x => x.offsetParent && x.getBoundingClientRect().height > 56).length,
+      over: [...document.querySelectorAll('#abar button')].filter(x => x.offsetParent && x.scrollWidth > x.clientWidth + 1).length + (document.getElementById('abar').scrollWidth > document.getElementById('abar').clientWidth + 1 ? 1 : 0) }));
+    ok(b.n >= 2 && b.h < 100 && b.h < b.ih * 0.3 && b.small === 0 && b.over === 0 && b.tall === 0, `横向き ${width}×375：判定を間違えたあともバーは1行で低い（ボタン ${b.n}個・高さ ${Math.round(b.h)}px・小さい物 ${b.small}・はみ出し ${b.over}・文字が2行のボタン ${b.tall}）`);
+    // 答えを見たあと（「次へ」のバーが出る前）は、バーが下に固定されないので、--abar-h は 0 に戻る
+    await page.getByRole('button', { name: '答えを見る' }).click(); await page.waitForTimeout(500);
+    const after = await page.evaluate(() => ({ nbar: !!document.getElementById('nbar'), done: document.getElementById('abar')?.classList.contains('is-done'), h: document.body.style.getPropertyValue('--abar-h') }));
+    ok(after.nbar || (after.done && after.h === '0px'), `横向き ${width}×375：答えを見たあと、下の余白（--abar-h）は 0 に戻る（${after.h}・次へのバー ${after.nbar}）`);
+    await ctx.close();
+  }
+
   // 3. ギリシャ文字がある問題：4段目にだけ足す
   {
     const { ctx, page } = await open(['III-INT-539']);

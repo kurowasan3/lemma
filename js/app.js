@@ -1307,7 +1307,7 @@ function watchAnswerBar() {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(() => document.body.style.setProperty('--abar-h', (bar.classList.contains('is-done') || !document.body.contains(bar) ? 0 : Math.ceil(bar.getBoundingClientRect().height)) + 'px'));
   });
-  abarObs.observe(bar);
+  abarObs.observe(bar, { box: 'border-box' });   // 中身の高さが変わらず枠だけ変わる（答え合わせのあと）ときも測り直す
 }
 function bindQuit() {
   document.body.classList.remove('kp-on');
