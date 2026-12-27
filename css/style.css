@@ -1191,6 +1191,11 @@ body.kp-on .answer-bar { display: none; }
 body.kp-on.immersive .view { padding-bottom: calc(var(--kp-h, 160px) + 24px); }
 body.kp-on #bird { display: none; }
 #inputs .answer-input { scroll-margin-bottom: calc(var(--kp-h, 160px) + 16px); scroll-margin-top: 16px; }
+/* キーボードで焦点を移したとき、押せる物が下に固定したバー（答え合わせ・次へ）の裏に隠れないように（WCAG 2.4.11）。
+   :where で詳細度を 0 にし、入力欄の上の規則（キーパッドの高さ）を優先する */
+:where(body.immersive .view) :where(a[href], button, input, select, textarea, summary, [tabindex]):where(:not(.answer-bar *, #kp *)) {
+  scroll-margin-bottom: calc(var(--abar-h, 0px) + 16px);
+}
 
 /* 演習画面の押せる物を 44px 以上に */
 .mini { min-height: var(--tap); }

@@ -1305,7 +1305,12 @@ function watchAnswerBar() {
   let raf = 0;
   abarObs = new ResizeObserver(() => {
     cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => document.body.style.setProperty('--abar-h', (bar.classList.contains('is-done') || !document.body.contains(bar) ? 0 : Math.ceil(bar.getBoundingClientRect().height)) + 'px'));
+    raf = requestAnimationFrame(() => {
+      // 入力中はキーパッドがバーの代わりに出て、バーの高さが 0 になる。そのまま 0 を書くと、入力欄から Tab で
+      // 下の「場合分けする」へ移ったとき、すぐあとに戻るバーの裏に隠れる。キーパッドの間は前の高さのままにする
+      if (document.body.classList.contains('kp-on') && document.body.contains(bar) && !bar.classList.contains('is-done')) return;
+      document.body.style.setProperty('--abar-h', (bar.classList.contains('is-done') || !document.body.contains(bar) ? 0 : Math.ceil(bar.getBoundingClientRect().height)) + 'px');
+    });
   });
   abarObs.observe(bar);
 }
