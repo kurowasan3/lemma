@@ -29,7 +29,7 @@ function fakeCtx() {
 globalThis.document = {
   createElement: () => {
     const attrs = {}, ctx = fakeCtx(), listeners = {};
-    return { style: {}, width: 0, height: 0, className: '', ctx, attrs,
+    return { style: {}, width: 0, height: 0, className: '', ctx, attrs, listeners,
       setAttribute: (k, v) => { attrs[k] = String(v); }, getAttribute: (k) => attrs[k] ?? null,
       getContext: () => ctx, addEventListener: (t, f) => { (listeners[t] = listeners[t] || []).push(f); },
       getBoundingClientRect: () => ({ left: 0, top: 0, width: 390, height: 300 }),
@@ -148,6 +148,21 @@ const markAt = (r, u, v) => r.marks.find(m => near(m.px, pOf(u), 0.75) && near(m
   const n = ops.length; g.requestDraw(); g.draw();
   ok(ops.length === n && !g.raf, 'Graph：destroy() のあとは描かない・予約しない');
   ok(!g.ro.on, 'Graph：destroy() で大きさの監視を止める');
+}
+{ // キーボード：矢印で移動・＋−で拡大縮小・0 で戻す（ドラッグだけにしない）
+  const g = new Graph(host()); g.W = 390; g.H = 300;
+  g.setExpressions([{ src: 'y=x' }]);
+  const key = (k, extra = {}) => { let prevented = false; for (const f of g.canvas.listeners.keydown || []) f({ key: k, shiftKey: false, altKey: false, ctrlKey: false, metaKey: false, preventDefault: () => { prevented = true; }, ...extra }); return prevented; };
+  ok(g.canvas.tabIndex === 0 && /ArrowUp/.test(g.canvas.getAttribute('aria-keyshortcuts')), 'キー：canvas に Tab で止まり、使えるキーを示す');
+  const v0 = { ...g.view };
+  ok(key('ArrowRight') && g.view.cx > v0.cx && g.view.cy === v0.cy, `キー：→ で右へ（cx ${v0.cx} → ${g.view.cx}）`);
+  ok(key('ArrowUp') && g.view.cy > v0.cy, 'キー：↑ で上へ');
+  const s0 = g.view.scale;
+  ok(key('+') && g.view.scale > s0, 'キー：＋ で拡大');
+  ok(key('-') && Math.abs(g.view.scale - s0) < 1e-9, 'キー：− で縮小（＋の分だけ戻る）');
+  g.setView({ xmin: -5, xmax: 5, ymin: -4, ymax: 4 }); key('ArrowRight'); key('ArrowUp'); key('0');
+  ok(Math.abs(g.view.cx) < 1e-9 && Math.abs(g.view.cy) < 1e-9, `キー：0 で表示を戻す（${g.view.cx}, ${g.view.cy}）`);
+  ok(!key('a') && !key('ArrowRight', { metaKey: true }), 'キー：ほかのキー・⌘ との組み合わせは横取りしない');
 }
 {
   const g = new Graph3D(host());
