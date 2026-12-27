@@ -1466,17 +1466,23 @@ document.addEventListener('click', (ev) => {
 
 // ---------- 選択肢つきの確認（confirm の代わり。ボタンの文言で何が起きるかを書けるように）
 // choose({ title, body, options: [{ key, label, cls }] }) → 押したボタンの key（閉じたら null）
-function choose({ title, body, options }) {
+// cancel：キャンセルのボタンの文字（null で出さない）。閉じたら、開いたときの焦点へ戻す
+function choose({ title, body, options, cancel = 'キャンセル' }) {
   return new Promise((resolve) => {
+    const opener = document.activeElement;
     const wrap = document.createElement('div');
     wrap.className = 'chooser';
     wrap.innerHTML = `<div class="chooser-box" role="dialog" aria-modal="true" aria-labelledby="ch-title">
         <h3 id="ch-title">${esc(title)}</h3>
         ${body ? `<p>${body}</p>` : ''}
         <div class="chooser-btns">${options.map(o => `<button class="btn block ${o.cls || ''}" data-k="${esc(o.key)}">${esc(o.label)}</button>`).join('')}
-          <button class="btn ghost block" data-k="">キャンセル</button></div>
+          ${cancel ? `<button class="btn ghost block" data-k="">${esc(cancel)}</button>` : ''}</div>
       </div>`;
-    const done = (k) => { wrap.remove(); document.removeEventListener('keydown', onKey); resolve(k || null); };
+    const done = (k) => {
+      wrap.remove(); document.removeEventListener('keydown', onKey);
+      if (opener && opener !== document.body && document.contains(opener) && !document.activeElement?.closest?.('.chooser')) opener.focus?.();
+      resolve(k || null);
+    };
     const onKey = (e) => { if (e.key === 'Escape') done(null); };
     wrap.addEventListener('click', (e) => {
       if (e.target === wrap) return done(null);
@@ -1487,6 +1493,10 @@ function choose({ title, body, options }) {
     document.body.appendChild(wrap);
     wrap.querySelector('button')?.focus();
   });
+}
+// 失敗を知らせる：数秒で消える知らせ（toast）ではなく、閉じるまで残す
+function notice(title, msg) {
+  return choose({ title, body: esc(msg), options: [{ key: 'ok', label: '閉じる', cls: 'primary' }], cancel: null });
 }
 const hasRecords = (st) => !!(st && ((st.log || []).length || Object.keys(st.pstat || {}).length));
 
@@ -3055,8 +3065,8 @@ function renderSettings() {
         <p class="muted" style="margin:0 0 10px">${sync && sync.loggedIn() ? '学習記録はこの端末とアカウント（サーバー）に保存されています。手元にも残したいときは書き出してください。' : '学習記録はこの端末のブラウザ内だけに保存されます。機種変更の前に書き出してください。Safari で使っていて7日以上開かないと、記録が消えることがあります（ホーム画面に追加すると消えにくくなります）。'}</p>
         <div class="btn-row" style="margin-top:0">
           <button class="btn" id="exp">書き出す</button>
-          <label class="btn" for="imp">読み込む</label>
-          <input type="file" id="imp" accept="application/json" hidden>
+          <button class="btn" id="imp-btn" type="button">読み込む</button>
+          <input type="file" id="imp" accept="application/json" aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
         </div>
         ${integrityHTML()}
         <button class="btn ghost block" id="reset" style="margin-top:10px;color:var(--bad-ink)">記録をすべて消す</button>
@@ -3093,6 +3103,8 @@ function renderSettings() {
   $('#csvnew').addEventListener('click', () => csv(since));
   $('#csvall').addEventListener('click', () => csv(0));
   $('#exp').addEventListener('click', backupFile);
+  // 「読み込む」：キーボードでも選べるボタンから、ファイルを選ぶ欄を開く（label は焦点を受けられなかった）
+  $('#imp-btn').addEventListener('click', () => $('#imp').click());
   $('#imp').addEventListener('change', async (e) => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     let data;
@@ -3101,7 +3113,10 @@ function renderSettings() {
       let obj;
       try { obj = JSON.parse(await f.text()); } catch { throw new Error('ファイルが壊れていて読めません（JSON ではありません）'); }
       data = readBackup(obj, idContext());
-    } catch (err) { toast(err && err.message ? err.message : '読み込めないファイルです'); return; }
+    } catch (err) {
+      notice('バックアップを読み込めませんでした', `${(err && err.message ? err.message : '読み込めないファイルです').replace(/。$/, '')}。学習記録は変わっていません。Lemma の「書き出す」で保存した .json ファイルを選んでください。`);
+      return;
+    }
     const k = hasRecords(state) ? await choose({ title: 'バックアップを読み込む',
       body: `ファイルには解答の記録が ${data.state.log.length}件あります${data.meta.createdAt ? `（${new Date(data.meta.createdAt).toLocaleString('ja-JP')} に書き出し）` : ''}。今の記録（${state.log.length}件）をどうしますか？`,
       options: [{ key: 'merge', label: '今の記録と合わせる', cls: 'primary' }, { key: 'replace', label: '今の記録を、ファイルの記録に置き換える' }] }) : 'replace';
@@ -3112,7 +3127,7 @@ function renderSettings() {
     const sn = store.snapshots()[+b.dataset.i];
     if (!sn) return;
     let data;
-    try { data = readBackup(JSON.parse(sn.raw), idContext()); } catch (err) { toast(`この控えは読めません：${err.message}`); return; }
+    try { data = readBackup(JSON.parse(sn.raw), idContext()); } catch (err) { notice('この控えは読めません', `${String(err.message).replace(/。$/, '')}。学習記録は変わっていません。ほかの時点の控えを選んでください。`); return; }
     const k = await choose({ title: '控えの時点に戻す', body: `${new Date(sn.at).toLocaleString('ja-JP')}（${REASON_LABEL(sn.reason)}）の記録 ${data.state.log.length}件に戻します。今の記録（${state.log.length}件）は新しい控えとして残します。`,
       options: [{ key: 'replace', label: 'この時点に戻す', cls: 'primary' }, { key: 'merge', label: '今の記録と合わせる' }] });
     if (!k) return;
@@ -3123,7 +3138,7 @@ function renderSettings() {
       options: [{ key: 'y', label: '消す', cls: 'danger' }] });
     if (!k) return;
     const r = store.clearSnapshots();
-    if (!r.ok) toast(`${r.failed.length}件の控えを消せませんでした（学習記録の本体は変わっていません）`);
+    if (!r.ok) notice('控えを消せませんでした', `${r.failed.length}件の控えを消せませんでした。学習記録の本体は変わっていません。`);
     renderSettings();
   });
   $$('.broken-dl').forEach(b => b.addEventListener('click', () => {
