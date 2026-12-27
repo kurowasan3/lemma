@@ -1190,7 +1190,7 @@ body.kp-on .keypad.sticky {
 body.kp-on .answer-bar { display: none; }
 body.kp-on.immersive .view { padding-bottom: calc(var(--kp-h, 160px) + 24px); }
 body.kp-on #bird { display: none; }
-#inputs .answer-input { scroll-margin-bottom: calc(var(--kp-h, 160px) + 16px); scroll-margin-top: 16px; }
+#inputs .answer-input, #inputs [data-act] { scroll-margin-bottom: calc(var(--kp-h, 160px) + 16px); scroll-margin-top: 16px; }
 
 /* 演習画面の押せる物を 44px 以上に */
 .mini { min-height: var(--tap); }
