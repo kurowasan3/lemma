@@ -1112,6 +1112,8 @@ function runDrill(view, ctx, topic, opts = {}) {
     if (better) st.best[key] = { ok, n, ms, at: Date.now() };
     ctx.save();
     ctx.play('finish');
+    // 読み上げ：結果を知らせる（画面全体は読み上げないので）
+    { const el = document.getElementById('sr-say'); if (el) { el.textContent = ''; setTimeout(() => { el.textContent = `${ok} / ${n} 正解`; }, 60); } }
     view.innerHTML = `
       <div class="fade-in">
         <div class="kicker">${title}</div>

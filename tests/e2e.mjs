@@ -799,6 +799,12 @@ try {
     for (let i = 0; i < n; i++) await all.nth(i).fill(i === 0 ? '2+' : '1');
     await page.evaluate(() => document.activeElement?.blur?.()); await page.waitForTimeout(200); await page.click('#judge'); await page.waitForTimeout(400);
     ok(/書き方を確かめてください/.test(await page.locator('#sr-say').textContent()), '書き方の誤りを知らせる');
+    await page.goto(U + '#today'); await page.waitForTimeout(1000);
+    await page.evaluate("__lemma.open(['I-EXP-001','A-COM-038'])"); await page.waitForTimeout(1000);
+    ok((await page.locator('#sr-say').textContent()) === '1問目（全2問）', '演習の問題が変わったことを知らせる');
+    await page.goto(U + '#today'); await page.waitForTimeout(1200);
+    await page.evaluate(() => { document.querySelector('#sr-say').textContent = 'X'; dispatchEvent(new StorageEvent('storage', { key: 'lemma.v2' })); }); await page.waitForTimeout(1500);
+    ok((await page.locator('#sr-say').textContent()) === 'X', '同じ画面の描き直し（別のタブでの変更など）では知らせない');
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
     await page.context().close();
   }

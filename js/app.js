@@ -250,27 +250,41 @@ function tex(el, src, display = false) {
 // 画面の読み上げ（スクリーンリーダー）に短く知らせる。画面全体は読み上げの対象にしない（移るたびに全文が読まれるので）
 function announce(msg) {
   const el = $('#sr-say'); if (!el) return;
+  announce.at = Date.now();
   el.textContent = '';
   setTimeout(() => { el.textContent = msg; }, 60);   // 同じ文でも読み直させる
 }
-// 画面を移ったら、その画面の見出しを知らせる。焦点が新しい画面の中へ移ったとき（見出しが読まれる）は知らせない
-let announced = false;
+// 画面を移ったら、その画面の見出しを知らせる。焦点が新しい画面の中へ移ったとき（見出しが読まれる）は知らせない。
+//   同じ画面の描き直し（同期のあと・別のタブでの変更）は、移っていないので知らせない
+//   見出しは、あとから描く画面もあるので、少し待ちながら探す。見出しの無い画面は、画面の名前で
+const SCREEN_NAME = { search: '検索', graph: 'グラフ', solid: '空間の断面', drill: '計算' };
+let announcedHash = null;
 function announceScreen() {
   clearTimeout(announceScreen.tm);
-  const first = !announced; announced = true;
+  const hash = location.hash || '#today';
+  const first = announcedHash === null;
+  if (hash === announcedHash) return;
+  announcedHash = hash;
   if (first) return;   // 開いたときはページ全体が読まれる
-  announceScreen.tm = setTimeout(() => {
+  const tab = hash.slice(1).split('=')[0];
+  let tries = 0;
+  const look = () => {
     if (view.contains(document.activeElement)) return;
+    if (Date.now() - (announce.at || 0) < 1000) return;   // 画面がもう知らせた（件数・何問目など）ときは重ねない
     const h = $('#view h1');
-    if (h && h.textContent.trim()) announce(`${h.textContent.trim()}の画面`);
-  }, 500);
+    const name = h && h.textContent.trim() ? h.textContent.trim() : (tries >= 3 ? SCREEN_NAME[tab] : '');
+    if (name) return announce(`${name}の画面`);
+    if (tries++ < 3) announceScreen.tm = setTimeout(look, 400);
+  };
+  announceScreen.tm = setTimeout(look, 500);
 }
 function toast(msg) {
   let t = $('.toast');
   const made = !t;
   if (made) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
   // 作ったばかりの知らせの場所は、少し待ってから文を入れないと読まれない
-  if (made) setTimeout(() => { t.textContent = msg; }, 60); else t.textContent = msg;
+  t.dataset.msg = msg;
+  if (made) setTimeout(() => { t.textContent = t.dataset.msg; }, 60); else t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('show'), 1800);
 }
@@ -1113,6 +1127,8 @@ async function drawSearch({ restoreY = 0 } = {}) {
   const head = `<p class="s-count">入試問題 ${total}問${narrowed ? `から <b>${res.length.toLocaleString('ja-JP')}問</b>` : ''}${res.length && st.status !== 'fresh' ? `（未着手 ${freshN.toLocaleString('ja-JP')}問）` : ''}</p>`;
   const exactRow = exact ? `<button class="c-row s-exact" id="sexact" data-pid="${esc(exact.id)}"><span class="c-row__body"><span class="c-row__title">${esc(exact.id)} を開く</span><span class="c-row__desc">${exact.th || ''}</span></span><span class="c-row__chev" aria-hidden="true">›</span></button>` : '';
   const hiddenNote = hiddenByLevel ? `<p class="s-note">選んでいない難易度に、ほかに ${hiddenByLevel}問あります（「絞り込み」の難易度で広げられます）。</p>` : '';
+  // 読み上げ：件数が変わったら知らせる（「さらに表示」では変わらないので知らせない）
+  { const t = head.replace(/<[^>]+>/g, '').trim(); if (t !== drawSearch.said) { drawSearch.said = t; announce(res.length ? t : `${t}。見つかりませんでした`); } }
   if (!res.length) {
     box.innerHTML = head + (found && narrowed ? `<p class="muted">この条件に合う問題はありません。条件を外してみてください。</p>`
       : hiddenByLevel ? `<p class="muted">選んだ難易度では見つかりませんでした。ほかの難易度に ${hiddenByLevel}問あります。「絞り込み」の難易度で広げてください。</p>`
@@ -1242,7 +1258,9 @@ async function resumeSession(d) {
 function renderStep() {
   document.body.classList.add('immersive');
   const step = session.steps[session.i];
-  if (!step) { session.shown = true; clearSavedSession(); return renderSummary(); }
+  // 読み上げ：次の問題・まとめに変わったことを知らせる（画面全体は読み上げないので）
+  if (!step) { session.shown = true; clearSavedSession(); renderSummary(); const h = $('#view h1'); if (h) announce(h.textContent.trim()); return; }
+  announce(`${session.i + 1}問目（全${session.steps.length}問）`);
   if (step.kind === 'intro') return renderIntro(step);
   return renderProblem(step);
 }
