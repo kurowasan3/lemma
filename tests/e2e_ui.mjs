@@ -80,6 +80,32 @@ try {
     }
   }
 
+  // G1：入力欄・選ぶ欄の枠（WCAG 1.4.11）。形を枠だけで示す欄は、枠と外の地のコントラストが 3:1 以上（グラフの式は行の枠で測る）
+  for (const scheme of ['light', 'dark']) {
+    for (const sc of SCREENS.filter(s => ['problem', 'search', 'settings', 'graph', 'solid', 'drill'].includes(s.id))) {
+      const { ctx, page } = await openPage(browser, { scheme });
+      await sc.go(page, U);
+      const low = await page.evaluate(() => {
+        const rgb = (c) => (c.match(/[\d.]+/g) || []).map(Number);
+        const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+        const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+        const bgOf = (el) => { for (let e = el.parentElement; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length >= 3 && (c[3] ?? 1) > 0.5) return c; } return [255, 255, 255]; };
+        const out = [];
+        for (const inp of document.querySelectorAll('input:not([type=hidden]):not([type=range]):not([type=checkbox]):not([type=radio]), textarea, select')) {
+          if (!inp.offsetParent || inp === document.activeElement) continue;
+          const el = inp.closest('.expr') || inp, cs = getComputedStyle(el);
+          const border = parseFloat(cs.borderBottomWidth) > 0 ? cr(rgb(cs.borderBottomColor), bgOf(el)) : 0;
+          const fill = rgb(cs.backgroundColor), fillCR = (fill[3] ?? 1) > 0.5 ? cr(fill, bgOf(el)) : 1;
+          if (Math.max(border, fillCR) < 3) out.push(`${inp.id || inp.getAttribute('aria-label') || inp.className} ${border.toFixed(2)}`);
+        }
+        return out;
+      });
+      console.log(`${scheme.padEnd(5)} 入力欄の枠（${sc.id}）｜3:1 未満 ${low.length}`);
+      if (low.length) bad(`${scheme}/${sc.id}：入力欄の枠が 3:1 未満 ${low.length}（${low.slice(0, 3).join('・')}）`);
+      await ctx.close();
+    }
+  }
+
   // フォーカスリング：Tab で順にたどり、フォーカスした物に見える印（outline 2px 以上、または box-shadow）があるか
   for (const sc of SCREENS.filter(s => ['home', 'problem', 'search', 'solution'].includes(s.id))) {
     const { ctx, page } = await openPage(browser);

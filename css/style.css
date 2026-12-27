@@ -919,6 +919,11 @@ h2::before { content: ""; width: 4px; height: 1.1em; border-radius: 2px; backgro
 /* 入力欄 */
 .answer-input, .field-in, textarea.explain { border-width: 2px; border-radius: 8px; }
 .answer-input:focus, .field-in:focus, textarea.explain:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+/* 形を枠だけで示す入力欄・選ぶ欄は、答えの欄と同じく --line-strong（地・カードで 3:1 以上、WCAG 1.4.11）。
+   焦点がある・誤りの印があるときは、それぞれの色のまま */
+.search input:not(:focus), .field-in:not(:focus):not([aria-invalid="true"]),
+.toolbar select:not(:focus), .setting select:not(:focus), .iq-preset:not(:focus),
+.expr:not(:focus-within), .slider input[type=number]:not(:focus) { border-color: var(--line-strong); }
 form.search input { border-width: 2px; border-radius: 8px; }
 
 /* 判定の帯 */
