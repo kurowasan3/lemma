@@ -3018,17 +3018,18 @@ function integrityHTML() {
 }
 
 // 設定は、切り替えのたびに画面ごと描き直す。焦点がページの頭に落ちないよう、描き直す前に焦点のあった物を覚えて、描き直した同じ物へ戻す
-//   （id か、data-m・data-t などの印で見分ける）。その物が無くなったら見出しへ
+//   （id か、data-m・data-t などの印で見分ける）。その物が無くなったら見出しへ。
+//   控えの「戻す」（data-i）は順番の番号で、戻すと控えが1つ増えて番号がずれるので、見出しへ
 function focusKey() {
   const a = document.activeElement;
   if (!a || a === document.body || !view.contains(a)) return null;
   if (a.id) return '#' + CSS.escape(a.id);
-  for (const at of ['data-m', 'data-t', 'data-k', 'data-i']) {
+  for (const at of ['data-m', 'data-t', 'data-k']) {
     if (!a.hasAttribute(at)) continue;
     const host = a.parentElement && a.parentElement.closest('[id]');
     return `${host && view.contains(host) ? '#' + CSS.escape(host.id) + ' ' : ''}${a.tagName.toLowerCase()}[${at}="${CSS.escape(a.getAttribute(at))}"]`;
   }
-  return null;
+  return ':scope h1';   // 見分けられない物：見出しへ
 }
 function renderSettings() {
   const keep = focusKey();
