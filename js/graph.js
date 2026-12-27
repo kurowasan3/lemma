@@ -445,7 +445,7 @@ export class Graph {
   bindKeys() {
     const c = this.canvas;
     c.tabIndex = 0;
-    c.setAttribute('aria-keyshortcuts', 'ArrowUp ArrowDown ArrowLeft ArrowRight + - 0');
+    c.setAttribute('aria-keyshortcuts', 'ArrowUp ArrowDown ArrowLeft ArrowRight Plus - 0 Home');   // ＋ は ARIA では Plus と書く
     c.addEventListener('keydown', (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       const step = (e.shiftKey ? 0.4 : 0.1);

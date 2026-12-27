@@ -163,6 +163,10 @@ const markAt = (r, u, v) => r.marks.find(m => near(m.px, pOf(u), 0.75) && near(m
   g.setView({ xmin: -5, xmax: 5, ymin: -4, ymax: 4 }); key('ArrowRight'); key('ArrowUp'); key('0');
   ok(Math.abs(g.view.cx) < 1e-9 && Math.abs(g.view.cy) < 1e-9, `キー：0 で表示を戻す（${g.view.cx}, ${g.view.cy}）`);
   ok(!key('a') && !key('ArrowRight', { metaKey: true }), 'キー：ほかのキー・⌘ との組み合わせは横取りしない');
+  const c1 = g.view.cx; key('ArrowRight'); const d1 = g.view.cx - c1; const c2 = g.view.cx; key('ArrowRight', { shiftKey: true });
+  ok(Math.abs((g.view.cx - c2) / d1 - 4) < 1e-9, 'キー：Shift＋矢印は4倍動く');
+  const s1 = g.view.scale; key('='); ok(g.view.scale > s1, 'キー：= でも拡大（＋は Shift が要る配列があるため）');
+  key('ArrowUp'); key('Home'); ok(Math.abs(g.view.cy) < 1e-9, 'キー：Home でも表示を戻す');
 }
 {
   const g = new Graph3D(host());
