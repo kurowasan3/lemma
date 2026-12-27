@@ -801,6 +801,13 @@ try {
     await menu(P, '[data-bm="I-EXP-001"]'); await P.click('[data-bm="I-EXP-001"]'); await P.waitForTimeout(200);
     const bm = await P.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).bookmarks['I-EXP-001']);
     ok(bm && bm.on === false && bm.t > 0, 'ブックマーク：外すと on:false の印が残る（同期でよみがえらない）');
+    // 長い知らせは文字数に合わせて長く出す（1.8秒で消すと読み切れない）
+    await P.goto(U + '#search=%E0%A'); await P.waitForTimeout(300);
+    ok((await P.locator('.toast.show').textContent({ timeout: 1000 }).catch(() => '')).includes('リンクの一部を読めませんでした'), '知らせ：壊れたリンクを知らせる');
+    await P.waitForTimeout(2700);
+    ok(await P.locator('.toast.show').count() === 1, '知らせ：長い知らせは1.8秒を過ぎても読める');
+    await P.waitForTimeout(2500);
+    ok(await P.locator('.toast.show').count() === 0, '知らせ：読める時間のあとは消える');
     // バックアップの読み込み：形の違うファイルは断る・置き換えでファイルの記録になる
     await P.goto(U + '#settings'); await P.waitForTimeout(1000);
     await P.setInputFiles('#imp', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') });

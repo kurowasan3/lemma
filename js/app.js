@@ -251,7 +251,11 @@ function toast(msg) {
   let t = $('.toast');
   if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
   t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('show'), 1800);
+  clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('show'), toastMs(msg));
+}
+// 長い知らせ（保存できなかった等）を1.8秒で消すと読み切れないので、文字数に合わせて長く出す
+function toastMs(msg) {
+  return Math.min(10000, Math.max(1800, 600 + 120 * [...String(msg)].length));
 }
 function relTime(t) {
   const d = (t - Date.now()) / 86400000;
