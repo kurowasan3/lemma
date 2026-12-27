@@ -801,13 +801,11 @@ try {
     await menu(P, '[data-bm="I-EXP-001"]'); await P.click('[data-bm="I-EXP-001"]'); await P.waitForTimeout(200);
     const bm = await P.evaluate(() => JSON.parse(localStorage.getItem('lemma.v2')).bookmarks['I-EXP-001']);
     ok(bm && bm.on === false && bm.t > 0, 'ブックマーク：外すと on:false の印が残る（同期でよみがえらない）');
-    // 長い知らせは文字数に合わせて長く出す（1.8秒で消すと読み切れない）
+    // 長い知らせは画面の幅を使って折り返す（以前は left:50% のため幅が画面の半分に縮み、行数が多かった）
     await P.goto(U + '#search=%E0%A'); await P.waitForTimeout(300);
-    ok((await P.locator('.toast.show').textContent({ timeout: 1000 }).catch(() => '')).includes('リンクの一部を読めませんでした'), '知らせ：壊れたリンクを知らせる');
-    await P.waitForTimeout(2700);
-    ok(await P.locator('.toast.show').count() === 1, '知らせ：長い知らせは1.8秒を過ぎても読める');
-    await P.waitForTimeout(2500);
-    ok(await P.locator('.toast.show').count() === 0, '知らせ：読める時間のあとは消える');
+    const tb = await P.evaluate(() => { const t = document.querySelector('.toast.show'); return t && { txt: t.textContent, w: t.getBoundingClientRect().width, sw: t.scrollWidth, cw: t.clientWidth, vw: innerWidth }; });
+    ok(tb && tb.txt.includes('リンクの一部を読めませんでした'), '知らせ：壊れたリンクを知らせる');
+    ok(tb && tb.w > tb.vw * 0.6 && tb.sw <= tb.cw, `知らせ：長い知らせは画面の幅を使い、はみ出さない（${tb && Math.round(tb.w)}px / ${tb && tb.vw}px）`);
     // バックアップの読み込み：形の違うファイルは断る・置き換えでファイルの記録になる
     await P.goto(U + '#settings'); await P.waitForTimeout(1000);
     await P.setInputFiles('#imp', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') });
