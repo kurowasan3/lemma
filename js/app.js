@@ -3036,10 +3036,8 @@ function renderSettings() {
   drawSettings();
   if (!keep) return;
   let el = view.querySelector(keep);
-  if (!el || el.disabled || el.closest('[hidden]')) {
-    el = view.querySelector('h1');
-    if (el) { el.setAttribute('tabindex', '-1'); el.addEventListener('blur', () => el.removeAttribute('tabindex'), { once: true }); }
-  }
+  if (!el || el.disabled || el.closest('[hidden]')) el = view.querySelector('h1');
+  if (el && el.tagName === 'H1') { const h = el; h.setAttribute('tabindex', '-1'); h.addEventListener('blur', () => h.removeAttribute('tabindex'), { once: true }); }
   el?.focus({ preventScroll: true });
 }
 function drawSettings() {
