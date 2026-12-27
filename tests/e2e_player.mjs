@@ -164,6 +164,43 @@ try {
     await ctx.close();
   }
 
+  // 2d. キーボードだけで：最後の答えの欄 → Tab でキーパッド（1か所に止まる・矢印で移る）→ Tab で答え合わせのバーへ。焦点が消えない
+  {
+    const { ctx, page } = await open(['I-EXP-001']);
+    const st = () => page.evaluate(() => { const e = document.activeElement; return { kp: !!e.closest('#kp'), bar: !!e.closest('#abar'), body: e === document.body, k: e.dataset.k || '', kpOn: document.body.classList.contains('kp-on'), barShown: getComputedStyle(document.getElementById('abar')).display !== 'none' }; });
+    await page.locator('#inputs input').last().focus(); await page.waitForTimeout(300);
+    await page.keyboard.press('Tab'); await page.waitForTimeout(300);
+    let s1 = await st();
+    ok(s1.kp && s1.kpOn, `キーボード：最後の答えの欄から Tab でキーパッドへ移り、キーパッドは開いたまま（${JSON.stringify(s1)}）`);
+    await page.keyboard.press('ArrowRight'); await page.waitForTimeout(100);
+    const s2 = await st();
+    ok(s2.kp && s2.k && s2.k !== s1.k, `キーボード：矢印でキーパッドの中を移る（${s1.k} → ${s2.k}）`);
+    const tabStops = await page.evaluate(() => [...document.querySelectorAll('#kp button')].filter(b => b.tabIndex >= 0).length);
+    ok(tabStops === 1, `キーボード：キーパッドは Tab の止まる所が1か所（${tabStops}）`);
+    await page.keyboard.press('Enter'); await page.waitForTimeout(150);
+    const typed = await page.evaluate(() => ({ v: document.querySelectorAll('#inputs input')[document.querySelectorAll('#inputs input').length - 1].value, inInput: document.activeElement.matches('#inputs input') }));
+    ok(typed.v.length > 0 && typed.inInput, `キーボード：キーを Enter で押すと答えの欄に入り、焦点は欄に戻る（「${typed.v}」）`);
+    await page.keyboard.press('Tab'); await page.waitForTimeout(300);
+    await page.keyboard.press('Tab'); await page.waitForTimeout(400);
+    const s3 = await st();
+    ok(s3.bar && s3.barShown && !s3.kpOn && !s3.body, `キーボード：キーパッドから Tab で答え合わせのバーへ（焦点が消えない）（${JSON.stringify(s3)}）`);
+    ok(page.errors.length === 0, `キーボード：ページのエラーなし ${page.errors}`);
+    await ctx.close();
+  }
+
+  // 2e. 欄の後ろに「場合分けする」がある問題でも、Tab でキーパッドへ届く（ボタンに移ってもキーパッドを閉じない）
+  {
+    const { ctx, page } = await open(['III-DIF-359']);
+    await page.locator('#inputs input').first().focus(); await page.waitForTimeout(300);
+    const path = [];
+    for (let k = 0; k < 3; k++) {
+      await page.keyboard.press('Tab'); await page.waitForTimeout(300);
+      path.push(await page.evaluate(() => { const e = document.activeElement; return e.closest('#kp') ? 'kp' : e.closest('#abar') ? 'bar' : e.matches('[data-act]') ? 'act' : e === document.body ? 'body' : e.tagName; }));
+    }
+    ok(path.join(',') === 'act,kp,bar', `キーボード：欄 → 場合分けする → キーパッド → 答え合わせのバー（${path.join(' → ')}）`);
+    await ctx.close();
+  }
+
   // 3. ギリシャ文字がある問題：4段目にだけ足す
   {
     const { ctx, page } = await open(['III-INT-539']);

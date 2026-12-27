@@ -1289,7 +1289,9 @@ function keypadShow(inp) {
 function keypadHideSoon() {
   clearTimeout(kpHideTimer);
   // 別の入力欄へ移るときは閉じない（blur のすぐ後に次の focus が来る）
-  kpHideTimer = setTimeout(() => { if (!document.activeElement || !document.activeElement.matches('#inputs input')) document.body.classList.remove('kp-on'); }, 120);
+  // キーパッドのキー・欄の中のボタン（場合分けする など）へ移ったときも閉じない
+  // （キーボードで Tab して来たとき。閉じると、焦点の行き先が消える・次の欄からキーパッドへ届かない）
+  kpHideTimer = setTimeout(() => { const a = document.activeElement; if (!a || !a.matches('#inputs input:not([readonly]), #inputs [data-act], #kp button')) document.body.classList.remove('kp-on'); }, 120);
 }
 if (window.visualViewport) {
   visualViewport.addEventListener('resize', () => requestAnimationFrame(keypadPlace));
@@ -1847,7 +1849,7 @@ function renderWritten(step, e) {
       <div class="part">
         ${n ? `<div class="pn">(${esc(n)})</div>` : ''}
         <div class="pf">${ks.map(k => fieldHTML(k)).join('')}</div>
-      </div>`).join('') + (typedFields.length ? `<div class="keypad sticky" id="kp" role="group" aria-label="記号の入力">${KEYS.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('')}${extraKeys()}</div>` : '');
+      </div>`).join('') + (typedFields.length ? `<div class="keypad sticky" id="kp" role="toolbar" aria-label="記号の入力">${KEYS.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('')}${extraKeys()}</div>` : '');
     math(box);
     bindInputs();
   }
@@ -1924,7 +1926,7 @@ function renderWritten(step, e) {
     }));
     $$('#inputs input').forEach(inp => {
       const k = +inp.dataset.k, x = fields[k];
-      inp.addEventListener('focus', () => { focused = inp; keypadShow(inp); });
+      inp.addEventListener('focus', () => { focused = inp; if (!inp.readOnly) keypadShow(inp); });   // 答え合わせのあと（読むだけの欄）は出さない
       inp.addEventListener('blur', () => keypadHideSoon());
       inp.addEventListener('input', () => {
         if (inp.dataset.row != null) x.rows[+inp.dataset.row][inp.dataset.part] = inp.value;
@@ -1947,6 +1949,28 @@ function renderWritten(step, e) {
     }));
     // キーを押してもフォーカスを入力欄に残す（キーパッドが閉じないように）
     $$('#kp button').forEach(btn => { btn.addEventListener('mousedown', (ev) => ev.preventDefault()); btn.addEventListener('pointerdown', (ev) => ev.preventDefault()); });
+    // キーボードでは、キーパッドを Tab の止まる所1か所にする（ツールバー：矢印・Home・End でキーを移る）。
+    // キーパッドから Tab で先へ進むと、キーパッドを閉じて、戻ってくる答え合わせのバーへ移る（入力中はバーを隠しているので、そのままでは届かない）
+    const kp = $('#kp');
+    if (kp) {
+      const keys = $$('#kp button');
+      const rove = (b) => { keys.forEach(x => { x.tabIndex = x === b ? 0 : -1; }); b.focus(); };
+      keys.forEach((b, i) => { b.tabIndex = i ? -1 : 0; });
+      kp.addEventListener('keydown', (ev) => {
+        const i = keys.indexOf(document.activeElement);
+        if (i < 0) return;
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: keys.length - 1 }[ev.key];
+        if (to != null) { ev.preventDefault(); rove(keys[(to + keys.length) % keys.length]); return; }
+        if (ev.key === 'Tab' && !ev.shiftKey) {
+          const bar = $('#abar');
+          if (!bar) return;
+          clearTimeout(kpHideTimer); document.body.classList.remove('kp-on');
+          const next = [...bar.querySelectorAll('button, [href], input, select')].find(x => !x.disabled && x.offsetParent);
+          if (next) { ev.preventDefault(); next.focus(); }
+        }
+      });
+      kp.addEventListener('focusout', () => keypadHideSoon());
+    }
     $$('#kp button').forEach(btn => btn.addEventListener('click', () => {
       const inp = focused && document.body.contains(focused) ? focused : $('#inputs input:not([readonly])');
       if (!inp || inp.readOnly) return;
