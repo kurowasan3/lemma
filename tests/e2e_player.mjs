@@ -164,6 +164,21 @@ try {
     await ctx.close();
   }
 
+  // 2f. 横向きのスマホ：答え合わせのバーを1行にして、画面の高さの3割未満に抑える。縦向きは今のまま
+  for (const [width, height, landscape] of [[812, 375, true], [667, 375, true], [390, 844, false]]) {
+    const { ctx, page } = await open(['III-DIF-359'], { width, height });
+    const b = await page.evaluate(() => {
+      const bar = document.getElementById('abar'), r = bar.getBoundingClientRect();
+      const conf = document.getElementById('conf').getBoundingClientRect(), act = document.getElementById('actions').getBoundingClientRect();
+      const small = [...bar.querySelectorAll('button')].filter(x => x.offsetParent).map(x => x.getBoundingClientRect()).filter(q => q.width < 44 || q.height < 44).length;
+      return { h: r.height, oneRow: act.top < conf.bottom, small, ih: innerHeight };
+    });
+    if (landscape) ok(b.oneRow && b.h < b.ih * 0.3, `横向き ${width}×${height}：答え合わせのバーは1行・高さ ${Math.round(b.h)}px（画面の ${Math.round(b.h / b.ih * 100)}%）`);
+    else ok(!b.oneRow, `縦向き ${width}×${height}：答え合わせのバーは今のまま2段`);
+    ok(b.small === 0, `${width}×${height}：バーのボタンは 44×44 以上（小さい物 ${b.small}）`);
+    await ctx.close();
+  }
+
   // 3. ギリシャ文字がある問題：4段目にだけ足す
   {
     const { ctx, page } = await open(['III-INT-539']);

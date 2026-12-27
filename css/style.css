@@ -1171,6 +1171,13 @@ body.immersive:has(.player-top) .view { padding-top: calc(env(safe-area-inset-to
 .answer-bar #actions { margin-top: var(--sp-8); display: flex; gap: var(--sp-8); }
 .answer-bar #actions .btn { flex: 1; min-height: var(--tap); }
 .answer-bar #actions .btn.primary { flex: 1.4; }
+/* 横向きのスマホ（高さが低く幅が広い）：自信の3択と「答え合わせ」を1行に並べ、下の固定バーの高さを抑える（約140px → 約90px）。
+   入力中（キーパッドを出している間）はバーを隠す規則のまま */
+@media (max-height: 500px) and (min-width: 600px) {
+  body:not(.kp-on) #abar { display: flex; align-items: flex-end; gap: var(--sp-12); }
+  #abar #conf { flex: 3 1 0; min-width: 0; }
+  #abar #actions { flex: 2 1 0; min-width: 0; margin-top: 0; }
+}
 .answer-bar.is-done { position: static; box-shadow: none; border-top: 0; background: transparent; }
 .answer-bar.is-done #actions:empty { display: none; }
 .segment.conf button { min-height: var(--tap); }
