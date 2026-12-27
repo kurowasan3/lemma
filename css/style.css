@@ -391,7 +391,7 @@ textarea.explain:focus { border-color: var(--accent); }
 .refs li { margin-bottom: 8px; font-size: 14px; }
 .refs a { color: var(--accent); }
 
-.toast { position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 16px); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 999px; font-size: 14px; z-index: 50; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast { position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 16px); transform: translateX(-50%); width: max-content; max-width: min(560px, calc(100vw - 32px)); overflow-wrap: anywhere; background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 20px; font-size: 14px; z-index: 50; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .toast.show { opacity: 1; }
 
 .fade-in { animation: fade .25s ease; }
