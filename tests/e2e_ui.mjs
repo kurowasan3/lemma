@@ -7,7 +7,7 @@
 // 自動で0件でも、アクセシビリティが完了したとは扱わない（読み上げ・拡大・色覚・実機は別に確かめる）。
 import fs from 'fs';
 import path from 'path';
-import { chromium, startServer, openPage, SCREENS, root } from './ui_screens.mjs';
+import { chromium, startServer, openPage, SCREENS, root, PHONE, PC } from './ui_screens.mjs';
 import { EXCEPTIONS, pass1, pass2, tapTargets, inputBorders } from './ui_measure.mjs';
 
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
@@ -76,6 +76,33 @@ try {
       if (tap.length) bad(`${scheme}/graph-${m}：44px 未満の押せる物 ${tap.length}（${JSON.stringify(tap.slice(0, 3))}）`);
       if (low.length) bad(`${scheme}/graph-${m}：コントラスト不足 ${low.length}（${low.slice(0, 3).map(x => x.text).join('・')}）`);
       if (page.errors.length) bad(`${scheme}/graph-${m}：ページのエラー ${page.errors[0]}`);
+      await ctx.close();
+    }
+  }
+
+  // G2：名前の無い操作部品が無い（WCAG 4.1.2）。ボタン・リンク・入力欄・スイッチなどを、ARIA の名前の決め方に近い順で調べる
+  for (const vp of [PHONE, PC]) {
+    for (const sc of SCREENS.filter(s => ['home', 'problem', 'solution', 'after', 'search', 'map', 'settings', 'graph', 'solid', 'drill', 'techs'].includes(s.id))) {
+      const { ctx, page } = await openPage(browser, { viewport: vp });
+      await sc.go(page, U);
+      const r = await page.evaluate(() => {
+        const out = []; let n = 0;
+        for (const el of document.querySelectorAll('button, a[href], input:not([type=hidden]), select, textarea, [role=button], [role=tab], [role=switch], [role=checkbox], [role=slider], summary')) {
+          if (!(el.checkVisibility ? el.checkVisibility({ visibilityProperty: true }) : el.offsetParent) || el.closest('[aria-hidden="true"], [inert]')) continue;
+          n++;
+          const t = (v) => (v || '').trim();
+          const text = (() => { const c = el.cloneNode(true); c.querySelectorAll('[aria-hidden="true"]').forEach(x => x.remove()); return (c.textContent || '').trim(); })();
+          // 空白だけの aria-label・title は名前にならない（ブラウザと同じ）
+          const name = t(el.getAttribute('aria-label')) || t((el.getAttribute('aria-labelledby') || '').split(' ').map(id => document.getElementById(id)?.textContent || '').join(''))
+            || (el.id && t(document.querySelector(`label[for="${CSS.escape(el.id)}"]`)?.textContent)) || t(el.closest('label')?.textContent)
+            || (['INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName) ? '' : text) || t(el.getAttribute('title')) || t(el.querySelector('img[alt]')?.alt) || t(el.getAttribute('placeholder'));
+          if (!name) out.push(el.id ? '#' + el.id : el.outerHTML.slice(0, 80));
+        }
+        return { out, n };
+      });
+      console.log(`${String(vp.width).padEnd(5)} 名前の無い部品（${sc.id}）｜${r.out.length}／${r.n}`);
+      if (!r.n) bad(`${vp.width}/${sc.id}：操作部品を1つも測れなかった`);
+      if (r.out.length) bad(`${vp.width}/${sc.id}：名前の無い部品 ${r.out.length}（${r.out.slice(0, 3).join('・')}）`);
       await ctx.close();
     }
   }
