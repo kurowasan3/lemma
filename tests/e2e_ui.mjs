@@ -88,12 +88,14 @@ try {
       const r = await page.evaluate(() => {
         const out = []; let n = 0;
         for (const el of document.querySelectorAll('button, a[href], input:not([type=hidden]), select, textarea, [role=button], [role=tab], [role=switch], [role=checkbox], [role=slider], summary')) {
-          if (!el.offsetParent || el.closest('[aria-hidden="true"], [inert]')) continue;
+          if (!(el.checkVisibility ? el.checkVisibility({ visibilityProperty: true }) : el.offsetParent) || el.closest('[aria-hidden="true"], [inert]')) continue;
           n++;
+          const t = (v) => (v || '').trim();
           const text = (() => { const c = el.cloneNode(true); c.querySelectorAll('[aria-hidden="true"]').forEach(x => x.remove()); return (c.textContent || '').trim(); })();
-          const name = el.getAttribute('aria-label') || (el.getAttribute('aria-labelledby') || '').split(' ').map(id => document.getElementById(id)?.textContent || '').join('').trim()
-            || (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)?.textContent.trim()) || el.closest('label')?.textContent.trim()
-            || (['INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName) ? '' : text) || el.getAttribute('title') || el.querySelector('img[alt]')?.alt || el.getAttribute('placeholder');
+          // 空白だけの aria-label・title は名前にならない（ブラウザと同じ）
+          const name = t(el.getAttribute('aria-label')) || t((el.getAttribute('aria-labelledby') || '').split(' ').map(id => document.getElementById(id)?.textContent || '').join(''))
+            || (el.id && t(document.querySelector(`label[for="${CSS.escape(el.id)}"]`)?.textContent)) || t(el.closest('label')?.textContent)
+            || (['INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName) ? '' : text) || t(el.getAttribute('title')) || t(el.querySelector('img[alt]')?.alt) || t(el.getAttribute('placeholder'));
           if (!name) out.push(el.id ? '#' + el.id : el.outerHTML.slice(0, 80));
         }
         return { out, n };
