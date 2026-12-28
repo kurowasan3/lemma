@@ -3039,8 +3039,8 @@ function renderSettings() {
       <div class="panel">
         <div class="setting"><span>画面のテーマ</span>
           <div class="segment theme" id="theme">${[['auto', '自動'], ['light', 'ライト'], ['dark', 'ダーク']].map(([k, v]) => `<button data-t="${k}" class="${(state.settings.theme || 'auto') === k ? 'on' : ''}">${v}</button>`).join('')}</div></div>
-        <div class="setting"><span>効果音</span><button class="switch ${state.settings.sound !== false ? 'on' : ''}" id="snd" role="switch" aria-checked="${state.settings.sound !== false}"><i></i></button></div>
-        <div class="setting"><span>${BIRD_NAME}（鳥）の声かけ</span><button class="switch ${state.settings.bird !== false ? 'on' : ''}" id="brd" role="switch" aria-checked="${state.settings.bird !== false}"><i></i></button></div>
+        <div class="setting"><span id="snd-l">効果音</span><button class="switch ${state.settings.sound !== false ? 'on' : ''}" id="snd" role="switch" aria-labelledby="snd-l" aria-checked="${state.settings.sound !== false}"><i></i></button></div>
+        <div class="setting"><span id="brd-l">${BIRD_NAME}（鳥）の声かけ</span><button class="switch ${state.settings.bird !== false ? 'on' : ''}" id="brd" role="switch" aria-labelledby="brd-l" aria-checked="${state.settings.bird !== false}"><i></i></button></div>
       </div>
       <h2>テスト記録の書き出し</h2>
       <div class="panel">
