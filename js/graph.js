@@ -6,7 +6,7 @@
 import { parse, compile, splitRelation, freeVars } from './parser.js';
 import { analyzePlane, solveRoots, fmtComplex, fmtNum, holds as holdsEq } from './plane.js';
 
-export const FILE_VERSION = '0.70.15';
+export const FILE_VERSION = '0.70.17';
 // 番号を描く式の種類（線や領域。点・矢印は自分の名前・座標を描く）
 const NUMBERED_KINDS = new Set(['fx', 'fy', 'implicit', 'implicitc', 'region', 'pcurve', 'pcurve2', 'polar']);
 export const COLORS = ['#2f6fdf', '#d9463b', '#2e9d5b', '#8e4fd6', '#e08a1e', '#1a9aa8'];
