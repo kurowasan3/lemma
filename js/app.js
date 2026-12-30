@@ -397,7 +397,13 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab === 'solid' ? 'graph' : tab)));
+  // いまのタブは色と上の線だけでは読み上げで分からないので、aria-current="page" も付ける（監査 Q-27）
+  const onTab = ['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab === 'solid' ? 'graph' : tab;
+  $$('.tabbar a').forEach(a => {
+    const on = a.dataset.tab === onTab;
+    a.classList.toggle('on', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
   document.body.dataset.tab = tab;
   if (tab !== 'search') search = null;
   clearGraphs();

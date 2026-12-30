@@ -189,6 +189,19 @@ try {
     await check('テーマ', '.segment.theme button');
     await ctx.close();
   }
+
+  // 下のタブ：いまのタブにだけ aria-current="page"（色と線だけでは読み上げで分からない）。解法・検索は「今日」の下
+  {
+    const { ctx, page } = await openPage(browser, { scheme: 'light' });
+    for (const [hash, want] of [['#today', 'today'], ['#graph', 'graph'], ['#drill', 'drill'], ['#map', 'map'], ['#settings', 'settings'], ['#techs', 'today'], ['#search=', 'today']]) {
+      await page.goto(U + hash); await page.waitForTimeout(800);
+      const got = await page.evaluate(() => [...document.querySelectorAll('.tabbar a')].map(a => [a.dataset.tab, a.getAttribute('aria-current'), a.classList.contains('on')]));
+      const cur = got.filter(g => g[1] === 'page');
+      console.log(`aria-current ${hash}：${cur.map(g => g[0]).join(',') || 'なし'}`);
+      if (cur.length !== 1 || cur[0][0] !== want || !cur[0][2] || got.some(g => g[2] && g[1] !== 'page')) bad(`${hash} のタブの aria-current`);
+    }
+    await ctx.close();
+  }
 } finally {
   await browser.close(); srv.close();
 }
