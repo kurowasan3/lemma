@@ -80,6 +80,22 @@ try {
     }
   }
 
+  // G1：解法カード・解法の一覧・出題の設定・計算トレーニングの押せる物はすべて 44px 以上（監査 Q-27 の一部として直した画面）
+  report.tap = {};
+  for (const scheme of ['light', 'dark']) {
+    // 画面ごとに、描画されたことを確かめる要素（描画の前に測って 0 件で合格になるのを防ぐ）
+    for (const [h, ready] of [['#tech=case-split', '.tech-page .chip.tech'], ['#techs', 'a.back'], ['#practice', '.subj'], ['#practice=' + encodeURIComponent('数A'), '.back-link'], ['#drill', '.toolbar select']]) {
+      const { ctx, page } = await openPage(browser, { scheme });
+      await page.goto(U + h); await page.waitForSelector(ready, { timeout: 10000 }); await page.waitForTimeout(600);
+      const tap = await page.evaluate(tapTargets);
+      report.tap[`${scheme}/${h}`] = { tapUnder44: tap.length, tapExamples: tap.slice(0, 6) };
+      console.log(`${scheme.padEnd(5)} ${h}｜44px未満 ${tap.length}`);
+      if (tap.length) bad(`${scheme}/${h}：44px 未満の押せる物 ${tap.length}（${JSON.stringify(tap.slice(0, 3))}）`);
+      if (page.errors.length) bad(`${scheme}/${h}：ページのエラー ${page.errors[0]}`);
+      await ctx.close();
+    }
+  }
+
   // フォーカスリング：Tab で順にたどり、フォーカスした物に見える印（outline 2px 以上、または box-shadow）があるか
   for (const sc of SCREENS.filter(s => ['home', 'problem', 'search', 'solution'].includes(s.id))) {
     const { ctx, page } = await openPage(browser);
