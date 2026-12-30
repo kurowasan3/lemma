@@ -91,3 +91,28 @@ export function logStats(log, { isBank = () => true } = {}) {
   }
   return s;
 }
+
+// 弱点補強の問題集（印刷・PDF。docs/architecture/paid-features-2026-12.md の P3）の問題選び。DOM を使わない。
+//   entries：一覧の項目。PDF に入れてよいのは、独自・類題化した問題（ep が付いた問題）だけ（運営者の決定 D3）
+//   ranked：分野と得意度 [{ key, score }]。苦手な順（score の小さい順）に並べて渡す。結果の無い分野は入れない
+//   last：問題ごとの最新の記録（latestByProblem）
+// 苦手な分野から順に、完答できていない問題 → まだ解いていない問題の順に取り、size 問まで集める。
+// 完答した問題（最後の結果が完答）は入れない。1つの分野で足りなければ、次に苦手な分野から足す
+export const WEAK_PRINT_SIZE = 10;
+export function pickWeakPrint(entries, ranked, last, size = WEAK_PRINT_SIZE) {
+  const ok = (entries || []).filter(e => e && e.kind === 'bank' && e.ep);
+  const byField = new Map();
+  for (const e of ok) { if (!byField.has(e.f)) byField.set(e.f, []); byField.get(e.f).push(e); }
+  const items = [], fields = [];
+  for (const { key, score } of ranked || []) {
+    if (items.length >= size) break;
+    const cand = (byField.get(key) || []).map(e => ({ e, l: last ? last.get(e.id) : undefined }))
+      .filter(x => !x.l || resultOf(x.l) !== 'full')
+      .sort((a, b) => (a.l ? 0 : 1) - (b.l ? 0 : 1) || a.e.lv - b.e.lv || (a.e.id < b.e.id ? -1 : 1));
+    const take = cand.slice(0, size - items.length);
+    if (!take.length) continue;
+    fields.push({ key, score, n: take.length });
+    for (const x of take) items.push({ e: x.e, field: key, retry: !!x.l });
+  }
+  return { items, fields, eligible: ok.length };
+}

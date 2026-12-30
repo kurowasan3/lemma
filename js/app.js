@@ -20,7 +20,7 @@ import { ICON, play, setSound, applyTheme, stopPageBounce, BIRD_SVG, BIRD_NAME, 
 import { renderDrillHome } from './drill.js';
 import { bigOps, formatSolution, solutionSections } from './solution.js';
 import * as M_REC from './records.js';
-import { resultOf, latestByProblem, fourCounts, dayHistory, RESULT_NAME } from './records.js';
+import { resultOf, latestByProblem, fourCounts, dayHistory, RESULT_NAME, pickWeakPrint, WEAK_PRINT_SIZE } from './records.js';
 import * as M_SOL from './solution.js';
 import * as M_LINKS from './solid/links.js';
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
@@ -397,7 +397,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab === 'solid' ? 'graph' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab === 'solid' ? 'graph' : tab === 'print' ? 'map' : tab)));
   document.body.dataset.tab = tab;
   if (tab !== 'search') search = null;
   clearGraphs();
@@ -406,6 +406,7 @@ function route() {
   $('#bird')?.classList.remove('talk'); // 画面を移ったら吹き出しは閉じる
   if (tab === 'graph') return renderGraphPage();
   if (tab === 'solid') return renderSolidPage(arg || null);
+  if (tab === 'print') { if (weakPdfOn()) return renderWeakPrint(); location.replace('#map'); return; }
   if (tab === 'map') return renderMap();
   if (tab === 'settings') return renderSettings();
   if (tab === 'practice') return renderPractice(arg);
@@ -2758,6 +2759,7 @@ function renderMap() {
   view.innerHTML = `<div class="fade-in map-page">${head}
     ${nextActionsHTML()}
     ${countsHTML()}
+    ${few || !weakPdfOn() ? '' : `<a class="panel weakpdf-entry" href="#print=weak"><b>弱点補強の問題を印刷する</b><span class="muted">苦手な分野の問題を ${WEAK_PRINT_SIZE}問まとめ、解答・解説つきで印刷・PDF にします</span></a>`}
     ${few ? '' : fieldsHTML()}
     ${few ? '' : techStrengthHTML()}
     ${few ? '' : judgeFoldHTML()}
@@ -2767,6 +2769,69 @@ function renderMap() {
   drawHistory(dayHistory(state.log), 14);
   $$('[data-fgo]').forEach(b => b.addEventListener('click', () => practiceField(b.dataset.fgo)));
   $$('.strength .tile').forEach(b => b.addEventListener('click', () => practiceField(b.dataset.f)));
+}
+// ---------- 弱点補強の問題集（印刷・PDF。有料機能 P3：docs/architecture/paid-features-2026-12.md） ----------
+// 決済の仕組みができるまでは、隠しスイッチ（この端末の localStorage。学習記録 lemma.v2 とは別）で開いたときだけ使える。
+// 入れる：?flag=weakpdf を付けて開く。外す：?flag=-weakpdf
+const WEAKPDF_FLAG = 'lemma.flag.weakpdf';
+function weakPdfOn() {
+  try {
+    const f = new URLSearchParams(location.search).get('flag');
+    if (f === 'weakpdf') localStorage.setItem(WEAKPDF_FLAG, '1');
+    if (f === '-weakpdf') localStorage.removeItem(WEAKPDF_FLAG);
+    return localStorage.getItem(WEAKPDF_FLAG) === '1';
+  } catch { return false; }
+}
+async function renderWeakPrint() {
+  // 苦手な順：得意度の判定がある分野を、得意度の低い順に（5問未満の分野は判定が無いので入れない）
+  const ranked = FIELDS.map(f => ({ key: f.key, score: strength([f.key]).score })).filter(x => x.score != null).sort((a, b) => a.score - b.score);
+  const pick = pickWeakPrint(ENTRIES, ranked, latestByProblem(cur().log));
+  const back = `<a class="back" href="#map">‹ 定着度</a>`;
+  const note = `<p class="muted">印刷・PDF に入れるのは、独自に作った問題と類題として作り直した問題（いま ${pick.eligible.toLocaleString('ja-JP')}問）だけです。作り直しが進むと選べる問題が増えます。</p>`;
+  if (!pick.items.length) {
+    view.innerHTML = `<div class="fade-in print-page">${back}<h1>弱点補強の問題</h1>
+      <div class="panel"><p style="margin:0">${ranked.length ? '苦手な分野に、まだ完答していない印刷できる問題がありません。' : '分野ごとの得意度は、1つの分野で5問以上解くと出ます。もう少し演習してから開いてください。'}</p></div>${note}</div>`;
+    return;
+  }
+  view.innerHTML = `<div class="fade-in print-page"><p class="muted">問題を読み込んでいます…</p></div>`;
+  try { await ensureBodies(pick.items.map(x => x.e.id)); } catch { /* 読めなかった問題は下で外す */ }
+  if (!location.hash.startsWith('#print')) return;   // 読み込み中に別の画面へ移った
+  const items = pick.items.map(x => ({ ...x, b: getBody(x.e.id) })).filter(x => x.b && x.b.q);
+  if (!items.length) {
+    view.innerHTML = `<div class="fade-in print-page">${back}<h1>弱点補強の問題</h1>
+      <div class="panel"><p style="margin:0">問題の本文を読み込めませんでした。通信できる所で、もう一度開いてください。</p></div></div>`;
+    return;
+  }
+  // 見出しの分野は、実際に入った問題から（本文を読めずに外れた問題の分野は出さない）
+  const usedFields = pick.fields.filter(f => items.some(x => x.field === f.key));
+  const fname = (k) => { const f = fieldByKey[k]; return f ? `${f.subject}「${f.name}」` : k; };
+  const day = new Date().toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
+  const head = (x, i) => `<div class="pp-head"><b>問題 ${i + 1}</b><span>${esc(fname(x.e.f))}・${LEVELS[x.e.lv]}${x.e.t ? `・目安 ${x.e.t}分` : ''}${x.retry ? '・解き直し' : ''}</span></div>`;
+  view.innerHTML = `<div class="fade-in print-page">
+    <div class="print-ctl">${back}
+      <h1>弱点補強の問題</h1>
+      <p>${items.length}問・苦手な分野：${usedFields.map(f => `${esc(fname(f.key))}（得意度 ${Math.round(f.score * 100)}）`).join('、')}</p>
+      <button type="button" class="c-btn c-btn--primary c-btn--block" id="doprint">印刷・PDF に保存</button>
+      <p class="muted">iPhone では、印刷の画面の右上の共有ボタンから「ファイルに保存」で PDF にできます。</p>
+      ${note}
+    </div>
+    <article class="print-doc">
+      <header class="pp-cover"><h1>弱点補強の問題</h1><p>${day}・${items.length}問</p>
+        <p>苦手な分野：${usedFields.map(f => esc(fname(f.key))).join('、')}</p>
+        <p class="pp-small">Lemma が学習の記録から選んだ問題です。解答・解説は後ろにあります。</p></header>
+      ${items.map((x, i) => `<section class="pp">${head(x, i)}<div class="qhtml">${bigOps(x.b.q)}</div></section>`).join('')}
+      <section class="pp-ans"><h2>解答・解説</h2>
+        ${items.map((x, i) => `<section class="pp">${head(x, i)}
+          ${x.b.a ? `<div class="pp-a"><b>答え</b><div class="qhtml">${x.b.a}</div></div>` : ''}
+          ${x.b.k ? `<div class="pp-k"><b>解法のカギ</b><div class="qhtml">${x.b.k}</div></div>` : ''}
+          <div class="qhtml sol">${solutionSections(formatSolution(x.b.s || '')) || '（解説なし）'}</div>
+          ${x.b.af ? answerFigureHTML(x.b.af) : ''}</section>`).join('')}
+      </section>
+    </article>
+  </div>`;
+  math(view);
+  mountAnswerFigures(view);   // 問題の図（fg）は演習の補助のグラフなので入れない（問題文だけで読める）。答えの図（af）は解説の一部なので描く
+  $('#doprint').addEventListener('click', () => window.print());
 }
 function practiceField(f) {
   const rev = pickReview(cur(), { fields: [f], size: state.practice.size });
