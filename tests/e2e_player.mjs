@@ -185,6 +185,26 @@ try {
     ok(!(await page.locator('#pmenu').isVisible()), 'Esc でメニューが閉じる');
     await ctx.close();
   }
+
+  // 5. 横にはみ出す等号の連なり：375px では縦にそろえて描き直す・広げたら1行に戻す（データは変えない）
+  {
+    const { ctx, page } = await open(['II-LOG-087'], { width: 375, height: 812 });
+    await page.locator('#conf button').nth(1).tap(); await page.click('#reveal'); await page.waitForTimeout(1500);
+    const narrow = await page.evaluate(() => {
+      const al = [...document.querySelectorAll('.katex-display[data-chain-tex]')];
+      return { n: al.length, src: al.every(e => e.dataset.chainTex && !/aligned|\\iff/.test(e.dataset.chainTex)), lines: al.map(e => e.querySelectorAll('.mtable .col-align-r > .vlist-t > .vlist-r > .vlist > span, .mtable .col-align-l > .vlist-t > .vlist-r > .vlist > span').length) };
+    });
+    ok(narrow.n >= 1 && narrow.src, `375px：はみ出す等号の連なりを縦にそろえる（${narrow.n} 個。元の TeX を残す）`);
+    await page.setViewportSize({ width: 1280, height: 860 }); await page.waitForTimeout(900);
+    const count = () => page.evaluate(() => ({ n: document.querySelectorAll('.katex-display[data-chain-tex]').length, over: [...document.querySelectorAll('.katex-display[data-chain-tex]')].filter(d => d.clientWidth && d.querySelector('.katex').scrollWidth > d.clientWidth + 1).length }));
+    const wide = await count();
+    ok(wide.n <= narrow.n && wide.over === 0, `1280px に広げると測り直す（縦にそろえた式 ${narrow.n} → ${wide.n}・そろえた式のはみ出し ${wide.over}）`);
+    await page.setViewportSize({ width: 375, height: 812 }); await page.waitForTimeout(900);
+    const back = await count();
+    ok(back.n === narrow.n, `375px に戻すと、同じ式をまた縦にそろえる（${back.n}／${narrow.n}）`);
+    ok(page.errors.length === 0, `等号の連なり：ページのエラー 0（${page.errors[0] || ''}）`);
+    await ctx.close();
+  }
 } finally {
   await browser.close(); srv.close();
 }
