@@ -249,6 +249,8 @@ textarea.explain:focus { border-color: var(--accent); }
 /* 動かす・回すボタン（ドラッグの代わり）：右下に十字に並べる */
 .graph-pad { position: absolute; right: calc(var(--tap) + 16px); bottom: 8px; display: grid; grid-template-columns: repeat(3, var(--tap)); grid-template-rows: repeat(3, var(--tap)); grid-template-areas: ". u ." "l . r" ". d ."; z-index: 2; }
 .graph-pad[hidden] { display: none; }
+/* 開いているときの「動かす」：主色の地に、図の地の色の絵（ライト 白/#1c6eca・ダーク #121d2e/#5aa2ff、どちらも 3:1 以上）。手描きの橙とは分ける */
+.graph-tools button[data-z="move"][aria-expanded="true"] { background: var(--primary); border-color: var(--primary); color: var(--g-bg); }
 .graph-pad button { border-radius: 10px; border: 1px solid var(--line-strong); background: color-mix(in srgb, var(--card) 90%, transparent); color: var(--ink); display: grid; place-items: center; padding: 0; }
 .graph-pad svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .graph-pad .gp-up { grid-area: u; } .graph-pad .gp-left { grid-area: l; } .graph-pad .gp-right { grid-area: r; } .graph-pad .gp-down { grid-area: d; }
