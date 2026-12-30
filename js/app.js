@@ -290,10 +290,10 @@ let activeGraphs = [];
 function clearGraphs() { activeGraphs.forEach(g => g.destroy()); activeGraphs = []; }
 
 // グラフ部品（ツールボタンとスライダー付き）
-function mountGraph(host, exprs, { view: bounds, sliders, sketch = false, hidden = false, height, three = false, mode } = {}) {
+function mountGraph(host, exprs, { view: bounds, sliders, sketch = false, hidden = false, height, three = false, mode, numbered = false } = {}) {
   if (height) host.style.height = height + 'px';
   let g;
-  try { g = three ? new Graph3D(host) : new Graph(host, { mode }); }
+  try { g = three ? new Graph3D(host) : new Graph(host, { mode, numbered }); }
   catch (e) { host.innerHTML = `<p class="graph-error">グラフを表示できませんでした：${esc(e.message)}</p>`; throw e; }
   activeGraphs.push(g);
   g.setExpressions(exprs.map((src, i) => ({ src, color: COLORS[i % COLORS.length] })));
@@ -2419,7 +2419,7 @@ function graphWorkspace(root, { compact = false, figure = null } = {}) {
     state.graphMode = b.dataset.m; save(); destroy();
     api.inner = graphWorkspace(root, { compact });
   }));
-  g = mountGraph($('.gp', root), [], { three: is3, mode: is3 ? undefined : (mode === '2d' ? 'xy' : mode) });
+  g = mountGraph($('.gp', root), [], { three: is3, mode: is3 ? undefined : (mode === '2d' ? 'xy' : mode), numbered: true });
   let list = exprs.map(e => ({ src: e.src, hidden: !!e.hidden }));
   const el = $('.expr-list', root);
   // 誤りの文は、打ち終わるまで（0.6秒）待ってから出す（打っている途中の式で毎回誤りを出さない）。直ったときはすぐ消す
@@ -2447,7 +2447,7 @@ function graphWorkspace(root, { compact = false, figure = null } = {}) {
   const renderList = () => {
     el.innerHTML = list.map((e, i) => `
       <div class="expr" data-i="${i}">
-        <button class="dot ${e.hidden ? 'off' : ''}" aria-pressed="${!e.hidden}" aria-label="式 ${i + 1} を表示"><span class="dot-i" style="border-color:${COLORS[i % COLORS.length]};background:${COLORS[i % COLORS.length]}"></span></button>
+        <span class="expr-n" aria-hidden="true">${i + 1}</span><button class="dot ${e.hidden ? 'off' : ''}" aria-pressed="${!e.hidden}" aria-label="式 ${i + 1} を表示"><span class="dot-i" style="border-color:${COLORS[i % COLORS.length]};background:${COLORS[i % COLORS.length]}"></span></button>
         <input value="${esc(e.src)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="式 ${i + 1}">
         <button class="del" aria-label="削除">×</button>
       </div><div class="expr-err"></div>`).join('');

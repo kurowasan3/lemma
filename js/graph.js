@@ -7,6 +7,8 @@ import { parse, compile, splitRelation, freeVars } from './parser.js';
 import { analyzePlane, solveRoots, fmtComplex, fmtNum, holds as holdsEq } from './plane.js';
 
 export const FILE_VERSION = '0.70.17';
+// 番号を描く式の種類（線や領域。点・矢印は自分の名前・座標を描く）
+const NUMBERED_KINDS = new Set(['fx', 'fy', 'implicit', 'implicitc', 'region', 'pcurve', 'pcurve2', 'polar']);
 export const COLORS = ['#2f6fdf', '#d9463b', '#2e9d5b', '#8e4fd6', '#e08a1e', '#1a9aa8'];
 const RESERVED = new Set(['x', 'y', 't', 'θ', 'r']);
 const TAU = Math.PI * 2;
@@ -311,6 +313,8 @@ export class Graph {
     this.host = host;
     this.opts = opts;
     this.mode = opts.mode || 'xy';
+    // 式の一覧と並べて使うとき：曲線の横に一覧と同じ番号を描く（色だけで、どの曲線がどの式か見分けさせない）
+    this.numbered = !!opts.numbered;
     host.classList.add('graph-host');
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'graph-canvas';
@@ -389,7 +393,7 @@ export class Graph {
         const color = it.color || COLORS[i % COLORS.length];
         const r = res[i];
         if (r.a && r.a.kind === 'param') defs[r.a.name] = r.a.value;
-        return { ...it, color, a: r.a, error: r.error };
+        return { ...it, n: i + 1, color, a: r.a, error: r.error };
       });
     } else {
       const res = analyzeFlat(list.map(it => it.src));
@@ -397,7 +401,7 @@ export class Graph {
         const color = it.color || COLORS[i % COLORS.length];
         const r = res[i];
         if (r.a && r.a.kind === 'param') defs[r.a.name] = r.a.value;
-        return { ...it, color, a: r.a, error: r.error };
+        return { ...it, n: i + 1, color, a: r.a, error: r.error };
       });
     }
     this.describe();
@@ -558,10 +562,20 @@ export class Graph {
     ctx.fillRect(0, 0, W, H);
     this.drawGrid(col);
     if (this.revealed) {
-      for (const it of this.items) {
-        if (it.hidden || !it.a) continue;
-        try { this.drawItem(it); } catch (e) { /* 評価できない式は飛ばす */ }
+      const shown = this.items.filter(it => !it.hidden && it.a);
+      // 番号は、線を描く式が2つ以上あるときだけ（点・矢印は名前や座標を描くので要らない）
+      const num = this.numbered && shown.filter(it => NUMBERED_KINDS.has(it.a.kind)).length >= 2;
+      const labels = [];
+      // 拡大・縮小のボタンの下には置かない（番号が隠れる）
+      const tb = num && this.host.querySelector ? this.host.querySelector('.graph-tools') : null;
+      this.avoid = tb ? [tb.offsetLeft - 20, tb.offsetTop - 20, tb.offsetLeft + tb.offsetWidth + 20, tb.offsetTop + tb.offsetHeight + 28] : null;
+      for (const it of shown) {
+        this.lp = null;
+        try { this.drawItem(it); } catch (e) { continue; /* 評価できない式は飛ばす（番号も描かない） */ }
+        if (num && this.lp && NUMBERED_KINDS.has(it.a.kind)) labels.push({ it, p: this.lp });
       }
+      this.lp = null;
+      this.drawNumbers(labels, col);
     }
     this.drawStrokes(col.sketch);
     this.drawTrace(col);
@@ -612,6 +626,37 @@ export class Graph {
     }
   }
 
+  // 曲線の番号を置く点の候補：画面の端から離れた中で、いちばん右の点（線が右へ抜ける所の手前）
+  note(px, py) {
+    const m = 18;
+    if (px < m || px > this.W - m || py < m || py > this.H - m) return;
+    const a = this.avoid;
+    if (a && px > a[0] && px < a[2] && py > a[1] && py < a[3]) return;
+    if (!this.lp || px > this.lp[0]) this.lp = [px, py];
+  }
+
+  drawNumbers(labels, col) {
+    if (!labels.length) return;
+    const { ctx, W, H } = this;
+    ctx.font = '700 13px -apple-system, "Hiragino Sans", system-ui, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const placed = [];
+    for (const { it, p } of labels) {
+      let x = Math.min(W - 10, Math.max(10, p[0] - 4)), y = Math.min(H - 10, Math.max(10, p[1] - 14));
+      // ほかの番号と重なるなら、少しずつ下へずらす
+      for (let k = 0; k < 6 && placed.some(q => Math.abs(q[0] - x) < 16 && Math.abs(q[1] - y) < 16); k++) y = Math.min(H - 10, y + 17);
+      placed.push([x, y]);
+      // 数字は軸の色（どの曲線の色でも、地の色に対して文字のコントラストが足りるように）。下に曲線の色の短い線
+      ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = col.bg;
+      ctx.strokeText(String(it.n), x, y);
+      ctx.fillStyle = col.axis;
+      ctx.fillText(String(it.n), x, y);
+      ctx.fillStyle = col.bg; ctx.fillRect(x - 7, y + 7, 14, 5);
+      ctx.fillStyle = it.color; ctx.fillRect(x - 6, y + 8, 12, 3);
+    }
+    ctx.textBaseline = 'alphabetic';
+  }
+
   strokePath(color, dashed, width = 2.25) {
     const { ctx } = this;
     ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -625,7 +670,7 @@ export class Graph {
     const { ctx, W, H } = this;
     const r = sampleCurve((x) => { s.x = x; return f(s); }, (px) => this.wx(px), (x) => this.sx(x), (y) => this.sy(y), W, H, { marks });
     ctx.beginPath();
-    for (const seg of r.segs) seg.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+    for (const seg of r.segs) seg.forEach(([px, py], i) => { if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); this.note(px, py); });
     return r;
   }
 
@@ -634,7 +679,7 @@ export class Graph {
     const { ctx, W, H } = this;
     const r = sampleCurve((y) => { s.y = y; return f(s); }, (py) => this.wy(py), (y) => this.sy(y), (x) => this.sx(x), H, W, { marks });
     ctx.beginPath();
-    for (const seg of r.segs) seg.forEach(([py, px], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+    for (const seg of r.segs) seg.forEach(([py, px], i) => { if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); this.note(px, py); });
     r.marks = r.marks.map(m => ({ ...m, px: m.py, py: m.px }));
     return r;
   }
@@ -689,7 +734,7 @@ export class Graph {
           const mx = (pts[0][0] + pts[1][0]) / 2, my = (pts[0][1] + pts[1][1]) / 2;
           if (Math.floor((Math.abs(dx) >= Math.abs(dy) ? mx : my) / 8) % 2) continue;
         }
-        ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]);
+        ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); this.note(pts[0][0], pts[0][1]); this.note(pts[1][0], pts[1][1]);
         if (pts.length === 4) { ctx.moveTo(pts[2][0], pts[2][1]); ctx.lineTo(pts[3][0], pts[3][1]); }
       }
     }
@@ -748,6 +793,7 @@ export class Graph {
           if (!xy || !Number.isFinite(xy[0]) || !Number.isFinite(xy[1])) { pen = false; continue; }
           const px = this.sx(xy[0]), py = this.sy(xy[1]);
           if (pen) ctx.lineTo(px, py); else { ctx.moveTo(px, py); pen = true; }
+          this.note(px, py);
         }
         this.strokePath(it.color);
         break;
@@ -791,6 +837,7 @@ export class Graph {
           if (!Number.isFinite(x) || !Number.isFinite(y)) { pen = false; continue; }
           const px = this.sx(x), py = this.sy(y);
           if (pen) ctx.lineTo(px, py); else { ctx.moveTo(px, py); pen = true; }
+          this.note(px, py);
         }
         this.strokePath(it.color);
         break;
