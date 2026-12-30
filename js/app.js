@@ -18,7 +18,7 @@ import { freshState, createStore, audit, repair, makeBackup, readBackup, restore
 import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX } from './answer.js';
 import { ICON, play, setSound, applyTheme, stopPageBounce, BIRD_SVG, BIRD_NAME, birdMessage } from './ui.js';
 import { renderDrillHome } from './drill.js';
-import { bigOps, formatSolution, solutionSections } from './solution.js';
+import { bigOps, formatSolution, solutionSections, fitDisplayMath, refitDisplayMath } from './solution.js';
 import * as M_REC from './records.js';
 import { resultOf, latestByProblem, fourCounts, dayHistory, RESULT_NAME } from './records.js';
 import * as M_SOL from './solution.js';
@@ -241,6 +241,17 @@ function math(el) {
       { left: '\\(', right: '\\)', display: false }, { left: '$', right: '$', display: false },
     ],
     throwOnError: false,
+  });
+  // 横にはみ出す等号の連なりは、縦にそろえて描き直す（字の幅が決まってから測る）
+  const fit = () => requestAnimationFrame(() => fitDisplayMath(el, window.katex));
+  if (document.fonts?.ready) document.fonts.ready.then(fit); else fit();
+}
+// 画面の幅が変わったら（回転・窓の大きさ）、描き直した式を元に戻して測り直す
+{
+  let lastW = window.innerWidth, tm = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(tm);
+    tm = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) < 2) return; lastW = window.innerWidth; refitDisplayMath(document.body, window.katex); }, 200);
   });
 }
 function tex(el, src, display = false) {

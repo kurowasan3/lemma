@@ -206,3 +206,84 @@ export function solutionSections(html) {
     return `<section class="solsec${x.kind ? ' ' + x.kind : ''}${x.head ? '' : ' nohead'}"${x.kind === 'bekkai' ? ' aria-label="別解"' : ''}>${x.head ? `<div class="sh">${x.head}</div>` : ''}<div class="sb">${body}</div></section>`;
   }).join('');
 }
+
+// ---------- 横にはみ出す等号の連なりを、表示するときに縦にそろえる（ozl.jp に倣う・データは変えない）
+// 例：A=B=C=D は、画面に収まらないときだけ
+//   案1  A &= B \\ &= C \\ &= D      （左辺の右に「= …」を縦にそろえる）
+//   案2  &A \\ &\quad= B \\ &\quad= C  （左辺を1行目に置き、「= …」を字下げして並べる）
+// のどちらかで描き直す。かっこ・{}・\left..\right の中の記号では分けない。
+// 2つ以上の式を並べた物（\quad・カンマ・句読点）、文を含む物（\text）、⟺・⟹ でつないだ推論、すでに整列した物は分けない。
+const CHAIN_RELS = ['\\fallingdotseq', '\\leqq', '\\geqq', '\\equiv', '\\leq', '\\geq', '\\neq', '\\le', '\\ge', '\\ne', '\\lt', '\\gt', '=', '<', '>'];
+const CHAIN_SKIP = /\\(?:quad|qquad|text|mbox|hbox|begin|end|tag|label|hspace|iff|implies|impliedby|Leftrightarrow|Longleftrightarrow|Rightarrow|Longrightarrow|Leftarrow|therefore|because|\\)|&|[，、。；;]/;   // ⟺・⟹ でつないだ推論の列も分けない
+export function splitChain(tex) {
+  const t = String(tex || '').trim();
+  if (!t || CHAIN_SKIP.test(t)) return null;
+  const parts = []; let depth = 0, lr = 0, last = 0, i = 0;
+  while (i < t.length) {
+    const c = t[i];
+    if (c === '\\') {
+      if (t.startsWith('\\left', i) && !/[a-zA-Z]/.test(t[i + 5] || '')) { lr++; i += 5; continue; }
+      if (t.startsWith('\\right', i) && !/[a-zA-Z]/.test(t[i + 6] || '')) { lr--; i += 6; continue; }
+      if (t[i + 1] === '{' || t[i + 1] === '}') { i += 2; continue; }   // \{ \} は文字
+    }
+    if (c === '{' || c === '(' || c === '[') depth++;
+    else if (c === '}' || c === ')' || c === ']') depth--;
+    else if (depth === 0 && lr === 0) {
+      if (c === ',') return null;   // a=1, b=2 のように式を並べた物
+      const r = CHAIN_RELS.find(r => t.startsWith(r, i) && !(r[0] === '\\' && /[a-zA-Z]/.test(t[i + r.length] || '')));
+      if (r && !(c === '\\' && r.length === 1)) { parts.push([t.slice(last, i).trim(), r]); last = i + r.length; i += r.length; continue; }
+    }
+    if (c === '\\') { const m = /^\\[a-zA-Z]+/.exec(t.slice(i)); i += m ? m[0].length : 2; continue; }
+    i++;
+  }
+  if (depth !== 0 || lr !== 0) return null;
+  parts.push([t.slice(last).trim(), null]);
+  if (parts.length < 3 || parts.some(([s]) => !s)) return null;   // 関係記号が2つ以上・どの辺も空でない
+  const rest = parts.slice(1);
+  const a = `\\begin{aligned}${parts[0][0]} &${parts[0][1]} ${rest.map(([s, r], k) => s + (r ? ` \\\\ &${r} ` : '')).join('')}\\end{aligned}`;
+  const b = `\\begin{aligned}&${parts[0][0]} ${parts.slice(0, -1).map(([, r], k) => ` \\\\ &\\quad ${r} ${parts[k + 1][0]}`).join('')}\\end{aligned}`;
+  return [a, b];
+}
+
+// root の中の別行の式で、横にはみ出す物だけを描き直す。katex は window.katex を渡す。
+// 元の TeX は data-chain-tex に残し、幅が変わったら refitDisplayMath で元に戻してから測り直す。
+export function fitDisplayMath(root, katex) {
+  if (!root || !katex) return 0;
+  let changed = 0;
+  for (const kd of root.querySelectorAll('.katex-display')) {
+    if (kd.dataset.chainChecked) continue;
+    const box = kd.clientWidth;
+    if (!box) continue;   // 隠れている：見えるようになってから測る
+    kd.dataset.chainChecked = '1';
+    const inner = kd.querySelector('.katex'); if (!inner || inner.scrollWidth <= box + 1) continue;
+    const src = kd.dataset.chainTex || kd.querySelector('annotation[encoding="application/x-tex"]')?.textContent;
+    const vs = splitChain(src); if (!vs) continue;
+    let best = null;
+    for (const v of vs) {
+      const tmp = document.createElement('span');
+      try { katex.render(v, tmp, { displayMode: true, throwOnError: true }); } catch { continue; }
+      const nd = tmp.querySelector('.katex-display'); if (!nd) continue;
+      kd.replaceWith(nd);
+      const w = nd.querySelector('.katex').scrollWidth;
+      nd.replaceWith(kd);
+      if (!best || w < best.w) best = { nd, w };
+      if (w <= box + 1) break;   // 収まった案で決める（案1を先に試す）
+    }
+    if (best && best.w < inner.scrollWidth) {
+      best.nd.dataset.chainTex = src; best.nd.dataset.chainChecked = '1';
+      kd.replaceWith(best.nd); changed++;
+    }
+  }
+  return changed;
+}
+// 画面の幅が変わったとき（回転など）：描き直した式を元の1行に戻し、もう一度測る
+export function refitDisplayMath(root, katex) {
+  if (!root || !katex) return;
+  for (const nd of root.querySelectorAll('.katex-display[data-chain-tex]')) {
+    const tmp = document.createElement('span');
+    try { katex.render(nd.dataset.chainTex, tmp, { displayMode: true, throwOnError: false }); } catch { continue; }
+    const kd = tmp.querySelector('.katex-display'); if (kd) nd.replaceWith(kd);
+  }
+  root.querySelectorAll('.katex-display[data-chain-checked]').forEach(e => { delete e.dataset.chainChecked; });
+  fitDisplayMath(root, katex);
+}
