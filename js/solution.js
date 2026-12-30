@@ -216,7 +216,13 @@ export function solutionSections(html) {
 const CHAIN_RELS = [':=', '\\fallingdotseq', '\\leqq', '\\geqq', '\\equiv', '\\leq', '\\geq', '\\neq', '\\le', '\\ge', '\\ne', '\\lt', '\\gt', '=', '<', '>'];
 const CHAIN_SKIP = /\\(?:quad|qquad|text|mbox|hbox|begin|end|tag|label|hspace|iff|implies|impliedby|Leftrightarrow|Longleftrightarrow|Rightarrow|Longrightarrow|Leftarrow|therefore|because|\\)|&|[，、。；;]/;   // ⟺・⟹ でつないだ推論の列も分けない
 export function splitChain(tex) {
-  const t = String(tex || '').trim();
+  let t = String(tex || '').trim(), tail = '', bold = false;
+  // 終わりのカンマ（a=b=c, のように文の途中の式）は、最後の行の後ろに付け直す
+  const cm = /(?:\s|\\[ ,;!])*([,，])\s*$/.exec(t);
+  if (cm) { tail = cm[1]; t = t.slice(0, cm.index).trim(); }
+  // 全体を太字にした答え \boldsymbol{A=B=C}. は、中を分けてから各辺を太字にする
+  const bm = /^\\boldsymbol\{([\s\S]*)\}\s*([.．,，]?)$/.exec(t);
+  if (bm && !tail && closesAtEnd(bm[1])) { t = bm[1].trim(); tail = bm[2]; bold = true; }
   if (!t || CHAIN_SKIP.test(t)) return null;
   const parts = []; let depth = 0, lr = 0, last = 0, i = 0;
   while (i < t.length) {
@@ -245,10 +251,22 @@ export function splitChain(tex) {
   if (depth !== 0 || lr !== 0) return null;
   parts.push([t.slice(last).trim(), null]);
   if (parts.length < 3 || parts.some(([s]) => !s)) return null;   // 関係記号が2つ以上・どの辺も空でない
+  const w = (x) => bold ? `\\boldsymbol{${x}}` : x;
+  parts[parts.length - 1][0] = w(parts[parts.length - 1][0]) + tail;
+  for (let k = 0; k < parts.length - 1; k++) { parts[k][0] = w(parts[k][0]); parts[k][1] = w(parts[k][1]); }
   const rest = parts.slice(1);
   const a = `\\begin{aligned}${parts[0][0]} &${parts[0][1]} ${rest.map(([s, r], k) => s + (r ? ` \\\\ &${r} ` : '')).join('')}\\end{aligned}`;
   const b = `\\begin{aligned}&${parts[0][0]} ${parts.slice(0, -1).map(([, r], k) => ` \\\\ &\\quad ${r} ${parts[k + 1][0]}`).join('')}\\end{aligned}`;
   return [a, b];
+}
+// \boldsymbol{ の { が、最後の } で閉じる（途中で閉じて別の式が続く \boldsymbol{a}=\boldsymbol{b} ではない）
+function closesAtEnd(inner) {
+  let d = 0;
+  for (let i = 0; i < inner.length; i++) {
+    if (inner[i] === '\\') { i++; continue; }
+    if (inner[i] === '{') d++; else if (inner[i] === '}' && --d < 0) return false;
+  }
+  return d === 0;
 }
 
 // root の中の別行の式で、横にはみ出す物だけを描き直す。katex は window.katex を渡す。

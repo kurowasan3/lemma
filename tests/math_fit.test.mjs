@@ -27,6 +27,11 @@ ok(a('O=\\{x\\mid |x|\\leqq1\\}=\\{y\\mid y<2\\}=A')?.startsWith('\\begin{aligne
 ok(splitChain('K=\\{(U,V)\\mid |V|\\leqq U\\leqq 2\\}') === null, '集合の中にしか関係記号が無い物は分けない');
 ok(a('\\langle a,b\\rangle=\\langle c=d\\rangle=e')?.startsWith('\\begin{aligned}\\langle a,b\\rangle &='), '\\langle \\rangle の中では分けない');
 ok(a('g(x):=x^2=y=z')?.startsWith('\\begin{aligned}g(x) &:= x^2'), ':= を1つの記号として扱う（: と = の間で分けない）');
+ok(a('a=b=c,') === '\\begin{aligned}a &= b \\\\ &= c,\\end{aligned}', '終わりのカンマは最後の行の後ろに付け直す');
+ok(a('a=b=c\\ ，')?.endsWith('&= c，\\end{aligned}'), '全角のカンマ・前の空き \\  も同じ');
+ok(splitChain('a=b=c, d=e') === null, '途中のカンマ（式を並べた物）は今までどおり分けない');
+ok(a('\\boldsymbol{w=u=v}.') === '\\begin{aligned}\\boldsymbol{w} &\\boldsymbol{=} \\boldsymbol{u} \\\\ &\\boldsymbol{=} \\boldsymbol{v}.\\end{aligned}', '全体を太字にした答えは、各辺と記号を太字にして分ける（句点は太字にしない）');
+ok(a('\\boldsymbol{a}=\\boldsymbol{b}=c')?.startsWith('\\begin{aligned}\\boldsymbol{a} &= \\boldsymbol{b}'), '\\boldsymbol{a}=\\boldsymbol{b} は全体の太字と見ない');
 ok(splitChain('') === null && splitChain(null) === null, '空・null');
 console.log(fail ? `等号の連なりの分け方：${n - fail} 件 OK、${fail} 件失敗` : `等号の連なりの分け方：${n} 件 OK`);
 process.exitCode = fail ? 1 : 0;
