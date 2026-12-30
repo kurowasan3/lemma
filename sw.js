@@ -1,10 +1,10 @@
 // オフラインで動かすためのキャッシュ。
-//   コード用  … VERSION（アプリを更新したら上げる）。古い版は activate で消す
+//   コード用  … VERSION（アプリを更新したら上げる）。古い版は activate で消す（同じオリジンの別アプリのキャッシュは消さない）
 //   データ用  … lemma-data-<dataVersion>（data/ の中身の版。data/index.json を取り直して版が変わったら、古い問題データを捨てる）
 //   本文の塊用 … lemma-chunks（data/b/<塊>.json?h=<中身のハッシュ>。URL が中身で決まるので「まずキャッシュ」。
 //                 一覧（data/index.json）を取り直したときに，一覧に無くなった塊・古いハッシュの塊を消す）
 // 本文の塊以外は「まずネットワーク、つながらなければキャッシュ」なので、更新はすぐ反映される。
-const VERSION = 'lemma-v0.70.15';
+const VERSION = 'lemma-v0.70.17';
 const FILES = [
   "./",
   "index.html",
@@ -163,7 +163,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== CHUNK_CACHE && !k.startsWith(DATA_PREFIX)).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('lemma-') && k !== VERSION && k !== CHUNK_CACHE && !k.startsWith(DATA_PREFIX)).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
