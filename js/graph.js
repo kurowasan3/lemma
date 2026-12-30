@@ -370,6 +370,12 @@ export class Graph {
   }
   resetView() { this.setView(this.home); this.trace = null; this.draw(); }
   zoomBy(f) { this.zoomAt(this.W / 2, this.H / 2, f); }
+  // ドラッグを使わずに動かす（移動のボタン・WCAG 2.5.7）：表示を幅・高さの 1/10 ずつ。dx=1 で右を、dy=1 で上を見る
+  nudge(dx, dy, step = 0.1) {
+    this.view.cx += dx * step * this.W / this.view.scale;
+    this.view.cy += dy * step * this.H / this.ys;
+    this.trace = null; this.requestDraw();
+  }
 
   sx(x) { return this.W / 2 + (x - this.view.cx) * this.view.scale; }
   // 縦の拡大率（ふつうは横と同じ。「縦横比：自由」の図だけ別：view.ay 倍）

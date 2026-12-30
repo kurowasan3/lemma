@@ -182,6 +182,13 @@ export class Graph3D {
   }
   resetView() { Object.assign(this, this.home); this.geom = null; this.draw(); }
   zoomBy(f) { this.R = Math.min(200, Math.max(0.2, this.R / f)); this.geom = null; this.requestDraw(); }
+  // ドラッグを使わずに回す（移動のボタン・WCAG 2.5.7）：15° ずつ。向きは、その向きにドラッグしたのと同じ
+  nudge(dx, dy, step = 15) {
+    const a = step * Math.PI / 180;
+    this.yaw -= dx * a;
+    this.pitch = Math.max(-1.45, Math.min(1.45, this.pitch - dy * a));
+    this.requestDraw();
+  }
   setView() {}
   setSketchMode() {}
   setRevealed() {}

@@ -162,5 +162,26 @@ const markAt = (r, u, v) => r.marks.find(m => near(m.px, pOf(u), 0.75) && near(m
   ok(g.canvas.ctx.ops.length === n, 'Graph3D：destroy() のあとは描かない');
 }
 
+
+{ // ドラッグの代わりのボタン（WCAG 2.5.7）：平面は 1/10 ずつ動かす・空間は 15° ずつ回す
+  const g = new Graph(host());
+  g.resize();   // 試験の環境には ResizeObserver が無いので、大きさを自分で読む
+  g.setView({ xmin: -5, xmax: 5, ymin: -5, ymax: 5 });
+  const cx = g.view.cx, cy = g.view.cy;
+  g.nudge(1, 0); ok(g.view.cx > cx && g.view.cy === cy, '動かす：右へ（右側を見る）');
+  g.nudge(0, 1); ok(g.view.cy > cy, '動かす：上へ（上側を見る）');
+  const w = g.W / g.view.scale; g.nudge(-1, 0); g.nudge(-1, 0);
+  ok(Math.abs((cx - g.view.cx) - 0.1 * w) < 1e-9, '動かす：1回は表示の幅の 1/10');
+  g.destroy();
+  const h = new Graph3D(host());
+  h.setExpressions([{ src: 'z=x^2+y^2' }]);
+  const y0 = h.yaw, p0 = h.pitch;
+  h.nudge(1, 0); ok(Math.abs((y0 - h.yaw) - Math.PI / 12) < 1e-9, '回す：右へ 15°（右へドラッグしたのと同じ向き）');
+  h.nudge(0, -1); ok(h.pitch > p0, '回す：下へ（下へドラッグしたのと同じ向き）');
+  for (let i = 0; i < 20; i++) h.nudge(0, -1);
+  ok(h.pitch <= 1.45, '回す：上下はドラッグと同じ範囲で止まる');
+  h.destroy();
+}
+
 console.log(`グラフの標本の取り方・後片付け：${pass} 件 OK${fail ? `、${fail} 件失敗` : ''}`);
 process.exitCode = fail ? 1 : 0;

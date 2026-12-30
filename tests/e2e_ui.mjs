@@ -75,6 +75,24 @@ try {
       console.log(`${scheme.padEnd(5)} グラフ（${m}）｜44px未満 ${tap.length}｜コントラスト不足（計算）${low.length}`);
       if (tap.length) bad(`${scheme}/graph-${m}：44px 未満の押せる物 ${tap.length}（${JSON.stringify(tap.slice(0, 3))}）`);
       if (low.length) bad(`${scheme}/graph-${m}：コントラスト不足 ${low.length}（${low.slice(0, 3).map(x => x.text).join('・')}）`);
+      // ドラッグの代わり（WCAG 2.5.7）：「動かす・回す」で出るボタンは 44px 以上・ほかのボタンと重ならない・押すと図が変わる
+      await page.click('.graph-tools [data-z="move"]'); await page.waitForTimeout(150);
+      const padBad = await page.evaluate(() => {
+        const r = (e) => e.getBoundingClientRect(), hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+        const pad = [...document.querySelectorAll('.graph-pad:not([hidden]) button')], tools = [...document.querySelectorAll('.graph-tools button')];
+        return pad.length !== 4 ? 'ボタンが4つでない' : pad.some(b => r(b).width < 44 || r(b).height < 44) ? '44px 未満' : pad.some(b => tools.some(t => hit(r(b), r(t)))) ? '重なる' : '';
+      });
+      const mv = await page.evaluate(() => {
+        const rgb = (c) => (c.match(/[\d.]+/g) || []).map(Number);
+        const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+        const b = document.querySelector('.graph-tools [data-z="move"]'), cs = getComputedStyle(b), [x, y] = [lum(rgb(cs.color)), lum(rgb(cs.backgroundColor))].sort((p, q) => q - p);
+        return { cr: (x + 0.05) / (y + 0.05), ctl: !!document.getElementById(b.getAttribute('aria-controls')) };
+      });
+      if (mv.cr < 3 || !mv.ctl) bad(`${scheme}/graph-${m}：開いた「動かす」の絵のコントラスト ${mv.cr.toFixed(2)}・aria-controls ${mv.ctl}`);
+      const c0 = await page.locator('canvas.graph-canvas').first().screenshot();
+      await page.locator('.graph-pad:not([hidden]) .gp-right').click(); await page.waitForTimeout(250);
+      const moved = !c0.equals(await page.locator('canvas.graph-canvas').first().screenshot());
+      if (padBad || !moved) bad(`${scheme}/graph-${m}：動かすボタン ${padBad || '押しても図が変わらない'}`);
       if (page.errors.length) bad(`${scheme}/graph-${m}：ページのエラー ${page.errors[0]}`);
       await ctx.close();
     }

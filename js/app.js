@@ -290,6 +290,7 @@ let activeGraphs = [];
 function clearGraphs() { activeGraphs.forEach(g => g.destroy()); activeGraphs = []; }
 
 // グラフ部品（ツールボタンとスライダー付き）
+let padSeq = 0;   // 動かすボタンの欄の id（aria-controls）を図ごとに分ける
 function mountGraph(host, exprs, { view: bounds, sliders, sketch = false, hidden = false, height, three = false, mode } = {}) {
   if (height) host.style.height = height + 'px';
   let g;
@@ -305,13 +306,28 @@ function mountGraph(host, exprs, { view: bounds, sliders, sketch = false, hidden
   tools.innerHTML = `
     <button data-z="in" aria-label="拡大">＋</button>
     <button data-z="out" aria-label="縮小">−</button>
-    <button data-z="home" aria-label="表示を戻す"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7 M6 10v10h12V10"/></svg></button>`;
+    <button data-z="home" aria-label="表示を戻す"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7 M6 10v10h12V10"/></svg></button>
+    <button data-z="move" aria-label="${three ? 'グラフを回す' : '表示を動かす'}" aria-expanded="false" aria-controls="gpad-${++padSeq}"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>`;
   host.appendChild(tools);
+  // ドラッグを使わずに動かす・回すボタン（WCAG 2.5.7）。ふだんは隠し、「動かす」で出す
+  const pad = document.createElement('div');
+  pad.className = 'graph-pad'; pad.hidden = true; pad.id = `gpad-${padSeq}`;
+  pad.setAttribute('role', 'group'); pad.setAttribute('aria-label', three ? 'グラフを回す' : '表示を動かす');
+  // 平面は「見る所」を動かす（表示を右へ＝グラフは左へずれる）。空間は、その向きにドラッグしたのと同じに回す
+  const say = (w) => three ? `${w}へ回す` : `表示を${w}へ`;
+  pad.innerHTML = [['up', 0, 1, '上'], ['left', -1, 0, '左'], ['right', 1, 0, '右'], ['down', 0, -1, '下']]
+    .map(([k, dx, dy, w]) => `<button class="gp-${k}" data-dx="${dx}" data-dy="${dy}" aria-label="${say(w)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 14l4-4 4 4"/></svg></button>`).join('');
+  host.appendChild(pad);
+  pad.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    g.nudge(+b.dataset.dx, +b.dataset.dy);
+  });
   tools.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.z === 'in') g.zoomBy(1.4);
     if (b.dataset.z === 'out') g.zoomBy(1 / 1.4);
     if (b.dataset.z === 'home') g.resetView();
+    if (b.dataset.z === 'move') { pad.hidden = !pad.hidden; b.setAttribute('aria-expanded', String(!pad.hidden)); }
   });
   if (sliders) renderSliders(sliders, g);
   return g;
@@ -1354,7 +1370,7 @@ function answerFigureHTML(list) {
     <div class="afig-host" data-af="${encodeURIComponent(JSON.stringify(af))}"></div>
     <div class="sliders afig-sl"></div>
     ${af.n ? `<p class="afig-note">${af.n}</p>` : ''}</div>`).join('') +
-    '<p class="muted small afig-help">境界の実線は含む，破線は含まない。指でずらす・＋−で拡大縮小できます。</p>';
+    '<p class="muted small afig-help">境界の実線は含む，破線は含まない。指でずらす（✥ のボタンでも動かせる）・＋−で拡大縮小できます。</p>';
 }
 function mountAnswerFigures(root) {
   $$('.afig-host:not([data-on])', root).forEach((host) => {
@@ -1560,7 +1576,7 @@ function renderProblem(step) {
       updateActions();
     }));
   } else if (p.type === 'sketch') {
-    answerBox.innerHTML = `<div id="sg"></div><p class="muted" style="margin:6px 2px 0">1本指で描く・2本指で移動/拡大。描き直すときは「消す」。</p>`;
+    answerBox.innerHTML = `<div id="sg"></div><p class="muted" style="margin:6px 2px 0">1本指で描く・2本指で移動/拡大（✥・＋−のボタンでも）。描き直すときは「消す」。</p>`;
     graph = mountGraph($('#sg'), p.graph, { view: p.view, sketch: true, hidden: true, height: 300 });
   } else {
     answerBox.innerHTML = `
@@ -2368,7 +2384,7 @@ const GSYNTAX = {
         内積は <code>·</code> か <code>*</code>（ベクトルどうしの積は内積）。<code>|a|</code> は大きさ。<code>k=1</code> などの文字はスライダー。`,
   '3d': `<code>z=x^2-y^2</code> 曲面　<code>x+2y+3z=6</code> 平面　<code>x^2+y^2+z^2=4</code> 球（z について2次までの式）<br>
         <code>(cos t, sin t, t/4) t:0..12</code> 空間曲線　<code>(cos u, sin u, v) u:0..2pi v:-2..2</code> 媒介変数曲面<br>
-        <code>(1,2,3)</code> 点　<code>a=2</code> などの文字はスライダー。1本指で回転、2本指・＋−で表示範囲を変更。<br>
+        <code>(1,2,3)</code> 点　<code>a=2</code> などの文字はスライダー。1本指で回転（✥ のボタンでも）、2本指・＋−で表示範囲を変更。<br>
         <b>空間ベクトル</b>（p が動く点の位置ベクトル）：小文字 <code>a=(1,2,2)</code> は矢印、大文字 <code>A=(1,0,2)</code> は点。<br>
         <code>p=A+ta</code> 直線　<code>p=A+t(B-A), 0&lt;=t&lt;=1</code> 線分　<code>p=A+sa+tb</code> 平面　<code>…, s&gt;=0, t&gt;=0, s+t&lt;=1</code> 三角形<br>
         <code>|p-A|=2</code> 球　<code>n·(p-A)=0</code> 平面　<code>a×b</code> 外積（矢印）　<code>a·b</code>・<code>|a×b|</code> 値`,
