@@ -312,3 +312,17 @@ export function refitDisplayMath(root, katex) {
   root.querySelectorAll('.katex-display[data-chain-checked]').forEach(e => { delete e.dataset.chainChecked; });
   fitDisplayMath(root, katex);
 }
+
+// 横にスクロールする式・答えの欄・表・計算の式は、キーボードでも動かせるように焦点を受けられるようにする（WCAG 2.1.1）
+// Safari はスクロールする箱に自動では焦点を移さないので、はみ出しているあいだだけ tabindex=0 を付ける。
+const SCROLLERS = '.katex-display, .aa, .qhtml .tbl, .tech-formula .formula, .drill .dq, .dans, .drows .dr-q';
+export function markScrollable(root) {
+  if (!root?.querySelectorAll) return;
+  const list = [...root.querySelectorAll(SCROLLERS)]; if (root.matches?.(SCROLLERS)) list.unshift(root);
+  for (const e of list) {
+    if (!e.clientWidth) continue;   // 隠れている：測れない
+    const over = e.scrollWidth > e.clientWidth + 1 && !e.querySelector('a[href],button,input,select,textarea');
+    if (over && !e.hasAttribute('tabindex')) { e.tabIndex = 0; e.dataset.scrollFocus = '1'; }
+    else if (!over && e.dataset.scrollFocus) { e.removeAttribute('tabindex'); delete e.dataset.scrollFocus; }
+  }
+}

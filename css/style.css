@@ -971,6 +971,8 @@ form.search input { border-width: 2px; border-radius: 8px; }
    地との境に地の色の細い線を入れ、どの面の上でも見えるようにする */
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .tabbar a:focus-visible, .icon-btn:focus-visible { outline-offset: -2px; }
+/* 横にスクロールする式・答えの欄（焦点を受けたら矢印キーで動かせる）：箱の外は切れるので内側に描く */
+[data-scroll-focus]:focus-visible { outline-offset: -2px; }
 
 /* 薄くした文字（opacity）をやめる：主色の上の補足・頻出度「低」 */
 .hero span { opacity: 1; }
