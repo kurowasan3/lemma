@@ -6,7 +6,7 @@
 import { parse, compile, splitRelation, freeVars } from './parser.js';
 import { analyzePlane, solveRoots, fmtComplex, fmtNum, holds as holdsEq } from './plane.js';
 
-export const FILE_VERSION = '0.70.15';
+export const FILE_VERSION = '0.70.17';
 // 曲線の色：明るい背景（白）と暗い背景（#121d2e）の両方で、線のコントラスト 3:1 以上（橙は以前 #e08a1e で、白の上 2.68:1 だった）
 export const COLORS = ['#2f6fdf', '#d9463b', '#2e9d5b', '#8e4fd6', '#c4730f', '#1a9aa8'];
 const RESERVED = new Set(['x', 'y', 't', 'θ', 'r']);
