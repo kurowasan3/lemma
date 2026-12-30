@@ -217,6 +217,17 @@ try {
     await page.setViewportSize({ width: 1280, height: 860 }); await page.waitForTimeout(900);
     const wideSc = await page.evaluate(() => [...document.querySelectorAll('[data-scroll-focus]')].filter(e => e.scrollWidth <= e.clientWidth + 1).length);
     ok(wideSc === 0, `1280px に広げると、収まった式からは焦点の印を外す（残り ${wideSc}）`);
+    await ctx.close();
+  }
+  // 7. 縦にそろえても、まだはみ出す式（描き直しの対象）に焦点があるまま幅が変わっても、焦点は式に残る
+  {
+    const { ctx, page } = await open(['III-DIF-370'], { width: 375, height: 812 });
+    await page.locator('#conf button').nth(1).tap(); await page.click('#reveal'); await page.waitForTimeout(1500);
+    const t = page.locator('[data-chain-tex][data-scroll-focus]');
+    ok(await t.count() >= 1, '縦にそろえてもはみ出す式にも、焦点の印が付く');
+    await t.first().focus();
+    await page.setViewportSize({ width: 360, height: 812 }); await page.waitForTimeout(900);
+    ok(await page.evaluate(() => !!document.activeElement?.matches('[data-chain-tex]')), '描き直された式に焦点を戻す（拡大・回転で body に飛ばない）');
     ok(page.errors.length === 0, `等号の連なり：ページのエラー 0（${page.errors[0] || ''}）`);
     await ctx.close();
   }

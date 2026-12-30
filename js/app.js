@@ -257,7 +257,13 @@ function katexFontsReady() {
   let lastW = window.innerWidth, tm = 0;
   window.addEventListener('resize', () => {
     clearTimeout(tm);
-    tm = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) < 2) return; lastW = window.innerWidth; M_SOL.refitDisplayMath?.(document.body, window.katex); M_SOL.markScrollable?.(document.body); }, 200);
+    tm = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) < 2) return; lastW = window.innerWidth;
+      // 焦点のある式が描き直される（または測るあいだ一瞬外される）と、焦点が body に飛ぶ（拡大・回転で）。同じ位置の式に戻す
+      const sel = '.katex-display, [data-scroll-focus]', act = document.activeElement;
+      const idx = act?.matches?.(sel) ? [...document.querySelectorAll(sel)].indexOf(act) : -1;
+      M_SOL.refitDisplayMath?.(document.body, window.katex); M_SOL.markScrollable?.(document.body);
+      if (idx >= 0 && document.activeElement !== act) { const n = document.querySelectorAll(sel)[idx]; if (n?.tabIndex === 0) n.focus({ preventScroll: true }); }
+    }, 200);
   });
   // 閉じていた <details> を開いたとき：中の式はまだ測っていないので測る
   document.addEventListener('toggle', (e) => { if (e.target.open) requestAnimationFrame(() => { M_SOL.fitDisplayMath?.(e.target, window.katex); M_SOL.markScrollable?.(e.target); }); }, true);
@@ -265,6 +271,8 @@ function katexFontsReady() {
 function tex(el, src, display = false) {
   if (!window.katex) { el.textContent = src; return; }
   window.katex.render(src, el, { throwOnError: false, displayMode: display });
+  // 計算トレーニングの式など、math() を通らない式も、はみ出したらキーボードで動かせるように
+  requestAnimationFrame(() => M_SOL.markScrollable?.(el.closest('.dq, .dans, .dr-q') || el));
 }
 function toast(msg) {
   let t = $('.toast');
