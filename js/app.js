@@ -28,6 +28,7 @@ import { review, retrievability, dayKey } from './scheduler.js';
 import {
   LEVELS, FIELDS, ENTRIES, META, fieldByKey, entryById, loadCatalog, ensureBodies, getBody,
   subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, pickToday, similarTo, loadTechniques,
+  setLockedLevels, isLocked,
 } from './catalog.js';
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 import { currentView, archivedOf, logTag, statTag, currentStat, isCurrentLog } from './revisions.js';
@@ -1026,9 +1027,10 @@ function resRow(e, note = '') {
   const f = fieldByKey[e.f] || {};
   const st = cur().problems[e.id] ? '<span class="r-st ok">✓ 済</span>' : '';
   const bm = isMarked(e.id) ? '<span class="r-st bm" aria-label="ブックマーク">★</span>' : '';
+  const paid = isLocked(e) ? '<span class="r-st paid">有料</span>' : '';
   return `<button class="res-row" data-pid="${esc(e.id)}">
         <span class="nm">${e.th || esc(e.id)}${note ? `<span class="muted small note">${esc(note)}</span>` : ''}</span>
-        <span class="r-meta"><span class="rid">${esc(e.id)}</span><span>${esc(subjLabel(f.subject || ''))}・${esc(f.name || '')}</span>${lvDots(e.lv)}${valueChip(e)}${st}${bm}</span>
+        <span class="r-meta"><span class="rid">${esc(e.id)}</span><span>${esc(subjLabel(f.subject || ''))}・${esc(f.name || '')}</span>${lvDots(e.lv)}${valueChip(e)}${st}${bm}${paid}</span>
       </button>`;
 }
 const lvDots = (lv) => `<span class="chip lv${lv} r-lv" title="難易度">${LEVELS[lv]}</span>`;
@@ -1191,7 +1193,32 @@ function loadFailed(e, retry) {
   $('#lback').addEventListener('click', () => { if (location.hash !== '#today') location.hash = '#today'; else route(); });
 }
 
+// ---------- 有料の難易度（数学探究）の鍵（P2・D2 の (a)：画面だけの鍵。データは公開のまま） ----------
+// 決済の仕組み（entitlements）ができるまでは、全員を有料会員として扱う（＝鍵は掛からず、今と変わらない）。
+// 無料の利用者の見え方を確かめるときだけ、?flag=free で開く（この端末の localStorage。学習記録とは別）。外すには ?flag=-free
+const PAID_LEVELS = [5];
+const FREE_FLAG = 'lemma.flag.free';
+function paidLevelsLocked() {
+  try {
+    const f = new URLSearchParams(location.search).get('flag');
+    if (f === 'free') localStorage.setItem(FREE_FLAG, '1');
+    if (f === '-free') localStorage.removeItem(FREE_FLAG);
+    return localStorage.getItem(FREE_FLAG) === '1';
+  } catch { return false; }
+}
+function showPaidLock(n) {
+  view.innerHTML = `<div class="fade-in"><a class="back" href="#today">‹ 今日</a><h1>数学探究</h1>
+    <div class="panel"><p style="margin:0 0 8px">数学探究（難易度 5）の問題${n > 1 ? ` ${n}問` : ''}は、有料会員の機能です。</p>
+    <p class="muted" style="margin:0">難易度 0〜4 の問題・ヒント・解説・復習は、これまでどおり無料で使えます。解いた記録は消えません。</p></div></div>`;
+}
 async function startSession(steps, cfg = null) {
+  // 有料の難易度の問題は、どの入口（検索・問題セット・共有リンク・解法カード）から来ても演習に入れない
+  const locked = steps.filter(st => st.pid && isLocked(entryById.get(st.pid)));
+  if (locked.length) {
+    steps = steps.filter(st => !locked.includes(st));
+    if (!steps.length) { showPaidLock(locked.length); return; }
+    toast(`数学探究の問題 ${locked.length}問は有料のため除きました`);
+  }
   view.innerHTML = '<p class="muted" style="padding:40px 4px">問題を読み込んでいます…</p>';
   try { await ensureBodies(steps.map(s => s.pid).filter(Boolean)); dataWarn(); }
   catch (e) { return loadFailed(e, () => startSession(steps, cfg)); }
@@ -3174,6 +3201,7 @@ route();
 bootWarn();
 loadCatalog().then((meta) => {
   ready = true;
+  setLockedLevels(paidLevelsLocked() ? PAID_LEVELS : []);
   setTimeout(() => loadTechniques().then(t => { TECH = t; }).catch(() => {}), 800);   // 解説の解法リンク・定着度で使う
   route();
   initSync();
