@@ -18,7 +18,7 @@ import { freshState, createStore, audit, repair, makeBackup, readBackup, restore
 import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX } from './answer.js';
 import { ICON, play, setSound, applyTheme, stopPageBounce, BIRD_SVG, BIRD_NAME, birdMessage } from './ui.js';
 import { renderDrillHome } from './drill.js';
-import { bigOps, formatSolution, solutionSections, fitDisplayMath, refitDisplayMath } from './solution.js';
+import { bigOps, formatSolution, solutionSections } from './solution.js';
 import * as M_REC from './records.js';
 import { resultOf, latestByProblem, fourCounts, dayHistory, RESULT_NAME } from './records.js';
 import * as M_SOL from './solution.js';
@@ -242,17 +242,25 @@ function math(el) {
     ],
     throwOnError: false,
   });
-  // 横にはみ出す等号の連なりは、縦にそろえて描き直す（字の幅が決まってから測る）
-  const fit = () => requestAnimationFrame(() => fitDisplayMath(el, window.katex));
-  if (document.fonts?.ready) document.fonts.ready.then(fit); else fit();
+  // 横にはみ出す等号の連なりは、縦にそろえて描き直す。KaTeX の字（≦ などは AMS）が読み込まれてから測る。
+  //   名前で import せず M_SOL から呼ぶ：古い solution.js が配られても、アプリ全体が止まらないように
+  const fit = () => requestAnimationFrame(() => M_SOL.fitDisplayMath?.(el, window.katex));
+  katexFontsReady().then(fit, fit);
 }
-// 画面の幅が変わったら（回転・窓の大きさ）、描き直した式を元に戻して測り直す
+let katexFonts = null;
+function katexFontsReady() {
+  if (!document.fonts?.load) return Promise.resolve();
+  return katexFonts || (katexFonts = Promise.all(['KaTeX_Main', 'KaTeX_Math', 'KaTeX_AMS'].map(f => document.fonts.load(`1em ${f}`))).catch(() => {}));
+}
 {
+  // 画面の幅が変わったら（回転・窓の大きさ）、描き直した式を元に戻して測り直す
   let lastW = window.innerWidth, tm = 0;
   window.addEventListener('resize', () => {
     clearTimeout(tm);
-    tm = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) < 2) return; lastW = window.innerWidth; refitDisplayMath(document.body, window.katex); }, 200);
+    tm = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) < 2) return; lastW = window.innerWidth; M_SOL.refitDisplayMath?.(document.body, window.katex); }, 200);
   });
+  // 閉じていた <details> を開いたとき：中の式はまだ測っていないので測る
+  document.addEventListener('toggle', (e) => { if (e.target.open) requestAnimationFrame(() => M_SOL.fitDisplayMath?.(e.target, window.katex)); }, true);
 }
 function tex(el, src, display = false) {
   if (!window.katex) { el.textContent = src; return; }

@@ -213,7 +213,7 @@ export function solutionSections(html) {
 //   案2  &A \\ &\quad= B \\ &\quad= C  （左辺を1行目に置き、「= …」を字下げして並べる）
 // のどちらかで描き直す。かっこ・{}・\left..\right の中の記号では分けない。
 // 2つ以上の式を並べた物（\quad・カンマ・句読点）、文を含む物（\text）、⟺・⟹ でつないだ推論、すでに整列した物は分けない。
-const CHAIN_RELS = ['\\fallingdotseq', '\\leqq', '\\geqq', '\\equiv', '\\leq', '\\geq', '\\neq', '\\le', '\\ge', '\\ne', '\\lt', '\\gt', '=', '<', '>'];
+const CHAIN_RELS = [':=', '\\fallingdotseq', '\\leqq', '\\geqq', '\\equiv', '\\leq', '\\geq', '\\neq', '\\le', '\\ge', '\\ne', '\\lt', '\\gt', '=', '<', '>'];
 const CHAIN_SKIP = /\\(?:quad|qquad|text|mbox|hbox|begin|end|tag|label|hspace|iff|implies|impliedby|Leftrightarrow|Longleftrightarrow|Rightarrow|Longrightarrow|Leftarrow|therefore|because|\\)|&|[，、。；;]/;   // ⟺・⟹ でつないだ推論の列も分けない
 export function splitChain(tex) {
   const t = String(tex || '').trim();
@@ -224,7 +224,13 @@ export function splitChain(tex) {
     if (c === '\\') {
       if (t.startsWith('\\left', i) && !/[a-zA-Z]/.test(t[i + 5] || '')) { lr++; i += 5; continue; }
       if (t.startsWith('\\right', i) && !/[a-zA-Z]/.test(t[i + 6] || '')) { lr--; i += 6; continue; }
-      if (t[i + 1] === '{' || t[i + 1] === '}') { i += 2; continue; }   // \{ \} は文字
+      // 集合の \{ \}・\langle \rangle・\lvert \rvert もかっことして数える（{x | x ≦ 1} の中で分けない）
+      if (t[i + 1] === '{') { depth++; i += 2; continue; }
+      if (t[i + 1] === '}') { depth--; i += 2; continue; }
+      const open = /^\\(?:langle|lvert|lVert|lbrace|lfloor|lceil)(?![a-zA-Z])/.exec(t.slice(i));
+      if (open) { depth++; i += open[0].length; continue; }
+      const close = /^\\(?:rangle|rvert|rVert|rbrace|rfloor|rceil)(?![a-zA-Z])/.exec(t.slice(i));
+      if (close) { depth--; i += close[0].length; continue; }
     }
     if (c === '{' || c === '(' || c === '[') depth++;
     else if (c === '}' || c === ')' || c === ']') depth--;
@@ -263,9 +269,9 @@ export function fitDisplayMath(root, katex) {
       const tmp = document.createElement('span');
       try { katex.render(v, tmp, { displayMode: true, throwOnError: true }); } catch { continue; }
       const nd = tmp.querySelector('.katex-display'); if (!nd) continue;
+      let w = Infinity;
       kd.replaceWith(nd);
-      const w = nd.querySelector('.katex').scrollWidth;
-      nd.replaceWith(kd);
+      try { w = nd.querySelector('.katex')?.scrollWidth ?? Infinity; } finally { nd.replaceWith(kd); }
       if (!best || w < best.w) best = { nd, w };
       if (w <= box + 1) break;   // 収まった案で決める（案1を先に試す）
     }
