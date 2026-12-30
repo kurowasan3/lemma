@@ -491,8 +491,11 @@ function pickFromIds(ids, { levels = null, size = 8, main = null, pred = null } 
 }
 async function withTech(fn) {
   if (!TECH) {
+    // 読み込んでいるあいだに別の画面へ移ったら、あとから解法カードで上書きしない（移った先の画面が消えていた）
+    const h = location.hash;
     view.innerHTML = '<p class="muted" style="padding:40px 4px">解法カードを読み込んでいます…</p>';
-    try { TECH = await loadTechniques(); } catch (e) { view.innerHTML = `<p class="muted" style="padding:40px 4px">解法カードを読み込めませんでした（${esc(e.message)}）。</p>`; return; }
+    try { TECH = await loadTechniques(); } catch (e) { if (location.hash === h) view.innerHTML = `<p class="muted" style="padding:40px 4px">解法カードを読み込めませんでした（${esc(e.message)}）。</p>`; return; }
+    if (location.hash !== h) return;
   }
   fn();
 }
