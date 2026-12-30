@@ -312,3 +312,15 @@ export function refitDisplayMath(root, katex) {
   root.querySelectorAll('.katex-display[data-chain-checked]').forEach(e => { delete e.dataset.chainChecked; });
   fitDisplayMath(root, katex);
 }
+
+// 横にスクロールする式・答えの欄は、キーボードでも動かせるように焦点を受けられるようにする（WCAG 2.1.1）
+// Safari はスクロールする箱に自動では焦点を移さないので、はみ出しているあいだだけ tabindex=0 を付ける。
+export function markScrollable(root) {
+  if (!root) return;
+  for (const e of root.querySelectorAll('.katex-display, .aa')) {
+    if (!e.clientWidth) continue;   // 隠れている：測れない
+    const over = e.scrollWidth > e.clientWidth + 1 && !e.querySelector('a[href],button,input,select,textarea');
+    if (over && !e.hasAttribute('tabindex')) { e.tabIndex = 0; e.dataset.scrollFocus = '1'; }
+    else if (!over && e.dataset.scrollFocus) { e.removeAttribute('tabindex'); delete e.dataset.scrollFocus; }
+  }
+}

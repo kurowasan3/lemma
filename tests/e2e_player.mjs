@@ -202,6 +202,21 @@ try {
     await page.setViewportSize({ width: 375, height: 812 }); await page.waitForTimeout(900);
     const back = await count();
     ok(back.n === narrow.n, `375px に戻すと、同じ式をまた縦にそろえる（${back.n}／${narrow.n}）`);
+    // 6. それでも横にはみ出す式は、キーボードで焦点を受けて矢印キーで動かせる（WCAG 2.1.1）
+    const sc = await page.evaluate(() => {
+      const els = [...document.querySelectorAll('.katex-display, .aa')].filter(e => e.clientWidth);
+      const over = els.filter(e => e.scrollWidth > e.clientWidth + 1);
+      return { over: over.length, focusable: over.filter(e => e.tabIndex === 0).length, extra: els.filter(e => e.scrollWidth <= e.clientWidth + 1 && e.hasAttribute('tabindex')).length };
+    });
+    ok(sc.over >= 1 && sc.focusable === sc.over && sc.extra === 0, `375px：横にはみ出す式・答えはどれも焦点を受けられ、収まる物には付けない（${sc.focusable}／${sc.over}・余分 ${sc.extra}）`);
+    const target = page.locator('[data-scroll-focus]').first();
+    // 押してすぐ離すと、WebKit はなめらかに動かし始める前に止める。人の押し方に近く 250ms 押す
+    await target.focus(); await page.keyboard.down('ArrowRight'); await page.waitForTimeout(250); await page.keyboard.up('ArrowRight');
+    const moved = await page.waitForFunction((e) => e.scrollLeft > 0 && document.activeElement === e, await target.elementHandle(), { timeout: 2000 }).then(() => true, () => false);
+    ok(moved, '焦点を受けた式は → キーで横に動く');
+    await page.setViewportSize({ width: 1280, height: 860 }); await page.waitForTimeout(900);
+    const wideSc = await page.evaluate(() => [...document.querySelectorAll('[data-scroll-focus]')].filter(e => e.scrollWidth <= e.clientWidth + 1).length);
+    ok(wideSc === 0, `1280px に広げると、収まった式からは焦点の印を外す（残り ${wideSc}）`);
     ok(page.errors.length === 0, `等号の連なり：ページのエラー 0（${page.errors[0] || ''}）`);
     await ctx.close();
   }
