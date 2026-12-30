@@ -149,7 +149,7 @@ try {
   const fld = idx.fields.find(f => f.subject === '数III' && f.name === '微分法');
   // 語が空：絞り込みだけで一覧（数III・微分法・入試標準）
   await page.goto(U + '#search='); await wait(page, 1500);
-  ok(await page.locator('.s-count b').count() === 0 && /^入試問題 [\d,]+問（未着手 [\d,]+問）$/.test((await page.locator('.s-count').innerText()).trim()) && await page.locator('.res-row').count() === 30, '語が空でも一覧が出る（30件ずつ・未着手の数）');
+  ok(await page.locator('.s-count b').count() === 0 && /^演習問題 [\d,]+問（未着手 [\d,]+問）$/.test((await page.locator('.s-count').innerText()).trim()) && await page.locator('.res-row').count() === 30, '語が空でも一覧が出る（30件ずつ・未着手の数）');
   await sheetPick(page, '[data-ss="数III"]', `[data-sf="${fld.key}"]`, '[data-sl="0"]', '[data-sl="1"]', '[data-sl="2"]', '[data-sl="4"]', '[data-sl="5"]');
   const want = idx.problems.filter(e => e.f === fld.key && e.lv === 3).length;
   const cnt = (await page.locator('.s-count b').innerText()).replace(/\D/g, '');
