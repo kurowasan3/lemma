@@ -32,6 +32,8 @@ ok(a('a=b=c\\ ，')?.endsWith('&= c，\\end{aligned}'), '全角のカンマ・�
 ok(splitChain('a=b=c, d=e') === null, '途中のカンマ（式を並べた物）は今までどおり分けない');
 ok(a('\\boldsymbol{w=u=v}.') === '\\begin{aligned}\\boldsymbol{w} &\\boldsymbol{=} \\boldsymbol{u} \\\\ &\\boldsymbol{=} \\boldsymbol{v}.\\end{aligned}', '全体を太字にした答えは、各辺と記号を太字にして分ける（句点は太字にしない）');
 ok(a('\\boldsymbol{a}=\\boldsymbol{b}=c')?.startsWith('\\begin{aligned}\\boldsymbol{a} &= \\boldsymbol{b}'), '\\boldsymbol{a}=\\boldsymbol{b} は全体の太字と見ない');
+ok(splitChain('1<t<2:\\ S=\\pi a=\\pi b') === null && splitChain('\\boldsymbol{1<t<2:\\ S=a=b}.') === null, '「条件: 式」は分けない（条件の中で切らない）');
+ok(a('a+b=c=:Q')?.endsWith('&=: Q\\end{aligned}'), '=: を1つの記号として扱う');
 ok(splitChain('') === null && splitChain(null) === null, '空・null');
 console.log(fail ? `等号の連なりの分け方：${n - fail} 件 OK、${fail} 件失敗` : `等号の連なりの分け方：${n} 件 OK`);
 process.exitCode = fail ? 1 : 0;

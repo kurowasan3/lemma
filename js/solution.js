@@ -213,7 +213,7 @@ export function solutionSections(html) {
 //   案2  &A \\ &\quad= B \\ &\quad= C  （左辺を1行目に置き、「= …」を字下げして並べる）
 // のどちらかで描き直す。かっこ・{}・\left..\right の中の記号では分けない。
 // 2つ以上の式を並べた物（\quad・カンマ・句読点）、文を含む物（\text）、⟺・⟹ でつないだ推論、すでに整列した物は分けない。
-const CHAIN_RELS = [':=', '\\fallingdotseq', '\\leqq', '\\geqq', '\\equiv', '\\leq', '\\geq', '\\neq', '\\le', '\\ge', '\\ne', '\\lt', '\\gt', '=', '<', '>'];
+const CHAIN_RELS = [':=', '=:', '\\fallingdotseq', '\\leqq', '\\geqq', '\\equiv', '\\leq', '\\geq', '\\neq', '\\le', '\\ge', '\\ne', '\\lt', '\\gt', '=', '<', '>'];
 const CHAIN_SKIP = /\\(?:quad|qquad|text|mbox|hbox|begin|end|tag|label|hspace|iff|implies|impliedby|Leftrightarrow|Longleftrightarrow|Rightarrow|Longrightarrow|Leftarrow|therefore|because|\\)|&|[，、。；;]/;   // ⟺・⟹ でつないだ推論の列も分けない
 export function splitChain(tex) {
   let t = String(tex || '').trim(), tail = '', bold = false;
@@ -221,7 +221,7 @@ export function splitChain(tex) {
   const cm = /(?:\s|\\[ ,;!])*([,，])\s*$/.exec(t);
   if (cm) { tail = cm[1]; t = t.slice(0, cm.index).trim(); }
   // 全体を太字にした答え \boldsymbol{A=B=C}. は、中を分けてから各辺を太字にする
-  const bm = /^\\boldsymbol\{([\s\S]*)\}\s*([.．,，]?)$/.exec(t);
+  const bm = /^\\boldsymbol\{([\s\S]*)\}\s*([.．]?)$/.exec(t);
   if (bm && !tail && closesAtEnd(bm[1])) { t = bm[1].trim(); tail = bm[2]; bold = true; }
   if (!t || CHAIN_SKIP.test(t)) return null;
   const parts = []; let depth = 0, lr = 0, last = 0, i = 0;
@@ -242,6 +242,7 @@ export function splitChain(tex) {
     else if (c === '}' || c === ')' || c === ']') depth--;
     else if (depth === 0 && lr === 0) {
       if (c === ',') return null;   // a=1, b=2 のように式を並べた物
+      if (c === ':' && t[i + 1] !== '=') return null;   // 「1<t<2: S=…」のように条件と式を「:」で並べた物（:= は下で1つの記号）
       const r = CHAIN_RELS.find(r => t.startsWith(r, i) && !(r[0] === '\\' && /[a-zA-Z]/.test(t[i + r.length] || '')));
       if (r && !(c === '\\' && r.length === 1)) { parts.push([t.slice(last, i).trim(), r]); last = i + r.length; i += r.length; continue; }
     }
