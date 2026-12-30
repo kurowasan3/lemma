@@ -246,6 +246,13 @@ textarea.explain:focus { border-color: var(--accent); }
 .graph-tools button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 90%, transparent); font-size: 17px; line-height: 1; display: flex; align-items: center; justify-content: center; }
 .graph-tools button.on { background: var(--g-sketch); color: #fff; border-color: var(--g-sketch); }
 .graph-tools svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* 動かす・回すボタン（ドラッグの代わり）：右下に十字に並べる */
+.graph-pad { position: absolute; right: calc(var(--tap) + 16px); bottom: 8px; display: grid; grid-template-columns: repeat(3, var(--tap)); grid-template-rows: repeat(3, var(--tap)); grid-template-areas: ". u ." "l . r" ". d ."; z-index: 2; }
+.graph-pad[hidden] { display: none; }
+.graph-pad button { border-radius: 10px; border: 1px solid var(--line-strong); background: color-mix(in srgb, var(--card) 90%, transparent); color: var(--ink); display: grid; place-items: center; padding: 0; }
+.graph-pad svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.graph-pad .gp-up { grid-area: u; } .graph-pad .gp-left { grid-area: l; } .graph-pad .gp-right { grid-area: r; } .graph-pad .gp-down { grid-area: d; }
+.graph-pad .gp-left svg { transform: rotate(-90deg); } .graph-pad .gp-right svg { transform: rotate(90deg); } .graph-pad .gp-down svg { transform: rotate(180deg); }
 
 .graph-page .graph-host { height: min(56dvh, 520px); }
 /* 立体の切断（S2a） */
