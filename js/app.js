@@ -377,6 +377,13 @@ let ready = false;
 let greeted = false;
 let timer = null;
 function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+// 画面ごとのページの題。ハッシュで画面を移るので、題が「Lemma 受験数学」のままだと、ブラウザの履歴・タブ・ブックマークで
+//   画面を見分けられず、題を読み上げる支援技術にも画面が変わったことが伝わらない
+const APP_TITLE = 'Lemma 受験数学';
+const PAGE_TITLES = { graph: 'グラフ', solid: '空間の断面', map: '定着度', settings: '設定', practice: '分野を選ぶ', sets: '問題セット', search: '検索', techs: '解法から選ぶ', tech: '解法カード', drill: '計算' };
+// 題は文字だけ：解法カードの名前の数式（$…$）は記号を外して読める形にする
+const plainTitle = (s) => String(s || '').replace(/\*\*/g, '').replace(/\$([^$]*)\$/g, (m, x) => x.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2').replace(/\\([a-zA-Z]+)/g, '$1').replace(/[{}]/g, ''));
+function setPageTitle(name) { document.title = name ? `${plainTitle(name)} – ${APP_TITLE}` : APP_TITLE; }
 function route() {
   stopTimer();
   flushGraphSave();
@@ -400,6 +407,7 @@ function route() {
   $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab === 'solid' ? 'graph' : tab)));
   document.body.dataset.tab = tab;
   if (tab !== 'search') search = null;
+  setPageTitle(tab === 'search' && arg ? `「${arg}」の検索` : PAGE_TITLES[tab] || '');
   clearGraphs();
   document.body.classList.remove('immersive', 'kp-on');
   window.scrollTo(0, 0);
@@ -426,7 +434,7 @@ function route() {
   }
   // 結果画面を見たあとに「今日」へ戻ったら、ホームを出す
   if (session && session.shown && !session.steps[session.i]) session = null;
-  if (session) return renderStep();
+  if (session) { setPageTitle('演習'); return renderStep(); }
   return renderToday();
 }
 window.addEventListener('hashchange', route);
@@ -526,6 +534,7 @@ function renderTech(id) {
   const t = TECH.byId.get(id);
   if (!t) { view.innerHTML = '<p class="muted" style="padding:40px 4px">その解法カードは見つかりません。</p><a class="btn" href="#techs">解法の一覧へ</a>'; return; }
   if (t.id !== id) { history.replaceState(null, '', '#tech=' + t.id); }   // 旧 ID は今の ID へ
+  setPageTitle(t.name);
   const pr = state.practice;
   const group = (TECH.groups.find(g => g.id === t.group) || {}).name || '';
   const kind = (TECH.kinds.find(k => k.id === t.kind) || {}).name || '';
