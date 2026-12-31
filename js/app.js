@@ -32,7 +32,7 @@ import {
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 import { currentView, archivedOf, logTag, statTag, currentStat, isCurrentLog } from './revisions.js';
 
-const VERSION = '0.70.18';
+const VERSION = '0.70.19';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -839,12 +839,13 @@ function renderToday() {
       </form>
       ${firstRun ? todayCard : ''}
       <div class="c-section"><h2 class="c-section__title">分野から選ぶ</h2><a class="c-section__more" href="#practice" id="pick">組み合わせて選ぶ ›</a></div>
-      <div class="subj-grid">${subjectsWithFields().map(sub => {
-        const list = pool({ fields: sub.fields.map(f => f.key), levels: pr.levels }), d = solved(list);
-        return `<a class="subj-cell" href="#practice=${encodeURIComponent(sub.name)}" data-s="${esc(sub.name)}">
-          <b>${esc(subjLabel(sub.name))}</b><span class="ct">${d} / ${list.length}</span>
-          <span class="bar"><div style="width:${list.length ? Math.round(d / list.length * 100) : 0}%"></div></span></a>`;
-      }).join('')}</div>
+      ${subjectsWithFields().map(sub => `<div class="field-subj">${esc(subjLabel(sub.name))}</div>
+      <div class="subj-grid">${sub.fields.map(f => {
+        const list = pool({ fields: [f.key], levels: pr.levels }), d = solved(list);
+        return `<button class="subj-cell field-cell" data-f="${esc(f.key)}">
+          <b>${esc(f.name)}</b><span class="ct">${d} / ${list.length}</span>
+          <span class="bar"><div style="width:${list.length ? Math.round(d / list.length * 100) : 0}%"></div></span></button>`;
+      }).join('')}</div>`).join('')}
       <div class="c-list home-list" style="margin-top:12px">
         <a class="c-row" href="#techs" id="techlink"><span class="c-row__body"><span class="c-row__title">解法から選ぶ</span><span class="c-row__desc">考え方の型${TECH ? ` ${TECH.list.length}枚` : ''}と、身につき具合</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
       </div>
@@ -871,6 +872,8 @@ function renderToday() {
     if (st.length) startSession(st, cfg); else toast('この条件の問題はありません');
   };
   $('#random').addEventListener('click', () => go(null));
+  // ホームの「分野から選ぶ」：数と式・2次関数などの分野を1つ押せばすぐ演習（v0.70.19 で科目の格子から元に戻した）
+  $$('.field-cell').forEach(b => b.addEventListener('click', () => go([b.dataset.f])));
   $('#todaygo').addEventListener('click', () => {
     if (plan.steps.length) startSession(plan.steps, { today: true, levels: pr.levels.slice(), size: pr.size }); else toast('今は出題できる問題がありません');
   });
