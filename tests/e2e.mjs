@@ -478,10 +478,9 @@ try {
     await page.click('#setslink'); await page.waitForTimeout(1200);
     ok(page.url().endsWith('#sets') && await page.locator('#sets .set-card').count() >= 3, '問題セットの一覧（#sets）');
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
-    await page.click('.subj-cell[data-s="数II"]'); await page.waitForTimeout(800);
-    ok(page.url().endsWith('#practice=' + encodeURIComponent('数II')) && await page.locator('.unit-row').count() >= 5, 'ホームの科目の格子から、その科目の分野の一覧へ');
-    await page.locator('.unit-row').first().click(); await page.waitForTimeout(1200);
-    ok(await page.locator('#conf button').count() === 3, '分野を1つ押すとすぐ演習が始まる（以前のホームと同じ）');
+    ok(await page.locator('.field-cell').count() >= 20 && (await page.locator('.field-cell').first().innerText()).includes('数と式'), 'ホームの「分野から選ぶ」は数と式などの分野の格子');
+    await page.click('.field-cell[data-f]'); await page.waitForTimeout(1200);
+    ok(await page.locator('#conf button').count() === 3, '分野を1つ押すとすぐ演習が始まる');
     await page.click('#quit'); await page.waitForTimeout(400);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
     await page.fill('#sq', '回転体'); await page.press('#sq', 'Enter'); await page.waitForTimeout(1500);
