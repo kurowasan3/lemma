@@ -1,5 +1,5 @@
 // 解説の表示の組み立て（DOM を使わない純粋な関数。tools/solution_stats.mjs からも読む）
-export const FILE_VERSION = '0.70.17';
+export const FILE_VERSION = '0.70.18';
 
 // 解説を読みやすく：文の終わりで改行し、∫・Σ・lim を大きく表示する
 export function bigOps(html) {
@@ -189,6 +189,84 @@ function balanceLR(t) {
   if (L > R) { let n = L - R; t = t.replace(/\\left\s*(\\[{}|]|\\[a-z]+|[(\[|.])/g, (m) => n-- > 0 ? '' : m); }
   return t;
 }
+// 答の枠には答えだけを入れる（v0.70.18）。行の中の太字の式の最初から最後までを枠にし，
+// その前の「よって」「以上より」「最小値は」などの文は枠の前に，後ろの句読点は外す（「個」「通り」などの単位は枠に残す）。
+const BOX_UNIT = /^(個|通り|本|枚|回|人|日|組|種類|桁|台|冊|匹|頭|点|か所|箇所|度|倍|秒|分|時間|cm|m|km|g|kg)$/;
+const BOX_UNIT_ANY = /(^|\s)(個|通り|本|枚|回|人|日|組|種類|桁|台|冊|匹|頭|点|か所|箇所|度|倍|秒|分|時間)(?=\s|$|，)/g;
+const isBoldSeg = (m) => /\\boldsymbol/.test(m.replace(/\\boldsymbol\s*(\{\s*[A-Za-z]\s*\}|[A-Za-z](?![A-Za-z]))/g, ''));
+const tagsBalanced = (h) => {
+  const st = [];
+  for (const m of h.matchAll(/<(\/?)([a-zA-Z]+)\b[^>]*?(\/?)>/g)) {
+    const [, close, t0, self] = m; const t = t0.toLowerCase();
+    if (self || /^(br|hr|img|wbr)$/.test(t)) continue;
+    if (!close) st.push(t); else if (st.pop() !== t) return false;
+  }
+  return !st.length;
+};
+const boxText = (h) => h.replace(MATH_SEG, '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();
+const PUNCT = /^[\s．。，、.,:：;]*$/;
+// 太字の式どうしの間の文が「そのとき」「よって」や「…は」のように新しい文を始めるなら，枠を分ける
+const BOX_SPLIT = { test: (t) => { const u = t.replace(/^[\s，、,]+|[\s，、,]+$/g, ''); return u !== '' && !BOX_UNIT.test(u); } };
+const trimEndPunct = (a) => a.replace(/(?:\\text\s*\{[．。，、]\}|\\[,;!]|\\q?quad|[．。，、.,]|\s)+(\$|\\\])((?:\s*<\/div>)?)$/, '$1$2');
+// 返り値：枠の外の文（items の type 'text'）と枠（type 'box'）の並び。分けられないときは null
+// 枠の中の式：「$90+80=\\boldsymbol{170}$」のように途中の計算が付いているときは，答えの部分（と簡単な左辺）だけにする
+function slimBox(h) {
+  return h.replace(/\$([^$]*)\$/g, (all, body) => {
+    if (!/\\boldsymbol/.test(body) || /^\s*\\boldsymbol/.test(body)) return all;
+    const k = body.indexOf('\\boldsymbol'), before = body.slice(0, k).trim();
+    const lhs = before.match(/^([A-Za-z](?:_\{?[A-Za-z0-9]+\}?)?(?:\^\{?[0-9]\}?)?|\\[a-zA-Z]+(?:_\{?[A-Za-z0-9]+\}?)?)\s*=$/);
+    return `$${lhs ? lhs[1] + '=' : ''}${tidyEnd(body.slice(k))}$`;
+  });
+}
+function cutBox(h) {
+  const segs = [...h.matchAll(MATH_SEG)].filter(m => isBoldSeg(m[0]));
+  if (!segs.length) return null;
+  const span = (m) => {
+    let s0 = m.index, e0 = m.index + m[0].length;
+    const open = h.slice(0, s0).match(/<div class="dm">\s*$/), close = h.slice(e0).match(/^\s*<\/div>/);
+    if (open) s0 -= open[0].length;
+    if (close) e0 += close[0].length;
+    return [s0, e0];
+  };
+  const groups = [];
+  for (const m of segs) {
+    const [s0, e0] = span(m);
+    const g = groups[groups.length - 1];
+    if (g && !BOX_SPLIT.test(boxText(h.slice(g[1], s0)).replace(/[\s，、,]+$/, ''))) g[1] = e0;
+    else groups.push([s0, e0]);
+  }
+  const items = []; let at = 0;
+  for (const [s0, e0] of groups) {
+    items.push({ type: 'text', h: h.slice(at, s0) }, { type: 'box', h: h.slice(s0, e0) }); at = e0;
+  }
+  items.push({ type: 'text', h: h.slice(at) });
+  if (!items.every(x => tagsBalanced(x.h))) return null;
+  // 枠の中で開いた「（」は，すぐ後ろの「）」まで枠に入れる
+  for (let i = 1; i + 1 < items.length; i += 2) {
+    const t = boxText(items[i].h), open = (t.match(/（/g) || []).length - (t.match(/）/g) || []).length;
+    const m = open > 0 && items[i + 1].h.match(/^\s*）/);
+    if (m) { items[i].h += '）'; items[i + 1].h = items[i + 1].h.slice(m[0].length); }
+  }
+  for (let i = 0; i < items.length; i++) {
+    const x = items[i];
+    if (x.type === 'box') { x.h = trimEndPunct(x.h); continue; }
+    const t = boxText(x.h);
+    if (PUNCT.test(t)) {
+      if (MATH_SEG.test(x.h)) { MATH_SEG.lastIndex = 0; x.h = x.h.replace(/^[\s．。，、.,]+|[\s．。，、.,]+$/g, ''); continue; }
+      x.h = /<[^>]+>/.test(x.h) ? x.h.replace(/[．。，、.,]/g, '').trim() : ''; continue;
+    }
+    // 枠のすぐ後ろの単位（「個」「通り」など）は枠に入れる
+    const u = t.replace(/[．。，、.,\s]+$/, '');
+    if (i > 0 && BOX_UNIT.test(u) && !/<|\$|\\\[/.test(x.h)) { items[i - 1].h += ' ' + u; x.h = ''; continue; }
+    x.h = x.h.replace(/^[\s．。，、.,]+/, i ? '' : '$&').replace(/\s+$/, '');
+    // 枠の直前の「よって」「以上より」「答えは」は枠と重なるので外す（「よって最小値は」は「最小値は」に）
+    if (i + 1 < items.length && !/<[^>]+>|\$|\\\[/.test(x.h.slice(Math.max(0, x.h.lastIndexOf('。'), x.h.lastIndexOf('．'))))) {
+      x.h = x.h.replace(/(^|[．。]\s*)(?:(?:よって|以上より|以上から|したがって|ゆえに|これより|すなわち|ゆえ)[，、\s]*)+(?:答えは)?[，、\s]*$|(^|[．。]\s*)答えは[，、\s]*$/, '$1$2')
+        .replace(/(^|[．。]\s*)(?:よって|以上より|以上から|したがって|ゆえに|これより)[，、\s]*(?=[^，、\s])/, '$1');
+    }
+  }
+  return items.filter(x => x.h);
+}
 function splitAnswerLine(h) {
   if (/\\text\s*\{[^}]*\$/.test(h)) return { pre: '', ans: h };   // \text{$x$ …} のように数式が入れ子：分けずにこれまでどおり
   const segs = [...h.matchAll(MATH_SEG)];
@@ -212,7 +290,10 @@ function splitAnswerLine(h) {
   }
   const text = h.replace(MATH_SEG, '').replace(/<[^>]+>/g, '').trim();
   if (text.length > 24) clean = false;                     // 長い説明の文も枠の外へ
-  if (clean || !pieces.length) return { pre: '', ans: h };
+  // 行の式がすべて太字の行内の式なら，文は cutBox で枠の外に出せるので行ごと渡す（v0.70.18）
+  const allBold = segs.some(m => m[0].includes('\\boldsymbol')) && segs.every(m => !m[0].startsWith('\\[') &&
+    (m[0].includes('\\boldsymbol') || (m[0].length <= 14 && !/[=<>]|\\le|\\ge|&lt;|&gt;/.test(m[0]))));   // 太字でない式は「$z$ の最小値」のような名前だけ
+  if (clean || allBold || !pieces.length) return { pre: '', ans: h };
   return { pre: h.replace(MATH_SEG, (m) => m.includes('\\boldsymbol') ? stripBold(m) : m), ans: pieces.map(x => `$${x}$`).join('，') };
 }
 
@@ -278,12 +359,14 @@ export function solutionSections(html) {
   const lineHTML = (h) => {
     // 「<b>答：…</b>」のように太字が答えまで続くときは，「答：」だけを外して太字は残す（タグの開閉をそろえる）
     const a = h.replace(/^\s*(<b>)?答[：:](<\/b>)?\s*/, (all, ob, cb) => ob && !cb ? '<b>' : '');
-    const box = (x) => `<div class="ansrow"><span class="al">答</span><span class="aa">${x}</span></div>`;
-    if (a !== h) return box(a);
+    const box = (x) => `<div class="ansrow"><span class="al">答</span><span class="aa">${slimBox(x)}</span></div>`;
+    const boxes = (x) => { const it = cutBox(x); return it ? it.map(y => y.type === 'box' ? box(y.h) : y.h).join('') : box(x); };
+    if (a !== h) return boxes(a);
     // 太字はふつう答えの印。ただし \boldsymbol u・\boldsymbol{v} のような1文字はベクトルの記号なので，それだけの文は答えにしない
     if (!/\\boldsymbol/.test(h) || !ANSWER_BOLD.test(h.replace(/\\boldsymbol\s*(\{\s*[A-Za-z]\s*\}|[A-Za-z](?![A-Za-z]))/g, ''))) return h;
     const { pre, ans } = splitAnswerLine(h);
-    return pre ? `${pre}${box(ans)}` : box(ans);
+    if (pre) return `${pre}${box(ans)}`;
+    return boxes(ans);
   };
   return secs.filter(x => x.lines.length || (x.head && x.kind !== 'cont')).map(x => {
     let body = '';
