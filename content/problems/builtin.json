@@ -30,7 +30,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$D/4=(a-3)(a+2)>0$ より $a<-2,\\ 3<a$。軸について $1<a<4$。$f(1)=7-a>0$、$f(4)=22-7a>0$ より $a<\\frac{22}{7}$。共通部分は $3<a<\\dfrac{22}{7}$。"
+    "tex": "$f(x)=x^2-2ax+a+6$ とおく．\\\\\n$y=f(x)$ のグラフは下に凸で，軸は $x=a$ である．\\\\\n$f(x)=0$ が $1<x<4$ に異なる2つの実数解をもつ条件は，次の (ア)〜(エ) がすべて成り立つことである．\n\n(ア) 判別式が正\\\\\n\\[\\begin{aligned}\\dfrac D4&=a^2-(a+6)\\\\&=(a-3)(a+2)>0\\end{aligned}\\]\nよって $a<-2$ または $3<a$．\n\n(イ) 軸が $1<x<4$ の中にある\\\\\n\\[1<a<4\\]\n\n(ウ) $f(1)>0$\\\\\n\\[\\begin{aligned}f(1)&=1-2a+a+6\\\\&=7-a>0\\end{aligned}\\]\nよって $a<7$．\n\n(エ) $f(4)>0$\\\\\n\\[\\begin{aligned}f(4)&=16-8a+a+6\\\\&=22-7a>0\\end{aligned}\\]\nよって $a<\\dfrac{22}{7}$．\n\n(ア)〜(エ) の共通部分をとる．\\\\\n$\\dfrac{22}{7}<4<7$ に注意すると，求める範囲は $\\boldsymbol{3<a<\\dfrac{22}{7}}$．"
    }
   ],
   "methods": [
@@ -82,7 +82,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$m(a)=\\begin{cases}a&(a<0)\\\\-a^2+a&(0\\le a\\le2)\\\\4-3a&(a>2)\\end{cases}$。$m(a)$ は $a=\\frac12$ で最大値 $\\dfrac14$。"
+    "tex": "$f(x)$ を平方完成すると\n\\[f(x)=(x-a)^2-a^2+a\\]\nグラフは下に凸で，軸は $x=a$ である．\\\\\n軸と区間 $0\\leqq x\\leqq2$ の位置関係で場合分けする．\n\n(i) $a<0$ のとき\\\\\n区間で $f(x)$ は増加するので，最小値は\n\\[m(a)=f(0)=a\\]\n\n(ii) $0\\leqq a\\leqq2$ のとき\\\\\n軸が区間の中にあるので，最小値は\n\\[m(a)=f(a)=-a^2+a\\]\n\n(iii) $a>2$ のとき\\\\\n区間で $f(x)$ は減少するので，最小値は\n\\[\\begin{aligned}m(a)&=f(2)\\\\&=4-4a+a\\\\&=4-3a\\end{aligned}\\]\n\n次に，$m(a)$ の最大値を調べる．\\\\\n(i) では $m(a)=a<0$ である．\\\\\n(iii) では $m(a)=4-3a<4-6=-2$ である．\\\\\n(ii) では\n\\[\\begin{aligned}m(a)&=-a^2+a\\\\&=-\\Bigl(a-\\dfrac12\\Bigr)^2+\\dfrac14\\end{aligned}\\]\nなので，$a=\\dfrac12$ で最大値 $\\dfrac14$ をとる．\\\\\n以上より，$m(a)$ の最大値は $\\boldsymbol{\\dfrac14}$．"
    }
   ],
   "methods": [
@@ -134,7 +134,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$AD=x$ とおくと、面積について $\\frac12\\cdot5\\cdot3\\sin120^\\circ=\\frac12(5+3)x\\sin60^\\circ$。$\\sin120^\\circ=\\sin60^\\circ$ より $x=\\dfrac{15}{8}$。"
+    "tex": "$AD=x$ とおく．\\\\\n$AD$ は $\\angle A$ の二等分線なので\n\\[\\angle BAD=\\angle CAD=60^\\circ\\]\n$\\triangle ABC=\\triangle ABD+\\triangle ACD$ を面積で書くと\n\\[\\dfrac12\\cdot5\\cdot3\\sin120^\\circ=\\dfrac12\\cdot5\\cdot x\\sin60^\\circ+\\dfrac12\\cdot3\\cdot x\\sin60^\\circ\\]\n右辺をまとめると\n\\[\\dfrac12\\cdot5\\cdot3\\sin120^\\circ=\\dfrac12(5+3)x\\sin60^\\circ\\]\n$\\sin120^\\circ=\\sin60^\\circ$ なので，両辺を $\\dfrac12\\sin60^\\circ$ で割って\n\\[\\begin{aligned}15&=8x\\\\x&=\\dfrac{15}{8}\\end{aligned}\\]\nよって $AD=\\boldsymbol{\\dfrac{15}{8}}$．"
    }
   ],
   "methods": [
@@ -178,7 +178,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$AC^2=13-12\\cos B=41+40\\cos B$ より $\\cos B=-\\frac7{13}$、$\\sin B=\\frac{2\\sqrt{30}}{13}$。$\\sin D=\\sin B$ なので面積は $\\frac12(6+20)\\cdot\\frac{2\\sqrt{30}}{13}=2\\sqrt{30}$。"
+    "tex": "四角形が円に内接するので\n\\[B+D=180^\\circ\\]\nよって $\\cos D=-\\cos B$，$\\sin D=\\sin B$ である．\\\\\n対角線 $AC$ の長さを，$\\triangle ABC$ と $\\triangle ACD$ で余弦定理を使って2通りに表す．\\\\\n$\\triangle ABC$ では\n\\[\\begin{aligned}AC^2&=2^2+3^2-2\\cdot2\\cdot3\\cos B\\\\&=13-12\\cos B\\end{aligned}\\]\n$\\triangle ACD$ では\n\\[\\begin{aligned}AC^2&=4^2+5^2-2\\cdot4\\cdot5\\cos D\\\\&=41+40\\cos B\\end{aligned}\\]\n2つを等しいとおいて\n\\[\\begin{aligned}13-12\\cos B&=41+40\\cos B\\\\-52\\cos B&=28\\\\\\cos B&=-\\dfrac7{13}\\end{aligned}\\]\n$\\sin B>0$ なので\n\\[\\begin{aligned}\\sin B&=\\sqrt{1-\\dfrac{49}{169}}\\\\&=\\dfrac{\\sqrt{120}}{13}\\\\&=\\dfrac{2\\sqrt{30}}{13}\\end{aligned}\\]\n四角形の面積は $\\triangle ABC+\\triangle ACD$ で，$\\sin D=\\sin B$ なので\n\\[\\begin{aligned}S&=\\dfrac12\\cdot2\\cdot3\\sin B+\\dfrac12\\cdot4\\cdot5\\sin D\\\\&=\\dfrac12(6+20)\\cdot\\dfrac{2\\sqrt{30}}{13}\\\\&=2\\sqrt{30}\\end{aligned}\\]\nよって 面積は $\\boldsymbol{2\\sqrt{30}}$．"
    }
   ],
   "methods": [
@@ -222,7 +222,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "元の和は $30$、2乗の和は $5(4+36)=200$。追加後は和 $42$（平均 $7$）、2乗の和 $344$。分散は $\\frac{344}{6}-49=\\dfrac{25}{3}$。"
+    "tex": "元の5個のデータの和は\n\\[5\\times6=30\\]\n分散 $=$（2乗の平均）$-$（平均）$^2$ なので，2乗の平均は\n\\[4+6^2=40\\]\nよって 2乗の和は\n\\[5\\times40=200\\]\n$12$ を加えた6個のデータでは，和と2乗の和は\n\\[\\begin{aligned}30+12&=42\\\\200+12^2&=344\\end{aligned}\\]\n平均は $\\dfrac{42}{6}=7$ である．\\\\\nよって 分散は\n\\[\\begin{aligned}\\dfrac{344}{6}-7^2&=\\dfrac{172}{3}-49\\\\&=\\dfrac{25}{3}\\end{aligned}\\]\n求める分散は $\\boldsymbol{\\dfrac{25}{3}}$．"
    }
   ],
   "methods": [
@@ -273,7 +273,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "積が4の倍数でないのは、(i) すべて奇数：$\\left(\\frac12\\right)^n$、(ii) 2か6がちょうど1回で他は奇数：$n\\cdot\\frac13\\left(\\frac12\\right)^{n-1}$。求める確率は $1-\\left(\\frac12\\right)^n-\\frac{2n}{3}\\left(\\frac12\\right)^n=1-\\dfrac{2n+3}{3\\cdot2^n}$。"
+    "tex": "余事象「積が $4$ の倍数でない」を考える．\\\\\n積に含まれる素因数 $2$ の個数が $1$ 個以下になる場合である．\\\\\n各回の目について，確率は次のとおり．\\\\\n・奇数（$1,3,5$）：$\\dfrac12$\\\\\n・$2$ または $6$（素因数 $2$ を1個含む）：$\\dfrac13$\\\\\n・$4$（素因数 $2$ を2個含む）：$\\dfrac16$\n\n(i) すべて奇数のとき\\\\\n確率は\n\\[\\Bigl(\\dfrac12\\Bigr)^n\\]\n\n(ii) $2$ か $6$ がちょうど1回で，他はすべて奇数のとき\\\\\nその1回の選び方が $n$ 通りなので，確率は\n\\[\\begin{aligned}n\\cdot\\dfrac13\\Bigl(\\dfrac12\\Bigr)^{n-1}&=\\dfrac{2n}{3}\\Bigl(\\dfrac12\\Bigr)^n\\end{aligned}\\]\n\n(i)(ii) は同時に起こらない．\\\\\nよって 求める確率は\n\\[\\begin{aligned}1-\\Bigl(\\dfrac12\\Bigr)^n-\\dfrac{2n}{3}\\Bigl(\\dfrac12\\Bigr)^n&=1-\\dfrac{3+2n}{3}\\cdot\\dfrac1{2^n}\\\\&=1-\\dfrac{2n+3}{3\\cdot2^n}\\end{aligned}\\]\n答えは $\\boldsymbol{1-\\dfrac{2n+3}{3\\cdot2^n}}$．"
    }
   ],
   "methods": [
@@ -325,7 +325,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$p_{n+1}=\\frac13(1-p_n)$ より $p_{n+1}-\\frac14=-\\frac13\\left(p_n-\\frac14\\right)$。$p_0=1$ なので $p_n=\\dfrac14+\\dfrac34\\left(-\\dfrac13\\right)^n$。"
+    "tex": "$n+1$ 秒後に $A$ にいるのは，$n$ 秒後に $A$ 以外の頂点にいて，次に $A$ へ移るときである．\\\\\n$A$ 以外にいる確率は $1-p_n$，そこから $A$ へ移る確率は $\\dfrac13$ なので\n\\[p_{n+1}=\\dfrac13(1-p_n)\\]\n$\\alpha=\\dfrac13(1-\\alpha)$ を解くと $\\alpha=\\dfrac14$．\\\\\nこれを使って変形すると\n\\[p_{n+1}-\\dfrac14=-\\dfrac13\\Bigl(p_n-\\dfrac14\\Bigr)\\]\n数列 $\\Bigl\\{p_n-\\dfrac14\\Bigr\\}$ は公比 $-\\dfrac13$ の等比数列である．\\\\\n$P$ は $A$ を出発するので $p_0=1$ で，初項は\n\\[p_0-\\dfrac14=\\dfrac34\\]\nよって\n\\[p_n-\\dfrac14=\\dfrac34\\Bigl(-\\dfrac13\\Bigr)^n\\]\nしたがって $\\boldsymbol{p_n=\\dfrac14+\\dfrac34\\Bigl(-\\dfrac13\\Bigr)^n}$．"
    }
   ],
   "methods": [
@@ -369,7 +369,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "赤玉の位置の選び方 $\\binom{10}{4}=210$ 通りのうち、条件を満たすのは7番目が赤で残り3個が1〜6番目にある $\\binom63=20$ 通り。確率は $\\dfrac{20}{210}=\\dfrac{2}{21}$。"
+    "tex": "10個の玉を取り出す順に並べたとき，赤玉4個が何番目にあるかだけを考える．\\\\\n赤玉の位置の選び方は，どれも同様に確からしく\n\\[\\binom{10}{4}=210\\ \\text{通り}\\]\n赤玉をすべて取り出し終えるのがちょうど7回目である条件は，次の2つである．\\\\\n・7番目が赤玉\\\\\n・残りの赤玉3個が1〜6番目にある\\\\\nその選び方は\n\\[\\binom63=20\\ \\text{通り}\\]\nよって 求める確率は\n\\[\\dfrac{20}{210}=\\dfrac2{21}\\]\n答えは $\\boldsymbol{\\dfrac2{21}}$．"
    }
   ],
   "methods": [
@@ -413,7 +413,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$W_4=3(2+1)=9$、$W_5=4(9+2)=44$。確率は $\\dfrac{44}{5!}=\\dfrac{11}{30}$。"
+    "tex": "$n$ 人の誰もが自分のプレゼントを受け取らない受け取り方（完全順列）の数を $W_n$ とする．\\\\\n$W_n$ には次の漸化式が成り立つ．\n\\[W_n=(n-1)(W_{n-1}+W_{n-2})\\]\n（1人目が受け取る相手の選び方が $n-1$ 通りある．その相手が1人目のものを受け取る場合が $W_{n-2}$ 通り，受け取らない場合が $W_{n-1}$ 通りである．）\\\\\n$W_2=1$，$W_3=2$ から順に求めると\n\\[\\begin{aligned}W_4&=3(W_3+W_2)=3(2+1)=9\\\\W_5&=4(W_4+W_3)=4(9+2)=44\\end{aligned}\\]\n受け取り方は全部で $5!=120$ 通りで，どれも同様に確からしい．\\\\\nよって 求める確率は\n\\[\\dfrac{44}{120}=\\dfrac{11}{30}\\]\n答えは $\\boldsymbol{\\dfrac{11}{30}}$．"
    }
   ],
   "methods": [
@@ -457,7 +457,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$1\\le\\frac3x$ かつ $x\\ge2$ より $x=2,3$。$x=3$ なら $y=z=3$。$x=2$ なら $\\frac1y+\\frac1z=\\frac12$ で $2<y\\le4$、$(y,z)=(3,6),(4,4)$。よって $(3,3,3),(2,4,4),(2,3,6)$ の **3組**。"
+    "tex": "$x\\leqq y\\leqq z$ なので $\\dfrac1x\\geqq\\dfrac1y\\geqq\\dfrac1z$ である．\\\\\nよって\n\\[1=\\dfrac1x+\\dfrac1y+\\dfrac1z\\leqq\\dfrac3x\\]\nとなり，$x\\leqq3$．\\\\\nまた $x=1$ だと $\\dfrac1y+\\dfrac1z=0$ となり不適なので，$x\\geqq2$．\\\\\nしたがって $x=2,3$ である．\n\n(i) $x=3$ のとき\\\\\n\\[\\dfrac1y+\\dfrac1z=\\dfrac23\\]\n$y\\leqq z$ より $\\dfrac23\\leqq\\dfrac2y$ なので $y\\leqq3$．\\\\\n$y\\geqq x=3$ と合わせて $y=3$ で，このとき $z=3$．\n\n(ii) $x=2$ のとき\\\\\n\\[\\dfrac1y+\\dfrac1z=\\dfrac12\\]\n$\\dfrac1y<\\dfrac12$ なので $y>2$．\\\\\n$y\\leqq z$ より $\\dfrac12\\leqq\\dfrac2y$ なので $y\\leqq4$．\\\\\n$y=3$ のとき $\\dfrac1z=\\dfrac16$ で $z=6$．\\\\\n$y=4$ のとき $\\dfrac1z=\\dfrac14$ で $z=4$．\n\n以上より，$(x,y,z)=(3,3,3),\\ (2,4,4),\\ (2,3,6)$ である．\\\\\nよって $\\boldsymbol{3}$ 組．"
    }
   ],
   "methods": [
@@ -501,7 +501,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$(m-n)(m+n)=2024$ で両因数はともに偶数。$m-n=2a,\\ m+n=2b\\ (a<b)$ とおくと $ab=506$。$(a,b)=(1,506),(2,253),(11,46),(22,23)$ より $n=b-a=505,\\,251,\\,35,\\,1$。"
+    "tex": "$n^2+2024=m^2$（$m$ は正の整数）とおく．\\\\\n移項して因数分解すると\n\\[\\begin{aligned}m^2-n^2&=2024\\\\(m-n)(m+n)&=2024\\end{aligned}\\]\n$m-n$ と $m+n$ は和が $2m$ で偶数なので，偶奇が一致する．\\\\\n積 $2024$ は偶数なので，両方とも偶数である．\\\\\n$m-n=2a$，$m+n=2b$ とおくと，$n>0$ より $0<a<b$ で\n\\[\\begin{aligned}4ab&=2024\\\\ab&=506\\end{aligned}\\]\n$506=2\\cdot11\\cdot23$ なので，$a<b$ となる組は\n\\[(a,b)=(1,506),\\ (2,253),\\ (11,46),\\ (22,23)\\]\n$n=\\dfrac{(m+n)-(m-n)}{2}=b-a$ なので，順に\n\\[n=505,\\ 251,\\ 35,\\ 1\\]\nよって $\\boldsymbol{n=1,\\ 35,\\ 251,\\ 505}$．"
    }
   ],
   "methods": [
@@ -545,7 +545,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$7^4\\equiv1\\pmod{100}$ より $7^{2026}=(7^4)^{506}\\cdot7^2\\equiv49$。"
+    "tex": "$7^2=49$ なので\n\\[\\begin{aligned}7^4&=49^2\\\\&=2401\\\\&\\equiv1\\pmod{100}\\end{aligned}\\]\n$2026=4\\cdot506+2$ なので\n\\[\\begin{aligned}7^{2026}&=(7^4)^{506}\\cdot7^2\\\\&\\equiv1^{506}\\cdot49\\\\&\\equiv49\\pmod{100}\\end{aligned}\\]\nよって 余りは $\\boldsymbol{49}$．"
    }
   ],
   "methods": [
@@ -589,7 +589,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$(n-1)n(n+1)$ は $6$ の倍数。$n\\equiv0,\\pm1$ なら $(n-1)n(n+1)$ が、$n\\equiv\\pm2$ なら $n^2+1$ が $5$ の倍数。よって $30$ で割り切れる。$n=2$ で $30$ なので最大は $30$。"
+    "tex": "因数分解すると\n\\[\\begin{aligned}n^5-n&=n(n^2-1)(n^2+1)\\\\&=(n-1)n(n+1)(n^2+1)\\end{aligned}\\]\n$(n-1)n(n+1)$ は連続する3整数の積なので，$6$ の倍数である．\\\\\n次に，$5$ で割った余りで場合分けする．\n\n(i) $n\\equiv0,\\ \\pm1\\pmod5$ のとき\\\\\n$n-1,\\ n,\\ n+1$ のどれかが $5$ の倍数なので，$(n-1)n(n+1)$ が $5$ の倍数．\n\n(ii) $n\\equiv\\pm2\\pmod5$ のとき\\\\\n\\[n^2+1\\equiv4+1\\equiv0\\pmod5\\]\nなので，$n^2+1$ が $5$ の倍数．\n\nよって $n^5-n$ はつねに $6\\cdot5=30$ で割り切れる．\\\\\n一方，$n=2$ のとき\n\\[2^5-2=30\\]\nなので，すべての $n$ について割り切る数は $30$ の約数に限られる．\\\\\nしたがって 最大のものは $\\boldsymbol{30}$．"
    }
   ],
   "methods": [
@@ -633,7 +633,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$BD=\\frac{42}{11}$。$BI$ は $\\angle B$ の二等分線なので $AI:ID=6:\\frac{42}{11}=11:7$。"
+    "tex": "$AD$ は $\\angle A$ の二等分線なので\n\\[BD:DC=AB:AC=6:5\\]\nよって\n\\[\\begin{aligned}BD&=7\\cdot\\dfrac6{11}\\\\&=\\dfrac{42}{11}\\end{aligned}\\]\n内心 $I$ は $\\angle B$ の二等分線上にもある．\\\\\n$\\triangle ABD$ で $BI$ は $\\angle B$ の二等分線なので\n\\[\\begin{aligned}AI:ID&=BA:BD\\\\&=6:\\dfrac{42}{11}\\\\&=66:42\\\\&=11:7\\end{aligned}\\]\nよって $\\dfrac{AI}{ID}=\\boldsymbol{\\dfrac{11}{7}}$．"
    }
   ],
   "methods": [
@@ -677,7 +677,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "係数比較で $s=\\frac23$、$\\overrightarrow{AR}=\\frac13\\overrightarrow{AB}+\\frac12\\overrightarrow{AC}$。$\\triangle RBC$ の面積比は $A$ の係数 $1-\\frac13-\\frac12=\\dfrac16$（$R$ から $BC$ までの高さの比）。"
+    "tex": "$\\overrightarrow{AB}=\\vec b$，$\\overrightarrow{AC}=\\vec c$ とおく．\\\\\n条件より\n\\[\\overrightarrow{AP}=\\dfrac23\\vec b,\\qquad\\overrightarrow{AQ}=\\dfrac34\\vec c\\]\n$R$ は線分 $BQ$ 上にあるので，$BR:RQ=s:(1-s)$ とおくと\n\\[\\overrightarrow{AR}=(1-s)\\vec b+\\dfrac34s\\vec c\\]\n$R$ は線分 $CP$ 上にもあるので，$PR:RC=t:(1-t)$ とおくと\n\\[\\overrightarrow{AR}=\\dfrac23(1-t)\\vec b+t\\vec c\\]\n$\\vec b,\\ \\vec c$ は1次独立なので，係数を比べて\n\\[1-s=\\dfrac23(1-t),\\qquad\\dfrac34s=t\\]\n2つ目を1つ目に代入すると\n\\[\\begin{aligned}1-s&=\\dfrac23-\\dfrac12s\\\\\\dfrac12s&=\\dfrac13\\\\s&=\\dfrac23\\end{aligned}\\]\nよって\n\\[\\overrightarrow{AR}=\\dfrac13\\vec b+\\dfrac12\\vec c\\]\nこれを変形すると\n\\[\\overrightarrow{AR}=\\dfrac56\\cdot\\dfrac{2\\vec b+3\\vec c}{5}\\]\n$\\overrightarrow{AE}=\\dfrac{2\\vec b+3\\vec c}{5}$ とおくと，$E$ は辺 $BC$ を $3:2$ に内分する点で，直線 $AR$ と $BC$ の交点である．\\\\\n$AR:AE=5:6$ なので\n\\[RE:AE=1:6\\]\n$\\triangle RBC$ と $\\triangle ABC$ は底辺 $BC$ が共通で，高さの比は $RE:AE$ に等しい．\\\\\nよって $\\dfrac{\\triangle RBC}{\\triangle ABC}=\\boldsymbol{\\dfrac16}$．\\\\\n（これは $\\overrightarrow{AR}$ の係数を使って $1-\\dfrac13-\\dfrac12$ と計算した値に一致する．）"
    }
   ],
   "methods": [
@@ -728,7 +728,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$a+b=1$、$2a+b=2^{100}$ より $a=2^{100}-1$、$b=2-2^{100}$。余りは $(2^{100}-1)x+2-2^{100}$。"
+    "tex": "$x^2-3x+2=(x-1)(x-2)$ は2次式なので，余りは1次以下である．\\\\\n商を $Q(x)$，余りを $ax+b$ とおくと\n\\[x^{100}=(x-1)(x-2)Q(x)+ax+b\\]\n$x=1,\\ 2$ を代入すると\n\\[\\begin{aligned}a+b&=1\\\\2a+b&=2^{100}\\end{aligned}\\]\n2式の差をとって\n\\[a=2^{100}-1\\]\nこれを1式目に代入して\n\\[\\begin{aligned}b&=1-(2^{100}-1)\\\\&=2-2^{100}\\end{aligned}\\]\nよって 余りは $\\boldsymbol{(2^{100}-1)x+2-2^{100}}$．"
    }
   ],
   "methods": [
@@ -772,7 +772,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$1-2i$ も解なので左辺は $(x^2-2x+5)(x-\\gamma)$。定数項 $-5\\gamma=10$ より $\\gamma=-2$（このとき $a=0,\\ b=1$）。"
+    "tex": "係数が実数なので，$1+2i$ が解なら共役な $1-2i$ も解である．\\\\\nこの2つを解にもつ2次式は，和 $2$，積 $5$ より\n\\[x^2-2x+5\\]\n残りの実数解を $\\gamma$ とおくと\n\\[x^3+ax^2+bx+10=(x^2-2x+5)(x-\\gamma)\\]\n定数項を比べると\n\\[\\begin{aligned}-5\\gamma&=10\\\\\\gamma&=-2\\end{aligned}\\]\nこのとき右辺を展開すると\n\\[(x^2-2x+5)(x+2)=x^3+x+10\\]\nなので，$a=0$，$b=1$ である．\\\\\nよって 残りの実数解は $\\boldsymbol{-2}$．"
    }
   ],
   "methods": [
@@ -816,7 +816,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$=1+\\frac{x+y+1}{xy}=1+\\frac2{xy}$。相加・相乗平均より $xy\\le\\frac14$（等号 $x=y=\\frac12$）。最小値は $1+8=9$。"
+    "tex": "展開すると\n\\[\\begin{aligned}\\Bigl(1+\\dfrac1x\\Bigr)\\Bigl(1+\\dfrac1y\\Bigr)&=1+\\dfrac1x+\\dfrac1y+\\dfrac1{xy}\\\\&=1+\\dfrac{x+y+1}{xy}\\\\&=1+\\dfrac2{xy}\\end{aligned}\\]\n（最後に $x+y=1$ を使った．）\\\\\n$x>0$，$y>0$ なので，相加平均・相乗平均の関係より\n\\[\\dfrac12=\\dfrac{x+y}{2}\\geqq\\sqrt{xy}\\]\nよって\n\\[xy\\leqq\\dfrac14\\]\n等号は $x=y=\\dfrac12$ のときに成り立つ．\\\\\n$xy$ が最大のとき $\\dfrac2{xy}$ は最小なので，最小値は\n\\[1+\\dfrac2{\\frac14}=1+8=9\\]\nよって 最小値は $\\boldsymbol{9}$．"
    }
   ],
   "methods": [
@@ -860,7 +860,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "距離 $=\\frac{t^2-t+2}{\\sqrt2}$ は $t=\\frac12$ で最小値 $\\frac{7}{4\\sqrt2}=\\dfrac{7\\sqrt2}{8}$。"
+    "tex": "放物線上の点を $(t,\\ t^2)$ とおく．\\\\\n直線は $x-y-2=0$ と書けるので，点と直線の距離の公式より，距離は\n\\[d=\\dfrac{|t-t^2-2|}{\\sqrt2}\\]\nここで\n\\[\\begin{aligned}t^2-t+2&=\\Bigl(t-\\dfrac12\\Bigr)^2+\\dfrac74>0\\end{aligned}\\]\nなので，絶対値をはずして\n\\[d=\\dfrac{t^2-t+2}{\\sqrt2}\\]\nこれは $t=\\dfrac12$ で最小となり，最小値は\n\\[\\begin{aligned}\\dfrac{\\frac74}{\\sqrt2}&=\\dfrac7{4\\sqrt2}\\\\&=\\dfrac{7\\sqrt2}{8}\\end{aligned}\\]\nよって 最小値は $\\boldsymbol{\\dfrac{7\\sqrt2}{8}}$．"
    }
   ],
   "methods": [
@@ -911,7 +911,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x$ を固定すると $y=-(t-x)^2+x^2$。$0\\le x\\le1$ では $\\min(0,2x-1)\\le y\\le x^2$。面積は $\\frac13+\\frac14=\\dfrac{7}{12}$。"
+    "tex": "$x$ を固定して，$t$ を $0\\leqq t\\leqq1$ で動かしたときの $y$ の範囲を調べる．\\\\\n$t$ について平方完成すると\n\\[\\begin{aligned}y&=-t^2+2xt\\\\&=-(t-x)^2+x^2\\end{aligned}\\]\n$0\\leqq x\\leqq1$ のとき，頂点 $t=x$ は $0\\leqq t\\leqq1$ の中にある．\\\\\nよって $y$ の最大値は $t=x$ のときの\n\\[y=x^2\\]\n最小値は端点 $t=0,\\ 1$ のうち小さい方で\n\\[t=0\\ \\text{のとき}\\ y=0,\\qquad t=1\\ \\text{のとき}\\ y=2x-1\\]\nよって，$y$ のとりうる範囲は\n\\[\\min(0,\\ 2x-1)\\leqq y\\leqq x^2\\]\n\n(i) $0\\leqq x\\leqq\\dfrac12$ のとき\\\\\n$2x-1\\leqq0$ なので，$2x-1\\leqq y\\leqq x^2$．\n\n(ii) $\\dfrac12\\leqq x\\leqq1$ のとき\\\\\n$2x-1\\geqq0$ なので，$0\\leqq y\\leqq x^2$．\n\n求める面積は，$y=x^2$ と $x$ 軸の間の部分に，$x$ 軸と $y=2x-1$ の間の三角形を加えたものなので\n\\[\\begin{aligned}S&=\\int_0^1x^2\\,dx+\\int_0^{\\frac12}\\bigl\\{0-(2x-1)\\bigr\\}\\,dx\\\\&=\\Bigl[\\dfrac{x^3}{3}\\Bigr]_0^1+\\Bigl[x-x^2\\Bigr]_0^{\\frac12}\\\\&=\\dfrac13+\\dfrac14\\\\&=\\dfrac7{12}\\end{aligned}\\]\nよって 面積は $\\boldsymbol{\\dfrac7{12}}$．"
    }
   ],
   "methods": [
@@ -970,7 +970,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$T_5=2xT_4-T_3=2x(8x^4-8x^2+1)-(4x^3-3x)=16x^5-20x^3+5x$。"
+    "tex": "$T_n(x)$ を，$\\cos n\\theta=T_n(\\cos\\theta)$ を満たす多項式とする．\\\\\n和積の公式より\n\\[\\cos(n+1)\\theta+\\cos(n-1)\\theta=2\\cos\\theta\\cos n\\theta\\]\nなので，$x=\\cos\\theta$ として\n\\[T_{n+1}=2xT_n-T_{n-1}\\]\n$T_1=x$，$T_2=2x^2-1$ から順に求める．\n\\[\\begin{aligned}T_3&=2x(2x^2-1)-x\\\\&=4x^3-3x\\end{aligned}\\]\n\\[\\begin{aligned}T_4&=2x(4x^3-3x)-(2x^2-1)\\\\&=8x^4-8x^2+1\\end{aligned}\\]\n\\[\\begin{aligned}T_5&=2x(8x^4-8x^2+1)-(4x^3-3x)\\\\&=16x^5-16x^3+2x-4x^3+3x\\\\&=16x^5-20x^3+5x\\end{aligned}\\]\nよって $\\boldsymbol{f(x)=16x^5-20x^3+5x}$．"
    }
   ],
   "methods": [
@@ -1014,7 +1014,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$4c^3-2c^2-3c+1=(c-1)(4c^2+2c-1)=0$。$0<c<1$ より $c=\\dfrac{-1+\\sqrt5}{4}$。"
+    "tex": "$\\theta=\\dfrac{2\\pi}{5}$，$c=\\cos\\theta$ とおく．\\\\\n$5\\theta=2\\pi$ なので\n\\[3\\theta=2\\pi-2\\theta\\]\n両辺の $\\cos$ をとると\n\\[\\cos3\\theta=\\cos2\\theta\\]\n3倍角・2倍角の公式で $c$ の式にすると\n\\[\\begin{aligned}4c^3-3c&=2c^2-1\\\\4c^3-2c^2-3c+1&=0\\\\(c-1)(4c^2+2c-1)&=0\\end{aligned}\\]\n$0<\\theta<\\dfrac\\pi2$ なので $0<c<1$ であり，$c\\neq1$．\\\\\nよって\n\\[4c^2+2c-1=0\\]\nこれを解くと\n\\[c=\\dfrac{-1\\pm\\sqrt5}{4}\\]\n$c>0$ なので\n\\[c=\\dfrac{-1+\\sqrt5}{4}\\]\nよって $\\cos\\dfrac{2\\pi}{5}=\\boldsymbol{\\dfrac{\\sqrt5-1}{4}}$．"
    }
   ],
   "methods": [
@@ -1058,7 +1058,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$g(t)=t+\\frac{t^2-1}{2}=\\frac12(t+1)^2-1\\ (-\\sqrt2\\le t\\le\\sqrt2)$。$t=\\sqrt2$ で最大値 $\\sqrt2+\\dfrac12$。"
+    "tex": "$t=\\sin\\theta+\\cos\\theta$ とおく．\\\\\n合成すると\n\\[t=\\sqrt2\\sin\\Bigl(\\theta+\\dfrac\\pi4\\Bigr)\\]\nなので，$-\\sqrt2\\leqq t\\leqq\\sqrt2$．\\\\\nまた，$t^2=1+2\\sin\\theta\\cos\\theta$ より\n\\[\\sin\\theta\\cos\\theta=\\dfrac{t^2-1}{2}\\]\n与えられた式を $g(t)$ とおくと\n\\[\\begin{aligned}g(t)&=t+\\dfrac{t^2-1}{2}\\\\&=\\dfrac12(t^2+2t+1)-1\\\\&=\\dfrac12(t+1)^2-1\\end{aligned}\\]\n$-\\sqrt2\\leqq t\\leqq\\sqrt2$ では，軸 $t=-1$ から最も遠い $t=\\sqrt2$ で最大となる．\\\\\n最大値は\n\\[\\begin{aligned}g(\\sqrt2)&=\\dfrac12(\\sqrt2+1)^2-1\\\\&=\\dfrac12(3+2\\sqrt2)-1\\\\&=\\sqrt2+\\dfrac12\\end{aligned}\\]\nよって 最大値は $\\boldsymbol{\\sqrt2+\\dfrac12}$．"
    }
   ],
   "methods": [
@@ -1107,7 +1107,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$t^2-4t+a=0$ が異なる2つの正の解をもてばよい。$D/4=4-a>0$、和 $4>0$、積 $a>0$ より $0<a<4$。"
+    "tex": "$t=2^x$ とおくと $t>0$ で\n\\[4^x=t^2,\\qquad2^{x+2}=4t\\]\nなので，方程式は\n\\[t^2-4t+a=0\\]\nとなる．\\\\\n$t>0$ の各値に対して $x$ がちょうど1つ決まる．\\\\\nよって，$t$ の方程式が異なる2つの正の解をもてばよい．\\\\\n条件は次の3つである．\n\\[\\begin{aligned}\\dfrac D4&=4-a>0\\\\(\\text{解の和})&=4>0\\\\(\\text{解の積})&=a>0\\end{aligned}\\]\n1つ目から $a<4$，3つ目から $a>0$ である．\\\\\nよって $\\boldsymbol{0<a<4}$．"
    }
   ],
   "methods": [
@@ -1151,7 +1151,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\log_{10}3^{100}=47.71$。$\\log_{10}5<0.71<\\log_{10}6$ より $5\\cdot10^{47}<3^{100}<6\\cdot10^{47}$。最高位は $5$（48桁）。"
+    "tex": "常用対数をとると\n\\[\\begin{aligned}\\log_{10}3^{100}&=100\\log_{10}3\\\\&=47.71\\end{aligned}\\]\nよって\n\\[3^{100}=10^{47.71}=10^{0.71}\\cdot10^{47}\\]\n$10^{0.71}$ の整数部分を調べる．\n\\[\\begin{aligned}\\log_{10}5&=1-\\log_{10}2=0.6990\\\\\\log_{10}6&=\\log_{10}2+\\log_{10}3=0.7781\\end{aligned}\\]\nなので\n\\[\\log_{10}5<0.71<\\log_{10}6\\]\nしたがって $5<10^{0.71}<6$ となり\n\\[5\\cdot10^{47}<3^{100}<6\\cdot10^{47}\\]\n$3^{100}$ は48桁で，最高位の数字は $\\boldsymbol{5}$．"
    }
   ],
   "methods": [
@@ -1200,7 +1200,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "接線 $y=(3t^2-1)x-2t^3$ が $(a,b)$ を通る条件は $g(t)=2t^3-3at^2+a+b=0$。$g'(t)=6t(t-a)$ より、異なる3実解 ⇔ $g(0)g(a)=(a+b)(-a^3+a+b)<0$ ⇔ $(a+b)(a^3-a-b)>0$。図示すると、曲線 $y=x^3-x$ と直線 $y=-x$（変曲点での接線）に挟まれた部分（境界を除く）。"
+    "tex": "$y=x^3-x$ より $y'=3x^2-1$．\\\\\n点 $(t,\\ t^3-t)$ における接線は\n\\[\\begin{aligned}y&=(3t^2-1)(x-t)+t^3-t\\\\&=(3t^2-1)x-2t^3\\end{aligned}\\]\nこれが点 $(a,b)$ を通る条件は\n\\[b=(3t^2-1)a-2t^3\\]\n整理すると\n\\[2t^3-3at^2+a+b=0\\]\n左辺を $g(t)$ とおく．\\\\\n3次関数のグラフでは，接点が異なれば接線も異なる．\\\\\nよって，$g(t)=0$ が異なる3つの実数解をもつ条件を求めればよい．\\\\\n微分すると\n\\[\\begin{aligned}g'(t)&=6t^2-6at\\\\&=6t(t-a)\\end{aligned}\\]\n異なる3つの実数解をもつのは，$g(t)$ が極値をもち，極大値と極小値が異符号のときである．\\\\\nすなわち $a\\neq0$ かつ $g(0)g(a)<0$ である．\\\\\n（$a=0$ のときは $g(0)g(a)=g(0)^2\\geqq0$ なので，条件 $g(0)g(a)<0$ だけでよい．）\\\\\nここで\n\\[\\begin{aligned}g(0)&=a+b\\\\g(a)&=2a^3-3a^3+a+b\\\\&=-a^3+a+b\\end{aligned}\\]\nなので\n\\[\\begin{aligned}(a+b)(-a^3+a+b)&<0\\\\(a+b)(a^3-a-b)&>0\\end{aligned}\\]\nよって 求める条件は $\\boldsymbol{(a+b)(a^3-a-b)>0}$．\n\n図示すると，曲線 $y=x^3-x$ と直線 $y=-x$（変曲点 $(0,0)$ での接線）に挟まれた部分（境界を除く）である．"
    }
   ],
   "methods": [
@@ -1251,7 +1251,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$a>1$ では $f(a)=a^2-\\frac13>\\frac23$。$0\\le a\\le1$ では $f(a)=\\int_0^a(a^2-x^2)dx+\\int_a^1(x^2-a^2)dx=\\frac43a^3-a^2+\\frac13$。$a=\\frac12$ で最小値 $\\frac16-\\frac14+\\frac13=\\dfrac14$。"
+    "tex": "$|x^2-a^2|$ の符号は $x$ と $a$ の大小で変わるので，$a$ で場合分けする．\n\n(i) $a>1$ のとき\\\\\n$0\\leqq x\\leqq1$ で $x^2-a^2<0$ なので\n\\[\\begin{aligned}f(a)&=\\int_0^1(a^2-x^2)\\,dx\\\\&=a^2-\\dfrac13\\end{aligned}\\]\n$a>1$ なので $f(a)>\\dfrac23$．\n\n(ii) $0\\leqq a\\leqq1$ のとき\\\\\n$x=a$ で区間を分けると\n\\[f(a)=\\int_0^a(a^2-x^2)\\,dx+\\int_a^1(x^2-a^2)\\,dx\\]\nそれぞれ計算すると\n\\[\\begin{aligned}\\int_0^a(a^2-x^2)\\,dx&=a^3-\\dfrac{a^3}3\\\\&=\\dfrac23a^3\\end{aligned}\\]\n\\[\\begin{aligned}\\int_a^1(x^2-a^2)\\,dx&=\\dfrac{1-a^3}{3}-a^2(1-a)\\\\&=\\dfrac23a^3-a^2+\\dfrac13\\end{aligned}\\]\nよって\n\\[f(a)=\\dfrac43a^3-a^2+\\dfrac13\\]\n微分すると\n\\[\\begin{aligned}f'(a)&=4a^2-2a\\\\&=2a(2a-1)\\end{aligned}\\]\n$0\\leqq a\\leqq\\dfrac12$ で減少，$\\dfrac12\\leqq a\\leqq1$ で増加する．\\\\\nよって $a=\\dfrac12$ で最小となり\n\\[\\begin{aligned}f\\Bigl(\\dfrac12\\Bigr)&=\\dfrac43\\cdot\\dfrac18-\\dfrac14+\\dfrac13\\\\&=\\dfrac16-\\dfrac14+\\dfrac13\\\\&=\\dfrac14\\end{aligned}\\]\n\n(i) の値はすべて $\\dfrac23$ より大きいので，$\\dfrac14$ より大きい．\\\\\n以上より，最小値は $\\boldsymbol{\\dfrac14}$．"
    }
   ],
   "methods": [
@@ -1301,7 +1301,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$0\\le x\\le2$ では $x=\\sqrt a\\,(\\le2)$ で減少から増加に変わるので最小。最小値は $f(\\sqrt a)=-2a\\sqrt a$。（$a>4$ なら最小値は $f(2)=8-6a$）"
+    "tex": "微分すると\n\\[\\begin{aligned}f'(x)&=3x^2-3a\\\\&=3(x+\\sqrt a)(x-\\sqrt a)\\end{aligned}\\]\n$0<a\\leqq4$ なので $0<\\sqrt a\\leqq2$ であり，$x=\\sqrt a$ は区間 $0\\leqq x\\leqq2$ の中にある．\\\\\n$0\\leqq x\\leqq2$ では $x+\\sqrt a>0$ なので\\\\\n$0\\leqq x<\\sqrt a$ で $f'(x)<0$（減少），$\\sqrt a<x\\leqq2$ で $f'(x)>0$（増加）．\\\\\nよって $x=\\sqrt a$ で最小となる．\\\\\n最小値は\n\\[\\begin{aligned}f(\\sqrt a)&=a\\sqrt a-3a\\sqrt a\\\\&=-2a\\sqrt a\\end{aligned}\\]\nよって 最小値は $\\boldsymbol{-2a\\sqrt a}$．\\\\\n（なお $a>4$ なら区間で減少するので，最小値は $f(2)=8-6a$ となる．）"
    }
   ],
   "methods": [
@@ -1352,7 +1352,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x^2-mx-1=0$ の2解について $(\\beta-\\alpha)^2=m^2+4$。$S=\\frac{(m^2+4)^{3/2}}{6}\\ge\\frac86=\\dfrac43$（等号 $m=0$）。"
+    "tex": "交点の $x$ 座標は\n\\[x^2-mx-1=0\\]\nの解である．\\\\\n判別式 $m^2+4>0$ なので，つねに異なる2つの実数解 $\\alpha<\\beta$ をもつ．\\\\\n解と係数の関係 $\\alpha+\\beta=m$，$\\alpha\\beta=-1$ より\n\\[\\begin{aligned}(\\beta-\\alpha)^2&=(\\alpha+\\beta)^2-4\\alpha\\beta\\\\&=m^2+4\\end{aligned}\\]\n放物線と直線で囲まれた部分の面積は\n\\[\\begin{aligned}S&=\\int_\\alpha^\\beta\\bigl\\{(mx+1)-x^2\\bigr\\}\\,dx\\\\&=-\\int_\\alpha^\\beta(x-\\alpha)(x-\\beta)\\,dx\\\\&=\\dfrac{(\\beta-\\alpha)^3}{6}\\\\&=\\dfrac{(m^2+4)^{\\frac32}}{6}\\end{aligned}\\]\n$m^2+4\\geqq4$ なので\n\\[\\begin{aligned}S&\\geqq\\dfrac{4^{\\frac32}}{6}\\\\&=\\dfrac86=\\dfrac43\\end{aligned}\\]\n等号は $m=0$ のときに成り立つ．\\\\\nよって 最小値は $\\boldsymbol{\\dfrac43}$．"
    }
   ],
   "methods": [
@@ -1412,7 +1412,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$a_{n+1}+(n+1)+1=2(a_n+n+1)$ で $a_1+2=3$。$a_n=3\\cdot2^{n-1}-n-1$。"
+    "tex": "漸化式 $a_{n+1}=2a_n+n$ の両辺に $(n+1)+1$ を加えると\n\\[\\begin{aligned}a_{n+1}+(n+1)+1&=2a_n+2n+2\\\\&=2(a_n+n+1)\\end{aligned}\\]\n$b_n=a_n+n+1$ とおくと\n\\[b_{n+1}=2b_n\\]\n初項は\n\\[b_1=a_1+1+1=3\\]\nなので，$\\{b_n\\}$ は初項 $3$，公比 $2$ の等比数列で\n\\[b_n=3\\cdot2^{n-1}\\]\nよって\n\\[a_n=b_n-n-1\\]\nしたがって $\\boldsymbol{a_n=3\\cdot2^{n-1}-n-1}$．"
    }
   ],
   "methods": [
@@ -1463,7 +1463,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$S-2S=\\sum_{k=1}^n2^k-n2^{n+1}=2^{n+1}-2-n2^{n+1}$。よって $S=(n-1)2^{n+1}+2$。"
+    "tex": "求める和を $S$ とおく．\n\\[\\begin{aligned}S&=1\\cdot2+2\\cdot2^2+3\\cdot2^3+\\cdots+n\\cdot2^n\\\\2S&=\\phantom{1\\cdot2+{}}1\\cdot2^2+2\\cdot2^3+\\cdots+(n-1)\\cdot2^n+n\\cdot2^{n+1}\\end{aligned}\\]\n上の式から下の式を引くと，$2^k$ の係数はどれも $1$ になるので\n\\[\\begin{aligned}S-2S&=2+2^2+2^3+\\cdots+2^n-n\\cdot2^{n+1}\\\\&=\\sum_{k=1}^n2^k-n\\cdot2^{n+1}\\end{aligned}\\]\n等比数列の和は\n\\[\\begin{aligned}\\sum_{k=1}^n2^k&=\\dfrac{2(2^n-1)}{2-1}\\\\&=2^{n+1}-2\\end{aligned}\\]\nなので\n\\[-S=2^{n+1}-2-n\\cdot2^{n+1}\\]\nよって\n\\[\\begin{aligned}S&=n\\cdot2^{n+1}-2^{n+1}+2\\\\&=(n-1)2^{n+1}+2\\end{aligned}\\]\n答えは $\\boldsymbol{(n-1)2^{n+1}+2}$．"
    }
   ],
   "methods": [
@@ -1507,7 +1507,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "第13群まで91項。和は $\\sum_{k=1}^{13}\\frac{k(k+1)}{2}=\\frac{13\\cdot14\\cdot15}{6}=455$、第14群の9項で $45$。合計 $500$。"
+    "tex": "数列を\n\\[1\\,|\\,1,2\\,|\\,1,2,3\\,|\\,\\cdots\\]\nのように群に分ける．\\\\\n第 $k$ 群は $1,2,\\cdots,k$ の $k$ 項からなる．\n\n第1群から第 $m$ 群までの項数は\n\\[1+2+\\cdots+m=\\dfrac{m(m+1)}{2}\\]\n$m=13$ のとき $\\dfrac{13\\cdot14}{2}=91$，$m=14$ のとき $105$ である．\\\\\nよって第100項は第14群の\n\\[100-91=9\\]\n番目の項である．\n\n第 $k$ 群の項の和は\n\\[1+2+\\cdots+k=\\dfrac{k(k+1)}{2}\\]\nなので，第13群までの和は\n\\[\\begin{aligned}\\sum_{k=1}^{13}\\dfrac{k(k+1)}{2}&=\\dfrac12\\Bigl(\\sum_{k=1}^{13}k^2+\\sum_{k=1}^{13}k\\Bigr)\\\\&=\\dfrac12(819+91)\\\\&=455\\end{aligned}\\]\n第14群の初めの9項の和は\n\\[1+2+\\cdots+9=45\\]\nよって求める和は\n\\[455+45=500\\]\n答えは $\\boldsymbol{500}$．"
    }
   ],
   "methods": [
@@ -1559,7 +1559,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\frac{a_{n+1}-1}{a_{n+1}+1}=\\frac{2a_n-2}{4a_n+4}=\\frac12\\cdot\\frac{a_n-1}{a_n+1}$。$b_n=\\frac13\\left(\\frac12\\right)^{n-1}$ より $a_n=\\dfrac{3\\cdot2^{n-1}+1}{3\\cdot2^{n-1}-1}$。"
+    "tex": "$a_1=2>0$ で，$a_n>0$ ならば $a_{n+1}>0$ なので，すべての $n$ で $a_n>0$ である．\\\\\n特に $a_n+1\\neq0$，$a_n+3\\neq0$ である．\n\n漸化式から\n\\[\\begin{aligned}a_{n+1}-1&=\\dfrac{3a_n+1-(a_n+3)}{a_n+3}=\\dfrac{2a_n-2}{a_n+3}\\\\a_{n+1}+1&=\\dfrac{3a_n+1+(a_n+3)}{a_n+3}=\\dfrac{4a_n+4}{a_n+3}\\end{aligned}\\]\n辺々割ると\n\\[\\begin{aligned}\\dfrac{a_{n+1}-1}{a_{n+1}+1}&=\\dfrac{2a_n-2}{4a_n+4}\\\\&=\\dfrac12\\cdot\\dfrac{a_n-1}{a_n+1}\\end{aligned}\\]\n$b_n=\\dfrac{a_n-1}{a_n+1}$ とおくと\n\\[b_{n+1}=\\dfrac12b_n,\\qquad b_1=\\dfrac{2-1}{2+1}=\\dfrac13\\]\nよって\n\\[b_n=\\dfrac13\\Bigl(\\dfrac12\\Bigr)^{n-1}=\\dfrac1{3\\cdot2^{n-1}}\\]\n$b_n=\\dfrac{a_n-1}{a_n+1}$ を $a_n$ について解くと\n\\[a_n=\\dfrac{1+b_n}{1-b_n}\\]\nこれに代入し，分母・分子に $3\\cdot2^{n-1}$ を掛けて\n\\[a_n=\\boldsymbol{\\dfrac{3\\cdot2^{n-1}+1}{3\\cdot2^{n-1}-1}}\\]"
    }
   ],
   "methods": [
@@ -1603,7 +1603,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$E(X^2)=16+20^2=416$。"
+    "tex": "$X$ は二項分布 $B\\Bigl(100,\\,\\dfrac15\\Bigr)$ に従うので\n\\[\\begin{aligned}E(X)&=100\\cdot\\dfrac15=20\\\\V(X)&=100\\cdot\\dfrac15\\cdot\\dfrac45=16\\end{aligned}\\]\n$V(X)=E(X^2)-\\{E(X)\\}^2$ なので\n\\[\\begin{aligned}E(X^2)&=V(X)+\\{E(X)\\}^2\\\\&=16+20^2\\\\&=416\\end{aligned}\\]\nよって $\\boldsymbol{E(X^2)=416}$．"
    }
   ],
   "methods": [
@@ -1652,7 +1652,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$X$ は近似的に $N(200,\\,10^2)$ に従う。$P(X\\ge220)=P(Z\\ge2)\\approx0.023$。"
+    "tex": "$X$ は二項分布 $B\\Bigl(400,\\,\\dfrac12\\Bigr)$ に従う．\\\\\n平均と標準偏差は\n\\[\\begin{aligned}E(X)&=400\\cdot\\dfrac12=200\\\\\\sigma(X)&=\\sqrt{400\\cdot\\dfrac12\\cdot\\dfrac12}=10\\end{aligned}\\]\n$400$ は十分大きいので，$X$ は近似的に正規分布 $N(200,\\,10^2)$ に従う．\\\\\n$Z=\\dfrac{X-200}{10}$ とおくと，$Z$ は近似的に標準正規分布に従う．\\\\\n$X\\geqq220$ は $Z\\geqq\\dfrac{220-200}{10}=2$ と同じなので\n\\[P(X\\geqq220)\\fallingdotseq P(Z\\geqq2)=0.0228\\]\nよって 約 $\\boldsymbol{0.023}$．"
    }
   ],
   "methods": [
@@ -1696,7 +1696,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$5<(3^n+5^n)^{\\frac1n}<5\\cdot2^{\\frac1n}$ で $2^{\\frac1n}\\to1$。はさみうちの原理より $5$。"
+    "tex": "$0<3^n<5^n$ なので\n\\[5^n<3^n+5^n<2\\cdot5^n\\]\n各辺を $\\dfrac1n$ 乗すると\n\\[5<(3^n+5^n)^{\\frac1n}<5\\cdot2^{\\frac1n}\\]\n$n\\to\\infty$ のとき $2^{\\frac1n}\\to1$ なので，右辺は $5$ に近づく．\\\\\nはさみうちの原理より\n\\[\\lim_{n\\to\\infty}(3^n+5^n)^{\\frac1n}=\\boldsymbol{5}\\]"
    }
   ],
   "methods": [
@@ -1740,7 +1740,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x>0$ で $\\frac12\\le\\frac{e^x-1-x}{x^2}\\le\\frac{e^x}{2}$。右辺 $\\to\\frac12$ より右極限は $\\frac12$。$x<0$ でも同様の評価で $\\dfrac12$。"
+    "tex": "$f(x)=e^x-1-x$ とおく．\\\\\n$f(0)=0$，$f'(x)=e^x-1$ なので\n\\[f(x)=\\int_0^x(e^t-1)\\,dt\\]\nと書ける．右極限と左極限を別々に調べる．\n\n(i) $x>0$ のとき\\\\\n$0<t<x$ のとき，$e^t-1=\\displaystyle\\int_0^te^s\\,ds$ で，$0<s<t$ では $1<e^s<e^x$ なので\n\\[t<e^t-1<e^xt\\]\n$0$ から $x$ まで積分すると\n\\[\\dfrac{x^2}{2}<f(x)<\\dfrac{e^xx^2}{2}\\]\n$x^2$ で割って\n\\[\\dfrac12<\\dfrac{e^x-1-x}{x^2}<\\dfrac{e^x}{2}\\]\n$x\\to+0$ で右辺 $\\to\\dfrac12$ なので，右極限は $\\dfrac12$ である．\n\n(ii) $x<0$ のとき\\\\\n$x<t<0$ のとき，$1-e^t=\\displaystyle\\int_t^0e^s\\,ds$ で，$t<s<0$ では $e^x<e^s<1$ なので\n\\[-t\\cdot e^x<1-e^t<-t\\]\n$f(x)=\\displaystyle\\int_x^0(1-e^t)\\,dt$ なので，$x$ から $0$ まで積分すると\n\\[\\dfrac{e^xx^2}{2}<f(x)<\\dfrac{x^2}{2}\\]\n$x^2$ で割って\n\\[\\dfrac{e^x}{2}<\\dfrac{e^x-1-x}{x^2}<\\dfrac12\\]\n$x\\to-0$ で左辺 $\\to\\dfrac12$ なので，左極限も $\\dfrac12$ である．\n\n以上より\n\\[\\lim_{x\\to0}\\dfrac{e^x-1-x}{x^2}=\\boldsymbol{\\dfrac12}\\]"
    }
   ],
   "methods": [
@@ -1791,7 +1791,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\log\\frac{\\sqrt[n]{n!}}{n}=\\frac1n\\sum_{k=1}^{n}\\log\\frac kn\\to\\int_0^1\\log x\\,dx=\\big[x\\log x-x\\big]_{+0}^{1}=-1$。極限は $\\dfrac1e$。"
+    "tex": "$a_n=\\dfrac{\\sqrt[n]{n!}}{n}$ とおき，対数をとる．\n\\[\\begin{aligned}\\log a_n&=\\dfrac1n\\log n!-\\log n\\\\&=\\dfrac1n\\sum_{k=1}^{n}\\log k-\\dfrac1n\\sum_{k=1}^{n}\\log n\\\\&=\\dfrac1n\\sum_{k=1}^{n}\\log\\dfrac kn\\end{aligned}\\]\nこれは区分求積法の形なので，$n\\to\\infty$ のとき\n\\[\\log a_n\\to\\int_0^1\\log x\\,dx\\]\n$x\\to+0$ のとき $x\\log x\\to0$ なので\n\\[\\begin{aligned}\\int_0^1\\log x\\,dx&=\\Bigl[x\\log x-x\\Bigr]_{+0}^{1}\\\\&=(0-1)-0\\\\&=-1\\end{aligned}\\]\nよって $\\log a_n\\to-1$ なので\n\\[\\lim_{n\\to\\infty}\\dfrac{\\sqrt[n]{n!}}{n}=e^{-1}=\\boldsymbol{\\dfrac1e}\\]"
    }
   ],
   "methods": [
@@ -1836,7 +1836,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$g(x)=\\frac{\\log x}{x}$ は $x=e$ で最大値 $\\frac1e$。よって $a\\ge\\frac1e$、最小値は $\\dfrac1e$。"
+    "tex": "$x>0$ なので，両辺を $x$ で割ると，条件は\n\\[\\dfrac{\\log x}{x}\\leqq a\\quad(\\text{すべての }x>0)\\]\nとなる．\\\\\n$g(x)=\\dfrac{\\log x}{x}$ とおくと\n\\[g'(x)=\\dfrac{1-\\log x}{x^2}\\]\n$0<x<e$ で $g'(x)>0$，$x>e$ で $g'(x)<0$ である．\\\\\nよって $g(x)$ は $x=e$ で最大値\n\\[g(e)=\\dfrac1e\\]\nをとる．\\\\\n条件は $a\\geqq\\dfrac1e$ なので，$a$ の最小値は $\\boldsymbol{\\dfrac1e}$．"
    }
   ],
   "methods": [
@@ -1893,7 +1893,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$g'(x)=\\frac{(x-1)e^x}{x^2}$。$x<0$ では値域 $(-\\infty,0)$ で単調減少、$x>0$ では最小値 $e$ で両端 $+\\infty$。共有点がちょうど2個 ⇔ $k>e$。"
+    "tex": "$x=0$ は $e^0=1\\neq0$ より解ではない．\\\\\n$x\\neq0$ で両辺を $x$ で割ると\n\\[k=\\dfrac{e^x}{x}\\]\nよって，$y=g(x)=\\dfrac{e^x}{x}$ のグラフと直線 $y=k$ の共有点の個数を調べる．\n\\[g'(x)=\\dfrac{e^x\\cdot x-e^x}{x^2}=\\dfrac{(x-1)e^x}{x^2}\\]\n\n(i) $x<0$ のとき\\\\\n$g'(x)<0$ で単調減少する．\\\\\n$x\\to-\\infty$ で $g(x)\\to-0$，$x\\to-0$ で $g(x)\\to-\\infty$．\\\\\nよって値域は $g(x)<0$ で，各値を1回ずつとる．\n\n(ii) $x>0$ のとき\\\\\n$0<x<1$ で減少，$x>1$ で増加し，最小値は $g(1)=e$．\\\\\n$x\\to+0$ でも $x\\to\\infty$ でも $g(x)\\to+\\infty$．\\\\\nよって $k>e$ の値を2回，$k=e$ を1回とる．\n\n以上より，共有点がちょうど2個になるのは\n\\[\\boldsymbol{k>e}\\]\nのときである．"
    }
   ],
   "methods": [
@@ -1944,7 +1944,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$h(x)=\\frac{e^x}{x^2}$ は $x=2$ で最小値 $\\frac{e^2}{4}$。最大値は $\\dfrac{e^2}{4}$。"
+    "tex": "$x>0$ なので，両辺を $x^2$ で割ると，条件は\n\\[a\\leqq\\dfrac{e^x}{x^2}\\quad(\\text{すべての }x>0)\\]\nとなる．\\\\\n$h(x)=\\dfrac{e^x}{x^2}$ とおくと\n\\[\\begin{aligned}h'(x)&=\\dfrac{e^x\\cdot x^2-e^x\\cdot2x}{x^4}\\\\&=\\dfrac{(x-2)e^x}{x^3}\\end{aligned}\\]\n$0<x<2$ で $h'(x)<0$，$x>2$ で $h'(x)>0$ である．\\\\\nよって $h(x)$ は $x=2$ で最小値\n\\[h(2)=\\dfrac{e^2}{4}\\]\nをとる．\\\\\n条件は $a\\leqq\\dfrac{e^2}{4}$ なので，$a$ の最大値は $\\boldsymbol{\\dfrac{e^2}{4}}$．"
    }
   ],
   "methods": [
@@ -2000,7 +2000,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\frac{\\log x}{x}$ は $x>e$ で減少するので $\\frac{\\log\\pi}{\\pi}<\\frac{\\log e}{e}$、すなわち $e\\log\\pi<\\pi$、$\\pi^e<e^\\pi$。"
+    "tex": "両辺の対数を比べる．\\\\\n$\\log e^\\pi=\\pi$，$\\log\\pi^e=e\\log\\pi$ なので，$\\dfrac{\\log x}{x}$ の形に直して比べる．\n\n$g(x)=\\dfrac{\\log x}{x}$ とおくと\n\\[g'(x)=\\dfrac{1-\\log x}{x^2}\\]\n$x>e$ で $g'(x)<0$ なので，$g(x)$ は $x\\geqq e$ で減少する．\\\\\n$\\pi>e$ なので $g(\\pi)<g(e)$，すなわち\n\\[\\dfrac{\\log\\pi}{\\pi}<\\dfrac{\\log e}{e}=\\dfrac1e\\]\n両辺に $e\\pi\\ (>0)$ を掛けて\n\\[\\begin{aligned}e\\log\\pi&<\\pi\\\\\\log\\pi^e&<\\log e^\\pi\\end{aligned}\\]\n$\\log$ は増加関数なので $\\pi^e<e^\\pi$．\\\\\nよって $\\boldsymbol{e^\\pi>\\pi^e}$．"
    }
   ],
   "methods": [
@@ -2050,7 +2050,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$y'=x(2-x)e^{-x}$ より $x=0$ で極小値 $0$、$x=2$ で極大値 $4e^{-2}\\approx0.54$。$x\\to\\infty$ で $y\\to0$、$x\\to-\\infty$ で $y\\to\\infty$。"
+    "tex": "$y=x^2e^{-x}$ を微分すると\n\\[\\begin{aligned}y'&=2xe^{-x}-x^2e^{-x}\\\\&=x(2-x)e^{-x}\\end{aligned}\\]\n$e^{-x}>0$ なので，$y'$ の符号は $x(2-x)$ の符号と同じである．\\\\\n$x<0$ で $y'<0$，$0<x<2$ で $y'>0$，$x>2$ で $y'<0$．\n\nよって\\\\\n$x=0$ で極小値 $0$，\\\\\n$x=2$ で極大値\n\\[y=4e^{-2}=\\dfrac4{e^2}\\fallingdotseq0.54\\]\nをとる．\\\\\nまた，$x\\to\\infty$ で $y\\to0$，$x\\to-\\infty$ で $y\\to\\infty$ である．\\\\\n常に $y\\geqq0$ で，グラフは原点で $x$ 軸に接する．\\\\\nよって概形は $\\textbf{答えの図のとおり}$ である．"
    }
   ],
   "methods": [
@@ -2104,7 +2104,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "定義域 $x>0$。$x=e$ で極大値 $\\frac1e$。$x\\to+0$ で $-\\infty$、$x\\to\\infty$ で $0$。$y''=\\frac{2\\log x-3}{x^3}$ より $x=e^{\\frac32}$ で変曲点。"
+    "tex": "定義域は $x>0$ である．\\\\\n微分すると\n\\[\\begin{aligned}y'&=\\dfrac{\\dfrac1x\\cdot x-\\log x}{x^2}\\\\&=\\dfrac{1-\\log x}{x^2}\\end{aligned}\\]\n$0<x<e$ で $y'>0$，$x>e$ で $y'<0$．\\\\\nよって $x=e$ で極大値 $\\dfrac1e$ をとる．\n\nさらに微分すると\n\\[\\begin{aligned}y''&=\\dfrac{-\\dfrac1x\\cdot x^2-(1-\\log x)\\cdot2x}{x^4}\\\\&=\\dfrac{2\\log x-3}{x^3}\\end{aligned}\\]\n$x=e^{\\frac32}$ の前後で $y''$ の符号が負から正に変わる．\\\\\nよって変曲点は\n\\[\\Bigl(e^{\\frac32},\\ \\dfrac32e^{-\\frac32}\\Bigr)\\]\nまた，$x\\to+0$ で $y\\to-\\infty$，$x\\to\\infty$ で $y\\to0$ である．\\\\\n$x=1$ で $y=0$ となり，$x$ 軸と交わる．\\\\\nよって概形は $\\textbf{答えの図のとおり}$ である．"
    }
   ],
   "methods": [
@@ -2159,7 +2159,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$V=\\pi\\displaystyle\\int_0^1(x^2-x^4)\\,dx=\\frac{2\\pi}{15}$。$\\pi\\int(x-x^2)^2dx$ は誤り。"
+    "tex": "$x^2=x$ を解くと $x=0,\\,1$．\\\\\n$0\\leqq x\\leqq1$ では $0\\leqq x^2\\leqq x$ である．\\\\\nよって，$x$ 軸のまわりに回転すると，断面は外側の半径 $x$，内側の半径 $x^2$ の円環（ドーナツ形）になる．\\\\\n断面積は\n\\[\\pi x^2-\\pi(x^2)^2=\\pi(x^2-x^4)\\]\nなので\n\\[\\begin{aligned}V&=\\pi\\int_0^1(x^2-x^4)\\,dx\\\\&=\\pi\\Bigl[\\dfrac{x^3}{3}-\\dfrac{x^5}{5}\\Bigr]_0^1\\\\&=\\pi\\Bigl(\\dfrac13-\\dfrac15\\Bigr)\\\\&=\\dfrac{2\\pi}{15}\\end{aligned}\\]\nよって $\\boldsymbol{V=\\dfrac{2\\pi}{15}}$．\\\\\n注意：$\\pi\\displaystyle\\int_0^1(x-x^2)^2\\,dx$ とするのは誤りである（半径の差を2乗しても円環の面積にならない）．"
    }
   ],
   "methods": [
@@ -2210,7 +2210,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\displaystyle\\int_0^1\\frac{dx}{1+x^2}=\\int_0^{\\frac\\pi4}d\\theta=\\frac\\pi4$。"
+    "tex": "和を $\\dfrac1n\\displaystyle\\sum f\\Bigl(\\dfrac kn\\Bigr)$ の形に変形する．\n\\[\\begin{aligned}\\sum_{k=1}^{n}\\dfrac{n}{n^2+k^2}&=\\sum_{k=1}^{n}\\dfrac{n}{n^2\\Bigl\\{1+\\Bigl(\\dfrac kn\\Bigr)^2\\Bigr\\}}\\\\&=\\dfrac1n\\sum_{k=1}^{n}\\dfrac{1}{1+\\Bigl(\\dfrac kn\\Bigr)^2}\\end{aligned}\\]\n区分求積法より，$n\\to\\infty$ のとき\n\\[\\dfrac1n\\sum_{k=1}^{n}\\dfrac{1}{1+\\Bigl(\\dfrac kn\\Bigr)^2}\\to\\int_0^1\\dfrac{dx}{1+x^2}\\]\n$x=\\tan\\theta$ とおくと，$dx=\\dfrac{d\\theta}{\\cos^2\\theta}$，$1+x^2=\\dfrac1{\\cos^2\\theta}$．\\\\\n$x:0\\to1$ のとき $\\theta:0\\to\\dfrac\\pi4$ なので\n\\[\\begin{aligned}\\int_0^1\\dfrac{dx}{1+x^2}&=\\int_0^{\\frac\\pi4}d\\theta\\\\&=\\dfrac\\pi4\\end{aligned}\\]\nよって 求める極限は $\\boldsymbol{\\dfrac\\pi4}$．"
    }
   ],
   "methods": [
@@ -2261,7 +2261,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "求める積分を $I$ とすると、$x=\\frac\\pi2-t$ で $I=\\int_0^{\\frac\\pi2}\\frac{\\cos t}{\\cos t+\\sin t}dt$。足して $2I=\\frac\\pi2$、$I=\\dfrac\\pi4$。"
+    "tex": "求める積分を $I$ とする．\\\\\n$x=\\dfrac\\pi2-t$ とおくと，$dx=-dt$ で，$x:0\\to\\dfrac\\pi2$ のとき $t:\\dfrac\\pi2\\to0$．\\\\\n$\\sin x=\\cos t$，$\\cos x=\\sin t$ なので\n\\[\\begin{aligned}I&=\\int_{\\frac\\pi2}^{0}\\dfrac{\\cos t}{\\cos t+\\sin t}\\cdot(-dt)\\\\&=\\int_0^{\\frac\\pi2}\\dfrac{\\cos t}{\\sin t+\\cos t}\\,dt\\end{aligned}\\]\nこれともとの式を足すと\n\\[\\begin{aligned}2I&=\\int_0^{\\frac\\pi2}\\dfrac{\\sin x+\\cos x}{\\sin x+\\cos x}\\,dx\\\\&=\\int_0^{\\frac\\pi2}dx\\\\&=\\dfrac\\pi2\\end{aligned}\\]\nよって $\\boldsymbol{I=\\dfrac\\pi4}$．"
    }
   ],
   "methods": [
@@ -2305,7 +2305,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$2I=\\pi\\displaystyle\\int_0^\\pi\\frac{\\sin t}{1+\\cos^2t}dt=\\pi\\int_{-1}^{1}\\frac{du}{1+u^2}=\\pi\\cdot\\frac\\pi2$。$I=\\dfrac{\\pi^2}{4}$。"
+    "tex": "求める積分を $I$ とする．\\\\\n$x=\\pi-t$ とおくと，$dx=-dt$ で，$x:0\\to\\pi$ のとき $t:\\pi\\to0$．\\\\\n$\\sin x=\\sin t$，$\\cos^2x=\\cos^2t$ なので\n\\[\\begin{aligned}I&=\\int_0^{\\pi}\\dfrac{(\\pi-t)\\sin t}{1+\\cos^2t}\\,dt\\\\&=\\pi\\int_0^{\\pi}\\dfrac{\\sin t}{1+\\cos^2t}\\,dt-I\\end{aligned}\\]\nよって\n\\[2I=\\pi\\int_0^{\\pi}\\dfrac{\\sin t}{1+\\cos^2t}\\,dt\\]\n$u=\\cos t$ とおくと，$du=-\\sin t\\,dt$ で，$t:0\\to\\pi$ のとき $u:1\\to-1$．\n\\[\\begin{aligned}\\int_0^{\\pi}\\dfrac{\\sin t}{1+\\cos^2t}\\,dt&=\\int_1^{-1}\\dfrac{-du}{1+u^2}\\\\&=\\int_{-1}^{1}\\dfrac{du}{1+u^2}\\\\&=\\dfrac\\pi4-\\Bigl(-\\dfrac\\pi4\\Bigr)=\\dfrac\\pi2\\end{aligned}\\]\n（$u=\\tan\\theta$ とおくと，$\\displaystyle\\int_0^1\\dfrac{du}{1+u^2}=\\dfrac\\pi4$ である．）\\\\\nしたがって\n\\[2I=\\pi\\cdot\\dfrac\\pi2=\\dfrac{\\pi^2}{2}\\]\nよって $\\boldsymbol{I=\\dfrac{\\pi^2}{4}}$．"
    }
   ],
   "methods": [
@@ -2349,7 +2349,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$I_6=\\frac56\\cdot\\frac34\\cdot\\frac12\\cdot\\frac\\pi2=\\dfrac{5\\pi}{32}$。"
+    "tex": "$I_n=\\displaystyle\\int_0^{\\frac\\pi2}\\sin^nx\\,dx$ とおく．\\\\\n部分積分により，$n\\geqq2$ で\n\\[I_n=\\dfrac{n-1}{n}I_{n-2}\\]\nが成り立つ．また $I_0=\\dfrac\\pi2$ である．\\\\\nこれをくり返し使うと\n\\[\\begin{aligned}I_6&=\\dfrac56I_4\\\\&=\\dfrac56\\cdot\\dfrac34I_2\\\\&=\\dfrac56\\cdot\\dfrac34\\cdot\\dfrac12\\cdot I_0\\\\&=\\dfrac56\\cdot\\dfrac34\\cdot\\dfrac12\\cdot\\dfrac\\pi2\\\\&=\\dfrac{5\\pi}{32}\\end{aligned}\\]\nよって 求める値は $\\boldsymbol{\\dfrac{5\\pi}{32}}$．"
    }
   ],
   "methods": [
@@ -2393,7 +2393,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$V=2\\pi\\displaystyle\\int_0^\\pi x\\sin x\\,dx=2\\pi\\big[-x\\cos x+\\sin x\\big]_0^\\pi=2\\pi^2$。"
+    "tex": "$y$ 軸のまわりの回転なので，バウムクーヘン型（円筒の殻）で考える．\\\\\n$x$ から $x+dx$ の細い帯を回転させると，半径 $x$，高さ $\\sin x$，厚さ $dx$ の円筒の殻になる．\\\\\nその体積は $2\\pi x\\sin x\\,dx$ なので\n\\[V=2\\pi\\int_0^\\pi x\\sin x\\,dx\\]\n部分積分をすると\n\\[\\begin{aligned}\\int_0^\\pi x\\sin x\\,dx&=\\Bigl[-x\\cos x\\Bigr]_0^\\pi+\\int_0^\\pi\\cos x\\,dx\\\\&=\\Bigl[-x\\cos x+\\sin x\\Bigr]_0^\\pi\\\\&=(\\pi+0)-0\\\\&=\\pi\\end{aligned}\\]\nよって\n\\[V=2\\pi\\cdot\\pi=2\\pi^2\\]\n答えは $\\boldsymbol{2\\pi^2}$．"
    }
   ],
   "methods": [
@@ -2443,7 +2443,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$1+\\left(\\frac{e^x-e^{-x}}{2}\\right)^2=\\left(\\frac{e^x+e^{-x}}{2}\\right)^2$。$L=\\left[\\frac{e^x-e^{-x}}{2}\\right]_0^1=\\dfrac{e-e^{-1}}{2}$。"
+    "tex": "$y=\\dfrac{e^x+e^{-x}}{2}$ を微分すると\n\\[y'=\\dfrac{e^x-e^{-x}}{2}\\]\nなので\n\\[\\begin{aligned}1+(y')^2&=1+\\dfrac{e^{2x}-2+e^{-2x}}{4}\\\\&=\\dfrac{e^{2x}+2+e^{-2x}}{4}\\\\&=\\Bigl(\\dfrac{e^x+e^{-x}}{2}\\Bigr)^2\\end{aligned}\\]\n$\\dfrac{e^x+e^{-x}}{2}>0$ なので，曲線の長さは\n\\[\\begin{aligned}L&=\\int_0^1\\sqrt{1+(y')^2}\\,dx\\\\&=\\int_0^1\\dfrac{e^x+e^{-x}}{2}\\,dx\\\\&=\\Bigl[\\dfrac{e^x-e^{-x}}{2}\\Bigr]_0^1\\\\&=\\dfrac{e-e^{-1}}{2}\\end{aligned}\\]\nよって $\\boldsymbol{L=\\dfrac{e-e^{-1}}{2}}$．"
    }
   ],
   "methods": [
@@ -2487,7 +2487,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$|\\vec a|^2|\\vec b|^2-(\\vec a\\cdot\\vec b)^2=32$、$|AB|^2=4+9-4=9$。$OH\\cdot AB=2\\triangle OAB$ より $|OH|^2=\\dfrac{32}{9}$。"
+    "tex": "$\\vec a=\\overrightarrow{OA}$，$\\vec b=\\overrightarrow{OB}$ とおく．\\\\\n$\\triangle OAB$ の面積を $S$ とすると\n\\[\\begin{aligned}S&=\\dfrac12\\sqrt{|\\vec a|^2|\\vec b|^2-(\\vec a\\cdot\\vec b)^2}\\\\&=\\dfrac12\\sqrt{4\\cdot9-2^2}\\\\&=\\dfrac12\\sqrt{32}\\end{aligned}\\]\nまた\n\\[\\begin{aligned}|\\overrightarrow{AB}|^2&=|\\vec b-\\vec a|^2\\\\&=|\\vec b|^2-2\\vec a\\cdot\\vec b+|\\vec a|^2\\\\&=9-4+4=9\\end{aligned}\\]\nなので $|\\overrightarrow{AB}|=3$．\\\\\n$OH$ は辺 $AB$ を底辺とみたときの高さなので\n\\[|\\overrightarrow{OH}|\\cdot|\\overrightarrow{AB}|=2S=\\sqrt{32}\\]\nよって\n\\[\\begin{aligned}|\\overrightarrow{OH}|^2&=\\dfrac{(2S)^2}{|\\overrightarrow{AB}|^2}\\\\&=\\dfrac{32}{9}\\end{aligned}\\]\n答えは $\\boldsymbol{\\dfrac{32}{9}}$．"
    }
   ],
   "methods": [
@@ -2531,7 +2531,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "平面 $6x+3y+2z-6=0$ と原点の距離は $\\dfrac{6}{\\sqrt{49}}=\\dfrac67$。"
+    "tex": "3点 $A(1,0,0)$，$B(0,2,0)$，$C(0,0,3)$ を通る平面の方程式は\n\\[\\dfrac x1+\\dfrac y2+\\dfrac z3=1\\]\n両辺を6倍して\n\\[6x+3y+2z-6=0\\]\n原点との距離は，点と平面の距離の公式より\n\\[\\begin{aligned}\\dfrac{|6\\cdot0+3\\cdot0+2\\cdot0-6|}{\\sqrt{6^2+3^2+2^2}}&=\\dfrac{6}{\\sqrt{49}}\\\\&=\\dfrac67\\end{aligned}\\]\nよって $\\boldsymbol{\\dfrac67}$．"
    }
   ],
   "methods": [
@@ -2585,7 +2585,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$|\\overrightarrow{MP}|^2=t^2-t+\\frac34$ は $t=\\frac12$ で最小値 $\\frac12$。最小値は $\\dfrac{\\sqrt2}{2}$（ねじれの位置にある2辺の中点間の距離）。"
+    "tex": "$\\vec a=\\overrightarrow{OA}$，$\\vec b=\\overrightarrow{OB}$，$\\vec c=\\overrightarrow{OC}$ とおく．\\\\\n正四面体の1辺は1，各面は正三角形なので\n\\[|\\vec a|=|\\vec b|=|\\vec c|=1,\\qquad\\vec a\\cdot\\vec b=\\vec b\\cdot\\vec c=\\vec c\\cdot\\vec a=\\dfrac12\\]\n$P$ は辺 $BC$ 上にあるので，$0\\leqq t\\leqq1$ を用いて\n\\[\\overrightarrow{OP}=(1-t)\\vec b+t\\vec c\\]\nと書ける．$\\overrightarrow{OM}=\\dfrac12\\vec a$ なので\n\\[\\overrightarrow{MP}=(1-t)\\vec b+t\\vec c-\\dfrac12\\vec a\\]\n2乗すると\n\\[\\begin{aligned}|\\overrightarrow{MP}|^2&=(1-t)^2+t^2+\\dfrac14+2t(1-t)\\cdot\\dfrac12-(1-t)\\cdot\\dfrac12-t\\cdot\\dfrac12\\\\&=(1-t)^2+t^2+t(1-t)-\\dfrac14\\\\&=t^2-t+\\dfrac34\\\\&=\\Bigl(t-\\dfrac12\\Bigr)^2+\\dfrac12\\end{aligned}\\]\n$0\\leqq t\\leqq1$ なので，$t=\\dfrac12$ で最小値 $\\dfrac12$ をとる．\\\\\nよって $MP$ の最小値は\n\\[\\sqrt{\\dfrac12}=\\dfrac{\\sqrt2}{2}\\]\n答えは $\\boldsymbol{\\dfrac{\\sqrt2}{2}}$．\\\\\n（$P$ が $BC$ の中点のときで，ねじれの位置にある2辺の中点間の距離である．）"
    }
   ],
   "methods": [
@@ -2640,7 +2640,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$z^6+z^5+\\dots+1=\\prod_{k=1}^6(z-\\omega^k)$ に $z=1$ を代入して $7$。"
+    "tex": "$\\omega^7=1$，$\\omega\\neq1$ なので，$1,\\omega,\\omega^2,\\cdots,\\omega^6$ は $z^7=1$ の異なる7個の解である．\\\\\n$z^7-1=(z-1)(z^6+z^5+\\cdots+z+1)$ なので，$\\omega,\\omega^2,\\cdots,\\omega^6$ は\n\\[z^6+z^5+\\cdots+z+1=0\\]\nの6個の解である．よって\n\\[z^6+z^5+\\cdots+z+1=\\prod_{k=1}^{6}(z-\\omega^k)\\]\nこの式に $z=1$ を代入すると\n\\[\\begin{aligned}(1-\\omega)(1-\\omega^2)\\cdots(1-\\omega^6)&=1+1+\\cdots+1\\\\&=7\\end{aligned}\\]\nよって 求める値は $\\boldsymbol{7}$．"
    }
   ],
   "methods": [
@@ -2689,7 +2689,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$z+\\frac1z=\\overline z+\\frac1{\\overline z}\\iff(z-\\overline z)\\left(1-\\frac1{z\\overline z}\\right)=0$。よって $z$ が実数、または $|z|=1$。"
+    "tex": "$z+\\dfrac1z$ が実数であることは，その共役複素数と等しいことと同じである．\n\\[z+\\dfrac1z=\\overline z+\\dfrac1{\\overline z}\\]\n移項して整理すると\n\\[\\begin{aligned}(z-\\overline z)+\\dfrac{\\overline z-z}{z\\overline z}&=0\\\\(z-\\overline z)\\Bigl(1-\\dfrac1{z\\overline z}\\Bigr)&=0\\end{aligned}\\]\nよって\n\\[z=\\overline z\\quad\\text{または}\\quad z\\overline z=1\\]\n$z=\\overline z$ は $z$ が実数であること，$z\\overline z=|z|^2=1$ は $|z|=1$ であることを表す．\\\\\n$z\\neq0$ に注意すると，求める全体は\\\\\n$\\textbf{実軸（原点を除く）と，原点中心の半径1の円}$ である．"
    }
   ],
   "methods": [
@@ -2733,7 +2733,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$|z^2-z+1|=|z|\\cdot|2\\cos\\theta-1|=|2\\cos\\theta-1|$。最大値は $\\theta=\\pi$ のとき $3$。"
+    "tex": "$|z|=1$ なので，$z=\\cos\\theta+i\\sin\\theta$ とおける．\\\\\nこのとき $\\dfrac1z=\\overline z$ なので\n\\[z+\\dfrac1z=z+\\overline z=2\\cos\\theta\\]\n$z$ でくくると\n\\[\\begin{aligned}z^2-z+1&=z\\Bigl(z-1+\\dfrac1z\\Bigr)\\\\&=z(2\\cos\\theta-1)\\end{aligned}\\]\n$|z|=1$ なので\n\\[\\begin{aligned}|z^2-z+1|&=|z|\\cdot|2\\cos\\theta-1|\\\\&=|2\\cos\\theta-1|\\end{aligned}\\]\n$-1\\leqq\\cos\\theta\\leqq1$ より $-3\\leqq2\\cos\\theta-1\\leqq1$．\\\\\nよって最大値は $\\theta=\\pi$（$z=-1$）のときの $\\boldsymbol{3}$．"
    }
   ],
   "methods": [
@@ -2777,7 +2777,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "距離 $=\\frac{4-2\\sqrt2\\sin(\\theta+\\frac\\pi4)}{\\sqrt5}$ の最大値は $\\dfrac{4+2\\sqrt2}{\\sqrt5}$。"
+    "tex": "楕円上の点を\n\\[P(2\\cos\\theta,\\ \\sin\\theta)\\]\nとおく．\\\\\n$P$ と直線 $x+2y-4=0$ の距離を $d$ とすると\n\\[d=\\dfrac{|2\\cos\\theta+2\\sin\\theta-4|}{\\sqrt{1^2+2^2}}\\]\n三角関数の合成により\n\\[2\\cos\\theta+2\\sin\\theta=2\\sqrt2\\sin\\Bigl(\\theta+\\dfrac\\pi4\\Bigr)\\]\nこれは $2\\sqrt2<4$ 以下なので，絶対値の中は常に負である．よって\n\\[d=\\dfrac{4-2\\sqrt2\\sin\\Bigl(\\theta+\\dfrac\\pi4\\Bigr)}{\\sqrt5}\\]\n$\\sin\\Bigl(\\theta+\\dfrac\\pi4\\Bigr)=-1$ のとき最大となる．\\\\\nよって最大値は $\\boldsymbol{\\dfrac{4+2\\sqrt2}{\\sqrt5}}$．"
    }
   ],
   "methods": [
@@ -2827,7 +2827,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "頂点はすべて円 $x^2+y^2=a^2+b^2=5$ 上にあり、長方形はこの円に内接する。対角線の長さ $2\\sqrt5$ が一定なので、面積は正方形のとき最大で $\\frac12(2\\sqrt5)^2=10$。"
+    "tex": "まず，楕円の互いに垂直な2本の接線の交点がどこにあるかを調べる．\n\n(i) 接線が座標軸に平行なとき\\\\\n接線は $x=\\pm2$，$y=\\pm1$ で，交点は $(\\pm2,\\pm1)$．\\\\\nこれらは $x^2+y^2=4+1=5$ を満たす．\n\n(ii) それ以外のとき\\\\\n傾き $m$ の直線 $y=mx+n$ が楕円 $\\dfrac{x^2}{4}+y^2=1$ に接する条件は $n^2=4m^2+1$ である．\\\\\n点 $(X,Y)$ を通る傾き $m$ の接線があるとき，$n=Y-mX$ なので\n\\[\\begin{aligned}(Y-mX)^2&=4m^2+1\\\\(X^2-4)m^2-2XYm+Y^2-1&=0\\end{aligned}\\]\n2本の接線の傾きはこの $m$ の2次方程式の2解で，垂直なので積が $-1$．\\\\\n解と係数の関係より\n\\[\\begin{aligned}\\dfrac{Y^2-1}{X^2-4}&=-1\\\\X^2+Y^2&=5\\end{aligned}\\]\n\n以上より，外接する長方形の4頂点はすべて円 $x^2+y^2=5$ 上にある．\\\\\nつまり長方形はこの円に内接し，対角線は直径で，長さ $2\\sqrt5$ は一定である．\\\\\n2本の対角線のなす角を $\\varphi$ とすると，面積は\n\\[\\begin{aligned}S&=\\dfrac12\\cdot(2\\sqrt5)^2\\sin\\varphi\\\\&=10\\sin\\varphi\\leqq10\\end{aligned}\\]\n等号は $\\varphi=\\dfrac\\pi2$，すなわち正方形のときである．\\\\\n（例えば $y=\\pm x\\pm\\sqrt5$ の4本で囲まれる正方形がこれにあたる．）\\\\\nよって面積の最大値は $\\boldsymbol{10}$．"
    }
   ],
   "methods": [
@@ -2877,7 +2877,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$A=\\frac{1}{x_0-y_0}(1,1)$、$B=\\frac{1}{x_0+y_0}(1,-1)$。面積は $\\frac12\\cdot\\frac{2}{x_0^2-y_0^2}=1$（$P$ によらず一定）。"
+    "tex": "$P(x_0,y_0)$ とおくと\n\\[x_0^2-y_0^2=1\\]\n$P$ における接線は\n\\[x_0x-y_0y=1\\]\n漸近線は $y=x$ と $y=-x$ である．\\\\\n$x_0^2-y_0^2=(x_0-y_0)(x_0+y_0)=1$ なので，$x_0-y_0\\neq0$，$x_0+y_0\\neq0$．\n\n$y=x$ との交点 $A$ は，$(x_0-y_0)x=1$ より\n\\[A\\Bigl(\\dfrac1{x_0-y_0},\\ \\dfrac1{x_0-y_0}\\Bigr)\\]\n$y=-x$ との交点 $B$ は，$(x_0+y_0)x=1$ より\n\\[B\\Bigl(\\dfrac1{x_0+y_0},\\ -\\dfrac1{x_0+y_0}\\Bigr)\\]\n$\\triangle OAB$ の面積は\n\\[\\begin{aligned}S&=\\dfrac12\\left|\\dfrac1{x_0-y_0}\\cdot\\Bigl(-\\dfrac1{x_0+y_0}\\Bigr)-\\dfrac1{x_0+y_0}\\cdot\\dfrac1{x_0-y_0}\\right|\\\\&=\\dfrac12\\cdot\\dfrac{2}{|x_0^2-y_0^2|}\\\\&=1\\end{aligned}\\]\nよって面積は $P$ によらず一定で，$\\boldsymbol{1}$．"
    }
   ],
   "methods": [
@@ -2928,7 +2928,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\frac12\\displaystyle\\int_0^{2\\pi}(1+2\\cos\\theta+\\cos^2\\theta)\\,d\\theta=\\frac12(2\\pi+0+\\pi)=\\dfrac{3\\pi}{2}$。"
+    "tex": "極方程式 $r=f(\\theta)$ で囲まれた部分の面積は $\\dfrac12\\displaystyle\\int r^2\\,d\\theta$ である．\\\\\n$\\theta$ が $0$ から $2\\pi$ まで動くと曲線を1周するので\n\\[\\begin{aligned}S&=\\dfrac12\\int_0^{2\\pi}(1+\\cos\\theta)^2\\,d\\theta\\\\&=\\dfrac12\\int_0^{2\\pi}(1+2\\cos\\theta+\\cos^2\\theta)\\,d\\theta\\end{aligned}\\]\n各項を積分すると\n\\[\\int_0^{2\\pi}d\\theta=2\\pi,\\qquad\\int_0^{2\\pi}\\cos\\theta\\,d\\theta=0\\]\n\\[\\int_0^{2\\pi}\\cos^2\\theta\\,d\\theta=\\int_0^{2\\pi}\\dfrac{1+\\cos2\\theta}{2}\\,d\\theta=\\pi\\]\nよって\n\\[\\begin{aligned}S&=\\dfrac12(2\\pi+0+\\pi)\\\\&=\\dfrac{3\\pi}{2}\\end{aligned}\\]\n答えは $\\boldsymbol{\\dfrac{3\\pi}{2}}$．"
    }
   ],
   "methods": [

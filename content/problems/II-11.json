@@ -19,7 +19,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\log_{10}3^{100}=47.71$ より $\\boldsymbol{48}$ 桁．$10^{0.71}$ について，$\\log_{10}5=1-0.3010=0.6990<0.71<\\log_{10}6=0.7781$ より最高位は $\\boldsymbol{5}$．\n\n(2) $99\\leqq0.3010n<100$ より $328.9\\cdots\\leqq n<332.2\\cdots$．$\\boldsymbol{n=329,330,331,332}$．"
+    "tex": "(1) 常用対数をとると\n\\[\\begin{aligned}\\log_{10}3^{100}&=100\\log_{10}3\\\\&=100\\times0.4771\\\\&=47.71\\end{aligned}\\]\nよって\n\\[10^{47}<3^{100}<10^{48}\\]\nなので，$3^{100}$ は $\\boldsymbol{48}$ 桁．\\\\\nまた\n\\[3^{100}=10^{47.71}=10^{0.71}\\times10^{47}\\]\nなので，最高位の数字は $10^{0.71}$ の整数部分である．\\\\\nここで\n\\[\\begin{aligned}\\log_{10}5&=\\log_{10}\\dfrac{10}2\\\\&=1-0.3010\\\\&=0.6990\\end{aligned}\\]\n\\[\\begin{aligned}\\log_{10}6&=\\log_{10}2+\\log_{10}3\\\\&=0.3010+0.4771\\\\&=0.7781\\end{aligned}\\]\nなので\n\\[\\log_{10}5<0.71<\\log_{10}6\\]\nすなわち $5<10^{0.71}<6$．\\\\\nよって最高位の数字は $\\boldsymbol{5}$．\n\n(2) $2^n$ がちょうど100桁となる条件は\n\\[10^{99}\\leqq2^n<10^{100}\\]\n常用対数をとると\n\\[\\begin{aligned}99&\\leqq0.3010n<100\\\\\\dfrac{99}{0.3010}&\\leqq n<\\dfrac{100}{0.3010}\\\\328.9\\cdots&\\leqq n<332.2\\cdots\\end{aligned}\\]\n$n$ は自然数なので $\\boldsymbol{n=329,330,331,332}$．"
    }
   ],
   "idea": {
@@ -68,7 +68,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $2^3=8<9=3^2$ より $3<2\\log_23$，$\\log_23>\\frac32$．$3^3=27>25=5^2$ より $3>2\\log_35$，$\\log_35<\\frac32$．\n\n(2) $5^{12}=(5^6)^2=15625^2<32768^2=(2^{15})^2=2^{30}$．$2^{30}=8^{10}<9^{10}=3^{20}$．\nよって $\\boldsymbol{5^{12}<2^{30}<3^{20}}$．\n\n(3) $\\log_34=\\dfrac1{\\log_43}$．$\\log_43>0,\\ \\log_45>0$ で，相加相乗より\n$\\log_43\\cdot\\log_45\\leqq\\Bigl(\\dfrac{\\log_415}{2}\\Bigr)^2<\\Bigl(\\dfrac{\\log_416}{2}\\Bigr)^2=1$．\nよって $\\log_45<\\dfrac1{\\log_43}=\\log_34$．"
+    "tex": "(1) まず $\\log_23>\\dfrac32$ を示す．\\\\\n$2^3=8<9=3^2$ なので，底2の対数をとると\n\\[\\begin{aligned}3&<\\log_23^2\\\\3&<2\\log_23\\\\\\log_23&>\\dfrac32\\end{aligned}\\]\n次に $\\log_35<\\dfrac32$ を示す．\\\\\n$3^3=27>25=5^2$ なので，底3の対数をとると\n\\[\\begin{aligned}3&>\\log_35^2\\\\3&>2\\log_35\\\\\\log_35&<\\dfrac32\\end{aligned}\\]\n以上より $\\log_23>\\dfrac32>\\log_35$ が成り立つ．\n\n(2) $5^{12}$ と $2^{30}$ を比べる．\\\\\n$5^6=15625$，$2^{15}=32768$ なので\n\\[\\begin{aligned}5^{12}&=(5^6)^2\\\\&=15625^2\\\\&<32768^2\\\\&=(2^{15})^2=2^{30}\\end{aligned}\\]\n次に $2^{30}$ と $3^{20}$ を比べると\n\\[\\begin{aligned}2^{30}&=(2^3)^{10}=8^{10}\\\\&<9^{10}\\\\&=(3^2)^{10}=3^{20}\\end{aligned}\\]\nよって $\\boldsymbol{5^{12}<2^{30}<3^{20}}$．\n\n(3) 底の変換公式より\n\\[\\log_34=\\dfrac1{\\log_43}\\]\nなので，$\\log_43\\cdot\\log_45<1$ を示せばよい．\\\\\n$\\log_43>0$，$\\log_45>0$ なので，相加平均と相乗平均の関係より\n\\[\\begin{aligned}\\log_43\\cdot\\log_45&\\leqq\\Bigl(\\dfrac{\\log_43+\\log_45}{2}\\Bigr)^2\\\\&=\\Bigl(\\dfrac{\\log_415}{2}\\Bigr)^2\\\\&<\\Bigl(\\dfrac{\\log_416}{2}\\Bigr)^2\\\\&=\\Bigl(\\dfrac22\\Bigr)^2=1\\end{aligned}\\]\nよって $\\log_43\\cdot\\log_45<1$．\\\\\n両辺を正の数 $\\log_43$ で割ると\n\\[\\log_45<\\dfrac1{\\log_43}=\\log_34\\]\nしたがって $\\log_34>\\log_45$ が成り立つ．"
    }
   ],
   "idea": {
@@ -112,7 +112,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $t=2^x+2^{-x}\\ (\\geqq2)$ とおくと $4^x+4^{-x}=t^2-2$．$t^2-3t+2=0$ より $t=1,2$．$t\\geqq2$ より $t=2$，等号条件 $2^x=2^{-x}$ から $\\boldsymbol{x=0}$．\n\n(2) $X=2^x$ とおくと $2X^2-9X+4\\leqq0$，$(2X-1)(X-4)\\leqq0$，$\\frac12\\leqq2^x\\leqq4$．$\\boldsymbol{-1\\leqq x\\leqq2}$．\n\n(3) $X=2^x$ は $x$ と1対1に対応するので，$X^2-2aX+a+2=0$ が異なる2つの正の解をもつ条件を求める．\n$\\frac D4=a^2-a-2>0$，和 $2a>0$，積 $a+2>0$ より $\\boldsymbol{a>2}$．"
+    "tex": "(1) $t=2^x+2^{-x}$ とおく．\\\\\n相加平均と相乗平均の関係より\n\\[t\\geqq2\\sqrt{2^x\\cdot2^{-x}}=2\\]\nまた\n\\[\\begin{aligned}t^2&=4^x+2+4^{-x}\\end{aligned}\\]\nなので，$4^x+4^{-x}=t^2-2$．\\\\\n方程式は\n\\[\\begin{aligned}t^2-2-3t+4&=0\\\\t^2-3t+2&=0\\\\(t-1)(t-2)&=0\\end{aligned}\\]\n$t\\geqq2$ より $t=2$．\\\\\nこれは等号が成り立つ場合で，$2^x=2^{-x}$ より $x=-x$．\\\\\nよって $\\boldsymbol{x=0}$．\n\n(2) $X=2^x\\ (>0)$ とおくと，$2^{2x+1}=2X^2$ なので\n\\[\\begin{aligned}2X^2-9X+4&\\leqq0\\\\(2X-1)(X-4)&\\leqq0\\\\\\dfrac12&\\leqq X\\leqq4\\end{aligned}\\]\nすなわち\n\\[2^{-1}\\leqq2^x\\leqq2^2\\]\n底 $2>1$ なので $\\boldsymbol{-1\\leqq x\\leqq2}$．\n\n(3) $X=2^x$ とおく．\\\\\n$X$ は正の数全体を動き，$x$ と $X$ は1対1に対応する．\\\\\n$4^x=X^2$，$2^{x+1}=2X$ なので，方程式は\n\\[X^2-2aX+a+2=0\\]\nよって，これが異なる2つの正の解をもつ条件を求めればよい．\\\\\n判別式を $D$ とすると\n\\[\\dfrac D4=a^2-a-2=(a-2)(a+1)>0\\]\nより $a<-1$ または $a>2$．\\\\\n2つの解の和と積がともに正なので\n\\[2a>0,\\qquad a+2>0\\]\nより $a>0$．\\\\\n以上をすべて満たすのは $\\boldsymbol{a>2}$．"
    }
   ],
   "idea": {
@@ -160,7 +160,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 真数条件 $x>2$．$2\\log_4(x+1)=\\log_2(x+1)$ より $\\log_2(x+1)(x-2)=2$，$x^2-x-6=0$．$x>2$ より $\\boldsymbol{x=3}$．\n\n(2) $x>0,\\ x\\neq1$．$t=\\log_2x\\ (\\neq0)$ とおくと $t-\\frac2t<1$，$\\frac{(t-2)(t+1)}{t}<0$．\n$t<-1$ または $0<t<2$．$\\boldsymbol{0<x<\\dfrac12,\\ 1<x<4}$．"
+    "tex": "(1) 真数条件は $x+1>0$ かつ $x-2>0$ より\n\\[x>2\\]\n底の変換公式より\n\\[2\\log_4(x+1)=2\\cdot\\dfrac{\\log_2(x+1)}{\\log_24}=\\log_2(x+1)\\]\nなので，方程式は\n\\[\\begin{aligned}\\log_2(x+1)+\\log_2(x-2)&=2\\\\\\log_2(x+1)(x-2)&=\\log_24\\\\(x+1)(x-2)&=4\\\\x^2-x-6&=0\\\\(x-3)(x+2)&=0\\end{aligned}\\]\n$x>2$ より $\\boldsymbol{x=3}$．\n\n(2) 真数と底の条件より\n\\[x>0,\\qquad x\\neq1\\]\n$t=\\log_2x$ とおくと，$t\\neq0$ で\n\\[\\log_x2=\\dfrac1{\\log_2x}=\\dfrac1t\\]\n不等式は\n\\[\\begin{aligned}t-\\dfrac2t&<1\\\\\\dfrac{t^2-t-2}{t}&<0\\\\\\dfrac{(t-2)(t+1)}{t}&<0\\end{aligned}\\]\n符号を調べると\n\\[t<-1\\quad\\text{または}\\quad0<t<2\\]\nすなわち\n\\[\\log_2x<-1\\quad\\text{または}\\quad0<\\log_2x<2\\]\n底 $2>1$ なので，$x<\\dfrac12$ または $1<x<4$．\\\\\n$x>0$ とあわせて $\\boldsymbol{0<x<\\dfrac12,\\ 1<x<4}$．"
    }
   ],
   "idea": {
@@ -208,7 +208,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 常用対数をとり $p=\\log2,\\ q=\\log3$ とすると $px+qy=2p+q$，$qx+py=p+2q$．\n加えて $(p+q)(x+y)=3(p+q)$，引いて $(p-q)(x-y)=p-q$．$x+y=3,\\ x-y=1$ より $\\boldsymbol{x=2,\\ y=1}$．\n\n(2) $x,y>0,\\ \\neq1$．$t=\\log_xy$ とおくと $t+\\frac1t=\\frac52$，$t=2,\\frac12$．\n$t=2$：$y=x^2$，$x^3=27$，$(x,y)=(3,9)$．$t=\\frac12$：$x=y^2$，$(x,y)=(9,3)$．\n$\\boldsymbol{(x,y)=(3,9),\\ (9,3)}$．"
+    "tex": "(1) 両辺の常用対数をとる．\\\\\n$p=\\log_{10}2$，$q=\\log_{10}3$ とおくと，$\\log_{10}12=2p+q$，$\\log_{10}18=p+2q$ なので\n\\[\\begin{cases}px+qy=2p+q\\\\qx+py=p+2q\\end{cases}\\]\n2式を加えると\n\\[\\begin{aligned}(p+q)(x+y)&=3(p+q)\\\\x+y&=3\\end{aligned}\\]\n2式を引くと\n\\[\\begin{aligned}(p-q)(x-y)&=p-q\\\\x-y&=1\\end{aligned}\\]\n（$p+q\\neq0$，$p-q\\neq0$ で割った．）\\\\\nよって $\\boldsymbol{x=2,\\ y=1}$．\n\n(2) 底と真数の条件より\n\\[x>0,\\ x\\neq1,\\ y>0,\\ y\\neq1\\]\n$t=\\log_xy$ とおくと $\\log_yx=\\dfrac1t$ なので\n\\[\\begin{aligned}t+\\dfrac1t&=\\dfrac52\\\\2t^2-5t+2&=0\\\\(t-2)(2t-1)&=0\\end{aligned}\\]\nよって $t=2,\\ \\dfrac12$．\n\n(i) $t=2$ のとき\\\\\n$y=x^2$ を $xy=27$ に代入して\n\\[x^3=27\\]\n$x=3$ で，$y=9$．\n\n(ii) $t=\\dfrac12$ のとき\\\\\n$y=x^{\\frac12}$ すなわち $x=y^2$．$xy=27$ に代入して\n\\[y^3=27\\]\n$y=3$ で，$x=9$．\n\nいずれも条件を満たす．\\\\\nよって $\\boldsymbol{(x,y)=(3,9),\\ (9,3)}$．"
    }
   ],
   "idea": {
@@ -256,7 +256,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $t=3^x+3^{-x}\\ (\\geqq2)$ とおくと $f=t^2-2-2at=(t-a)^2-a^2-2$．\n$a\\geqq2$ なら $t=a$ で最小値 $\\boldsymbol{-a^2-2}$．$a<2$ なら $t=2$ で最小値 $\\boldsymbol{2-4a}$．\n\n(2) $u=\\log_2x,\\ v=\\log_2y$ とおくと $u,v\\geqq0,\\ u+v=4$．$uv=u(4-u)\\ (0\\leqq u\\leqq4)$．\n最大値 $\\boldsymbol4$（$x=y=4$），最小値 $\\boldsymbol0$（$(x,y)=(1,16),(16,1)$）．"
+    "tex": "(1) $t=3^x+3^{-x}$ とおく．\\\\\n相加平均と相乗平均の関係より $t\\geqq2$ で，$t$ は $t\\geqq2$ のすべての値をとる．\\\\\n$9^x+9^{-x}=t^2-2$ なので\n\\[\\begin{aligned}f(x)&=t^2-2-2at\\\\&=(t-a)^2-a^2-2\\end{aligned}\\]\nこれを $g(t)$ とし，$t\\geqq2$ での最小値を考える．\n\n(i) $a\\geqq2$ のとき\\\\\n軸 $t=a$ が範囲に入るので，$t=a$ で最小となる．\\\\\n最小値は $\\boldsymbol{-a^2-2}$．\n\n(ii) $a<2$ のとき\\\\\n$t\\geqq2$ で $g(t)$ は増加するので，$t=2$ で最小となる．\\\\\n最小値は\n\\[g(2)=4-2-4a=\\boldsymbol{2-4a}\\]\n\n(2) $u=\\log_2x$，$v=\\log_2y$ とおく．\\\\\n$x\\geqq1$，$y\\geqq1$ より $u\\geqq0$，$v\\geqq0$．\\\\\n$xy=16$ の両辺の対数をとると\n\\[u+v=4\\]\nよって $v=4-u$，$0\\leqq u\\leqq4$ で\n\\[\\begin{aligned}(\\log_2x)(\\log_2y)&=u(4-u)\\\\&=-(u-2)^2+4\\end{aligned}\\]\n$u=2$ で最大，$u=0,4$ で最小となる．\\\\\n最大値 $\\boldsymbol4$（$x=y=4$ のとき）．\\\\\n最小値 $\\boldsymbol0$（$(x,y)=(1,16),\\ (16,1)$ のとき）．"
    }
   ],
   "idea": {
@@ -301,7 +301,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 共通の値を $k$ とすると，$x,y,z\\neq0$ より $k\\neq1$，$k>0$．$x=\\log_2k$，$y=\\log_5k$，$z=\\log_{10}k$．\n$\\frac1x+\\frac1y=\\log_k2+\\log_k5=\\log_k10=\\frac1z$．\n\n(2) 共通の値を $t$ とすると $t^3=\\log_ab\\cdot\\log_bc\\cdot\\log_ca=1$，$t$ は実数なので $t=1$．\n$\\log_ab=1$ より $b=a$，$\\log_bc=1$ より $c=b$．よって $a=b=c$．"
+    "tex": "(1) 共通の値を $k$ とおく．\n\\[2^x=5^y=10^z=k\\]\n$k>0$ で，$x\\neq0$ より $k\\neq1$．\\\\\nよって\n\\[x=\\log_2k,\\qquad y=\\log_5k,\\qquad z=\\log_{10}k\\]\n底の変換公式より $\\dfrac1{\\log_ak}=\\log_ka$ なので\n\\[\\begin{aligned}\\dfrac1x+\\dfrac1y&=\\log_k2+\\log_k5\\\\&=\\log_k10\\\\&=\\dfrac1z\\end{aligned}\\]\nよって $\\dfrac1x+\\dfrac1y=\\dfrac1z$ が成り立つ．\n\n(2) 共通の値を $t$ とおく．\n\\[\\log_ab=\\log_bc=\\log_ca=t\\]\n3つを掛けると，底の変換公式より\n\\[\\begin{aligned}t^3&=\\log_ab\\cdot\\log_bc\\cdot\\log_ca\\\\&=\\dfrac{\\log b}{\\log a}\\cdot\\dfrac{\\log c}{\\log b}\\cdot\\dfrac{\\log a}{\\log c}\\\\&=1\\end{aligned}\\]\n$t$ は実数なので $t=1$．\\\\\n$\\log_ab=1$ より $b=a$．\\\\\n$\\log_bc=1$ より $c=b$．\\\\\nよって $a=b=c$ が成り立つ．"
    }
   ],
   "idea": {
@@ -345,7 +345,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $y=(t^3-3t)-3(t^2-2)-3t+12=\\boldsymbol{t^3-3t^2-6t+18}$．\n\n(2) $t\\geqq2$．$y'=3t^2-6t-6=3(t^2-2t-2)$，$t=1+\\sqrt3$ で極小．\n$t^3=(1+\\sqrt3)^3=10+6\\sqrt3$，$t^2=4+2\\sqrt3$ より $y=10+6\\sqrt3-12-6\\sqrt3-6-6\\sqrt3+18=\\boldsymbol{10-6\\sqrt3}$．\n\n(3) $y(2)=8-12-12+18=2$．$t>2$ に $x$ は2個，$t=2$ に $x=0$ の1個．$y$ は $2\\leqq t\\leqq1+\\sqrt3$ で減少，以後増加．\n\\[ a<10-6\\sqrt3:\\boldsymbol0,\\ a=10-6\\sqrt3:\\boldsymbol2,\\ 10-6\\sqrt3<a<2:\\boldsymbol4,\\ a=2:\\boldsymbol3,\\ a>2:\\boldsymbol2. \\]"
+    "tex": "(1) $t=2^x+2^{-x}$ なので\n\\[\\begin{aligned}4^x+4^{-x}&=t^2-2\\\\8^x+8^{-x}&=(2^x+2^{-x})^3-3\\cdot2^x\\cdot2^{-x}(2^x+2^{-x})\\\\&=t^3-3t\\end{aligned}\\]\nよって\n\\[\\begin{aligned}y&=(t^3-3t)-3(t^2-2)-3t+12\\\\&=\\boldsymbol{t^3-3t^2-6t+18}\\end{aligned}\\]\n\n(2) 相加平均と相乗平均の関係より $t\\geqq2$ で，$t$ は $t\\geqq2$ のすべての値をとる．\\\\\n$g(t)=t^3-3t^2-6t+18$ とおくと\n\\[\\begin{aligned}g'(t)&=3t^2-6t-6\\\\&=3(t^2-2t-2)\\end{aligned}\\]\n$g'(t)=0$ の解は $t=1\\pm\\sqrt3$．\\\\\n$t\\geqq2$ では，$2\\leqq t<1+\\sqrt3$ で減少，$t>1+\\sqrt3$ で増加する．\\\\\nよって $t=1+\\sqrt3$ で最小となる．\\\\\nここで\n\\[t^2=4+2\\sqrt3,\\qquad t^3=10+6\\sqrt3\\]\nなので\n\\[\\begin{aligned}g(1+\\sqrt3)&=(10+6\\sqrt3)-3(4+2\\sqrt3)-6(1+\\sqrt3)+18\\\\&=10+6\\sqrt3-12-6\\sqrt3-6-6\\sqrt3+18\\\\&=10-6\\sqrt3\\end{aligned}\\]\nよって最小値は $\\boldsymbol{10-6\\sqrt3}$．\n\n(3) まず $t$ と $x$ の対応を調べる．\\\\\n$X=2^x$ とおくと，$X+\\dfrac1X=t$ より\n\\[X^2-tX+1=0\\]\n$t>2$ のとき，正の解 $X$ が2個あり，$x$ は2個．\\\\\n$t=2$ のとき，$X=1$ だけで，$x=0$ の1個．\\\\\nまた\n\\[g(2)=8-12-12+18=2\\]\n$g(t)$ は $2\\leqq t\\leqq1+\\sqrt3$ で減少し，その後増加して限りなく大きくなる．\\\\\nよって $g(t)=a$ となる $t\\ (\\geqq2)$ の個数と $x$ の個数は次のようになる．\n\n(i) $a<10-6\\sqrt3$ のとき\\\\\n$t$ はないので，$x$ は $\\boldsymbol0$ 個．\n\n(ii) $a=10-6\\sqrt3$ のとき\\\\\n$t=1+\\sqrt3\\ (>2)$ の1個なので，$x$ は $\\boldsymbol2$ 個．\n\n(iii) $10-6\\sqrt3<a<2$ のとき\\\\\n$t>2$ の範囲に $t$ が2個あるので，$x$ は $\\boldsymbol4$ 個．\n\n(iv) $a=2$ のとき\\\\\n$t=2$ と，$t>1+\\sqrt3$ の $t$ の2個がある．\\\\\n$x$ は $1+2=\\boldsymbol3$ 個．\n\n(v) $a>2$ のとき\\\\\n$t>1+\\sqrt3$ の範囲に $t$ が1個あるので，$x$ は $\\boldsymbol2$ 個．"
    }
   ],
   "idea": {
@@ -371,7 +371,26 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "y=x^3-3x^2-6x+18, x>=2",
+     "(2,2)",
+     "(2.732,-0.392)"
+    ],
+    "view": [
+     1,
+     5,
+     -2,
+     8
+    ],
+    "free_aspect": true,
+    "title": "$y=t^3-3t^2-6t+18\\ (t\\geqq2)$ のグラフ（横軸を $t$ とみる）",
+    "note": "$t=2$ で $y=2$，$t=1+\\sqrt3$ で最小値 $10-6\\sqrt3$．"
+   }
+  ]
  },
  {
   "id": "II-LOG-009",
@@ -392,7 +411,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\log_{10}12=2\\log_{10}2+\\log_{10}3=1.0791$．$29\\leqq1.0791n<30$ より $26.87\\cdots\\leqq n<27.80\\cdots$，$\\boldsymbol{n=27}$．\n$27\\times1.0791=29.1357$．小数部分 $0.1357$ は $\\log_{10}1.3=0.1139$ と $\\log_{10}1.4=\\log_{10}2+\\log_{10}7-1=0.1461$ の間．\n最高位 $\\boldsymbol1$，2桁目 $\\boldsymbol3$．一の位は $2,4,8,6$ の周期4，$27\\equiv3$ より $\\boldsymbol8$．"
+    "tex": "常用対数をとると\n\\[\\begin{aligned}\\log_{10}12&=2\\log_{10}2+\\log_{10}3\\\\&=0.6020+0.4771\\\\&=1.0791\\end{aligned}\\]\n$12^n$ が30桁である条件は $10^{29}\\leqq12^n<10^{30}$ なので\n\\[\\begin{aligned}29&\\leqq1.0791n<30\\\\26.87\\cdots&\\leqq n<27.80\\cdots\\end{aligned}\\]\nよって $\\boldsymbol{n=27}$．\\\\\nこのとき\n\\[\\log_{10}12^{27}=27\\times1.0791=29.1357\\]\n小数部分 $0.1357$ を調べる．\n\\[\\log_{10}1.3=\\log_{10}13-1=0.1139\\]\n\\[\\begin{aligned}\\log_{10}1.4&=\\log_{10}2+\\log_{10}7-1\\\\&=0.3010+0.8451-1\\\\&=0.1461\\end{aligned}\\]\nなので\n\\[\\log_{10}1.3<0.1357<\\log_{10}1.4\\]\nよって\n\\[1.3\\times10^{29}<12^{27}<1.4\\times10^{29}\\]\n最高位の数字は $\\boldsymbol1$，上から2桁目の数字は $\\boldsymbol3$．\\\\\n一の位は $2^{27}$ の一の位と同じである．\\\\\n$2^n$ の一の位は $2,4,8,6$ をくり返す（周期4）．\\\\\n$27=4\\times6+3$ なので，一の位の数字は $\\boldsymbol8$．"
    }
   ],
   "idea": {
@@ -435,7 +454,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x>0,\\ x\\neq1,\\ y>0,\\ y\\neq1$．$t=\\log_xy\\ (\\neq0)$ とすると $t+\\frac3t\\leqq4$．\n$t>0$：$t^2-4t+3\\leqq0$，$1\\leqq t\\leqq3$．$t<0$：常に成立．\n$x>1$ のとき：$0<y<1$，または $x\\leqq y\\leqq x^3$．\n$0<x<1$ のとき：$y>1$，または $x^3\\leqq y\\leqq x$．\n（境界のうち $x=1$，$y=1$ 上の点は含まない．曲線 $y=x$，$y=x^3$ 上の点は含む．）"
+    "tex": "底と真数の条件より\n\\[x>0,\\ x\\neq1,\\ y>0,\\ y\\neq1\\]\n$t=\\log_xy$ とおくと，$t\\neq0$ で $\\log_yx=\\dfrac1t$ なので\n\\[t+\\dfrac3t\\leqq4\\]\n\n(i) $t>0$ のとき\\\\\n両辺に $t$ を掛けて\n\\[\\begin{aligned}t^2-4t+3&\\leqq0\\\\(t-1)(t-3)&\\leqq0\\\\1&\\leqq t\\leqq3\\end{aligned}\\]\n\n(ii) $t<0$ のとき\\\\\n左辺は負なので，常に成り立つ．\n\nよって条件は\n\\[t<0\\quad\\text{または}\\quad1\\leqq\\log_xy\\leqq3\\]\nこれを $x$ の範囲で場合分けして $y$ の条件に直す．\n\n$x>1$ のとき\\\\\n$\\log_xy<0$ は $0<y<1$．\\\\\n$1\\leqq\\log_xy\\leqq3$ は，底 $x>1$ より\n\\[x\\leqq y\\leqq x^3\\]\n\n$0<x<1$ のとき\\\\\n$\\log_xy<0$ は $y>1$．\\\\\n$1\\leqq\\log_xy\\leqq3$ は，底 $x<1$ なので向きが変わり\n\\[x^3\\leqq y\\leqq x\\]\n\nよって求める領域は\\\\\n\\textbf{$x>1$ のとき $0<y<1$ または $x\\leqq y\\leqq x^3$，$0<x<1$ のとき $y>1$ または $x^3\\leqq y\\leqq x$}\\\\\nの部分である．\\\\\n境界のうち，曲線 $y=x$，$y=x^3$ 上の点は含み，直線 $x=1$，$y=1$ 上の点は含まない．"
    }
   ],
   "idea": {
@@ -496,7 +515,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $X=3^x$：$9X^2-27X-X+3=0$，$(9X-1)(X-3)=0$．$X=\\frac19,3$ より $\\boldsymbol{x=-2,\\ 1}$．\n\n(2) $\\left(\\frac12\\right)^{3x+3}>\\left(\\frac12\\right)^{4x-2}$．底 $<1$ より $3x+3<4x-2$，$\\boldsymbol{x>5}$．\n\n(3) $X=2^x$：$2X^2-9X+4=(2X-1)(X-4)\\leqq0$，$\\frac12\\leqq X\\leqq4$．$\\boldsymbol{-1\\leqq x\\leqq2}$．"
+    "tex": "(1) $X=3^x\\ (>0)$ とおく．\\\\\n$9^{x+1}=9X^2$，$3^{x+3}=27X$ なので\n\\[\\begin{aligned}9X^2-27X-X+3&=0\\\\9X^2-28X+3&=0\\\\(9X-1)(X-3)&=0\\end{aligned}\\]\nよって $X=\\dfrac19,\\ 3$．\\\\\n$3^x=3^{-2},\\ 3^1$ より $\\boldsymbol{x=-2,\\ 1}$．\n\n(2) 底を $\\dfrac12$ にそろえると\n\\[\\Bigl(\\dfrac12\\Bigr)^{3(x+1)}>\\Bigl(\\dfrac12\\Bigr)^{2(2x-1)}\\]\n底 $\\dfrac12<1$ なので，指数の大小は逆になる．\n\\[\\begin{aligned}3x+3&<4x-2\\\\x&>5\\end{aligned}\\]\nよって $\\boldsymbol{x>5}$．\n\n(3) $X=2^x\\ (>0)$ とおくと，$2^{2x+1}=2X^2$ なので\n\\[\\begin{aligned}2X^2-9X+4&\\leqq0\\\\(2X-1)(X-4)&\\leqq0\\\\\\dfrac12&\\leqq X\\leqq4\\end{aligned}\\]\n$2^{-1}\\leqq2^x\\leqq2^2$ で，底 $2>1$ なので $\\boldsymbol{-1\\leqq x\\leqq2}$．"
    }
   ],
   "idea": {
@@ -543,7 +562,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 真数条件 $x>2$．$\\log_9(x-1)^2=\\log_9(2x-3)(x-2)$ より $x^2-5x+5=0$，$x=\\frac{5\\pm\\sqrt5}2$．$x>2$ より $\\boldsymbol{x=\\dfrac{5+\\sqrt5}2}$．\n\n(2) $x>0$．$t=2^{\\log_9x}\\ (>0)$ とおくと $2^{\\log_39x}=2^{2+\\log_3x}=4t^2$．$4t^2-5t+1\\leqq0$ より $\\frac14\\leqq t\\leqq1$．\n$-2\\leqq\\log_9x\\leqq0$，$\\boldsymbol{\\dfrac1{81}\\leqq x\\leqq1}$．\n\n(3) 真数条件 $x^2+2x-3>0,\\ x+1>0$ より $x>1$．$\\log_9\\{3(x^2+2x-3)\\}\\leqq\\log_9(x+1)^2$．\n$3x^2+6x-9\\leqq x^2+2x+1$，$x^2+2x-5\\leqq0$．$\\boldsymbol{1<x\\leqq-1+\\sqrt6}$．"
+    "tex": "(1) 真数条件は $x-1>0$，$2x-3>0$，$x-2>0$ より\n\\[x>2\\]\n底を9にそろえると，$\\log_3(x-1)=\\log_9(x-1)^2$ なので\n\\[\\begin{aligned}\\log_9(x-1)^2&=\\log_9(2x-3)(x-2)\\\\(x-1)^2&=(2x-3)(x-2)\\\\x^2-2x+1&=2x^2-7x+6\\\\x^2-5x+5&=0\\end{aligned}\\]\nよって\n\\[x=\\dfrac{5\\pm\\sqrt5}2\\]\n$\\dfrac{5-\\sqrt5}2<2<\\dfrac{5+\\sqrt5}2$ なので，$x>2$ より $\\boldsymbol{x=\\dfrac{5+\\sqrt5}2}$．\n\n(2) 真数条件より $x>0$．\\\\\n$t=2^{\\log_9x}\\ (>0)$ とおく．\\\\\n$\\log_3x=2\\log_9x$ なので\n\\[\\begin{aligned}2^{\\log_39x}&=2^{2+\\log_3x}\\\\&=4\\cdot2^{2\\log_9x}\\\\&=4t^2\\end{aligned}\\]\n不等式は\n\\[\\begin{aligned}4t^2-5t+1&\\leqq0\\\\(4t-1)(t-1)&\\leqq0\\\\\\dfrac14&\\leqq t\\leqq1\\end{aligned}\\]\nすなわち $2^{-2}\\leqq2^{\\log_9x}\\leqq2^0$ なので\n\\[-2\\leqq\\log_9x\\leqq0\\]\nよって $\\boldsymbol{\\dfrac1{81}\\leqq x\\leqq1}$．\n\n(3) 真数条件は\n\\[x^2+2x-3=(x+3)(x-1)>0,\\qquad x+1>0\\]\nより $x>1$．\\\\\n$\\dfrac12=\\log_93$，$\\log_3(x+1)=\\log_9(x+1)^2$ なので\n\\[\\log_9\\{3(x^2+2x-3)\\}\\leqq\\log_9(x+1)^2\\]\n底 $9>1$ なので\n\\[\\begin{aligned}3x^2+6x-9&\\leqq x^2+2x+1\\\\2x^2+4x-10&\\leqq0\\\\x^2+2x-5&\\leqq0\\\\-1-\\sqrt6&\\leqq x\\leqq-1+\\sqrt6\\end{aligned}\\]\n$x>1$ とあわせて $\\boldsymbol{1<x\\leqq-1+\\sqrt6}$．"
    }
   ],
   "idea": {
@@ -591,7 +610,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "真数条件 $x>-1$（$x+a=(x+1)^2>0$ は自動的に成立）．方程式は $(x+1)^2=x+a$，$f(x)=x^2+x+1-a=0$．\n$x>-1$ に異なる2解：判別式 $4a-3>0$，軸 $-\\frac12>-1$，$f(-1)=1-a>0$．\n$\\boldsymbol{\\dfrac34<a<1}$．"
+    "tex": "真数条件は $x+1>0$ かつ $x+a>0$．\\\\\n右辺を底2に直すと\n\\[\\log_4(x+a)=\\dfrac{\\log_2(x+a)}{2}\\]\nなので，方程式は\n\\[\\begin{aligned}2\\log_2(x+1)&=\\log_2(x+a)\\\\(x+1)^2&=x+a\\end{aligned}\\]\nこのとき $x+a=(x+1)^2>0$ は自動的に成り立つ．\\\\\nよって，$x>-1$ の範囲で\n\\[f(x)=x^2+x+1-a=0\\]\nが異なる2つの解をもつ条件を求めればよい．\\\\\n$y=f(x)$ のグラフで考える．\n\n判別式について\n\\[1-4(1-a)=4a-3>0\\]\nより $a>\\dfrac34$．\n\n軸について，$x=-\\dfrac12>-1$ は常に成り立つ．\n\n端の値について\n\\[f(-1)=1-1+1-a=1-a>0\\]\nより $a<1$．\n\nよって $\\boldsymbol{\\dfrac34<a<1}$．"
    }
   ],
   "idea": {
@@ -638,7 +657,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $ab=\\log_25\\cdot\\log_53=\\log_23$．$2^{ab}=\\boldsymbol3$．\n\n(2) $\\frac{a+1}{ab}=\\frac{\\log_210}{\\log_23}=\\log_310$．$3^{\\log_310}=\\boldsymbol{10}$．\n\n(3) $\\log_245=2\\log_23+\\log_25=2ab+a$，$\\log_230=1+ab+a$．$\\boldsymbol{\\dfrac{2ab+a}{ab+a+1}}$．"
+    "tex": "(1) 底の変換公式より\n\\[\\begin{aligned}ab&=\\log_25\\cdot\\log_53\\\\&=\\log_25\\cdot\\dfrac{\\log_23}{\\log_25}\\\\&=\\log_23\\end{aligned}\\]\nよって\n\\[2^{ab}=2^{\\log_23}=\\boldsymbol3\\]\n\n(2) 指数を計算すると\n\\[\\begin{aligned}\\dfrac{a+1}{ab}&=\\dfrac{\\log_25+\\log_22}{\\log_23}\\\\&=\\dfrac{\\log_210}{\\log_23}\\\\&=\\log_310\\end{aligned}\\]\nよって\n\\[3^{\\frac{a+1}{ab}}=3^{\\log_310}=\\boldsymbol{10}\\]\n\n(3) 底を2にそろえる．(1) より $\\log_23=ab$ なので\n\\[\\begin{aligned}\\log_245&=\\log_2(3^2\\cdot5)\\\\&=2\\log_23+\\log_25\\\\&=2ab+a\\end{aligned}\\]\n\\[\\begin{aligned}\\log_230&=\\log_2(2\\cdot3\\cdot5)\\\\&=1+ab+a\\end{aligned}\\]\nよって\n\\[\\log_{30}45=\\dfrac{\\log_245}{\\log_230}=\\boldsymbol{\\dfrac{2ab+a}{ab+a+1}}\\]"
    }
   ],
   "idea": {
@@ -685,7 +704,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\frac1x=\\log_a12$，$\\frac1y=\\log_a18$．\n\n(1) $\\log_a216=3$，$a^3=216$，$\\boldsymbol{a=6}$．\n\n(2) $\\log_a\\frac{144}{18}=\\log_a8=3$，$\\boldsymbol{a=2}$．"
+    "tex": "$a\\neq1$ より $x\\neq0$，$y\\neq0$ である．\\\\\n$12^x=a$ の両辺の，底 $a$ の対数をとると\n\\[\\begin{aligned}x\\log_a12&=1\\\\\\dfrac1x&=\\log_a12\\end{aligned}\\]\n同様に $18^y=a$ より\n\\[\\dfrac1y=\\log_a18\\]\n\n(1) 条件より\n\\[\\begin{aligned}\\log_a12+\\log_a18&=3\\\\\\log_a216&=3\\\\a^3&=216\\end{aligned}\\]\nよって $\\boldsymbol{a=6}$．\n\n(2) 条件より\n\\[\\begin{aligned}2\\log_a12-\\log_a18&=3\\\\\\log_a\\dfrac{144}{18}&=3\\\\\\log_a8&=3\\\\a^3&=8\\end{aligned}\\]\nよって $\\boldsymbol{a=2}$．"
    }
   ],
   "idea": {
@@ -732,7 +751,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x>0,\\ x\\neq1,\\ y>0$．\n\n(1) $x>1$ のとき $\\log_xy<\\log_xx\\iff y<x$．$0<x<1$ のとき $y>x$．\n\\textbf{$x>1$ かつ $0<y<x$，または $0<x<1$ かつ $y>x$ の部分}（境界は含まない）．\n\n(2) さらに $y\\neq1$．$t=\\log_xy\\ (\\neq0)$ として $t+\\frac1t>2\\iff\\frac{(t-1)^2}t>0\\iff t>0,\\ t\\neq1$．\n$t>0\\iff(x-1)(y-1)>0$，$t\\neq1\\iff y\\neq x$．\n\\textbf{$x>1,\\ y>1$ または $0<x<1,\\ 0<y<1$ の部分から，直線 $y=x$ を除いたもの}．"
+    "tex": "底と真数の条件より\n\\[x>0,\\qquad x\\neq1,\\qquad y>0\\]\n\n(1) $1=\\log_xx$ なので，不等式は\n\\[\\log_xy<\\log_xx\\]\n底 $x$ で場合分けする．\n\n(i) $x>1$ のとき\\\\\n大小はそのままで $y<x$．\n\n(ii) $0<x<1$ のとき\\\\\n大小が逆になり $y>x$．\n\nよって求める領域は\\\\\n\\textbf{$x>1$ かつ $0<y<x$，または $0<x<1$ かつ $y>x$ の部分}（境界は含まない）．\n\n(2) $\\log_yx$ があるので，さらに $y\\neq1$．\\\\\n$t=\\log_xy$ とおくと，$t\\neq0$ で\n\\[\\begin{aligned}t+\\dfrac1t&>2\\\\\\dfrac{t^2-2t+1}{t}&>0\\\\\\dfrac{(t-1)^2}{t}&>0\\end{aligned}\\]\nこれは\n\\[t>0\\quad\\text{かつ}\\quad t\\neq1\\]\nと同じである．\\\\\n$t=\\log_xy>0$ となるのは，$x,y$ がともに1より大きいか，ともに1より小さいときで\n\\[(x-1)(y-1)>0\\]\nまた，$t\\neq1$ は $y\\neq x$ と同じである．\\\\\nよって求める領域は\\\\\n\\textbf{$x>1,\\ y>1$ または $0<x<1,\\ 0<y<1$ の部分から，直線 $y=x$ を除いたもの}（境界は含まない）．"
    }
   ],
   "idea": {
@@ -755,7 +774,40 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "x>1, 0<y<x",
+     "0<x<1, y>x"
+    ],
+    "view": [
+     -0.5,
+     3,
+     -0.5,
+     3
+    ],
+    "title": "(1) の領域",
+    "note": "境界は含まない．"
+   },
+   {
+    "mode": "2d",
+    "exprs": [
+     "x>1, y>1",
+     "0<x<1, 0<y<1",
+     "y=x"
+    ],
+    "view": [
+     -0.5,
+     3,
+     -0.5,
+     3
+    ],
+    "title": "(2) の領域",
+    "note": "直線 $y=x$ 上の点と境界は含まない．"
+   }
+  ]
  },
  {
   "id": "II-LOG-017",
@@ -776,7 +828,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $5^4=625<2^{10}=1024<5^5$ より $0.4<\\log_52<0.5$．小数第1位は $\\boldsymbol4$．\n\n(2) $3^{17}=129140163$，$7^{10}=282475249$，$3^{18}=387420489$ より $3^{17}<7^{10}<3^{18}$，$1.7<\\log_37<1.8$．小数第1位は $\\boldsymbol7$．"
+    "tex": "(1) $5^4=625$，$2^{10}=1024$，$5^5=3125$ なので\n\\[5^4<2^{10}<5^5\\]\n底5の対数をとると\n\\[\\begin{aligned}4&<10\\log_52<5\\\\0.4&<\\log_52<0.5\\end{aligned}\\]\nよって小数第1位の数字は $\\boldsymbol4$．\n\n(2) 計算すると\n\\[3^{17}=129140163,\\quad7^{10}=282475249,\\quad3^{18}=387420489\\]\nなので\n\\[3^{17}<7^{10}<3^{18}\\]\n底3の対数をとると\n\\[\\begin{aligned}17&<10\\log_37<18\\\\1.7&<\\log_37<1.8\\end{aligned}\\]\nよって小数第1位の数字は $\\boldsymbol7$．"
    }
   ],
   "idea": {
@@ -823,7 +875,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$t=\\log_ab$ とおくと $1<t<2$．4つは $t,\\ \\frac1t,\\ t-1,\\ \\frac1t-1$．\n\n(1) $t\\in(1,2)$ より $\\frac1t\\in(\\frac12,1)$，$t-1\\in(0,1)$，$\\frac1t-1\\in(-\\frac12,0)$．\n$t>1$ で他は1未満，$\\frac1t-1<0$ で他は正．$\\blacksquare$\n\n(2) $\\frac1t>t-1\\iff t^2-t-1<0\\iff t<\\frac{1+\\sqrt5}2$．\n$\\boldsymbol{b<a^{\\frac{1+\\sqrt5}2}}$．"
+    "tex": "$t=\\log_ab$ とおく．\\\\\n$a>1$ で $a<b<a^2$ なので，底 $a$ の対数をとると\n\\[1<t<2\\]\n4つの数を $t$ で表すと\n\\[\\log_ab=t,\\qquad\\log_ba=\\dfrac1t\\]\n\\[\\log_a\\dfrac ba=\\log_ab-1=t-1\\]\n\\[\\log_b\\dfrac ab=\\log_ba-1=\\dfrac1t-1\\]\n\n(1) $\\log_ab$ のとりうる範囲は $\\boldsymbol{1<\\log_ab<2}$．\\\\\n$1<t<2$ より\n\\[\\dfrac12<\\dfrac1t<1,\\qquad0<t-1<1,\\qquad-\\dfrac12<\\dfrac1t-1<0\\]\n$t>1$ で，他の3つはすべて1未満なので，$\\log_ab$ が最大．\\\\\n$\\dfrac1t-1<0$ で，他の3つはすべて正なので，$\\log_b\\dfrac ab$ が最小．$\\blacksquare$\n\n(2) $\\log_ba>\\log_a\\dfrac ba$ は\n\\[\\dfrac1t>t-1\\]\n$t>0$ なので，両辺に $t$ を掛けて\n\\[\\begin{aligned}1&>t^2-t\\\\t^2-t-1&<0\\\\\\dfrac{1-\\sqrt5}2&<t<\\dfrac{1+\\sqrt5}2\\end{aligned}\\]\n$1<t<2$ とあわせて\n\\[1<t<\\dfrac{1+\\sqrt5}2\\]\n（$1<\\dfrac{1+\\sqrt5}2<2$ である．）\\\\\n$\\log_ab<\\dfrac{1+\\sqrt5}2$ で，底 $a>1$ なので\\\\\n求める条件は $\\boldsymbol{b<a^{\\frac{1+\\sqrt5}2}}$．"
    }
   ],
   "idea": {
@@ -870,7 +922,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $t=3^x+3^{2-x}\\geqq2\\sqrt{3^2}=6$（等号は $x=1$）．$9^x+9^{2-x}=t^2-18$．\n$y=t^2-18-14t-13=(t-7)^2-80$．\n$t=7$ で最小値 $\\boldsymbol{-80}$．$3^x+\\frac9{3^x}=7$ より $3^x=\\frac{7\\pm\\sqrt{13}}2$，$\\boldsymbol{x=\\log_3\\dfrac{7\\pm\\sqrt{13}}2}$．\n\n(2) $t>6$ の各値に $x$ は2個，$t=6$ に1個対応．$y=(t-7)^2-80$ が $t>6$ で異なる2つの $t$ をもつのは $-80<k<y(6)=-79$．\n$\\boldsymbol{-80<k<-79}$．"
+    "tex": "(1) $t=3^x+3^{2-x}$ とおく．\\\\\n相加平均と相乗平均の関係より\n\\[t\\geqq2\\sqrt{3^x\\cdot3^{2-x}}=2\\sqrt{3^2}=6\\]\n等号は $3^x=3^{2-x}$，すなわち $x=1$ のとき．\\\\\nまた\n\\[\\begin{aligned}t^2&=9^x+2\\cdot3^2+9^{2-x}\\end{aligned}\\]\nなので，$9^x+9^{2-x}=t^2-18$．\\\\\nよって\n\\[\\begin{aligned}y&=t^2-18-14t-13\\\\&=t^2-14t-31\\\\&=(t-7)^2-80\\end{aligned}\\]\n$t=7\\ (\\geqq6)$ で最小値 $\\boldsymbol{-80}$ をとる．\\\\\nこのとき $X=3^x$ とおくと\n\\[\\begin{aligned}X+\\dfrac9X&=7\\\\X^2-7X+9&=0\\\\X&=\\dfrac{7\\pm\\sqrt{13}}2\\end{aligned}\\]\nどちらも正なので $\\boldsymbol{x=\\log_3\\dfrac{7\\pm\\sqrt{13}}2}$．\n\n(2) $t$ と $x$ の対応を調べる．\\\\\n$X+\\dfrac9X=t$ すなわち $X^2-tX+9=0$ の正の解の個数を考えると\\\\\n$t>6$ のとき $x$ は2個，$t=6$ のとき $x$ は1個．\\\\\nよって，$x$ が異なる4つになるのは，$(t-7)^2-80=k$ が $t>6$ の範囲に異なる2つの解をもつときである．\\\\\n$y=(t-7)^2-80$ のグラフは $t=7$ で最小値 $-80$ をとり\n\\[y(6)=(6-7)^2-80=-79\\]\nなので，条件は\n\\[-80<k<-79\\]\nよって $\\boldsymbol{-80<k<-79}$．"
    }
   ],
   "idea": {
@@ -918,7 +970,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\log_{10}3^{100}=47.71$．$\\boldsymbol{48}$ 桁．$\\log_{10}5=1-0.3010=0.6990\\leqq0.71<\\log_{10}6=0.7781$ より最高位は $\\boldsymbol5$．\n$3^n$ の一の位は $3,9,7,1$ の周期4で，$100$ は4の倍数なので $\\boldsymbol1$．\n\n(2) $30(\\log_{10}2-2\\log_{10}3)=30\\times(-0.6532)=-19.596=-20+0.404$．\n小数第 $\\boldsymbol{20}$ 位に初めて0でない数字が現れる．$\\log_{10}2=0.3010\\leqq0.404<\\log_{10}3$ より数字は $\\boldsymbol2$．"
+    "tex": "(1) 常用対数をとると\n\\[\\log_{10}3^{100}=100\\times0.4771=47.71\\]\nよって $3^{100}$ は $\\boldsymbol{48}$ 桁．\\\\\n最高位は $10^{0.71}$ の整数部分である．\n\\[\\log_{10}5=1-\\log_{10}2=0.6990\\]\n\\[\\log_{10}6=\\log_{10}2+\\log_{10}3=0.7781\\]\nなので\n\\[\\log_{10}5<0.71<\\log_{10}6\\]\nよって最高位の数字は $\\boldsymbol5$．\\\\\n一の位について，$3^n$ の一の位は $3,9,7,1$ をくり返す（周期4）．\\\\\n$100$ は4の倍数なので，一の位の数字は $\\boldsymbol1$．\n\n(2) 常用対数をとると\n\\[\\begin{aligned}\\log_{10}\\Bigl(\\dfrac29\\Bigr)^{30}&=30(\\log_{10}2-2\\log_{10}3)\\\\&=30\\times(0.3010-0.9542)\\\\&=30\\times(-0.6532)\\\\&=-19.596\\\\&=-20+0.404\\end{aligned}\\]\nよって\n\\[\\Bigl(\\dfrac29\\Bigr)^{30}=10^{0.404}\\times10^{-20}\\]\n$1<10^{0.404}<10$ なので，小数第 $\\boldsymbol{20}$ 位に初めて0でない数字が現れる．\\\\\nまた\n\\[\\log_{10}2=0.3010<0.404<0.4771=\\log_{10}3\\]\nより $2<10^{0.404}<3$．\\\\\nよってその数字は $\\boldsymbol2$．"
    }
   ],
   "idea": {
@@ -962,7 +1014,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $y^{\\frac2x}+y^{-\\frac2x}=X^2-2$ より $\\boldsymbol{X^2-5X+6\\leqq0}$，$2\\leqq X\\leqq3$．相加相乗より常に $X\\geqq2$ なので $\\boldsymbol{2\\leqq X\\leqq3}$．\n\n(2) $u=y^{\\frac1x}>0$：$u+\\frac1u\\leqq3\\iff\\frac{3-\\sqrt5}2\\leqq u\\leqq\\frac{3+\\sqrt5}2$．$c=\\log\\frac{3+\\sqrt5}2$ とすると $|\\log u|\\leqq c$，$\\left|\\frac{\\log y}x\\right|\\leqq c$，$|\\log y|\\leqq c|x|$．\n\\textbf{$x\\neq0$ かつ} $\\boldsymbol{\\left(\\dfrac{3-\\sqrt5}2\\right)^{|x|}\\leqq y\\leqq\\left(\\dfrac{3+\\sqrt5}2\\right)^{|x|}}$．"
+    "tex": "(1) $X=y^{\\frac1x}+y^{-\\frac1x}$ なので\n\\[X^2=y^{\\frac2x}+2+y^{-\\frac2x}\\]\nよって $y^{\\frac2x}+y^{-\\frac2x}=X^2-2$ で，不等式は\n\\[X^2-2-5X+8\\leqq0\\]\nすなわち $\\boldsymbol{X^2-5X+6\\leqq0}$．\\\\\nこれを解くと\n\\[\\begin{aligned}(X-2)(X-3)&\\leqq0\\\\2&\\leqq X\\leqq3\\end{aligned}\\]\nまた，$y^{\\frac1x}>0$ なので，相加平均と相乗平均の関係より常に $X\\geqq2$．\\\\\nよって $X$ の範囲は $\\boldsymbol{2\\leqq X\\leqq3}$．\n\n(2) $u=y^{\\frac1x}\\ (>0)$ とおくと，(1) より\n\\[u+\\dfrac1u\\leqq3\\]\n（$X\\geqq2$ は常に成り立つ．）\\\\\n両辺に $u>0$ を掛けて\n\\[\\begin{aligned}u^2-3u+1&\\leqq0\\\\\\dfrac{3-\\sqrt5}2&\\leqq u\\leqq\\dfrac{3+\\sqrt5}2\\end{aligned}\\]\nここで $\\dfrac{3-\\sqrt5}2\\cdot\\dfrac{3+\\sqrt5}2=1$ である．\\\\\n$c=\\log\\dfrac{3+\\sqrt5}2\\ (>0)$ とおくと，$\\log\\dfrac{3-\\sqrt5}2=-c$ なので，対数をとると\n\\[-c\\leqq\\log u\\leqq c\\]\n$\\log u=\\dfrac{\\log y}x$ なので\n\\[\\begin{aligned}\\Bigl|\\dfrac{\\log y}x\\Bigr|&\\leqq c\\\\|\\log y|&\\leqq c|x|\\\\-c|x|&\\leqq\\log y\\leqq c|x|\\end{aligned}\\]\n$e^{c}=\\dfrac{3+\\sqrt5}2$，$e^{-c}=\\dfrac{3-\\sqrt5}2$ なので，求める点の全体は\\\\\n\\textbf{$x\\neq0$ かつ} $\\boldsymbol{\\left(\\dfrac{3-\\sqrt5}2\\right)^{|x|}\\leqq y\\leqq\\left(\\dfrac{3+\\sqrt5}2\\right)^{|x|}}$．\\\\\n（$\\log$ は自然対数とした．）"
    }
   ],
   "idea": {
@@ -1006,7 +1058,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$b=3^{\\log_34+\\log_3\\frac32}=6$．$5^{\\frac34}<4$（$5^3=125<256=4^4$），$2^{\\sqrt6}>2^2=4$．\n$2^{\\sqrt6}<2^{2.5}=\\sqrt{32}<6$（$\\sqrt6<2.5$）．\n$3^{\\sqrt3}>3^{1.7}$ で，$3^{1.7}>6\\iff3^{17}>6^{10}\\iff3^7>2^{10}$（$2187>1024$）．\n$\\boldsymbol{\\sqrt[4]{5^3}<2^{\\sqrt6}<b<3^{\\sqrt3}}$．"
+    "tex": "まず $b$ を計算する．\\\\\n$\\log_916=\\dfrac{\\log_316}{\\log_39}=\\dfrac{\\log_316}2=\\log_34$ なので\n\\[\\begin{aligned}b&=3^{\\log_34+\\log_3\\frac32}\\\\&=3^{\\log_36}\\\\&=6\\end{aligned}\\]\n\n$\\sqrt[4]{5^3}$ と $2^{\\sqrt6}$ を比べる．\\\\\n$5^3=125<256=4^4$ より\n\\[\\sqrt[4]{5^3}<4\\]\n$\\sqrt6>2$ より\n\\[2^{\\sqrt6}>2^2=4\\]\nよって $\\sqrt[4]{5^3}<2^{\\sqrt6}$．\n\n$2^{\\sqrt6}$ と $b=6$ を比べる．\\\\\n$\\sqrt6<2.5$（$6<6.25$）なので\n\\[2^{\\sqrt6}<2^{2.5}=\\sqrt{32}<\\sqrt{36}=6\\]\nよって $2^{\\sqrt6}<b$．\n\n$b=6$ と $3^{\\sqrt3}$ を比べる．\\\\\n$\\sqrt3>1.7$（$3>2.89$）なので\n\\[3^{\\sqrt3}>3^{1.7}\\]\nここで，10乗して比べると\n\\[\\begin{aligned}3^{1.7}>6&\\iff3^{17}>6^{10}=2^{10}\\cdot3^{10}\\\\&\\iff3^7>2^{10}\\end{aligned}\\]\n$3^7=2187>1024=2^{10}$ なので，$3^{1.7}>6$．\\\\\nよって $b<3^{\\sqrt3}$．\n\n以上より $\\boldsymbol{\\sqrt[4]{5^3}<2^{\\sqrt6}<b<3^{\\sqrt3}}$．"
    }
   ],
   "idea": {
@@ -1054,7 +1106,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\log_{10}5=0.69897$，$\\log_25=\\frac{0.69897}{0.30103}=2.3219\\cdots$．$5^m$ 以下の項の個数は $m+[m\\log_25]$．\n$m=301$：$301+[698.9\\cdots]=999$．$5^{301}$ が第999項．\n$\\log_{10}2^{699}=210.42\\cdots$，$\\log_{10}5^{301}=210.39\\cdots$，$\\log_{10}5^{302}=211.09\\cdots$ より次の項は $2^{699}$．\n第1000項は \\textbf{等比数列 $2,4,8,\\dots$ の第699項}（$2^{699}$）．"
+    "tex": "2つの数列の項は $2^n$ と $5^m$ である．\\\\\nまず\n\\[\\log_{10}5=1-0.30103=0.69897\\]\n\\[\\log_25=\\dfrac{\\log_{10}5}{\\log_{10}2}=\\dfrac{0.69897}{0.30103}=2.3219\\cdots\\]\n$5^m$ 以下の項の個数を数える．\\\\\n$5^m$ 以下の $5$ の累乗は $m$ 個．\\\\\n$2^n\\leqq5^m$ となる $n$ は $n\\leqq m\\log_25$ なので $[m\\log_25]$ 個．\\\\\n（$2^n=5^m$ となることはない．）\\\\\nよって $5^m$ は全体の\n\\[m+[m\\log_25]\\]\n番目の項である．\\\\\n$m=301$ とすると\n\\[\\begin{aligned}301\\times2.3219\\cdots&=698.9\\cdots\\\\301+698&=999\\end{aligned}\\]\nよって $5^{301}$ が第999項で，$2^{698}<5^{301}$ である．\\\\\n次の項の候補は $2^{699}$ と $5^{302}$ で\n\\[\\log_{10}2^{699}=699\\times0.30103=210.41\\cdots\\]\n\\[\\log_{10}5^{301}=301\\times0.69897=210.38\\cdots\\]\n\\[\\log_{10}5^{302}=302\\times0.69897=211.08\\cdots\\]\nなので\n\\[5^{301}<2^{699}<5^{302}\\]\nよって第1000項は $2^{699}$ である．\\\\\nすなわち \\textbf{等比数列 $2,4,8,\\dots$ の第699項}（$2^{699}$）．"
    }
   ],
   "idea": {
@@ -1098,7 +1150,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$0\\leqq x\\leqq1$ のとき $s=4^x$ は $[1,4]$ のすべての値，$0\\leqq y\\leqq1$ のとき $w=2^y$ は $[1,2]$ のすべての値をとる．①は $b=s-w$．\n\n(1) $s-w$ のとり得る値の範囲で，$1-2\\leqq b\\leqq4-1$．$\\boldsymbol{-1\\leqq b\\leqq3}$．\n\n(2) 任意の $s\\in[1,4]$ に対し $w=s-b\\in[1,2]$ となることが条件．すなわち $s-2\\leqq b\\leqq s-1$ がすべての $s\\in[1,4]$ で成り立つことで，$b\\geqq4-2=2$ かつ $b\\leqq1-1=0$．これは矛盾するので，\\textbf{そのような $b$ は存在しない}．\n\n(3) 任意の $w\\in[1,2]$ に対し $s=b+w\\in[1,4]$ となることが条件．$1-w\\leqq b\\leqq4-w$ がすべての $w\\in[1,2]$ で成り立つことで，$b\\geqq0$ かつ $b\\leqq2$．$\\boldsymbol{0\\leqq b\\leqq2}$．\n\n(4) $y=x-1$ より $2^y=\\frac{2^x}2$．$t=2^x$ は正の実数全体を動き，$b=t^2-\\frac t2=\\left(t-\\frac14\\right)^2-\\frac1{16}$．$t>0$ での値域は $\\left[-\\frac1{16},\\infty\\right)$（$t=\\frac14$ で最小）．$\\boldsymbol{b\\geqq-\\dfrac1{16}}$．"
+    "tex": "$s=4^x$，$w=2^y$ とおくと，①は\n\\[b=s-w\\]\n$0\\leqq x\\leqq1$ のとき，$s$ は $1\\leqq s\\leqq4$ のすべての値をとる．\\\\\n$0\\leqq y\\leqq1$ のとき，$w$ は $1\\leqq w\\leqq2$ のすべての値をとる．\n\n(1) $s,w$ はそれぞれ独立に動くので，$s-w$ のとりうる値の範囲は\n\\[1-2\\leqq s-w\\leqq4-1\\]\nよって $\\boldsymbol{-1\\leqq b\\leqq3}$．\n\n(2) 条件は，$1\\leqq s\\leqq4$ のどの $s$ に対しても\n\\[w=s-b\\quad\\text{が}\\quad1\\leqq w\\leqq2\\]\nを満たすことである．\\\\\nすなわち\n\\[s-2\\leqq b\\leqq s-1\\]\nがすべての $s\\ (1\\leqq s\\leqq4)$ で成り立つことで\n\\[b\\geqq4-2=2\\quad\\text{かつ}\\quad b\\leqq1-1=0\\]\nこれは矛盾する．\\\\\nよって\\textbf{そのような $b$ は存在しない}．\n\n(3) 条件は，$1\\leqq w\\leqq2$ のどの $w$ に対しても\n\\[s=b+w\\quad\\text{が}\\quad1\\leqq s\\leqq4\\]\nを満たすことである．\\\\\nすなわち\n\\[1-w\\leqq b\\leqq4-w\\]\nがすべての $w\\ (1\\leqq w\\leqq2)$ で成り立つことで\n\\[b\\geqq1-1=0\\quad\\text{かつ}\\quad b\\leqq4-2=2\\]\nよって $\\boldsymbol{0\\leqq b\\leqq2}$．\n\n(4) $y=x-1$ より\n\\[2^y=2^{x-1}=\\dfrac{2^x}2\\]\n$t=2^x$ とおくと，$t$ は正の実数全体を動き\n\\[\\begin{aligned}b&=t^2-\\dfrac t2\\\\&=\\Bigl(t-\\dfrac14\\Bigr)^2-\\dfrac1{16}\\end{aligned}\\]\n$t>0$ では，$t=\\dfrac14$ で最小値 $-\\dfrac1{16}$ をとり，限りなく大きくなる．\\\\\nよって $b$ のとりうる値の範囲は $\\boldsymbol{b\\geqq-\\dfrac1{16}}$．"
    }
   ],
   "idea": {
@@ -1147,7 +1199,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x,y>0$，$x,y\\neq1$．$u=\\log_xy$ で $u+\\frac1u=\\frac{10}3$，$u=3,\\frac13$．\n$u=3$：$y=x^3$．$x^{x^3}=(x^3)^x$ より $x^3\\log x=3x\\log x$，$x^2=3$．$x=\\sqrt3$，$y=3\\sqrt3$．$u=\\frac13$ は $x,y$ を入れ替えたもの．\n$\\boldsymbol{(x,y)=(\\sqrt3,3\\sqrt3),(3\\sqrt3,\\sqrt3)}$．\n\n(2) $X=2^x$，$Y=3^y$，$Z=5^z$（正）．$X+Y+Z=12$，$X+2Y-Z=6$．\n加えて $Y=\\frac{18-2X}3$，$Z=\\frac{18-X}3$．$Y>0$ より $X<9$．$\\boldsymbol{0<2^x<9}$．\n$X^2+3Y+3Z=X^2-3X+36$（$0<X<9$）．$\\boldsymbol{\\dfrac{135}4\\leqq4^x+3^{y+1}+3\\cdot5^z<90}$．"
+    "tex": "(1) 真数条件と底の条件から\n\\[x>0,\\ y>0,\\ x\\neq1,\\ y\\neq1\\]\n$u=\\log_xy$ とおくと，$\\log_yx=\\dfrac1u$ なので\n\\[u+\\dfrac1u=\\dfrac{10}3\\]\n両辺に $3u$ を掛けて\n\\[\\begin{aligned}3u^2-10u+3&=0\\\\(3u-1)(u-3)&=0\\end{aligned}\\]\nよって $u=3,\\ \\dfrac13$ である．\n\n(i) $u=3$ のとき\\\\\n$y=x^3$ である．$x^y=y^x$ に代入すると\n\\[x^{x^3}=(x^3)^x\\]\n両辺の対数をとると\n\\[\\begin{aligned}x^3\\log x&=3x\\log x\\\\x(x^2-3)\\log x&=0\\end{aligned}\\]\n$x>0$，$x\\neq1$ より $\\log x\\neq0$ なので\n\\[x^2=3\\]\nよって $x=\\sqrt3$，$y=(\\sqrt3)^3=3\\sqrt3$．\n\n(ii) $u=\\dfrac13$ のとき\\\\\n$\\log_yx=3$ なので，(i) で $x$ と $y$ を入れ替えたものになる．\\\\\nよって $x=3\\sqrt3$，$y=\\sqrt3$．\n\n以上より $\\boldsymbol{(x,y)=(\\sqrt3,3\\sqrt3),(3\\sqrt3,\\sqrt3)}$．\n\n(2) $X=2^x$，$Y=3^y$，$Z=5^z$ とおく．これらはすべて正である．\\\\\n条件は\n\\[X+Y+Z=12,\\qquad X+2Y-Z=6\\]\n2式を加えると\n\\[\\begin{aligned}2X+3Y&=18\\\\Y&=\\dfrac{18-2X}3\\end{aligned}\\]\n第1式に代入して\n\\[\\begin{aligned}Z&=12-X-\\dfrac{18-2X}3\\\\&=\\dfrac{18-X}3\\end{aligned}\\]\n$Y>0$ より $X<9$，$Z>0$ より $X<18$ である．\\\\\n逆に $0<X<9$ なら $Y>0$，$Z>0$ となり，$x,y,z$ が定まる．\\\\\nよって $\\boldsymbol{0<2^x<9}$．\n\n次に，求める式を $X$ で表すと\n\\[\\begin{aligned}4^x+3^{y+1}+3\\cdot5^z&=X^2+3Y+3Z\\\\&=X^2+(18-2X)+(18-X)\\\\&=X^2-3X+36\\\\&=\\Bigl(X-\\dfrac32\\Bigr)^2+\\dfrac{135}4\\end{aligned}\\]\n$0<X<9$ の範囲で，$X=\\dfrac32$ のとき最小値 $\\dfrac{135}4$ をとる．\\\\\n$X\\to9$ のとき $81-27+36=90$ に近づくが，$90$ にはならない．\\\\\n$X\\to0$ のときは $36$ に近づく．\\\\\nよって $\\boldsymbol{\\dfrac{135}4\\leqq4^x+3^{y+1}+3\\cdot5^z<90}$．"
    }
   ],
   "idea": {
@@ -1195,7 +1247,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$a=1$ なら $72^w=1^x=1$，$w=0$ で不適．よって $2\\leqq a\\leqq b\\leqq c$．\n$a^x=72^w$ の対数をとって $x\\log a=w\\log72$，$\\frac1x=\\frac{\\log a}{w\\log72}$．同様に $\\frac1y=\\frac{\\log b}{w\\log72}$，$\\frac1z=\\frac{\\log c}{w\\log72}$ で，条件は $\\log a+\\log b+\\log c=\\log72$，すなわち $abc=72$．\n逆に $2\\leqq a\\leqq b\\leqq c$，$abc=72$ なら，$w=1$，$x=\\frac{\\log72}{\\log a}$，$y=\\frac{\\log72}{\\log b}$，$z=\\frac{\\log72}{\\log c}$（いずれも0でない）とすれば条件をみたす．\n$a^3\\leqq abc=72$ より $a\\leqq4$．$a=2$：$bc=36$，$2\\leqq b\\leqq c$ で $(b,c)=(2,18),(3,12),(4,9),(6,6)$．$a=3$：$bc=24$，$3\\leqq b\\leqq c$ で $(3,8),(4,6)$．$a=4$：$bc=18$，$4\\leqq b\\leqq c$ をみたすものはない．\n$\\boldsymbol{(2,2,18),(2,3,12),(2,4,9),(2,6,6),(3,3,8),(3,4,6)}$．"
+    "tex": "$a=1$ とすると\n\\[72^w=1^x=1\\]\nとなり $w=0$ で，$w\\neq0$ に反する．\\\\\nよって $2\\leqq a\\leqq b\\leqq c$ である．\n\n$a^x=72^w$ の両辺の対数をとると\n\\[x\\log a=w\\log72\\]\n$x\\neq0$，$w\\neq0$ なので\n\\[\\dfrac1x=\\dfrac{\\log a}{w\\log72}\\]\n同様に\n\\[\\dfrac1y=\\dfrac{\\log b}{w\\log72},\\qquad\\dfrac1z=\\dfrac{\\log c}{w\\log72}\\]\nこれらを $\\dfrac1x+\\dfrac1y+\\dfrac1z=\\dfrac1w$ に代入して，両辺に $w\\log72$ を掛けると\n\\[\\begin{aligned}\\log a+\\log b+\\log c&=\\log72\\\\abc&=72\\end{aligned}\\]\n\n逆に，$2\\leqq a\\leqq b\\leqq c$，$abc=72$ ならば\n\\[w=1,\\quad x=\\dfrac{\\log72}{\\log a},\\quad y=\\dfrac{\\log72}{\\log b},\\quad z=\\dfrac{\\log72}{\\log c}\\]\nとすると，いずれも $0$ でなく，条件をみたす．\\\\\nしたがって，$2\\leqq a\\leqq b\\leqq c$，$abc=72$ をみたす組を求めればよい．\n\n$a^3\\leqq abc=72$ より $a\\leqq4$ である．\n\n(i) $a=2$ のとき\\\\\n$bc=36$，$2\\leqq b\\leqq c$ なので\n\\[(b,c)=(2,18),\\ (3,12),\\ (4,9),\\ (6,6)\\]\n\n(ii) $a=3$ のとき\\\\\n$bc=24$，$3\\leqq b\\leqq c$ なので\n\\[(b,c)=(3,8),\\ (4,6)\\]\n\n(iii) $a=4$ のとき\\\\\n$bc=18$，$4\\leqq b\\leqq c$ である．\\\\\n$b^2\\leqq bc=18$ より $b=4$ であるが，$c=\\dfrac{18}4$ は整数でない．\\\\\nよって，みたすものはない．\n\n以上より\n\\[\\boldsymbol{(2,2,18),(2,3,12),(2,4,9),(2,6,6),(3,3,8),(3,4,6)}\\]"
    }
   ],
   "idea": {
@@ -1243,7 +1295,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\boldsymbol{1<u<2}$．$\\boldsymbol{P=2u-1,\\ Q=\\dfrac2u,\\ R=u}$．\n\n(2) $P-R=u-1>0$．$P-Q=\\frac{2u^2-u-2}u$ は $u>\\frac{1+\\sqrt{17}}4$ で正．$Q-R=\\frac{2-u^2}u$ は $u<\\sqrt2$ で正．\n\\begin{itemize}\n  \\item $1<u<\\frac{1+\\sqrt{17}}4$：$\\boldsymbol{Q>P>R}$．$u=\\frac{1+\\sqrt{17}}4$：$Q=P>R$．\n  \\item $\\frac{1+\\sqrt{17}}4<u<\\sqrt2$：$\\boldsymbol{P>Q>R}$．$u=\\sqrt2$：$P>Q=R$．\n  \\item $\\sqrt2<u<2$：$\\boldsymbol{P>R>Q}$．\n\\end{itemize}"
+    "tex": "(1) $1<x$ なので，底 $x$ の対数は増加関数である．\\\\\n$x<y<x^2$ の各辺の $\\log_x$ をとると\n\\[1<\\log_xy<2\\]\nよって $\\boldsymbol{1<u<2}$．\n\n$P$ を $u$ で表すと\n\\[\\begin{aligned}P&=\\log_xy^2-\\log_xx\\\\&=2u-1\\end{aligned}\\]\n底の変換により $\\log_yx=\\dfrac1{\\log_xy}=\\dfrac1u$ なので\n\\[\\begin{aligned}Q&=2\\log_yx\\\\&=\\dfrac2u\\end{aligned}\\]\nまた $R=u$ である．\\\\\nよって $\\boldsymbol{P=2u-1,\\ Q=\\dfrac2u,\\ R=u}$．\n\n(2) 差をとって符号を調べる．$u>0$ に注意する．\\\\\nまず\n\\[P-R=u-1>0\\]\nなので，つねに $P>R$ である．\\\\\n次に\n\\[\\begin{aligned}P-Q&=2u-1-\\dfrac2u\\\\&=\\dfrac{2u^2-u-2}u\\end{aligned}\\]\n$2u^2-u-2=0$ の正の解は $u=\\dfrac{1+\\sqrt{17}}4$ なので，\\\\\n$P-Q$ は $u>\\dfrac{1+\\sqrt{17}}4$ で正，$u<\\dfrac{1+\\sqrt{17}}4$ で負である．\\\\\nさらに\n\\[\\begin{aligned}Q-R&=\\dfrac2u-u\\\\&=\\dfrac{2-u^2}u\\end{aligned}\\]\nなので，$Q-R$ は $u<\\sqrt2$ で正，$u>\\sqrt2$ で負である．\\\\\nここで，$\\sqrt{17}<4\\sqrt2-1$（両辺を2乗すると $17<33-8\\sqrt2$）より\n\\[1<\\dfrac{1+\\sqrt{17}}4<\\sqrt2<2\\]\n\n(i) $1<u<\\dfrac{1+\\sqrt{17}}4$ のとき\\\\\n$P<Q$，$P>R$ なので $\\boldsymbol{Q>P>R}$．\n\n(ii) $u=\\dfrac{1+\\sqrt{17}}4$ のとき\\\\\n$Q=P>R$．\n\n(iii) $\\dfrac{1+\\sqrt{17}}4<u<\\sqrt2$ のとき\\\\\n$P>Q$，$Q>R$ なので $\\boldsymbol{P>Q>R}$．\n\n(iv) $u=\\sqrt2$ のとき\\\\\n$P>Q=R$．\n\n(v) $\\sqrt2<u<2$ のとき\\\\\n$P>R$，$Q<R$ なので $\\boldsymbol{P>R>Q}$．"
    }
   ],
   "idea": {
@@ -1287,7 +1339,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x>-1$ で $f(x)<x\\iff x+1<2^x$．$h(x)=2^x-x-1$ とおくと $h'(x)=2^x\\log2-1$ は増加関数で，ある $x_0$ を境に負から正に変わる．よって $h$ は $x\\leqq x_0$ で減少，$x\\geqq x_0$ で増加．$h(0)=h(1)=0$ より $0<x_0<1$ で，$h>0$（$x<0$），$h<0$（$0<x<1$），$h>0$（$x>1$）．$\\boldsymbol{-1<x<0\\ \\text{または}\\ x>1}$．\n\n(2) $\\boldsymbol{f^{-1}(x)=2^x-1}$．\n\n(3) $f(x)=y$ とすると $f(y)=x$．$x<y$ なら $f(x)<f(y)$，すなわち $y<x$ で矛盾．$x>y$ も同様．$\\blacksquare$\n$f$ は増加関数なので，$x>-1$ に対し $f^{-1}(x)\\leqq x\\iff x\\leqq f(x)$（$y=f^{-1}(x)$ とおくと $y\\leqq x\\iff f(y)\\leqq f(x)$）．\n$0\\leqq x\\leqq1$ のとき (1) より $f(x)\\geqq x\\geqq f^{-1}(x)$ で成り立つ．$-1<x<0$ または $x>1$ のとき $f(x)<x$ なので $f^{-1}(x)>x>f(x)$ で成り立たない．$\\boldsymbol{0\\leqq x\\leqq1}$．"
+    "tex": "(1) $x>-1$ のとき，底 $2>1$ なので\n\\[\\begin{aligned}f(x)<x&\\iff\\log_2(x+1)<\\log_22^x\\\\&\\iff x+1<2^x\\end{aligned}\\]\nそこで\n\\[h(x)=2^x-x-1\\]\nとおくと\n\\[h'(x)=2^x\\log2-1\\]\n$h'(x)$ は増加関数で，負から正に変わるので，ある $x_0$ を境に\\\\\n$h$ は $x\\leqq x_0$ で減少，$x\\geqq x_0$ で増加する．\\\\\nまた\n\\[h(0)=1-0-1=0,\\qquad h(1)=2-1-1=0\\]\nなので $0<x_0<1$ であり\n\\[h(x)>0\\ (x<0),\\qquad h(x)<0\\ (0<x<1),\\qquad h(x)>0\\ (x>1)\\]\n$x>-1$ と合わせて，$\\boldsymbol{-1<x<0\\ \\text{または}\\ x>1}$．\n\n(2) $y=\\log_2(x+1)$ とおくと\n\\[\\begin{aligned}x+1&=2^y\\\\x&=2^y-1\\end{aligned}\\]\n$x$ と $y$ を入れ替えて，$\\boldsymbol{f^{-1}(x)=2^x-1}$．\n\n(3) $f(x)=f^{-1}(x)$ とし，$y=f(x)$ とおく．\\\\\n$y=f^{-1}(x)$ でもあるので $f(y)=x$ である．\\\\\n$x<y$ とすると，$f$ は増加関数なので\n\\[f(x)<f(y)\\]\nすなわち $y<x$ となり矛盾する．\\\\\n$x>y$ としても同様に矛盾する．\\\\\nよって $x=y$，すなわち $f(x)=x$ である．$\\blacksquare$\n\n次に不等式を解く．真数条件から $x>-1$ である．\\\\\n不等式は $f(x)\\geqq f^{-1}(x)$ である．\\\\\n$y=f^{-1}(x)$ とおくと，$f$ は増加関数なので\n\\[f^{-1}(x)\\leqq x\\iff f(y)\\leqq f(x)\\iff x\\leqq f(x)\\]\n\n(i) $0\\leqq x\\leqq1$ のとき\\\\\nこのとき (1) より $f(x)\\geqq x$ なので，上の同値から $x\\geqq f^{-1}(x)$．\\\\\nよって\n\\[f(x)\\geqq x\\geqq f^{-1}(x)\\]\nとなり，不等式は成り立つ．\n\n(ii) $-1<x<0$ または $x>1$ のとき\\\\\nこのとき (1) より $f(x)<x$ なので，上の同値から $f^{-1}(x)>x$．\\\\\nよって\n\\[f^{-1}(x)>x>f(x)\\]\nとなり，不等式は成り立たない．\n\n以上より $\\boldsymbol{0\\leqq x\\leqq1}$．"
    }
   ],
   "idea": {
@@ -1314,7 +1366,27 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "y=ln(x+1)/ln(2), x>-1",
+     "y=2^x-1",
+     "y=x",
+     "(0,0)",
+     "(1,1)"
+    ],
+    "view": [
+     -1.5,
+     2.5,
+     -1.5,
+     2.5
+    ],
+    "title": "$y=\\log_2(x+1)$ と $y=2^x-1$",
+    "note": "$0\\leqq x\\leqq1$ で $\\log_2(x+1)\\geqq2^x-1$．交点は $(0,0)$，$(1,1)$．"
+   }
+  ]
  },
  {
   "id": "II-LOG-029",
@@ -1335,7 +1407,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $t=\\log x$，$p=\\log2$，$q=\\log5$（$p+q=1$）．$(t-p)(q-t)=t-1-p$．\n$-t^2+t-pq=t-1-p$，$t^2=1+p-pq=1+p(1-q)=1+p^2$．$t=\\pm\\sqrt{1+p^2}$．$\\boldsymbol{\\alpha\\beta=1}$．\n\n(2) $\\sqrt{1+p^2}>1$ より $\\beta>10$，$\\alpha<\\frac1{10}$．$\\boldsymbol{\\alpha<\\dfrac1{10}<2<10<\\beta}$．"
+    "tex": "(1) 真数条件から $x>0$ である．\\\\\n$\\log$ は常用対数とし\n\\[t=\\log x,\\quad p=\\log2,\\quad q=\\log5\\]\nとおく．$p+q=\\log10=1$ である．\\\\\n$\\log20=\\log2+\\log10=p+1$ なので，① は\n\\[(t-p)(q-t)=t-1-p\\]\n左辺を展開すると\n\\[\\begin{aligned}(t-p)(q-t)&=-t^2+(p+q)t-pq\\\\&=-t^2+t-pq\\end{aligned}\\]\nなので\n\\[-t^2+t-pq=t-1-p\\]\n$t^2$ について整理して，$1-q=p$ を使うと\n\\[\\begin{aligned}t^2&=1+p-pq\\\\&=1+p(1-q)\\\\&=1+p^2\\end{aligned}\\]\nよって\n\\[t=\\pm\\sqrt{1+p^2}\\]\n$t$ の値が異なる2つなので，$x=10^t$ も相異なる2つの正の実数である．\\\\\n小さい方が $\\alpha$，大きい方が $\\beta$ で\n\\[\\log\\alpha+\\log\\beta=-\\sqrt{1+p^2}+\\sqrt{1+p^2}=0\\]\nよって $\\boldsymbol{\\alpha\\beta=1}$．\n\n(2) $p=\\log2>0$ より $\\sqrt{1+p^2}>1$ なので\n\\[\\log\\beta>1,\\qquad\\log\\alpha<-1\\]\nすなわち\n\\[\\beta>10,\\qquad\\alpha<\\dfrac1{10}\\]\nよって $\\boldsymbol{\\alpha<\\dfrac1{10}<2<10<\\beta}$．"
    }
   ],
   "idea": {
@@ -1383,7 +1455,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $3^{20}\\equiv1\\pmod{100}$（$3^{10}=59049\\equiv49$，$49^2\\equiv1$），$7^4=2401\\equiv1$．$N\\equiv1+1=\\boldsymbol2$．\n\n(2) $\\log_{10}3$ の真の値は $0.47705$ 以上 $0.47715$ 未満なので $19.082\\leqq\\log3^{40}<19.086$．$\\log_{10}1.2<0.07925<0.082$，$\\log_{10}1.23\\geqq0.08985>0.086$ より $1.2\\times10^{19}<3^{40}<1.23\\times10^{19}$．$\\log7^{20}<20\\times0.84515=16.903<17$ で $7^{20}<10^{17}$．\nよって $1.2\\times10^{19}<N<1.24\\times10^{19}$．\\textbf{20桁，上2桁は12}．"
+    "tex": "(1) $100$ を法として考える．\n\\[3^{10}=59049\\equiv49\\]\nなので\n\\[\\begin{aligned}3^{20}&\\equiv49^2\\\\&=2401\\\\&\\equiv1\\end{aligned}\\]\nよって $3^{40}=(3^{20})^2\\equiv1$．\\\\\nまた\n\\[7^4=2401\\equiv1\\]\nなので $7^{20}=(7^4)^5\\equiv1$．\\\\\nしたがって\n\\[N\\equiv1+1=2\\pmod{100}\\]\n余りは $\\boldsymbol2$．\n\n(2) $\\log$ は常用対数とする．\\\\\n$\\log3$ の真の値は $0.47705$ 以上 $0.47715$ 未満なので，40倍して\n\\[19.082\\leqq\\log3^{40}<19.086\\]\n一方，$\\log1.2$ の真の値は $0.07925$ 未満，$\\log1.23$ の真の値は $0.08985$ 以上なので\n\\[\\log1.2<0.082,\\qquad\\log1.23>0.086\\]\nよって\n\\[\\log(1.2\\times10^{19})<\\log3^{40}<\\log(1.23\\times10^{19})\\]\nすなわち\n\\[1.2\\times10^{19}<3^{40}<1.23\\times10^{19}\\]\nまた，$\\log7<0.84515$ なので\n\\[\\log7^{20}<20\\times0.84515=16.903<17\\]\nよって $7^{20}<10^{17}=0.01\\times10^{19}$．\\\\\n2つを合わせて\n\\[1.2\\times10^{19}<N<1.24\\times10^{19}\\]\nしたがって \\textbf{20桁，上2桁は12}．"
    }
   ],
   "idea": {
@@ -1431,7 +1503,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$l(2^{x-y}+2^{y-z}-5)+m(2^{x-z}-6)-n(x+2y)=0$ が任意の整数で成立：$2^{x-y}+2^{y-z}=5$，$2^{x-z}=6$，$x+2y=0$．\n$u=2^{x-y}$，$v=2^{y-z}$：$u+v=5$，$uv=6$，$(u,v)=(2,3),(3,2)$．\n$(2,3)$：$x-y=1$，$x=-2y$ より $y=-\\frac13$，$x=\\frac23$，$z=-\\frac13-\\log_23$．\n$(3,2)$：$x-y=\\log_23$，$y=-\\frac{\\log_23}3$，$x=\\frac23\\log_23$，$z=-\\frac{\\log_23}3-1$．\n$\\boldsymbol{(x,y,z)=\\left(\\dfrac23,-\\dfrac13,-\\dfrac13-\\log_23\\right),\\ \\left(\\dfrac23\\log_23,-\\dfrac13\\log_23,-\\dfrac13\\log_23-1\\right)}$．"
+    "tex": "等式を $l,m,n$ について整理すると\n\\[l\\bigl(2^{x-y}+2^{y-z}-5\\bigr)+m\\bigl(2^{x-z}-6\\bigr)-n(x+2y)=0\\]\nこれがどのような整数 $l,m,n$ に対しても成り立つ．\\\\\n$(l,m,n)=(1,0,0),(0,1,0),(0,0,1)$ を代入すると，各係数が $0$ となる．\\\\\n逆に各係数が $0$ なら，等式は成り立つ．\\\\\nよって条件は\n\\[2^{x-y}+2^{y-z}=5,\\qquad2^{x-z}=6,\\qquad x+2y=0\\]\nここで\n\\[u=2^{x-y},\\qquad v=2^{y-z}\\]\nとおくと，$uv=2^{x-z}$ なので\n\\[u+v=5,\\qquad uv=6\\]\n$u,v$ は $s^2-5s+6=0$ の2解なので\n\\[(u,v)=(2,3),\\ (3,2)\\]\n\n(i) $(u,v)=(2,3)$ のとき\\\\\n$x-y=1$ と $x=-2y$ から\n\\[\\begin{aligned}-3y&=1\\\\y&=-\\dfrac13\\end{aligned}\\]\nよって $x=\\dfrac23$．\\\\\n$y-z=\\log_23$ より\n\\[z=-\\dfrac13-\\log_23\\]\n\n(ii) $(u,v)=(3,2)$ のとき\\\\\n$x-y=\\log_23$ と $x=-2y$ から\n\\[\\begin{aligned}-3y&=\\log_23\\\\y&=-\\dfrac13\\log_23\\end{aligned}\\]\nよって $x=\\dfrac23\\log_23$．\\\\\n$y-z=1$ より\n\\[z=-\\dfrac13\\log_23-1\\]\n\n以上より\n\\[\\boldsymbol{(x,y,z)=\\left(\\dfrac23,-\\dfrac13,-\\dfrac13-\\log_23\\right),\\ \\left(\\dfrac23\\log_23,-\\dfrac13\\log_23,-\\dfrac13\\log_23-1\\right)}\\]"
    }
   ],
   "idea": {
@@ -1475,7 +1547,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $2(t^3-3t)-3(t^2-2)-3t+4=2t^3-3t^2-9t+10=\\boldsymbol{(2t-5)(t-1)(t+2)}$．\n\n(2) $t\\geqq2$ より $t=\\frac52$．$2^x=2,\\frac12$．$\\boldsymbol{x=\\pm1}$．"
+    "tex": "(1) $t=2^x+2^{-x}$ とおく．$2^x\\cdot2^{-x}=1$ なので\n\\[\\begin{aligned}4^x+4^{-x}&=(2^x+2^{-x})^2-2\\\\&=t^2-2\\end{aligned}\\]\n\\[\\begin{aligned}8^x+8^{-x}&=(2^x+2^{-x})^3-3(2^x+2^{-x})\\\\&=t^3-3t\\end{aligned}\\]\nよって\n\\[\\begin{aligned}h(x)&=2(t^3-3t)-3(t^2-2)-3t+4\\\\&=2t^3-3t^2-9t+10\\end{aligned}\\]\n$t=1$ を代入すると $0$ になるので，$t-1$ で割り切れて\n\\[\\begin{aligned}2t^3-3t^2-9t+10&=(t-1)(2t^2-t-10)\\\\&=\\boldsymbol{(2t-5)(t-1)(t+2)}\\end{aligned}\\]\n\n(2) 相加平均と相乗平均の関係より\n\\[t=2^x+2^{-x}\\geqq2\\sqrt{2^x\\cdot2^{-x}}=2\\]\n$t\\geqq2$ では $t-1>0$，$t+2>0$ なので，$h(x)=0$ より\n\\[t=\\dfrac52\\]\nすなわち\n\\[2^x+2^{-x}=\\dfrac52\\]\n$X=2^x$ とおいて両辺に $2X$ を掛けると\n\\[\\begin{aligned}2X^2-5X+2&=0\\\\(2X-1)(X-2)&=0\\end{aligned}\\]\nよって $2^x=2,\\ \\dfrac12$ となり，$\\boldsymbol{x=\\pm1}$．"
    }
   ],
   "idea": {
@@ -1523,7 +1595,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$u=2^x>0$：$g(u)=4u^2-2au+3-a>0$（すべての $u>0$）．\n$a\\leqq0$：軸 $\\frac a4\\leqq0$，$g(0)=3-a>0$ で成立．$a>0$：最小値 $3-a-\\frac{a^2}4>0\\iff-6<a<2$．\n$\\boldsymbol{a<2}$．"
+    "tex": "$u=2^x$ とおくと，$x$ が実数全体を動くとき，$u$ は $u>0$ の全体を動く．\\\\\n$4^{x+1}=4u^2$，$2^{x+1}=2u$ なので，条件は\n\\[g(u)=4u^2-2au+3-a>0\\quad(u>0\\ \\text{のすべて})\\]\n平方完成すると\n\\[g(u)=4\\Bigl(u-\\dfrac a4\\Bigr)^2-\\dfrac{a^2}4-a+3\\]\n軸は $u=\\dfrac a4$ である．軸の位置で場合分けする．\n\n(i) $a\\leqq0$ のとき\\\\\n軸 $\\dfrac a4\\leqq0$ なので，$g(u)$ は $u>0$ で増加する．\\\\\n$u>0$ では\n\\[g(u)>g(0)=3-a>0\\]\nとなる．\\\\\nよって $a\\leqq0$ はすべて適する．\n\n(ii) $a>0$ のとき\\\\\n軸 $\\dfrac a4>0$ なので，最小値は $g\\Bigl(\\dfrac a4\\Bigr)$ である．条件は\n\\[\\begin{aligned}-\\dfrac{a^2}4-a+3&>0\\\\a^2+4a-12&<0\\\\(a+6)(a-2)&<0\\end{aligned}\\]\nよって $-6<a<2$ で，$a>0$ と合わせて $0<a<2$．\n\n以上より $\\boldsymbol{a<2}$．"
    }
   ],
   "idea": {
@@ -1571,7 +1643,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(1+a^x)(1+a^y)-(1+a^{\\frac{x+y}2})^2=a^x+a^y-2a^{\\frac{x+y}2}=(a^{\\frac x2}-a^{\\frac y2})^2>0$．\n\\textbf{$a>1$ のとき $f\\left(\\frac{x+y}2\\right)<\\frac{f(x)+f(y)}2$，$0<a<1$ のとき $>$}．\n\n(2) $m=\\frac{x+y}2$ とおくと $f(x)+f(y)=\\log_a\\frac{xy}{(1+x)(1+y)}$，$2f(m)=\\log_a\\frac{m^2}{(1+m)^2}$．$(1+x)(1+y)=1+2m+xy$ より\n$m^2(1+x)(1+y)-xy(1+m)^2=m^2+2m^3-xy-2mxy=(m^2-xy)(1+2m)$，$m^2-xy=\\frac{(x-y)^2}4>0$ なので $\\frac{xy}{(1+x)(1+y)}<\\frac{m^2}{(1+m)^2}$．\n\\textbf{$a>1$ のとき $f\\left(\\frac{x+y}2\\right)>\\frac{f(x)+f(y)}2$，$0<a<1$ のとき $<$}．"
+    "tex": "(1) 真数を比べる．\n\\[\\begin{aligned}&(1+a^x)(1+a^y)-\\bigl(1+a^{\\frac{x+y}2}\\bigr)^2\\\\&=1+a^x+a^y+a^{x+y}-1-2a^{\\frac{x+y}2}-a^{x+y}\\\\&=a^x+a^y-2a^{\\frac{x+y}2}\\\\&=\\bigl(a^{\\frac x2}-a^{\\frac y2}\\bigr)^2\\end{aligned}\\]\n$x\\neq y$ より $a^{\\frac x2}\\neq a^{\\frac y2}$ なので，これは正である．\\\\\nよって\n\\[\\bigl(1+a^{\\frac{x+y}2}\\bigr)^2<(1+a^x)(1+a^y)\\]\nここで\n\\[2f\\Bigl(\\dfrac{x+y}2\\Bigr)=\\log_a\\bigl(1+a^{\\frac{x+y}2}\\bigr)^2,\\qquad f(x)+f(y)=\\log_a(1+a^x)(1+a^y)\\]\n\n(i) $a>1$ のとき\\\\\n$\\log_a$ は増加関数なので，$2f\\Bigl(\\dfrac{x+y}2\\Bigr)<f(x)+f(y)$．\n\n(ii) $0<a<1$ のとき\\\\\n$\\log_a$ は減少関数なので，不等号の向きが逆になる．\n\nよって \\textbf{$a>1$ のとき $f\\left(\\dfrac{x+y}2\\right)<\\dfrac{f(x)+f(y)}2$，$0<a<1$ のとき $>$}．\n\n(2) $m=\\dfrac{x+y}2$ とおく．\n\\[f(x)+f(y)=\\log_a\\dfrac{xy}{(1+x)(1+y)},\\qquad2f(m)=\\log_a\\dfrac{m^2}{(1+m)^2}\\]\n真数の大小を比べる．$(1+x)(1+y)=1+2m+xy$ なので\n\\[\\begin{aligned}&m^2(1+x)(1+y)-xy(1+m)^2\\\\&=m^2(1+2m+xy)-xy(1+2m+m^2)\\\\&=m^2+2m^3-xy-2mxy\\\\&=(m^2-xy)(1+2m)\\end{aligned}\\]\nここで\n\\[\\begin{aligned}m^2-xy&=\\dfrac{(x+y)^2-4xy}4\\\\&=\\dfrac{(x-y)^2}4>0\\end{aligned}\\]\nで，$1+2m>0$ なので，上の式は正である．\\\\\n両辺を $(1+x)(1+y)(1+m)^2>0$ で割ると\n\\[\\dfrac{xy}{(1+x)(1+y)}<\\dfrac{m^2}{(1+m)^2}\\]\n\n(i) $a>1$ のとき\\\\\n$\\log_a$ は増加関数なので，$f(x)+f(y)<2f(m)$．\n\n(ii) $0<a<1$ のとき\\\\\n不等号の向きが逆になる．\n\nよって \\textbf{$a>1$ のとき $f\\left(\\dfrac{x+y}2\\right)>\\dfrac{f(x)+f(y)}2$，$0<a<1$ のとき $<$}．"
    }
   ],
   "idea": {
@@ -1615,7 +1687,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $L=\\log_3x$：$L+\\frac L2=3L\\cdot\\frac L3$，$L^2-\\frac32L=0$．$\\boldsymbol{x=1,\\ 3\\sqrt3}$．\n\n(2) $xy=y+x^2+3x+4$，$y=\\frac{x^2+3x+4}{x-1}=x+4+\\frac8{x-1}$（$x\\geqq2$）．$x-1=1,2,4,8$．\n$\\boldsymbol{(x,y)=(2,14),(3,11),(5,11),(9,14)}$．"
+    "tex": "(1) 真数条件は $x>0$ である．\\\\\n$L=\\log_3x$ とおくと，底の変換により\n\\[\\log_9x=\\dfrac L2,\\qquad\\log_{27}x=\\dfrac L3\\]\nなので，方程式は\n\\[\\begin{aligned}L+\\dfrac L2&=3L\\cdot\\dfrac L3\\\\L^2-\\dfrac32L&=0\\\\L\\Bigl(L-\\dfrac32\\Bigr)&=0\\end{aligned}\\]\nよって $L=0,\\ \\dfrac32$ で\n\\[x=3^0=1,\\qquad x=3^{\\frac32}=3\\sqrt3\\]\n答えは $\\boldsymbol{x=1,\\ 3\\sqrt3}$．\n\n(2) $x,y$ は自然数なので真数は正である．等式は\n\\[\\log_{10}xy=\\log_{10}(y+x^2+3x+4)\\]\nなので\n\\[xy=y+x^2+3x+4\\]\n$y$ について整理すると\n\\[(x-1)y=x^2+3x+4\\]\n$x=1$ では $0=8$ となり不適なので $x\\geqq2$ で\n\\[\\begin{aligned}y&=\\dfrac{x^2+3x+4}{x-1}\\\\&=x+4+\\dfrac8{x-1}\\end{aligned}\\]\n$y$ が整数なので，$x-1$ は $8$ の正の約数である．\n\\[x-1=1,\\ 2,\\ 4,\\ 8\\]\nそれぞれ $x=2,3,5,9$ で，$y=14,11,11,14$ となる．\\\\\nよって $\\boldsymbol{(x,y)=(2,14),(3,11),(5,11),(9,14)}$．"
    }
   ],
   "idea": {
@@ -1663,7 +1735,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$u=\\log_xy>0$：$u+\\frac1u=2$，$u=1$，$y=x$．第2式は底 $x$ にそろい $\\sin^22x=2\\sin x\\cos x=\\sin2x$．\n$0<2x<2$ で $\\sin2x>0$ より $\\sin2x=1$．$\\boldsymbol{x=y=\\dfrac\\pi4}$（$\\frac\\pi4<1$）．"
+    "tex": "$0<x<1$，$0<y<1$ なので，$u=\\log_xy>0$ である．\\\\\n$\\log_yx=\\dfrac1u$ なので，第1式は\n\\[u+\\dfrac1u=2\\]\n両辺に $u$ を掛けて\n\\[\\begin{aligned}u^2-2u+1&=0\\\\(u-1)^2&=0\\end{aligned}\\]\nよって $u=1$，すなわち $y=x$ である．\n\n第2式に $y=x$ を代入すると，底がすべて $x$ にそろう．\n\\[\\begin{aligned}2\\log_x\\sin2x&=\\log_x(2\\sin x)+\\log_x\\cos x\\\\\\log_x\\sin^22x&=\\log_x(2\\sin x\\cos x)\\\\\\log_x\\sin^22x&=\\log_x\\sin2x\\end{aligned}\\]\nよって\n\\[\\sin^22x=\\sin2x\\]\n$0<2x<2<\\pi$ より $\\sin2x>0$ なので，両辺を $\\sin2x$ で割って\n\\[\\sin2x=1\\]\n$0<2x<2$ より $2x=\\dfrac\\pi2$，すなわち $x=\\dfrac\\pi4$．\\\\\n$\\dfrac\\pi4<1$ なので条件をみたす．\\\\\nよって $\\boldsymbol{x=y=\\dfrac\\pi4}$．"
    }
   ],
   "idea": {
@@ -1711,7 +1783,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x\\neq2,-4$．$\\log_3|x-2|-\\frac12\\log_3|x+4|<\\frac12\\iff(x-2)^2<3|x+4|$．\n$x>-4$：$x^2-7x-8<0$，$-1<x<8$．$x<-4$：$x^2-x+16<0$ は解なし．$\\boldsymbol{-1<x<8,\\ x\\neq2}$．\n\n(2) $x>3$，$1<(x+1)(x-3)<16$．$x^2-2x-4>0$ かつ $x^2-2x-19<0$．$\\boldsymbol{1+\\sqrt5<x<1+2\\sqrt5}$．"
+    "tex": "(1) 真数条件は $x\\neq2$，$x\\neq-4$ である．\\\\\n底を3にそろえると\n\\[\\log_{\\frac19}|x+4|=\\dfrac{\\log_3|x+4|}{\\log_3\\frac19}=-\\dfrac12\\log_3|x+4|\\]\nなので，不等式は\n\\[\\log_3|x-2|-\\dfrac12\\log_3|x+4|<\\dfrac12\\]\n両辺を2倍して整理すると\n\\[\\begin{aligned}\\log_3(x-2)^2&<\\log_3|x+4|+1\\\\\\log_3(x-2)^2&<\\log_33|x+4|\\end{aligned}\\]\n底 $3>1$ なので\n\\[(x-2)^2<3|x+4|\\]\n\n(i) $x>-4$ のとき\\\\\n\\[\\begin{aligned}x^2-4x+4&<3x+12\\\\x^2-7x-8&<0\\\\(x+1)(x-8)&<0\\end{aligned}\\]\nよって $-1<x<8$．\n\n(ii) $x<-4$ のとき\\\\\n\\[\\begin{aligned}x^2-4x+4&<-3x-12\\\\x^2-x+16&<0\\end{aligned}\\]\n左辺の判別式は $1-64<0$ なので，解はない．\n\n$x\\neq2$ と合わせて，$\\boldsymbol{-1<x<8,\\ x\\neq2}$．\n\n(2) 内側の真数条件から $x+1>0$，$x-3>0$，すなわち $x>3$．\\\\\nこのとき\n\\[A=\\log_2(x+1)+\\log_2(x-3)=\\log_2(x+1)(x-3)\\]\nとおく．外側の真数条件は $A>0$ である．\\\\\n$-2=\\log_{\\frac12}4$ で，底 $\\dfrac12<1$ なので\n\\[\\log_{\\frac12}A>\\log_{\\frac12}4\\iff0<A<4\\]\nすなわち\n\\[\\begin{aligned}0<\\log_2(x+1)(x-3)&<4\\\\1<(x+1)(x-3)&<16\\end{aligned}\\]\n左の不等式から\n\\[x^2-2x-4>0\\]\n$x>3$ では $x>1+\\sqrt5$ である．\\\\\n右の不等式から\n\\[x^2-2x-19<0\\]\nよって $1-2\\sqrt5<x<1+2\\sqrt5$．\\\\\n$x>3$ と合わせて，$\\boldsymbol{1+\\sqrt5<x<1+2\\sqrt5}$．"
    }
   ],
   "idea": {
@@ -1759,7 +1831,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$t=\\log_3x\\in[-1,\\log_3a]$，$f=t^2-6t+2=(t-3)^2-7$．\n\\textbf{$\\frac13<a<27$ のとき最小値 $(\\log_3a)^2-6\\log_3a+2$，$a\\geqq27$ のとき最小値 $-7$}．"
+    "tex": "$t=\\log_3x$ とおく．$\\dfrac13\\leqq x\\leqq a$ より\n\\[-1\\leqq t\\leqq\\log_3a\\]\n$\\log_3x^6=6\\log_3x$ なので\n\\[\\begin{aligned}f(x)&=t^2-6t+2\\\\&=(t-3)^2-7\\end{aligned}\\]\n軸は $t=3$ である．軸が区間に入るかで場合分けする．$\\log_3a<3\\iff a<27$ である．\n\n(i) $\\dfrac13<a<27$ のとき\\\\\n区間 $-1\\leqq t\\leqq\\log_3a$ は軸より左にあり，$t$ の増加とともに減少する．\\\\\nよって $t=\\log_3a$ で最小となり，最小値は\n\\[(\\log_3a)^2-6\\log_3a+2\\]\n\n(ii) $a\\geqq27$ のとき\\\\\n軸 $t=3$ が区間に入るので，最小値は $-7$．\n\n以上より \\textbf{$\\dfrac13<a<27$ のとき最小値 $(\\log_3a)^2-6\\log_3a+2$，$a\\geqq27$ のとき最小値 $-7$}．"
    }
   ],
   "idea": {
@@ -1803,7 +1875,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\mathrm{LOG}_{a,b,c}\\,y=\\frac{\\log_ay-c}b$．\n\n(1) $\\frac{3-1}2=\\boldsymbol1$．\n\n(2) $s=\\frac{\\log_23-2}4$，$\\log_23=4s+2$．$\\log_881=\\frac{4\\log_23}3=\\boldsymbol{\\dfrac{16s+8}3}$．\n\n(3) $\\frac{\\log_3(4t+13)-1}2=\\log_9(t+1)+\\log_9(t+3)$．$\\frac{4t+13}3=(t+1)(t+3)$，$3t^2+8t-4=0$，$t>-1$．\n$\\boldsymbol{t=\\dfrac{-4+2\\sqrt7}3}$．"
+    "tex": "$y=a^{bx+c}$ の両辺の底 $a$ の対数をとると\n\\[\\begin{aligned}\\log_ay&=bx+c\\\\x&=\\dfrac{\\log_ay-c}b\\end{aligned}\\]\nよって\n\\[\\mathrm{LOG}_{a,b,c}\\,y=\\dfrac{\\log_ay-c}b\\]\n\n(1) $\\log_327=3$ なので\n\\[\\mathrm{LOG}_{3,2,1}\\,27=\\dfrac{3-1}2=\\boldsymbol1\\]\n\n(2) 定義より\n\\[s=\\dfrac{\\log_23-2}4\\]\nなので\n\\[\\log_23=4s+2\\]\n底を2に変換すると\n\\[\\begin{aligned}\\log_881&=\\dfrac{\\log_23^4}{\\log_28}\\\\&=\\dfrac{4\\log_23}3\\\\&=\\boldsymbol{\\dfrac{16s+8}3}\\end{aligned}\\]\n\n(3) 真数条件は $4t+13>0$，$t+1>0$，$t+3>0$ で，まとめると $t>-1$．\\\\\n$\\mathrm{LOG}_{9,1,0}\\,y=\\log_9y=\\dfrac12\\log_3y$ なので，等式は\n\\[\\dfrac{\\log_3(4t+13)-1}2=\\dfrac12\\log_3(t+1)+\\dfrac12\\log_3(t+3)\\]\n両辺を2倍して\n\\[\\begin{aligned}\\log_3(4t+13)-\\log_33&=\\log_3(t+1)(t+3)\\\\\\log_3\\dfrac{4t+13}3&=\\log_3(t+1)(t+3)\\end{aligned}\\]\nよって\n\\[\\begin{aligned}\\dfrac{4t+13}3&=(t+1)(t+3)\\\\4t+13&=3t^2+12t+9\\\\3t^2+8t-4&=0\\end{aligned}\\]\nこれを解いて\n\\[t=\\dfrac{-4\\pm2\\sqrt7}3\\]\n$2\\sqrt7>2\\cdot2.6$ なので $\\dfrac{-4+2\\sqrt7}3>-1$ をみたし，$\\dfrac{-4-2\\sqrt7}3<-1$ は不適．\\\\\nよって $\\boldsymbol{t=\\dfrac{-4+2\\sqrt7}3}$．"
    }
   ],
   "idea": {
@@ -1851,7 +1923,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$t=3^x\\in(0,3]$．\n\n(1) $t^2-2t+a\\leqq0$ となる $t$ がある $\\iff a\\leqq\\max(2t-t^2)=1$．$\\boldsymbol{a\\leqq1}$．\n\n(2) $g(t)=t^2-2at+a\\geqq0$（$0<t\\leqq3$）．$a<0$：$t\\to+0$ で $g\\to a<0$ で不適．$a=0$：成立．$0<a<3$：$g(a)=a-a^2\\geqq0$ で $a\\leqq1$．$a\\geqq3$：$g(3)=9-5a<0$．\n$\\boldsymbol{0\\leqq a\\leqq1}$．"
+    "tex": "$t=3^x$ とおくと，$x\\leqq1$ のとき $t$ は $0<t\\leqq3$ の全体を動く．\\\\\nまた $3^{-x}=\\dfrac1t$ である．\n\n(1) 不等式 $t+\\dfrac at\\leqq2$ の両辺に $t>0$ を掛けると\n\\[t^2-2t+a\\leqq0\\]\nすなわち\n\\[a\\leqq2t-t^2\\]\nこれをみたす $t$（$0<t\\leqq3$）が存在する条件は，右辺の最大値以下であることである．\n\\[2t-t^2=-(t-1)^2+1\\]\nは $t=1$ で最大値 $1$ をとる．\\\\\nよって $\\boldsymbol{a\\leqq1}$．\n\n(2) 不等式 $t+\\dfrac at\\geqq2a$ の両辺に $t>0$ を掛けると\n\\[g(t)=t^2-2at+a\\geqq0\\]\nこれが $0<t\\leqq3$ のすべての $t$ で成り立つ条件を求める．\\\\\n$g(t)=(t-a)^2+a-a^2$ で，軸は $t=a$ である．\n\n(i) $a<0$ のとき\\\\\n$t\\to+0$ で $g(t)\\to a<0$ となり，$g(t)<0$ となる $t$ がある．不適．\n\n(ii) $a=0$ のとき\\\\\n$g(t)=t^2>0$ で成り立つ．\n\n(iii) $0<a<3$ のとき\\\\\n最小値は $g(a)=a-a^2$ なので\n\\[\\begin{aligned}a-a^2&\\geqq0\\\\a(1-a)&\\geqq0\\end{aligned}\\]\nよって $0<a\\leqq1$．\n\n(iv) $a\\geqq3$ のとき\\\\\n区間で $g$ は減少するので，最小値は\n\\[g(3)=9-5a<0\\]\nとなり不適．\n\n以上より $\\boldsymbol{0\\leqq a\\leqq1}$．"
    }
   ],
   "idea": {
@@ -1899,7 +1971,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\log_3(x+3)^2=4\\iff(x+3)^2=81\\iff|x+3|=9$．$\\boldsymbol{x=6,\\ -12}$．\n$2\\log_3(x+3)$ は $x>-3$ でしか定義されないので，この変形では \\textbf{$x=-12$ が失われる}．（正しくは $\\log_3(x+3)^2=2\\log_3|x+3|$．）\n\n(2) 真数条件は $x\\neq0$，$x\\neq2$．$\\log_3\\{x(x-2)\\}^2=2\\iff\\{x(x-2)\\}^2=9\\iff|x(x-2)|=3$．\n$x^2-2x-3=0$ より $x=3,-1$．$x^2-2x+3=0$ は実数解をもたない．$\\boldsymbol{x=3,\\ -1}$．\n\n(3) 真数条件は $x\\neq0$，$x>-3$．右辺 $=\\log_2(x+3)^2$．底が1より大きいので $x^2\\leqq(x+3)^2\\iff0\\leqq6x+9\\iff x\\geqq-\\frac32$．\n$\\boldsymbol{-\\dfrac32\\leqq x<0\\ \\text{または}\\ x>0}$．（$\\log_2x^2=2\\log_2x$ と変形すると $-\\frac32\\leqq x<0$ が失われる．）"
+    "tex": "(1) $x^2+6x+9=(x+3)^2$ なので，真数条件は $x\\neq-3$．\n\\[\\begin{aligned}\\log_3(x+3)^2&=4\\\\(x+3)^2&=81\\\\|x+3|&=9\\end{aligned}\\]\nよって $\\boldsymbol{x=6,\\ -12}$．\n\n$2\\log_3(x+3)$ は $x>-3$ でしか定義されない．\\\\\nそのため「$\\log_3(x+3)^2=2\\log_3(x+3)$」と変形すると，\\textbf{$x=-12$ が失われる}．\\\\\n正しくは\n\\[\\log_3(x+3)^2=2\\log_3|x+3|\\]\nである．\n\n(2) 真数条件は $x\\neq0$，$x\\neq2$ である．\\\\\n左辺をまとめると\n\\[\\begin{aligned}\\log_3x^2+\\log_3(x-2)^2&=\\log_3\\{x(x-2)\\}^2\\end{aligned}\\]\nなので\n\\[\\begin{aligned}\\{x(x-2)\\}^2&=9\\\\|x(x-2)|&=3\\end{aligned}\\]\n\n(i) $x(x-2)=3$ のとき\\\\\n\\[\\begin{aligned}x^2-2x-3&=0\\\\(x-3)(x+1)&=0\\end{aligned}\\]\nよって $x=3,\\ -1$．\n\n(ii) $x(x-2)=-3$ のとき\\\\\n\\[x^2-2x+3=0\\]\n判別式は $4-12<0$ なので，実数解はない．\n\n以上より $\\boldsymbol{x=3,\\ -1}$．\n\n(3) 真数条件は $x\\neq0$，$x>-3$ である．\\\\\n$x+3>0$ なので\n\\[2\\log_2(x+3)=\\log_2(x+3)^2\\]\n底 $2>1$ なので，不等式は\n\\[\\begin{aligned}x^2&\\leqq(x+3)^2\\\\0&\\leqq6x+9\\\\x&\\geqq-\\dfrac32\\end{aligned}\\]\n真数条件と合わせて，$\\boldsymbol{-\\dfrac32\\leqq x<0\\ \\text{または}\\ x>0}$．\n\nなお，$\\log_2x^2=2\\log_2x$ と変形すると，$x>0$ に限られて $-\\dfrac32\\leqq x<0$ が失われる．"
    }
   ],
   "idea": {
@@ -1948,7 +2020,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $g(x)=\\frac{\\log x}x$（$x>0$）は $g'(x)=\\frac{1-\\log x}{x^2}$ より $x\\geqq e$ で減少．$x^{\\frac1x}=e^{g(x)}$．\n$4^{\\frac14}=2^{\\frac12}$．$g(3)>g(4)>g(6)>g(7)$ より $\\boldsymbol{7^{\\frac17}<6^{\\frac16}<2^{\\frac12}=4^{\\frac14}<3^{\\frac13}}$．\n\n(2) $n\\geqq2$ で $\\log n>0$．相加相乗平均より\n\\[\\log n\\cdot\\log(n+2)\\leqq\\left(\\frac{\\log n+\\log(n+2)}2\\right)^2=\\left(\\frac{\\log(n^2+2n)}2\\right)^2<\\left(\\frac{\\log(n+1)^2}2\\right)^2=(\\log(n+1))^2.\\]\n両辺を $\\log n\\cdot\\log(n+1)>0$ で割って $\\frac{\\log(n+2)}{\\log(n+1)}<\\frac{\\log(n+1)}{\\log n}$．$\\blacksquare$\n\n(3) (2) より $\\log_23>\\log_34>\\log_45$．$\\log_34>\\frac54\\iff4^4>3^5$（$256>243$）．$\\log_45<\\frac54\\iff5^4<4^5$（$625<1024$）．\n$\\boldsymbol{\\log_23>\\log_34>\\dfrac54>\\log_45}$．"
+    "tex": "(1) $\\log$ は自然対数とし\n\\[g(x)=\\dfrac{\\log x}x\\quad(x>0)\\]\nとおく．$x^{\\frac1x}=e^{g(x)}$ なので，$g$ の大小を比べればよい．\n\\[g'(x)=\\dfrac{1-\\log x}{x^2}\\]\nなので，$g$ は $x\\geqq e$ で減少する．\\\\\n$e<3<4<6<7$ なので\n\\[g(3)>g(4)>g(6)>g(7)\\]\nまた\n\\[4^{\\frac14}=(2^2)^{\\frac14}=2^{\\frac12}\\]\nよって $\\boldsymbol{7^{\\frac17}<6^{\\frac16}<2^{\\frac12}=4^{\\frac14}<3^{\\frac13}}$．\n\n(2) $\\log$ は自然対数とする．$n\\geqq2$ で $\\log n>0$ である．\\\\\n相加平均と相乗平均の関係より\n\\[\\begin{aligned}\\log n\\cdot\\log(n+2)&\\leqq\\left(\\dfrac{\\log n+\\log(n+2)}2\\right)^2\\\\&=\\left(\\dfrac{\\log(n^2+2n)}2\\right)^2\\\\&<\\left(\\dfrac{\\log(n+1)^2}2\\right)^2\\\\&=\\bigl(\\log(n+1)\\bigr)^2\\end{aligned}\\]\nここで $n^2+2n<(n+1)^2$ を使った．\\\\\n両辺を $\\log n\\cdot\\log(n+1)>0$ で割ると\n\\[\\dfrac{\\log(n+2)}{\\log(n+1)}<\\dfrac{\\log(n+1)}{\\log n}\\]\nすなわち $\\log_n(n+1)>\\log_{n+1}(n+2)$．$\\blacksquare$\n\n(3) (2) で $n=2,3$ とすると\n\\[\\log_23>\\log_34>\\log_45\\]\n次に $\\dfrac54$ と比べる．\n\\[\\log_34>\\dfrac54\\iff4>3^{\\frac54}\\iff4^4>3^5\\]\n$256>243$ なので成り立つ．\n\\[\\log_45<\\dfrac54\\iff5<4^{\\frac54}\\iff5^4<4^5\\]\n$625<1024$ なので成り立つ．\\\\\nよって $\\boldsymbol{\\log_23>\\log_34>\\dfrac54>\\log_45}$．"
    }
   ],
   "idea": {
@@ -1992,7 +2064,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $2^{40}=1024^4$，$1.024^2=1.048576$，$1.048576^2<1.1$ より $10^{12}<2^{40}<1.1\\times10^{12}$．\n$\\log_{10}3^{25}=11.9275<11.9542=\\log_{10}(9\\times10^{11})$ より $3^{25}<9\\times10^{11}$．\n$10^{12}<2^{40}+3^{25}<2\\times10^{12}$．\\textbf{13桁，最高位の数字は1}．\n\n(2) $\\log_{10}\\frac5{18}=(1-0.3010)-(0.3010+2\\times0.4771)=-0.5562$．\n条件 $-8\\leqq-0.5562n<-7$，$12.58\\cdots<n\\leqq14.38\\cdots$．$\\boldsymbol{n=13,14}$．"
+    "tex": "(1) $\\log$ は常用対数とする．\\\\\nまず $2^{40}$ を評価する．$2^{40}=1024^4$ で\n\\[1.024^2=1.048576,\\qquad1.048576^2=1.0995\\cdots<1.1\\]\nなので\n\\[10^{12}<2^{40}<1.1\\times10^{12}\\]\n次に $3^{25}$ を評価する．\n\\[\\log3^{25}=25\\times0.4771=11.9275\\]\n\\[\\log(9\\times10^{11})=2\\times0.4771+11=11.9542\\]\nなので $3^{25}<9\\times10^{11}$．\\\\\n2つを足すと\n\\[10^{12}<2^{40}+3^{25}<1.1\\times10^{12}+0.9\\times10^{12}=2\\times10^{12}\\]\nよって \\textbf{13桁，最高位の数字は1}．\n\n(2) $\\dfrac5{18}=\\dfrac{10}{2^2\\cdot3^2}$ なので\n\\[\\begin{aligned}\\log\\dfrac5{18}&=(1-\\log2)-(\\log2+2\\log3)\\\\&=(1-0.3010)-(0.3010+2\\times0.4771)\\\\&=-0.5562\\end{aligned}\\]\n小数第8位に初めて0でない数字が現れる条件は\n\\[10^{-8}\\leqq\\Bigl(\\dfrac5{18}\\Bigr)^n<10^{-7}\\]\n常用対数をとって\n\\[-8\\leqq-0.5562n<-7\\]\nよって\n\\[\\dfrac7{0.5562}<n\\leqq\\dfrac8{0.5562}\\]\nすなわち $12.58\\cdots<n\\leqq14.38\\cdots$．\\\\\nよって $\\boldsymbol{n=13,14}$．"
    }
   ],
   "idea": {
@@ -2040,7 +2112,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $a<b\\leqq1$ なら $f(a)=-\\log a>-\\log b=f(b)$，$1\\leqq a<b$ なら $f(a)<f(b)$．よって $a<1<b$ で $-\\log a=\\log b$，$\\boldsymbol{ab=1}$．\n$\\frac{a+b}2>\\sqrt{ab}=1$ より $\\log b=3\\log\\frac{a+b}2$，$b=\\left(\\frac{b+b^{-1}}2\\right)^3$，すなわち $\\boldsymbol{8b^4=(b^2+1)^3}$．\n\n(2) $b>1$ で $h(b)=3\\log\\frac{b^2+1}{2b}-\\log b$．$h'(b)=\\frac{3(b^2-1)}{b(b^2+1)}-\\frac1b=\\frac{2(b^2-2)}{b(b^2+1)}$．\n$h(1)=0$，$h$ は $(1,\\sqrt2)$ で減少，$(\\sqrt2,\\infty)$ で増加し $\\to\\infty$．よって $b>1$ の解はただ1つ（$b>\\sqrt2$）．\n$g(b)=(b^2+1)^3-8b^4$ とすると $g(2)=125-128<0$，$g(2.1)=5.41^3-8\\times2.1^4=158.340\\cdots-155.584\\cdots>0$．\n解は \\textbf{ただ1組で $2<b<\\dfrac{21}{10}$}（$a=\\frac1b$）．$\\blacksquare$"
+    "tex": "(1) $\\log$ は常用対数とする．$f(x)$ は $0<x\\leqq1$ で減少，$x\\geqq1$ で増加する．\n\n(i) $a<b\\leqq1$ のとき\\\\\n$f(a)=-\\log a>-\\log b=f(b)$ となり，$f(a)=f(b)$ に反する．\n\n(ii) $1\\leqq a<b$ のとき\\\\\n$f(a)=\\log a<\\log b=f(b)$ となり，やはり反する．\n\nよって $a<1<b$ で，$f(a)=f(b)$ より\n\\[\\begin{aligned}-\\log a&=\\log b\\\\\\log ab&=0\\end{aligned}\\]\nすなわち $\\boldsymbol{ab=1}$．\n\n相加平均と相乗平均の関係と $a\\neq b$ より\n\\[\\dfrac{a+b}2>\\sqrt{ab}=1\\]\nなので，$f\\Bigl(\\dfrac{a+b}2\\Bigr)=\\log\\dfrac{a+b}2$．\\\\\n$f(b)=3f\\Bigl(\\dfrac{a+b}2\\Bigr)$ に $a=b^{-1}$ を代入して\n\\[\\begin{aligned}\\log b&=3\\log\\dfrac{b+b^{-1}}2\\\\b&=\\Bigl(\\dfrac{b^2+1}{2b}\\Bigr)^3\\\\8b^4&=(b^2+1)^3\\end{aligned}\\]\nよって $\\boldsymbol{8b^4=(b^2+1)^3}$．\n\n(2) (1) より，$b>1$ で $8b^4=(b^2+1)^3$ をみたす $b$ がただ1つであることを示せばよい（$a=\\dfrac1b$ は $b$ から決まる）．\\\\\nここでは $\\log$ を自然対数とし，$b>1$ で\n\\[h(b)=3\\log\\dfrac{b^2+1}{2b}-\\log b\\]\nとおく．$h(b)=0\\iff8b^4=(b^2+1)^3$ である．\\\\\n微分すると\n\\[\\begin{aligned}h'(b)&=3\\Bigl(\\dfrac{2b}{b^2+1}-\\dfrac1b\\Bigr)-\\dfrac1b\\\\&=\\dfrac{3(b^2-1)}{b(b^2+1)}-\\dfrac1b\\\\&=\\dfrac{2(b^2-2)}{b(b^2+1)}\\end{aligned}\\]\nよって $h$ は $1<b<\\sqrt2$ で減少，$b>\\sqrt2$ で増加する．\\\\\n$h(1)=0$ なので，$1<b\\leqq\\sqrt2$ では $h(b)<0$ である．\\\\\nまた $b\\to\\infty$ のとき $h(b)=\\log\\dfrac{(b^2+1)^3}{8b^4}\\to\\infty$．\\\\\nよって $b>1$ で $h(b)=0$ となる $b$ はただ1つで，$b>\\sqrt2$ である．\n\n次に，その位置を調べる．\n\\[g(b)=(b^2+1)^3-8b^4\\]\nとおくと，$g(b)$ と $h(b)$ の符号は一致する．\n\\[g(2)=125-128<0\\]\n\\[\\begin{aligned}g(2.1)&=5.41^3-8\\times2.1^4\\\\&=158.340\\cdots-155.584\\cdots>0\\end{aligned}\\]\nよって解は $2$ と $2.1$ の間にある．\\\\\nしたがって，条件をみたす $(a,b)$ は \\textbf{ただ1組で $2<b<\\dfrac{21}{10}$}（$a=\\dfrac1b$）．$\\blacksquare$"
    }
   ],
   "idea": {
@@ -2084,7 +2156,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) ①：$x^2-2Mx+5M=0$，判別式 $4M(M-5)>0$（$M>8$）．\n②：$x>2$ のもとで $x^2=M(x-2)$，$x^2-Mx+2M=0$．判別式 $M(M-8)>0$．解の和 $M>4$，$h(x)=x^2-Mx+2M$ は $h(2)=4>0$，軸 $\\frac M2>2$ なので2解とも2より大きい．$\\blacksquare$\n\n(2) 2式の差：$-Mx+3M=0$，$x=3$．①に代入して $9-M=0$．$\\boldsymbol{m=\\log_29}$（共通解 $x=3$）．\n\n(3) $\\alpha=\\frac{5M}{M+\\sqrt{M^2-5M}}<\\frac{5M}{M}=5$ かつ $\\alpha<M$，$\\beta>M$．$\\gamma\\delta=2M$，$\\gamma<\\delta$ より $\\delta>\\sqrt{2M}>4$．$\\delta=M-\\gamma<M$．\nまた $\\alpha$ は $M$ について減少で $\\alpha\\leqq\\frac5{1+\\sqrt{3/8}}<4<\\delta$．\n$\\alpha$ と $\\gamma$：$\\alpha^2=2M\\alpha-5M$ より $h(\\alpha)=\\alpha^2-M\\alpha+2M=M(\\alpha-3)$．\n$\\alpha=\\frac5{1+\\sqrt{1-5/M}}$ は $M$ について減少で，$M=9$ のとき $\\alpha=3$．\n$M>9$ では $\\alpha<3$，$h(\\alpha)<0$ なので $\\gamma<\\alpha<\\delta$．$8<M<9$ では $\\alpha>3$，$h(\\alpha)>0$ なので $\\alpha$ は $[\\gamma,\\delta]$ の外にあり，$\\alpha<\\delta$ から $\\alpha<\\gamma$．\n\\begin{itemize}\n  \\item $\\boldsymbol{3<m<\\log_29}$：$\\boldsymbol{\\alpha<\\gamma<\\delta<2^m<\\beta}$\n  \\item $\\boldsymbol{m=\\log_29}$：$\\boldsymbol{\\alpha=\\gamma(=3)<\\delta<2^m<\\beta}$\n  \\item $\\boldsymbol{m>\\log_29}$：$\\boldsymbol{\\gamma<\\alpha<\\delta<2^m<\\beta}$\n\\end{itemize}"
+    "tex": "$M=2^m$ とおく．$m>3$ より $M>8$ である．\n\n(1) ① は\n\\[x^2-2Mx+5M=0\\]\n判別式を $D_1$ とすると\n\\[\\dfrac{D_1}4=M^2-5M=M(M-5)>0\\]\nよって ① は異なる2つの実数解をもつ．\n\n② の真数条件は $x>2$ である．このもとで ② は\n\\[\\begin{aligned}\\log_2\\dfrac{x^2}{x-2}&=\\log_2M\\\\x^2&=M(x-2)\\\\x^2-Mx+2M&=0\\end{aligned}\\]\n$h(x)=x^2-Mx+2M$ とおく．判別式は\n\\[M^2-8M=M(M-8)>0\\]\nさらに\n\\[h(2)=4>0,\\qquad\\text{軸}\\ x=\\dfrac M2>4>2\\]\nなので，$h(x)=0$ の2解はともに $2$ より大きい．\\\\\nよって ② も異なる2つの実数解をもつ．$\\blacksquare$\n\n(2) 共通解を $x$ とする．① と $h(x)=0$ の差をとると\n\\[\\begin{aligned}-Mx+3M&=0\\\\x&=3\\end{aligned}\\]\n① に $x=3$ を代入して\n\\[\\begin{aligned}9-6M+5M&=0\\\\M&=9\\end{aligned}\\]\nよって $\\boldsymbol{m=\\log_29}$（共通解は $x=3$）．\n\n(3) ① の解は\n\\[\\alpha=M-\\sqrt{M^2-5M},\\qquad\\beta=M+\\sqrt{M^2-5M}\\]\nなので $\\alpha<M<\\beta$ である．\\\\\nまた，分子を有理化すると\n\\[\\begin{aligned}\\alpha&=\\dfrac{5M}{M+\\sqrt{M^2-5M}}\\\\&=\\dfrac5{1+\\sqrt{1-\\frac5M}}\\end{aligned}\\]\nこれは $M$ について減少する．\\\\\n② の解 $\\gamma<\\delta$ について，$\\gamma+\\delta=M$，$\\gamma\\delta=2M$ である．\\\\\n$\\delta^2>\\gamma\\delta=2M>16$ より $\\delta>4$．\\\\\n$\\gamma>0$ より $\\delta=M-\\gamma<M$．\\\\\n$M>8$ なので\n\\[\\alpha<\\dfrac5{1+\\sqrt{\\frac38}}<4<\\delta\\]\n次に $\\alpha$ と $\\gamma$ を比べる．$\\alpha^2=2M\\alpha-5M$ を使うと\n\\[\\begin{aligned}h(\\alpha)&=\\alpha^2-M\\alpha+2M\\\\&=M\\alpha-3M\\\\&=M(\\alpha-3)\\end{aligned}\\]\n$\\alpha$ は $M$ について減少し，$M=9$ のとき $\\alpha=\\dfrac5{1+\\frac23}=3$ である．\n\n(i) $8<M<9$，すなわち $3<m<\\log_29$ のとき\\\\\n$\\alpha>3$ なので $h(\\alpha)>0$．\\\\\nよって $\\alpha$ は $\\gamma\\leqq x\\leqq\\delta$ の外にあり，$\\alpha<\\delta$ なので $\\alpha<\\gamma$．\\\\\n\\[\\boldsymbol{\\alpha<\\gamma<\\delta<2^m<\\beta}\\]\n\n(ii) $M=9$，すなわち $m=\\log_29$ のとき\\\\\n$\\alpha=3$，$h(3)=0$ で，$\\delta>4$ なので $\\gamma=3$．\\\\\n\\[\\boldsymbol{\\alpha=\\gamma(=3)<\\delta<2^m<\\beta}\\]\n\n(iii) $M>9$，すなわち $m>\\log_29$ のとき\\\\\n$\\alpha<3$ なので $h(\\alpha)<0$．\\\\\nよって $\\gamma<\\alpha<\\delta$．\\\\\n\\[\\boldsymbol{\\gamma<\\alpha<\\delta<2^m<\\beta}\\]"
    }
   ],
   "idea": {
@@ -2128,7 +2200,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 真数条件 $x>1$ のもとで $\\log_4(x-1)^2=\\log_4(ax-3)$，$(x-1)^2=ax-3$（このとき $ax-3>0$ は自動的）．$g(x)=x^2-(a+2)x+4=0$ が $x>1$ に異なる2解．\n判別式 $(a+2)^2-16>0$，軸 $\\frac{a+2}2>1$，$g(1)=3-a>0$．$\\boldsymbol{2<a<3}$．\n\n(2) $a+9^x=3^{x+1}$（このとき真数は正）．$t=3^x>0$ で $t^2-3t+a=0$．正の解の個数が実数解の個数．\n\\begin{itemize}\n  \\item $a<0$：解の積が負で正の解1つ．\\textbf{1個}，$x=\\log_3\\frac{3+\\sqrt{9-4a}}2$．\n  \\item $a=0$：$t=3$ のみ（$t=0$ は不適）．\\textbf{1個}，$x=1$．\n  \\item $0<a<\\frac94$：2解とも正．\\textbf{2個}，$x=\\log_3\\frac{3\\pm\\sqrt{9-4a}}2$．\n  \\item $a=\\frac94$：$t=\\frac32$．\\textbf{1個}，$x=\\log_3\\frac32$．\n  \\item $a>\\frac94$：\\textbf{0個}．\n\\end{itemize}"
+    "tex": "(1) 真数条件は $x>1$，$ax-3>0$ である．\\\\\n$x>1$ のもとで\n\\[\\log_2(x-1)=\\log_4(x-1)^2\\]\nなので，方程式は\n\\[(x-1)^2=ax-3\\]\nこのとき $ax-3=(x-1)^2>0$ は自動的にみたされる．\\\\\n整理すると\n\\[g(x)=x^2-(a+2)x+4=0\\]\nこれが $x>1$ に異なる2つの解をもつ条件を求める．\\\\\n判別式が正であることから\n\\[\\begin{aligned}(a+2)^2-16&>0\\\\(a+6)(a-2)&>0\\end{aligned}\\]\nよって $a<-6$ または $a>2$．\\\\\n軸について\n\\[\\dfrac{a+2}2>1\\iff a>0\\]\n端点について\n\\[g(1)=3-a>0\\iff a<3\\]\n以上を合わせて，$\\boldsymbol{2<a<3}$．\n\n(2) 方程式は\n\\[a+9^x=3^{x+1}\\]\nと同値である（このとき真数 $a+9^x=3^{x+1}>0$ は自動的にみたされる）．\\\\\n$t=3^x>0$ とおくと\n\\[t^2-3t+a=0\\]\n$x$ と $t>0$ は1対1に対応するので，この2次方程式の正の解の個数が実数解の個数である．\\\\\n解は $t=\\dfrac{3\\pm\\sqrt{9-4a}}2$ で，2解の和は $3$，積は $a$ である．\n\n(i) $a<0$ のとき\\\\\n積が負なので，正の解は1つで $t=\\dfrac{3+\\sqrt{9-4a}}2$．\\\\\n\\textbf{1個}，$x=\\log_3\\dfrac{3+\\sqrt{9-4a}}2$．\n\n(ii) $a=0$ のとき\\\\\n$t=0,\\ 3$ で，$t=0$ は不適．\\\\\n\\textbf{1個}，$x=1$．\n\n(iii) $0<a<\\dfrac94$ のとき\\\\\n判別式 $9-4a>0$，和 $>0$，積 $>0$ なので，2解とも正．\\\\\n\\textbf{2個}，$x=\\log_3\\dfrac{3\\pm\\sqrt{9-4a}}2$．\n\n(iv) $a=\\dfrac94$ のとき\\\\\n重解 $t=\\dfrac32$．\\\\\n\\textbf{1個}，$x=\\log_3\\dfrac32$．\n\n(v) $a>\\dfrac94$ のとき\\\\\n実数解 $t$ がないので，\\textbf{0個}．"
    }
   ],
   "idea": {
@@ -2176,7 +2248,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "真数条件 $x>a$，$x>-a^2$，すなわち $x>a$．このとき $x-a>0$ なので $\\log_a(x-a)=\\frac12\\log_a(x-a)^2$，$\\log_{a^2}(x+a^2)=\\frac12\\log_a(x+a^2)$．\n不等式は $\\log_a(x-a)^2>\\log_a(x+a^2)$．$(x-a)^2-(x+a^2)=x(x-2a-1)$．\n$a>1$：$x(x-2a-1)>0$，$x>a>0$ と合わせ $\\boldsymbol{x>2a+1}$．\n$0<a<1$：$x(x-2a-1)<0$，$0<x<2a+1$，$x>a$ と合わせ $\\boldsymbol{a<x<2a+1}$．"
+    "tex": "真数条件は $x>a$ かつ $x>-a^2$ で，$a>0$ よりまとめて $x>a$．\\\\\n底を $a$ にそろえると\n\\[\\log_{a^2}(x+a^2)=\\dfrac{\\log_a(x+a^2)}{\\log_aa^2}=\\dfrac12\\log_a(x+a^2)\\]\nまた $x-a>0$ なので\n\\[\\log_a(x-a)=\\dfrac12\\log_a(x-a)^2\\]\nよって不等式は\n\\[\\log_a(x-a)^2>\\log_a(x+a^2)\\]\n真数の差を計算すると\n\\[\\begin{aligned}(x-a)^2-(x+a^2)&=x^2-2ax-x\\\\&=x(x-2a-1)\\end{aligned}\\]\n\n(i) $a>1$ のとき\\\\\n$\\log_a$ は増加関数なので\n\\[x(x-2a-1)>0\\]\n$x>a>0$ なので $x>2a+1$．\\\\\n$2a+1>a$ なので，$\\boldsymbol{x>2a+1}$．\n\n(ii) $0<a<1$ のとき\\\\\n$\\log_a$ は減少関数なので，不等号の向きが変わり\n\\[x(x-2a-1)<0\\]\nよって $0<x<2a+1$．\\\\\n$x>a$ と合わせて，$\\boldsymbol{a<x<2a+1}$．"
    }
   ],
   "idea": {
@@ -2220,7 +2292,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\left(1+\\frac1n\\right)^n=\\sum_{k=0}^n{}_n\\mathrm C_k\\frac1{n^k}$，${}_n\\mathrm C_k\\frac1{n^k}=\\frac1{k!}\\cdot\\frac nn\\cdot\\frac{n-1}n\\cdots\\frac{n-k+1}n\\leqq\\frac1{k!}\\leqq\\frac1{2^{k-1}}$（$k\\geqq1$）．\n和 $\\leqq1+\\sum_{k=1}^n\\frac1{2^{k-1}}<1+2=3$．$\\blacksquare$\n\n(2) $10^{10}\\left(1+\\frac1{21}\\right)=10476190476.1\\cdots>10460353203$．左の不等式から $\\log_{10}3>\\frac{10}{21}$．\n右の不等式を21乗して (1) を使うと $3^{441}<10^{210}\\left(1+\\frac1{21}\\right)^{21}<3\\cdot10^{210}$，$3^{440}<10^{210}$，$\\log_{10}3<\\frac{210}{440}=\\frac{21}{44}$．$\\blacksquare$\n\n(3) $1000\\left(1+\\frac1{41}\\right)=1024.39\\cdots>1024$．41乗して $2^{410}<10^{123}\\left(1+\\frac1{41}\\right)^{41}<3\\cdot10^{123}<10^{123}\\sqrt{10}$（$9<10$）．\n$410\\log_{10}2<123.5$，$\\log_{10}2<\\frac{247}{820}$．$\\blacksquare$"
+    "tex": "(1) 二項定理より\n\\[\\Bigl(1+\\dfrac1n\\Bigr)^n=\\sum_{k=0}^n{}_n\\mathrm C_k\\dfrac1{n^k}\\]\n$k\\geqq1$ の項について\n\\[\\begin{aligned}{}_n\\mathrm C_k\\dfrac1{n^k}&=\\dfrac1{k!}\\cdot\\dfrac nn\\cdot\\dfrac{n-1}n\\cdots\\dfrac{n-k+1}n\\\\&\\leqq\\dfrac1{k!}\\\\&\\leqq\\dfrac1{2^{k-1}}\\end{aligned}\\]\n最後は $k!=1\\cdot2\\cdot3\\cdots k\\geqq2^{k-1}$ による．\\\\\nよって\n\\[\\begin{aligned}\\Bigl(1+\\dfrac1n\\Bigr)^n&\\leqq1+\\sum_{k=1}^n\\dfrac1{2^{k-1}}\\\\&=1+2\\Bigl(1-\\dfrac1{2^n}\\Bigr)\\\\&<1+2=3\\end{aligned}\\]\n$\\blacksquare$\n\n(2) $\\log$ は常用対数とする．\n\\[10^{10}\\Bigl(1+\\dfrac1{21}\\Bigr)=10476190476.1\\cdots>10460353203\\]\nなので，$10^{10}<3^{21}<10^{10}\\Bigl(1+\\dfrac1{21}\\Bigr)$ が成り立つ．\\\\\n左の不等式の対数をとると\n\\[\\begin{aligned}10&<21\\log3\\\\\\log3&>\\dfrac{10}{21}\\end{aligned}\\]\n右の不等式を21乗して (1) を使うと\n\\[\\begin{aligned}3^{441}&<10^{210}\\Bigl(1+\\dfrac1{21}\\Bigr)^{21}\\\\&<3\\cdot10^{210}\\end{aligned}\\]\n両辺を $3$ で割って\n\\[3^{440}<10^{210}\\]\n対数をとると\n\\[\\log3<\\dfrac{210}{440}=\\dfrac{21}{44}\\]\nよって $\\dfrac{10}{21}<\\log_{10}3<\\dfrac{21}{44}$．$\\blacksquare$\n\n(3) $1000\\Bigl(1+\\dfrac1{41}\\Bigr)=1024.39\\cdots>1024=2^{10}$ である．\\\\\n$2^{10}<1000\\Bigl(1+\\dfrac1{41}\\Bigr)$ を41乗して (1) を使うと\n\\[\\begin{aligned}2^{410}&<10^{123}\\Bigl(1+\\dfrac1{41}\\Bigr)^{41}\\\\&<3\\cdot10^{123}\\\\&<10^{123}\\sqrt{10}\\end{aligned}\\]\n最後は $3^2=9<10$ による．\\\\\n対数をとると\n\\[\\begin{aligned}410\\log2&<123.5\\\\\\log2&<\\dfrac{123.5}{410}=\\dfrac{247}{820}\\end{aligned}\\]\nよって $\\log_{10}2<\\dfrac{247}{820}$．$\\blacksquare$"
    }
   ],
   "idea": {
@@ -2264,7 +2336,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\log_{10}5^{555}=555(1-0.3010)=387.945$．\\textbf{388桁}．$\\log_{10}8=0.903<0.945<0.9542=\\log_{10}9$ より\\textbf{最高位は8}．\n\n(2) $2^n$ を $k$ 桁，最高位 $d$ とする．$n\\log_{10}2$ は整数でないので，$\\{x\\}$ を小数部分として $\\{n\\log_{10}5\\}=1-\\{n\\log_{10}2\\}$．\n$5^n$ の最高位が1 $\\iff\\{n\\log_{10}5\\}<\\log_{10}2\\iff\\{n\\log_{10}2\\}>\\log_{10}5\\iff d\\geqq5$．\n$d\\geqq5$ なら $2^n\\geqq5\\cdot10^{k-1}$ で $2^{n+1}\\geqq10^k$，桁が増える．$d\\leqq4$ なら $2^n<5\\cdot10^{k-1}$ で $2^{n+1}<10^k$，桁は同じ．$\\blacksquare$\n\n(3) $n=1,\\dots,555$ で桁が増える回数は，$2^{556}$ の桁数と $2^1$ の桁数の差．$556\\times0.3010=167.356$ で $2^{556}$ は168桁．\\textbf{167個}．"
+    "tex": "(1) 常用対数をとると\n\\[\\begin{aligned}\\log_{10}5^{555}&=555\\log_{10}\\dfrac{10}2\\\\&=555(1-0.3010)\\\\&=555\\times0.6990\\\\&=387.945\\end{aligned}\\]\nよって\n\\[10^{387}<5^{555}<10^{388}\\]\nなので，$5^{555}$ は \\textbf{388桁}である．\\\\\n次に小数部分 $0.945$ を調べる．\n\\[\\begin{aligned}\\log_{10}8&=3\\times0.3010=0.903\\\\\\log_{10}9&=2\\times0.4771=0.9542\\end{aligned}\\]\nなので\n\\[\\log_{10}8<0.945<\\log_{10}9\\]\nしたがって\n\\[8\\cdot10^{387}<5^{555}<9\\cdot10^{387}\\]\nよって\\textbf{最高位は8}である．\n\n(2) $2^n$ を $k$ 桁，最高位の数字を $d$ とする．\\\\\n$\\{x\\}$ で $x$ の小数部分を表す．\\\\\n$2^n$ は $10$ の累乗ではないので，$n\\log_{10}2$ は整数でない．\\\\\n$n\\log_{10}5=n-n\\log_{10}2$ なので\n\\[\\{n\\log_{10}5\\}=1-\\{n\\log_{10}2\\}\\]\n$5^n$ の最高位が1であることは，$\\{n\\log_{10}5\\}<\\log_{10}2$ と同値である．\\\\\nこれを書きかえると\n\\[\\begin{aligned}&1-\\{n\\log_{10}2\\}<\\log_{10}2\\\\\\iff&\\{n\\log_{10}2\\}>1-\\log_{10}2=\\log_{10}5\\\\\\iff&d\\geqq5\\end{aligned}\\]\nよって「$5^n$ の最高位が1」$\\iff$「$d\\geqq5$」である．\\\\\nあとは「$d\\geqq5$」$\\iff$「$2^{n+1}$ の桁数が $2^n$ の桁数より大きい」を示す．\n\n(i) $d\\geqq5$ のとき\\\\\n$2^n\\geqq5\\cdot10^{k-1}$ なので\n\\[2^{n+1}\\geqq10^k\\]\nよって $2^{n+1}$ は $k+1$ 桁以上となり，桁が増える．\n\n(ii) $d\\leqq4$ のとき\\\\\n$2^n<5\\cdot10^{k-1}$ なので\n\\[2^{n+1}<10^k\\]\nよって $2^{n+1}$ も $k$ 桁で，桁は同じである．\n\n以上より，示すべき同値関係が成り立つ．$\\blacksquare$\n\n(3) (2) より，求める個数は，$n=1,2,\\dots,555$ のうち $2^n$ から $2^{n+1}$ で桁が増える回数である．\\\\\n1回で桁が増えるのは高々1桁なので，この回数は\n\\[(2^{556}\\text{ の桁数})-(2^1\\text{ の桁数})\\]\nに等しい．\\\\\nここで\n\\[556\\log_{10}2=556\\times0.3010=167.356\\]\nなので，$2^{556}$ は168桁である．\\\\\n$2^1=2$ は1桁なので，求める個数は\n\\[168-1=167\\]\nよって \\textbf{167個}．"
    }
   ],
   "idea": {
@@ -2312,7 +2384,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$u=\\log_2x$，$v=\\log_2y$（$u,v\\neq0$）．$\\log_xy=\\frac vu$，$\\log_yx=\\frac uv$，$\\log_x4=\\frac2u$，$\\log_y4=\\frac2v$．\n不等式は $\\frac{u^2+v^2-2uv-4}{uv}<0$，$\\frac{(u-v)^2-4}{uv}<0$．\n$uv>0$ かつ $|u-v|<2$，または $uv<0$ かつ $|u-v|>2$．$|u-v|<2\\iff\\frac14<\\frac xy<4$．\n\\begin{itemize}\n  \\item $x>1,y>1$ または $0<x<1,0<y<1$ で，$\\frac y4<x<4y$ の部分\n  \\item $x>1$，$0<y<1$ で $y<\\frac x4$ の部分\n  \\item $0<x<1$，$y>1$ で $y>4x$ の部分\n\\end{itemize}\n（境界の直線 $y=4x$，$y=\\frac x4$，$x=1$，$y=1$ は含まない．）"
+    "tex": "$u=\\log_2x$，$v=\\log_2y$ とおく．\\\\\n$x\\neq1$，$y\\neq1$ より $u\\neq0$，$v\\neq0$ である．\\\\\n底の変換公式より\n\\[\\log_xy=\\dfrac vu,\\quad\\log_yx=\\dfrac uv,\\quad\\log_x4=\\dfrac2u,\\quad\\log_y4=\\dfrac2v\\]\nよって不等式は\n\\[\\dfrac vu+\\dfrac uv<2+\\dfrac4{uv}\\]\nとなる．移項して通分すると\n\\[\\begin{aligned}\\dfrac{u^2+v^2-2uv-4}{uv}&<0\\\\\\dfrac{(u-v)^2-4}{uv}&<0\\end{aligned}\\]\n分子と分母が異符号になればよいので\n\n(i) $uv>0$ のとき\\\\\n$(u-v)^2<4$，すなわち $|u-v|<2$ である．\n\n(ii) $uv<0$ のとき\\\\\n$(u-v)^2>4$，すなわち $|u-v|>2$ である．\n\nここで $u-v=\\log_2\\dfrac xy$ なので\n\\[|u-v|<2\\iff\\dfrac14<\\dfrac xy<4\\iff\\dfrac y4<x<4y\\]\nまた $uv>0$ は「$x>1,\\,y>1$」または「$0<x<1,\\,0<y<1$」のことである．\\\\\n$uv<0$ は「$x>1,\\,0<y<1$」または「$0<x<1,\\,y>1$」のことである．\n\n(ii) で $x>1,\\,0<y<1$ のとき，$\\dfrac xy>1$ なので $|u-v|>2$ は $\\dfrac xy>4$，すなわち $y<\\dfrac x4$ である．\\\\\n(ii) で $0<x<1,\\,y>1$ のとき，$\\dfrac xy<1$ なので $|u-v|>2$ は $\\dfrac xy<\\dfrac14$，すなわち $y>4x$ である．\n\n以上より，求める範囲は次の部分を合わせたものである．\\\\\n・$x>1,\\,y>1$ または $0<x<1,\\,0<y<1$ で，$\\dfrac y4<x<4y$ の部分\\\\\n・$x>1$，$0<y<1$ で $y<\\dfrac x4$ の部分\\\\\n・$0<x<1$，$y>1$ で $y>4x$ の部分\\\\\n（境界の直線 $y=4x$，$y=\\dfrac x4$，$x=1$，$y=1$ は含まない．）"
    }
   ],
   "idea": {
@@ -2374,7 +2446,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 第1式より $3^y<31$ なので，自然数 $y$ は $1,2,3$ のいずれか．$y=1,2$ では $2^x=28,22$ となり自然数 $x$ はない．$y=3$ では $2^x=4$ で $x=2$ となり，第2式 $\\log_22+\\log_33=2$ もみたす．$\\boldsymbol{(x,y)=(2,3)}$．\n\n(2) $\\lambda=\\log_23\\,(>1)$ とおくと $\\log_2x=\\lambda\\log_3x$ なので，第2式は $\\log_3y=2-\\lambda\\log_3x$，すなわち $y=9x^{-\\lambda}$．これを代入して $h(x)=2^x+3^{9x^{-\\lambda}}-31$（$x>0$）の零点を調べる．\n$\\varphi(x)=9x^{-\\lambda}$ は $\\varphi''>0$，$\\varphi'<0$．$g(u)=3^u$ は $g'>0$，$g''>0$．よって\n\\[\\left(g\\circ\\varphi\\right)''=g''(\\varphi)\\varphi'^2+g'(\\varphi)\\varphi''>0,\\qquad(2^x)''>0\\]\nとなり，$h$ は狭義に下に凸である．$h''>0$ より $h'$ は狭義増加である．もし $h$ が3個の零点 $x_1<x_2<x_3$ をもてば，平均値の定理により $h'(\\xi_1)=h'(\\xi_2)=0$（$x_1<\\xi_1<x_2<\\xi_2<x_3$）となり矛盾するので，$h$ の零点は高々2個である．\n$h(2)=0$．$h(4)$：$4^{-\\lambda}=3^{-2}$ より $y=1$ で $h(4)=16+3-31=-12<0$．$h(4\\sqrt2)$：$4\\sqrt2>5$ より $2^{4\\sqrt2}>32$ で $h(4\\sqrt2)>32-31>0$．\n中間値の定理により $4<x<4\\sqrt2$ に零点がある．$x=2$ と合わせて零点はちょうど2個である．各零点に対し $y$ は $y=9x^{-\\lambda}>0$ と一意に決まるので，正の実数解はちょうど2組である．$\\blacksquare$（もう1組は $x\\fallingdotseq4.846$．）"
+    "tex": "(1) 第1式より $3^y<31$ なので，自然数 $y$ は $1,2,3$ のいずれかである．\n\n(i) $y=1$ のとき\\\\\n$2^x=28$ となり，自然数 $x$ はない．\n\n(ii) $y=2$ のとき\\\\\n$2^x=22$ となり，自然数 $x$ はない．\n\n(iii) $y=3$ のとき\\\\\n$2^x=4$ より $x=2$ である．\\\\\n第2式も\n\\[\\log_22+\\log_33=1+1=2\\]\nとなり，みたす．\n\nよって $\\boldsymbol{(x,y)=(2,3)}$．\n\n(2) $\\lambda=\\log_23$ とおく．$\\lambda>1$ である．\\\\\n底の変換により\n\\[\\log_2x=\\dfrac{\\log_3x}{\\log_32}=\\lambda\\log_3x\\]\nなので，第2式は\n\\[\\log_3y=2-\\lambda\\log_3x\\]\nすなわち\n\\[y=3^{2-\\lambda\\log_3x}=9x^{-\\lambda}\\]\nとなる．これを第1式に代入して\n\\[h(x)=2^x+3^{9x^{-\\lambda}}-31\\quad(x>0)\\]\nとおき，$h(x)=0$ の解を調べる．\n\n\\textbf{$h$ が下に凸であること．}\\\\\n$\\varphi(x)=9x^{-\\lambda}$ とおくと\n\\[\\varphi'(x)=-9\\lambda x^{-\\lambda-1}<0,\\quad\\varphi''(x)=9\\lambda(\\lambda+1)x^{-\\lambda-2}>0\\]\n$g(u)=3^u$ は $g'>0$，$g''>0$ である．よって\n\\[\\bigl(g(\\varphi(x))\\bigr)''=g''(\\varphi)\\varphi'^2+g'(\\varphi)\\varphi''>0\\]\nまた $(2^x)''>0$ なので，$h''(x)>0$ である．\\\\\nよって $h'$ は狭義増加である．\n\n\\textbf{零点は高々2個．}\\\\\nもし $h$ が3個の零点 $x_1<x_2<x_3$ をもてば，平均値の定理より\n\\[h'(\\xi_1)=h'(\\xi_2)=0\\quad(x_1<\\xi_1<x_2<\\xi_2<x_3)\\]\nとなる $\\xi_1,\\xi_2$ がある．\\\\\nこれは $h'$ が狭義増加であることに反する．\\\\\nよって $h$ の零点は高々2個である．\n\n\\textbf{零点の位置．}\\\\\n$h(2)=0$ である（(1) の解）．\\\\\n$x=4$ のとき，$4^{-\\lambda}=2^{-2\\lambda}=3^{-2}$ なので $y=9\\cdot3^{-2}=1$ となり\n\\[h(4)=16+3-31=-12<0\\]\n$x=4\\sqrt2$ のとき，$4\\sqrt2=\\sqrt{32}>5$ なので $2^{4\\sqrt2}>32$ であり，$3^{9x^{-\\lambda}}>0$ だから\n\\[h(4\\sqrt2)>32-31>0\\]\n$h$ は連続なので，中間値の定理より $4<x<4\\sqrt2$ に零点がある．\\\\\nこれと $x=2$ を合わせて，零点はちょうど2個である．\n\n各零点 $x$ に対して，$y=9x^{-\\lambda}>0$ がただ1つ決まる．\\\\\nよって正の実数解はちょうど2組あり，(1) 以外の組の $x$ は $4<x<4\\sqrt2$ をみたす．$\\blacksquare$\\\\\n（もう1組は $x\\fallingdotseq4.846$．）"
    }
   ],
   "idea": {
@@ -2423,7 +2495,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x=y=0$ として $g(0)=2g(0)+g(0)^2$，$g(0)\\{g(0)+1\\}=0$．$g(0)=-1$ とすると，$x>0$ と $y=0$ を代入して $g(x)=g(x)-1-g(x)=-1$ となり $g(x)>0$ に反する．よって $g(0)=0$．$\\blacksquare$\n\n(2) $h(x)=1+g(x)$ とおくと，与式は $h(x+y)=h(x)h(y)$ と同値であり，(1) より $h(0)=1$．\n$h(x)=h\\!\\left(\\frac x2\\right)^2\\geqq0$．また $h(x)h(-x)=h(0)=1$ より $h(x)\\neq0$．よって $h(x)>0$，すなわち $1+g(x)>0$．さらに\n\\[1+g(-x)=\\frac1{1+g(x)}\\quad\\text{より}\\quad g(-x)=\\boldsymbol{-\\frac{g(x)}{1+g(x)}}.\\]\n\n(3) $h(1)=1+a$．自然数 $m$ について $h(m)=h(m-1)h(1)$ を繰り返して $h(m)=(1+a)^m$．自然数 $m,\\ n$ について $h\\!\\left(\\frac mn\\right)^n=h(m)=(1+a)^m$ であり，$h>0$ なので $h\\!\\left(\\frac mn\\right)=(1+a)^{\\frac mn}$．負の有理数 $-r$ については (2) より $h(-r)=\\dfrac1{h(r)}=(1+a)^{-r}$．$h(0)=1$ も含め，すべての有理数 $r$ で $h(r)=(1+a)^r$．よって\n\\[g(r)=\\boldsymbol{(1+a)^r-1}.\\]\n（$x>0$ で $g(x)>0$ より $a>0$ である．）\n\n(4) $x<y$ とする．$h(y)=h(x)h(y-x)$ であり，$y-x>0$ より $h(y-x)=1+g(y-x)>1$，また $h(x)>0$ なので $h(y)>h(x)$，すなわち $g(y)>g(x)$．$\\blacksquare$"
+    "tex": "(1) $x=y=0$ を代入すると\n\\[\\begin{aligned}g(0)&=2g(0)+g(0)^2\\\\g(0)\\{g(0)+1\\}&=0\\end{aligned}\\]\nよって $g(0)=0$ または $g(0)=-1$ である．\\\\\n$g(0)=-1$ とする．$x>0$，$y=0$ を代入すると\n\\[\\begin{aligned}g(x)&=g(x)+g(0)+g(x)g(0)\\\\&=g(x)-1-g(x)\\\\&=-1\\end{aligned}\\]\nこれは $x>0$ で $g(x)>0$ であることに反する．\\\\\nよって $g(0)=0$．$\\blacksquare$\n\n(2) $h(x)=1+g(x)$ とおく．\n\\[\\begin{aligned}h(x+y)&=1+g(x)+g(y)+g(x)g(y)\\\\&=\\{1+g(x)\\}\\{1+g(y)\\}\\\\&=h(x)h(y)\\end{aligned}\\]\nなので，与式は $h(x+y)=h(x)h(y)$ と同値である．\\\\\nまた，(1) より $h(0)=1$ である．\\\\\n$x$ を $\\dfrac x2$ 2つに分けると\n\\[h(x)=h\\Bigl(\\dfrac x2\\Bigr)^2\\geqq0\\]\nまた，$y=-x$ とすると\n\\[h(x)h(-x)=h(0)=1\\]\nなので $h(x)\\neq0$ である．\\\\\nよって $h(x)>0$，すなわち $1+g(x)>0$ である．\\\\\nさらに上の式から\n\\[1+g(-x)=\\dfrac1{1+g(x)}\\]\nなので\n\\[\\begin{aligned}g(-x)&=\\dfrac1{1+g(x)}-1\\\\&=-\\dfrac{g(x)}{1+g(x)}\\end{aligned}\\]\nよって $g(-x)=\\boldsymbol{-\\dfrac{g(x)}{1+g(x)}}$．\n\n(3) $h(1)=1+a$ である．\\\\\n自然数 $m$ について $h(m)=h(m-1)h(1)$ をくり返し使うと\n\\[h(m)=(1+a)^m\\]\n自然数 $m,n$ について，$\\dfrac mn$ を $n$ 個たすと $m$ になるので\n\\[h\\Bigl(\\dfrac mn\\Bigr)^n=h(m)=(1+a)^m\\]\n$h>0$ なので\n\\[h\\Bigl(\\dfrac mn\\Bigr)=(1+a)^{\\frac mn}\\]\n正の有理数 $r$ に対して，(2) より\n\\[h(-r)=\\dfrac1{h(r)}=(1+a)^{-r}\\]\n$h(0)=1=(1+a)^0$ も合わせて，すべての有理数 $r$ で $h(r)=(1+a)^r$ である．\\\\\nよって\n\\[g(r)=\\boldsymbol{(1+a)^r-1}\\]\n（$x>0$ で $g(x)>0$ より $a>0$ である．）\n\n(4) $x<y$ とする．\n\\[h(y)=h(x)h(y-x)\\]\n$y-x>0$ より $g(y-x)>0$ なので\n\\[h(y-x)=1+g(y-x)>1\\]\nまた $h(x)>0$ なので\n\\[h(y)>h(x)\\]\nすなわち $g(y)>g(x)$ である．\\\\\nよって $g(x)$ は実数全体で増加する．$\\blacksquare$"
    }
   ],
   "idea": {
@@ -2471,7 +2543,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $3.010<10\\log_{10}2<3.011$ より $\\{10\\log_{10}2\\}=10\\log_{10}2-3\\in(0.0100,\\ 0.0110)$．$\\blacksquare$\n\n(2) $2^n$ の最高位が9 $\\iff$ $9\\cdot10^k\\leqq2^n<10^{k+1}$（$k$ は整数）$\\iff$ $\\log_{10}9\\leqq\\{n\\log_{10}2\\}<1$．$\\log_{10}9=2\\log_{10}3<0.9544$ である．\n$\\{3\\log_{10}2\\}\\in(0.9030,\\ 0.9033)$ から出発して $2^{10}$ を掛けるたびに小数部分は約 $0.01$ 増えるので，$n=3+10j$ とおくと\n\\[0.9030+3.010j<n\\log_{10}2<0.9033+3.011j.\\]\n$j=6$ すなわち $n=63$ で $18.963<63\\log_{10}2<18.9693$，$\\{63\\log_{10}2\\}\\in(0.963,\\ 0.9693)\\subset[\\log_{10}9,\\ 1)$．よって $2^{63}$ の最高位は9で，$10^{18}<2^{63}<10^{19}$ より桁数は19．\n\\[\\boldsymbol{n=63\\ （一例），\\ 19\\text{桁}}\\]\n\n(3) $63\\log_{10}5=63-63\\log_{10}2\\in(44.0307,\\ 44.037)$．よって $5^{63}=10^{44}\\cdot10^{\\theta}$，$0.0307<\\theta<0.037<\\log_{10}2$ なので $1<10^\\theta<2$．最高位の数字は $\\boldsymbol{1}$，桁数は $\\boldsymbol{45}$．"
+    "tex": "(1) 与えられた評価を10倍すると\n\\[3.010<10\\log_{10}2<3.011\\]\nよって $10\\log_{10}2$ の整数部分は $3$ で\n\\[\\{10\\log_{10}2\\}=10\\log_{10}2-3\\]\nしたがって\n\\[0.0100<\\{10\\log_{10}2\\}<0.0110\\]\n$\\blacksquare$\n\n(2) $2^n$ の最高位が9であることは，ある整数 $k$ で\n\\[9\\cdot10^k\\leqq2^n<10^{k+1}\\]\nとなることである．常用対数をとると\n\\[\\log_{10}9\\leqq\\{n\\log_{10}2\\}<1\\]\nと同値である．ここで\n\\[\\log_{10}9=2\\log_{10}3<2\\times0.4772=0.9544\\]\n$n=3$ のとき\n\\[0.9030<3\\log_{10}2<0.9033\\]\nここで，(1) より $2^{10}$ を掛けるたびに，小数部分は約 $0.01$ ずつ増える．\\\\\nそこで $n=3+10j$ とおくと\n\\[0.9030+3.010j<n\\log_{10}2<0.9033+3.011j\\]\n$j=6$，すなわち $n=63$ とすると\n\\[18.963<63\\log_{10}2<18.9693\\]\nよって\n\\[0.963<\\{63\\log_{10}2\\}<0.9693\\]\nこれは $\\log_{10}9\\leqq\\{63\\log_{10}2\\}<1$ をみたす（$\\log_{10}9<0.9544$）．\\\\\nしたがって $2^{63}$ の最高位は9である．\\\\\nまた $10^{18}<2^{63}<10^{19}$ なので，桁数は19である．\n\\[\\boldsymbol{n=63\\ （一例），\\ 19\\text{桁}}\\]\n\n(3) $\\log_{10}5=1-\\log_{10}2$ なので\n\\[63\\log_{10}5=63-63\\log_{10}2\\]\nよって，(2) の評価から\n\\[44.0307<63\\log_{10}5<44.037\\]\nよって\n\\[5^{63}=10^{44}\\cdot10^{\\theta}\\quad(0.0307<\\theta<0.037)\\]\nと書ける．\\\\\n$0.037<0.3010<\\log_{10}2$ なので\n\\[1<10^\\theta<2\\]\nよって最高位の数字は $\\boldsymbol{1}$，桁数は $\\boldsymbol{45}$．"
    }
   ],
   "idea": {
@@ -2516,7 +2588,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\log_9(b-x^2)+\\frac12=\\log_9\\{3(b-x^2)\\}$，$\\log_3(x+a)=\\log_9(x+a)^2$（$x+a>0$ のとき）．よって方程式は\n\\[\nx+a>0,\\quad b-x^2>0,\\quad (x+a)^2=3(b-x^2)\n\\]\nと同値．$x+a>0$ なら $(x+a)^2>0$ だから，第3式から $b-x^2>0$ は自動的に成り立つ．したがって\n\\[\ng(x)=4x^2+2ax+a^2-3b=0\\ \\text{の解のうち}\\ x>-a\\ \\text{を満たすものの個数}\n\\]\nを数えればよい．$g$ の判別式は $D/4=a^2-4(a^2-3b)=3(4b-a^2)$，軸は $x=-\\frac a4$，$g(-a)=3(a^2-b)$ である．\n\n(1) \\textbf{$b<\\frac{a^2}4$ のとき}：実数解なしで $0$ 個．\n\n\\textbf{$b=\\frac{a^2}4$ のとき}（$b>0$ より $a\\neq0$）：重解 $x=-\\frac a4$．$-\\frac a4>-a\\iff a>0$ だから，$a>0$ で $1$ 個，$a<0$ で $0$ 個．\n\n\\textbf{$b>\\frac{a^2}4$ のとき}：異なる2実数解 $x_1<x_2$ をもつ．\n\\begin{itemize}\n  \\item $b>a^2$：$g(-a)<0$ より $x_1<-a<x_2$．$1$ 個．\n  \\item $b=a^2$：$x=-a$ が解で，解の和 $-\\frac a2$ より他方は $\\frac a2$．$\\frac a2>-a\\iff a>0$．$a>0$ で $1$ 個，$a<0$ で $0$ 個．\n  \\item $\\frac{a^2}4<b<a^2$（このとき $a\\neq0$）：$g(-a)>0$ より2解は $-a$ の同じ側にあり，軸 $-\\frac a4$ と $-a$ の大小で決まる．$a>0$ なら2解とも $-a$ より大きく $2$ 個，$a<0$ なら $0$ 個．\n\\end{itemize}\nまとめると\n\\begin{itemize}\n  \\item $a>0$ のとき：$0<b<\\frac{a^2}4$ で $\\boldsymbol{0}$ 個，$b=\\frac{a^2}4$ で $\\boldsymbol1$ 個，$\\frac{a^2}4<b<a^2$ で $\\boldsymbol2$ 個，$b\\geqq a^2$ で $\\boldsymbol1$ 個．\n  \\item $a\\leqq0$ のとき：$b>a^2$ で $\\boldsymbol1$ 個，$0<b\\leqq a^2$ で $\\boldsymbol0$ 個．\n\\end{itemize}\n\n(2) 実数解がちょうど1個となるのは\n\\[\n\\boldsymbol{b>a^2\\ (a\\leqq0)},\\qquad \\boldsymbol{b\\geqq a^2\\ (a>0)},\\qquad \\boldsymbol{b=\\tfrac{a^2}4\\ (a>0)}\n\\]\nである．図示すると，放物線 $b=a^2$ の上側の領域（$a>0$ の部分では放物線 $b=a^2$ 上を含み，$a\\leqq0$ の部分では含まない．原点は含まない）と，放物線 $b=\\frac{a^2}4$ の $a>0$ の部分（原点を除く曲線）を合わせたものになる．"
+    "tex": "真数条件は $x+a>0$，$b-x^2>0$ である．\\\\\n右辺をまとめると\n\\[\\begin{aligned}\\log_9(b-x^2)+\\dfrac12&=\\log_9(b-x^2)+\\log_93\\\\&=\\log_9\\{3(b-x^2)\\}\\end{aligned}\\]\n$x+a>0$ のとき，左辺は\n\\[\\log_3(x+a)=\\log_9(x+a)^2\\]\nよって方程式は\n\\[x+a>0,\\quad b-x^2>0,\\quad(x+a)^2=3(b-x^2)\\]\nと同値である．\\\\\n$x+a>0$ なら $(x+a)^2>0$ なので，第3式から $b-x^2>0$ は自動的に成り立つ．\\\\\n第3式を整理して\n\\[g(x)=4x^2+2ax+a^2-3b\\]\nとおく．$g(x)=0$ の解のうち，$x>-a$ をみたすものの個数を数えればよい．\\\\\n$g$ について\n\\[\\begin{aligned}\\dfrac D4&=a^2-4(a^2-3b)=3(4b-a^2)\\\\\\text{軸}&:\\ x=-\\dfrac a4\\\\g(-a)&=4a^2-2a^2+a^2-3b=3(a^2-b)\\end{aligned}\\]\n\n(1) $b$ と $\\dfrac{a^2}4$ の大小で場合分けする．\n\n(i) $b<\\dfrac{a^2}4$ のとき\\\\\n$D<0$ で実数解はなく，$0$ 個．\n\n(ii) $b=\\dfrac{a^2}4$ のとき\\\\\n$b>0$ より $a\\neq0$ である．重解 $x=-\\dfrac a4$ をもつ．\n\\[-\\dfrac a4>-a\\iff a>0\\]\nよって $a>0$ で $1$ 個，$a<0$ で $0$ 個．\n\n(iii) $\\dfrac{a^2}4<b<a^2$ のとき\\\\\nこのとき $a\\neq0$ で，異なる2実数解をもつ．\\\\\n$g(-a)>0$ なので，2解は $-a$ の同じ側にある．\\\\\nどちら側かは軸 $-\\dfrac a4$ と $-a$ の大小で決まる．\\\\\n$a>0$ なら $-\\dfrac a4>-a$ で，2解とも $-a$ より大きく $2$ 個．\\\\\n$a<0$ なら $-\\dfrac a4<-a$ で，$0$ 個．\n\n(iv) $b=a^2$ のとき\\\\\n$g(-a)=0$ なので $x=-a$ が解である．\\\\\n解の和は $-\\dfrac a2$ なので，他方の解は $\\dfrac a2$ である．\n\\[\\dfrac a2>-a\\iff a>0\\]\nよって $a>0$ で $1$ 個，$a<0$ で $0$ 個．\\\\\n（$a=0$ は $b=0$ となり，$b>0$ に反する．）\n\n(v) $b>a^2$ のとき\\\\\n$g(-a)<0$ なので，2解 $x_1<x_2$ は\n\\[x_1<-a<x_2\\]\nをみたす．よって $1$ 個．\n\n以上をまとめると\\\\\n・$a>0$ のとき：$0<b<\\dfrac{a^2}4$ で $\\boldsymbol{0}$ 個，$b=\\dfrac{a^2}4$ で $\\boldsymbol1$ 個，$\\dfrac{a^2}4<b<a^2$ で $\\boldsymbol2$ 個，$b\\geqq a^2$ で $\\boldsymbol1$ 個．\\\\\n・$a\\leqq0$ のとき：$b>a^2$ で $\\boldsymbol1$ 個，$0<b\\leqq a^2$ で $\\boldsymbol0$ 個．\n\n(2) (1) より，実数解がちょうど1個となるのは\n\\[\\boldsymbol{b>a^2\\ (a\\leqq0)},\\qquad \\boldsymbol{b\\geqq a^2\\ (a>0)},\\qquad \\boldsymbol{b=\\tfrac{a^2}4\\ (a>0)}\\]\nである．\\\\\n図示すると，放物線 $b=a^2$ の上側の領域と，放物線 $b=\\dfrac{a^2}4$ の $a>0$ の部分を合わせたものになる．\\\\\n境界は，$a>0$ の部分の放物線 $b=a^2$ 上を含み，$a\\leqq0$ の部分は含まない．\\\\\n原点は含まない．"
    }
   ],
   "idea": {
@@ -2579,7 +2651,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$510510=2\\cdot3\\cdot5\\cdot7\\cdot11\\cdot13\\cdot17$ で $N=5.1051^{10}\\times10^{50}$．\n\n\\textbf{下からの評価}：ベルヌーイの不等式（二項展開の初めの2項）より\n\\[\n5.1051^{10}>5.1^{10}=5^{10}\\times1.02^{10}\\geqq9765625\\times1.2=11718750>10^7.\n\\]\n\\textbf{上からの評価}：$1.04^2=1.0816<1.082$，$1.04^4<1.082^2=1.170724<1.171$，$1.04^8<1.171^2=1.371241<1.372$，$1.04^{10}<1.372\\times1.082=1.484504<1.49$．よって\n\\[\n5.1051^{10}<5.2^{10}=5^{10}\\times1.04^{10}<9765625\\times1.49=14550781.25<2\\times10^7.\n\\]\nしたがって $10^{57}<N<2\\times10^{57}$．\n\n(1) 桁数は $\\boldsymbol{58}$．\\quad (2) 最高位の数字は $\\boldsymbol1$．\n\n(3) $N=2^{10}\\cdot5^{10}\\cdot M$，$M=(3\\cdot7\\cdot11\\cdot13\\cdot17)^{10}=51051^{10}$．$M$ は2でも5でも割り切れないので，$N=10^{10}M$ の末尾の0はちょうど $\\boldsymbol{10}$ 個．0でない最も下の位の数字は $M$ の一の位で，$51051\\equiv1\\pmod{10}$ より $\\boldsymbol1$．"
+    "tex": "まず\n\\[2\\cdot3\\cdot5\\cdot7\\cdot11\\cdot13\\cdot17=510510\\]\nなので\n\\[N=510510^{10}=5.1051^{10}\\times10^{50}\\]\n$5.1051^{10}$ を上下から評価する．\n\n\\textbf{下からの評価．}\\\\\n二項展開の初めの2項より\n\\[1.02^{10}\\geqq1+10\\times0.02=1.2\\]\n$5^{10}=9765625$ なので\n\\[\\begin{aligned}5.1051^{10}&>5.1^{10}\\\\&=5^{10}\\times1.02^{10}\\\\&\\geqq9765625\\times1.2\\\\&=11718750\\\\&>10^7\\end{aligned}\\]\n\n\\textbf{上からの評価．}\\\\\n$1.04^{10}$ を順に評価する．\n\\[\\begin{aligned}1.04^2&=1.0816<1.082\\\\1.04^4&<1.082^2=1.170724<1.171\\\\1.04^8&<1.171^2=1.371241<1.372\\\\1.04^{10}&<1.372\\times1.082=1.484504<1.49\\end{aligned}\\]\nよって\n\\[\\begin{aligned}5.1051^{10}&<5.2^{10}\\\\&=5^{10}\\times1.04^{10}\\\\&<9765625\\times1.49\\\\&=14550781.25\\\\&<2\\times10^7\\end{aligned}\\]\nしたがって\n\\[10^{57}<N<2\\times10^{57}\\]\n\n(1) 桁数は $\\boldsymbol{58}$．\n\n(2) 最高位の数字は $\\boldsymbol1$．\n\n(3) $N$ を素因数で分けると\n\\[N=2^{10}\\cdot5^{10}\\cdot M,\\quad M=(3\\cdot7\\cdot11\\cdot13\\cdot17)^{10}=51051^{10}\\]\nよって $N=10^{10}M$ である．\\\\\n$M$ は2でも5でも割り切れないので，$M$ の一の位は0でない．\\\\\nよって $N$ の末尾の0はちょうど $\\boldsymbol{10}$ 個である．\\\\\n0でない最も下の位の数字は $M$ の一の位である．\\\\\n$51051\\equiv1\\pmod{10}$ なので\n\\[M\\equiv1^{10}=1\\pmod{10}\\]\nよって $\\boldsymbol1$．"
    }
   ],
   "idea": {
@@ -2628,7 +2700,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$L=\\log_{10}2$ とおく．正の整数 $N$ の桁数を $d(N)$ で表す．\n\n\\textbf{補題1．} $k\\geqq1$ とし，$5^k$ が $m$ 桁，すなわち $10^{m-1}\\leqq5^k<10^m$ とする．\n\\begin{itemize}\n  \\item $5^k$ の最高位が1，すなわち $10^{m-1}\\leqq5^k<2\\cdot10^{m-1}$ ならば，$5\\cdot10^{m-1}\\leqq5^{k+1}<10^m$ で $5^{k+1}$ も $m$ 桁．\n  \\item 最高位が2以上，すなわち $2\\cdot10^{m-1}\\leqq5^k<10^m$ ならば，$10^m\\leqq5^{k+1}<5\\cdot10^m$ で $5^{k+1}$ は $m+1$ 桁．\n\\end{itemize}\n同様に，$2^k=2\\cdot2^{k-1}$ について：$2^{k-1}$ が $10^{j}\\leqq2^{k-1}<5\\cdot10^{j}$ なら $2\\cdot10^j\\leqq2^k<10^{j+1}$（桁数は同じで最高位は2以上），$5\\cdot10^j\\leqq2^{k-1}<10^{j+1}$ なら $10^{j+1}\\leqq2^k<2\\cdot10^{j+1}$（桁数が1増え最高位は1）．したがって $k\\geqq1$ について\n\\[\n\\text{「}2^k\\text{ の最高位が1」}\\iff d(2^k)=d(2^{k-1})+1 .\n\\]\n\n(1) 補題1より，$1\\leqq k\\leqq100$ のうち $5^k$ の最高位が2以上である $k$ の個数は $d(5^{101})-d(5^1)=d(5^{101})-1$ に等しい．\n\\[\n\\log_{10}5^{101}=101(1-L),\\qquad 101\\times0.6989<101(1-L)<101\\times0.6990,\n\\]\nすなわち $70.5889<\\log_{10}5^{101}<70.599$ なので $d(5^{101})=71$．よって最高位が2以上のものは70個で，最高位が1のものは $100-70=\\boldsymbol{30}$ 個．\n\n(2) $1\\leqq k\\leqq100$ とし，$5^k$ が $m$ 桁とする．$2^k=\\dfrac{10^k}{5^k}$ より $10^{k-m}<2^k\\leqq10^{k-m+1}$ である．\n\\[\n5^k\\text{ の最高位が5以上}\\iff5^k\\geqq5\\cdot10^{m-1}\\iff2^k\\leqq\\frac{10^k}{5\\cdot10^{m-1}}=2\\cdot10^{k-m}.\n\\]\n$2^k=2\\cdot10^{k-m}$ となるのは $2^{k-1}=10^{k-m}$ のときで，$2^{k-1}$ は5で割り切れないから $k-m=0$ かつ $k=1$ のときに限る．実際 $k=1$ では $5^1=5$ で最高位は5である．$k\\geqq2$ のときは $2^k\\neq2\\cdot10^{k-m}$ なので，\n\\[\n5^k\\text{ の最高位が5以上}\\iff10^{k-m}<2^k<2\\cdot10^{k-m}\\iff2^k\\text{ の最高位が1}.\n\\]\n（$2^k$ は10の累乗でないから $10^{k-m}<2^k<10^{k-m+1}$ で，$2^k$ の桁数は $k-m+1$ である．）\n補題1より，$1\\leqq k\\leqq100$ で $2^k$ の最高位が1である $k$ の個数は $d(2^{100})-d(2^0)=d(2^{100})-1$．$30.10<100L<30.11$ より $d(2^{100})=31$ なのでこの個数は30．$k=1$ では $2^1=2$ で最高位は1でないから，$2\\leqq k\\leqq100$ でも30個．これに $k=1$ を加えて，求める個数は $\\boldsymbol{31}$ 個．"
+    "tex": "$L=\\log_{10}2$ とおく．\\\\\n正の整数 $N$ の桁数を $d(N)$ で表す．\n\n\\textbf{補題1．}\\\\\n$k\\geqq1$ とし，$5^k$ が $m$ 桁，すなわち $10^{m-1}\\leqq5^k<10^m$ とする．\\\\\n・$5^k$ の最高位が1，すなわち $10^{m-1}\\leqq5^k<2\\cdot10^{m-1}$ ならば\n\\[5\\cdot10^{m-1}\\leqq5^{k+1}<10^m\\]\nで，$5^{k+1}$ も $m$ 桁である．\\\\\n・最高位が2以上，すなわち $2\\cdot10^{m-1}\\leqq5^k<10^m$ ならば\n\\[10^m\\leqq5^{k+1}<5\\cdot10^m\\]\nで，$5^{k+1}$ は $m+1$ 桁である．\n\n同様に $2^k=2\\cdot2^{k-1}$ について考える．\\\\\n・$10^j\\leqq2^{k-1}<5\\cdot10^j$ なら\n\\[2\\cdot10^j\\leqq2^k<10^{j+1}\\]\nで，桁数は同じで最高位は2以上である．\\\\\n・$5\\cdot10^j\\leqq2^{k-1}<10^{j+1}$ なら\n\\[10^{j+1}\\leqq2^k<2\\cdot10^{j+1}\\]\nで，桁数が1増え，最高位は1である．\\\\\nしたがって $k\\geqq1$ について\n\\[\\text{「}2^k\\text{ の最高位が1」}\\iff d(2^k)=d(2^{k-1})+1\\]\n\n(1) 補題1より，$1\\leqq k\\leqq100$ のうち $5^k$ の最高位が2以上である $k$ の個数は，$5^k\\to5^{k+1}$ で桁が増える回数で\n\\[d(5^{101})-d(5^1)=d(5^{101})-1\\]\nに等しい．ここで\n\\[\\log_{10}5^{101}=101(1-L)\\]\nで，$0.6989<1-L<0.6990$ より\n\\[\\begin{aligned}101\\times0.6989&<\\log_{10}5^{101}<101\\times0.6990\\\\70.5889&<\\log_{10}5^{101}<70.599\\end{aligned}\\]\nよって $d(5^{101})=71$ である．\\\\\n最高位が2以上のものは $71-1=70$ 個なので，最高位が1のものは\n\\[100-70=30\\]\nよって $\\boldsymbol{30}$ 個．\n\n(2) $1\\leqq k\\leqq100$ とし，$5^k$ が $m$ 桁とする．\\\\\n$2^k=\\dfrac{10^k}{5^k}$ と $10^{m-1}\\leqq5^k<10^m$ より\n\\[10^{k-m}<2^k\\leqq10^{k-m+1}\\]\n$5^k$ の最高位が5以上であることは\n\\[\\begin{aligned}&5^k\\geqq5\\cdot10^{m-1}\\\\\\iff&2^k\\leqq\\dfrac{10^k}{5\\cdot10^{m-1}}=2\\cdot10^{k-m}\\end{aligned}\\]\nと同値である．\\\\\n$2^k=2\\cdot10^{k-m}$ となるのは $2^{k-1}=10^{k-m}$ のときである．\\\\\n$2^{k-1}$ は5で割り切れないので，これは $k-m=0$ かつ $k=1$ のときに限る．\\\\\n実際 $k=1$ では $5^1=5$ で，最高位は5である．\n\n$k\\geqq2$ のときは $2^k\\neq2\\cdot10^{k-m}$ なので\n\\[5^k\\text{ の最高位が5以上}\\iff10^{k-m}<2^k<2\\cdot10^{k-m}\\]\n$2^k$ は10の累乗でないので $10^{k-m}<2^k<10^{k-m+1}$ である．\\\\\nよって右辺は「$2^k$ の最高位が1」と同値である．\n\n補題1より，$1\\leqq k\\leqq100$ で $2^k$ の最高位が1である $k$ の個数は\n\\[d(2^{100})-d(2^0)=d(2^{100})-1\\]\n$30.10<100L<30.11$ より $d(2^{100})=31$ なので，この個数は30である．\\\\\n$k=1$ では $2^1=2$ で最高位は1でないので，$2\\leqq k\\leqq100$ でも30個である．\\\\\nこれに $k=1$ を加えて，求める個数は\n\\[30+1=31\\]\nよって $\\boldsymbol{31}$ 個．"
    }
   ],
   "idea": {
@@ -2677,7 +2749,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x$，$y$ は正で1でないから $X\\neq0$，$Y\\neq0$．底の変換により\n$\\log_xy=\\dfrac YX$，$\\log_yx=\\dfrac XY$，$\\log_x4=\\dfrac2X$，$\\log_y4=\\dfrac2Y$．不等式は\n\\[\\frac YX+\\frac XY-\\frac2X-\\frac2Y\\geqq0\\iff\\frac{X^2+Y^2-2X-2Y}{XY}\\geqq0\\iff\\frac{(X-1)^2+(Y-1)^2-2}{XY}\\geqq0 .\\]\n$K$ を円 $(X-1)^2+(Y-1)^2=2$（中心 $(1,1)$，半径 $\\sqrt2$，4点 $(0,0)$，$(2,0)$，$(0,2)$，$(2,2)$ を通る）とすると，求める範囲は\n\\begin{itemize}\n  \\item $XY>0$（第1・第3象限）で，$K$ の外部または周上，\n  \\item $XY<0$（第2・第4象限）で，$K$ の内部または周上\n\\end{itemize}\nの和集合である（座標軸上の点は除く）．\nなお第3象限の点は $(X-1)^2>1$，$(Y-1)^2>1$ より $K$ の外部にあるので，第3象限全体が含まれる．\nしたがって図は，第1象限のうち円 $K$ の外側（周を含む），第3象限全体，第2象限で $K$ と $Y$ 軸ではさまれた部分（$K$ の弧の上は含み，$Y$ 軸上は含まない），第4象限で $K$ と $X$ 軸ではさまれた部分（同様）である．\n\n(2) $S=X+Y=\\log_2(xy)$ とおく．範囲内の点では $X^2+Y^2-2S$ と $XY$ が同符号または前者が0であり，\n\\[X^2+Y^2=S^2-2XY\\qquad\\cdots\\text{③}\\]\nが成り立つ．\n\n\\textbf{(ア) $x>1$ すなわち $X>0$ の場合．}\n\n・$Y>0$ のとき：$X^2+Y^2\\geqq2S$ かつ ③ より $X^2+Y^2<S^2$（$XY>0$）．$S>0$ だから $2S<S^2$，よって $S>2$．\n逆に $S>2$ に対し $(X,Y)=\\left(\\dfrac{S+2}{2},\\dfrac{S-2}{2}\\right)$ をとると $X>0$，$Y>0$，$X+Y=S$ で，\n\\[X^2+Y^2-2S=\\frac{(S+2)^2+(S-2)^2}{4}-2S=\\frac{S^2+4}{2}-2S=\\frac{(S-2)^2}{2}\\geqq0\\]\nだから範囲に属する．よって $S$ は $S>2$ のすべての値をとる．\n\n・$Y<0$ のとき：$X^2+Y^2\\leqq2S$．左辺 $>0$ だから $S>0$．③ と $XY<0$ より $X^2+Y^2>S^2$ なので $S^2<2S$，$S<2$．よって $0<S<2$．\n逆に $0<S<2$ に対し $\\delta=\\dfrac{S(2-S)}{8}$ とおき $(X,Y)=(S+\\delta,-\\delta)$ とすると，$X>0>Y$，$X+Y=S$．$0<S(2-S)\\leqq1$ より $0<\\delta\\leqq\\dfrac18$ であり，\n\\[X^2+Y^2-2S=-S(2-S)+2\\delta(S+\\delta)<-S(2-S)+2\\delta\\cdot4=-S(2-S)+S(2-S)=0\\]\n（$S+\\delta<2+\\frac18<4$ を用いた）．よって範囲に属し，$S$ は $0<S<2$ のすべての値をとる．\n\n$Y=0$ は除かれているので，$x>1$ のとき $S$ の値域は $0<S<2$，$2<S$．$xy=2^S$ より\n\\[\\boldsymbol{x>1\\text{ のとき }1<xy<4,\\ 4<xy}\\]\n\n\\textbf{(イ) $x<1$ すなわち $X<0$ の場合．}\n\n・$Y<0$ のとき：第3象限はすべて範囲内で，$S<0$．逆に $S<0$ なら $(X,Y)=\\left(\\frac S2,\\frac S2\\right)$ が範囲内．よって $S<0$ のすべての値．\n\n・$Y>0$ のとき：(ア) の $Y<0$ の場合と $X$，$Y$ の役割を入れかえた議論により，$S$ のとりうる値は $0<S<2$ のすべて（点 $(-\\delta,S+\\delta)$ を用いる）．\n\nよって $S<0$，$0<S<2$ で，\n\\[\\boldsymbol{x<1\\text{ のとき }0<xy<1,\\ 1<xy<4}\\]"
+    "tex": "(1) $x$，$y$ は正で1でないので，$X\\neq0$，$Y\\neq0$ である．\\\\\n底の変換により\n\\[\\log_xy=\\dfrac YX,\\quad\\log_yx=\\dfrac XY,\\quad\\log_x4=\\dfrac2X,\\quad\\log_y4=\\dfrac2Y\\]\nよって不等式は\n\\[\\begin{aligned}\\dfrac YX+\\dfrac XY-\\dfrac2X-\\dfrac2Y&\\geqq0\\\\\\dfrac{X^2+Y^2-2X-2Y}{XY}&\\geqq0\\\\\\dfrac{(X-1)^2+(Y-1)^2-2}{XY}&\\geqq0\\end{aligned}\\]\n円 $(X-1)^2+(Y-1)^2=2$ を $K$ とする．\\\\\n$K$ は中心 $(1,1)$，半径 $\\sqrt2$ で，4点 $(0,0)$，$(2,0)$，$(0,2)$，$(2,2)$ を通る．\\\\\n分子と分母の符号で場合分けする．\n\n(i) $XY>0$（第1・第3象限）のとき\\\\\n分子 $\\geqq0$，すなわち $K$ の外部または周上．\n\n(ii) $XY<0$（第2・第4象限）のとき\\\\\n分子 $\\leqq0$，すなわち $K$ の内部または周上．\n\n求める範囲は (i)(ii) の和集合である（座標軸上の点は除く）．\\\\\nなお第3象限の点は $X<0$，$Y<0$ なので\n\\[(X-1)^2>1,\\quad(Y-1)^2>1\\]\nとなり，$K$ の外部にある．よって第3象限全体が含まれる．\n\nしたがって図は，次の部分を合わせたものである．\\\\\n・第1象限のうち円 $K$ の外側（周を含む）\\\\\n・第3象限全体\\\\\n・第2象限で $K$ と $Y$ 軸ではさまれた部分（$K$ の弧の上は含み，$Y$ 軸上は含まない）\\\\\n・第4象限で $K$ と $X$ 軸ではさまれた部分（同様）\n\n(2) $S=X+Y=\\log_2(xy)$ とおく．\\\\\n範囲内の点では，$X^2+Y^2-2S$ と $XY$ が同符号，または前者が0である．\\\\\nまた\n\\[X^2+Y^2=S^2-2XY\\qquad\\cdots\\text{③}\\]\nが成り立つ．\n\n\\textbf{(ア) $x>1$ すなわち $X>0$ の場合．}\n\n(i) $Y>0$ のとき\\\\\n$X^2+Y^2\\geqq2S$ である．\\\\\n$XY>0$ なので，③ より $X^2+Y^2<S^2$ である．\\\\\nよって $2S<S^2$ で，$S>0$ より $S>2$ である．\\\\\n逆に $S>2$ に対し\n\\[(X,Y)=\\Bigl(\\dfrac{S+2}2,\\ \\dfrac{S-2}2\\Bigr)\\]\nをとると，$X>0$，$Y>0$，$X+Y=S$ で\n\\[\\begin{aligned}X^2+Y^2-2S&=\\dfrac{(S+2)^2+(S-2)^2}4-2S\\\\&=\\dfrac{S^2+4}2-2S\\\\&=\\dfrac{(S-2)^2}2\\geqq0\\end{aligned}\\]\nよって範囲に属する．$S$ は $S>2$ のすべての値をとる．\n\n(ii) $Y<0$ のとき\\\\\n$X^2+Y^2\\leqq2S$ である．左辺 $>0$ なので $S>0$ である．\\\\\n$XY<0$ なので，③ より $X^2+Y^2>S^2$ である．\\\\\nよって $S^2<2S$ で，$S<2$ である．すなわち $0<S<2$．\\\\\n逆に $0<S<2$ に対し\n\\[\\delta=\\dfrac{S(2-S)}8,\\quad(X,Y)=(S+\\delta,\\ -\\delta)\\]\nとおく．$X>0>Y$，$X+Y=S$ である．\\\\\n$0<S(2-S)\\leqq1$ より $0<\\delta\\leqq\\dfrac18$ で，$S+\\delta<2+\\dfrac18<4$ なので\n\\[\\begin{aligned}X^2+Y^2-2S&=(S+\\delta)^2+\\delta^2-2S\\\\&=-S(2-S)+2\\delta(S+\\delta)\\\\&<-S(2-S)+2\\delta\\cdot4\\\\&=-S(2-S)+S(2-S)=0\\end{aligned}\\]\nよって範囲に属し，$S$ は $0<S<2$ のすべての値をとる．\n\n$Y=0$ は除かれているので，$x>1$ のとき $S$ のとりうる値は $0<S<2$，$2<S$ である．\\\\\n$xy=2^S$ なので\n\\[\\boldsymbol{x>1\\text{ のとき }1<xy<4,\\ 4<xy}\\]\n\n\\textbf{(イ) $x<1$ すなわち $X<0$ の場合．}\n\n(i) $Y<0$ のとき\\\\\n第3象限はすべて範囲内で，$S<0$ である．\\\\\n逆に $S<0$ なら $(X,Y)=\\Bigl(\\dfrac S2,\\dfrac S2\\Bigr)$ が範囲内にある．\\\\\nよって $S$ は $S<0$ のすべての値をとる．\n\n(ii) $Y>0$ のとき\\\\\n(ア)(ii) と $X$，$Y$ の役割を入れかえた議論により，$S$ のとりうる値は $0<S<2$ のすべてである（点 $(-\\delta,\\ S+\\delta)$ を用いる）．\n\nよって $S<0$，$0<S<2$ で\n\\[\\boldsymbol{x<1\\text{ のとき }0<xy<1,\\ 1<xy<4}\\]"
    }
   ],
   "idea": {
@@ -2740,7 +2812,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$l=\\log_{10}\\dfrac54=\\log_{10}10-3\\log_{10}2=1-3\\log_{10}2$ とおくと，$0.9030<3\\log_{10}2<0.9033$ より\n\\[0.0967<l<0.0970 .\\]\nまた $n\\geqq1$ のとき $\\left(\\frac54\\right)^n=\\dfrac{5^n}{4^n}$ は，分子が奇数，分母が偶数なので整数でない．したがって整数部分がちょうど $k$ 桁 $\\iff$ $10^{k-1}\\leqq\\left(\\frac54\\right)^n<10^k$ $\\iff$ $k-1\\leqq nl<k$．\n\n(1) $2\\leqq nl<3$ となる $n$ を調べる．\n\\begin{itemize}\n  \\item $n\\leqq20$：$nl<20\\times0.0970=1.94<2$ で不適．\n  \\item $21\\leqq n\\leqq30$：$nl>21\\times0.0967=2.0307>2$，$nl<30\\times0.0970=2.91<3$ で適する．\n  \\item $n\\geqq32$：$nl>32\\times0.0967=3.0944>3$ で不適．\n  \\item $n=31$：$31\\times0.0967=2.9977$，$31\\times0.0970=3.007$ なので，与えられた評価だけでは判定できない．\n\\end{itemize}\n$n=31$ を直接調べる．\n\\[\\left(\\frac54\\right)^{31}\\geqq1000\\iff5^{31}\\geqq10^3\\cdot2^{62}\\iff\\frac{10^{31}}{2^{31}}\\geqq10^3\\cdot2^{62}\\iff2^{93}\\leqq10^{28}.\\]\n$2^{93}=2^3\\cdot(2^{10})^9=8\\cdot1024^9=8\\cdot10^{27}\\cdot1.024^9$ である．ここで\n\\[1.024^2=1.048576,\\quad 1.024^3=1.073741824<1.0738,\\]\n\\[1.0738^2=1.15304644<1.1531,\\quad 1.0738^3<1.1531\\times1.0738=1.23819878<1.25\\]\nより $1.024^9=(1.024^3)^3<1.0738^3<1.25$．よって $2^{93}<8\\cdot10^{27}\\cdot1.25=10^{28}$ となり，$\\left(\\frac54\\right)^{31}>1000$，すなわち $31l>3$ で $n=31$ は不適．以上より\n\\[\\boldsymbol{n=21,22,\\dots,30}\\]\n\n(2) $L=\\dfrac1l$ とおくと $\\dfrac1{0.0970}<L<\\dfrac1{0.0967}$ で，$\\dfrac{1}{0.097}=10.30\\cdots>10$，$\\dfrac1{0.0967}=10.34\\cdots<11$ より $10<L<11$．\n\n$k\\geqq2$ のとき，求める個数は $(k-1)L\\leqq n<kL$ をみたす整数 $n$ の個数（$(k-1)L>0$ なのですべて自然数）．$(k-1)L$ 以上の最小の整数を $m$ とおくと，区間の幅が $L$ で $10<L<11$ だから，$m,m+1,\\dots,m+9$ はすべて $m+9<(k-1)L+10<kL$ をみたして区間に入り，$m+11\\geqq(k-1)L+11>kL$ は入らない．よって個数は10または11．\n\n$k=1$ のとき，$0\\leqq nl<1$ をみたす自然数 $n$ は $n<L$ をみたすもので，$10<L<11$ より $n=1,2,\\dots,10$ の10個．\n\n以上より，個数はつねに10または11である．\\hfill$\\square$"
+    "tex": "$l=\\log_{10}\\dfrac54$ とおく．\n\\[\\begin{aligned}l&=\\log_{10}\\dfrac{10}8\\\\&=1-3\\log_{10}2\\end{aligned}\\]\n$0.9030<3\\log_{10}2<0.9033$ より\n\\[0.0967<l<0.0970\\]\nまた $n\\geqq1$ のとき $\\Bigl(\\dfrac54\\Bigr)^n=\\dfrac{5^n}{4^n}$ は，分子が奇数，分母が偶数なので整数でない．\\\\\nしたがって\n\\[\\begin{aligned}&\\text{整数部分がちょうど }k\\text{ 桁}\\\\\\iff&10^{k-1}\\leqq\\Bigl(\\dfrac54\\Bigr)^n<10^k\\\\\\iff&k-1\\leqq nl<k\\end{aligned}\\]\n\n(1) $2\\leqq nl<3$ となる $n$ を調べる．\n\n(i) $n\\leqq20$ のとき\\\\\n$nl<20\\times0.0970=1.94<2$ で不適．\n\n(ii) $21\\leqq n\\leqq30$ のとき\n\\[\\begin{aligned}nl&>21\\times0.0967=2.0307>2\\\\nl&<30\\times0.0970=2.91<3\\end{aligned}\\]\nで適する．\n\n(iii) $n\\geqq32$ のとき\\\\\n$nl>32\\times0.0967=3.0944>3$ で不適．\n\n(iv) $n=31$ のとき\\\\\n$31\\times0.0967=2.9977$，$31\\times0.0970=3.007$ なので，与えられた評価だけでは判定できない．\\\\\n直接調べる．\n\\[\\begin{aligned}&\\Bigl(\\dfrac54\\Bigr)^{31}\\geqq1000\\\\\\iff&5^{31}\\geqq10^3\\cdot2^{62}\\\\\\iff&\\dfrac{10^{31}}{2^{31}}\\geqq10^3\\cdot2^{62}\\\\\\iff&2^{93}\\leqq10^{28}\\end{aligned}\\]\nここで\n\\[2^{93}=2^3\\cdot(2^{10})^9=8\\cdot10^{27}\\cdot1.024^9\\]\n$1.024^9$ を評価する．\n\\[\\begin{aligned}1.024^3&=1.073741824<1.0738\\\\1.0738^2&=1.15304644<1.1531\\\\1.0738^3&<1.1531\\times1.0738=1.23819878<1.25\\end{aligned}\\]\nよって\n\\[1.024^9=(1.024^3)^3<1.0738^3<1.25\\]\nしたがって\n\\[2^{93}<8\\cdot10^{27}\\cdot1.25=10^{28}\\]\nとなり，$\\Bigl(\\dfrac54\\Bigr)^{31}>1000$，すなわち $31l>3$ で，$n=31$ は不適．\n\n以上より\n\\[\\boldsymbol{n=21,22,\\dots,30}\\]\n\n(2) $L=\\dfrac1l$ とおくと\n\\[\\dfrac1{0.0970}<L<\\dfrac1{0.0967}\\]\n$\\dfrac1{0.097}=10.30\\cdots$，$\\dfrac1{0.0967}=10.34\\cdots$ なので\n\\[10<L<11\\]\n\n(i) $k\\geqq2$ のとき\\\\\n求める個数は，$(k-1)L\\leqq n<kL$ をみたす整数 $n$ の個数である（$(k-1)L>0$ なのですべて自然数）．\\\\\n$(k-1)L$ 以上の最小の整数を $m$ とおく．\\\\\n$m<(k-1)L+1$ なので\n\\[m+9<(k-1)L+10<kL\\]\nよって $m,m+1,\\dots,m+9$ は区間に入る．\\\\\nまた\n\\[m+11\\geqq(k-1)L+11>kL\\]\nなので $m+11$ 以上は入らない．\\\\\nよって個数は10または11である．\n\n(ii) $k=1$ のとき\\\\\n$0\\leqq nl<1$ をみたす自然数 $n$ は，$n<L$ をみたすものである．\\\\\n$10<L<11$ より $n=1,2,\\dots,10$ の10個である．\n\n以上より，個数はつねに10または11である．$\\blacksquare$"
    }
   ],
   "idea": {
@@ -2785,7 +2857,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "以下 $\\log$ は常用対数．\n\n(1) $\\log N=100\\log2$ で $30.102<\\log N<30.103$．よって $10^{30}<N<10^{31}$ で $\\boldsymbol{31}$ 桁．また $30+\\log2>30.30102>\\log N$ より $N<2\\cdot10^{30}$ で，最高位の数字は $\\boldsymbol1$．\n\n(2) 正の整数 $X$ の桁数は $\\lfloor\\log X\\rfloor+1$ なので，$M=N\\log2$ とおくと $n=\\lfloor M\\rfloor+1$，特に $M<n\\leqq M+1$．\n\\[\n\\log M=\\log N+\\log(\\log2)=100\\log2+\\log(\\log2).\n\\]\n\\textbf{下からの評価．}$\\log2>0.30102>0.3$ より $\\log(\\log2)>\\log0.3=\\log3-1>-0.52288$．よって\n\\[\n\\log M>30.102-0.52288=29.57912>29+\\log3\\quad(\\log3<0.47713)\n\\]\nで $M>3\\cdot10^{29}$，ゆえに $n>3\\cdot10^{29}$．\n\n\\textbf{上からの評価．}$\\log2<0.30103<0.3125=\\frac5{16}$ より\n\\[\n\\log(\\log2)<\\log\\frac5{16}=\\log\\frac{10}{32}=1-5\\log2<1-5\\times0.30102=-0.5051.\n\\]\nよって $\\log M<30.103-0.5051=29.5979$．一方 $\\log(4\\cdot10^{29})=29+2\\log2>29.60204$ なので\n\\[\n\\log(4\\cdot10^{29})-\\log M>0.00414>\\frac1{250}.\n\\]\nここで $10^{\\frac1{250}}>1+\\frac1{250}$ を示す．$m=250$ として，二項定理より\n\\[\n\\left(1+\\frac1m\\right)^m=\\sum_{j=0}^m{}_m\\mathrm C_j\\frac1{m^j},\\qquad {}_m\\mathrm C_j\\frac1{m^j}=\\frac1{j!}\\cdot\\frac{m(m-1)\\cdots(m-j+1)}{m^j}\\leqq\\frac1{j!}\\leqq\\frac1{2^{j-1}}\\ (j\\geqq1)\n\\]\nなので $\\left(1+\\frac1m\\right)^m\\leqq1+\\sum_{j=1}^m\\frac1{2^{j-1}}<3<10$，両辺を $\\frac1m$ 乗して $1+\\frac1{250}<10^{\\frac1{250}}$．\nしたがって\n\\[\nM<\\frac{4\\cdot10^{29}}{10^{1/250}}<\\frac{4\\cdot10^{29}}{1+\\frac1{250}}=4\\cdot10^{29}-\\frac{4\\cdot10^{29}}{251}<4\\cdot10^{29}-1,\n\\]\n$n\\leqq M+1<4\\cdot10^{29}$．\n\n以上より $3\\cdot10^{29}<n<4\\cdot10^{29}$ で，$n$ は $\\boldsymbol{30}$ 桁，最高位の数字は $\\boldsymbol3$．"
+    "tex": "以下 $\\log$ は常用対数とする．\n\n(1) $\\log N=100\\log2$ なので\n\\[30.102<\\log N<30.103\\]\nよって $10^{30}<N<10^{31}$ で，$\\boldsymbol{31}$ 桁である．\\\\\nまた\n\\[30+\\log2>30.30102>\\log N\\]\nより $N<2\\cdot10^{30}$ である．\\\\\nよって最高位の数字は $\\boldsymbol1$．\n\n(2) 正の整数 $X$ の桁数は $\\lfloor\\log X\\rfloor+1$ である．\\\\\n$M=\\log2^N=N\\log2$ とおくと\n\\[n=\\lfloor M\\rfloor+1\\]\n特に $M<n\\leqq M+1$ である．\\\\\n$M$ の常用対数は\n\\[\\begin{aligned}\\log M&=\\log N+\\log(\\log2)\\\\&=100\\log2+\\log(\\log2)\\end{aligned}\\]\n\n\\textbf{下からの評価．}\\\\\n$\\log2>0.30102>0.3$ より\n\\[\\log(\\log2)>\\log0.3=\\log3-1>-0.52288\\]\nよって\n\\[\\begin{aligned}\\log M&>30.102-0.52288\\\\&=29.57912\\\\&>29+\\log3\\end{aligned}\\]\n（$\\log3<0.47713$ を用いた．）\\\\\nよって $M>3\\cdot10^{29}$ で，$n>3\\cdot10^{29}$ である．\n\n\\textbf{上からの評価．}\\\\\n$\\log2<0.30103<0.3125=\\dfrac5{16}$ より\n\\[\\begin{aligned}\\log(\\log2)&<\\log\\dfrac5{16}\\\\&=\\log\\dfrac{10}{32}\\\\&=1-5\\log2\\\\&<1-5\\times0.30102\\\\&=-0.5051\\end{aligned}\\]\nよって\n\\[\\log M<30.103-0.5051=29.5979\\]\n一方\n\\[\\log(4\\cdot10^{29})=29+2\\log2>29.60204\\]\nなので\n\\[\\log(4\\cdot10^{29})-\\log M>0.00414>\\dfrac1{250}\\]\nここで $10^{\\frac1{250}}>1+\\dfrac1{250}$ を示す．\\\\\n$m=250$ とすると，二項定理より\n\\[\\Bigl(1+\\dfrac1m\\Bigr)^m=\\sum_{j=0}^m{}_m\\mathrm C_j\\dfrac1{m^j}\\]\n$j\\geqq1$ のとき\n\\[\\begin{aligned}{}_m\\mathrm C_j\\dfrac1{m^j}&=\\dfrac1{j!}\\cdot\\dfrac{m(m-1)\\cdots(m-j+1)}{m^j}\\\\&\\leqq\\dfrac1{j!}\\leqq\\dfrac1{2^{j-1}}\\end{aligned}\\]\nなので\n\\[\\Bigl(1+\\dfrac1m\\Bigr)^m\\leqq1+\\sum_{j=1}^m\\dfrac1{2^{j-1}}<3<10\\]\n両辺を $\\dfrac1m$ 乗して\n\\[1+\\dfrac1{250}<10^{\\frac1{250}}\\]\nしたがって\n\\[\\begin{aligned}M&<\\dfrac{4\\cdot10^{29}}{10^{1/250}}\\\\&<\\dfrac{4\\cdot10^{29}}{1+\\frac1{250}}\\\\&=4\\cdot10^{29}-\\dfrac{4\\cdot10^{29}}{251}\\\\&<4\\cdot10^{29}-1\\end{aligned}\\]\nよって\n\\[n\\leqq M+1<4\\cdot10^{29}\\]\n\n以上より\n\\[3\\cdot10^{29}<n<4\\cdot10^{29}\\]\nよって $n$ は $\\boldsymbol{30}$ 桁，最高位の数字は $\\boldsymbol3$．"
    }
   ],
   "idea": {
@@ -2830,7 +2902,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) \\textbf{同値な方程式．}$\\log_2(\\log_2x)$ が定義されるためには $x>0$ かつ $\\log_2x>0$，すなわち $x>1$ が必要十分である．$x>1$ のもとで\n\\[\n(*)\\iff\\log_2(x\\log_2x)=m\\iff x\\log_2x=2^m .\n\\]\n$f(x)=x\\log_2x$（$x\\geqq1$）とおく．$1\\leqq x_1<x_2$ ならば $0\\leqq\\log_2x_1<\\log_2x_2$ かつ $0<x_1<x_2$ であるから\n\\[\nf(x_2)-f(x_1)=x_2\\log_2x_2-x_1\\log_2x_1=x_2(\\log_2x_2-\\log_2x_1)+(x_2-x_1)\\log_2x_1>0\n\\]\nとなり，$f$ は $x\\geqq1$ で増加する．また $f$ は連続で $f(1)=0<2^m$，$f(2^m)=2^m\\cdot m\\geqq2^m$ である．$f(2^m)=2^m$ となるのは $m=1$ のときで，このとき $x=2$ が解．$m\\geqq2$ のときは $f(1)<2^m<f(2^m)$ であるから，中間値の定理により $1<x<2^m$ に解がある．$f$ は増加関数なので $f(x)=2^m$ の $x\\geqq1$ での解はただ1つで，$x=1$ は解でないから，$(*)$ の解は（$x>1$ の範囲に）ただ1つ存在する．\\hfill$\\square$\n\n(2) \\textbf{必要条件．}$x_m$ が有理数であるとする．$x_m>1$ と $x_m\\log_2x_m=2^m$ から $\\log_2x_m=\\dfrac{2^m}{x_m}$ は正の有理数である．そこで $\\log_2x_m=\\dfrac pq$（$p,q$ は正の整数）と書くと $x_m=2^{\\frac pq}$，すなわち $x_m{}^q=2^p$．\n\n$x_m=\\dfrac AB$（$A,B$ は互いに素な正の整数）とおくと $A^q=2^pB^q$．$B\\geqq2$ とすると $B$ の素因数 $s$ は $A^q$ を割り切るから $A$ を割り切り，$A$，$B$ が互いに素であることに反する．よって $B=1$ で，$x_m=A$ は整数であり $A^q=2^p$．素因数分解の一意性から $A$ の素因数は2だけであるから，$A=2^r$（$r$ は0以上の整数）と書ける．$x_m>1$ より $r\\geqq1$．\n\nこのとき $x_m\\log_2x_m=2^r\\cdot r=2^m$ より $r=2^{m-r}$．$r$ は正の整数なので $m-r\\geqq0$ であり，$j=m-r$ とおくと $r=2^j$，$m=r+j=2^j+j$（$j\\geqq0$ の整数）．\n\n\\textbf{十分性．}逆に $m=2^j+j$（$j\\geqq0$ の整数）のとき，$x=2^{2^j}$ は $x>1$ をみたし\n\\[\nx\\log_2x=2^{2^j}\\cdot2^j=2^{2^j+j}=2^m\n\\]\nであるから $(*)$ の解であり，解はただ1つなので $x_m=2^{2^j}$．これは整数（有理数）である．\n\n以上より，求める $m$ は\n\\[\n\\boldsymbol{m=2^j+j\\ (j=0,1,2,\\dots)},\\qquad\\text{そのとき}\\ \\boldsymbol{x_m=2^{2^j}} .\n\\]\n（$m=1,3,6,11,20,37,70,135,\\dots$．元の問題の $m=11$ では $x_{11}=2^8=256$．）\n\n(3) $g(j)=2^j+j$ は $j$ について増加し，$g(6)=70\\leqq100<135=g(7)$．よって $j=0,1,\\dots,6$ の $\\boldsymbol{7}$ 個（$m=1,3,6,11,20,37,70$）．"
+    "tex": "(1) \\textbf{同値な方程式．}\\\\\n$\\log_2(\\log_2x)$ が定義されるためには，$x>0$ かつ $\\log_2x>0$，すなわち $x>1$ が必要十分である．\\\\\n$x>1$ のもとで\n\\[\\begin{aligned}(*)&\\iff\\log_2(x\\log_2x)=m\\\\&\\iff x\\log_2x=2^m\\end{aligned}\\]\n$f(x)=x\\log_2x$（$x\\geqq1$）とおく．\n\n\\textbf{$f$ が増加すること．}\\\\\n$1\\leqq x_1<x_2$ ならば，$0\\leqq\\log_2x_1<\\log_2x_2$ かつ $0<x_1<x_2$ である．よって\n\\[\\begin{aligned}f(x_2)-f(x_1)&=x_2\\log_2x_2-x_1\\log_2x_1\\\\&=x_2(\\log_2x_2-\\log_2x_1)+(x_2-x_1)\\log_2x_1\\\\&>0\\end{aligned}\\]\nよって $f$ は $x\\geqq1$ で増加する．\n\n\\textbf{解の存在．}\\\\\n$f$ は連続で\n\\[f(1)=0<2^m,\\quad f(2^m)=2^m\\cdot m\\geqq2^m\\]\n\n(i) $m=1$ のとき\\\\\n$f(2)=2=2^m$ なので，$x=2$ が解である．\n\n(ii) $m\\geqq2$ のとき\\\\\n$f(1)<2^m<f(2^m)$ なので，中間値の定理により $1<x<2^m$ に解がある．\n\n$f$ は増加関数なので，$f(x)=2^m$ の $x\\geqq1$ での解はただ1つである．\\\\\n$x=1$ は解でないので，$(*)$ の解は $x>1$ の範囲にただ1つ存在する．$\\blacksquare$\n\n(2) \\textbf{必要条件．}\\\\\n$x_m$ が有理数であるとする．\\\\\n$x_m>1$ と $x_m\\log_2x_m=2^m$ から\n\\[\\log_2x_m=\\dfrac{2^m}{x_m}\\]\nは正の有理数である．\\\\\nそこで $\\log_2x_m=\\dfrac pq$（$p,q$ は正の整数）と書くと\n\\[x_m=2^{\\frac pq},\\quad\\text{すなわち}\\quad x_m{}^q=2^p\\]\n$x_m=\\dfrac AB$（$A,B$ は互いに素な正の整数）とおくと\n\\[A^q=2^pB^q\\]\n$B\\geqq2$ とすると，$B$ の素因数 $s$ は $A^q$ を割り切るので $A$ を割り切る．\\\\\nこれは $A$，$B$ が互いに素であることに反する．\\\\\nよって $B=1$ で，$x_m=A$ は整数であり，$A^q=2^p$ である．\\\\\n素因数分解の一意性から $A$ の素因数は2だけなので\n\\[A=2^r\\quad(r\\text{ は0以上の整数})\\]\nと書ける．$x_m>1$ より $r\\geqq1$ である．\\\\\nこのとき\n\\[x_m\\log_2x_m=2^r\\cdot r=2^m\\]\nより $r=2^{m-r}$ である．\\\\\n$r$ は正の整数なので $m-r\\geqq0$ である．\\\\\n$j=m-r$ とおくと\n\\[r=2^j,\\quad m=r+j=2^j+j\\quad(j\\geqq0\\text{ の整数})\\]\n\n\\textbf{十分性．}\\\\\n逆に $m=2^j+j$（$j\\geqq0$ の整数）のとき，$x=2^{2^j}$ は $x>1$ をみたし\n\\[\\begin{aligned}x\\log_2x&=2^{2^j}\\cdot2^j\\\\&=2^{2^j+j}\\\\&=2^m\\end{aligned}\\]\nよって $(*)$ の解である．解はただ1つなので $x_m=2^{2^j}$ で，これは整数（有理数）である．\n\n以上より，求める $m$ は\n\\[\\boldsymbol{m=2^j+j\\ (j=0,1,2,\\dots)},\\qquad\\text{そのとき}\\ \\boldsymbol{x_m=2^{2^j}}\\]\n（$m=1,3,6,11,20,37,70,135,\\dots$．元の問題の $m=11$ では $x_{11}=2^8=256$．）\n\n(3) $g(j)=2^j+j$ は $j$ について増加する．\n\\[g(6)=64+6=70\\leqq100,\\quad g(7)=128+7=135>100\\]\nよって $j=0,1,\\dots,6$ が適し，$m=1,3,6,11,20,37,70$ の $\\boldsymbol{7}$ 個．"
    }
   ],
   "idea": {
@@ -2880,7 +2952,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $l,m,n\\geqq2$ より $\\log l,\\log m,\\log n>0$ で，底の変換により\n\\[ \\alpha\\beta\\gamma=\\frac{\\log m}{\\log l}\\cdot\\frac{\\log n}{\\log m}\\cdot\\frac{\\log l}{\\log n}=1,\\qquad \\log_ml=\\frac1\\alpha,\\ \\log_nm=\\frac1\\beta,\\ \\log_ln=\\frac1\\gamma. \\]\nよって $b=\\dfrac1\\alpha+\\dfrac1\\beta+\\dfrac1\\gamma=\\dfrac{\\beta\\gamma+\\gamma\\alpha+\\alpha\\beta}{\\alpha\\beta\\gamma}=\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha$ で，\n\\[ (1-\\alpha)(1-\\beta)(1-\\gamma)=1-(\\alpha+\\beta+\\gamma)+(\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha)-\\alpha\\beta\\gamma=b-a. \\]\n\\hfill$\\square$\n\n(2) $\\alpha>1\\iff\\log m>\\log l\\iff m>l$，$\\alpha<1\\iff m<l$ で，$m\\neq l$ より $\\alpha\\neq1$．同様に $\\beta>1\\iff n>m$，$\\gamma>1\\iff l>n$ で，$\\beta,\\gamma\\neq1$．\n\n3つの条件「$m>l$」「$n>m$」「$l>n$」のうち成り立つものの個数を $k$ とする．すべて成り立つと $l<m<n<l$ となり矛盾，すべて成り立たないと $l>m>n>l$ となり矛盾なので $k=1$ または $2$．(1) より $b-a$ の符号は $(1-\\alpha)(1-\\beta)(1-\\gamma)$ の符号で，負の因数の個数は $k$ に等しい．よって\n\\[ a<b\\iff k=2. \\]\n$k=2$ となるのは，「$m>l,\\ n>m$」で $l>n$ でない（$l<m<n$），「$m>l,\\ l>n$」で $n>m$ でない（$n<l<m$），「$n>m,\\ l>n$」で $m>l$ でない（$m<n<l$）の3通りで，それぞれ確かに $k=2$ である．よって\n\\[ \\boldsymbol{l<m<n\\ \\text{または}\\ m<n<l\\ \\text{または}\\ n<l<m}. \\]\n\n(3) $2<3<5$ なので (2) より $a<b$．\n\n$a>3$ を示す．$X,Y,Z>0$ に対し\n\\[ X^3+Y^3+Z^3-3XYZ=\\frac12(X+Y+Z)\\{(X-Y)^2+(Y-Z)^2+(Z-X)^2\\}\\geqq0 \\]\nで，等号は $X=Y=Z$ のときに限る．$X=\\alpha^{\\frac13}$ などとおくと $\\alpha+\\beta+\\gamma\\geqq3(\\alpha\\beta\\gamma)^{\\frac13}=3$ で，等号は $\\alpha=\\beta=\\gamma=1$ のときに限る．$\\alpha=\\log_23\\neq1$ なので $a>3$．\n\n$b<4$ を示す．$8<9$ より $2^3<3^2$，$\\log_32<\\frac23$．$81<125$ より $3^4<5^3$，$\\log_53<\\frac34$．$125<128$ より $5^3<2^7$，$\\log_25<\\frac73$．よって\n\\[ b<\\frac23+\\frac34+\\frac73=\\frac{45}{12}<4. \\]\n以上より $3<a<b<4$．\\hfill$\\square$"
+    "tex": "(1) $l,m,n\\geqq2$ より，$\\log l,\\log m,\\log n>0$ である．\\\\\n底の変換により\n\\[\\alpha\\beta\\gamma=\\dfrac{\\log m}{\\log l}\\cdot\\dfrac{\\log n}{\\log m}\\cdot\\dfrac{\\log l}{\\log n}=1\\]\nまた\n\\[\\log_ml=\\dfrac1\\alpha,\\quad\\log_nm=\\dfrac1\\beta,\\quad\\log_ln=\\dfrac1\\gamma\\]\nよって\n\\[\\begin{aligned}b&=\\dfrac1\\alpha+\\dfrac1\\beta+\\dfrac1\\gamma\\\\&=\\dfrac{\\beta\\gamma+\\gamma\\alpha+\\alpha\\beta}{\\alpha\\beta\\gamma}\\\\&=\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha\\end{aligned}\\]\nしたがって\n\\[\\begin{aligned}(1-\\alpha)(1-\\beta)(1-\\gamma)&=1-(\\alpha+\\beta+\\gamma)+(\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha)-\\alpha\\beta\\gamma\\\\&=1-a+b-1\\\\&=b-a\\end{aligned}\\]\n$\\blacksquare$\n\n(2) $\\alpha>1\\iff\\log m>\\log l\\iff m>l$ である．\\\\\n同様に $\\alpha<1\\iff m<l$ で，$m\\neq l$ より $\\alpha\\neq1$ である．\\\\\n同様に $\\beta>1\\iff n>m$，$\\gamma>1\\iff l>n$ で，$\\beta\\neq1$，$\\gamma\\neq1$ である．\n\n3つの条件「$m>l$」「$n>m$」「$l>n$」のうち，成り立つものの個数を $k$ とする．\\\\\nすべて成り立つと $l<m<n<l$ となり矛盾する．\\\\\nすべて成り立たないと $l>m>n>l$ となり矛盾する．\\\\\nよって $k=1$ または $2$ である．\n\nここで，(1) より，$b-a$ の符号は $(1-\\alpha)(1-\\beta)(1-\\gamma)$ の符号である．\\\\\n負の因数の個数は $k$ に等しいので\n\\[a<b\\iff k=2\\]\n$k=2$ となるのは次の3通りである．\\\\\n・「$m>l,\\ n>m$」で $l>n$ でない：$l<m<n$\\\\\n・「$m>l,\\ l>n$」で $n>m$ でない：$n<l<m$\\\\\n・「$n>m,\\ l>n$」で $m>l$ でない：$m<n<l$\\\\\nいずれも確かに $k=2$ である．よって\n\\[\\boldsymbol{l<m<n\\ \\text{または}\\ m<n<l\\ \\text{または}\\ n<l<m}\\]\n\n(3) $2<3<5$ なので，(2) より $a<b$ である．\n\n\\textbf{$a>3$ を示す．}\\\\\n$X,Y,Z>0$ に対し\n\\[\\begin{aligned}&X^3+Y^3+Z^3-3XYZ\\\\&=\\dfrac12(X+Y+Z)\\{(X-Y)^2+(Y-Z)^2+(Z-X)^2\\}\\\\&\\geqq0\\end{aligned}\\]\nで，等号は $X=Y=Z$ のときに限る．\\\\\n$X=\\alpha^{\\frac13}$，$Y=\\beta^{\\frac13}$，$Z=\\gamma^{\\frac13}$ とおくと，$\\alpha\\beta\\gamma=1$ より\n\\[\\alpha+\\beta+\\gamma\\geqq3(\\alpha\\beta\\gamma)^{\\frac13}=3\\]\n等号は $\\alpha=\\beta=\\gamma=1$ のときに限る．\\\\\n$\\alpha=\\log_23\\neq1$ なので $a>3$ である．\n\n\\textbf{$b<4$ を示す．}\\\\\n$8<9$ より $2^3<3^2$ なので\n\\[\\log_32<\\dfrac23\\]\n$81<125$ より $3^4<5^3$ なので\n\\[\\log_53<\\dfrac34\\]\n$125<128$ より $5^3<2^7$ なので\n\\[\\log_25<\\dfrac73\\]\nよって\n\\[\\begin{aligned}b&<\\dfrac23+\\dfrac34+\\dfrac73\\\\&=\\dfrac{45}{12}\\\\&<4\\end{aligned}\\]\n以上より $3<a<b<4$ である．$\\blacksquare$"
    }
   ],
   "idea": {
@@ -2926,7 +2998,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "自然数 $N$ の桁数を $d(N)$ と書く．$N$ が $e$ 桁 $\\iff10^{e-1}\\leqq N<10^e$．\n\n\\textbf{形の整理．} 2と5以外の素因数をもたない自然数は $2^a5^b$（$a,b\\geqq0$）とただ1通りに表せる．$a\\geqq b$ なら $N=10^b\\cdot2^c$（$c=a-b\\geqq0$），$a<b$ なら $N=10^a\\cdot5^c$（$c=b-a\\geqq1$）．$10^e\\cdot L$ の桁数は $e+d(L)$，最高位の数字は $L$ と同じである．したがって条件をみたす $N$ は\n\\begin{itemize}\n  \\item (A) $c\\geqq0$，$d(2^c)\\leqq100$，$2^c$ の最高位が $1$ であるような $c$ に対する $10^{100-d(2^c)}\\cdot2^c$，\n  \\item (B) $c\\geqq1$，$d(5^c)\\leqq100$，$5^c$ の最高位が $1$ であるような $c$ に対する $10^{100-d(5^c)}\\cdot5^c$\n\\end{itemize}\nの全体で，異なる $c$ や (A)，(B) から同じ $N$ は生じない（素因数分解の一意性）．\n\n\\textbf{$c$ の範囲．} $d(2^c)\\leqq100\\iff2^c<10^{100}\\iff c\\log_{10}2<100$．$332\\times0.3011=99.9652<100$，$333\\times0.3010=100.233>100$ より $0\\leqq c\\leqq332$．$d(5^c)\\leqq100\\iff c(1-\\log_{10}2)<100$．$143\\times(1-0.3010)=99.957<100$，$144\\times(1-0.3011)=100.6416>100$ より $1\\leqq c\\leqq143$．\n\n\\textbf{補題．} 自然数 $L$ が $e$ 桁のとき，$2L$ は $L\\geqq5\\cdot10^{e-1}$（最高位が $5$ 以上）なら $e+1$ 桁で最高位が $1$，そうでなければ $e$ 桁で最高位が $2$ 以上．\n\n（証明）$L\\geqq5\\cdot10^{e-1}$ なら $10^e\\leqq2L<2\\cdot10^e$．$L<5\\cdot10^{e-1}$ なら $2\\cdot10^{e-1}\\leqq2L<10^e$．\\hfill$\\square$\n\n\\textbf{(A) の個数．} $c=0$（$N=10^{99}$）は適する．$c\\geqq1$ では，補題より「$2^c$ の最高位が $1$」$\\iff d(2^c)=d(2^{c-1})+1$ で，つねに $d(2^c)-d(2^{c-1})\\in\\{0,1\\}$．よって $1\\leqq c\\leqq332$ で適する $c$ の個数は $d(2^{332})-d(2^0)$．$332\\times0.3010=99.932$ より $99<332\\log_{10}2<100$，$d(2^{332})=100$．よって $100-1=99$ 個，$c=0$ と合わせて $100$ 個．\n\n\\textbf{(B) の個数．} $c\\geqq1$ とする．$5^c$ の最高位が $1$ $\\iff$ ある整数 $j\\geqq0$ で $10^j\\leqq5^c<2\\cdot10^j$ $\\iff$ $5\\cdot10^{c-j-1}<2^c\\leqq10^{c-j}$（$2^c=\\frac{10^c}{5^c}$）．$c\\geqq1$ では $2^c$ は $10$ の累乗でも $5\\cdot10^i$ の形でもない（$5$ で割り切れない）ので，これは「ある整数 $i$ で $5\\cdot10^i\\leqq2^c<10^{i+1}$」，すなわち「$2^c$ の最高位が $5$ 以上」と同値で，補題より $d(2^{c+1})=d(2^c)+1$ と同値である．よって $1\\leqq c\\leqq143$ で適する $c$ の個数は $d(2^{144})-d(2^1)$．$144\\times0.3010=43.344$，$144\\times0.3011=43.3584$ より $43<144\\log_{10}2<44$，$d(2^{144})=44$．よって $44-1=43$ 個．\n\n以上より，求める個数は $100+43=\\boldsymbol{143}$ 個．"
+    "tex": "自然数 $N$ の桁数を $d(N)$ と書く．\\\\\n$N$ が $e$ 桁 $\\iff10^{e-1}\\leqq N<10^e$ である．\n\n\\textbf{形の整理．}\\\\\n2と5以外の素因数をもたない自然数は，$2^a5^b$（$a,b\\geqq0$）とただ1通りに表せる．\n\n(i) $a\\geqq b$ のとき\\\\\n$c=a-b\\ (\\geqq0)$ として $N=10^b\\cdot2^c$．\n\n(ii) $a<b$ のとき\\\\\n$c=b-a\\ (\\geqq1)$ として $N=10^a\\cdot5^c$．\n\n$10^e\\cdot L$ の桁数は $e+d(L)$ で，最高位の数字は $L$ と同じである．\\\\\nしたがって条件をみたす $N$ は，次の (A)(B) の全体である．\\\\\n(A) $c\\geqq0$，$d(2^c)\\leqq100$，$2^c$ の最高位が $1$ であるような $c$ に対する $10^{100-d(2^c)}\\cdot2^c$\\\\\n(B) $c\\geqq1$，$d(5^c)\\leqq100$，$5^c$ の最高位が $1$ であるような $c$ に対する $10^{100-d(5^c)}\\cdot5^c$\\\\\n異なる $c$ や (A)，(B) から同じ $N$ は生じない（素因数分解の一意性）．\n\n\\textbf{$c$ の範囲．}\\\\\n$d(2^c)\\leqq100\\iff2^c<10^{100}\\iff c\\log_{10}2<100$ である．\n\\[\\begin{aligned}332\\times0.3011&=99.9652<100\\\\333\\times0.3010&=100.233>100\\end{aligned}\\]\nより $0\\leqq c\\leqq332$ である．\\\\\n$d(5^c)\\leqq100\\iff c(1-\\log_{10}2)<100$ である．\n\\[\\begin{aligned}143\\times(1-0.3010)&=99.957<100\\\\144\\times(1-0.3011)&=100.6416>100\\end{aligned}\\]\nより $1\\leqq c\\leqq143$ である．\n\n\\textbf{補題．}\\\\\n自然数 $L$ が $e$ 桁のとき，次が成り立つ．\\\\\n・$L\\geqq5\\cdot10^{e-1}$（最高位が $5$ 以上）なら，$2L$ は $e+1$ 桁で最高位が $1$．\\\\\n・そうでなければ，$2L$ は $e$ 桁で最高位が $2$ 以上．\\\\\n（証明）$L\\geqq5\\cdot10^{e-1}$ なら $10^e\\leqq2L<2\\cdot10^e$ である．\\\\\n$L<5\\cdot10^{e-1}$ なら $2\\cdot10^{e-1}\\leqq2L<10^e$ である．$\\blacksquare$\n\n\\textbf{(A) の個数．}\\\\\n$c=0$（$N=10^{99}$）は適する．\\\\\n$c\\geqq1$ では，補題より\n\\[\\text{「}2^c\\text{ の最高位が }1\\text{」}\\iff d(2^c)=d(2^{c-1})+1\\]\nで，つねに $d(2^c)-d(2^{c-1})\\in\\{0,1\\}$ である．\\\\\nよって $1\\leqq c\\leqq332$ で適する $c$ の個数は $d(2^{332})-d(2^0)$ である．\\\\\n$332\\times0.3010=99.932$ より $99<332\\log_{10}2<100$ なので，$d(2^{332})=100$ である．\\\\\nよって $100-1=99$ 個で，$c=0$ と合わせて $100$ 個．\n\n\\textbf{(B) の個数．}\\\\\n$c\\geqq1$ とする．$2^c=\\dfrac{10^c}{5^c}$ なので\n\\[\\begin{aligned}&5^c\\text{ の最高位が }1\\\\\\iff&\\text{ある整数 }j\\geqq0\\text{ で }10^j\\leqq5^c<2\\cdot10^j\\\\\\iff&5\\cdot10^{c-j-1}<2^c\\leqq10^{c-j}\\end{aligned}\\]\n$c\\geqq1$ では，$2^c$ は5で割り切れないので，$10$ の累乗でも $5\\cdot10^i$ の形でもない．\\\\\nよってこれは「ある整数 $i$ で $5\\cdot10^i\\leqq2^c<10^{i+1}$」，すなわち「$2^c$ の最高位が $5$ 以上」と同値である．\\\\\n補題より，これは $d(2^{c+1})=d(2^c)+1$ と同値である．\\\\\nよって $1\\leqq c\\leqq143$ で適する $c$ の個数は $d(2^{144})-d(2^1)$ である．\n\\[144\\times0.3010=43.344,\\quad144\\times0.3011=43.3584\\]\nより $43<144\\log_{10}2<44$ なので，$d(2^{144})=44$ である．\\\\\nよって $44-1=43$ 個．\n\n以上より，求める個数は\n\\[100+43=143\\]\nよって $\\boldsymbol{143}$ 個．"
    }
   ],
   "idea": {
@@ -2975,7 +3047,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "\\textbf{(1)}　$A=x+1$，$B=x$ とおくと $A-B=1$ なので\n\\[\n(x+1)^n-x^n=(A-B)\\sum_{j=0}^{n-1}A^jB^{n-1-j}=\\sum_{j=0}^{n-1}(x+1)^jx^{n-1-j}.\n\\]\n$0<x<x+1$ より，各項について $x^{n-1}\\leqq(x+1)^jx^{n-1-j}\\leqq(x+1)^{n-1}$ で，左の等号は $j=0$ のときだけ，右の等号は $j=n-1$ のときだけ成り立つ．$n\\geqq2$ より項は2つ以上あるので，和をとって\n\\[\nnx^{n-1}<(x+1)^n-x^n<n(x+1)^{n-1}.\n\\]\n\\hfill$\\square$\n\n\\medskip\n\\textbf{(2)}　(1) で $n=10$ とする．$k=1,2,\\dots,2025$ に対し $x=k$ とおくと $10k^9<(k+1)^{10}-k^{10}$．これを加えると右辺は打ち消し合って\n\\[\n10S<2026^{10}-1^{10}<2026^{10}.\n\\]\n$k=2,3,\\dots,2025$ に対し $x=k-1\\ (>0)$ とおくと $k^{10}-(k-1)^{10}<10k^9$．また $k=1$ では $1^{10}-0^{10}=1<10\\cdot1^9$．これらを加えて\n\\[\n2025^{10}=\\sum_{k=1}^{2025}\\left\\{k^{10}-(k-1)^{10}\\right\\}<10S .\n\\]\n\\hfill$\\square$\n\n\\medskip\n\\textbf{(3)}　\\emph{2つの不等式．}$h>0$，$n$ を正の整数とすると，二項定理より $(1+h)^n\\geqq1+nh$．また $0<h<1$ のとき $(1-h)^n\\geqq1-nh$ が成り立つ（$n=1$ で等号，$(1-h)^n\\geqq1-nh$ の両辺に正の数 $1-h$ を掛けて $(1-h)^{n+1}\\geqq1-(n+1)h+nh^2\\geqq1-(n+1)h$ となる帰納法による）．さらに $nh<1$ なら，$(1+h)^n(1-h)^n=(1-h^2)^n<1$ と合わせて\n\\[\n(1+h)^n<\\frac1{(1-h)^n}\\leqq\\frac1{1-nh}.\n\\]\n\\emph{下からの評価．}$2025=2000\\times1.0125$ で，$1.0125^{10}\\geqq1+10\\times0.0125=1.125$．$2^{10}=1024$ より\n\\[\n2025^{10}=1024\\times1.0125^{10}\\times10^{30}\\geqq1024\\times1.125\\times10^{30}=1152\\times10^{30}.\n\\]\n\\emph{上からの評価．}$2026=2000\\times1.013$ で，$10\\times0.013=0.13<1$ より $1.013^{10}<\\dfrac1{0.87}<1.15$（$0.87\\times1.15=1.0005>1$）．よって\n\\[\n2026^{10}=1024\\times1.013^{10}\\times10^{30}<1024\\times1.15\\times10^{30}=1177.6\\times10^{30}.\n\\]\n(2) と合わせて\n\\[\n1.152\\times10^{32}<S<1.1776\\times10^{32}.\n\\]\n$S$ は $1.1\\times10^{32}$ 以上 $1.2\\times10^{32}$ 未満の整数なので，$\\boldsymbol{33}$ 桁で，上2桁は $\\boldsymbol{11}$ である．"
+    "tex": "(1) $A=x+1$，$B=x$ とおくと $A-B=1$ なので\n\\[\\begin{aligned}(x+1)^n-x^n&=(A-B)\\sum_{j=0}^{n-1}A^jB^{n-1-j}\\\\&=\\sum_{j=0}^{n-1}(x+1)^jx^{n-1-j}\\end{aligned}\\]\n$0<x<x+1$ より，各項について\n\\[x^{n-1}\\leqq(x+1)^jx^{n-1-j}\\leqq(x+1)^{n-1}\\]\n左の等号は $j=0$ のときだけ，右の等号は $j=n-1$ のときだけ成り立つ．\\\\\n$n\\geqq2$ より項は2つ以上あるので，$n$ 個の和をとって\n\\[nx^{n-1}<(x+1)^n-x^n<n(x+1)^{n-1}\\]\n$\\blacksquare$\n\n(2) (1) で $n=10$ とする．\n\n\\textbf{右側の不等式．}\\\\\n$k=1,2,\\dots,2025$ に対し $x=k$ とおくと\n\\[10k^9<(k+1)^{10}-k^{10}\\]\nこれを $k=1$ から $2025$ まで加えると，右辺は打ち消し合って\n\\[\\begin{aligned}10S&<2026^{10}-1^{10}\\\\&<2026^{10}\\end{aligned}\\]\n\n\\textbf{左側の不等式．}\\\\\n$k=2,3,\\dots,2025$ に対し $x=k-1\\ (>0)$ とおくと\n\\[k^{10}-(k-1)^{10}<10k^9\\]\nまた $k=1$ では $1^{10}-0^{10}=1<10\\cdot1^9$ である．\\\\\nこれらを加えて\n\\[2025^{10}=\\sum_{k=1}^{2025}\\bigl\\{k^{10}-(k-1)^{10}\\bigr\\}<10S\\]\n$\\blacksquare$\n\n(3) \\textbf{2つの不等式．}\\\\\n$h>0$，$n$ を正の整数とすると，二項定理より\n\\[(1+h)^n\\geqq1+nh\\]\nまた $0<h<1$ のとき\n\\[(1-h)^n\\geqq1-nh\\]\nが成り立つ．これは帰納法で示せる．$n=1$ で等号が成り立ち，両辺に正の数 $1-h$ を掛けると\n\\[\\begin{aligned}(1-h)^{n+1}&\\geqq(1-nh)(1-h)\\\\&=1-(n+1)h+nh^2\\\\&\\geqq1-(n+1)h\\end{aligned}\\]\nさらに $nh<1$ なら，$(1+h)^n(1-h)^n=(1-h^2)^n<1$ と合わせて\n\\[(1+h)^n<\\dfrac1{(1-h)^n}\\leqq\\dfrac1{1-nh}\\]\n\n\\textbf{下からの評価．}\\\\\n$2025=2000\\times1.0125$ で\n\\[1.0125^{10}\\geqq1+10\\times0.0125=1.125\\]\n$2^{10}=1024$ より\n\\[\\begin{aligned}2025^{10}&=1024\\times1.0125^{10}\\times10^{30}\\\\&\\geqq1024\\times1.125\\times10^{30}\\\\&=1152\\times10^{30}\\end{aligned}\\]\n\n\\textbf{上からの評価．}\\\\\n$2026=2000\\times1.013$ で，$10\\times0.013=0.13<1$ なので\n\\[1.013^{10}<\\dfrac1{1-0.13}=\\dfrac1{0.87}<1.15\\]\n（$0.87\\times1.15=1.0005>1$）．よって\n\\[\\begin{aligned}2026^{10}&=1024\\times1.013^{10}\\times10^{30}\\\\&<1024\\times1.15\\times10^{30}\\\\&=1177.6\\times10^{30}\\end{aligned}\\]\nこれらを (2) と合わせ，10で割ると\n\\[1.152\\times10^{32}<S<1.1776\\times10^{32}\\]\n$S$ は $1.1\\times10^{32}$ 以上 $1.2\\times10^{32}$ 未満の整数である．\\\\\nよって $\\boldsymbol{33}$ 桁で，上2桁は $\\boldsymbol{11}$ である．"
    }
   ],
   "idea": {
@@ -3022,7 +3094,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 二項定理より\n\\[\n\\left(1+\\frac1n\\right)^n=\\sum_{k=0}^{n}{}_n\\mathrm C_k\\frac1{n^k}.\n\\]\n各項は0以上で，$k=0,1$ の項の和は $1+n\\cdot\\dfrac1n=2$ なので，$\\left(1+\\dfrac1n\\right)^n\\geqq2$．\n\nまた $1\\leqq k\\leqq n$ のとき\n\\[\n{}_n\\mathrm C_k\\frac1{n^k}=\\frac1{k!}\\cdot\\frac nn\\cdot\\frac{n-1}n\\cdots\\frac{n-k+1}n\\leqq\\frac1{k!}\\leqq\\frac1{2^{k-1}}\n\\]\n（$k!=1\\cdot2\\cdot3\\cdots k$ の $2,3,\\dots,k$ はどれも $2$ 以上なので $k!\\geqq2^{k-1}$）．よって\n\\[\n\\left(1+\\frac1n\\right)^n\\leqq1+\\sum_{k=1}^{n}\\frac1{2^{k-1}}=1+2\\left(1-\\frac1{2^n}\\right)<3 .\n\\]\n\\hfill$\\square$\n\n(2) 左辺を $Q_n$，$1^1\\cdot2^3\\cdots(n-1)^{2n-3}$ を $R_n$ とおき，$Q_nR_n=n^{(n-1)^2}$ を $n$ についての帰納法で示す．\n\n$n=2$ のとき $Q_2=2$，$R_2=1^1=1$ で $Q_2R_2=2=2^{1}$．成り立つ．\n\n$n$ で成り立つとすると，$Q_{n+1}=Q_n\\left(\\dfrac{n+1}n\\right)^{n^2}$，$R_{n+1}=R_n\\cdot n^{2n-1}$ より\n\\[\nQ_{n+1}R_{n+1}=n^{(n-1)^2}\\cdot\\frac{(n+1)^{n^2}}{n^{n^2}}\\cdot n^{2n-1}=(n+1)^{n^2}\\cdot n^{(n-1)^2-n^2+2n-1}=(n+1)^{n^2}.\n\\]\nよって $n+1$ でも成り立つ．\\hfill$\\square$\n\n(3) (2) で $n=101$ とすると $R_{101}=P$ であり，\n\\[\nP=\\frac{101^{10000}}{Q_{101}},\\qquad Q_{101}=\\left(1+\\frac11\\right)^{1^2}\\cdots\\left(1+\\frac1{100}\\right)^{100^2}.\n\\]\n(1) より各 $k$ について $2^k\\leqq\\left\\{\\left(1+\\dfrac1k\\right)^k\\right\\}^k<3^k$ なので，$1+2+\\cdots+100=5050$ より\n\\[\n2^{5050}\\leqq Q_{101}<3^{5050},\\qquad\\text{よって}\\qquad \\frac{101^{10000}}{3^{5050}}<P\\leqq\\frac{101^{10000}}{2^{5050}} .\n\\]\n\n\\textbf{下からの評価．} $3^{25}=847288609443<10^{12}$ より $3^{5050}=(3^{25})^{202}<10^{2424}$．また $101^{10000}>100^{10000}=10^{20000}$．よって\n\\[\nP>\\frac{10^{20000}}{10^{2424}}=10^{17576}>10^{17500}.\n\\]\n\n\\textbf{上からの評価．} (1) で $n=100$ とすると $\\left(1+\\dfrac1{100}\\right)^{100}<3$ なので\n\\[\n101^{10000}=10^{20000}\\left\\{\\left(1+\\frac1{100}\\right)^{100}\\right\\}^{100}<10^{20000}\\cdot3^{100}=10^{20000}(3^{25})^4<10^{20048}.\n\\]\nまた $2^{10}=1024>10^3$ より $2^{5050}=(2^{10})^{505}>10^{1515}$．よって\n\\[\nP<\\frac{10^{20048}}{10^{1515}}=10^{18533}<10^{18600}.\n\\]\n以上より $\\boldsymbol{P>10^{17500}}$，$\\boldsymbol{P<10^{18600}}$．"
+    "tex": "(1) 二項定理より\n\\[\\Bigl(1+\\dfrac1n\\Bigr)^n=\\sum_{k=0}^{n}{}_n\\mathrm C_k\\dfrac1{n^k}\\]\n各項は0以上である．\\\\\n$k=0,1$ の項の和は\n\\[1+n\\cdot\\dfrac1n=2\\]\nなので，$\\Bigl(1+\\dfrac1n\\Bigr)^n\\geqq2$ である．\n\nまた $1\\leqq k\\leqq n$ のとき\n\\[\\begin{aligned}{}_n\\mathrm C_k\\dfrac1{n^k}&=\\dfrac1{k!}\\cdot\\dfrac nn\\cdot\\dfrac{n-1}n\\cdots\\dfrac{n-k+1}n\\\\&\\leqq\\dfrac1{k!}\\leqq\\dfrac1{2^{k-1}}\\end{aligned}\\]\n（$k!=1\\cdot2\\cdot3\\cdots k$ の $2,3,\\dots,k$ はどれも $2$ 以上なので $k!\\geqq2^{k-1}$）．\\\\\nよって\n\\[\\begin{aligned}\\Bigl(1+\\dfrac1n\\Bigr)^n&\\leqq1+\\sum_{k=1}^{n}\\dfrac1{2^{k-1}}\\\\&=1+2\\Bigl(1-\\dfrac1{2^n}\\Bigr)\\\\&<3\\end{aligned}\\]\n$\\blacksquare$\n\n(2) 左辺を $Q_n$，$1^1\\cdot2^3\\cdots(n-1)^{2n-3}$ を $R_n$ とおく．\\\\\n$Q_nR_n=n^{(n-1)^2}$ を，$n$ についての帰納法で示す．\n\n$n=2$ のとき\\\\\n$Q_2=2$，$R_2=1^1=1$ で，$Q_2R_2=2=2^{1}$ なので成り立つ．\n\n$n$ で成り立つとする．\n\\[Q_{n+1}=Q_n\\Bigl(\\dfrac{n+1}n\\Bigr)^{n^2},\\quad R_{n+1}=R_n\\cdot n^{2n-1}\\]\nより\n\\[\\begin{aligned}Q_{n+1}R_{n+1}&=n^{(n-1)^2}\\cdot\\dfrac{(n+1)^{n^2}}{n^{n^2}}\\cdot n^{2n-1}\\\\&=(n+1)^{n^2}\\cdot n^{(n-1)^2-n^2+2n-1}\\\\&=(n+1)^{n^2}\\end{aligned}\\]\nよって $n+1$ でも成り立つ．$\\blacksquare$\n\n(3) (2) で $n=101$ とすると $R_{101}=P$ なので\n\\[P=\\dfrac{101^{10000}}{Q_{101}},\\quad Q_{101}=\\Bigl(1+\\dfrac11\\Bigr)^{1^2}\\cdots\\Bigl(1+\\dfrac1{100}\\Bigr)^{100^2}\\]\nここで，(1) より，各 $k$ について\n\\[2^k\\leqq\\Bigl\\{\\Bigl(1+\\dfrac1k\\Bigr)^k\\Bigr\\}^k<3^k\\]\n$1+2+\\cdots+100=5050$ なので，掛け合わせて\n\\[2^{5050}\\leqq Q_{101}<3^{5050}\\]\nよって\n\\[\\dfrac{101^{10000}}{3^{5050}}<P\\leqq\\dfrac{101^{10000}}{2^{5050}}\\]\n\n\\textbf{下からの評価．}\\\\\n$3^{25}=847288609443<10^{12}$ より\n\\[3^{5050}=(3^{25})^{202}<10^{2424}\\]\nまた $101^{10000}>100^{10000}=10^{20000}$ である．よって\n\\[\\begin{aligned}P&>\\dfrac{10^{20000}}{10^{2424}}\\\\&=10^{17576}\\\\&>10^{17500}\\end{aligned}\\]\n\n\\textbf{上からの評価．}\\\\\nまず，(1) で $n=100$ とすると $\\Bigl(1+\\dfrac1{100}\\Bigr)^{100}<3$ なので\n\\[\\begin{aligned}101^{10000}&=10^{20000}\\Bigl\\{\\Bigl(1+\\dfrac1{100}\\Bigr)^{100}\\Bigr\\}^{100}\\\\&<10^{20000}\\cdot3^{100}\\\\&=10^{20000}(3^{25})^4\\\\&<10^{20048}\\end{aligned}\\]\nまた $2^{10}=1024>10^3$ より\n\\[2^{5050}=(2^{10})^{505}>10^{1515}\\]\nよって\n\\[\\begin{aligned}P&<\\dfrac{10^{20048}}{10^{1515}}\\\\&=10^{18533}\\\\&<10^{18600}\\end{aligned}\\]\n以上より $\\boldsymbol{P>10^{17500}}$，$\\boldsymbol{P<10^{18600}}$．"
    }
   ],
   "idea": {
@@ -3068,7 +3140,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$h(x)=\\left(\\dfrac37\\right)^x+\\left(\\dfrac57\\right)^x$ とおくと，底が1より小さい指数関数の和なので $h$ は減少関数である．\n\n(1) $3^x+5^x=7^x\\iff h(x)=1$．$h(1)=\\frac87>1$，$h(2)=\\frac{34}{49}<1$ で，$h$ は連続な減少関数だから $h(x)=1$ をみたす $x$ はただ1つで，$1<x_0<2$．\\hfill$\\square$\n\n(2) $x>0$ なら $3^x<5^x<7^x$ なので，三角形の3辺となる $\\iff 3^x+5^x>7^x\\iff h(x)>1=h(x_0)\\iff x<x_0$．よって $\\boldsymbol{0<x<x_0}$．\n\nこのとき最大の角は $7^x$ の対辺の角で，鈍角三角形 $\\iff(3^x)^2+(5^x)^2<(7^x)^2\\iff3^{2x}+5^{2x}<7^{2x}\\iff h(2x)<1=h(x_0)\\iff2x>x_0$．三角形となる条件と合わせて $\\boldsymbol{\\dfrac{x_0}2<x<x_0}$．\n\n(3) 三角形が存在するのは $0<x<x_0$ のとき．最大の角 $\\theta$（$7^x$ の対辺の角）について余弦定理より\n\\[\\cos\\theta=\\frac{9^x+25^x-49^x}{2\\cdot15^x}.\\]\n$\\theta\\geqq120^\\circ\\iff\\cos\\theta\\leqq-\\frac12\\iff9^x+25^x-49^x\\leqq-15^x\\iff9^x+15^x+25^x\\leqq49^x$．\n$g(x)=\\left(\\dfrac9{49}\\right)^x+\\left(\\dfrac{15}{49}\\right)^x+\\left(\\dfrac{25}{49}\\right)^x$ は減少関数で $g(1)=\\dfrac{9+15+25}{49}=1$ なので，これは $g(x)\\leqq1=g(1)\\iff x\\geqq1$．(1) より $1<x_0$ だから，求める範囲は $\\boldsymbol{1\\leqq x<x_0}$．\\hfill$\\square$"
+    "tex": "関数\n\\[h(x)=\\Bigl(\\dfrac37\\Bigr)^x+\\Bigl(\\dfrac57\\Bigr)^x\\]\nを考える．底が1より小さい指数関数の和なので，$h$ は減少関数である．\n\n(1) $7^x$ で割ると\n\\[3^x+5^x=7^x\\iff h(x)=1\\]\nここで\n\\[h(1)=\\dfrac87>1,\\quad h(2)=\\dfrac9{49}+\\dfrac{25}{49}=\\dfrac{34}{49}<1\\]\n$h$ は連続な減少関数なので，$h(x)=1$ をみたす $x$ はただ1つあり，$1<x_0<2$ である．$\\blacksquare$\n\n(2) $x>0$ なら $3^x<5^x<7^x$ である．\\\\\nよって三角形の3辺となる条件は，最大辺 $7^x$ が他の2辺の和より小さいことで\n\\[\\begin{aligned}&3^x+5^x>7^x\\\\\\iff&h(x)>1=h(x_0)\\\\\\iff&x<x_0\\end{aligned}\\]\nよって $\\boldsymbol{0<x<x_0}$．\n\nこのとき最大の角は $7^x$ の対辺の角である．\\\\\n鈍角三角形となる条件は\n\\[\\begin{aligned}&(3^x)^2+(5^x)^2<(7^x)^2\\\\\\iff&3^{2x}+5^{2x}<7^{2x}\\\\\\iff&h(2x)<1=h(x_0)\\\\\\iff&2x>x_0\\end{aligned}\\]\n三角形となる条件と合わせて $\\boldsymbol{\\dfrac{x_0}2<x<x_0}$．\n\n(3) 三角形が存在するのは $0<x<x_0$ のときである．\\\\\n最大の角 $\\theta$（$7^x$ の対辺の角）について，余弦定理より\n\\[\\cos\\theta=\\dfrac{9^x+25^x-49^x}{2\\cdot15^x}\\]\nよって\n\\[\\begin{aligned}&\\theta\\geqq120^\\circ\\\\\\iff&\\cos\\theta\\leqq-\\dfrac12\\\\\\iff&9^x+25^x-49^x\\leqq-15^x\\\\\\iff&9^x+15^x+25^x\\leqq49^x\\end{aligned}\\]\nここで\n\\[g(x)=\\Bigl(\\dfrac9{49}\\Bigr)^x+\\Bigl(\\dfrac{15}{49}\\Bigr)^x+\\Bigl(\\dfrac{25}{49}\\Bigr)^x\\]\nとおくと，$g$ は減少関数で\n\\[g(1)=\\dfrac{9+15+25}{49}=1\\]\nなので\n\\[9^x+15^x+25^x\\leqq49^x\\iff g(x)\\leqq g(1)\\iff x\\geqq1\\]\nまた，(1) より $1<x_0$ なので，求める範囲は $\\boldsymbol{1\\leqq x<x_0}$．"
    }
   ],
   "idea": {
@@ -3113,7 +3185,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 左辺に $xyz$ を掛けると\n\\[yz+zx+xy+x^2y^2z^2-x^2yz-xy^2z-xyz^2-1.\\]\n一方\n\\begin{align*}\n(xy-1)(yz-1)(zx-1)&=(xy\\cdot yz-xy-yz+1)(zx-1)\\\\\n&=x^2y^2z^2-xy^2z-x^2yz-xyz^2+xy+yz+zx-1\n\\end{align*}\nで両者は一致する．$xyz>0$ で割って示すべき等式を得る．\\hfill$\\square$\n\n(2) $x=\\log_ab$，$y=\\log_bc$，$z=\\log_cd$ とおく．$1<a\\leqq b$ より $x\\geqq\\log_aa=1$，同様に $y\\geqq1$，$z\\geqq1$．底の変換公式より\n\\[\\log_ad=\\frac{\\log_bd}{\\log_ba}=\\log_ab\\cdot\\log_bd=\\log_ab\\cdot\\log_bc\\cdot\\log_cd=xyz,\\]\n$\\log_da=\\frac1{xyz}$，$\\log_ba=\\frac1x$，$\\log_cb=\\frac1y$，$\\log_dc=\\frac1z$ である．よって (1) より\n\\[(\\text{右辺})-(\\text{左辺})=\\frac{(xy-1)(yz-1)(zx-1)}{xyz}.\\]\n$x,y,z\\geqq1$ より $xy,yz,zx\\geqq1$ だから，これは $0$ 以上であり，不等式が成り立つ．\n\n等号は $xy=1$ または $yz=1$ または $zx=1$ のときに限る．$x,y\\geqq1$ だから $xy=1\\iff x=y=1\\iff a=b=c$．同様に $yz=1\\iff b=c=d$，$zx=1\\iff$「$a=b$ かつ $c=d$」．よって等号成立条件は\n\\[\\boldsymbol{a=b=c\\ \\text{または}\\ b=c=d\\ \\text{または}\\ (a=b\\ \\text{かつ}\\ c=d)}.\\]\n\n(3) $a=2^p$，$b=2^q$，$c=2^r$，$d=2^s$ とおくと，$(p,q,r,s)$ は $1,2,3,4$ を並べ替えたもので，$x=\\frac qp$，$y=\\frac rq$，$z=\\frac sr$（いずれも正）．(2) と同じく $D=\\dfrac{(xy-1)(yz-1)(zx-1)}{xyz}$ であり，$xy=\\frac rp$，$yz=\\frac sq$，$zx=\\frac{qs}{pr}$，$xyz=\\frac sp$ だから\n\\[D=\\frac{r-p}p\\cdot\\frac{s-q}q\\cdot\\frac{qs-pr}{pr}\\cdot\\frac ps=\\frac{(r-p)(s-q)(qs-pr)}{pqrs}=\\frac{(r-p)(s-q)(qs-pr)}{24}.\\]\n並べ方は，$\\{1,2,3,4\\}$ を2つの組 $\\{p,r\\}$，$\\{q,s\\}$ に分ける分け方（3通り），どちらの組を $\\{p,r\\}$ にするか（2通り），各組の中の順（$2\\times2$ 通り）で決まり，全部で $3\\times2\\times4=24$ 通りである．$\\{p,r\\}$，$\\{q,s\\}$ の組が決まると $|r-p|$，$|s-q|$，$|qs-pr|$ は組だけで決まり，\n\\begin{itemize}\n  \\item $\\{1,3\\}$ と $\\{2,4\\}$：$|r-p|=|s-q|=2$，$|qs-pr|=|8-3|=5$ で $|D|=\\frac{20}{24}=\\frac56$，\n  \\item $\\{1,2\\}$ と $\\{3,4\\}$：$|r-p|=|s-q|=1$，$|qs-pr|=|12-2|=10$ で $|D|=\\frac{10}{24}=\\frac5{12}$，\n  \\item $\\{1,4\\}$ と $\\{2,3\\}$：$|r-p|=3$，$|s-q|=1$，$|qs-pr|=|6-4|=2$ で $|D|=\\frac6{24}=\\frac14$．\n\\end{itemize}\nいずれも $D\\neq0$ である．また $p$ と $r$ を入れかえると $r-p$ の符号だけが変わり，$s-q$，$qs-pr$ は変わらないので $D$ の符号が逆になる．この入れかえは24通りの並べ方を2つずつの組に分けるから，$D>0$ となる並べ方はちょうど半分の $\\boldsymbol{12}$ 個である．また $|D|$ の最大は $\\frac56$ で，たとえば $(p,q,r,s)=(1,2,3,4)$ のとき $D=\\frac{2\\cdot2\\cdot5}{24}=\\frac56>0$ だから，$D$ の最大値は $\\boldsymbol{\\dfrac56}$（$(a,b,c,d)=(2,4,8,16)$ などのとき）．"
+    "tex": "(1) 左辺に $xyz$ を掛けると\n\\[yz+zx+xy+x^2y^2z^2-x^2yz-xy^2z-xyz^2-1\\]\n一方，右辺の分子を展開すると\n\\[\\begin{aligned}(xy-1)(yz-1)(zx-1)&=(xy\\cdot yz-xy-yz+1)(zx-1)\\\\&=x^2y^2z^2-xy^2z-x^2yz-xyz^2+xy+yz+zx-1\\end{aligned}\\]\n両者は一致する．\\\\\n$xyz>0$ で割って，示すべき等式を得る．$\\blacksquare$\n\n(2) $x=\\log_ab$，$y=\\log_bc$，$z=\\log_cd$ とおく．\\\\\n$1<a\\leqq b$ より $x\\geqq\\log_aa=1$ である．同様に $y\\geqq1$，$z\\geqq1$ である．\\\\\n底の変換公式より\n\\[\\begin{aligned}\\log_ad&=\\log_ab\\cdot\\log_bd\\\\&=\\log_ab\\cdot\\log_bc\\cdot\\log_cd\\\\&=xyz\\end{aligned}\\]\nまた\n\\[\\log_da=\\dfrac1{xyz},\\quad\\log_ba=\\dfrac1x,\\quad\\log_cb=\\dfrac1y,\\quad\\log_dc=\\dfrac1z\\]\nよって (1) より\n\\[(\\text{右辺})-(\\text{左辺})=\\dfrac{(xy-1)(yz-1)(zx-1)}{xyz}\\]\n$x,y,z\\geqq1$ より $xy,yz,zx\\geqq1$ なので，これは $0$ 以上である．\\\\\nよって不等式が成り立つ．\n\n等号は，$xy=1$ または $yz=1$ または $zx=1$ のときに限る．\\\\\n$x,y\\geqq1$ なので\n\\[xy=1\\iff x=y=1\\iff a=b=c\\]\n同様に\n\\[yz=1\\iff b=c=d,\\qquad zx=1\\iff\\text{「}a=b\\text{ かつ }c=d\\text{」}\\]\nよって等号成立条件は\n\\[\\boldsymbol{a=b=c\\ \\text{または}\\ b=c=d\\ \\text{または}\\ (a=b\\ \\text{かつ}\\ c=d)}\\]\n\n(3) $a=2^p$，$b=2^q$，$c=2^r$，$d=2^s$ とおく．\\\\\n$(p,q,r,s)$ は $1,2,3,4$ を並べ替えたもので\n\\[x=\\dfrac qp,\\quad y=\\dfrac rq,\\quad z=\\dfrac sr\\]\n（いずれも正）である．\\\\\n前問 (2) の場合と同じ計算により\n\\[D=\\dfrac{(xy-1)(yz-1)(zx-1)}{xyz}\\]\nであり，$xy=\\dfrac rp$，$yz=\\dfrac sq$，$zx=\\dfrac{qs}{pr}$，$xyz=\\dfrac sp$ なので\n\\[\\begin{aligned}D&=\\dfrac{r-p}p\\cdot\\dfrac{s-q}q\\cdot\\dfrac{qs-pr}{pr}\\cdot\\dfrac ps\\\\&=\\dfrac{(r-p)(s-q)(qs-pr)}{pqrs}\\\\&=\\dfrac{(r-p)(s-q)(qs-pr)}{24}\\end{aligned}\\]\n並べ方は，$\\{1,2,3,4\\}$ を2つの組 $\\{p,r\\}$，$\\{q,s\\}$ に分ける分け方（3通り），どちらの組を $\\{p,r\\}$ にするか（2通り），各組の中の順（$2\\times2$ 通り）で決まる．\\\\\n全部で $3\\times2\\times4=24$ 通りである．\\\\\n組が決まると $|r-p|$，$|s-q|$，$|qs-pr|$ は組だけで決まる．\n\n(i) $\\{1,3\\}$ と $\\{2,4\\}$ のとき\\\\\n$|r-p|=|s-q|=2$，$|qs-pr|=|8-3|=5$ で\n\\[|D|=\\dfrac{20}{24}=\\dfrac56\\]\n\n(ii) $\\{1,2\\}$ と $\\{3,4\\}$ のとき\\\\\n$|r-p|=|s-q|=1$，$|qs-pr|=|12-2|=10$ で\n\\[|D|=\\dfrac{10}{24}=\\dfrac5{12}\\]\n\n(iii) $\\{1,4\\}$ と $\\{2,3\\}$ のとき\\\\\n$|r-p|=3$，$|s-q|=1$，$|qs-pr|=|6-4|=2$ で\n\\[|D|=\\dfrac6{24}=\\dfrac14\\]\n\nいずれも $D\\neq0$ である．\\\\\nまた $p$ と $r$ を入れかえると，$r-p$ の符号だけが変わり，$s-q$，$qs-pr$ は変わらない．\\\\\nよって $D$ の符号が逆になる．\\\\\nこの入れかえは24通りの並べ方を2つずつの組に分けるので，$D>0$ となる並べ方はちょうど半分の $\\boldsymbol{12}$ 個である．\n\nまた $|D|$ の最大は $\\dfrac56$ である．\\\\\nたとえば $(p,q,r,s)=(1,2,3,4)$ のとき\n\\[D=\\dfrac{2\\cdot2\\cdot5}{24}=\\dfrac56>0\\]\nよって $D$ の最大値は $\\boldsymbol{\\dfrac56}$（$(a,b,c,d)=(2,4,8,16)$ などのとき）．"
    }
   ],
   "idea": {
@@ -3164,7 +3236,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $8^{\\frac{2}{3}}=(2^3)^{\\frac{2}{3}}=2^2$，$4^{-\\frac{1}{2}}=(2^2)^{-\\frac{1}{2}}=2^{-1}$ より，与式 $=2^{2-1}=\\boldsymbol{2}$．\n(2) 底を $3$ にそろえると $3^{1}\\times 3^{-3}\\times 3^{3}=3^{1-3+3}=\\boldsymbol{3}$．"
+    "tex": "(1) 底を $2$ にそろえる．\n\\[\\begin{aligned}8^{\\frac23}&=(2^3)^{\\frac23}=2^2\\\\4^{-\\frac12}&=(2^2)^{-\\frac12}=2^{-1}\\end{aligned}\\]\nよって\n\\[\\begin{aligned}8^{\\frac23}\\times4^{-\\frac12}&=2^2\\times2^{-1}\\\\&=2^{2-1}\\\\&=2\\end{aligned}\\]\n答えは $\\boldsymbol{2}$．\n\n(2) 底を $3$ にそろえる．\n\\[\\begin{aligned}27^{\\frac13}&=(3^3)^{\\frac13}=3^1\\\\9^{-\\frac32}&=(3^2)^{-\\frac32}=3^{-3}\\\\81^{\\frac34}&=(3^4)^{\\frac34}=3^3\\end{aligned}\\]\nよって\n\\[\\begin{aligned}(\\text{与式})&=3^{1}\\times3^{-3}\\times3^{3}\\\\&=3^{1-3+3}\\\\&=3\\end{aligned}\\]\n答えは $\\boldsymbol{3}$．"
    }
   ],
   "idea": {
@@ -3212,7 +3284,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\sqrt[3]{54}=3\\sqrt[3]{2}$，$\\sqrt[3]{16}=2\\sqrt[3]{2}$，$2\\sqrt[3]{\\dfrac{1}{4}}=2\\sqrt[3]{\\dfrac{2}{8}}=\\sqrt[3]{2}$．\nよって与式 $=(3-2+1)\\sqrt[3]{2}=\\boldsymbol{2\\sqrt[3]{2}}$．\n(2) $\\sqrt[4]{12\\times108}=\\sqrt[4]{1296}=\\sqrt[4]{6^4}=\\boldsymbol{6}$．"
+    "tex": "(1) 各項を $\\sqrt[3]{2}$ を使って表す．\n\\[\\begin{aligned}\\sqrt[3]{54}&=\\sqrt[3]{27\\times2}=3\\sqrt[3]{2}\\\\\\sqrt[3]{16}&=\\sqrt[3]{8\\times2}=2\\sqrt[3]{2}\\\\2\\sqrt[3]{\\dfrac14}&=2\\sqrt[3]{\\dfrac28}=\\sqrt[3]{2}\\end{aligned}\\]\nよって\n\\[\\begin{aligned}(\\text{与式})&=3\\sqrt[3]{2}-2\\sqrt[3]{2}+\\sqrt[3]{2}\\\\&=(3-2+1)\\sqrt[3]{2}\\\\&=2\\sqrt[3]{2}\\end{aligned}\\]\n答えは $\\boldsymbol{2\\sqrt[3]{2}}$．\n\n(2) 根号の中をまとめると\n\\[\\begin{aligned}\\sqrt[4]{12}\\times\\sqrt[4]{108}&=\\sqrt[4]{12\\times108}\\\\&=\\sqrt[4]{1296}\\\\&=\\sqrt[4]{6^4}\\\\&=6\\end{aligned}\\]\n答えは $\\boldsymbol{6}$．"
    }
   ],
   "idea": {
@@ -3259,7 +3331,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 両辺を2乗すると $a+2+a^{-1}=9$ より $a+a^{-1}=\\boldsymbol{7}$．\n(2) $p=a^{\\frac{1}{2}}$，$q=a^{-\\frac{1}{2}}$ とおくと $pq=1$，$p+q=3$．\n$p^3+q^3=(p+q)^3-3pq(p+q)=27-9=\\boldsymbol{18}$．"
+    "tex": "(1) $a^{\\frac12}+a^{-\\frac12}=3$ の両辺を2乗すると\n\\[\\begin{aligned}a+2a^{\\frac12}a^{-\\frac12}+a^{-1}&=9\\\\a+2+a^{-1}&=9\\end{aligned}\\]\nよって $a+a^{-1}=\\boldsymbol{7}$．\n\n(2) $p=a^{\\frac12}$，$q=a^{-\\frac12}$ とおくと\n\\[pq=1,\\quad p+q=3\\]\n求める値は $p^3+q^3$ である．\n\\[\\begin{aligned}p^3+q^3&=(p+q)^3-3pq(p+q)\\\\&=3^3-3\\cdot1\\cdot3\\\\&=27-9\\\\&=18\\end{aligned}\\]\nよって $a^{\\frac32}+a^{-\\frac32}=\\boldsymbol{18}$．"
    }
   ],
   "idea": {
@@ -3307,7 +3379,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $2^{2(x+1)}=2^{3(x-1)}$ より $2x+2=3x-3$，よって $\\boldsymbol{x=5}$．\n(2) $3^{2x}=3^{-3(x-5)}$ より $2x=-3x+15$，よって $\\boldsymbol{x=3}$．"
+    "tex": "(1) 底を $2$ にそろえると\n\\[2^{2(x+1)}=2^{3(x-1)}\\]\n指数を比べて\n\\[\\begin{aligned}2x+2&=3x-3\\\\x&=5\\end{aligned}\\]\nよって $\\boldsymbol{x=5}$．\n\n(2) 底を $3$ にそろえる．\n\\[9^x=3^{2x},\\quad\\Bigl(\\dfrac1{27}\\Bigr)^{x-5}=3^{-3(x-5)}\\]\nなので\n\\[3^{2x}=3^{-3(x-5)}\\]\n指数を比べて\n\\[\\begin{aligned}2x&=-3x+15\\\\5x&=15\\\\x&=3\\end{aligned}\\]\nよって $\\boldsymbol{x=3}$．"
    }
   ],
   "idea": {
@@ -3354,7 +3426,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $9=\\left(\\dfrac{1}{3}\\right)^{-2}$．底 $\\dfrac13$ は $1$ より小さいので不等号の向きが変わり，$\\boldsymbol{x<-2}$．\n(2) 右辺 $=2^{x+2}$．底 $2$ は $1$ より大きいので $3x-1\\leqq x+2$，よって $\\boldsymbol{x\\leqq \\dfrac{3}{2}}$．"
+    "tex": "(1) 右辺を底 $\\dfrac13$ で表すと\n\\[9=\\Bigl(\\dfrac13\\Bigr)^{-2}\\]\nなので，不等式は\n\\[\\Bigl(\\dfrac13\\Bigr)^x>\\Bigl(\\dfrac13\\Bigr)^{-2}\\]\n底 $\\dfrac13$ は $1$ より小さいので，不等号の向きが変わる．\n\\[x<-2\\]\nよって $\\boldsymbol{x<-2}$．\n\n(2) 右辺を変形すると\n\\[4\\cdot2^x=2^2\\cdot2^x=2^{x+2}\\]\nなので，不等式は\n\\[2^{3x-1}\\leqq2^{x+2}\\]\n底 $2$ は $1$ より大きいので，指数の大小はそのままである．\n\\[\\begin{aligned}3x-1&\\leqq x+2\\\\2x&\\leqq3\\\\x&\\leqq\\dfrac32\\end{aligned}\\]\nよって $\\boldsymbol{x\\leqq \\dfrac{3}{2}}$．"
    }
   ],
   "idea": {
@@ -3401,7 +3473,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\log_2\\dfrac{48}{3}=\\log_2 16=\\boldsymbol{4}$．\n(2) $\\log_3\\sqrt{27}=\\log_3 3^{\\frac32}=\\dfrac32$，$2\\log_{10}2+\\log_{10}25=\\log_{10}(4\\times25)=\\log_{10}100=2$．\nよって $\\dfrac32+2=\\boldsymbol{\\dfrac{7}{2}}$．"
+    "tex": "(1) 対数の差は商の対数なので\n\\[\\begin{aligned}\\log_248-\\log_23&=\\log_2\\dfrac{48}3\\\\&=\\log_216\\\\&=\\log_22^4\\\\&=4\\end{aligned}\\]\nよって $\\boldsymbol{4}$．\n\n(2) 前の項は\n\\[\\log_3\\sqrt{27}=\\log_33^{\\frac32}=\\dfrac32\\]\n後ろの2項は\n\\[\\begin{aligned}2\\log_{10}2+\\log_{10}25&=\\log_{10}4+\\log_{10}25\\\\&=\\log_{10}(4\\times25)\\\\&=\\log_{10}100\\\\&=2\\end{aligned}\\]\nよって\n\\[\\dfrac32+2=\\dfrac72\\]\n答えは $\\boldsymbol{\\dfrac{7}{2}}$．"
    }
   ],
   "idea": {
@@ -3448,7 +3520,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\log_4 8=\\dfrac{\\log_2 8}{\\log_2 4}=\\boldsymbol{\\dfrac{3}{2}}$．\n(2) 底を $2$ にそろえる．$\\log_4 9=\\dfrac{2\\log_2 3}{2}=\\log_2 3$，$\\log_{27}32=\\dfrac{5}{3\\log_2 3}$．\nよって積は $\\boldsymbol{\\dfrac{5}{3}}$．"
+    "tex": "(1) 底を $2$ にそろえると\n\\[\\begin{aligned}\\log_4 8&=\\dfrac{\\log_2 8}{\\log_2 4}\\\\&=\\dfrac{3}{2}\\end{aligned}\\]\nよって $\\boldsymbol{\\dfrac{3}{2}}$．\n\n(2) 底を $2$ にそろえる．\\\\\n$9=3^2$，$4=2^2$ なので\n\\[\\begin{aligned}\\log_4 9&=\\dfrac{\\log_2 3^2}{\\log_2 2^2}\\\\&=\\dfrac{2\\log_2 3}{2}\\\\&=\\log_2 3\\end{aligned}\\]\n$32=2^5$，$27=3^3$ なので\n\\[\\begin{aligned}\\log_{27}32&=\\dfrac{\\log_2 2^5}{\\log_2 3^3}\\\\&=\\dfrac{5}{3\\log_2 3}\\end{aligned}\\]\nよって\n\\[\\begin{aligned}\\log_4 9\\cdot\\log_{27}32&=\\log_2 3\\cdot\\dfrac{5}{3\\log_2 3}\\\\&=\\dfrac53\\end{aligned}\\]\nよって $\\boldsymbol{\\dfrac{5}{3}}$．"
    }
   ],
   "idea": {
@@ -3495,7 +3567,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 真数条件より $x>2$．与式は $\\log_2x(x-2)=\\log_2 8$ となり $x^2-2x-8=0$，$(x-4)(x+2)=0$．\n$x>2$ より $\\boldsymbol{x=4}$．\n(2) 真数条件より $x>1$．$(x+1)(x-1)=3$ より $x^2=4$．$x>1$ より $\\boldsymbol{x=2}$．"
+    "tex": "(1) 真数は正なので，$x>0$ かつ $x-2>0$．\\\\\nよって $x>2$ である．\\\\\n$3=\\log_2 8$ なので，与式は\n\\[\\log_2x(x-2)=\\log_2 8\\]\n真数を比べて\n\\[\\begin{aligned}x(x-2)&=8\\\\x^2-2x-8&=0\\\\(x-4)(x+2)&=0\\end{aligned}\\]\n$x>2$ より $\\boldsymbol{x=4}$．\n\n(2) 真数は正なので，$x+1>0$ かつ $x-1>0$．\\\\\nよって $x>1$ である．\\\\\n$1=\\log_3 3$ なので，与式は\n\\[\\log_3(x+1)(x-1)=\\log_3 3\\]\n真数を比べて\n\\[\\begin{aligned}(x+1)(x-1)&=3\\\\x^2&=4\\end{aligned}\\]\n$x>1$ より $\\boldsymbol{x=2}$．"
    }
   ],
   "idea": {
@@ -3543,7 +3615,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 真数条件 $x>1$．$-2=\\log_{\\frac12}4$ で，底 $\\dfrac12<1$ なので $x-1<4$．よって $\\boldsymbol{1<x<5}$．\n(2) 真数条件 $x>0$（$x+3>0$ も含む）．底 $3>1$ なので $x+3\\leqq 2x$，$x\\geqq 3$．よって $\\boldsymbol{x\\geqq 3}$．"
+    "tex": "(1) 真数は正なので $x>1$．\\\\\n右辺を底 $\\dfrac12$ の対数で表すと\n\\[-2=\\log_{\\frac12}\\Bigl(\\dfrac12\\Bigr)^{-2}=\\log_{\\frac12}4\\]\nよって，不等式は\n\\[\\log_{\\frac12}(x-1)>\\log_{\\frac12}4\\]\n底 $\\dfrac12$ は $1$ より小さいので，真数の大小は逆になり\n\\[\\begin{aligned}x-1&<4\\\\x&<5\\end{aligned}\\]\n$x>1$ と合わせて $\\boldsymbol{1<x<5}$．\n\n(2) 真数は正なので，$x+3>0$ かつ $2x>0$．\\\\\nよって $x>0$ である．\\\\\n底 $3$ は $1$ より大きいので，真数の大小はそのままで\n\\[\\begin{aligned}x+3&\\leqq 2x\\\\x&\\geqq 3\\end{aligned}\\]\nこれは $x>0$ を満たす．\\\\\nよって $\\boldsymbol{x\\geqq 3}$．"
    }
   ],
   "idea": {
@@ -3591,7 +3663,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$3$ の累乗で表すと $\\sqrt[3]{9}=3^{\\frac23}$，$\\sqrt3=3^{\\frac12}$，$\\sqrt[4]{27}=3^{\\frac34}$．\n$\\dfrac12<\\dfrac23<\\dfrac34$ で，底 $3>1$ なので $3^{\\frac12}<3^{\\frac23}<3^{\\frac34}$．\nよって最大は $\\boldsymbol{\\sqrt[4]{27}}$，最小は $\\boldsymbol{\\sqrt{3}}$．"
+    "tex": "3つの数を $3$ の累乗で表すと\n\\[\\begin{aligned}\\sqrt[3]{9}&=(3^2)^{\\frac13}=3^{\\frac23}\\\\\\sqrt3&=3^{\\frac12}\\\\\\sqrt[4]{27}&=(3^3)^{\\frac14}=3^{\\frac34}\\end{aligned}\\]\n指数を比べると\n\\[\\dfrac12<\\dfrac23<\\dfrac34\\]\n底 $3$ は $1$ より大きいので，指数が大きいほど値も大きい．\\\\\nよって\n\\[3^{\\frac12}<3^{\\frac23}<3^{\\frac34}\\]\nすなわち $\\sqrt3<\\sqrt[3]9<\\sqrt[4]{27}$ である．\\\\\nよって 最大は $\\boldsymbol{\\sqrt[4]{27}}$，最小は $\\boldsymbol{\\sqrt{3}}$．"
    }
   ],
   "idea": {
@@ -3639,7 +3711,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $y=3^x$ は増加関数なので，$x=-1$ で最小 $\\dfrac13$，$x=2$ で最大 $9$．$\\boldsymbol{\\dfrac{1}{3}\\leqq y\\leqq 9}$．\n(2) 底 $\\dfrac12<1$ なので減少関数．$x=2$ で $\\dfrac12$，$x=-1$ で $\\left(\\dfrac12\\right)^{-2}=4$．$\\boldsymbol{\\dfrac{1}{2}\\leqq y\\leqq 4}$．"
+    "tex": "(1) 底 $3$ は $1$ より大きいので，$y=3^x$ は増加関数である．\\\\\nよって $x=-1$ で最小，$x=2$ で最大となる．\n\\[3^{-1}=\\dfrac13,\\qquad 3^2=9\\]\nよって $\\boldsymbol{\\dfrac{1}{3}\\leqq y\\leqq 9}$．\n\n(2) 底 $\\dfrac12$ は $1$ より小さいので，$y=\\left(\\dfrac12\\right)^{x-1}$ は減少関数である．\\\\\nよって $x=2$ で最小，$x=-1$ で最大となる．\n\\[\\begin{aligned}x=2\\ \\text{のとき}\\quad y&=\\left(\\dfrac12\\right)^{1}=\\dfrac12\\\\x=-1\\ \\text{のとき}\\quad y&=\\left(\\dfrac12\\right)^{-2}=4\\end{aligned}\\]\nよって $\\boldsymbol{\\dfrac{1}{2}\\leqq y\\leqq 4}$．"
    }
   ],
   "idea": {
@@ -3686,7 +3758,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\log_{10}2^{50}=50\\times0.3010=15.05$．$10^{15}\\leqq 2^{50}<10^{16}$ より $\\boldsymbol{16}$ 桁．\n(2) $\\log_{10}\\left(\\dfrac13\\right)^{10}=-10\\times0.4771=-4.771$．\n$-5<-4.771<-4$ より $10^{-5}<\\left(\\dfrac13\\right)^{10}<10^{-4}$ なので，小数第 $\\boldsymbol{5}$ 位．"
+    "tex": "(1) 常用対数をとると\n\\[\\begin{aligned}\\log_{10}2^{50}&=50\\log_{10}2\\\\&=50\\times0.3010\\\\&=15.05\\end{aligned}\\]\n$15\\leqq15.05<16$ なので\n\\[10^{15}\\leqq 2^{50}<10^{16}\\]\nよって $2^{50}$ は $\\boldsymbol{16}$ 桁の整数である．\n\n(2) 常用対数をとると\n\\[\\begin{aligned}\\log_{10}\\left(\\dfrac13\\right)^{10}&=-10\\log_{10}3\\\\&=-10\\times0.4771\\\\&=-4.771\\end{aligned}\\]\n$-5<-4.771<-4$ なので\n\\[10^{-5}<\\left(\\dfrac13\\right)^{10}<10^{-4}\\]\nよって 小数第 $\\boldsymbol{5}$ 位に初めて $0$ でない数字が現れる．"
    }
   ],
   "idea": {
@@ -3734,7 +3806,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $12=2^2\\times3$ より $\\log_{10}12=2\\log_{10}2+\\log_{10}3=\\boldsymbol{2a+b}$．\n(2) $5=\\dfrac{10}{2}$ より $\\log_{10}5=1-\\log_{10}2=\\boldsymbol{1-a}$．"
+    "tex": "(1) $12=2^2\\times3$ なので\n\\[\\begin{aligned}\\log_{10}12&=\\log_{10}2^2+\\log_{10}3\\\\&=2\\log_{10}2+\\log_{10}3\\\\&=2a+b\\end{aligned}\\]\nよって $\\boldsymbol{2a+b}$．\n\n(2) $5=\\dfrac{10}{2}$ なので\n\\[\\begin{aligned}\\log_{10}5&=\\log_{10}10-\\log_{10}2\\\\&=1-a\\end{aligned}\\]\nよって $\\boldsymbol{1-a}$．"
    }
   ],
   "idea": {
@@ -3782,7 +3854,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $y-3=2^{x-1}$ より，$\\boldsymbol{p=1}$，$\\boldsymbol{q=3}$．\n(2) $y=2^x$ の漸近線 $y=0$ が $y$ 軸方向に $3$ 移るので漸近線は $\\boldsymbol{y=3}$．$x=0$ のとき $y=2^{-1}+3=\\boldsymbol{\\dfrac{7}{2}}$．"
+    "tex": "(1) 与式を変形すると\n\\[y-3=2^{x-1}\\]\nこれは $y=2^x$ の $x$ を $x-1$，$y$ を $y-3$ におきかえた式である．\\\\\nよって $x$ 軸方向に $1$，$y$ 軸方向に $3$ だけ平行移動したもので，$\\boldsymbol{p=1}$，$\\boldsymbol{q=3}$．\n\n(2) $y=2^x$ のグラフの漸近線は $x$ 軸，すなわち $y=0$ である．\\\\\nこれを $y$ 軸方向に $3$ だけ移すので，漸近線は $\\boldsymbol{y=3}$．\\\\\nまた，$x=0$ のとき\n\\[\\begin{aligned}y&=2^{-1}+3\\\\&=\\dfrac72\\end{aligned}\\]\nよって $y$ 軸との交点の $y$ 座標は $\\boldsymbol{\\dfrac{7}{2}}$．"
    }
   ],
   "idea": {
@@ -3808,7 +3880,27 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "y=2^(x-1)+3",
+     "y=2^x",
+     "y=3",
+     "(0,3.5)"
+    ],
+    "view": [
+     -4,
+     4,
+     -1,
+     9
+    ],
+    "title": "$y=2^{x-1}+3$ と $y=2^x$ のグラフ",
+    "note": "漸近線 $y=3$，$y$ 軸との交点 $\\left(0,\\dfrac72\\right)$．",
+    "free_aspect": true
+   }
+  ]
  },
  {
   "id": "II-LOG-070",
@@ -3830,7 +3922,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$t=\\log_2x$ とおくと，$1\\leqq x\\leqq 8$ より $0\\leqq t\\leqq 3$．\n$y=t^2-4t+1=(t-2)^2-3$．\n$t=2$ すなわち $x=4$ で最小値 $\\boldsymbol{-3}$，軸から遠い端 $t=0$ すなわち $x=1$ で最大値 $\\boldsymbol{1}$（$t=3$ では $-2$）．"
+    "tex": "$t=\\log_2x$ とおく．\\\\\n$1\\leqq x\\leqq 8$ より\n\\[\\log_2 1\\leqq t\\leqq\\log_2 8,\\quad\\text{すなわち}\\quad 0\\leqq t\\leqq 3\\]\n$y$ を $t$ で表して平方完成すると\n\\[\\begin{aligned}y&=t^2-4t+1\\\\&=(t-2)^2-3\\end{aligned}\\]\n$0\\leqq t\\leqq3$ で考える．\\\\\n軸 $t=2$ で最小となり，最小値は $-3$．\\\\\n最大となるのは軸から遠い端 $t=0$ で\n\\[y=0-0+1=1\\]\n（$t=3$ では $y=-2$ である．）\\\\\n$t=2$ のとき $x=2^2=4$，$t=0$ のとき $x=2^0=1$．\\\\\nよって 最大値 $\\boldsymbol{1}$（$x=1$），最小値 $\\boldsymbol{-3}$（$x=4$）．"
    }
   ],
   "idea": {
@@ -3879,7 +3971,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $2^x>0$，$2^{-x}>0$ なので相加平均・相乗平均の関係より $t\\geqq 2\\sqrt{2^x\\cdot2^{-x}}=2$（等号は $x=0$）．\n$t$ は $2$ 以上のすべての値をとるので $\\boldsymbol{t\\geqq 2}$．\nまた $4^x+4^{-x}=(2^x+2^{-x})^2-2=t^2-2$ より $f(x)=\\boldsymbol{t^2-6t-2}$．\n(2) $f=(t-3)^2-11$．$t=3$ は $t\\geqq2$ に含まれるので最小値は $\\boldsymbol{-11}$．\n（$2^x+2^{-x}=3$ を満たす $x$ は $2^x=\\dfrac{3\\pm\\sqrt5}{2}$ で，実際に存在する．）"
+    "tex": "(1) $2^x>0$，$2^{-x}>0$ なので，相加平均・相乗平均の関係より\n\\[\\begin{aligned}t&=2^x+2^{-x}\\\\&\\geqq2\\sqrt{2^x\\cdot2^{-x}}\\\\&=2\\end{aligned}\\]\n等号は $2^x=2^{-x}$，すなわち $x=0$ のときに成り立つ．\\\\\nまた，$x$ を大きくすると $t$ はいくらでも大きくなり，$t$ は $2$ 以上のすべての値をとる．\\\\\nよって $\\boldsymbol{t\\geqq 2}$．\\\\\n次に，$t^2$ を展開すると\n\\[\\begin{aligned}t^2&=(2^x+2^{-x})^2\\\\&=4^x+2+4^{-x}\\end{aligned}\\]\nなので $4^x+4^{-x}=t^2-2$．\\\\\nよって\n\\[\\begin{aligned}f(x)&=(t^2-2)-6t\\\\&=t^2-6t-2\\end{aligned}\\]\nよって $f(x)=\\boldsymbol{t^2-6t-2}$．\n\n(2) 平方完成すると\n\\[\\begin{aligned}f(x)&=t^2-6t-2\\\\&=(t-3)^2-11\\end{aligned}\\]\n$t=3$ は $t\\geqq2$ に含まれるので，$t=3$ のとき最小となる．\\\\\n（$2^x+2^{-x}=3$ を満たす $x$ は，$2^x=\\dfrac{3\\pm\\sqrt5}{2}$ から実際に存在する．）\\\\\nよって 最小値は $\\boldsymbol{-11}$．"
    }
   ],
   "idea": {
@@ -3928,7 +4020,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $t=3^x\\ (t>0)$ とおくと $t^2-4t+3=0$，$(t-1)(t-3)=0$．$3^x=1,3$ より $\\boldsymbol{x=0,\\ 1}$．\n(2) $(t-1)(t-3)<0$ より $1<t<3$，$3^0<3^x<3^1$ なので $\\boldsymbol{0<x<1}$．\n(3) $s=2^x\\ (s>0)$ とおくと $s^2-6s+8\\leqq0$，$(s-2)(s-4)\\leqq0$ より $2\\leqq s\\leqq4$．\nよって $\\boldsymbol{1\\leqq x\\leqq 2}$．"
+    "tex": "(1) $t=3^x$ とおくと $t>0$ で，$9^x=t^2$ である．\\\\\n方程式は\n\\[\\begin{aligned}t^2-4t+3&=0\\\\(t-1)(t-3)&=0\\end{aligned}\\]\n$t=1,\\ 3$ で，どちらも $t>0$ を満たす．\\\\\n$3^x=1$ より $x=0$，$3^x=3$ より $x=1$．\\\\\nよって $\\boldsymbol{x=0,\\ 1}$．\n\n(2) (1) と同じく $t=3^x$ とおくと\n\\[(t-1)(t-3)<0\\]\nよって $1<t<3$ で，これは\n\\[3^0<3^x<3^1\\]\n底 $3$ は $1$ より大きいので，$\\boldsymbol{0<x<1}$．\n\n(3) $s=2^x$ とおくと $s>0$ である．\\\\\n$4^x=s^2$，$2^{x+1}=2s$ なので，不等式は\n\\[\\begin{aligned}s^2-6s+8&\\leqq0\\\\(s-2)(s-4)&\\leqq0\\end{aligned}\\]\nよって $2\\leqq s\\leqq4$ で，これは\n\\[2^1\\leqq 2^x\\leqq 2^2\\]\n底 $2$ は $1$ より大きいので，$\\boldsymbol{1\\leqq x\\leqq 2}$．"
    }
   ],
   "idea": {
@@ -3977,7 +4069,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "真数条件より $x>1$．$\\log_4(x+5)=\\dfrac{\\log_2(x+5)}{2}$ なので，両辺を2倍して $\\log_2(x-1)^2$ と $\\log_2(x+5)$ を比べればよい．\n(1) $(x-1)^2=x+5$ より $x^2-3x-4=0$，$(x-4)(x+1)=0$．$x>1$ より $\\boldsymbol{x=4}$．\n(2) 底 $2>1$ より $(x-1)^2<x+5$，$(x-4)(x+1)<0$，$-1<x<4$．$x>1$ と合わせて $\\boldsymbol{1<x<4}$．"
+    "tex": "真数は正なので，$x-1>0$ かつ $x+5>0$．\\\\\nよって $x>1$ である．\\\\\n右辺の底を $2$ にそろえると\n\\[\\log_4(x+5)=\\dfrac{\\log_2(x+5)}{\\log_2 4}=\\dfrac{\\log_2(x+5)}{2}\\]\n両辺を $2$ 倍すると，左辺は\n\\[2\\log_2(x-1)=\\log_2(x-1)^2\\]\nとなるので，$\\log_2(x-1)^2$ と $\\log_2(x+5)$ を比べればよい．\n\n(1) 真数を比べて\n\\[\\begin{aligned}(x-1)^2&=x+5\\\\x^2-3x-4&=0\\\\(x-4)(x+1)&=0\\end{aligned}\\]\n$x>1$ より $\\boldsymbol{x=4}$．\n\n(2) 底 $2$ は $1$ より大きいので\n\\[\\begin{aligned}(x-1)^2&<x+5\\\\x^2-3x-4&<0\\\\(x-4)(x+1)&<0\\end{aligned}\\]\nよって $-1<x<4$．\\\\\n$x>1$ と合わせて $\\boldsymbol{1<x<4}$．"
    }
   ],
   "idea": {
@@ -4026,7 +4118,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $1.08=\\dfrac{108}{100}=\\dfrac{2^2\\cdot3^3}{10^2}$ より $\\log_{10}1.08=2\\times0.3010+3\\times0.4771-2=\\boldsymbol{0.0333}$．\n(2) $n$ 年後の人口は現在の $1.08^n$ 倍．$1.08^n>2$ の両辺の常用対数をとると $0.0333n>0.3010$，$n>9.03\\cdots$．\nよって初めて $2$ 倍を超えるのは $\\boldsymbol{10}$ 年後．"
+    "tex": "(1) $1.08$ を素因数で表すと\n\\[1.08=\\dfrac{108}{100}=\\dfrac{2^2\\cdot3^3}{10^2}\\]\nよって\n\\[\\begin{aligned}\\log_{10}1.08&=2\\log_{10}2+3\\log_{10}3-2\\\\&=2\\times0.3010+3\\times0.4771-2\\\\&=0.0333\\end{aligned}\\]\nよって $\\boldsymbol{0.0333}$．\n\n(2) $n$ 年後の人口は，現在の $1.08^n$ 倍である．\\\\\n$2$ 倍を超える条件は\n\\[1.08^n>2\\]\n両辺の常用対数をとると\n\\[\\begin{aligned}n\\log_{10}1.08&>\\log_{10}2\\\\0.0333n&>0.3010\\\\n&>9.03\\cdots\\end{aligned}\\]\nこれを満たす最小の整数は $n=10$．\\\\\nよって 初めて $2$ 倍を超えるのは $\\boldsymbol{10}$ 年後．"
    }
   ],
   "idea": {
@@ -4074,7 +4166,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$X=\\log_{10}x$，$Y=\\log_{10}y$ とおくと $X\\geqq0$，$Y\\geqq0$，$X+Y=\\log_{10}1000=3$．\n$XY=X(3-X)=-\\left(X-\\dfrac32\\right)^2+\\dfrac94\\quad(0\\leqq X\\leqq3)$．\n$X=\\dfrac32$ で最大値 $\\boldsymbol{\\dfrac94}$．このとき $x=10^{\\frac32}=\\boldsymbol{10\\sqrt{10}}$（$y$ も同じ値）．"
+    "tex": "$X=\\log_{10}x$，$Y=\\log_{10}y$ とおく．\\\\\n$x\\geqq1$，$y\\geqq1$ より $X\\geqq0$，$Y\\geqq0$．\\\\\n$xy=1000$ の常用対数をとると\n\\[X+Y=\\log_{10}1000=3\\]\nよって $Y=3-X$ で，$0\\leqq X\\leqq3$ である．\\\\\nこのとき\n\\[\\begin{aligned}XY&=X(3-X)\\\\&=-X^2+3X\\\\&=-\\left(X-\\dfrac32\\right)^2+\\dfrac94\\end{aligned}\\]\n$X=\\dfrac32$ は $0\\leqq X\\leqq3$ に含まれるので，ここで最大値 $\\dfrac94$ をとる．\\\\\nこのとき\n\\[x=10^{\\frac32}=10\\sqrt{10}\\]\n（$Y=\\dfrac32$ なので，$y$ も同じ値である．）\\\\\nよって 最大値 $\\boldsymbol{\\dfrac94}$，そのとき $x=\\boldsymbol{10\\sqrt{10}}$．"
    }
   ],
   "idea": {
@@ -4123,7 +4215,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$t=2^x$ とおくと $t>0$ で，$t^2-2t+a=0$．$t>0$ の値1つに $x$ がちょうど1つ対応する．\n(1) $t^2-2t-8=0$，$(t-4)(t+2)=0$．$t>0$ より $t=4$，$\\boldsymbol{x=2}$．\n(2) $t^2-2t+a=0$ が異なる2つの正の解をもてばよい．\n判別式 $D/4=1-a>0$，2解の和 $2>0$，2解の積 $a>0$．よって $\\boldsymbol{0<a<1}$．"
+    "tex": "$t=2^x$ とおくと $t>0$ である．\\\\\n$4^x=t^2$，$2^{x+1}=2t$ なので，方程式は\n\\[t^2-2t+a=0\\quad\\cdots\\text{②}\\]\n$t>0$ の値1つに，$x$ がちょうど1つ対応する．\n\n(1) $a=-8$ のとき，② は\n\\[\\begin{aligned}t^2-2t-8&=0\\\\(t-4)(t+2)&=0\\end{aligned}\\]\n$t>0$ より $t=4$．\\\\\n$2^x=4$ より $\\boldsymbol{x=2}$．\n\n(2) もとの方程式が異なる2つの実数解をもつのは，② が異なる2つの正の解をもつときである．\\\\\n② の判別式を $D$ とすると\n\\[\\dfrac D4=1-a>0\\]\n2つの解の和と積は\n\\[(\\text{和})=2>0,\\qquad(\\text{積})=a>0\\]\n和は常に正なので，条件は $1-a>0$ かつ $a>0$．\\\\\nよって $\\boldsymbol{0<a<1}$．"
    }
   ],
   "idea": {
@@ -4172,7 +4264,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x>0$．両辺の $2$ を底とする対数をとると $(\\log_2x)^2=3+2\\log_2x$．\n$t=\\log_2x$ とおくと $t^2-2t-3=0$，$(t-3)(t+1)=0$ より $t=3,\\ -1$．\nよって $\\boldsymbol{x=8,\\ \\dfrac{1}{2}}$．"
+    "tex": "真数条件と底の条件から $x>0$ である．\\\\\n両辺は正なので，$2$ を底とする対数をとると\n\\[\\begin{aligned}\\log_2 x^{\\log_2 x}&=\\log_2 8x^2\\\\(\\log_2x)^2&=3+2\\log_2x\\end{aligned}\\]\n$t=\\log_2x$ とおくと\n\\[\\begin{aligned}t^2-2t-3&=0\\\\(t-3)(t+1)&=0\\end{aligned}\\]\nよって $t=3,\\ -1$．\\\\\n$\\log_2x=3$ より $x=8$，$\\log_2x=-1$ より $x=\\dfrac12$．\\\\\nよって $\\boldsymbol{x=8,\\ \\dfrac{1}{2}}$．"
    }
   ],
   "idea": {
@@ -4220,7 +4312,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\log_2 5=\\log_2 3\\cdot\\log_3 5=\\boldsymbol{ab}$．\n(2) 底を $2$ にする．$\\log_2 60=\\log_2(2^2\\cdot3\\cdot5)=2+a+ab$，$\\log_2 15=a+ab$．\nよって $\\log_{15}60=\\boldsymbol{\\dfrac{2+a+ab}{a+ab}}$．"
+    "tex": "(1) 底の変換公式より\n\\[\\begin{aligned}\\log_2 5&=\\log_2 3\\cdot\\log_3 5\\\\&=ab\\end{aligned}\\]\nよって $\\boldsymbol{ab}$．\n\n(2) 底を $2$ にそろえる．\\\\\n$60=2^2\\cdot3\\cdot5$ なので，(1) を使って\n\\[\\begin{aligned}\\log_2 60&=2+\\log_2 3+\\log_2 5\\\\&=2+a+ab\\end{aligned}\\]\n$15=3\\cdot5$ なので\n\\[\\begin{aligned}\\log_2 15&=\\log_2 3+\\log_2 5\\\\&=a+ab\\end{aligned}\\]\nよって\n\\[\\log_{15}60=\\dfrac{\\log_2 60}{\\log_2 15}=\\dfrac{2+a+ab}{a+ab}\\]\nよって $\\boldsymbol{\\dfrac{2+a+ab}{a+ab}}$．"
    }
   ],
   "idea": {
@@ -4268,7 +4360,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\log_{10}\\left(\\dfrac23\\right)^{20}=20(0.3010-0.4771)=-3.522=-4+0.478$．\n(1) $10^{-4}<\\left(\\dfrac23\\right)^{20}<10^{-3}$ より，小数第 $\\boldsymbol{4}$ 位．\n(2) $\\left(\\dfrac23\\right)^{20}=10^{0.478}\\times10^{-4}$．\n$\\log_{10}3=0.4771<0.478<0.6020=\\log_{10}4$ より $3<10^{0.478}<4$．よって数字は $\\boldsymbol{3}$．"
+    "tex": "常用対数をとると\n\\[\\begin{aligned}\\log_{10}\\left(\\dfrac23\\right)^{20}&=20(\\log_{10}2-\\log_{10}3)\\\\&=20(0.3010-0.4771)\\\\&=-3.522\\\\&=-4+0.478\\end{aligned}\\]\n\n(1) $-4<-3.522<-3$ なので\n\\[10^{-4}<\\left(\\dfrac23\\right)^{20}<10^{-3}\\]\nよって 小数第 $\\boldsymbol{4}$ 位に初めて $0$ でない数字が現れる．\n\n(2) 上の計算より\n\\[\\left(\\dfrac23\\right)^{20}=10^{0.478}\\times10^{-4}\\]\n小数第 $4$ 位の数字は，$10^{0.478}$ の整数部分である．\\\\\n$\\log_{10}4=2\\times0.3010=0.6020$ なので\n\\[\\log_{10}3=0.4771<0.478<0.6020=\\log_{10}4\\]\nよって $3<10^{0.478}<4$．\\\\\nよって 求める数字は $\\boldsymbol{3}$．"
    }
   ],
   "idea": {
@@ -4316,7 +4408,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x>1$ より $t=\\log_2x>0$ で，$\\log_x 2=\\dfrac{1}{\\log_2x}=\\dfrac1t$．\n相加平均・相乗平均の関係より $t+\\dfrac9t\\geqq2\\sqrt{9}=6$．等号は $t=\\dfrac9t$，$t=3$ のとき．\nよって最小値 $\\boldsymbol{6}$，そのとき $x=2^3=\\boldsymbol{8}$．"
+    "tex": "$x>1$ より $t=\\log_2x>0$ である．\\\\\n底の変換公式より\n\\[\\log_x 2=\\dfrac{1}{\\log_2x}=\\dfrac1t\\]\nなので，与式は $t+\\dfrac9t$ となる．\\\\\n$t>0$，$\\dfrac9t>0$ なので，相加平均・相乗平均の関係より\n\\[\\begin{aligned}t+\\dfrac9t&\\geqq2\\sqrt{t\\cdot\\dfrac9t}\\\\&=6\\end{aligned}\\]\n等号は $t=\\dfrac9t$，すなわち $t=3$ のときに成り立つ．\\\\\nこのとき $x=2^3=8$．\\\\\nよって 最小値 $\\boldsymbol{6}$，そのとき $x=\\boldsymbol{8}$．"
    }
   ],
   "idea": {
@@ -4364,7 +4456,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "真数条件より $x>1$ かつ $x>2$，すなわち $x>2$．\n左辺 $=\\log_{\\frac12}(x-1)(x-2)$，右辺 $=\\log_{\\frac12}2$．底 $\\dfrac12<1$ なので $(x-1)(x-2)<2$．\n$x^2-3x<0$ より $0<x<3$．$x>2$ と合わせて $\\boldsymbol{2<x<3}$．"
+    "tex": "真数は正なので，$x-1>0$ かつ $x-2>0$．\\\\\nよって $x>2$ である．\\\\\n左辺をまとめ，右辺を底 $\\dfrac12$ の対数で表すと\n\\[\\begin{aligned}\\log_{\\frac12}(x-1)(x-2)&>-1\\\\\\log_{\\frac12}(x-1)(x-2)&>\\log_{\\frac12}2\\end{aligned}\\]\n底 $\\dfrac12$ は $1$ より小さいので，真数の大小は逆になり\n\\[\\begin{aligned}(x-1)(x-2)&<2\\\\x^2-3x&<0\\\\x(x-3)&<0\\end{aligned}\\]\nよって $0<x<3$．\\\\\n$x>2$ と合わせて $\\boldsymbol{2<x<3}$．"
    }
   ],
   "idea": {
@@ -4412,7 +4504,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\log_2(4x-8)=\\log_2 4(x-2)=\\log_2(x-2)+2$ より $y-2=\\log_2(x-2)$．$\\boldsymbol{p=2}$，$\\boldsymbol{q=2}$．\n(2) $\\log_2(4x-8)=0$ より $4x-8=1$，$\\boldsymbol{x=\\dfrac{9}{4}}$．\n(3) $\\log_{\\frac12}M=\\dfrac{\\log_2 M}{\\log_2\\frac12}=-\\log_2 M$ なので，$y$ の符号が反転する．よって $x$ 軸，すなわち直線 $\\boldsymbol{y=0}$ に関して対称．"
+    "tex": "(1) 真数をくくると\n\\[\\begin{aligned}\\log_2(4x-8)&=\\log_2 4(x-2)\\\\&=\\log_2 4+\\log_2(x-2)\\\\&=\\log_2(x-2)+2\\end{aligned}\\]\nよって，与式は\n\\[y-2=\\log_2(x-2)\\]\nこれは $y=\\log_2x$ を $x$ 軸方向に $2$，$y$ 軸方向に $2$ だけ平行移動したものである．\\\\\nよって $\\boldsymbol{p=2}$，$\\boldsymbol{q=2}$．\n\n(2) $x$ 軸との交点では $y=0$ なので\n\\[\\log_2(4x-8)=0\\]\nよって\n\\[\\begin{aligned}4x-8&=1\\\\x&=\\dfrac94\\end{aligned}\\]\nよって $\\boldsymbol{x=\\dfrac{9}{4}}$．\n\n(3) 底の変換公式より，正の数 $M$ について\n\\[\\begin{aligned}\\log_{\\frac12}M&=\\dfrac{\\log_2 M}{\\log_2\\frac12}\\\\&=-\\log_2 M\\end{aligned}\\]\nよって\n\\[\\log_{\\frac12}(4x-8)=-\\log_2(4x-8)\\]\nとなり，同じ $x$ に対して $y$ の符号だけが反転する．\\\\\nよって，$x$ 軸，すなわち直線 $\\boldsymbol{y=0}$ に関して対称である．"
    }
   ],
   "idea": {
@@ -4439,7 +4531,26 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "y=log(4x-8)/log(2), x>2",
+     "y=-log(4x-8)/log(2), x>2",
+     "(2.25,0)"
+    ],
+    "view": [
+     1,
+     6,
+     -5,
+     5
+    ],
+    "title": "$y=\\log_2(4x-8)$ と $y=\\log_{\\frac12}(4x-8)$",
+    "note": "2つのグラフは $x$ 軸に関して対称で，$x=\\dfrac94$ で $x$ 軸と交わる．",
+    "free_aspect": true
+   }
+  ]
  },
  {
   "id": "II-LOG-083",
@@ -4461,7 +4572,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\sqrt2$ と $\\sqrt[3]3$：ともに6乗すると $(\\sqrt2)^6=8$，$(\\sqrt[3]3)^6=9$ なので $\\sqrt2<\\sqrt[3]3$．\n$\\sqrt2$ と $\\sqrt[5]5$：ともに10乗すると $(\\sqrt2)^{10}=32$，$(\\sqrt[5]5)^{10}=25$ なので $\\sqrt[5]5<\\sqrt2$．\nよって $\\sqrt[5]5<\\sqrt2<\\sqrt[3]3$．最大は $\\boldsymbol{\\sqrt[3]{3}}$，最小は $\\boldsymbol{\\sqrt[5]{5}}$．"
+    "tex": "累乗根の指数をそろえるため，2つずつ累乗して比べる．\\\\\nまず $\\sqrt2$ と $\\sqrt[3]3$ をともに $6$ 乗すると\n\\[(\\sqrt2)^6=2^3=8,\\qquad(\\sqrt[3]3)^6=3^2=9\\]\n$8<9$ なので $\\sqrt2<\\sqrt[3]3$．\\\\\n次に $\\sqrt2$ と $\\sqrt[5]5$ をともに $10$ 乗すると\n\\[(\\sqrt2)^{10}=2^5=32,\\qquad(\\sqrt[5]5)^{10}=5^2=25\\]\n$25<32$ なので $\\sqrt[5]5<\\sqrt2$．\\\\\n以上より\n\\[\\sqrt[5]5<\\sqrt2<\\sqrt[3]3\\]\nよって 最大は $\\boldsymbol{\\sqrt[3]{3}}$，最小は $\\boldsymbol{\\sqrt[5]{5}}$．"
    }
   ],
   "idea": {
@@ -4509,7 +4620,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $3^x$ は増加関数で正の値をとるから，$x\\leqq1$ のとき $\\boldsymbol{0<t\\leqq 3}$．\n(2) $y=t^2-6t+10=(t-3)^2+1$．$0<t\\leqq3$ では $t=3$ で最小．\n最小値 $\\boldsymbol{1}$，このとき $3^x=3$ より $\\boldsymbol{x=1}$．"
+    "tex": "(1) $3^x$ は増加関数で，常に正の値をとる．\\\\\n$x\\leqq1$ のとき\n\\[0<3^x\\leqq3^1\\]\nよって $\\boldsymbol{0<t\\leqq 3}$．\n\n(2) $9^x=t^2$，$3^{x+1}=3t$ なので\n\\[\\begin{aligned}y&=t^2-2\\cdot3t+10\\\\&=t^2-6t+10\\\\&=(t-3)^2+1\\end{aligned}\\]\n$0<t\\leqq3$ では，軸 $t=3$ で最小となる．\\\\\n最小値は $1$ で，このとき $3^x=3$ より $x=1$．\\\\\nよって 最小値 $\\boldsymbol{1}$（$\\boldsymbol{x=1}$）．"
    }
   ],
   "idea": {
@@ -4557,7 +4668,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $2^{10}>10^3$ の常用対数をとると $10\\log_{10}2>3$，$\\log_{10}2>\\boldsymbol{\\dfrac{3}{10}}$．\n(2) $13\\log_{10}2<4$ より $\\log_{10}2<\\boldsymbol{\\dfrac{4}{13}}$．\n(3) $30<100\\log_{10}2<\\dfrac{400}{13}=30.76\\cdots$．よって $10^{30}<2^{100}<10^{31}$ なので $\\boldsymbol{31}$ 桁．"
+    "tex": "(1) $2^{10}=1024>1000=10^3$ である．\\\\\n両辺の常用対数をとると\n\\[\\begin{aligned}10\\log_{10}2&>3\\\\\\log_{10}2&>\\dfrac{3}{10}\\end{aligned}\\]\nよって $p=\\boldsymbol{\\dfrac{3}{10}}$．\n\n(2) $2^{13}=8192<10000=10^4$ である．\\\\\n両辺の常用対数をとると\n\\[\\begin{aligned}13\\log_{10}2&<4\\\\\\log_{10}2&<\\dfrac{4}{13}\\end{aligned}\\]\nよって $q=\\boldsymbol{\\dfrac{4}{13}}$．\n\n(3) (1)，(2) より\n\\[\\dfrac{3}{10}<\\log_{10}2<\\dfrac{4}{13}\\]\n各辺を $100$ 倍すると\n\\[30<100\\log_{10}2<\\dfrac{400}{13}\\]\n$\\dfrac{400}{13}=30.76\\cdots$ なので\n\\[30<\\log_{10}2^{100}<31\\]\nよって\n\\[10^{30}<2^{100}<10^{31}\\]\nよって $2^{100}$ は $\\boldsymbol{31}$ 桁である．"
    }
   ],
   "idea": {

@@ -7,15 +7,104 @@ export function bigOps(html) {
 }
 export function formatSolution(html) {
   if (!html) return '';
+  html = verticalize(caseLists(html));
   const keep = [];
   // 数式とタグを退避してから、文末の「．」「。」の後で改行
   let t = html.replace(/\$[^$]*\$|\\\[[\s\S]*?\\\]|<[^>]+>/g, (m) => { keep.push(m); return `\u0000${keep.length - 1}\u0000`; });
   t = t.replace(/([．。])(?=\s*[^\s<\u0000)）」』．。,，、]|\s*\u0000\d+\u0000\s*[^<\s])/g, '$1<br>');
+  t = clauseWrap(t, keep);
   t = t.replace(/\u0000(\d+)\u0000/g, (_, k) => keep[+k]);
   // 数式の直後の句読点だけが次の行に送られないようにする
   t = t.replace(/\$([^$]+)\$([．。，、])/g, (m, body, p) => `$${body}\\text{${p}}$`);
   t = t.replace(/(<br>\s*){2,}/g, '<br>').replace(/<br>\s*(<\/?(div|ol|ul|li|table)\b)/g, '$1').replace(/<br>\s*$/, '');
-  return bigOps(t);
+  t = caseHeads(t);
+  return bigFrac(bigOps(t));
+}
+
+// ---- 縦に読む解説（v0.71）：計算は別行立てで「=」をそろえて1行1段，分数は本文の中でも大きく，場合分けは見出しを1行に
+// 文中の分数を表示用の大きさに（指数・添字の中は KaTeX が自動で小さくする）
+export function bigFrac(html) {
+  return html.replace(/\$([^$]+)\$/g, (m, body) => /\\frac(?![a-zA-Z])/.test(body) && !/\\displaystyle/.test(body) ? `$\\displaystyle ${body}$` : m);
+}
+const NO_SPLIT = /&|\\\\|\\(begin|end|q?quad|iff|implies|Longrightarrow|Longleftrightarrow|therefore|because|cdots\s*=|ldots)\b|\\text\s*\{[^}]*[\u3040-\u30ff\u4e00-\u9fff]/;
+function topLevelComma(tex) {
+  let d = 0;
+  for (let i = 0; i < tex.length; i++) {
+    const c = tex[i];
+    if (c === '\\') { i++; continue; }
+    if ('{(['.includes(c)) d++; else if ('})]'.includes(c)) d--;
+    else if (c === ',' && d === 0) return true;
+  }
+  return false;
+}
+// 「A=B=C=…」の連なりを，左辺を1回だけ書いて「=」でそろえた行に分ける。分けないときは null
+function alignChain(body, minLen) {
+  if (NO_SPLIT.test(body) || topLevelComma(body)) return null;
+  const parts = topLevelEq(body).map(x => x.trim());
+  if (parts.length < 3 || parts.some(x => !x) || body.length < minLen) return null;
+  return `\\begin{aligned}${parts[0]} &= ${parts[1]}${parts.slice(2).map(x => ` \\\\ &= ${x}`).join('')}\\end{aligned}`;
+}
+// 表の中は変えない。文中の長い式・連なった等式は別行立てにする
+function verticalize(html) {
+  return html.replace(/<table\b[\s\S]*?<\/table>|\$\$[\s\S]*?\$\$|\$([^$]+)\$([．。，、]?)|\\\[([\s\S]*?)\\\]([．。，、]?)/g, (m, ib, ip, db, dp) => {
+    if (ib === undefined && db === undefined) return m;
+    const inline = ib !== undefined, body = (inline ? ib : db).trim(), punct = inline ? ip : dp;
+    const tail = punct ? `\\text{${punct}}` : '';
+    const chain = alignChain(body, inline ? 24 : 40);
+    if (chain) return `\\[${chain.replace(/\\end\{aligned\}$/, `${tail}\\end{aligned}`)}\\]`;
+    if (inline && !NO_SPLIT.test(body) && !topLevelComma(body) && topLevelEq(body).length === 2 && body.length >= 60) return `\\[${body}${tail}\\]`;
+    return m;
+  });
+}
+// 長い1行を，読点（括弧の外）のところで折り返す。1行はおよそ 20〜40 字
+function clauseWrap(t, keep) {
+  const vis = (s) => s.replace(/\u0000(\d+)\u0000/g, (_, k) => /^</.test(keep[+k]) ? '' : 'x'.repeat(Math.ceil(keep[+k].length / 3))).length;
+  return t.split('<br>').map(line => {
+    if (vis(line) <= 40) return line;
+    let out = '', cur = '', depth = 0;
+    const toks = line.split(/(\u0000\d+\u0000)/);
+    for (const tk of toks) {
+      if (/^\u0000\d+\u0000$/.test(tk)) {
+        const raw = keep[+tk.slice(1, -1)];
+        if (/^\\\[/.test(raw) || /^<(br|div|ol|ul|li|table|\/div|\/ol|\/ul|\/li|\/table)\b/.test(raw)) { out += cur + tk; cur = ''; continue; }
+        cur += tk; continue;
+      }
+      for (const ch of tk) {
+        cur += ch;
+        if ('（('.includes(ch)) depth++; else if ('）)'.includes(ch)) depth = Math.max(0, depth - 1);
+        else if ((ch === '，' || ch === '、') && depth === 0 && vis(cur) >= 18) { out += cur + '<br>'; cur = ''; }
+      }
+    }
+    out += cur;
+    // 最後の行が短すぎるときは前の行につなぐ
+    return out.replace(/<br>([^<]*)$/, (all, last) => vis(last) < 10 ? last : all);
+  }).join('<br>');
+}
+const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
+const CASE_COND = /のとき|とき[，、]|の場合|場合[，、]|ならば/;
+const plainText = (h) => h.replace(/\$[^$]*\$|\\\[[\s\S]*?\\\]/g, 'x').replace(/<[^>]+>/g, '');
+// 場合分けの箇条書き（itemize）を (i)(ii)… の見出しに
+function caseLists(html) {
+  return html.replace(/<ul>((?:(?!<\/?ul\b)[\s\S])*?)<\/ul>/g, (m, inner) => {
+    const items = inner.split(/<li\b[^>]*>/).slice(1).map(x => x.replace(/<\/li>\s*$/, '').trim());
+    if (items.length < 2 || items.length > ROMAN.length) return m;
+    const caseLike = items.filter(x => CASE_COND.test(plainText(x).slice(0, 80)) || /^[^：．$<]{1,30}：/.test(plainText(x))).length;
+    if (caseLike < Math.ceil(items.length * 0.6)) return m;
+    return items.map((x, i) => `<div class="caseh">(${ROMAN[i]})</div>${x.replace(/^([^：．$<]{1,30})：\s*/, '$1<br>')}`).join('<br>') + '<br>';
+  });
+}
+// 行頭の (i)(ii)…・[1][2]…・「・」で始まる場合分けの行を見出しに（2つ以上あるときだけ）
+function caseHeads(t) {
+  const re = /(^|<br>|<br class="p">|<\/div>)(\s*)(\((?:i|ii|iii|iv|v|vi|vii|viii|ix|x)\)|\[\d\]|・)\s*(?=([^]*?)(?:<br|$))/g;
+  const hits = [...t.matchAll(re)].filter(m => CASE_COND.test(plainText(m[4].split(/[．。]/)[0])));
+  if (hits.length < 2) return t;
+  let dot = 0, out = '', last = 0;
+  for (const m of hits) {
+    const label = m[3] === '・' ? `(${ROMAN[Math.min(dot++, ROMAN.length - 1)]})` : m[3];
+    out += t.slice(last, m.index) + m[1] + `<div class="caseh">${label}</div>`;
+    last = m.index + m[0].length;
+  }
+  return out + t.slice(last);
 }
 
 // 「答」の枠に入れるのは答えだけにする。太字（\boldsymbol）の答えを含む1文を，途中の計算（枠の上にふつうの文として出す）と
