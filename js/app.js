@@ -1350,10 +1350,10 @@ const FEEL = [
 
 // 答えの図（管理表の「答えの図」列）：図示せよ・軌跡・領域などの答えを，解説の中にグラフで描く
 function answerFigureHTML(list) {
-  return (Array.isArray(list) ? list : [list]).map(af => `<div class="afig"><div class="afig-title">${af.t ? `答えの図：${af.t}` : '答えの図'}</div>
+  return (Array.isArray(list) ? list : [list]).map(af => `<div class="afig"><div class="afig-title">${af.t ? `答えの図：${esc(af.t)}` : '答えの図'}</div>
     <div class="afig-host" data-af="${encodeURIComponent(JSON.stringify(af))}"></div>
     <div class="sliders afig-sl"></div>
-    ${af.n ? `<p class="afig-note">${af.n}</p>` : ''}</div>`).join('') +
+    ${af.n ? `<p class="afig-note">${esc(af.n)}</p>` : ''}</div>`).join('') +
     '<p class="muted small afig-help">境界の実線は含む，破線は含まない。指でずらす・＋−で拡大縮小できます。</p>';
 }
 function mountAnswerFigures(root) {

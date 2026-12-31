@@ -18,7 +18,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f(x)=nx^2-2x\\sum a_i+\\sum a_i^2$ より $\\boldsymbol{x=\\dfrac1n\\sum_{i=1}^na_i}$（平均値）．\n\n(2) $g$ は折れ線で，$k<x<k+1$ での傾きは $\\sum_{i\\leqq k}i-\\sum_{i>k}i=k(k+1)-55$．\n$k=6$ で $42-55<0$，$k=7$ で $56-55>0$．$\\boldsymbol{x=7}$ で最小．\n最小値 $\\sum_{k=1}^6k(7-k)+\\sum_{k=8}^{10}k(k-7)=56+56=\\boldsymbol{112}$．"
+    "tex": "(1) 展開して整理すると\n\\[\\begin{aligned}f(x)&=\\sum_{i=1}^n(x^2-2a_ix+a_i^2)\\\\&=nx^2-2x\\sum_{i=1}^na_i+\\sum_{i=1}^na_i^2\\end{aligned}\\]\nこれは $x$ の2次関数で，$x^2$ の係数 $n$ は正である．\\\\\n平方完成すると\n\\[f(x)=n\\Bigl(x-\\dfrac1n\\sum_{i=1}^na_i\\Bigr)^2+\\sum_{i=1}^na_i^2-\\dfrac1n\\Bigl(\\sum_{i=1}^na_i\\Bigr)^2\\]\nよって $f(x)$ を最小にするのは $\\boldsymbol{x=\\dfrac1n\\sum_{i=1}^na_i}$（平均値）である．\n\n(2) $g(x)$ は1次式をつないだ折れ線のグラフになる．\\\\\n$k<x<k+1$（$k=1,2,\\dots,9$）では，$i\\leqq k$ の項は $i(x-i)$，$i>k$ の項は $i(i-x)$ である．\\\\\nよって，この区間での傾きは\n\\[\\begin{aligned}\\sum_{i=1}^ki-\\sum_{i=k+1}^{10}i&=\\dfrac{k(k+1)}2-\\Bigl\\{55-\\dfrac{k(k+1)}2\\Bigr\\}\\\\&=k(k+1)-55\\end{aligned}\\]\nこれは $k$ について増加する．\\\\\n$k=6$ のとき\n\\[6\\cdot7-55=-13<0\\]\n$k=7$ のとき\n\\[7\\cdot8-55=1>0\\]\nまた，$x<1$ では傾きは $-55$，$x>10$ では傾きは $55$ である．\\\\\nよって $g(x)$ は $x\\leqq7$ で減少し，$x\\geqq7$ で増加する．\\\\\nしたがって $\\boldsymbol{x=7}$ で最小となる．\\\\\n最小値は\n\\[\\begin{aligned}g(7)&=\\sum_{k=1}^6k(7-k)+\\sum_{k=8}^{10}k(k-7)\\\\&=(6+10+12+12+10+6)+(8+18+30)\\\\&=56+56\\\\&=\\boldsymbol{112}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -62,7 +62,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $m_x=\\frac1n\\sum(2i-1)=\\boldsymbol n$．$\\frac1n\\sum(2i-1)^2=\\frac{4n^2-1}3$ より $s_x^2=\\boldsymbol{\\dfrac{n^2-1}3}$．\n\n(2) $y_i=2n+1-x_i$ で $y$ は $x$ の傾き負の1次式．$r=\\boldsymbol{-1}$．\n\n(3) $m'=\\frac{n+3n}2=\\boldsymbol{2n}$．2乗の平均は $\\frac12\\left\\{\\frac{n^2-1}3+n^2+2n^2+9n^2\\right\\}=\\frac{37n^2-1}6$．\n$s'^2=\\frac{37n^2-1}6-4n^2=\\boldsymbol{\\dfrac{13n^2-1}6}$．"
+    "tex": "(1) 平均値は\n\\[\\begin{aligned}m_x&=\\dfrac1n\\sum_{i=1}^n(2i-1)\\\\&=\\dfrac1n\\cdot n^2\\\\&=\\boldsymbol n\\end{aligned}\\]\n2乗の平均は\n\\[\\begin{aligned}\\dfrac1n\\sum_{i=1}^n(2i-1)^2&=\\dfrac1n\\sum_{i=1}^n(4i^2-4i+1)\\\\&=\\dfrac1n\\Bigl\\{\\dfrac{2n(n+1)(2n+1)}3-2n(n+1)+n\\Bigr\\}\\\\&=\\dfrac{4n^2-1}3\\end{aligned}\\]\nよって分散は\n\\[\\begin{aligned}s_x^2&=\\dfrac{4n^2-1}3-n^2\\\\&=\\boldsymbol{\\dfrac{n^2-1}3}\\end{aligned}\\]\n\n(2) $y_i$ を $x_i=2i-1$ で表すと\n\\[\\begin{aligned}y_i&=2n+2-2i\\\\&=2n+1-(2i-1)\\\\&=2n+1-x_i\\end{aligned}\\]\n$y$ は $x$ の1次式で，傾きは $-1<0$ である．\\\\\n$n\\geqq2$ より $s_x^2>0$ なので，相関係数は定まり\n\\[r=\\boldsymbol{-1}\\]\n\n(3) 平均値は\n\\[\\begin{aligned}m'&=\\dfrac{n\\cdot n+n\\cdot3n}{2n}\\\\&=\\boldsymbol{2n}\\end{aligned}\\]\n各グループの2乗の平均は（分散）$+$（平均値）$^2$ である．\\\\\n$x$ のデータでは $\\dfrac{n^2-1}3+n^2$，加えたデータでは $2n^2+9n^2$ である．\\\\\n人数はどちらも $n$ なので，$2n$ 個の2乗の平均は\n\\[\\begin{aligned}&\\dfrac12\\Bigl\\{\\dfrac{n^2-1}3+n^2+2n^2+9n^2\\Bigr\\}\\\\&=\\dfrac12\\Bigl(\\dfrac{n^2-1}3+12n^2\\Bigr)\\\\&=\\dfrac{37n^2-1}6\\end{aligned}\\]\nよって分散は\n\\[\\begin{aligned}s'^2&=\\dfrac{37n^2-1}6-(2n)^2\\\\&=\\boldsymbol{\\dfrac{13n^2-1}6}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -111,7 +111,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $Q=\\sum\\{(y_i-\\bar y)-a(x_i-\\bar x)-(b-\\bar y+a\\bar x)\\}^2=n\\{s_y^2-2as_{xy}+a^2s_x^2\\}+n(b-\\bar y+a\\bar x)^2$．\n$=ns_x^2\\left(a-\\frac{s_{xy}}{s_x^2}\\right)^2+n\\left(s_y^2-\\frac{s_{xy}^2}{s_x^2}\\right)+n(\\cdots)^2$．$\\blacksquare$\n\n(2) 最小値 $n\\left(s_y^2-\\frac{s_{xy}^2}{s_x^2}\\right)=ns_y^2(1-r^2)\\geqq0$．$\\blacksquare$\n\n(3) $\\bar x=\\frac52$，$\\bar y=4$，$s_{xy}=\\frac74$，$s_x^2=\\frac54$．$a=\\frac75$，$b=4-\\frac72=\\frac12$．$\\boldsymbol{y=\\dfrac75x+\\dfrac12}$．"
+    "tex": "(1) 偏差を $X_i=x_i-\\bar x$，$Y_i=y_i-\\bar y$ とおく．\\\\\n$\\sum X_i=\\sum Y_i=0$ であり\n\\[\\sum X_i^2=ns_x^2,\\qquad\\sum Y_i^2=ns_y^2,\\qquad\\sum X_iY_i=ns_{xy}\\]\nである．\\\\\nまた $c=b-\\bar y+a\\bar x$ とおくと\n\\[y_i-ax_i-b=Y_i-aX_i-c\\]\nよって\n\\[\\begin{aligned}Q&=\\sum(Y_i-aX_i-c)^2\\\\&=\\sum(Y_i-aX_i)^2-2c\\sum(Y_i-aX_i)+nc^2\\\\&=n(s_y^2-2as_{xy}+a^2s_x^2)+nc^2\\end{aligned}\\]\n$s_x^2>0$ なので，$a$ について平方完成すると\n\\[Q=ns_x^2\\Bigl(a-\\dfrac{s_{xy}}{s_x^2}\\Bigr)^2+n\\Bigl(s_y^2-\\dfrac{s_{xy}^2}{s_x^2}\\Bigr)+nc^2\\]\n第1項と第3項は $0$ 以上で，第2項は $a,b$ によらない．\\\\\nよって $Q$ が最小になるのは\n\\[a=\\dfrac{s_{xy}}{s_x^2},\\qquad c=0\\]\nのときである．\\\\\n$c=0$ は $b=\\bar y-a\\bar x$ と同じである．$\\blacksquare$\n\n(2) (1) より，$Q$ の最小値は\n\\[\\begin{aligned}n\\Bigl(s_y^2-\\dfrac{s_{xy}^2}{s_x^2}\\Bigr)&=ns_y^2\\Bigl(1-\\dfrac{s_{xy}^2}{s_x^2s_y^2}\\Bigr)\\\\&=ns_y^2(1-r^2)\\end{aligned}\\]\n（$r$ が定まるのは $s_y^2>0$ のときである．）\\\\\n$Q$ は2乗の和なので，その最小値も $0$ 以上である．\n\\[ns_y^2(1-r^2)\\geqq0\\]\n$ns_y^2>0$ で割ると $1-r^2\\geqq0$．\\\\\nよって $|r|\\leqq1$ である．$\\blacksquare$\n\n(3) 平均値は\n\\[\\bar x=\\dfrac{1+2+3+4}4=\\dfrac52,\\qquad\\bar y=\\dfrac{2+3+5+6}4=4\\]\n偏差は，$x$ が $-\\dfrac32,-\\dfrac12,\\dfrac12,\\dfrac32$，$y$ が $-2,-1,1,2$ である．\\\\\nよって\n\\[\\begin{aligned}s_{xy}&=\\dfrac14\\Bigl(3+\\dfrac12+\\dfrac12+3\\Bigr)=\\dfrac74\\\\s_x^2&=\\dfrac14\\Bigl(\\dfrac94+\\dfrac14+\\dfrac14+\\dfrac94\\Bigr)=\\dfrac54\\end{aligned}\\]\nよって，(1) より\n\\[\\begin{aligned}a&=\\dfrac{7/4}{5/4}=\\dfrac75\\\\b&=4-\\dfrac75\\cdot\\dfrac52=4-\\dfrac72=\\dfrac12\\end{aligned}\\]\nよって回帰直線は $\\boldsymbol{y=\\dfrac75x+\\dfrac12}$．"
    }
   ],
   "idea": {
@@ -159,7 +159,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 中央値は5番目と6番目の平均で，どちらも50〜59点の階級．\\textbf{最小 50 点，最大 59 点}．\n\n(2) $M_1$：最小 $\\frac{3\\cdot40+3\\cdot50+2\\cdot60+2\\cdot70}{10}=53$，最大 $\\frac{3\\cdot49+3\\cdot59+2\\cdot69+2\\cdot79}{10}=62$．$\\boldsymbol{53\\leqq M_1\\leqq62}$．\n$M_2$：最小 $\\frac{40+100+240+210}{10}=59$，最大 $\\frac{49+118+276+237}{10}=68$．$\\boldsymbol{59\\leqq M_2\\leqq68}$．\n\n(3) $M_1$，$M_2$ は独立に（0.1刻みで）動くので $\\boldsymbol{-3\\leqq M_2-M_1\\leqq15}$．\n\\textbf{①，②}（③ は $M_2-M_1>15$ となり不可）．"
+    "tex": "(1) 10人なので，中央値は小さい方から5番目と6番目の平均である．\\\\\n国語の累積度数は $3,6,8,10$ なので，5番目と6番目はどちらも 50〜59 点の階級にある．\\\\\n2人とも 50 点のとき，中央値は最小で $50$ 点．\\\\\n2人とも 59 点のとき，中央値は最大で $59$ 点．\\\\\nよって \\textbf{最小 50 点，最大 59 点}．\n\n(2) 各階級の中で得点は自由に動く．\\\\\n平均値が最小になるのは全員が階級の下端，最大になるのは全員が上端のときである．\n\n国語の最小は\n\\[\\dfrac{3\\cdot40+3\\cdot50+2\\cdot60+2\\cdot70}{10}=\\dfrac{530}{10}=53\\]\n最大は\n\\[\\dfrac{3\\cdot49+3\\cdot59+2\\cdot69+2\\cdot79}{10}=\\dfrac{620}{10}=62\\]\nよって $\\boldsymbol{53\\leqq M_1\\leqq62}$．\n\n数学の最小は\n\\[\\dfrac{40+2\\cdot50+4\\cdot60+3\\cdot70}{10}=\\dfrac{590}{10}=59\\]\n最大は\n\\[\\dfrac{49+2\\cdot59+4\\cdot69+3\\cdot79}{10}=\\dfrac{680}{10}=68\\]\nよって $\\boldsymbol{59\\leqq M_2\\leqq68}$．\n\n(3) 得点の合計は整数なので，$M_1,M_2$ はそれぞれの範囲を $0.1$ 刻みで動く．\\\\\nまた，$M_1$ と $M_2$ は互いに関係なく決められる．\\\\\nよって\n\\[\\begin{aligned}59-62&\\leqq M_2-M_1\\leqq68-53\\\\-3&\\leqq M_2-M_1\\leqq15\\end{aligned}\\]\nすなわち $\\boldsymbol{-3\\leqq M_2-M_1\\leqq15}$．\n\n① $M_2-M_1=0$ は範囲に入るので，起こりうる．\\\\\n② $M_1>M_2$ は $M_2-M_1<0$ のことで，例えば $M_1=62$，$M_2=59$ のとき起こる．\\\\\n③ $M_1<M_2-15$ は $M_2-M_1>15$ のことで，起こらない．\\\\\nよって正しいのは \\textbf{①，②}．"
    }
   ],
   "idea": {
@@ -203,7 +203,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x_{13}\\geqq60$ なら $x_{13},\\dots,x_{50}$ の38人が60点以上．\\textbf{C，D}．（A，B は $x_{13}<60$ で37人以下の可能性がある．）\n\n(2) $x_{13}<40$ なら13人以上．\\textbf{B}．（Aは $x_{13}=40$ で40点未満は12人以下．）\n\n(3) 最小値 28 の1人は40点未満．$x_2$ 以降を40点以上にできる（$x_{13}=61$ と矛盾しない）．\\textbf{49人}．\n\n(4) $x_{25}+x_{26}=90$，$x_{25}\\geqq x_{13}=33$ より $x_{26}\\leqq57$，また $x_{26}\\geqq45$．$x_{26},\\dots,x_{38}$ は $45\\leqq x\\leqq58$ で $[40,60)$ に入る．\n$x_{25}$ 以下は40未満にでき（例 $x_{25}=33$，$x_{26}=57$），$x_{39}$ 以上は60以上にできる．\\textbf{13人}．"
+    "tex": "50人の得点を小さい順に $x_1\\leqq x_2\\leqq\\dots\\leqq x_{50}$ とする．\\\\\n中央値は $\\dfrac{x_{25}+x_{26}}2$，第1四分位数は $x_{13}$，第3四分位数は $x_{38}$ である．\n\n(1) $x_{13}\\geqq60$ ならば，$x_{13},x_{14},\\dots,x_{50}$ の38人が60点以上である．\\\\\nC は $x_{13}=61$，D は $x_{13}=64$ なので，確実にいえる．\\\\\nA，B は $x_{13}<60$ であり，$x_{13}$ 以下の13人をすべて60点未満にできる．\\\\\nこのとき60点以上は37人以下となりうるので，確実にはいえない．\\\\\nよって \\textbf{C，D}．\n\n(2) $x_{13}<40$ ならば，$x_1,\\dots,x_{13}$ の13人が40点未満である．\\\\\nB は $x_{13}=33$ なので，確実にいえる．\\\\\nA は $x_{13}=40$ なので，40点未満は $x_1,\\dots,x_{12}$ の12人以下である．\\\\\nC，D は $x_{13}\\geqq61$ で，同様に12人以下である．\\\\\nよって \\textbf{B}．\n\n(3) 最小値が 28 なので，$x_1=28$ の1人は40点未満である．\\\\\n一方，$x_2$ 以降をすべて40点以上にしても，$x_{13}=61$ などの条件と矛盾しない．\\\\\nよって \\textbf{49人}．\n\n(4) 中央値が45なので\n\\[x_{25}+x_{26}=90\\]\n$x_{25}\\geqq x_{13}=33$ なので\n\\[x_{26}=90-x_{25}\\leqq57\\]\nまた $x_{26}\\geqq x_{25}$ より $x_{26}\\geqq45$ である．\\\\\n$x_{26},\\dots,x_{38}$ は $x_{26}$ 以上，$x_{38}=58$ 以下なので\n\\[45\\leqq x_k\\leqq58\\quad(k=26,\\dots,38)\\]\nこの13人は必ず40点以上60点未満である．\\\\\n一方，$x_{25}=33$，$x_{26}=57$ とすれば $x_{25}$ 以下はすべて40点未満にできる．\\\\\nまた，$x_{39}$ 以上はすべて60点以上にできる．\\\\\nよって少なくとも \\textbf{13人}．"
    }
   ],
   "idea": {
@@ -251,7 +251,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $u=-2,-1,0,1,2,3$．$\\sum uf=-8-8+0+12+14+12=\\boldsymbol{22}$，$\\sum u^2f=16+8+0+12+28+36=\\boldsymbol{100}$．\n$\\bar u=\\frac{22}{50}=\\boldsymbol{\\dfrac{11}{25}}$，$s_u^2=\\frac{100}{50}-\\left(\\frac{11}{25}\\right)^2=\\boldsymbol{\\dfrac{1129}{625}}$．\n\n(2) $\\bar x=50+4\\bar u=\\boldsymbol{\\dfrac{1294}{25}}$（$=51.76$），$s_x^2=16s_u^2=\\boldsymbol{\\dfrac{18064}{625}}$（$=28.9024$）．\n\n(3) 累積度数 $4,12,27$ より25番目と26番目は 48〜52 の階級．\\textbf{階級値 50}．"
+    "tex": "(1) 階級値 $x=42,46,50,54,58,62$ に対し\n\\[u=-2,\\ -1,\\ 0,\\ 1,\\ 2,\\ 3\\]\nよって\n\\[\\begin{aligned}\\sum uf&=-8-8+0+12+14+12=\\boldsymbol{22}\\\\\\sum u^2f&=16+8+0+12+28+36=\\boldsymbol{100}\\end{aligned}\\]\n平均値は\n\\[\\bar u=\\dfrac{22}{50}=\\boldsymbol{\\dfrac{11}{25}}\\]\n分散は\n\\[\\begin{aligned}s_u^2&=\\dfrac{100}{50}-\\Bigl(\\dfrac{11}{25}\\Bigr)^2\\\\&=2-\\dfrac{121}{625}\\\\&=\\boldsymbol{\\dfrac{1129}{625}}\\end{aligned}\\]\n\n(2) $x=4u+50$ なので\n\\[\\begin{aligned}\\bar x&=50+4\\bar u\\\\&=50+\\dfrac{44}{25}\\\\&=\\boldsymbol{\\dfrac{1294}{25}}\\quad(=51.76)\\end{aligned}\\]\n\\[\\begin{aligned}s_x^2&=4^2s_u^2\\\\&=16\\cdot\\dfrac{1129}{625}\\\\&=\\boldsymbol{\\dfrac{18064}{625}}\\quad(=28.9024)\\end{aligned}\\]\n\n(3) 50人なので，中央値は25番目と26番目の平均である．\\\\\n累積度数は $4,12,27,\\dots$ なので，25番目と26番目はどちらも 48〜52 の階級にある．\\\\\nよって \\textbf{階級値 50}．"
    }
   ],
   "idea": {
@@ -299,7 +299,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) X：$a$ 3個，$b$ 3個，$c$ 4個．Y：$a$ 4個，$b$ 5個，$c$ 1個．$3a+3b+4c=4a+5b+c$ より $\\boldsymbol{a+2b=3c}$．\n\n(2) $b=t$，$c=t+d$，$a=t+3d$（$d\\neq0$）．平均はともに $t+\\frac{13}{10}d$．\n$s_X^2=\\frac{141}{100}d^2$，$s_Y^2=\\frac{201}{100}d^2$．$\\boldsymbol{\\dfrac{s_X^2}{s_Y^2}=\\dfrac{47}{67}}$．\n\n(3) 共分散 $=-\\frac{79}{100}d^2$．$r=\\frac{-79}{\\sqrt{141\\cdot201}}\\fallingdotseq-0.469$．$\\boldsymbol{-0.5}$．\n\n(4) $d>0$ でも $d<0$ でも X の値を小さい順に並べると5番目と6番目は $c$．$c=65$．$\\frac{201}{100}d^2=201$ より $d=\\pm10$．\n$d=10$：$b=55$，$a=85$．$d=-10$：$b=75$，$a=45$．$\\boldsymbol{(a,b,c)=(85,55,65),(45,75,65)}$．"
+    "tex": "(1) X は $a$ が3個，$b$ が3個，$c$ が4個である．\\\\\nY は $a$ が4個，$b$ が5個，$c$ が1個である．\\\\\n合計が等しいので\n\\[\\begin{aligned}3a+3b+4c&=4a+5b+c\\\\3c&=a+2b\\end{aligned}\\]\nよって $\\boldsymbol{a+2b=3c}$．\n\n(2) $b=t$，$c=t+d$ とおく（$d\\neq0$）．\\\\\nよって，(1) の関係式より\n\\[a=3c-2b=t+3d\\]\n平均はともに\n\\[\\dfrac{3(t+3d)+3t+4(t+d)}{10}=t+\\dfrac{13}{10}d\\]\n$e=\\dfrac d{10}$ とおくと，平均からの偏差は\n\\[a:\\ 17e,\\qquad b:\\ -13e,\\qquad c:\\ -3e\\]\nよって\n\\[\\begin{aligned}s_X^2&=\\dfrac{3\\cdot17^2+3\\cdot13^2+4\\cdot3^2}{10}e^2=\\dfrac{1410}{10}e^2=\\dfrac{141}{100}d^2\\\\s_Y^2&=\\dfrac{4\\cdot17^2+5\\cdot13^2+1\\cdot3^2}{10}e^2=\\dfrac{2010}{10}e^2=\\dfrac{201}{100}d^2\\end{aligned}\\]\nしたがって\n\\[\\dfrac{s_X^2}{s_Y^2}=\\dfrac{141}{201}\\]\nよって $\\boldsymbol{\\dfrac{s_X^2}{s_Y^2}=\\dfrac{47}{67}}$．\n\n(3) 10人の (X，Y) の組は次のとおりである．\n\\[\\begin{array}{c|cccccc}(\\text{X},\\text{Y})&(a,b)&(b,a)&(c,b)&(a,c)&(c,a)&(b,b)\\\\\\hline\\text{人数}&2&2&2&1&2&1\\end{array}\\]\nよって偏差の積の和は\n\\[\\begin{aligned}&\\{2\\cdot17\\cdot(-13)+2\\cdot(-13)\\cdot17+2\\cdot(-3)(-13)\\\\&\\quad+17\\cdot(-3)+2\\cdot(-3)\\cdot17+(-13)^2\\}e^2\\\\&=(-442-442+78-51-102+169)e^2\\\\&=-790e^2\\end{aligned}\\]\nよって共分散は\n\\[\\dfrac{-790}{10}e^2=-\\dfrac{79}{100}d^2\\]\n相関係数は\n\\[\\begin{aligned}r&=\\dfrac{-\\dfrac{79}{100}d^2}{\\sqrt{\\dfrac{141}{100}d^2\\cdot\\dfrac{201}{100}d^2}}\\\\&=\\dfrac{-79}{\\sqrt{141\\cdot201}}\\\\&\\fallingdotseq-0.469\\end{aligned}\\]\nよって $\\boldsymbol{-0.5}$．\n\n(4) $d>0$ のとき $b<c<a$，$d<0$ のとき $a<c<b$ である．\\\\\nどちらの場合も，X を小さい順に並べると，両端に3個ずつ，真ん中に $c$ が4個並ぶ．\\\\\nよって5番目と6番目はどちらも $c$ で，中央値は $c$ である．\n\\[c=65\\]\nまた $s_Y^2=201$ より\n\\[\\begin{aligned}\\dfrac{201}{100}d^2&=201\\\\d^2&=100\\\\d&=\\pm10\\end{aligned}\\]\n$d=10$ のとき $b=c-d=55$，$a=b+3d=85$．\\\\\n$d=-10$ のとき $b=75$，$a=45$．\\\\\nどちらも異なる正の整数である．\\\\\nよって $\\boldsymbol{(a,b,c)=(85,55,65),(45,75,65)}$．"
    }
   ],
   "idea": {
@@ -347,7 +347,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $r=\\frac{12}{4\\cdot5}=\\boldsymbol{0.6}$．\n\n(2) 平均は変わらず，偏差の積の和・2乗の和は変わらない．人数が31になるので $A=\\frac{30}{31}B$，分散も同じ割合．\\textbf{$A<B$，$C=D$}．\n\n(3) 新しい平均との差を考えると，偏差の積の和は $30\\cdot12+\\frac{30}{31}\\cdot4\\cdot(-5)$，2乗和は $30\\cdot16+\\frac{30}{31}\\cdot16=480\\cdot\\frac{32}{31}$，$30\\cdot25+\\frac{30}{31}\\cdot25=750\\cdot\\frac{32}{31}$．\n$C=\\frac{360-\\frac{600}{31}}{\\frac{32}{31}\\sqrt{480\\cdot750}}=\\frac{10560}{19200}=\\boldsymbol{\\dfrac{11}{20}}$（$=0.55$）．"
+    "tex": "(1) 相関係数は\n\\[r=\\dfrac{12}{4\\cdot5}=\\boldsymbol{0.6}\\]\n\n(2) 加えたデータは平均値 $(20,30)$ そのものなので，平均値は変わらない．\\\\\n加えたデータの偏差は $0$ なので，偏差の積の和も偏差の2乗の和も変わらない．\\\\\n人数だけが $30$ から $31$ に増えるので\n\\[A=\\dfrac{30}{31}B\\]\n分散も同じく $\\dfrac{30}{31}$ 倍になる．\\\\\n相関係数は\n\\[C=\\dfrac{\\dfrac{30}{31}B}{\\sqrt{\\dfrac{30}{31}s_x^2\\cdot\\dfrac{30}{31}s_y^2}}=\\dfrac B{s_xs_y}=D\\]\nよって \\textbf{$A<B$，$C=D$}．\n\n(3) 追加するデータを $(x,y)$ とし，$n$ 人の平均を $(\\bar x,\\bar y)$，$n+1$ 人の平均を $(\\bar x',\\bar y')$ とする．\n\\[\\bar x'-\\bar x=\\dfrac{x-\\bar x}{n+1},\\qquad\\bar y'-\\bar y=\\dfrac{y-\\bar y}{n+1}\\]\n$n+1$ 人について，新しい平均からの偏差の積の和は\n\\[\\begin{aligned}&\\sum(x_i-\\bar x)(y_i-\\bar y)-(n+1)(\\bar x'-\\bar x)(\\bar y'-\\bar y)\\\\&=(\\text{元の和})+(x-\\bar x)(y-\\bar y)-\\dfrac{(x-\\bar x)(y-\\bar y)}{n+1}\\\\&=(\\text{元の和})+\\dfrac n{n+1}(x-\\bar x)(y-\\bar y)\\end{aligned}\\]\n（左の和は $n+1$ 人すべてについての和．）2乗の和も同じ形である．\n\n$n=30$，$x-\\bar x=4$，$y-\\bar y=-5$ なので，偏差の積の和は\n\\[\\begin{aligned}30\\cdot12+\\dfrac{30}{31}\\cdot4\\cdot(-5)&=360-\\dfrac{600}{31}\\\\&=\\dfrac{10560}{31}\\end{aligned}\\]\n$x$ の偏差の2乗の和は\n\\[30\\cdot16+\\dfrac{30}{31}\\cdot16=480\\cdot\\dfrac{32}{31}\\]\n$y$ の偏差の2乗の和は\n\\[30\\cdot25+\\dfrac{30}{31}\\cdot25=750\\cdot\\dfrac{32}{31}\\]\n相関係数は和の比で求められるので\n\\[\\begin{aligned}C&=\\dfrac{\\dfrac{10560}{31}}{\\dfrac{32}{31}\\sqrt{480\\cdot750}}\\\\&=\\dfrac{10560}{32\\cdot600}\\\\&=\\dfrac{10560}{19200}\\end{aligned}\\]\nよって $\\boldsymbol{\\dfrac{11}{20}}$（$=0.55$）．"
    }
   ],
   "idea": {
@@ -395,7 +395,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$N=2n+1$ とおき，$x_0=x_N$ と約束する．移したあとの $\\mathrm S_k$ の台数は $k-x_k+x_{k-1}$ であり，総数は $\\frac{N(N+1)}2$ なので，そろえた台数は $\\frac{N+1}2=n+1$ である．よって条件は\n\\[\nx_k=x_{k-1}+k-(n+1)\\quad(k=1,2,\\cdots,N)\n\\]\nである．$c=x_N$ とおいて順に足すと，$k=1,2,\\cdots,N$ に対して\n\\[\nx_k=c+\\sum_{j=1}^{k}(j-n-1)=c-T_k,\\qquad T_k=\\frac{k(2n+1-k)}{2}\n\\]\nとなる．$k=N$ のとき $T_N=0$ なので $x_N=c$ と矛盾しない．逆に任意の整数 $c$ に対し $x_k=c-T_k$ と定めれば（$k$ と $2n+1-k$ の一方は偶数なので $T_k$ は整数）条件をみたす．したがって，移し方は整数 $c$ と1対1に対応し，総台数は\n\\[\nF(c)=\\sum_{k=1}^{N}|c-T_k|\n\\]\nである．$T_{N-k}=T_k$（$1\\leqq k\\leqq 2n$）であり，$1\\leqq k\\leqq n-1$ のとき $T_{k+1}-T_k=n-k>0$ なので\n\\[\n0=T_N<T_1<T_2<\\cdots<T_n .\n\\]\nよって $N$ 個の値 $T_1,\\cdots,T_N$ を小さい順に並べたもの $v_1\\leqq v_2\\leqq\\cdots\\leqq v_N$ は\n\\[\nv_1=0,\\qquad v_{2i}=v_{2i+1}=T_i\\quad(i=1,2,\\cdots,n)\n\\]\nである．\n\n\\textbf{補題}　$v_1\\leqq\\cdots\\leqq v_{2n+1}$ のとき，$G(c)=\\sum_{i=1}^{2n+1}|c-v_i|$ は $c=v_{n+1}$ のときに限り最小値 $\\sum_{i=1}^{n}(v_{2n+2-i}-v_i)$ をとる．\n\n（証明）$i=1,\\cdots,n$ に対し $|c-v_i|+|c-v_{2n+2-i}|\\geqq v_{2n+2-i}-v_i$（三角不等式）であり，また $|c-v_{n+1}|\\geqq0$．足すと $G(c)\\geqq\\sum_{i=1}^n(v_{2n+2-i}-v_i)$．$c=v_{n+1}$ のときは $v_i\\leqq c\\leqq v_{2n+2-i}$ なので各不等式で等号が成り立つ．逆に等号が成り立てば $|c-v_{n+1}|=0$ である．\\hfill$\\square$\n\n$n+1$ を $2i$ または $2i+1$ と書くと $i=m$，ただし $n=2m$ または $n=2m-1$（$m$ は正の整数）．よって $v_{n+1}=T_m$ であり，最小となる移し方は $c=T_m$ のただ1通り，そのとき $x_{2n+1}=c=T_m$．\n\n最小値は，$T_k$ の大小に注意して\n\\[\nF(T_m)=T_m+2\\left\\{\\sum_{k=1}^{m-1}(T_m-T_k)+\\sum_{k=m+1}^{n}(T_k-T_m)\\right\\}\n=\\bigl(1+2(m-1)-2(n-m)\\bigr)T_m+2(B-A)\n\\]\nここで $A=\\sum_{k=1}^{m-1}T_k$，$B=\\sum_{k=m+1}^{n}T_k$．また $\\sum_{k=1}^{n}T_k=\\frac12\\left\\{(2n+1)\\frac{n(n+1)}2-\\frac{n(n+1)(2n+1)}6\\right\\}=\\frac{n(n+1)(2n+1)}6$ である．\n\n\\textbf{(ア) $n=2m$ のとき}　$T_k=\\frac{k(4m+1-k)}2$，$T_m=\\frac{m(3m+1)}2$．\n\\[\nA=\\frac12\\left\\{(4m+1)\\frac{(m-1)m}2-\\frac{(m-1)m(2m-1)}6\\right\\}=\\frac{(m-1)m(5m+2)}6 ,\n\\]\n$B=\\frac{2m(2m+1)(4m+1)}6-A-T_m=\\frac{m(11m^2+6m+1)}6$．よって $B-A=\\frac{m(6m^2+9m+3)}6=\\frac{m(m+1)(2m+1)}2$．係数は $1+2(m-1)-2m=-1$ なので\n\\[\nF(T_m)=-\\frac{m(3m+1)}2+m(m+1)(2m+1)=\\frac{m(4m^2+3m+1)}2 .\n\\]\n\n\\textbf{(イ) $n=2m-1$ のとき}　$T_k=\\frac{k(4m-1-k)}2$，$T_m=\\frac{m(3m-1)}2$．\n\\[\nA=\\frac12\\left\\{(4m-1)\\frac{(m-1)m}2-\\frac{(m-1)m(2m-1)}6\\right\\}=\\frac{(m-1)m(5m-1)}6 ,\n\\]\n$B=\\frac{(2m-1)2m(4m-1)}6-A-T_m=\\frac{m(m-1)(11m-4)}6$．よって $B-A=\\frac{m(m-1)(6m-3)}6=\\frac{m(m-1)(2m-1)}2$．係数は $1+2(m-1)-2(m-1)=1$ なので\n\\[\nF(T_m)=\\frac{m(3m-1)}2+m(m-1)(2m-1)=\\frac{m(4m^2-3m+1)}2 .\n\\]\n\n(1) $n=3$ は $m=2$ の(イ)．$(T_1,\\cdots,T_7)=(3,5,6,6,5,3,0)$，$c=T_2=5$ で $(x_1,\\cdots,x_7)=\\boldsymbol{(2,0,-1,-1,0,2,5)}$，最小値は $\\frac{2(16-6+1)}2=\\boldsymbol{11}$（実際 $2+0+1+1+0+2+5=11$）．\n\n(2) 最小値は\n\\[\n\\boldsymbol{n=2m\\ \\text{のとき}\\ \\dfrac{m(4m^2+3m+1)}2,\\qquad n=2m-1\\ \\text{のとき}\\ \\dfrac{m(4m^2-3m+1)}2}\n\\]\nである．最小となる移し方は $c=T_m$ のただ1通りで，$\\boldsymbol{x_{2n+1}=T_m}$，すなわち $n=2m$ のとき $\\frac{m(3m+1)}2$，$n=2m-1$ のとき $\\frac{m(3m-1)}2$．"
+    "tex": "$N=2n+1$ とおき，$x_0=x_N$ と約束する．\\\\\n移したあとの $\\mathrm S_k$ の台数は\n\\[k-x_k+x_{k-1}\\]\nである．\\\\\n総数は $\\dfrac{N(N+1)}2$ なので，そろえた台数は\n\\[\\dfrac{N+1}2=n+1\\]\nよって条件は\n\\[\\begin{aligned}k-x_k+x_{k-1}&=n+1\\\\x_k&=x_{k-1}+k-(n+1)\\end{aligned}\\quad(k=1,2,\\cdots,N)\\]\n$c=x_N\\ (=x_0)$ とおいて順に足すと，$k=1,2,\\cdots,N$ に対して\n\\[\\begin{aligned}x_k&=c+\\sum_{j=1}^{k}(j-n-1)\\\\&=c+\\dfrac{k(k+1)}2-k(n+1)\\\\&=c-T_k\\end{aligned}\\]\nここで\n\\[T_k=\\dfrac{k(2n+1-k)}{2}\\]\nである．\\\\\n$k=N$ のとき $T_N=0$ なので，$x_N=c$ と矛盾しない．\\\\\n逆に，任意の整数 $c$ に対し $x_k=c-T_k$ と定めれば，条件をみたす．\\\\\n（$k$ と $2n+1-k$ の一方は偶数なので，$T_k$ は整数である．）\\\\\nしたがって，移し方は整数 $c$ と1対1に対応し，総台数は\n\\[F(c)=\\sum_{k=1}^{N}|c-T_k|\\]\nである．\n\n$T_k$ の大小を調べる．\\\\\n$1\\leqq k\\leqq2n$ のとき $T_{N-k}=T_k$ である．\\\\\nまた $1\\leqq k\\leqq n-1$ のとき\n\\[T_{k+1}-T_k=n-k>0\\]\nなので\n\\[0=T_N<T_1<T_2<\\cdots<T_n\\]\nよって，$N$ 個の値 $T_1,\\cdots,T_N$ を小さい順に並べたもの $v_1\\leqq v_2\\leqq\\cdots\\leqq v_N$ は\n\\[v_1=0,\\qquad v_{2i}=v_{2i+1}=T_i\\quad(i=1,2,\\cdots,n)\\]\nである．\n\n\\textbf{補題}　$v_1\\leqq\\cdots\\leqq v_{2n+1}$ のとき\n\\[G(c)=\\sum_{i=1}^{2n+1}|c-v_i|\\]\nは $c=v_{n+1}$ のときに限り，最小値 $\\displaystyle\\sum_{i=1}^{n}(v_{2n+2-i}-v_i)$ をとる．\n\n（証明）$i=1,\\cdots,n$ に対し，三角不等式より\n\\[|c-v_i|+|c-v_{2n+2-i}|\\geqq v_{2n+2-i}-v_i\\]\nまた $|c-v_{n+1}|\\geqq0$ である．\\\\\nこれらを足すと\n\\[G(c)\\geqq\\sum_{i=1}^n(v_{2n+2-i}-v_i)\\]\n$c=v_{n+1}$ のときは $v_i\\leqq c\\leqq v_{2n+2-i}$ なので，各不等式で等号が成り立つ．\\\\\n逆に，等号が成り立てば $|c-v_{n+1}|=0$ である．\\hfill$\\square$\n\n$n=2m$ のとき $n+1=2m+1$，$n=2m-1$ のとき $n+1=2m$ である（$m$ は正の整数）．\\\\\nどちらの場合も $v_{n+1}=T_m$ である．\\\\\nよって，最小となる移し方は $c=T_m$ のただ1通りであり，そのとき\n\\[x_{2n+1}=c=T_m\\]\n\n次に最小値を求める．\\\\\n$T_1,\\cdots,T_{2n}$ には $T_1,\\cdots,T_n$ が2回ずつ現れ，$T_N=0$ である．\\\\\n$T_k$ の大小に注意すると\n\\[\\begin{aligned}F(T_m)&=T_m+2\\Bigl\\{\\sum_{k=1}^{m-1}(T_m-T_k)+\\sum_{k=m+1}^{n}(T_k-T_m)\\Bigr\\}\\\\&=\\bigl(1+2(m-1)-2(n-m)\\bigr)T_m+2(B-A)\\end{aligned}\\]\nここで\n\\[A=\\sum_{k=1}^{m-1}T_k,\\qquad B=\\sum_{k=m+1}^{n}T_k\\]\nである．また\n\\[\\begin{aligned}\\sum_{k=1}^{n}T_k&=\\dfrac12\\Bigl\\{(2n+1)\\dfrac{n(n+1)}2-\\dfrac{n(n+1)(2n+1)}6\\Bigr\\}\\\\&=\\dfrac{n(n+1)(2n+1)}6\\end{aligned}\\]\nなので，$B=\\displaystyle\\sum_{k=1}^nT_k-A-T_m$ で求められる．\n\n\\textbf{(ア) $n=2m$ のとき}\\\\\n$T_k=\\dfrac{k(4m+1-k)}2$，$T_m=\\dfrac{m(3m+1)}2$ である．\n\\[\\begin{aligned}A&=\\dfrac12\\Bigl\\{(4m+1)\\dfrac{(m-1)m}2-\\dfrac{(m-1)m(2m-1)}6\\Bigr\\}\\\\&=\\dfrac{(m-1)m(5m+2)}6\\end{aligned}\\]\n\\[\\begin{aligned}B&=\\dfrac{2m(2m+1)(4m+1)}6-A-T_m\\\\&=\\dfrac{m(11m^2+6m+1)}6\\end{aligned}\\]\nよって\n\\[\\begin{aligned}B-A&=\\dfrac{m(6m^2+9m+3)}6\\\\&=\\dfrac{m(m+1)(2m+1)}2\\end{aligned}\\]\n$T_m$ の係数は $1+2(m-1)-2m=-1$ なので\n\\[\\begin{aligned}F(T_m)&=-\\dfrac{m(3m+1)}2+m(m+1)(2m+1)\\\\&=\\dfrac{m(4m^2+3m+1)}2\\end{aligned}\\]\n\n\\textbf{(イ) $n=2m-1$ のとき}\\\\\n$T_k=\\dfrac{k(4m-1-k)}2$，$T_m=\\dfrac{m(3m-1)}2$ である．\n\\[\\begin{aligned}A&=\\dfrac12\\Bigl\\{(4m-1)\\dfrac{(m-1)m}2-\\dfrac{(m-1)m(2m-1)}6\\Bigr\\}\\\\&=\\dfrac{(m-1)m(5m-1)}6\\end{aligned}\\]\n\\[\\begin{aligned}B&=\\dfrac{(2m-1)2m(4m-1)}6-A-T_m\\\\&=\\dfrac{m(m-1)(11m-4)}6\\end{aligned}\\]\nよって\n\\[\\begin{aligned}B-A&=\\dfrac{m(m-1)(6m-3)}6\\\\&=\\dfrac{m(m-1)(2m-1)}2\\end{aligned}\\]\n$T_m$ の係数は $1+2(m-1)-2(m-1)=1$ なので\n\\[\\begin{aligned}F(T_m)&=\\dfrac{m(3m-1)}2+m(m-1)(2m-1)\\\\&=\\dfrac{m(4m^2-3m+1)}2\\end{aligned}\\]\n\n(1) $n=3$ は $m=2$ の (イ) の場合である．\n\\[(T_1,\\cdots,T_7)=(3,5,6,6,5,3,0)\\]\n$c=T_2=5$ なので，$x_k=5-T_k$ より\n\\[(x_1,\\cdots,x_7)=\\boldsymbol{(2,0,-1,-1,0,2,5)}\\]\n最小値は\n\\[\\dfrac{2(16-6+1)}2=\\boldsymbol{11}\\]\n（実際 $2+0+1+1+0+2+5=11$．）\n\n(2) 最小値は\n\\[\\boldsymbol{n=2m\\ \\text{のとき}\\ \\dfrac{m(4m^2+3m+1)}2,\\qquad n=2m-1\\ \\text{のとき}\\ \\dfrac{m(4m^2-3m+1)}2}\\]\nである．\\\\\n最小となる移し方は $c=T_m$ のただ1通りで，$\\boldsymbol{x_{2n+1}=T_m}$ である．\\\\\nすなわち，$n=2m$ のとき $\\dfrac{m(3m+1)}2$，$n=2m-1$ のとき $\\dfrac{m(3m-1)}2$．"
    }
   ],
   "idea": {
@@ -444,7 +444,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "\\textbf{(1)}\n$i-1$ を $a$ で割った商が $q$，余りが $s$ である．$1\\leqq i\\leqq N$ のとき $0\\leqq i-1\\leqq ab-1$ であるから $0\\leqq q\\leqq b-1$ であり，$i$ と整数の組 $(q,s)$（$0\\leqq q\\leqq b-1$，$0\\leqq s\\leqq a-1$）は1対1に対応する．同様に $0\\leqq q\\leqq b-1$ より $y_i-1=bs+q$ は「$y_i-1$ を $b$ で割った商が $s$，余りが $q$」という表示であり，整数 $Y$（$1\\leqq Y\\leqq N$）と組 $(s,q)$ も1対1に対応する．したがって $i\\mapsto y_i$ は $\\{1,\\dots,N\\}$ から $\\{1,\\dots,N\\}$ への1対1の対応であり，$y_1,\\dots,y_N$ は $1,\\dots,N$ の並べかえである．\n\nよって $x$ と $y$ の平均はともに $\\dfrac{N+1}2$，分散はともに $1,\\dots,N$ の分散\n\\[s_x^2=s_y^2=\\frac1N\\sum_{i=1}^Ni^2-\\left(\\frac{N+1}2\\right)^2=\\frac{(N+1)(2N+1)}6-\\frac{(N+1)^2}4=\\frac{N^2-1}{12}\\]\nである．同じ計算から，$0,1,\\dots,b-1$ の平均 $\\bar q=\\dfrac{b-1}2$ のまわりの偏差平方和は $\\displaystyle\\sum_{q=0}^{b-1}(q-\\bar q)^2=\\frac{b(b^2-1)}{12}$，同様に $\\bar s=\\dfrac{a-1}2$ として $\\displaystyle\\sum_{s=0}^{a-1}(s-\\bar s)^2=\\frac{a(a^2-1)}{12}$ である．\n\n$x_i-1=aq+s$，$y_i-1=bs+q$ で，平均 $\\dfrac{N+1}2$ について $\\dfrac{N+1}2-1=\\dfrac{ab-1}2=a\\bar q+\\bar s=b\\bar s+\\bar q$ であるから，$Q=q-\\bar q$，$T=s-\\bar s$ とおくと\n\\[x_i-\\bar x=aQ+T,\\qquad y_i-\\bar y=bT+Q\\]\nとなる．$i$ をすべて動かすことは $(q,s)$ をすべての組で動かすことだから\n\\[Ns_{xy}=\\sum_{q=0}^{b-1}\\sum_{s=0}^{a-1}(aQ+T)(bT+Q)=\\sum_{q,s}\\bigl(abQT+aQ^2+bT^2+QT\\bigr)．\\]\n$\\displaystyle\\sum_{q,s}QT=\\Bigl(\\sum_qQ\\Bigr)\\Bigl(\\sum_sT\\Bigr)=0\\cdot0=0$，$\\displaystyle\\sum_{q,s}Q^2=a\\cdot\\frac{b(b^2-1)}{12}$，$\\displaystyle\\sum_{q,s}T^2=b\\cdot\\frac{a(a^2-1)}{12}$ であるから\n\\[Ns_{xy}=\\frac{ab\\{a(b^2-1)+b(a^2-1)\\}}{12},\\qquad \\boldsymbol{s_{xy}=\\frac{a(b^2-1)+b(a^2-1)}{12}}．\\]\nさらに $a(b^2-1)+b(a^2-1)=ab(a+b)-(a+b)=(a+b)(ab-1)$，$N^2-1=(ab-1)(ab+1)$ であり $ab-1>0$ だから\n\\[r=\\frac{s_{xy}}{s_xs_y}=\\frac{s_{xy}}{s_x^2}=\\frac{(a+b)(ab-1)}{(ab-1)(ab+1)}=\\boldsymbol{\\frac{a+b}{ab+1}}．\\]\n\n\\textbf{(2)}\n$r\\geqq\\dfrac12\\iff2(a+b)\\geqq ab+1\\iff ab-2a-2b+4\\leqq3\\iff(a-2)(b-2)\\leqq3$．\n$a-2\\geqq0$，$b-2\\geqq0$ である．$a=2$ または $b=2$ ならば左辺は $0$ で常に成り立つ．$a,b\\geqq3$ ならば $(a-2)(b-2)$ は $1,2,3$ のいずれかで，$(a-2,b-2)=(1,1),(1,2),(2,1),(1,3),(3,1)$．以上より\n\\[\\boldsymbol{a=2\\ (b\\text{ は任意}),\\quad b=2\\ (a\\text{ は任意}),\\quad (a,b)=(3,3),(3,4),(4,3),(3,5),(5,3)}．\\]\n\n\\textbf{(3)}\n$r=\\dfrac17\\iff7(a+b)=ab+1\\iff(a-7)(b-7)=48$．\n$a-7$ と $b-7$ は同符号の整数である．ともに負とすると $a,b\\geqq2$ より $-5\\leqq a-7\\leqq-1$，$-5\\leqq b-7\\leqq-1$ で積は $25$ 以下となり $48$ にならない．よってともに正で，$48$ の正の約数の組 $(a-7,b-7)=(1,48),(2,24),(3,16),(4,12),(6,8)$ とその入れかえである．\n\\[\\boldsymbol{(a,b)=(8,55),(9,31),(10,23),(11,19),(13,15),}\\]\n\\[\\boldsymbol{(15,13),(19,11),(23,10),(31,9),(55,8)}\\]\n\\hfill$\\square$"
+    "tex": "(1) $i-1$ を $a$ で割った商が $q$，余りが $s$ である．\\\\\n$1\\leqq i\\leqq N$ のとき $0\\leqq i-1\\leqq ab-1$ なので，$0\\leqq q\\leqq b-1$ である．\\\\\nよって，$i$ と整数の組 $(q,s)$（$0\\leqq q\\leqq b-1$，$0\\leqq s\\leqq a-1$）は1対1に対応する．\n\n一方，$0\\leqq q\\leqq b-1$ なので\n\\[y_i-1=bs+q\\]\nは「$y_i-1$ を $b$ で割った商が $s$，余りが $q$」という表示である．\\\\\nよって，整数 $Y$（$1\\leqq Y\\leqq N$）と組 $(s,q)$ も1対1に対応する．\\\\\nしたがって $i\\mapsto y_i$ は $\\{1,\\dots,N\\}$ から $\\{1,\\dots,N\\}$ への1対1の対応であり，$y_1,\\dots,y_N$ は $1,\\dots,N$ の並べかえである．\n\nよって，$x$ と $y$ の平均はともに $\\dfrac{N+1}2$ である．\\\\\n分散はともに $1,\\dots,N$ の分散で\n\\[\\begin{aligned}s_x^2=s_y^2&=\\dfrac1N\\sum_{i=1}^Ni^2-\\Bigl(\\dfrac{N+1}2\\Bigr)^2\\\\&=\\dfrac{(N+1)(2N+1)}6-\\dfrac{(N+1)^2}4\\\\&=\\dfrac{N^2-1}{12}\\end{aligned}\\]\n同じ計算から，$0,1,\\dots,b-1$ の平均 $\\bar q=\\dfrac{b-1}2$ のまわりの偏差平方和は\n\\[\\sum_{q=0}^{b-1}(q-\\bar q)^2=\\dfrac{b(b^2-1)}{12}\\]\n同様に，$\\bar s=\\dfrac{a-1}2$ として\n\\[\\sum_{s=0}^{a-1}(s-\\bar s)^2=\\dfrac{a(a^2-1)}{12}\\]\n\n次に共分散を求める．\\\\\n平均 $\\dfrac{N+1}2$ について\n\\[\\dfrac{N+1}2-1=\\dfrac{ab-1}2=a\\bar q+\\bar s=b\\bar s+\\bar q\\]\nなので，$Q=q-\\bar q$，$T=s-\\bar s$ とおくと\n\\[x_i-\\bar x=aQ+T,\\qquad y_i-\\bar y=bT+Q\\]\nとなる．\\\\\n$i$ をすべて動かすことは $(q,s)$ をすべての組で動かすことなので\n\\[\\begin{aligned}Ns_{xy}&=\\sum_{q=0}^{b-1}\\sum_{s=0}^{a-1}(aQ+T)(bT+Q)\\\\&=\\sum_{q,s}\\bigl(abQT+aQ^2+bT^2+QT\\bigr)\\end{aligned}\\]\nここで\n\\[\\begin{aligned}\\sum_{q,s}QT&=\\Bigl(\\sum_qQ\\Bigr)\\Bigl(\\sum_sT\\Bigr)=0\\cdot0=0\\\\\\sum_{q,s}Q^2&=a\\cdot\\dfrac{b(b^2-1)}{12}\\\\\\sum_{q,s}T^2&=b\\cdot\\dfrac{a(a^2-1)}{12}\\end{aligned}\\]\nなので\n\\[Ns_{xy}=\\dfrac{ab\\{a(b^2-1)+b(a^2-1)\\}}{12}\\]\n$N=ab$ で割って\n\\[\\boldsymbol{s_{xy}=\\dfrac{a(b^2-1)+b(a^2-1)}{12}}\\]\nさらに\n\\[\\begin{aligned}a(b^2-1)+b(a^2-1)&=ab(a+b)-(a+b)\\\\&=(a+b)(ab-1)\\end{aligned}\\]\nまた $N^2-1=(ab-1)(ab+1)$ であり，$ab-1>0$ である．\\\\\nよって\n\\[\\begin{aligned}r&=\\dfrac{s_{xy}}{s_xs_y}=\\dfrac{s_{xy}}{s_x^2}\\\\&=\\dfrac{(a+b)(ab-1)}{(ab-1)(ab+1)}\\\\&=\\boldsymbol{\\dfrac{a+b}{ab+1}}\\end{aligned}\\]\n\n(2) 条件を変形すると\n\\[\\begin{aligned}r\\geqq\\dfrac12&\\iff2(a+b)\\geqq ab+1\\\\&\\iff ab-2a-2b+4\\leqq3\\\\&\\iff(a-2)(b-2)\\leqq3\\end{aligned}\\]\n$a-2\\geqq0$，$b-2\\geqq0$ である．\n\n(i) $a=2$ または $b=2$ のとき\\\\\n左辺は $0$ なので，常に成り立つ．\n\n(ii) $a\\geqq3$ かつ $b\\geqq3$ のとき\\\\\n$(a-2)(b-2)$ は $1,2,3$ のいずれかなので\n\\[(a-2,b-2)=(1,1),(1,2),(2,1),(1,3),(3,1)\\]\n\n以上より\n\\[\\boldsymbol{a=2\\ (b\\text{ は任意}),\\quad b=2\\ (a\\text{ は任意}),\\quad (a,b)=(3,3),(3,4),(4,3),(3,5),(5,3)}\\]\n\n(3) 条件を変形すると\n\\[\\begin{aligned}r=\\dfrac17&\\iff7(a+b)=ab+1\\\\&\\iff(a-7)(b-7)=48\\end{aligned}\\]\n$a-7$ と $b-7$ は同符号の整数である．\\\\\nともに負とすると，$a,b\\geqq2$ より\n\\[-5\\leqq a-7\\leqq-1,\\qquad-5\\leqq b-7\\leqq-1\\]\nで，積は $25$ 以下となり $48$ にならない．\\\\\nよってともに正であり，$48$ の正の約数の組\n\\[(a-7,b-7)=(1,48),(2,24),(3,16),(4,12),(6,8)\\]\nとその入れかえである．\\\\\nしたがって\n\\[\\boldsymbol{(a,b)=(8,55),(9,31),(10,23),(11,19),(13,15),}\\]\n\\[\\boldsymbol{(15,13),(19,11),(23,10),(31,9),(55,8)}\\]\n\\hfill$\\square$"
    }
   ],
   "idea": {
@@ -494,7 +494,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x_1,\\dots,x_n$ と $y_1,\\dots,y_n$ はどちらも $1,2,\\dots,n$ の並べかえである．よって平均はともに $\\dfrac{n+1}2$，分散はともに\n\\[s^2=\\frac1n\\sum_{k=1}^nk^2-\\left(\\frac{n+1}2\\right)^2=\\frac{(n+1)(2n+1)}6-\\frac{(n+1)^2}4=\\frac{n^2-1}{12}\\ (>0).\\]\nまた $D=\\sum x_i^2+\\sum y_i^2-2\\sum x_iy_i=2\\sum_{k=1}^nk^2-2\\sum x_iy_i$ だから $\\sum x_iy_i=\\sum k^2-\\dfrac D2$．共分散は\n\\[s_{xy}=\\frac1n\\sum x_iy_i-\\left(\\frac{n+1}2\\right)^2=s^2-\\frac D{2n}.\\]\nしたがって $r=\\dfrac{s_{xy}}{s\\cdot s}=1-\\dfrac D{2ns^2}=1-\\dfrac{6D}{n(n^2-1)}$．\\hfill$\\square$\n\n(2) 各 $i$ で $d_i^2-d_i=d_i(d_i-1)$ は連続2整数の積なので偶数．よって $D\\equiv\\sum d_i\\pmod2$．$\\sum d_i=\\sum x_i-\\sum y_i=0$ だから $D$ は偶数．\\hfill$\\square$\n\n(3) (1) より $r=0\\iff D=T$，$T=\\dfrac{n(n^2-1)}6$．\n\n\\textbf{$n\\equiv2\\pmod4$ のとき．} $N=(n-1)n(n+1)$ とおく．$n=2\\times(\\text{奇数})$，$n\\pm1$ は奇数だから $N=2M$（$M$ は奇数）．連続3整数の積 $N$ は3の倍数で，3は奇数だから $M$ が3の倍数．よって $T=\\dfrac N6=\\dfrac M3$ は奇数．(2) より $D$ は偶数なので $D\\neq T$，$r\\neq0$．\n\n\\textbf{$n=3$ のとき．} 生徒の番号をつけかえても $D,r$ は変わらないので，$x_i=i$ としてよい．$(y_1,y_2,y_3)$ は6通りで，$D$ の値は\n$(1,2,3):0$，$(2,1,3):2$，$(1,3,2):2$，$(2,3,1):6$，$(3,1,2):6$，$(3,2,1):8$．$T=4$ は現れないので $r\\neq0$．\n\n\\textbf{構成．} $u_i=x_i-\\dfrac{n+1}2$，$v_i=y_i-\\dfrac{n+1}2$ とおくと $s_{xy}=\\dfrac1n\\sum u_iv_i$ なので，$r=0\\iff\\sum u_iv_i=0$．$u_i$ のとりうる値の集合 $W=\\left\\{k-\\dfrac{n+1}2\\ \\middle|\\ k=1,\\dots,n\\right\\}$ は $0$ に関して対称である．$W$ から $W$ への1対1の対応 $\\varphi$ を1つ決め，「英語の $u$ の値が $w$ の生徒の理科の $v$ の値を $\\varphi(w)$ とする」と順位がつけられ，このとき $\\sum u_iv_i=\\sum_{w\\in W}w\\,\\varphi(w)$．\n\n【補題】$a,b$ を $W$ の正の要素で $a\\neq b$ とすると，4つの値 $a,b,-a,-b$ を $a\\to b\\to-a\\to-b\\to a$ と対応させたときの $w\\varphi(w)$ の和は $ab+b(-a)+(-a)(-b)+(-b)a=0$．\n\n\\begin{itemize}\n  \\item $n=4m$（$m\\geqq1$）：$W$ の正の要素は $\\dfrac12,\\dfrac32,\\dots,\\dfrac{4m-1}2$ の $2m$ 個．これを $\\left\\{\\dfrac{4j-3}2,\\dfrac{4j-1}2\\right\\}$（$j=1,\\dots,m$）の $m$ 組に分け，各組とその符号を変えたものの4値に補題の対応を使うと，和は $0$．\n  \\item $n=4m+1$（$m\\geqq1$）：$W=\\{0,\\pm1,\\dots,\\pm2m\\}$．$\\varphi(0)=0$ とし，正の要素を $\\{2j-1,2j\\}$（$j=1,\\dots,m$）に分けて補題を使うと和は $0$．\n  \\item $n=4m+3$（$m\\geqq1$）：$W=\\{0,\\pm1,\\dots,\\pm(2m+1)\\}$．$\\{0,\\pm1,\\pm2,\\pm3\\}$ では $\\varphi(-3)=-1$，$\\varphi(-1)=3$，$\\varphi(3)=-3$，残り $0,\\pm2,1$ は動かさないとすると\n  \\[(-3)(-1)+(-1)\\cdot3+3\\cdot(-3)+0^2+(-2)^2+2^2+1^2=3-3-9+0+4+4+1=0.\\]\n  $m\\geqq2$ なら残りの正の要素 $4,5,\\dots,2m+1$ を $\\{2j,2j+1\\}$（$j=2,\\dots,m$）に分けて補題を使う．全体の和は $0$．\n\\end{itemize}\n以上より，$r=0$ となる順位のつき方が存在するのは\n\\[\\boldsymbol{n\\equiv0,1\\pmod4\\ \\text{のすべての}\\ n,\\ \\text{および}\\ n\\equiv3\\pmod4\\ \\text{かつ}\\ n\\geqq7\\ \\text{のすべての}\\ n}\\]\nである（$n\\geqq2$ の範囲で，$n=4m+1$ は $n\\geqq5$，$n=4m$ は $n\\geqq4$ となり，上の構成はすべてを尽くす）．"
+    "tex": "(1) $x_1,\\dots,x_n$ と $y_1,\\dots,y_n$ は，どちらも $1,2,\\dots,n$ の並べかえである．\\\\\nよって平均はともに $\\dfrac{n+1}2$ で，分散はともに\n\\[\\begin{aligned}s^2&=\\dfrac1n\\sum_{k=1}^nk^2-\\Bigl(\\dfrac{n+1}2\\Bigr)^2\\\\&=\\dfrac{(n+1)(2n+1)}6-\\dfrac{(n+1)^2}4\\\\&=\\dfrac{n^2-1}{12}\\ (>0)\\end{aligned}\\]\nまた\n\\[\\begin{aligned}D&=\\sum x_i^2+\\sum y_i^2-2\\sum x_iy_i\\\\&=2\\sum_{k=1}^nk^2-2\\sum x_iy_i\\end{aligned}\\]\nなので\n\\[\\sum x_iy_i=\\sum_{k=1}^n k^2-\\dfrac D2\\]\nよって共分散は\n\\[\\begin{aligned}s_{xy}&=\\dfrac1n\\sum x_iy_i-\\Bigl(\\dfrac{n+1}2\\Bigr)^2\\\\&=\\dfrac1n\\sum_{k=1}^nk^2-\\Bigl(\\dfrac{n+1}2\\Bigr)^2-\\dfrac D{2n}\\\\&=s^2-\\dfrac D{2n}\\end{aligned}\\]\nしたがって\n\\[\\begin{aligned}r&=\\dfrac{s_{xy}}{s\\cdot s}=1-\\dfrac D{2ns^2}\\\\&=1-\\dfrac{6D}{n(n^2-1)}\\end{aligned}\\]\n\\hfill$\\square$\n\n(2) 各 $i$ で\n\\[d_i^2-d_i=d_i(d_i-1)\\]\nは連続2整数の積なので偶数である．\\\\\nよって\n\\[D\\equiv\\sum d_i\\pmod2\\]\n一方\n\\[\\sum d_i=\\sum x_i-\\sum y_i=0\\]\nなので，$D$ は偶数である．\\hfill$\\square$\n\n(3) (1) より\n\\[r=0\\iff D=T,\\qquad T=\\dfrac{n(n^2-1)}6\\]\n\n(i) $n\\equiv2\\pmod4$ のとき\\\\\n$N=(n-1)n(n+1)$ とおく．\\\\\n$n=2\\times(\\text{奇数})$，$n\\pm1$ は奇数なので，$N=2M$（$M$ は奇数）と書ける．\\\\\n連続3整数の積 $N$ は3の倍数で，3は奇数なので，$M$ が3の倍数である．\\\\\nよって $T=\\dfrac N6=\\dfrac M3$ は奇数である．\\\\\n一方，(2) より $D$ は偶数なので $D\\neq T$，すなわち $r\\neq0$．\n\n(ii) $n=3$ のとき\\\\\n生徒の番号をつけかえても $D,r$ は変わらないので，$x_i=i$ としてよい．\\\\\n$(y_1,y_2,y_3)$ は6通りで，$D$ の値は\n\\[\\begin{array}{c|cccccc}(y_1,y_2,y_3)&(1,2,3)&(2,1,3)&(1,3,2)&(2,3,1)&(3,1,2)&(3,2,1)\\\\\\hline D&0&2&2&6&6&8\\end{array}\\]\n$T=4$ は現れないので $r\\neq0$．\n\n(iii) それ以外の $n$ での構成\\\\\n$u_i=x_i-\\dfrac{n+1}2$，$v_i=y_i-\\dfrac{n+1}2$ とおく．\\\\\n$s_{xy}=\\dfrac1n\\sum u_iv_i$ なので\n\\[r=0\\iff\\sum u_iv_i=0\\]\n$u_i$ のとりうる値の集合\n\\[W=\\Bigl\\{k-\\dfrac{n+1}2\\ \\Bigm|\\ k=1,\\dots,n\\Bigr\\}\\]\nは $0$ に関して対称である．\\\\\n$W$ から $W$ への1対1の対応 $\\varphi$ を1つ決める．\\\\\n「英語の $u$ の値が $w$ の生徒の理科の $v$ の値を $\\varphi(w)$ とする」と順位がつけられ，このとき\n\\[\\sum u_iv_i=\\sum_{w\\in W}w\\,\\varphi(w)\\]\n\n【補題】$a,b$ を $W$ の正の要素で $a\\neq b$ とする．\\\\\n4つの値 $a,b,-a,-b$ を $a\\to b\\to-a\\to-b\\to a$ と対応させると，$w\\varphi(w)$ の和は\n\\[ab+b(-a)+(-a)(-b)+(-b)a=0\\]\n\n$n=4m$（$m\\geqq1$）のとき\\\\\n$W$ の正の要素は $\\dfrac12,\\dfrac32,\\dots,\\dfrac{4m-1}2$ の $2m$ 個である．\\\\\nこれを $\\Bigl\\{\\dfrac{4j-3}2,\\dfrac{4j-1}2\\Bigr\\}$（$j=1,\\dots,m$）の $m$ 組に分ける．\\\\\n各組とその符号を変えたものの4値に補題の対応を使うと，和は $0$ になる．\n\n$n=4m+1$（$m\\geqq1$）のとき\\\\\n$W=\\{0,\\pm1,\\dots,\\pm2m\\}$ である．\\\\\n$\\varphi(0)=0$ とし，正の要素を $\\{2j-1,2j\\}$（$j=1,\\dots,m$）に分けて補題を使うと，和は $0$ になる．\n\n$n=4m+3$（$m\\geqq1$）のとき\\\\\n$W=\\{0,\\pm1,\\dots,\\pm(2m+1)\\}$ である．\\\\\n$\\{0,\\pm1,\\pm2,\\pm3\\}$ では\n\\[\\varphi(-3)=-1,\\quad\\varphi(-1)=3,\\quad\\varphi(3)=-3\\]\nとし，残りの $0,\\pm2,1$ は動かさない．このとき\n\\[\\begin{aligned}&(-3)(-1)+(-1)\\cdot3+3\\cdot(-3)+0^2+(-2)^2+2^2+1^2\\\\&=3-3-9+0+4+4+1\\\\&=0\\end{aligned}\\]\n$m\\geqq2$ なら，残りの正の要素 $4,5,\\dots,2m+1$ を $\\{2j,2j+1\\}$（$j=2,\\dots,m$）に分けて補題を使う．\\\\\n全体の和は $0$ になる．\n\n$n\\geqq2$ の範囲で，$n=4m$ は $n\\geqq4$，$n=4m+1$ は $n\\geqq5$，$n=4m+3$ は $n\\geqq7$ のすべてを表すので，(i)(ii) 以外はすべて尽くされる．\\\\\n以上より，$r=0$ となる順位のつき方が存在するのは\n\\[\\boldsymbol{n\\equiv0,1\\pmod4\\ \\text{のすべての}\\ n,\\ \\text{および}\\ n\\equiv3\\pmod4\\ \\text{かつ}\\ n\\geqq7\\ \\text{のすべての}\\ n}\\]\nである．"
    }
   ],
   "idea": {
@@ -539,7 +539,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) X の平均は $\\bar x=\\dfrac{x+21}5$，Y の平均は $\\bar y=\\dfrac{40}5=8$．Y の偏差は $1,-1,-3,2,1$ で，偏差の2乗和は $1+1+9+4+1=16$．Y の偏差の和は0なので，偏差の積の和は\n\\[\n\\sum(x_k-\\bar x)(y_k-\\bar y)=\\sum x_k(y_k-\\bar y)=x-6-12+14+4=x .\n\\]\nX の偏差の2乗和は\n\\[\n\\sum x_k^2-5\\bar x^2=x^2+117-\\frac{(x+21)^2}5=\\frac{4x^2-42x+144}5\n\\]\n（$4x^2-42x+144=4\\left(x-\\frac{21}4\\right)^2+\\frac{135}4>0$）．よって\n\\[\nr=\\frac{x}{\\sqrt{\\frac{4x^2-42x+144}5}\\cdot\\sqrt{16}}=\\boldsymbol{\\frac{\\sqrt5\\,x}{4\\sqrt{4x^2-42x+144}}}.\n\\]\n\n(2) $x\\leqq0$ では $r\\leqq0$．$x>0$ のとき $u=\\dfrac1x>0$ とおくと\n\\[\nr=\\frac{\\sqrt5}{4\\sqrt{144u^2-42u+4}},\\qquad 144u^2-42u+4=144\\left(u-\\frac7{48}\\right)^2+\\frac{15}{16}.\n\\]\n$u>0$ で分母の2次式の最小値は $\\frac{15}{16}$（$u=\\frac7{48}$）なので，$r\\leqq\\dfrac{\\sqrt5}{4\\cdot\\frac{\\sqrt{15}}4}=\\dfrac1{\\sqrt3}$，等号は $x=\\dfrac{48}7$．これは $x\\leqq0$ での値（0以下）より大きい．最大値 $\\boldsymbol{\\dfrac1{\\sqrt3}}$（$\\boldsymbol{x=\\dfrac{48}7}$）．\n\n(3) $x=0$ なら $r=0$．$x\\geqq1$ の整数では，(2) の式から $r$ は $\\left|\\dfrac1x-\\dfrac7{48}\\right|$ が小さいほど大きい．\n\\[\nx=6:\\ \\left|\\frac16-\\frac7{48}\\right|=\\frac1{48},\\qquad x=7:\\ \\left|\\frac17-\\frac7{48}\\right|=\\frac1{336},\n\\]\n$x\\geqq8$ では $\\dfrac7{48}-\\dfrac1x\\geqq\\dfrac7{48}-\\dfrac18=\\dfrac1{48}$，$1\\leqq x\\leqq5$ では $\\dfrac1x-\\dfrac7{48}\\geqq\\dfrac15-\\dfrac7{48}=\\dfrac{13}{240}$ で，いずれも $\\dfrac1{336}$ より大きい．よって $r$ を最大にするのは $\\boldsymbol{x=7}$ のみで，\n\\[\nr=\\frac{7\\sqrt5}{4\\sqrt{196-294+144}}=\\frac{7\\sqrt5}{4\\sqrt{46}}=\\boldsymbol{\\frac{7\\sqrt{230}}{184}}.\n\\]"
+    "tex": "(1) X の平均は\n\\[\\bar x=\\dfrac{x+6+4+7+4}5=\\dfrac{x+21}5\\]\nY の平均は\n\\[\\bar y=\\dfrac{9+7+5+10+9}5=8\\]\nY の偏差は $1,-1,-3,2,1$ で，偏差の2乗和は\n\\[1+1+9+4+1=16\\]\nY の偏差の和は $0$ なので，偏差の積の和は\n\\[\\begin{aligned}\\sum(x_k-\\bar x)(y_k-\\bar y)&=\\sum x_k(y_k-\\bar y)\\\\&=x\\cdot1+6\\cdot(-1)+4\\cdot(-3)+7\\cdot2+4\\cdot1\\\\&=x\\end{aligned}\\]\nX の偏差の2乗和は\n\\[\\begin{aligned}\\sum x_k^2-5\\bar x^2&=x^2+117-\\dfrac{(x+21)^2}5\\\\&=\\dfrac{4x^2-42x+144}5\\end{aligned}\\]\nここで\n\\[4x^2-42x+144=4\\Bigl(x-\\dfrac{21}4\\Bigr)^2+\\dfrac{135}4>0\\]\nである．\\\\\nよって\n\\[\\begin{aligned}r&=\\dfrac{x}{\\sqrt{\\dfrac{4x^2-42x+144}5}\\cdot\\sqrt{16}}\\\\&=\\boldsymbol{\\dfrac{\\sqrt5\\,x}{4\\sqrt{4x^2-42x+144}}}\\end{aligned}\\]\n\n(2) $x\\leqq0$ では $r\\leqq0$ である．\\\\\n$x>0$ のとき，$u=\\dfrac1x>0$ とおく．\\\\\n分母・分子を $x$ で割ると\n\\[r=\\dfrac{\\sqrt5}{4\\sqrt{144u^2-42u+4}}\\]\n根号の中を平方完成すると\n\\[144u^2-42u+4=144\\Bigl(u-\\dfrac7{48}\\Bigr)^2+\\dfrac{15}{16}\\]\n$u>0$ で，これは $u=\\dfrac7{48}$ のとき最小値 $\\dfrac{15}{16}$ をとる．\\\\\nよって\n\\[\\begin{aligned}r&\\leqq\\dfrac{\\sqrt5}{4\\cdot\\dfrac{\\sqrt{15}}4}\\\\&=\\dfrac1{\\sqrt3}\\end{aligned}\\]\n等号は $x=\\dfrac{48}7$ のときである．\\\\\nこれは $x\\leqq0$ での値（$0$ 以下）より大きい．\\\\\nよって最大値 $\\boldsymbol{\\dfrac1{\\sqrt3}}$（$\\boldsymbol{x=\\dfrac{48}7}$）．\n\n(3) $x=0$ なら $r=0$ である．\\\\\n$x\\geqq1$ の整数では，(2) の式から，$r$ は $\\Bigl|\\dfrac1x-\\dfrac7{48}\\Bigr|$ が小さいほど大きい．\n\\[\\begin{aligned}x=6&:\\ \\Bigl|\\dfrac16-\\dfrac7{48}\\Bigr|=\\dfrac1{48}\\\\x=7&:\\ \\Bigl|\\dfrac17-\\dfrac7{48}\\Bigr|=\\dfrac1{336}\\end{aligned}\\]\n$x\\geqq8$ では\n\\[\\dfrac7{48}-\\dfrac1x\\geqq\\dfrac7{48}-\\dfrac18=\\dfrac1{48}\\]\n$1\\leqq x\\leqq5$ では\n\\[\\dfrac1x-\\dfrac7{48}\\geqq\\dfrac15-\\dfrac7{48}=\\dfrac{13}{240}\\]\nいずれも $\\dfrac1{336}$ より大きい．\\\\\nよって $r$ を最大にするのは $\\boldsymbol{x=7}$ のみで\n\\[\\begin{aligned}r&=\\dfrac{7\\sqrt5}{4\\sqrt{196-294+144}}\\\\&=\\dfrac{7\\sqrt5}{4\\sqrt{46}}\\\\&=\\boldsymbol{\\dfrac{7\\sqrt{230}}{184}}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -587,7 +587,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\bar x=\\frac16\\sum x_i$ とし，$u_i=x_i-\\bar x$（$u_7=u_1$）とおくと $\\sum_{i=1}^6u_i=0$．$y$ の平均は $\\frac16\\sum\\frac{x_i+x_{i+1}}2=\\bar x$ なので，$y_i$ の偏差は $\\frac{u_i+u_{i+1}}2$．\n\\[S=\\sum_{i=1}^6u_i^2,\\qquad C=u_1u_2+u_2u_3+u_3u_4+u_4u_5+u_5u_6+u_6u_1\\]\nとおくと $S>0$（すべてが等しいわけではない）で，\n\\[6s_y^2=\\frac14\\sum_{i=1}^6(u_i+u_{i+1})^2=\\frac14(2S+2C)=\\frac{S+C}2,\\qquad 6s_x^2=S\\]\nより $r=\\dfrac{S+C}{2S}$．\n\n\\textbf{下からの評価．} $S+C=\\frac12\\sum(u_i+u_{i+1})^2\\geqq0$ より $r\\geqq0$．\n\n\\textbf{上からの評価．} $A_i=u_i+u_{i+3}$，$B_i=u_i-u_{i+3}$（$i=1,2,3$）とおくと $u_i=\\frac{A_i+B_i}2$，$u_{i+3}=\\frac{A_i-B_i}2$ で，\n\\[S=\\frac12\\sum_{i=1}^3(A_i^2+B_i^2),\\qquad C=\\frac12(A_1A_2+A_2A_3+A_3A_1)+\\frac12(B_1B_2-B_1B_3+B_2B_3)\\]\nとなる（$C$ の各項を代入して展開すると確かめられる：たとえば $u_1u_2+u_4u_5=\\frac{(A_1+B_1)(A_2+B_2)+(A_1-B_1)(A_2-B_2)}4=\\frac{A_1A_2+B_1B_2}2$，$u_2u_3+u_5u_6=\\frac{A_2A_3+B_2B_3}2$，$u_3u_4+u_6u_1=\\frac{(A_3+B_3)(A_1-B_1)+(A_3-B_3)(A_1+B_1)}4=\\frac{A_3A_1-B_3B_1}2$）．\n\n$A_1+A_2+A_3=\\sum u_i=0$ より $A_1A_2+A_2A_3+A_3A_1=\\frac{(A_1+A_2+A_3)^2-\\sum A_i^2}2=-\\frac12\\sum A_i^2$．また\n\\[B_1B_2-B_1B_3+B_2B_3=\\frac12\\Bigl(\\sum B_i^2-(B_1-B_2+B_3)^2\\Bigr).\\]\nよって\n\\[\\frac S2-C=\\frac12\\sum A_i^2+\\frac14(B_1-B_2+B_3)^2\\geqq0,\\]\nすなわち $C\\leqq\\frac S2$ で $r\\leqq\\frac{S+S/2}{2S}=\\frac34$．\n\n\\textbf{すべての値をとること．} $v=(2,1,-1,-2,-1,1)$，$w=(1,-1,1,-1,1,-1)$ とし，$u=\\alpha v+\\beta w$（$x_i=u_i$ とすればよい．$\\sum v_i=\\sum w_i=0$）を考える．$\\sum v_i^2=12$，$\\sum w_i^2=6$，$\\sum v_iw_i=2-1-1+2-1-1=0$ なので $S=12\\alpha^2+6\\beta^2$．隣どうしの和は $v$ では $(3,0,-3,-3,0,3)$，$w$ ではすべて $0$ なので $\\frac12\\sum(u_i+u_{i+1})^2=\\frac12\\cdot36\\alpha^2=18\\alpha^2$，すなわち $S+C=18\\alpha^2$．よって\n\\[r=\\frac{18\\alpha^2}{2(12\\alpha^2+6\\beta^2)}=\\frac{3\\alpha^2}{4\\alpha^2+2\\beta^2}.\\]\n$0<r_0\\leqq\\frac34$ をみたす任意の $r_0$ に対し，$\\alpha=1$，$\\beta=t=\\sqrt{\\dfrac{3-4r_0}{2r_0}}$（$3-4r_0\\geqq0$ より実数）とすると $4+2t^2=\\dfrac3{r_0}$ なので $r=\\dfrac3{4+2t^2}=r_0$ となり，$0<r\\leqq\\frac34$ のすべての値をとる．$\\alpha=0$，$\\beta=1$ で $r=0$．\n\n(1) $\\boldsymbol{0\\leqq r\\leqq\\dfrac34}$．\n\n(2) $r=\\frac34\\iff C=\\frac S2\\iff\\sum A_i^2=0$ かつ $B_1-B_2+B_3=0$．特に $A_1=A_2=A_3=0$，すなわち $u_1+u_4=u_2+u_5=u_3+u_6=0$ で，$x_1+x_4=x_2+x_5=x_3+x_6=2\\bar x$．\\hfill$\\square$"
+    "tex": "$\\bar x=\\dfrac16\\sum x_i$ とし，$u_i=x_i-\\bar x$（$u_7=u_1$）とおく．\\\\\nこのとき $\\displaystyle\\sum_{i=1}^6u_i=0$ である．\\\\\n$y$ の平均は\n\\[\\dfrac16\\sum_{i=1}^6\\dfrac{x_i+x_{i+1}}2=\\bar x\\]\nなので，$y_i$ の偏差は $\\dfrac{u_i+u_{i+1}}2$ である．\\\\\nここで\n\\[\\begin{aligned}S&=\\sum_{i=1}^6u_i^2\\\\C&=u_1u_2+u_2u_3+u_3u_4+u_4u_5+u_5u_6+u_6u_1\\end{aligned}\\]\nとおく．すべてが等しいわけではないので $S>0$ である．\n\\[\\begin{aligned}6s_y^2&=\\dfrac14\\sum_{i=1}^6(u_i+u_{i+1})^2\\\\&=\\dfrac14(2S+2C)\\\\&=\\dfrac{S+C}2\\end{aligned}\\]\nまた $6s_x^2=S$ なので\n\\[r=\\dfrac{S+C}{2S}\\]\n\n\\textbf{下からの評価}\\\\\n$S+C=\\dfrac12\\sum(u_i+u_{i+1})^2\\geqq0$ なので，$r\\geqq0$．\n\n\\textbf{上からの評価}\\\\\n$i=1,2,3$ に対し\n\\[A_i=u_i+u_{i+3},\\qquad B_i=u_i-u_{i+3}\\]\nとおくと\n\\[u_i=\\dfrac{A_i+B_i}2,\\qquad u_{i+3}=\\dfrac{A_i-B_i}2\\]\nこれを代入すると\n\\[S=\\dfrac12\\sum_{i=1}^3(A_i^2+B_i^2)\\]\n$C$ は2項ずつ組にして計算する．\n\\[\\begin{aligned}u_1u_2+u_4u_5&=\\dfrac{(A_1+B_1)(A_2+B_2)+(A_1-B_1)(A_2-B_2)}4=\\dfrac{A_1A_2+B_1B_2}2\\\\u_2u_3+u_5u_6&=\\dfrac{A_2A_3+B_2B_3}2\\\\u_3u_4+u_6u_1&=\\dfrac{(A_3+B_3)(A_1-B_1)+(A_3-B_3)(A_1+B_1)}4=\\dfrac{A_3A_1-B_3B_1}2\\end{aligned}\\]\nよって\n\\[C=\\dfrac12(A_1A_2+A_2A_3+A_3A_1)+\\dfrac12(B_1B_2-B_1B_3+B_2B_3)\\]\n$A_1+A_2+A_3=\\sum u_i=0$ なので\n\\[\\begin{aligned}A_1A_2+A_2A_3+A_3A_1&=\\dfrac{(A_1+A_2+A_3)^2-\\sum A_i^2}2\\\\&=-\\dfrac12\\sum A_i^2\\end{aligned}\\]\nまた\n\\[B_1B_2-B_1B_3+B_2B_3=\\dfrac12\\Bigl(\\sum B_i^2-(B_1-B_2+B_3)^2\\Bigr)\\]\nよって\n\\[\\begin{aligned}\\dfrac S2-C&=\\dfrac14\\sum(A_i^2+B_i^2)+\\dfrac14\\sum A_i^2-\\dfrac14\\sum B_i^2+\\dfrac14(B_1-B_2+B_3)^2\\\\&=\\dfrac12\\sum A_i^2+\\dfrac14(B_1-B_2+B_3)^2\\\\&\\geqq0\\end{aligned}\\]\nすなわち $C\\leqq\\dfrac S2$ で\n\\[r\\leqq\\dfrac{S+\\dfrac S2}{2S}=\\dfrac34\\]\n\n\\textbf{すべての値をとること}\\\\\n次の2つの組を考える．\n\\[v=(2,1,-1,-2,-1,1),\\qquad w=(1,-1,1,-1,1,-1)\\]\n$u=\\alpha v+\\beta w$ とし，$x_i=u_i$ とすればよい（$\\sum v_i=\\sum w_i=0$）．\\\\\n$\\sum v_i^2=12$，$\\sum w_i^2=6$ で\n\\[\\sum v_iw_i=2-1-1+2-1-1=0\\]\nなので\n\\[S=12\\alpha^2+6\\beta^2\\]\n隣どうしの和は，$v$ では $(3,0,-3,-3,0,3)$，$w$ ではすべて $0$ である．\\\\\nよって\n\\[\\begin{aligned}S+C&=\\dfrac12\\sum(u_i+u_{i+1})^2\\\\&=\\dfrac12\\cdot36\\alpha^2\\\\&=18\\alpha^2\\end{aligned}\\]\nしたがって\n\\[\\begin{aligned}r&=\\dfrac{18\\alpha^2}{2(12\\alpha^2+6\\beta^2)}\\\\&=\\dfrac{3\\alpha^2}{4\\alpha^2+2\\beta^2}\\end{aligned}\\]\n$0<r_0\\leqq\\dfrac34$ をみたす任意の $r_0$ に対し\n\\[\\alpha=1,\\qquad\\beta=t=\\sqrt{\\dfrac{3-4r_0}{2r_0}}\\]\nとする（$3-4r_0\\geqq0$ より $t$ は実数）．\\\\\n$4+2t^2=\\dfrac3{r_0}$ なので\n\\[r=\\dfrac3{4+2t^2}=r_0\\]\nよって $0<r\\leqq\\dfrac34$ のすべての値をとる．\\\\\nまた，$\\alpha=0$，$\\beta=1$ のとき $r=0$ である．\n\n(1) 以上より $\\boldsymbol{0\\leqq r\\leqq\\dfrac34}$．\n\n(2) 上からの評価より\n\\[\\begin{aligned}r=\\dfrac34&\\iff C=\\dfrac S2\\\\&\\iff\\sum A_i^2=0\\ \\text{かつ}\\ B_1-B_2+B_3=0\\end{aligned}\\]\n特に $A_1=A_2=A_3=0$，すなわち\n\\[u_1+u_4=u_2+u_5=u_3+u_6=0\\]\n$u_i=x_i-\\bar x$ なので\n\\[x_1+x_4=x_2+x_5=x_3+x_6=2\\bar x\\]\n\\hfill$\\square$"
    }
   ],
   "idea": {
@@ -637,7 +637,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "平均値は $\\dfrac{4+7+5+9+7+3+8+7+6+4}{10}=\\dfrac{60}{10}=\\boldsymbol{6}$ 点．\n小さい順に並べると $3,4,4,5,6,7,7,7,8,9$．10個なので中央値は5番目と6番目の平均で $\\dfrac{6+7}{2}=\\boldsymbol{6.5}$ 点．\n最も多く現れる値は $7$（3回）なので最頻値は $\\boldsymbol{7}$ 点．"
+    "tex": "平均値は\n\\[\\begin{aligned}&\\dfrac{4+7+5+9+7+3+8+7+6+4}{10}\\\\&=\\dfrac{60}{10}=\\boldsymbol{6}\\ \\text{点}\\end{aligned}\\]\n小さい順に並べると\n\\[3,\\ 4,\\ 4,\\ 5,\\ 6,\\ 7,\\ 7,\\ 7,\\ 8,\\ 9\\]\n10個なので，中央値は5番目と6番目の平均である．\n\\[\\dfrac{6+7}{2}=\\boldsymbol{6.5}\\ \\text{点}\\]\n最も多く現れる値は $7$（3回）である．\\\\\nよって最頻値は $\\boldsymbol{7}$ 点．"
    }
   ],
   "idea": {
@@ -686,7 +686,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 10個なので $Q_2$ は5番目と6番目の平均で $\\dfrac{21+24}{2}=\\boldsymbol{22.5}$．\n前半5個 $12,15,18,20,21$ の中央値が $Q_1=\\boldsymbol{18}$，後半5個 $24,26,27,30,33$ の中央値が $Q_3=\\boldsymbol{27}$．\n(2) 四分位範囲は $Q_3-Q_1=27-18=\\boldsymbol{9}$．"
+    "tex": "(1) 10個なので，$Q_2$ は5番目と6番目の平均である．\n\\[Q_2=\\dfrac{21+24}{2}=\\boldsymbol{22.5}\\]\n前半5個 $12,15,18,20,21$ の中央値が $Q_1$ なので，$Q_1=\\boldsymbol{18}$．\\\\\n後半5個 $24,26,27,30,33$ の中央値が $Q_3$ なので，$Q_3=\\boldsymbol{27}$．\n\n(2) 四分位範囲は\n\\[Q_3-Q_1=27-18=\\boldsymbol{9}\\]"
    }
   ],
   "idea": {
@@ -734,7 +734,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "平均値は $\\dfrac{1+4+5+8+12}{5}=\\boldsymbol{6}$．\n偏差は $-5,\\ -2,\\ -1,\\ 2,\\ 6$ で，その2乗の和は $25+4+1+4+36=70$．\n分散は $\\dfrac{70}{5}=\\boldsymbol{14}$，標準偏差は $\\boldsymbol{\\sqrt{14}}$．"
+    "tex": "平均値は\n\\[\\dfrac{1+4+5+8+12}{5}=\\dfrac{30}5=\\boldsymbol{6}\\]\n偏差は $-5,\\ -2,\\ -1,\\ 2,\\ 6$ である．\\\\\nその2乗の和は\n\\[25+4+1+4+36=70\\]\nよって分散は\n\\[\\dfrac{70}{5}=\\boldsymbol{14}\\]\n標準偏差は $\\boldsymbol{\\sqrt{14}}$．"
    }
   ],
   "idea": {
@@ -782,7 +782,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$y=ax+b$ のとき，平均値は $a\\bar x+b$，分散は $a^2s_x^2$，標準偏差は $|a|s_x$．\n平均値 $3\\cdot5-2=\\boldsymbol{13}$，分散 $3^2\\cdot4=\\boldsymbol{36}$，標準偏差 $3\\cdot2=\\boldsymbol{6}$．"
+    "tex": "$y=ax+b$ のとき，$y$ の平均値は $a\\bar x+b$，分散は $a^2s_x^2$，標準偏差は $|a|s_x$ である．\\\\\n$a=3$，$b=-2$，$\\bar x=5$，$s_x^2=4$ なので，平均値は\n\\[3\\cdot5-2=\\boldsymbol{13}\\]\n分散は\n\\[3^2\\cdot4=\\boldsymbol{36}\\]\n標準偏差は\n\\[3\\cdot2=\\boldsymbol{6}\\]"
    }
   ],
   "idea": {
@@ -831,7 +831,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 前半5個 $2,9,10,11,12$ の中央値で $Q_1=\\boldsymbol{10}$，後半5個 $13,14,15,16,30$ の中央値で $Q_3=\\boldsymbol{15}$．\n(2) $Q_3-Q_1=5$ より，$10-7.5=2.5$ 以下または $15+7.5=22.5$ 以上が外れ値．\nよって外れ値は $\\boldsymbol{2,\\ 30}$．"
+    "tex": "(1) 前半5個 $2,9,10,11,12$ の中央値なので，$Q_1=\\boldsymbol{10}$．\\\\\n後半5個 $13,14,15,16,30$ の中央値なので，$Q_3=\\boldsymbol{15}$．\n\n(2) 四分位範囲は $Q_3-Q_1=5$ なので\n\\[1.5\\times5=7.5\\]\n下側の基準は\n\\[10-7.5=2.5\\]\n上側の基準は\n\\[15+7.5=22.5\\]\n$2.5$ 以下または $22.5$ 以上の値が外れ値である．\\\\\nよって外れ値は $\\boldsymbol{2,\\ 30}$．"
    }
   ],
   "idea": {
@@ -879,7 +879,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 階級値は $5,15,25,35$．平均値は $\\dfrac{5\\cdot2+15\\cdot5+25\\cdot8+35\\cdot5}{20}=\\dfrac{460}{20}=\\boldsymbol{23}$ 分．\n(2) 度数が最大の階級は $20$ 以上 $30$ 未満で，その階級値 $\\boldsymbol{25}$ 分が最頻値．"
+    "tex": "(1) 階級値は $5,15,25,35$ である．\\\\\n平均値は\n\\[\\begin{aligned}&\\dfrac{5\\cdot2+15\\cdot5+25\\cdot8+35\\cdot5}{20}\\\\&=\\dfrac{10+75+200+175}{20}\\\\&=\\dfrac{460}{20}=\\boldsymbol{23}\\ \\text{分}\\end{aligned}\\]\n\n(2) 度数が最大の階級は $20$ 以上 $30$ 未満である．\\\\\nその階級値が最頻値なので，$\\boldsymbol{25}$ 分．"
    }
   ],
   "idea": {
@@ -928,7 +928,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\bar x=3$，$\\bar y=4$．偏差は $x$：$-2,-1,0,1,2$，$y$：$-2,0,-1,2,1$．\n(1) 偏差の積の和は $4+0+0+2+2=8$ なので，共分散は $\\dfrac85$，すなわち $\\boldsymbol{\\dfrac85}$．\n(2) $s_x^2=\\dfrac{4+1+0+1+4}{5}=2$，$s_y^2=\\dfrac{4+0+1+4+1}{5}=2$．\n相関係数は $\\dfrac{8/5}{\\sqrt2\\cdot\\sqrt2}=\\boldsymbol{\\dfrac45}$．"
+    "tex": "平均値は\n\\[\\bar x=\\dfrac{15}5=3,\\qquad\\bar y=\\dfrac{20}5=4\\]\n偏差は次のとおりである．\n\\[\\begin{aligned}x&:\\ -2,\\ -1,\\ 0,\\ 1,\\ 2\\\\y&:\\ -2,\\ 0,\\ -1,\\ 2,\\ 1\\end{aligned}\\]\n\n(1) 偏差の積の和は\n\\[4+0+0+2+2=8\\]\nよって共分散は $\\boldsymbol{\\dfrac85}$．\n\n(2) 分散は\n\\[\\begin{aligned}s_x^2&=\\dfrac{4+1+0+1+4}{5}=2\\\\s_y^2&=\\dfrac{4+0+1+4+1}{5}=2\\end{aligned}\\]\nよって相関係数は\n\\[\\dfrac{\\dfrac85}{\\sqrt2\\cdot\\sqrt2}=\\boldsymbol{\\dfrac45}\\]"
    }
   ],
   "idea": {
@@ -976,7 +976,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "平均値は $\\dfrac{60}{10}=\\boldsymbol{6}$．\n2乗の平均は $\\dfrac{400}{10}=40$ なので，分散は $40-6^2=\\boldsymbol{4}$，標準偏差は $\\boldsymbol{2}$．"
+    "tex": "平均値は\n\\[\\dfrac{60}{10}=\\boldsymbol{6}\\]\n2乗の平均は\n\\[\\dfrac{400}{10}=40\\]\n分散は（2乗の平均）$-$（平均値）$^2$ なので\n\\[40-6^2=\\boldsymbol{4}\\]\n標準偏差は $\\sqrt4=\\boldsymbol{2}$．"
    }
   ],
   "idea": {
@@ -1024,7 +1024,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "平均値は $\\dfrac{6\\cdot5+4\\cdot10}{10}=\\dfrac{70}{10}=\\boldsymbol{7}$ 点．\n各組の2乗の平均は（分散）$+$（平均）$^2$ で，A組 $4+25=29$，B組 $9+100=109$．\n10人の2乗の平均は $\\dfrac{6\\cdot29+4\\cdot109}{10}=\\dfrac{610}{10}=61$．\nよって分散は $61-7^2=\\boldsymbol{12}$．"
+    "tex": "平均値は\n\\[\\dfrac{6\\cdot5+4\\cdot10}{10}=\\dfrac{70}{10}=\\boldsymbol{7}\\ \\text{点}\\]\n各組の2乗の平均は（分散）$+$（平均値）$^2$ である．\n\\[\\begin{aligned}\\text{A組}&:\\ 4+25=29\\\\\\text{B組}&:\\ 9+100=109\\end{aligned}\\]\n10人の2乗の平均は\n\\[\\dfrac{6\\cdot29+4\\cdot109}{10}=\\dfrac{610}{10}=61\\]\nよって分散は\n\\[61-7^2=\\boldsymbol{12}\\]"
    }
   ],
   "idea": {
@@ -1073,7 +1073,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 表が15回以上出たセット数は $15+5+1=21$ なので，相対度数は $\\dfrac{21}{1000}=\\boldsymbol{0.021}$．\n(2) 「公正なコインである」と仮定すると，表が15回以上出ることは $0.021$ 程度しか起こらず，基準の $0.05$ より小さい．\nめったに起こらないことが起きたので仮定は正しくなかったと考え，表が出やすいと判断する．よって $\\boldsymbol{1}$．"
+    "tex": "(1) 表が15回以上出たセット数は\n\\[15+5+1=21\\]\nよって相対度数は\n\\[\\dfrac{21}{1000}=\\boldsymbol{0.021}\\]\n\n(2) 「公正なコインである」と仮定する．\\\\\nこのとき，表が15回以上出ることは $0.021$ 程度しか起こらない．\\\\\nこれは基準の $0.05$ より小さい．\\\\\nめったに起こらないことが起きたので，仮定は正しくなかったと考える．\\\\\nすなわち，表が出やすいと判断する．\\\\\nよって $\\boldsymbol{1}$．"
    }
   ],
   "idea": {
@@ -1121,7 +1121,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "誤ったデータでの値の和は $10\\cdot6=60$，2乗の和は $10(5+6^2)=410$．\n正しくは，和 $60-3+8=65$，2乗の和 $410-3^2+8^2=465$．\n平均値は $\\dfrac{65}{10}=\\boldsymbol{6.5}$，分散は $\\dfrac{465}{10}-6.5^2=46.5-42.25=\\boldsymbol{4.25}$．"
+    "tex": "誤ったデータでの値の和は\n\\[10\\cdot6=60\\]\n2乗の平均は（分散）$+$（平均値）$^2=5+36=41$ なので，2乗の和は\n\\[10\\cdot41=410\\]\n正しいデータでは，$3$ を $8$ に直すので\n\\[\\begin{aligned}\\text{和}&:\\ 60-3+8=65\\\\\\text{2乗の和}&:\\ 410-3^2+8^2=465\\end{aligned}\\]\n平均値は\n\\[\\dfrac{65}{10}=\\boldsymbol{6.5}\\]\n分散は\n\\[\\begin{aligned}\\dfrac{465}{10}-6.5^2&=46.5-42.25\\\\&=\\boldsymbol{4.25}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -1170,7 +1170,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "平均値の条件から $3+5+7+x+y=25$，$x+y=10$．\n分散の条件から $\\dfrac{9+25+49+x^2+y^2}{5}-5^2=8$，$x^2+y^2=165-83=82$．\n$xy=\\dfrac{(x+y)^2-(x^2+y^2)}{2}=\\dfrac{100-82}{2}=9$．\n$x$，$y$ は $t^2-10t+9=0$ の2解で $t=1,\\ 9$．$x<y$ より $\\boldsymbol{x=1}$，$\\boldsymbol{y=9}$．"
+    "tex": "平均値が $5$ なので，5個の和は $25$ である．\n\\[\\begin{aligned}3+5+7+x+y&=25\\\\x+y&=10\\end{aligned}\\]\n分散は「2乗の平均値 $-$ 平均値の2乗」なので\n\\[\\dfrac{9+25+49+x^2+y^2}{5}-5^2=8\\]\nこれを整理すると\n\\[\\begin{aligned}83+x^2+y^2&=165\\\\x^2+y^2&=82\\end{aligned}\\]\nよって\n\\[\\begin{aligned}xy&=\\dfrac{(x+y)^2-(x^2+y^2)}{2}\\\\&=\\dfrac{100-82}{2}\\\\&=9\\end{aligned}\\]\n和が $10$，積が $9$ なので，$x$，$y$ は\n\\[t^2-10t+9=0\\]\nの2解である．\\\\\n$(t-1)(t-9)=0$ より $t=1,\\ 9$．\\\\\n$x<y$ より $\\boldsymbol{x=1}$，$\\boldsymbol{y=9}$．"
    }
   ],
   "idea": {
@@ -1219,7 +1219,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $r_{xy}=\\dfrac{-6}{3\\cdot4}=\\boldsymbol{-\\dfrac12}$．\n(2) $u$，$v$ の偏差はそれぞれ $x$ の偏差の $2$ 倍，$y$ の偏差の $-3$ 倍なので，偏差の積は $-6$ 倍．\nよって $s_{uv}=-6\\cdot(-6)=\\boldsymbol{36}$．\n(3) $s_u=2\\cdot3=6$，$s_v=|-3|\\cdot4=12$ より $r_{uv}=\\dfrac{36}{6\\cdot12}=\\boldsymbol{\\dfrac12}$．"
+    "tex": "(1) 相関係数は，共分散を2つの標準偏差の積で割ったものなので\n\\[\\begin{aligned}r_{xy}&=\\dfrac{-6}{3\\cdot4}\\\\&=\\boldsymbol{-\\dfrac12}\\end{aligned}\\]\n\n(2) $u=2x+1$ の偏差は，$x$ の偏差の $2$ 倍である．\\\\\n$v=-3y+5$ の偏差は，$y$ の偏差の $-3$ 倍である．\\\\\nよって，偏差の積は $2\\cdot(-3)=-6$ 倍になり\n\\[\\begin{aligned}s_{uv}&=-6\\cdot(-6)\\\\&=\\boldsymbol{36}\\end{aligned}\\]\n\n(3) 標準偏差は，偏差の倍率の絶対値倍になるので\n\\[s_u=2\\cdot3=6,\\qquad s_v=|-3|\\cdot4=12\\]\nよって\n\\[\\begin{aligned}r_{uv}&=\\dfrac{36}{6\\cdot12}\\\\&=\\boldsymbol{\\dfrac12}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -1268,7 +1268,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "9個なので中央値は小さい方から5番目の値．\n(1) $a\\leqq8$ のとき5番目は $8$．$a=9$ のとき5番目は $9$．$a\\geqq10$ のとき5番目は $10$．\nよって中央値は $\\boldsymbol{8,\\ 9,\\ 10}$ のいずれか．\n(2) 平均値は $\\dfrac{74+a}{9}$．\n$a\\leqq8$ のとき $\\dfrac{74+a}{9}=8$ より $a=-2$ で不適．$a=9$ のとき平均値 $\\dfrac{83}{9}\\neq9$．\n$a\\geqq10$ のとき $\\dfrac{74+a}{9}=10$ より $a=16$ で適する．よって $\\boldsymbol{a=16}$．"
+    "tex": "データは9個なので，中央値は小さい方から5番目の値である．\\\\\n$a$ 以外を小さい順に並べると $3,5,7,8,10,12,14,15$ である．\n\n(1) $a$ の位置で場合分けする．\n\n(i) $a\\leqq8$ のとき\\\\\n$a$ は4番目以前に入るので，5番目は $8$ である．\n\n(ii) $a=9$ のとき\\\\\n$3,5,7,8,9,\\dots$ となり，5番目は $9$ である．\n\n(iii) $a\\geqq10$ のとき\\\\\n5番目は $10$ である．\n\nよって，中央値は $\\boldsymbol{8,\\ 9,\\ 10}$ のいずれかである．\n\n(2) $a$ 以外の8個の和は $74$ なので，平均値は\n\\[\\dfrac{74+a}{9}\\]\n中央値で場合分けして調べる（(1) と同じ分け方）．\n\n(i) $a\\leqq8$ のとき\\\\\n中央値は $8$ なので\n\\[\\begin{aligned}\\dfrac{74+a}{9}&=8\\\\a&=-2\\end{aligned}\\]\nこれは $1\\leqq a$ を満たさず，不適．\n\n(ii) $a=9$ のとき\\\\\n平均値は $\\dfrac{83}{9}$ で，中央値 $9$ と等しくない．\n\n(iii) $a\\geqq10$ のとき\\\\\n中央値は $10$ なので\n\\[\\begin{aligned}\\dfrac{74+a}{9}&=10\\\\a&=16\\end{aligned}\\]\nこれは $10\\leqq a\\leqq20$ を満たす．\n\n以上より $\\boldsymbol{a=16}$．"
    }
   ],
   "idea": {
@@ -1317,7 +1317,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) A：$z=\\dfrac{75-60}{10}=\\boldsymbol{1.5}$．B：$z=\\dfrac{64-50}{8}=\\boldsymbol{1.75}$．\n（B の方が，平均からの離れ具合が標準偏差の何倍かでみて大きい．）\n(2) $\\dfrac{x-50}{8}=1.5$ より $x=50+12=\\boldsymbol{62}$ 点．"
+    "tex": "(1) テストAの $75$ 点を標準化すると\n\\[\\begin{aligned}z&=\\dfrac{75-60}{10}\\\\&=\\boldsymbol{1.5}\\end{aligned}\\]\nテストBの $64$ 点を標準化すると\n\\[\\begin{aligned}z&=\\dfrac{64-50}{8}\\\\&=\\boldsymbol{1.75}\\end{aligned}\\]\n（平均からの離れ具合を標準偏差の何倍かでみると，B の方が大きい．）\n\n(2) テストBの得点を $x$ とすると\n\\[\\begin{aligned}\\dfrac{x-50}{8}&=1.5\\\\x-50&=12\\\\x&=62\\end{aligned}\\]\nよって $\\boldsymbol{62}$ 点．"
    }
   ],
   "idea": {
@@ -1366,7 +1366,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 表が20回以上のセット数は $28+13+5+2+1=49$ で，相対度数は $\\boldsymbol{0.049}$．\nこれは $0.05$ より小さいので，仮定のもとでは起こりにくいことが起きたと考え，仮定を否定する．判断は $\\boldsymbol{1}$．\n(2) 表が19回以上のセット数は $49+51=100$ で，相対度数は $\\boldsymbol{0.1}$．\nこれは $0.05$ より大きいので，仮定のもとでも珍しくない結果であり，仮定を否定できない．判断は $\\boldsymbol{2}$．"
+    "tex": "(1) 表が20回以上出たセットの数は\n\\[28+13+5+2+1=49\\]\nよって，相対度数は\n\\[\\dfrac{49}{1000}=\\boldsymbol{0.049}\\]\nこれは基準の $0.05$ より小さい．\\\\\n仮定のもとでは起こりにくいことが起きたと考え，仮定を否定する．\\\\\nよって，判断は $\\boldsymbol{1}$．\n\n(2) 表が19回以上出たセットの数は\n\\[49+51=100\\]\nよって，相対度数は\n\\[\\dfrac{100}{1000}=\\boldsymbol{0.1}\\]\nこれは基準の $0.05$ より大きい．\\\\\n仮定のもとでも珍しくない結果なので，仮定を否定できない．\\\\\nよって，判断は $\\boldsymbol{2}$．"
    }
   ],
   "idea": {
@@ -1414,7 +1414,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "9個の和は $9\\cdot5=45$，2乗の和は $9(4+25)=261$．\n(1) 和 $50$，2乗の和 $261+25=286$．平均値 $5$ で，分散は $28.6-25=\\boldsymbol{3.6}$．\n（平均値に等しいデータを加えると，偏差の2乗の和は変わらず個数だけ増えるので分散は小さくなる．）\n(2) 和 $60$，2乗の和 $261+225=486$．平均値 $\\boldsymbol{6}$，分散 $48.6-36=\\boldsymbol{12.6}$．"
+    "tex": "もとの9個のデータについて，和は\n\\[9\\cdot5=45\\]\n分散 $=$（2乗の平均値）$-$（平均値）$^2$ なので，2乗の平均値は $4+5^2=29$ である．\\\\\nよって，2乗の和は\n\\[9\\cdot29=261\\]\n\n(1) 値 $5$ を加えると\n\\[\\text{和}=45+5=50,\\qquad\\text{2乗の和}=261+25=286\\]\n平均値は $\\dfrac{50}{10}=5$ なので，分散は\n\\[\\begin{aligned}\\dfrac{286}{10}-5^2&=28.6-25\\\\&=\\boldsymbol{3.6}\\end{aligned}\\]\n（平均値と等しいデータを加えても偏差の2乗の和は変わらず，個数だけ増えるので，分散は小さくなる．）\n\n(2) 値 $15$ を加えると\n\\[\\text{和}=45+15=60,\\qquad\\text{2乗の和}=261+225=486\\]\n平均値は\n\\[\\dfrac{60}{10}=\\boldsymbol{6}\\]\n分散は\n\\[\\begin{aligned}\\dfrac{486}{10}-6^2&=48.6-36\\\\&=\\boldsymbol{12.6}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -1463,7 +1463,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\bar x=6$，$\\bar y=4$．偏差は $x$：$-4,-2,0,2,4$，$y$：$-1,-3,0,1,3$．\n(1) 偏差の積の和は $4+6+0+2+12=24$ で，共分散は $\\boldsymbol{\\dfrac{24}{5}}$．\n(2) $s_x^2=\\dfrac{16+4+0+4+16}{5}=8$，$s_y^2=\\dfrac{1+9+0+1+9}{5}=4$．\n$r=\\dfrac{24/5}{\\sqrt8\\cdot2}=\\dfrac{24}{20\\sqrt2}=\\dfrac{3\\sqrt2}{5}=0.848\\cdots$ より $\\boldsymbol{0.85}$．強い正の相関がある．"
+    "tex": "平均値は\n\\[\\bar x=\\dfrac{30}{5}=6,\\qquad\\bar y=\\dfrac{20}{5}=4\\]\n偏差は次のようになる．\n\\[\\begin{aligned}x&:\\ -4,\\ -2,\\ 0,\\ 2,\\ 4\\\\y&:\\ -1,\\ -3,\\ 0,\\ 1,\\ 3\\end{aligned}\\]\n\n(1) 偏差の積の和は\n\\[4+6+0+2+12=24\\]\nよって，共分散は $\\boldsymbol{\\dfrac{24}{5}}$．\n\n(2) 分散はそれぞれ\n\\[\\begin{aligned}s_x^2&=\\dfrac{16+4+0+4+16}{5}=8\\\\s_y^2&=\\dfrac{1+9+0+1+9}{5}=4\\end{aligned}\\]\nなので，$s_x=2\\sqrt2$，$s_y=2$ である．\\\\\nよって，相関係数は\n\\[\\begin{aligned}r&=\\dfrac{\\dfrac{24}{5}}{2\\sqrt2\\cdot2}\\\\&=\\dfrac{24}{20\\sqrt2}\\\\&=\\dfrac{3\\sqrt2}{5}\\\\&=0.848\\cdots\\end{aligned}\\]\n小数第3位を四捨五入して $\\boldsymbol{0.85}$．\\\\\n強い正の相関がある．"
    }
   ],
   "idea": {
@@ -1511,7 +1511,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 8個なので中央値は4番目と5番目の平均：$\\dfrac{a+9}{2}=8$ より $a=\\boldsymbol{7}$．\n後半4個 $9,11,b,16$ の中央値が $Q_3$ なので $\\dfrac{11+b}{2}=12.5$，$b=\\boldsymbol{14}$．\n(2) 前半4個 $2,4,5,7$ の中央値は $Q_1=\\dfrac{4+5}{2}=4.5$．四分位範囲は $12.5-4.5=\\boldsymbol{8}$．"
+    "tex": "(1) データは8個なので，中央値は4番目と5番目の平均である．\n\\[\\begin{aligned}\\dfrac{a+9}{2}&=8\\\\a&=\\boldsymbol{7}\\end{aligned}\\]\n第3四分位数 $Q_3$ は，後半4個 $9,\\ 11,\\ b,\\ 16$ の中央値なので\n\\[\\begin{aligned}\\dfrac{11+b}{2}&=12.5\\\\b&=\\boldsymbol{14}\\end{aligned}\\]\n\n(2) 第1四分位数 $Q_1$ は，前半4個 $2,\\ 4,\\ 5,\\ 7$ の中央値なので\n\\[Q_1=\\dfrac{4+5}{2}=4.5\\]\nよって，四分位範囲は\n\\[\\begin{aligned}Q_3-Q_1&=12.5-4.5\\\\&=\\boldsymbol{8}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -1560,7 +1560,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 階級値は $10,20,30,40,50$．度数の合計から $3+x+8+y+2=25$，$x+y=12$．\n平均値から $10\\cdot3+20x+30\\cdot8+40y+50\\cdot2=30\\cdot25$，$20x+40y=380$，$x+2y=19$．\nこれを解いて $\\boldsymbol{x=5}$，$\\boldsymbol{y=7}$．\n(2) 中央値は13番目の値．累積度数は $3,8,16,\\dots$ なので13番目は $25$ 以上 $35$ 未満の階級にあり，階級値は $\\boldsymbol{30}$．"
+    "tex": "(1) 階級値は $10,\\ 20,\\ 30,\\ 40,\\ 50$ である．\\\\\n度数の合計が $25$ なので\n\\[\\begin{aligned}3+x+8+y+2&=25\\\\x+y&=12\\end{aligned}\\]\n平均値が $30$ なので\n\\[10\\cdot3+20x+30\\cdot8+40y+50\\cdot2=30\\cdot25\\]\nこれを整理すると\n\\[\\begin{aligned}20x+40y&=380\\\\x+2y&=19\\end{aligned}\\]\n$x+y=12$ との差をとると $y=7$，よって $x=5$．\\\\\nしたがって $\\boldsymbol{x=5}$，$\\boldsymbol{y=7}$．\n\n(2) データは25個なので，中央値は13番目の値である．\\\\\n累積度数は\n\\[3,\\ 8,\\ 16,\\ 23,\\ 25\\]\nなので，13番目は $25$ 以上 $35$ 未満の階級に入る．\\\\\nよって，階級値は $\\boldsymbol{30}$．"
    }
   ],
   "idea": {

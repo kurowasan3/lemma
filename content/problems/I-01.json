@@ -19,7 +19,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $u=x-4$ とおくと $(x-1)(x-7)=u^2-9,\\ (x-3)(x-5)=u^2-1$ より $f=(u^2-9)(u^2-1)=u^4-10u^2+9$．\n(2) $s=u^2\\ (\\geqq0)$ として $f=(s-5)^2-16$．$s=5$ すなわち $x=4\\pm\\sqrt5$ で最小値 $-16$．\n(3) $s>0$ の1つの値に $x$ が2個，$s=0$ に1個対応する．$s^2-10s+9=k$ が相異なる2つの正の解をもつ条件を，$y=(s-5)^2-16\\ (s>0)$ と $y=k$ の交点で考えて $-16<k<9$．"
+    "tex": "(1) $u=x-4$ とおくと，$x=u+4$ である．\\\\\n4つの因数を，定数項の和がそろう組に分けて掛けると\n\\[\\begin{aligned}(x-1)(x-7)&=(u+3)(u-3)\\\\&=u^2-9\\end{aligned}\\]\n\\[\\begin{aligned}(x-3)(x-5)&=(u+1)(u-1)\\\\&=u^2-1\\end{aligned}\\]\nよって\n\\[\\begin{aligned}f(x)&=(u^2-9)(u^2-1)\\\\&=u^4-10u^2+9\\end{aligned}\\]\n$u=x-4$ なので，係数を読みとって\\\\\n$\\boldsymbol{c_4=1,\\ c_3=0,\\ c_2=-10,\\ c_1=0,\\ c_0=9}$．\n\n(2) $s=u^2$ とおくと，$s\\geqq0$ である．\\\\\nこれと (1) の結果より\n\\[\\begin{aligned}f(x)&=s^2-10s+9\\\\&=(s-5)^2-16\\end{aligned}\\]\n$s=5$ は $s\\geqq0$ を満たすので，$s=5$ のとき最小値 $-16$ をとる．\\\\\nこのとき\n\\[\\begin{aligned}(x-4)^2&=5\\\\x&=4\\pm\\sqrt5\\end{aligned}\\]\nよって 最小値 $\\boldsymbol{-16}$（$\\boldsymbol{x=4\\pm\\sqrt5}$）．\n\n(3) $s=(x-4)^2$ を満たす $x$ の個数は\\\\\n$s>0$ のとき2個，$s=0$ のとき1個，$s<0$ のとき0個である．\\\\\nまた，異なる $s$ からは異なる $x$ が得られる．\\\\\nよって，$f(x)=k$ が相異なる4個の実数解をもつ条件は，$s$ の方程式\n\\[s^2-10s+9=k\\]\nが相異なる2つの正の解をもつことである．\\\\\nこれは，$s>0$ での放物線\n\\[y=(s-5)^2-16\\]\nと直線 $y=k$ が2点で交わることと同じである．\\\\\n頂点は $(5,-16)$ で，$s=0$ のときの値は $y=9$ なので\n\\[-16<k<9\\]\nよって $\\boldsymbol{-16<k<9}$．"
    }
   ],
   "idea": {
@@ -47,7 +47,29 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "y=(x-1)(x-3)(x-5)(x-7)",
+     "y=9",
+     "y=-16",
+     "(4,9)",
+     "(4-sqrt(5),-16)",
+     "(4+sqrt(5),-16)"
+    ],
+    "view": [
+     -0.5,
+     8.5,
+     -20,
+     14
+    ],
+    "free_aspect": true,
+    "title": "$y=f(x)$ のグラフ",
+    "note": "極大値 $9$（$x=4$），最小値 $-16$（$x=4\\pm\\sqrt5$）．$-16<k<9$ のとき直線 $y=k$ と4点で交わる．"
+   }
+  ]
  },
  {
   "id": "I-EXP-002",
@@ -69,7 +91,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $y$ について1次なので $y$ で整理すると，与式 $=y(x^3-x+2)+x(x^4+3x^3-x^2-x+6)$．$x^4+3x^3-x^2-x+6=(x^3-x+2)(x+3)$ より与式 $=(x^3-x+2)(x^2+3x+y)$．（$x^3-x+2$ は有理数の根をもたない．）\n(2) 定数項の積が等しくなる組 $(x+1)(x+6)=x^2+7x+6,\\ (x+2)(x+3)=x^2+5x+6$．$t=x^2+6$ とおくと $(t+7x)(t+5x)-3x^2=t^2+12xt+32x^2=(t+4x)(t+8x)$．"
+    "tex": "(1) 与式は $y$ について1次なので，$y$ について整理する．\n\\[\\begin{aligned}\\text{与式}&=x^5+3x^4-x^3-x^2+6x+y(x^3-x+2)\\\\&=x(x^4+3x^3-x^2-x+6)+y(x^3-x+2)\\end{aligned}\\]\nここで，$x^4+3x^3-x^2-x+6$ を $x^3-x+2$ で割ると，割り切れて\n\\[x^4+3x^3-x^2-x+6=(x^3-x+2)(x+3)\\]\nよって\n\\[\\begin{aligned}\\text{与式}&=x(x+3)(x^3-x+2)+y(x^3-x+2)\\\\&=(x^3-x+2)\\{x(x+3)+y\\}\\\\&=(x^3-x+2)(x^2+3x+y)\\end{aligned}\\]\n$x^3-x+2$ は，$x=\\pm1,\\ \\pm2$ を代入しても $0$ にならないので，有理数の根をもたない．\\\\\nよって，これ以上は因数分解できない．\\\\\n答えは $\\boldsymbol{(x^3-x+2)(x^2+3x+y)}$．\n\n(2) 定数項の積が等しくなるように，4つの因数を組み合わせる．\n\\[\\begin{aligned}(x+1)(x+6)&=x^2+7x+6\\\\(x+2)(x+3)&=x^2+5x+6\\end{aligned}\\]\n$t=x^2+6$ とおくと\n\\[\\begin{aligned}\\text{与式}&=(t+7x)(t+5x)-3x^2\\\\&=t^2+12xt+32x^2\\\\&=(t+4x)(t+8x)\\end{aligned}\\]\n$t=x^2+6$ を戻して\\\\\n答えは $\\boldsymbol{(x^2+4x+6)(x^2+8x+6)}$．"
    }
   ],
   "idea": {
@@ -118,7 +140,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 与式は交代式なので $(a-b)(b-c)(c-a)$ を因数にもち，残りは対称な2次式 $p(a^2+b^2+c^2)+q(ab+bc+ca)$．係数比較（$a^4b$ の係数や $(a,b,c)=(0,1,2)$ の代入）で $p=q=-1$．\n(2) $n^4-11n^2+1=(n^2-1)^2-9n^2=(n^2-3n-1)(n^2+3n-1)$．素数の絶対値になるには一方の因数が $\\pm1$．$n^2-3n-1=1$ は整数解なし，$n^2-3n-1=-1\\iff n=0,3$．$n=0$ では値 $1$（不適），$n=3$ では $(-1)\\cdot17$ で $17$．もう一方の因数も同様に $n=-3$．よって $n=\\pm3$．"
+    "tex": "(1) 与式を $F$ とおく．\\\\\n$a=b$ とすると $F=0$ になるので，$F$ は $a-b$ を因数にもつ．\\\\\n同様に，$b-c$，$c-a$ も因数にもつ．\\\\\n$F$ は5次式なので，残りの因数は2次式である．\\\\\nまた，$F$ も $(a-b)(b-c)(c-a)$ も交代式なので，残りの因数は対称式である．\\\\\nよって，定数 $p,q$ を用いて\n\\[F=(a-b)(b-c)(c-a)\\{p(a^2+b^2+c^2)+q(ab+bc+ca)\\}\\]\nと表せる．\\\\\n$(a,b,c)=(0,1,2)$ を代入すると\n\\[\\begin{aligned}-14&=2(5p+2q)\\\\5p+2q&=-7\\end{aligned}\\]\n$(a,b,c)=(0,1,-1)$ を代入すると\n\\[\\begin{aligned}-2&=2(2p-q)\\\\2p-q&=-1\\end{aligned}\\]\nこれを解いて，$p=-1$，$q=-1$．\\\\\nよって\\\\\n$\\boldsymbol{-(a-b)(b-c)(c-a)(a^2+b^2+c^2+ab+bc+ca)}$．\n\n(2) $n^4$ と定数項で平方完成すると\n\\[\\begin{aligned}n^4-11n^2+1&=(n^2-1)^2-9n^2\\\\&=(n^2-3n-1)(n^2+3n-1)\\end{aligned}\\]\n$n$ は整数なので，2つの因数はどちらも整数である．\\\\\n積の絶対値が素数になるには，一方の因数が $\\pm1$ でなければならない．\n\n(i) $n^2-3n-1=\\pm1$ のとき\\\\\n$n^2-3n-1=1$ すなわち $n^2-3n-2=0$ は，判別式が $17$ なので整数解をもたない．\\\\\n$n^2-3n-1=-1$ とすると\n\\[\\begin{aligned}n^2-3n&=0\\\\n&=0,\\ 3\\end{aligned}\\]\n$n=0$ のとき，与式の値は $|1|=1$ で，素数でない．\\\\\n$n=3$ のとき，与式の値は\n\\[|(-1)\\cdot17|=17\\]\nで，素数である．\n\n(ii) $n^2+3n-1=\\pm1$ のとき\\\\\n$n$ を $-n$ に置き換えると (i) と同じになる．\\\\\nよって，$n=-3$ のとき値は $17$ で素数，$n=0$ は不適である．\n\n以上より $\\boldsymbol{n=\\pm3}$．"
    }
   ],
   "idea": {
@@ -169,7 +191,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 分母 $=(1+\\sqrt2)(1+\\sqrt3)$ より，$\\dfrac{(\\sqrt2-1)(\\sqrt3-1)}{1\\cdot2}=\\dfrac{\\sqrt6-\\sqrt3-\\sqrt2+1}{2}$．\n(2) $s=\\sqrt{t-4}\\ (\\geqq0)$ とおくと $t\\pm4s=(s\\pm2)^2$．$F=(s+2)+|s-2|$ より，$4\\leqq t\\leqq8$ で $4$，$t\\geqq8$ で $2\\sqrt{t-4}$．\n(3) $4\\leqq t\\leqq8$ では $F=4\\neq5$．$t\\geqq8$ で $2\\sqrt{t-4}=5$ より $t=\\dfrac{41}{4}$（$\\geqq8$ を満たす）．"
+    "tex": "(1) 分母を因数分解すると\n\\[\\begin{aligned}1+\\sqrt2+\\sqrt3+\\sqrt6&=(1+\\sqrt2)+\\sqrt3(1+\\sqrt2)\\\\&=(1+\\sqrt2)(1+\\sqrt3)\\end{aligned}\\]\nそれぞれの因数について有理化すると\n\\[\\begin{aligned}\\dfrac1{1+\\sqrt2}&=\\dfrac{\\sqrt2-1}{(\\sqrt2+1)(\\sqrt2-1)}\\\\&=\\sqrt2-1\\end{aligned}\\]\n\\[\\begin{aligned}\\dfrac1{1+\\sqrt3}&=\\dfrac{\\sqrt3-1}{(\\sqrt3+1)(\\sqrt3-1)}\\\\&=\\dfrac{\\sqrt3-1}{2}\\end{aligned}\\]\nよって\n\\[\\begin{aligned}\\text{与式}&=\\dfrac{(\\sqrt2-1)(\\sqrt3-1)}{2}\\\\&=\\dfrac{\\sqrt6-\\sqrt3-\\sqrt2+1}{2}\\end{aligned}\\]\n答えは $\\boldsymbol{\\dfrac{\\sqrt6-\\sqrt3-\\sqrt2+1}{2}}$．\n\n(2) $s=\\sqrt{t-4}$ とおくと，$s\\geqq0$ で，$t=s^2+4$ である．\\\\\nこのとき\n\\[\\begin{aligned}t+4s&=s^2+4s+4\\\\&=(s+2)^2\\end{aligned}\\]\n\\[\\begin{aligned}t-4s&=s^2-4s+4\\\\&=(s-2)^2\\end{aligned}\\]\nよって\n\\[\\begin{aligned}F(t)&=\\sqrt{(s+2)^2}+\\sqrt{(s-2)^2}\\\\&=|s+2|+|s-2|\\\\&=(s+2)+|s-2|\\end{aligned}\\]\n$s-2$ の符号で場合分けする．$s\\geqq2\\iff t\\geqq8$ である．\n\n(i) $4\\leqq t\\leqq8$ のとき\\\\\n$0\\leqq s\\leqq2$ なので\n\\[\\begin{aligned}F(t)&=(s+2)+(2-s)\\\\&=4\\end{aligned}\\]\n\n(ii) $t\\geqq8$ のとき\\\\\n$s\\geqq2$ なので\n\\[\\begin{aligned}F(t)&=(s+2)+(s-2)\\\\&=2s\\\\&=2\\sqrt{t-4}\\end{aligned}\\]\n\n以上より\\\\\n$\\boldsymbol{4\\leqq t\\leqq8}$ で $\\boldsymbol{F(t)=4}$，$\\boldsymbol{t\\geqq8}$ で $\\boldsymbol{F(t)=2\\sqrt{t-4}}$．\n\n(3) $4\\leqq t\\leqq8$ では $F(t)=4\\neq5$ なので，解はない．\\\\\n$t\\geqq8$ で $F(t)=5$ とすると\n\\[\\begin{aligned}2\\sqrt{t-4}&=5\\\\t-4&=\\dfrac{25}{4}\\\\t&=\\dfrac{41}{4}\\end{aligned}\\]\n$\\dfrac{41}{4}\\geqq8$ なので，これは $t\\geqq8$ を満たす．\\\\\nよって $\\boldsymbol{t=\\dfrac{41}{4}}$．"
    }
   ],
   "idea": {
@@ -219,7 +241,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 差をとると $a-b=\\dfrac{b-c}{bc},\\ b-c=\\dfrac{c-a}{ca},\\ c-a=\\dfrac{a-b}{ab}$．辺々掛けて $(a-b)(b-c)(c-a)=\\dfrac{(a-b)(b-c)(c-a)}{(abc)^2}$，左辺 $\\neq0$ より $(abc)^2=1$．\n(2) $ab=kb-1,\\ bc=kc-1$ より $abc=c\\cdot ab=k(kc-1)-c$，すなわち $abc+k=(k^2-1)c$．同様に $abc+k=(k^2-1)a$．$a\\neq c$ より $k^2=1$，かつ $abc=-k$．したがって $(k,abc)=(1,-1)$ または $(-1,1)$ が必要で，これらが実際に起こることを (3) で確かめる．\n(3) $k=1$：$(a,b,c)=\\bigl(2,-1,\\frac12\\bigr)$ は相異なり $0$ でなく，$a+\\frac1b=2-1=1,\\ b+\\frac1c=-1+2=1,\\ c+\\frac1a=\\frac12+\\frac12=1$，$abc=-1$．\n$k=-1$：$(a,b,c)=\\bigl(2,-\\frac13,-\\frac32\\bigr)$ は相異なり $0$ でなく，$a+\\frac1b=2-3=-1,\\ b+\\frac1c=-\\frac13-\\frac23=-1,\\ c+\\frac1a=-\\frac32+\\frac12=-1$，$abc=1$．\nよって (2) の $k=\\pm1$ はいずれも実際に起こる．"
+    "tex": "(1) 等しい2つの式の差をとる．\\\\\n$a+\\dfrac1b=b+\\dfrac1c$ より\n\\[\\begin{aligned}a-b&=\\dfrac1c-\\dfrac1b\\\\&=\\dfrac{b-c}{bc}\\end{aligned}\\]\n同様に\n\\[b-c=\\dfrac{c-a}{ca},\\qquad c-a=\\dfrac{a-b}{ab}\\]\n3つの式を辺々掛けると\n\\[(a-b)(b-c)(c-a)=\\dfrac{(b-c)(c-a)(a-b)}{(abc)^2}\\]\n$a,b,c$ は相異なるので，$(a-b)(b-c)(c-a)\\neq0$ である．\\\\\n両辺をこれで割って\n\\[(abc)^2=1\\]\nが示された．\n\n(2) $a+\\dfrac1b=k$ の両辺に $b$ を掛けると\n\\[ab=kb-1\\]\n同様に，$b+\\dfrac1c=k$，$c+\\dfrac1a=k$ より\n\\[bc=kc-1,\\qquad ca=ka-1\\]\n$ab=kb-1$ の両辺に $c$ を掛けて，$bc=kc-1$ を使うと\n\\[\\begin{aligned}abc&=kbc-c\\\\&=k(kc-1)-c\\\\&=(k^2-1)c-k\\end{aligned}\\]\n同様に，$bc=kc-1$ の両辺に $a$ を掛けて，$ca=ka-1$ を使うと\n\\[\\begin{aligned}abc&=kca-a\\\\&=k(ka-1)-a\\\\&=(k^2-1)a-k\\end{aligned}\\]\n2式の差をとると\n\\[(k^2-1)(c-a)=0\\]\n$a\\neq c$ なので\n\\[k^2=1\\]\nこのとき $abc=(k^2-1)c-k=-k$ である．\\\\\nよって\n\\[(k,\\ abc)=(1,\\ -1)\\quad\\text{または}\\quad(-1,\\ 1)\\]\nが必要である．\\\\\nこれらが実際に起こることは，(3) で確かめる．\\\\\n答えは $\\boldsymbol{k=1}$ のとき $\\boldsymbol{abc=-1}$，$\\boldsymbol{k=-1}$ のとき $\\boldsymbol{abc=1}$．\n\n(3) $k=1$ の例として，$(a,b,c)=\\Bigl(2,\\ -1,\\ \\dfrac12\\Bigr)$ をとる．\\\\\nこれらは相異なり，どれも $0$ でない．\\\\\nまた\n\\[\\begin{aligned}a+\\dfrac1b&=2-1=1\\\\b+\\dfrac1c&=-1+2=1\\\\c+\\dfrac1a&=\\dfrac12+\\dfrac12=1\\end{aligned}\\]\nで，$abc=-1$ である．\n\n$k=-1$ の例として，$(a,b,c)=\\Bigl(2,\\ -\\dfrac13,\\ -\\dfrac32\\Bigr)$ をとる．\\\\\nこれらは相異なり，どれも $0$ でない．\\\\\nまた\n\\[\\begin{aligned}a+\\dfrac1b&=2-3=-1\\\\b+\\dfrac1c&=-\\dfrac13-\\dfrac23=-1\\\\c+\\dfrac1a&=-\\dfrac32+\\dfrac12=-1\\end{aligned}\\]\nで，$abc=1$ である．\\\\\nよって，(2) の $k=\\pm1$ はいずれも実際に起こる．\\\\\n例として\\\\\n$k=1$ のとき $\\boldsymbol{(a,b,c)=\\Bigl(2,\\ -1,\\ \\dfrac12\\Bigr)}$，\\\\\n$k=-1$ のとき $\\boldsymbol{(a,b,c)=\\Bigl(2,\\ -\\dfrac13,\\ -\\dfrac32\\Bigr)}$．"
    }
   ],
   "idea": {
@@ -265,7 +287,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(k+1)^2-4=0\\iff k=1,-3$．$k=1$ で両式とも $x+y=2$（一致），$k=-3$ で $x-y=0,\\ x-y=2$ となり平行で解なし．\n(2) $x+y=2$ 上で $x^2+y^2\\geqq\\frac{(x+y)^2}{2}=2$（$x=y=1$ で等号）．\n(3) $k\\neq1,-3$ のとき $x=\\dfrac{k+5}{k+3}=1+\\dfrac{2}{k+3},\\ y=\\dfrac{2}{k+3}$．$k+3=\\pm1,\\pm2$ より $k=-5,-4,-2,-1$．"
+    "tex": "(1) 2つの式は，それぞれ $xy$ 平面上の直線を表す．\\\\\n連立方程式の解は，2直線の共有点である．\\\\\n2直線が平行または一致するのは，$x,y$ の係数の比が等しいときで\n\\[\\begin{aligned}(k+1)^2-4&=0\\\\(k-1)(k+3)&=0\\\\k&=1,\\ -3\\end{aligned}\\]\n$k=1$ のとき，2式はどちらも\n\\[2x+2y=4\\]\nすなわち $x+y=2$ となり，2直線は一致する．解は無数にある．\\\\\n$k=-3$ のとき，2式は\n\\[-2x+2y=0,\\qquad 2x-2y=4\\]\nすなわち $x-y=0$，$x-y=2$ となり，2直線は平行で解はない．\\\\\n$k\\neq1,-3$ のときは，2直線が1点で交わり，解はただ1組である．\\\\\nよって 解なしは $\\boldsymbol{k=-3}$，解が無数は $\\boldsymbol{k=1}$．\n\n(2) $k=1$ のとき，解は直線 $x+y=2$ 上の点 $(x,y)$ 全体である．\\\\\n$(x-y)^2\\geqq0$ より $2(x^2+y^2)\\geqq(x+y)^2$ なので\n\\[\\begin{aligned}x^2+y^2&\\geqq\\dfrac{(x+y)^2}{2}\\\\&=\\dfrac{2^2}{2}\\\\&=2\\end{aligned}\\]\n等号は $x=y=1$ のとき成り立つ．\\\\\nよって 最小値は $\\boldsymbol{2}$．\n\n(3) $k\\neq1,-3$ とする．\\\\\n1つ目の式を $(k+1)$ 倍して，2つ目の式の2倍を引くと\n\\[\\begin{aligned}\\{(k+1)^2-4\\}x&=(k+1)(k+3)-8\\\\(k-1)(k+3)x&=(k-1)(k+5)\\end{aligned}\\]\n$k\\neq1,-3$ なので\n\\[\\begin{aligned}x&=\\dfrac{k+5}{k+3}\\\\&=1+\\dfrac2{k+3}\\end{aligned}\\]\n同様に，2つ目の式を $(k+1)$ 倍して，1つ目の式の2倍を引くと\n\\[\\begin{aligned}(k-1)(k+3)y&=4(k+1)-2(k+3)\\\\&=2(k-1)\\end{aligned}\\]\nなので\n\\[y=\\dfrac2{k+3}\\]\n$x,y$ がともに整数となるのは，$\\dfrac2{k+3}$ が整数のときである．\\\\\n$k+3$ は整数なので，$2$ の約数である．\n\\[k+3=\\pm1,\\ \\pm2\\]\nよって $k=-2,\\ -4,\\ -1,\\ -5$ で，これらは $k\\neq1,-3$ を満たす．\\\\\n答えは $\\boldsymbol{k=-5,-4,-2,-1}$．"
    }
   ],
   "idea": {
@@ -313,7 +335,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 解は $\\frac{3a-5}{2}<x\\leqq a+2$．$a+2$ 以下の最大の整数を $N$ とする．解の集合は区間なので，整数解がちょうど3個 $\\iff$ $N,N-1,N-2$ が解で $N-3$ が解でない $\\iff$ $N\\leqq a+2<N+1$ かつ $N-3\\leqq\\frac{3a-5}{2}<N-2$，すなわち\n\\[ N-2\\leqq a<N-1\\quad\\text{かつ}\\quad\\frac{2N-1}{3}\\leqq a<\\frac{2N+1}{3}. \\]\nこの2区間が共通部分をもつ条件は $N-2<\\frac{2N+1}{3}$ かつ $\\frac{2N-1}{3}<N-1$，すなわち $2<N<7$．\n$N=3$：$\\frac53\\leqq a<2$，$N=4$：$\\frac73\\leqq a<3$，$N=5$：$3\\leqq a<\\frac{11}{3}$，$N=6$：$4\\leqq a<\\frac{13}{3}$．\nよって $\\boldsymbol{\\frac53\\leqq a<2,\\ \\frac73\\leqq a<\\frac{11}{3},\\ 4\\leqq a<\\frac{13}{3}}$．\n(2) $a>2$：$x\\leqq a+2$ で常に成立．$a=2$：$0\\leqq0$ で成立．$a<2$：$x\\geqq a+2$ より $a+2\\leqq1\\iff a\\leqq-1$．"
+    "tex": "(1) 1つ目の不等式を解くと\n\\[\\begin{aligned}3x-3a&>x-5\\\\2x&>3a-5\\\\x&>\\dfrac{3a-5}{2}\\end{aligned}\\]\nよって，連立不等式の解は\n\\[\\dfrac{3a-5}{2}<x\\leqq a+2\\]\n$a+2$ 以下の最大の整数を $N$ とする．\\\\\n解の集合は区間なので，整数解がちょうど3個であることは\\\\\n「$N,\\ N-1,\\ N-2$ が解で，$N-3$ が解でない」\\\\\nことと同値である．これは\n\\[N\\leqq a+2<N+1\\quad\\text{かつ}\\quad N-3\\leqq\\dfrac{3a-5}{2}<N-2\\]\nと表せる．各不等式を $a$ について解くと\n\\[N-2\\leqq a<N-1\\quad\\text{かつ}\\quad\\dfrac{2N-1}{3}\\leqq a<\\dfrac{2N+1}{3}\\]\nこの2つの区間が共通部分をもつ条件は\n\\[N-2<\\dfrac{2N+1}{3}\\quad\\text{かつ}\\quad\\dfrac{2N-1}{3}<N-1\\]\n1つ目から $N<7$，2つ目から $N>2$ なので\n\\[2<N<7\\]\n$N=3,4,5,6$ について，共通部分を求める．\n\n(i) $N=3$ のとき\\\\\n$1\\leqq a<2$ かつ $\\dfrac53\\leqq a<\\dfrac73$ より\n\\[\\dfrac53\\leqq a<2\\]\n\n(ii) $N=4$ のとき\\\\\n$2\\leqq a<3$ かつ $\\dfrac73\\leqq a<3$ より\n\\[\\dfrac73\\leqq a<3\\]\n\n(iii) $N=5$ のとき\\\\\n$3\\leqq a<4$ かつ $3\\leqq a<\\dfrac{11}3$ より\n\\[3\\leqq a<\\dfrac{11}{3}\\]\n\n(iv) $N=6$ のとき\\\\\n$4\\leqq a<5$ かつ $\\dfrac{11}3\\leqq a<\\dfrac{13}3$ より\n\\[4\\leqq a<\\dfrac{13}{3}\\]\n\n以上より，(ii) と (iii) をつなげて\\\\\n$\\boldsymbol{\\dfrac53\\leqq a<2,\\ \\dfrac73\\leqq a<\\dfrac{11}{3},\\ 4\\leqq a<\\dfrac{13}{3}}$．\n\n(2) 右辺を因数分解すると，不等式は\n\\[(a-2)x\\leqq(a-2)(a+2)\\]\n$x$ の係数 $a-2$ の符号で場合分けする．\n\n(i) $a>2$ のとき\\\\\n両辺を $a-2>0$ で割ると\n\\[x\\leqq a+2\\]\n$a+2>4$ なので，$1\\leqq x\\leqq3$ はすべて含まれる．\n\n(ii) $a=2$ のとき\\\\\n不等式は $0\\leqq0$ となり，すべての $x$ で成り立つ．\n\n(iii) $a<2$ のとき\\\\\n$a-2<0$ で割るので，不等号の向きが変わり\n\\[x\\geqq a+2\\]\nこれが $1\\leqq x\\leqq3$ をすべて含む条件は\n\\[\\begin{aligned}a+2&\\leqq1\\\\a&\\leqq-1\\end{aligned}\\]\nこれは $a<2$ を満たす．\n\n以上より $\\boldsymbol{a\\leqq-1,\\ a\\geqq2}$．"
    }
   ],
   "idea": {
@@ -359,7 +381,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$p=x-y,\\ q=x+2y$ とおくと $x=\\frac{2p+q}{3},\\ y=\\frac{q-p}{3}$ で，$(p,q)$ は $[1,3]\\times[2,5]$ を独立に動く．\n(1) $2x+y=p+q$ より $3\\leqq2x+y\\leqq8$．\n(2) $xy=\\frac{q^2+pq-2p^2}{9}$．$p\\geqq1,\\ q\\geqq2$ で $q^2+pq$ は $q$ について増加なので，各 $p$ に対し $q=2$ で最小，$q=5$ で最大．\n最小：$q=2$ のとき $\\frac{-2p^2+2p+4}{9}=\\frac{-2(p-\\frac12)^2+\\frac92}{9}$ は $1\\leqq p\\leqq3$ で減少するので，$p=3$ で $-\\frac89$（$(x,y)=(\\frac83,-\\frac13)$）．\n最大：$q=5$ のとき $\\frac{-2p^2+5p+25}{9}=\\frac{-2(p-\\frac54)^2+\\frac{225}{8}}{9}$ は $p=\\frac54$ で最大値 $\\frac{25}{8}$（$(x,y)=(\\frac52,\\frac54)$）．辺々の掛け算で評価すると誤る．"
+    "tex": "$p=x-y$，$q=x+2y$ とおく．\\\\\nこの2式を $x,y$ について解くと\n\\[x=\\dfrac{2p+q}{3},\\qquad y=\\dfrac{q-p}{3}\\]\nよって，$(x,y)$ と $(p,q)$ は1対1に対応する．\\\\\n条件は\n\\[1\\leqq p\\leqq3,\\qquad 2\\leqq q\\leqq5\\]\nとなり，$p,q$ はこの範囲を独立に動く．\n\n(1) $2x+y$ を $p,q$ で表すと\n\\[\\begin{aligned}2x+y&=\\dfrac{2(2p+q)+(q-p)}{3}\\\\&=\\dfrac{3p+3q}{3}\\\\&=p+q\\end{aligned}\\]\n$p,q$ は独立に動くので\n\\[1+2\\leqq p+q\\leqq3+5\\]\nよって $\\boldsymbol{3\\leqq 2x+y\\leqq 8}$．\n\n(2) $xy$ を $p,q$ で表すと\n\\[\\begin{aligned}xy&=\\dfrac{(2p+q)(q-p)}{9}\\\\&=\\dfrac{q^2+pq-2p^2}{9}\\end{aligned}\\]\nまず $p$ を固定して，$q$ を動かす．\\\\\n$p\\geqq1$，$q\\geqq2$ では，$q^2+pq$ は $q$ について増加する．\\\\\nよって，各 $p$ に対し，$q=2$ で最小，$q=5$ で最大となる．\n\n最小値を求める．$q=2$ のとき\n\\[\\begin{aligned}xy&=\\dfrac{-2p^2+2p+4}{9}\\\\&=\\dfrac19\\Bigl\\{-2\\Bigl(p-\\dfrac12\\Bigr)^2+\\dfrac92\\Bigr\\}\\end{aligned}\\]\nこれは $1\\leqq p\\leqq3$ で減少するので，$p=3$ で最小となる．\\\\\n最小値は\n\\[\\dfrac{-18+6+4}{9}=-\\dfrac89\\]\nこのとき $(x,y)=\\Bigl(\\dfrac83,\\ -\\dfrac13\\Bigr)$ である．\n\n最大値を求める．$q=5$ のとき\n\\[\\begin{aligned}xy&=\\dfrac{-2p^2+5p+25}{9}\\\\&=\\dfrac19\\Bigl\\{-2\\Bigl(p-\\dfrac54\\Bigr)^2+\\dfrac{225}{8}\\Bigr\\}\\end{aligned}\\]\n$p=\\dfrac54$ は $1\\leqq p\\leqq3$ に含まれるので，ここで最大となる．\\\\\n最大値は\n\\[\\dfrac19\\cdot\\dfrac{225}{8}=\\dfrac{25}{8}\\]\nこのとき $(x,y)=\\Bigl(\\dfrac52,\\ \\dfrac54\\Bigr)$ である．\n\n以上より $\\boldsymbol{-\\dfrac89\\leqq xy\\leqq\\dfrac{25}{8}}$．\\\\\nなお，与えられた不等式を辺々掛け合わせて評価すると誤る．"
    }
   ],
   "idea": {
@@ -409,7 +431,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "傾きは（$x$ より左の重みの和）$-$（右の重みの和）．総重み $6$．\n(1) 傾きは $x<1$：$-6$，$1<x<3$：$-4$，$3<x<5$：$0$，$x>5$：$6$．最小値 $f(3)=8$，$3\\leqq x\\leqq5$ で最小．\n(2) $a\\geqq3$：$[3,a]$ で傾き $0$，$m=f(3)=3a-7$．$1\\leqq a\\leqq3$：点 $a$ で傾きが $-4\\to2$，$m=f(a)=5-a$．$a\\leqq1$：$m=f(1)=7-3a$．最小値は $a=3$ で $2$．"
+    "tex": "$f(x)$ のグラフは折れ線になる．\\\\\n$|x-1|,\\ |x-3|,\\ |x-a|$ の係数 $1,\\ 2,\\ 3$ を，折れ目 $1,\\ 3,\\ a$ の重みと考える（総和は $6$）．\\\\\nある区間での傾きは，\\\\\n（$x$ より左にある折れ目の重みの和）$-$（右にある折れ目の重みの和）\\\\\nである．\n\n(1) $a=5$ のとき，折れ目は $x=1,3,5$ で，各区間の傾きは\n\\[\\begin{array}{ll}x<1 &:\\ -6\\\\ 1<x<3 &:\\ 1-5=-4\\\\ 3<x<5 &:\\ 3-3=0\\\\ x>5 &:\\ 6\\end{array}\\]\nよって，$f(x)$ は $x\\leqq3$ で減少，$3\\leqq x\\leqq5$ で一定，$x\\geqq5$ で増加する．\\\\\n最小値は\n\\[\\begin{aligned}f(3)&=2+0+3\\cdot2\\\\&=8\\end{aligned}\\]\nよって 最小値 $\\boldsymbol{8}$（$\\boldsymbol{3\\leqq x\\leqq5}$）．\n\n(2) 傾きが負から $0$ 以上に変わるところで最小となる．\\\\\n$a$ の位置で場合分けする．\n\n(i) $a\\geqq3$ のとき\\\\\n$x<3$ では傾きが負，$3<x<a$ では傾きが $(1+2)-3=0$，$x>a$ では傾きが $6$ である．\\\\\nよって $3\\leqq x\\leqq a$ で最小となり\n\\[\\begin{aligned}m(a)&=f(3)\\\\&=2+3(a-3)\\\\&=3a-7\\end{aligned}\\]\n\n(ii) $1\\leqq a\\leqq3$ のとき\\\\\n$1<x<a$ では傾きが $1-(2+3)=-4$，$a<x<3$ では傾きが $(1+3)-2=2$ である．\\\\\n$x<1$ では負，$x>3$ では正なので，$x=a$ で最小となり\n\\[\\begin{aligned}m(a)&=f(a)\\\\&=(a-1)+2(3-a)\\\\&=5-a\\end{aligned}\\]\n\n(iii) $a\\leqq1$ のとき\\\\\n$x<a$ では傾きが $-6$，$a<x<1$ では傾きが $3-3=0$，$1<x<3$ では傾きが $(3+1)-2=2$ である．\\\\\nよって $a\\leqq x\\leqq1$ で最小となり\n\\[\\begin{aligned}m(a)&=f(1)\\\\&=2\\cdot2+3(1-a)\\\\&=7-3a\\end{aligned}\\]\n\n以上より\n\\[\\boldsymbol{m(a)=\\begin{cases}7-3a&(a\\leqq1)\\\\5-a&(1\\leqq a\\leqq3)\\\\3a-7&(a\\geqq3)\\end{cases}}\\]\n$m(a)$ は $a\\leqq3$ で減少，$a\\geqq3$ で増加するので，最小値は\n\\[m(3)=2\\]\nよって $m(a)$ の最小値は $\\boldsymbol{2}$（$a=3$）．"
    }
   ],
   "idea": {
@@ -459,7 +481,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$y=f(x)$ は $(-2,0),(0,2),(2,0)$ を結ぶW型（$x=0$ で極大値 $2$）．\n(1) $t<-3$：端点比較 $|t+2|\\geqq|t+5|\\iff t\\leqq-\\frac72$．$-3\\leqq t\\leqq0$：$0$ を含み，端点の値は $2$ 以下なので $M=2$．$t>0$：$|t+1|\\geqq|t-2|\\iff t\\geqq\\frac12$．\n(2) (1) より $M(t)$ は $t\\leqq-\\frac72$ で減少，$-\\frac72\\leqq t\\leqq-3$ で増加，$-3\\leqq t\\leqq0$ で一定値 $2$，$0\\leqq t\\leqq\\frac12$ で減少，$t\\geqq\\frac12$ で増加．$M\\bigl(-\\frac72\\bigr)=M\\bigl(\\frac12\\bigr)=\\frac32<2$ より，最小値 $\\frac32$（$t=-\\frac72,\\ \\frac12$）．\n(3) $-t-2=2\\Rightarrow t=-4$，$t+1=2\\Rightarrow t=1$，および $-3\\leqq t\\leqq0$．"
+    "tex": "$y=f(x)$ のグラフは，3点 $(-2,0)$，$(0,2)$，$(2,0)$ を折れ目とする W 形の折れ線である．\\\\\n$x=0$ で極大値 $2$ をとり，$x=\\pm2$ で最小値 $0$ をとる．\\\\\n区間 $t\\leqq x\\leqq t+3$ の幅は $3$ である．\\\\\n区間上の最大値は，区間内の極大値と両端の値のうち，最大のものである．\n\n(1) 区間が $x=0$ を含むかどうかで場合分けする．\n\n(i) $t<-3$ のとき\\\\\n区間は $x<0$ の部分にあり，極大となる点を含まない．\\\\\nよって $M(t)$ は，両端の値 $f(t)=|t+2|$，$f(t+3)=|t+5|$ の大きい方である．\n\\[\\begin{aligned}|t+2|\\geqq|t+5|&\\iff(t+2)^2\\geqq(t+5)^2\\\\&\\iff6t+21\\leqq0\\\\&\\iff t\\leqq-\\dfrac72\\end{aligned}\\]\nよって，$t\\leqq-\\dfrac72$ では $M(t)=-t-2$，\\\\\n$-\\dfrac72\\leqq t<-3$ では $M(t)=t+5$．\n\n(ii) $-3\\leqq t\\leqq0$ のとき\\\\\n区間は $x=0$ を含むので，値 $2$ をとる．\\\\\nまた，区間は $-3\\leqq x\\leqq3$ に含まれ，そこでは $f(x)\\leqq2$ なので\n\\[M(t)=2\\]\n\n(iii) $t>0$ のとき\\\\\n区間は $x>0$ の部分にあり，$M(t)$ は両端の値 $f(t)=|t-2|$，$f(t+3)=|t+1|$ の大きい方である．\n\\[\\begin{aligned}|t+1|\\geqq|t-2|&\\iff(t+1)^2\\geqq(t-2)^2\\\\&\\iff6t-3\\geqq0\\\\&\\iff t\\geqq\\dfrac12\\end{aligned}\\]\nよって，$0<t\\leqq\\dfrac12$ では $M(t)=2-t$，\\\\\n$t\\geqq\\dfrac12$ では $M(t)=t+1$．\n\n以上より\n\\[\\boldsymbol{M(t)=\\begin{cases}-t-2&\\Bigl(t\\leqq-\\dfrac72\\Bigr)\\\\t+5&\\Bigl(-\\dfrac72\\leqq t\\leqq-3\\Bigr)\\\\2&(-3\\leqq t\\leqq0)\\\\2-t&\\Bigl(0\\leqq t\\leqq\\dfrac12\\Bigr)\\\\t+1&\\Bigl(t\\geqq\\dfrac12\\Bigr)\\end{cases}}\\]\n\n(2) (1) より，$M(t)$ は\\\\\n$t\\leqq-\\dfrac72$ で減少，$-\\dfrac72\\leqq t\\leqq-3$ で増加，\\\\\n$-3\\leqq t\\leqq0$ で一定値 $2$，\\\\\n$0\\leqq t\\leqq\\dfrac12$ で減少，$t\\geqq\\dfrac12$ で増加する．\\\\\n極小となる点での値は\n\\[M\\Bigl(-\\dfrac72\\Bigr)=\\dfrac32,\\qquad M\\Bigl(\\dfrac12\\Bigr)=\\dfrac32\\]\nで，これらは $2$ より小さい．\\\\\nよって 最小値 $\\boldsymbol{\\dfrac32}$（$\\boldsymbol{t=-\\dfrac72,\\ \\dfrac12}$）．\n\n(3) $M(t)=2$ となる $t$ を，(1) の各範囲で求める．\\\\\n$t\\leqq-\\dfrac72$ では，$-t-2=2$ より $t=-4$．\\\\\n$-\\dfrac72\\leqq t\\leqq-3$ では，$t+5\\leqq2$ で，等号は $t=-3$．\\\\\n$-3\\leqq t\\leqq0$ では，つねに $M(t)=2$．\\\\\n$0\\leqq t\\leqq\\dfrac12$ では，$2-t=2$ より $t=0$．\\\\\n$t\\geqq\\dfrac12$ では，$t+1=2$ より $t=1$．\\\\\nよって $\\boldsymbol{t=-4,\\ -3\\leqq t\\leqq0,\\ t=1}$．"
    }
   ],
   "idea": {
@@ -487,7 +509,27 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "y=abs(abs(x)-2)",
+     "(-2,0)",
+     "(0,2)",
+     "(2,0)",
+     "y=3/2"
+    ],
+    "view": [
+     -6,
+     6,
+     -1,
+     5
+    ],
+    "title": "$y=\\bigl||x|-2\\bigr|$ のグラフ",
+    "note": "W 形の折れ線．$x=0$ で極大値 $2$．$t=-\\frac72$（区間 $-\\frac72\\leqq x\\leqq-\\frac12$）や $t=\\frac12$（区間 $\\frac12\\leqq x\\leqq\\frac72$）のとき，両端の値がともに $\\frac32$ になる．"
+   }
+  ]
  },
  {
   "id": "I-EXP-011",
@@ -508,7 +550,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $a=x,\\ b=-2y,\\ c=3$ とおくと $3abc=-18xy$ なので，与式 $=a^3+b^3+c^3-3abc$．\n\\[ \\text{与式}=(x-2y+3)(x^2+4y^2+9+2xy+6y-3x). \\]\n\n(2) $a=x-1,\\ b=x-2,\\ c=3-2x$ とおくと $a+b+c=0$ なので $a^3+b^3+c^3=3abc$．\nよって $3(x-1)(x-2)(3-2x)=0$，$\\boldsymbol{x=1,\\ 2,\\ \\dfrac32}$．\n\n(3) $c=1$ として $a^3+b^3+1-3ab=(a+b+1)\\cdot\\frac12\\{(a-b)^2+(b-1)^2+(1-a)^2\\}=0$．\n$a+b+1=0$ または $a=b=1$．よって\\textbf{直線 $a+b=-1$ と点 $(1,1)$ をあわせた図形}．"
+    "tex": "(1) $a=x$，$b=-2y$，$c=3$ とおくと\n\\[a^3=x^3,\\quad b^3=-8y^3,\\quad c^3=27,\\quad 3abc=-18xy\\]\nなので\n\\[\\text{与式}=a^3+b^3+c^3-3abc\\]\n公式\n\\[a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)\\]\nを使うと\n\\[\\begin{aligned}\\text{与式}&=(x-2y+3)\\{x^2+4y^2+9-x\\cdot(-2y)-(-2y)\\cdot3-3x\\}\\\\&=(x-2y+3)(x^2+4y^2+9+2xy+6y-3x)\\end{aligned}\\]\n答えは $\\boldsymbol{(x-2y+3)(x^2+4y^2+9+2xy+6y-3x)}$．\n\n(2) $a=x-1$，$b=x-2$，$c=3-2x$ とおくと\n\\[a+b+c=0\\]\n公式より，$a+b+c=0$ のとき\n\\[a^3+b^3+c^3=3abc\\]\nなので，方程式は\n\\[3(x-1)(x-2)(3-2x)=0\\]\nよって $\\boldsymbol{x=1,\\ 2,\\ \\dfrac32}$．\n\n(3) $c=1$ とすると，$a^3+b^3+1=3ab$ は\n\\[a^3+b^3+1^3-3ab\\cdot1=0\\]\nとなる．公式と\n\\[a^2+b^2+c^2-ab-bc-ca=\\dfrac12\\{(a-b)^2+(b-c)^2+(c-a)^2\\}\\]\nを使うと\n\\[(a+b+1)\\cdot\\dfrac12\\{(a-b)^2+(b-1)^2+(1-a)^2\\}=0\\]\n$a,b$ は実数なので，第2の因数が $0$ になるのは $a=b=1$ のときだけである．\\\\\nよって\n\\[a+b+1=0\\quad\\text{または}\\quad a=b=1\\]\nしたがって\\\\\n\\textbf{直線 $a+b=-1$ と点 $(1,1)$ をあわせた図形}．"
    }
   ],
   "idea": {
@@ -556,7 +598,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "折れ目は $x=a,\\ a+3$．各区間の傾きは $x<a$ で $-1$，$a<x<a+3$ で $3$，$x>a+3$ で $1$．最小は $x=a$ での値 $-3$．\n\n(1) $a=0$：$f(x)=\\begin{cases}-x-3&(x\\leqq0)\\\\3x-3&(0\\leqq x\\leqq3)\\\\x+3&(x\\geqq3)\\end{cases}$．\n点 $(0,-3)$ を最下点とし，$(3,6)$ で傾きが3から1に変わる折れ線．\n\n(2)\n\\begin{itemize}\n  \\item $0\\leqq a\\leqq2$：$x=a$ が定義域内なので $m=-3$．\n  \\item $a>2$：$[0,2]$ は $x<a$ 側で減少．$m=f(2)=a-5$．\n  \\item $-3\\leqq a<0$：$[0,2]$ で増加，$0$ は $(a,a+3]$ 内なので $m=f(0)=-3a-3$．\n  \\item $a<-3$：$0>a+3$ なので $m=f(0)=3-a$．\n\\end{itemize}\n\\[ m(a)=\\begin{cases}3-a&(a\\leqq-3)\\\\-3a-3&(-3\\leqq a\\leqq0)\\\\-3&(0\\leqq a\\leqq2)\\\\a-5&(a\\geqq2)\\end{cases} \\]\n\n(3) $-3a-3=0\\Rightarrow a=-1$，$a-5=0\\Rightarrow a=5$（$3-a=0$ は $a\\leqq-3$ を満たさない）．$\\boldsymbol{a=-1,\\ 5}$．"
+    "tex": "$f(x)=2|x-a|-|x-a-3|$ の折れ目は $x=a$，$x=a+3$ である．\\\\\n各区間で絶対値をはずすと\n\\[f(x)=\\begin{cases}-x+a-3&(x\\leqq a)\\\\3x-3a-3&(a\\leqq x\\leqq a+3)\\\\x-a+3&(x\\geqq a+3)\\end{cases}\\]\n傾きは順に $-1,\\ 3,\\ 1$ である．\\\\\nよって，$f(x)$ は $x\\leqq a$ で減少，$x\\geqq a$ で増加し，最小値は $f(a)=-3$ である．\n\n(1) $a=0$ のとき\n\\[f(x)=\\begin{cases}-x-3&(x\\leqq0)\\\\3x-3&(0\\leqq x\\leqq3)\\\\x+3&(x\\geqq3)\\end{cases}\\]\nグラフは，点 $(0,-3)$ を最下点とし，点 $(3,6)$ で傾きが $3$ から $1$ に変わる折れ線である（図）．\n\n(2) 定義域 $0\\leqq x\\leqq2$ と，折れ目 $x=a,\\ a+3$ の位置関係で場合分けする．\n\n(i) $a\\leqq-3$ のとき\\\\\n$a+3\\leqq0$ なので，$0\\leqq x\\leqq2$ では $f(x)=x-a+3$ で，増加する．\n\\[m(a)=f(0)=3-a\\]\n\n(ii) $-3\\leqq a\\leqq0$ のとき\\\\\n$a\\leqq0\\leqq a+3$ なので，$0\\leqq x\\leqq2$ は $x\\geqq a$ の側にあり，$f(x)$ は増加する．\n\\[\\begin{aligned}m(a)&=f(0)\\\\&=-3a-3\\end{aligned}\\]\n\n(iii) $0\\leqq a\\leqq2$ のとき\\\\\n最小となる $x=a$ が定義域に含まれるので\n\\[m(a)=f(a)=-3\\]\n\n(iv) $a\\geqq2$ のとき\\\\\n$0\\leqq x\\leqq2\\leqq a$ なので，$f(x)=-x+a-3$ で，減少する．\n\\[m(a)=f(2)=a-5\\]\n\n以上より\n\\[\\boldsymbol{m(a)=\\begin{cases}3-a&(a\\leqq-3)\\\\-3a-3&(-3\\leqq a\\leqq0)\\\\-3&(0\\leqq a\\leqq2)\\\\a-5&(a\\geqq2)\\end{cases}}\\]\n\n(3) $m(a)=0$ となる $a$ を，(2) の各範囲で求める．\\\\\n$a\\leqq-3$ では，$3-a=0$ より $a=3$ で，範囲に合わない．\\\\\n$-3\\leqq a\\leqq0$ では，$-3a-3=0$ より $a=-1$ で，範囲に合う．\\\\\n$0\\leqq a\\leqq2$ では，$m(a)=-3\\neq0$．\\\\\n$a\\geqq2$ では，$a-5=0$ より $a=5$ で，範囲に合う．\\\\\nよって $\\boldsymbol{a=-1,\\ 5}$．"
    }
   ],
   "idea": {
@@ -584,7 +626,26 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "y=2abs(x)-abs(x-3)",
+     "(0,-3)",
+     "(3,6)"
+    ],
+    "view": [
+     -5,
+     7,
+     -5,
+     9
+    ],
+    "free_aspect": true,
+    "title": "(1) $a=0$ のときの $y=f(x)$ のグラフ",
+    "note": "最下点 $(0,-3)$．傾きは $x<0$ で $-1$，$0<x<3$ で $3$，$x>3$ で $1$．"
+   }
+  ]
  },
  {
   "id": "I-EXP-013",
@@ -605,7 +666,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 分配法則より $(A\\cup B)\\cap(A\\cup\\overline{B})=A\\cup(B\\cap\\overline{B})=A\\cup\\varnothing=\\boldsymbol{A}$．\n$(A\\cap B)\\cup(\\overline{A}\\cap B)=(A\\cup\\overline{A})\\cap B=B$ なので，全体は $B\\cup(A\\cap\\overline{B})=(B\\cup A)\\cap(B\\cup\\overline{B})=\\boldsymbol{A\\cup B}$．\n\n(2) 左辺は「$A,B$ のちょうど一方に属する要素」の集合で，$A\\cup B$ から $A\\cap B$ を除いたもの．\nよって等号が成り立つ $\\iff$ $\\boldsymbol{A\\cap B=\\varnothing}$．\n\n(3) $n(A)=15,\\ n(B)=10$，$A\\cap B$ は12の倍数で $n(A\\cap B)=5$．\n求める個数 $=n(A)+n(B)-2n(A\\cap B)=15+10-10=\\boldsymbol{15}$．"
+    "tex": "(1) 1つ目は，分配法則を使うと\n\\[\\begin{aligned}(A\\cup B)\\cap(A\\cup\\overline{B})&=A\\cup(B\\cap\\overline{B})\\\\&=A\\cup\\varnothing\\\\&=A\\end{aligned}\\]\nよって 1つ目は $\\boldsymbol{A}$．\n\n2つ目は，まず前の2つをまとめると\n\\[\\begin{aligned}(A\\cap B)\\cup(\\overline{A}\\cap B)&=(A\\cup\\overline{A})\\cap B\\\\&=U\\cap B\\\\&=B\\end{aligned}\\]\nよって\n\\[\\begin{aligned}\\text{与式}&=B\\cup(A\\cap\\overline{B})\\\\&=(B\\cup A)\\cap(B\\cup\\overline{B})\\\\&=(A\\cup B)\\cap U\\\\&=A\\cup B\\end{aligned}\\]\nよって 2つ目は $\\boldsymbol{A\\cup B}$．\n\n(2) 左辺は「$A,B$ のちょうど一方に属する要素」の集合である．\\\\\nこれは，$A\\cup B$ から $A\\cap B$ を除いたものである．\\\\\nよって，左辺が $A\\cup B$ と等しくなるのは，除く部分がないときで\\\\\n$\\boldsymbol{A\\cap B=\\varnothing}$．\n\n(3) 1から60までで，\\\\\n4の倍数は $60\\div4=15$ 個なので，$n(A)=15$．\\\\\n6の倍数は $60\\div6=10$ 個なので，$n(B)=10$．\\\\\n$A\\cap B$ は12の倍数全体で，$n(A\\cap B)=60\\div12=5$．\\\\\n求める集合は，$A$ と $B$ から共通部分をそれぞれ除いて合わせたものなので\n\\[\\begin{aligned}\\text{求める個数}&=\\{n(A)-n(A\\cap B)\\}+\\{n(B)-n(A\\cap B)\\}\\\\&=(15-5)+(10-5)\\\\&=15\\end{aligned}\\]\nよって $\\boldsymbol{15}$．"
    }
   ],
   "idea": {
@@ -653,7 +714,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "A のみ，B のみ，C のみ，AB のみ，AC のみ，BC のみ，ABC，どれも買わない人数をそれぞれ $a,b,c,p,q,r,s,t\\ (\\geqq0)$ とする．\n1種類だけ買った人数を $x_1=a+b+c$，ちょうど2種類を $x_2=p+q+r$，3種類を $x_3=s$ とすると\n\\[ x_1+x_2+x_3+t=100,\\qquad x_1+2x_2+3x_3=60+70+80=210. \\]\n\n(1) 最小：$2\\times$（第1式）$-$（第2式）より $x_1+2t-x_3=-10$，よって $x_3=x_1+2t+10\\geqq10$．\n$x_1=t=0,\\ x_2=90,\\ x_3=10$ は，$p=20,\\ q=30,\\ r=40,\\ s=10$ で実現できる．最小値 $\\boldsymbol{10}$．\n最大：$s\\leqq60$（A の人数）．$s=60$ のとき $r=10$，$c=10$，$t=20$ などで実現できる．最大値 $\\boldsymbol{60}$．\n\n(2) $k=x_2+x_3$ とおく．$x_1\\leqq100-k$ なので $210=x_1+2x_2+3x_3\\leqq(100-k)+3k=100+2k$，$k\\geqq55$．\n$s=55,\\ a=5,\\ b=15,\\ c=25$（他は0）で A $=60$，B $=70$，C $=80$ となり実現できる．最小値 $\\boldsymbol{55}$．"
+    "tex": "各領域の人数を次のようにおく（すべて $0$ 以上の整数）．\\\\\nA のみ $a$，B のみ $b$，C のみ $c$，\\\\\nA と B のみ $p$，A と C のみ $q$，B と C のみ $r$，\\\\\n3種類すべて $s$，どれも買わない $t$．\\\\\n1種類だけ買った人数を $x_1$，ちょうど2種類を $x_2$，3種類を $x_3$ とすると\n\\[x_1=a+b+c,\\quad x_2=p+q+r,\\quad x_3=s\\]\n人数の合計は $100$ なので\n\\[x_1+x_2+x_3+t=100\\]\n買った商品の延べ数は $60+70+80=210$ なので\n\\[x_1+2x_2+3x_3=210\\]\n\n(1) まず最小値を求める．\\\\\n1つ目の式の2倍から2つ目の式を引くと\n\\[\\begin{aligned}x_1-x_3+2t&=200-210\\\\x_3&=x_1+2t+10\\end{aligned}\\]\n$x_1\\geqq0$，$t\\geqq0$ なので，$x_3\\geqq10$．\\\\\n逆に，$p=20,\\ q=30,\\ r=40,\\ s=10$（他は $0$）とすると\n\\[\\begin{aligned}\\text{A}&:\\ p+q+s=60\\\\\\text{B}&:\\ p+r+s=70\\\\\\text{C}&:\\ q+r+s=80\\end{aligned}\\]\nで，合計も $100$ 人となり，条件を満たす．\\\\\nよって 最小値は $\\boldsymbol{10}$．\n\n次に最大値を求める．\\\\\n3種類すべてを買った人は A を買っているので，$s\\leqq60$．\\\\\n逆に，$s=60,\\ r=10,\\ c=10,\\ t=20$（他は $0$）とすると\n\\[\\begin{aligned}\\text{A}&:\\ s=60\\\\\\text{B}&:\\ r+s=70\\\\\\text{C}&:\\ c+r+s=80\\end{aligned}\\]\nで，合計も $60+10+10+20=100$ 人となり，条件を満たす．\\\\\nよって 最大値は $\\boldsymbol{60}$．\n\n(2) 2種類以上を買った人数を $k=x_2+x_3$ とおく．\\\\\n1つ目の式より，$x_1=100-k-t\\leqq100-k$ なので\n\\[\\begin{aligned}210&=x_1+2x_2+3x_3\\\\&\\leqq x_1+3(x_2+x_3)\\\\&\\leqq(100-k)+3k\\\\&=100+2k\\end{aligned}\\]\nよって $k\\geqq55$．\\\\\n逆に，$s=55,\\ a=5,\\ b=15,\\ c=25$（他は $0$）とすると，\\\\\nA は $60$ 人，B は $70$ 人，C は $80$ 人，合計 $100$ 人となり，条件を満たす．\\\\\nこのとき $k=55$ である．\\\\\nよって 最小値は $\\boldsymbol{55}$．"
    }
   ],
   "idea": {
@@ -701,7 +762,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$A=[1,3]$，$B=(a-2,\\ a+2)$（開区間）．\n\n(1) $a-2<1$ かつ $3<a+2$ より $\\boldsymbol{1<a<3}$．\n\n(2) $a+2\\leqq1$ または $a-2\\geqq3$ より $\\boldsymbol{a\\leqq-1,\\ a\\geqq5}$．\n\n(3) $A$ に含まれる整数は $1,2,3$．$B$ は長さ4の開区間なので，2だけを含んで1，3を含まないことはない．\n\\begin{itemize}\n  \\item 1だけ：$1\\in B$ かつ $2\\notin B$．$a-2<1<a+2$ かつ $a+2\\leqq2$ より $-1<a\\leqq0$．\n  \\item 3だけ：$3\\in B$ かつ $2\\notin B$．$a-2<3<a+2$ かつ $a-2\\geqq2$ より $4\\leqq a<5$．\n\\end{itemize}\nよって $\\boldsymbol{-1<a\\leqq0,\\ 4\\leqq a<5}$．"
+    "tex": "$x^2-4x+3=(x-1)(x-3)\\leqq0$ より\n\\[A=\\{x\\mid 1\\leqq x\\leqq3\\}\\]\n$|x-a|<2$ より $-2<x-a<2$ なので\n\\[B=\\{x\\mid a-2<x<a+2\\}\\]\n$B$ は端点を含まないことに注意する．\n\n(1) $A\\subset B$ となる条件は\n\\[a-2<1\\quad\\text{かつ}\\quad3<a+2\\]\nすなわち $a<3$ かつ $a>1$．\\\\\nよって $\\boldsymbol{1<a<3}$．\n\n(2) $A\\cap B=\\varnothing$ となるのは，$B$ が $A$ の左側か右側にあるときで\n\\[a+2\\leqq1\\quad\\text{または}\\quad a-2\\geqq3\\]\nよって $\\boldsymbol{a\\leqq-1,\\ a\\geqq5}$．\n\n(3) $A$ に含まれる整数は $1,2,3$ である．\\\\\n$B$ は長さ $4$ の開区間である．\\\\\n$2\\in B$ かつ $1\\notin B$ なら，$a-2\\geqq1$ より $a+2\\geqq5$ で，$3\\in B$ となる．\\\\\nよって，$1$ と $3$ を含まずに $2$ だけを含むことはない．\\\\\n$1$ だけを含む場合と，$3$ だけを含む場合を考える．\n\n(i) $1$ だけを含むとき\\\\\n$1\\in B$ かつ $2\\notin B$ であればよい（このとき $3\\notin B$）．\n\\[a-2<1<a+2\\quad\\text{かつ}\\quad a+2\\leqq2\\]\n$-1<a<3$ かつ $a\\leqq0$ より\n\\[-1<a\\leqq0\\]\n\n(ii) $3$ だけを含むとき\\\\\n$3\\in B$ かつ $2\\notin B$ であればよい（このとき $1\\notin B$）．\n\\[a-2<3<a+2\\quad\\text{かつ}\\quad a-2\\geqq2\\]\n$1<a<5$ かつ $a\\geqq4$ より\n\\[4\\leqq a<5\\]\n\n以上より $\\boldsymbol{-1<a\\leqq0,\\ 4\\leqq a<5}$．"
    }
   ],
   "idea": {
@@ -749,7 +810,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x>1,\\ y>1\\Rightarrow x+y>2,\\ xy>1$ は真．逆は $x=\\frac12,\\ y=3$ が反例．\\textbf{必要条件であるが十分条件でない}．\n\n(2) $(x-1)(y-1)>0$ は「$x>1$ かつ $y>1$」または「$x<1$ かつ $y<1$」．後者では $x+y<2$ なので，$x+y>2$ と合わせると前者のみ．逆も成り立つ．\\textbf{必要十分条件}．\n\n(3) $x^2+y^2+z^2-xy-yz-zx=\\frac12\\{(x-y)^2+(y-z)^2+(z-x)^2\\}$ なので，$=0\\iff x=y=z$．\\textbf{必要十分条件}．\n\n(4) $x>|y|\\Rightarrow x^2>y^2$ は真．逆は $x=-2,\\ y=0$ が反例．\\textbf{必要条件であるが十分条件でない}．"
+    "tex": "(1) 「$x>1$ かつ $y>1$」ならば\n\\[x+y>2,\\qquad xy>1\\]\nが成り立つ．\\\\\n逆に，$x=\\dfrac12,\\ y=3$ は\n\\[x+y=\\dfrac72>2,\\qquad xy=\\dfrac32>1\\]\nを満たすが，$x>1$ でない．\\\\\nよって \\textbf{必要条件であるが十分条件でない}．\n\n(2) $(x-1)(y-1)>0$ は\\\\\n「$x>1$ かつ $y>1$」または「$x<1$ かつ $y<1$」\\\\\nと同値である．\\\\\n後者では $x+y<2$ となるので，$x+y>2$ と合わせると，前者だけが残る．\\\\\n逆に，$x>1$ かつ $y>1$ ならば，$x+y>2$ かつ $(x-1)(y-1)>0$ が成り立つ．\\\\\nよって \\textbf{必要十分条件}．\n\n(3)\n\\[x^2+y^2+z^2-xy-yz-zx=\\dfrac12\\{(x-y)^2+(y-z)^2+(z-x)^2\\}\\]\nなので\n\\[\\begin{aligned}x^2+y^2+z^2=xy+yz+zx&\\iff(x-y)^2+(y-z)^2+(z-x)^2=0\\\\&\\iff x=y=z\\end{aligned}\\]\nよって \\textbf{必要十分条件}．\n\n(4) $x>|y|$ ならば，$x>|y|\\geqq0$ なので\n\\[x^2>|y|^2=y^2\\]\n逆に，$x=-2,\\ y=0$ は $x^2>y^2$ を満たすが，$x>|y|$ でない．\\\\\nよって \\textbf{必要条件であるが十分条件でない}．"
    }
   ],
   "idea": {
@@ -793,7 +854,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 正方形 $|x|+|y|\\leqq1$ に円板 $x^2+y^2\\leqq r^2$ が含まれればよい．原点と辺 $x+y=1$ の距離は $\\frac1{\\sqrt2}$ なので，$r$ の最大値は $\\boldsymbol{\\dfrac{\\sqrt2}{2}}$．\n\n(2) 円板 $x^2+y^2\\leqq1$ が正方形 $|x|+|y|\\leqq k$ に含まれればよい．円板上で $(|x|+|y|)^2=x^2+y^2+2|x||y|\\leqq2(x^2+y^2)\\leqq2$（$2|x||y|\\leqq x^2+y^2$ による）より $|x|+|y|\\leqq\\sqrt2$ で，$x=y=\\frac{1}{\\sqrt2}$ のとき等号．よって $|x|+|y|$ の最大値は $\\sqrt2$．$k$ の最小値は $\\boldsymbol{\\sqrt2}$．\n\n(3) 円板上のすべての点で $a\\geqq x^2-y$ となればよい．円板上では $x^2\\leqq1-y^2$ なので\n$x^2-y\\leqq1-y^2-y=-\\bigl(y+\\frac12\\bigr)^2+\\frac54\\leqq\\frac54$ で，等号は $y=-\\frac12,\\ x=\\pm\\frac{\\sqrt3}{2}$（円板上の点）．よって最大値 $\\frac54$．よって $\\boldsymbol{a\\geqq\\dfrac54}$．"
+    "tex": "(1) $x^2+y^2\\leqq r^2$ は，原点中心，半径 $r$ の円板を表す．\\\\\n$|x|+|y|\\leqq1$ は，4点 $(\\pm1,0)$，$(0,\\pm1)$ を頂点とする正方形を表す．\\\\\n十分条件となるのは，円板が正方形に含まれるときである．\\\\\n原点と辺 $x+y=1$ の距離は\n\\[\\dfrac{|0+0-1|}{\\sqrt{1^2+1^2}}=\\dfrac1{\\sqrt2}\\]\nなので，条件は $r\\leqq\\dfrac1{\\sqrt2}$．\\\\\nよって $r$ の最大値は $\\boldsymbol{\\dfrac{\\sqrt2}{2}}$．\n\n(2) 必要条件となるのは，円板 $x^2+y^2\\leqq1$ が正方形 $|x|+|y|\\leqq k$ に含まれるときである．\\\\\nすなわち，円板上での $|x|+|y|$ の最大値が $k$ 以下であればよい．\\\\\n$2|x||y|\\leqq x^2+y^2$ を使うと，円板上で\n\\[\\begin{aligned}(|x|+|y|)^2&=x^2+y^2+2|x||y|\\\\&\\leqq2(x^2+y^2)\\\\&\\leqq2\\end{aligned}\\]\nよって $|x|+|y|\\leqq\\sqrt2$．\\\\\n等号は $x=y=\\dfrac1{\\sqrt2}$ のとき成り立つ．\\\\\nよって，$|x|+|y|$ の最大値は $\\sqrt2$ で，$k$ の最小値は $\\boldsymbol{\\sqrt2}$．\n\n(3) 円板 $x^2+y^2\\leqq1$ のすべての点で $y\\geqq x^2-a$，すなわち\n\\[a\\geqq x^2-y\\]\nが成り立てばよい．\\\\\n円板上では $x^2\\leqq1-y^2$ なので\n\\[\\begin{aligned}x^2-y&\\leqq1-y^2-y\\\\&=-\\Bigl(y+\\dfrac12\\Bigr)^2+\\dfrac54\\\\&\\leqq\\dfrac54\\end{aligned}\\]\n等号は $y=-\\dfrac12$，$x=\\pm\\dfrac{\\sqrt3}{2}$ のとき成り立ち，これは円板上の点である．\\\\\nよって，$x^2-y$ の最大値は $\\dfrac54$．\\\\\nしたがって $\\boldsymbol{a\\geqq\\dfrac54}$．"
    }
   ],
   "idea": {
@@ -841,7 +902,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1)\n\\begin{itemize}\n  \\item もとの命題：\\textbf{偽}．反例 $x=\\sqrt2,\\ y=-\\sqrt2$（$x+y=0,\\ xy=-2$）．\n  \\item 逆「$x,y$ がともに有理数ならば，$x+y,\\ xy$ はともに有理数」：\\textbf{真}．\n  \\item 裏「$x+y,\\ xy$ の少なくとも一方が無理数ならば，$x,y$ の少なくとも一方は無理数」：\\textbf{真}（逆の対偶）．\n  \\item 対偶「$x,y$ の少なくとも一方が無理数ならば，$x+y,\\ xy$ の少なくとも一方は無理数」：\\textbf{偽}（もとの命題と同じ反例）．\n\\end{itemize}\n\n(2) $x=\\frac{(x+y)+(x-y)}{2},\\ y=\\frac{(x+y)-(x-y)}{2}$ はともに有理数．\\textbf{真}．"
+    "tex": "(1) もとの命題：\\textbf{偽}．\\\\\n反例は $x=\\sqrt2,\\ y=-\\sqrt2$ である．\\\\\n$x+y=0$，$xy=-2$ はともに有理数だが，$x,y$ は無理数である．\n\n逆「$x,y$ がともに有理数ならば，$x+y,\\ xy$ はともに有理数である」：\\textbf{真}．\\\\\n有理数どうしの和・積は有理数だからである．\n\n裏「$x+y,\\ xy$ の少なくとも一方が無理数ならば，$x,y$ の少なくとも一方は無理数である」：\\textbf{真}．\\\\\n裏は逆の対偶なので，逆と真偽が一致する．\n\n対偶「$x,y$ の少なくとも一方が無理数ならば，$x+y,\\ xy$ の少なくとも一方は無理数である」：\\textbf{偽}．\\\\\n対偶はもとの命題と真偽が一致する．\\\\\nもとの命題と同じ反例 $x=\\sqrt2,\\ y=-\\sqrt2$ で偽となる．\n\n(2) $x+y$，$x-y$ が有理数ならば\n\\[x=\\dfrac{(x+y)+(x-y)}{2},\\qquad y=\\dfrac{(x+y)-(x-y)}{2}\\]\nはともに有理数である．\\\\\nよって \\textbf{真}．"
    }
   ],
   "idea": {
@@ -885,7 +946,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 「ある実数 $x$ が存在して，すべての実数 $y$ に対して $x^2-2axy+y^2\\geqq1$ が成り立つ」．\n\n(2) $x$ を固定すると $g(y)=y^2-2axy+x^2=(y-ax)^2+(1-a^2)x^2$ の最小値は $(1-a^2)x^2$．\nP が真 $\\iff$ すべての $x$ で $(1-a^2)x^2<1$ $\\iff$ $1-a^2\\leqq0$（$1-a^2>0$ なら $|x|$ を大きくとれば不成立）．\nよって $\\boldsymbol{a\\leqq-1,\\ a\\geqq1}$．\n\n(3) どの $y$ を選んでも，$x$ について $x^2-2ayx+y^2$ は $x\\to\\infty$ でいくらでも大きくなるので，ある $x$ で $\\geqq1$ となる．よって Q は常に偽．"
+    "tex": "(1) 「すべての $x$ に対して」の否定は「ある $x$ が存在して」となる．\\\\\n「ある $y$ が存在して」の否定は「すべての $y$ に対して」となる．\\\\\nよって P の否定は\\\\\n\\textbf{「ある実数 $x$ が存在して，すべての実数 $y$ に対して $x^2-2axy+y^2\\geqq1$ が成り立つ」}．\n\n(2) $x$ を固定して，$y$ の関数\n\\[\\begin{aligned}g(y)&=y^2-2axy+x^2\\\\&=(y-ax)^2+(1-a^2)x^2\\end{aligned}\\]\nを考える．\\\\\n$g(y)$ の最小値は $(1-a^2)x^2$ である．\\\\\n「ある $y$ で $g(y)<1$」となるのは，この最小値が $1$ より小さいときである．\\\\\nよって，P が真であることは，すべての実数 $x$ で\n\\[(1-a^2)x^2<1\\]\nが成り立つことと同値である．\n\n(i) $1-a^2\\leqq0$ のとき\\\\\n左辺は $0$ 以下なので，すべての $x$ で成り立つ．\n\n(ii) $1-a^2>0$ のとき\\\\\n$x^2\\geqq\\dfrac1{1-a^2}$ となる $x$ をとると，成り立たない．\n\n以上より，条件は\n\\[\\begin{aligned}1-a^2&\\leqq0\\\\a^2&\\geqq1\\end{aligned}\\]\nよって $\\boldsymbol{a\\leqq-1,\\ a\\geqq1}$．\n\n(3) どのような実数 $y$ を1つ選んでも，$x$ の2次式\n\\[x^2-2ayx+y^2\\]\nは $x^2$ の係数が正なので，$x\\to\\infty$ のとき限りなく大きくなる．\\\\\nよって，ある $x$ で\n\\[x^2-2ayx+y^2\\geqq1\\]\nとなり，「すべての $x$ に対して $x^2-2axy+y^2<1$」は成り立たない．\\\\\nこれはどの $y$ についてもいえるので，Q は $a$ の値によらず偽である．"
    }
   ],
   "idea": {
@@ -929,7 +990,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\log_23>0$．$\\log_23=\\frac mn$（$m,n$ は自然数）と仮定すると $3=2^{m/n}$，$3^n=2^m$．左辺は奇数，右辺は偶数なので矛盾．\n\n(2) $a+b\\sqrt2=-c\\sqrt3$ の両辺を2乗して $a^2+2b^2+2ab\\sqrt2=3c^2$．\n$ab\\neq0$ なら $\\sqrt2=\\frac{3c^2-a^2-2b^2}{2ab}$ が有理数となり矛盾．よって $ab=0$．\n\\begin{itemize}\n  \\item $a=0$：$2b^2=3c^2$．$b\\neq0$ なら $\\bigl(\\frac{3c}{b}\\bigr)^2=\\frac{9c^2}{b^2}=6$ より $\\sqrt6=\\bigl|\\frac{3c}{b}\\bigr|$ が有理数となり矛盾．よって $b=0$，すると $c=0$．\n  \\item $b=0$：$a^2=3c^2$．$c\\neq0$ なら $\\sqrt3=\\frac{|a|}{|c|}$ で矛盾．よって $a=c=0$．\n\\end{itemize}\n\n(3) $1+\\sqrt2$ について $(1+\\sqrt2)^3=1+3\\sqrt2+6+2\\sqrt2=7+5\\sqrt2$．\n実数の3乗根はただ1つなので $x+y\\sqrt2=1+\\sqrt2$，すなわち $(x-1)+(y-1)\\sqrt2=0$．$x,y$ は有理数なので $\\boldsymbol{x=1,\\ y=1}$．"
+    "tex": "(1) $3>1$ より，$\\log_23>0$ である．\\\\\n$\\log_23$ が有理数であると仮定すると，自然数 $m,n$ を用いて\n\\[\\log_23=\\dfrac mn\\]\nと表せる．このとき\n\\[\\begin{aligned}2^{\\frac mn}&=3\\\\2^m&=3^n\\end{aligned}\\]\n左辺は偶数，右辺は奇数なので，矛盾する．\\\\\nよって $\\log_23$ は無理数である．\n\n(2) $a+b\\sqrt2=-c\\sqrt3$ の両辺を2乗すると\n\\[\\begin{aligned}a^2+2ab\\sqrt2+2b^2&=3c^2\\\\2ab\\sqrt2&=3c^2-a^2-2b^2\\end{aligned}\\]\n$ab\\neq0$ と仮定すると\n\\[\\sqrt2=\\dfrac{3c^2-a^2-2b^2}{2ab}\\]\n右辺は有理数なので，$\\sqrt2$ が無理数であることに矛盾する．\\\\\nよって $ab=0$ である．\n\n(i) $a=0$ のとき\\\\\n$2b^2=3c^2$ となる．\\\\\n$b\\neq0$ と仮定すると\n\\[\\begin{aligned}\\Bigl(\\dfrac{3c}{b}\\Bigr)^2&=\\dfrac{3\\cdot3c^2}{b^2}\\\\&=\\dfrac{3\\cdot2b^2}{b^2}\\\\&=6\\end{aligned}\\]\nよって $\\sqrt6=\\Bigl|\\dfrac{3c}{b}\\Bigr|$ が有理数となり，矛盾する．\\\\\nしたがって $b=0$ で，$2b^2=3c^2$ より $c=0$．\n\n(ii) $b=0$ のとき\\\\\n$a^2=3c^2$ となる．\\\\\n$c\\neq0$ と仮定すると，$\\sqrt3=\\dfrac{|a|}{|c|}$ が有理数となり，矛盾する．\\\\\nしたがって $c=0$ で，$a^2=0$ より $a=0$．\n\n以上より，$a=b=c=0$ である．\n\n(3) $1+\\sqrt2$ を3乗すると\n\\[\\begin{aligned}(1+\\sqrt2)^3&=1+3\\sqrt2+3\\cdot2+2\\sqrt2\\\\&=7+5\\sqrt2\\end{aligned}\\]\n実数の3乗根はただ1つなので\n\\[x+y\\sqrt2=1+\\sqrt2\\]\nすなわち\n\\[(x-1)+(y-1)\\sqrt2=0\\]\n$y-1\\neq0$ なら $\\sqrt2=-\\dfrac{x-1}{y-1}$ が有理数となり，矛盾する．\\\\\nよって $y-1=0$ で，$x-1=0$ である．\\\\\n答えは $\\boldsymbol{x=1,\\ y=1}$．"
    }
   ],
   "idea": {
@@ -973,7 +1034,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$e_1=a+b+c$，$e_2=ab+bc+ca$，$e_3=abc$，$p_k=a^k+b^k+c^k$ とする．\n\n(1) $e_2=\\frac{1-3}2=-1$．$p_3=e_1^3-3e_1e_2+3e_3=1+3+3e_3=7$ より $\\boldsymbol{abc=1}$．\n$a,b,c$ は $t^3-e_1t^2+e_2t-e_3=0$ の解なので，各解について $t^4=e_1t^3-e_2t^2+e_3t$．これを $a,b,c$ について加えて $p_4=e_1p_3-e_2p_2+e_3p_1=7+3+1=\\boldsymbol{11}$．\n\n(2) $e_2=\\frac{x^2-2}2$，$p_3=x^3-3x\\cdot\\frac{x^2-2}2+3\\cdot\\frac23=2$ より $x^3-6x=0$．$x=\\boldsymbol{0,\\ \\pm\\sqrt6}$．\n（逆に，各 $x$ に対し $t^3-xt^2+e_2t-\\frac23=0$ の3解を $a,b,c$ とすればよい．）"
+    "tex": "$e_1=a+b+c$，$e_2=ab+bc+ca$，$e_3=abc$，$p_k=a^k+b^k+c^k$ とおく．\\\\\n次の関係を使う．\n\\[\\begin{aligned}p_2&=e_1^2-2e_2\\\\p_3&=e_1^3-3e_1e_2+3e_3\\end{aligned}\\]\n\n(1) $e_1=1$，$p_2=3$ より\n\\[\\begin{aligned}3&=1^2-2e_2\\\\e_2&=-1\\end{aligned}\\]\n$p_3=7$ より\n\\[\\begin{aligned}7&=1-3\\cdot1\\cdot(-1)+3e_3\\\\7&=4+3e_3\\\\e_3&=1\\end{aligned}\\]\nよって $\\boldsymbol{abc=1}$．\\\\\n次に，$a,b,c$ は3次方程式\n\\[t^3-e_1t^2+e_2t-e_3=0\\]\nの解なので，各解 $t$ について\n\\[t^4=e_1t^3-e_2t^2+e_3t\\]\nが成り立つ．これを $t=a,b,c$ について加えると\n\\[\\begin{aligned}p_4&=e_1p_3-e_2p_2+e_3p_1\\\\&=1\\cdot7-(-1)\\cdot3+1\\cdot1\\\\&=11\\end{aligned}\\]\nよって $a^4+b^4+c^4=\\boldsymbol{11}$．\n\n(2) $x=e_1$ である．$p_2=2$ より\n\\[\\begin{aligned}2&=x^2-2e_2\\\\e_2&=\\dfrac{x^2-2}{2}\\end{aligned}\\]\n$p_3=2$，$e_3=\\dfrac23$ より\n\\[\\begin{aligned}2&=x^3-3x\\cdot\\dfrac{x^2-2}{2}+3\\cdot\\dfrac23\\\\0&=-\\dfrac12x^3+3x\\\\0&=-\\dfrac12x(x^2-6)\\end{aligned}\\]\nよって $x=\\boldsymbol{0,\\ \\pm\\sqrt6}$．\\\\\n逆に，各 $x$ に対し，3次方程式\n\\[t^3-xt^2+\\dfrac{x^2-2}{2}t-\\dfrac23=0\\]\nの3つの解を $a,b,c$ とすれば，条件を満たす．"
    }
   ],
   "idea": {
@@ -1016,7 +1077,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $|x|+|y|<1$ の正方形は単位円の内部に含まれ，逆は $(0.6,0.6)$ が反例．\\textbf{(イ)}．\n\n(2) $x>1,y>1\\Rightarrow x+y>2,\\ xy>1$ は真．逆は $(x,y)=\\bigl(\\frac12,3\\bigr)$ が反例．\\textbf{(ア)}．\n\n(3) $(x-1)(y-1)>0$ なら $x-1,y-1$ は同符号，$x+y>2$ より両方正．逆も真．\\textbf{(ウ)}．\n\n(4) $(0,-1.5)$ は $x<1,y<1$ を満たすが $x^2+y^2<2$ でない．$(1.2,0)$ は $x^2+y^2<2$ だが $x<1$ でない．\\textbf{(エ)}．"
+    "tex": "(1) $|x|+|y|<1$ は，4点 $(\\pm1,0)$，$(0,\\pm1)$ を頂点とする正方形の内部を表す．\\\\\n$x^2+y^2<1$ は，単位円の内部を表す．\\\\\n$|x|+|y|<1$ ならば\n\\[x^2+y^2\\leqq(|x|+|y|)^2<1\\]\nなので，正方形の内部は円の内部に含まれる．\\\\\n逆に，$(x,y)=(0.6,\\ 0.6)$ は\n\\[x^2+y^2=0.72<1\\]\nを満たすが，$|x|+|y|=1.2$ なので $|x|+|y|<1$ を満たさない．\\\\\nよって \\textbf{(イ)}．\n\n(2) $x>1,\\ y>1$ ならば，$x+y>2,\\ xy>1$ は成り立つ．\\\\\n逆に，$(x,y)=\\Bigl(\\dfrac12,\\ 3\\Bigr)$ は\n\\[x+y=\\dfrac72>2,\\qquad xy=\\dfrac32>1\\]\nを満たすが，$x>1$ でない．\\\\\nよって \\textbf{(ア)}．\n\n(3) $(x-1)(y-1)>0$ ならば，$x-1$ と $y-1$ は同符号である．\\\\\n$x+y>2$ より $(x-1)+(y-1)>0$ なので，両方とも正である．\\\\\n逆に，$x>1$ かつ $y>1$ ならば，2つの条件はどちらも成り立つ．\\\\\nよって \\textbf{(ウ)}．\n\n(4) $(x,y)=(0,\\ -1.5)$ は $x<1$ かつ $y<1$ を満たすが\n\\[x^2+y^2=2.25\\geqq2\\]\nなので，$x^2+y^2<2$ を満たさない．\\\\\nよって，必要条件でない．\\\\\n$(x,y)=(1.2,\\ 0)$ は $x^2+y^2=1.44<2$ を満たすが，$x<1$ を満たさない．\\\\\nよって，十分条件でもない．\\\\\n答えは \\textbf{(エ)}．"
    }
   ],
   "idea": {
@@ -1059,7 +1120,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\sqrt2+\\sqrt3=r$（有理数）とすると $r^2=5+2\\sqrt6$，$\\sqrt6=\\frac{r^2-5}2$ が有理数となり矛盾．\n\n(2) $\\log_23>0$．$\\log_23=\\frac mn$（$m,n$ 正の整数）とすると $3^n=2^m$．左辺は奇数，右辺は偶数で矛盾．\n\n(3) $a=\\frac pq$（既約，$q>0$）とすると $p^3+pq^2+q^3=0$．$q^3=-p(p^2+q^2)$ より $p\\mid q^3$，既約から $p=\\pm1$．同様に $q\\mid p^3$ から $q=1$．\n$a=\\pm1$ だが，$1+1+1\\neq0$，$-1-1+1\\neq0$．よって $a$ は無理数．"
+    "tex": "(1) $\\sqrt2+\\sqrt3$ が有理数であると仮定し，$\\sqrt2+\\sqrt3=r$（$r$ は有理数）とおく．\\\\\n両辺を2乗すると\n\\[\\begin{aligned}r^2&=5+2\\sqrt6\\\\\\sqrt6&=\\dfrac{r^2-5}{2}\\end{aligned}\\]\n右辺は有理数なので，$\\sqrt6$ が無理数であることに矛盾する．\\\\\nよって $\\sqrt2+\\sqrt3$ は無理数である．\n\n(2) $3>1$ より，$\\log_23>0$ である．\\\\\n$\\log_23$ が有理数であると仮定すると，正の整数 $m,n$ を用いて\n\\[\\log_23=\\dfrac mn\\]\nと表せる．このとき\n\\[\\begin{aligned}2^{\\frac mn}&=3\\\\3^n&=2^m\\end{aligned}\\]\n左辺は奇数，右辺は偶数なので，矛盾する．\\\\\nよって $\\log_23$ は無理数である．\n\n(3) $a$ が有理数であると仮定し\n\\[a=\\dfrac pq\\]\n（$p,q$ は互いに素な整数，$q>0$）とおく．\\\\\n$a^3+a+1=0$ に代入して，両辺に $q^3$ を掛けると\n\\[p^3+pq^2+q^3=0\\]\nこれより\n\\[q^3=-p(p^2+q^2)\\]\nなので，$p$ は $q^3$ の約数である．\\\\\n$p,q$ は互いに素なので，$p=\\pm1$．\\\\\n同様に\n\\[p^3=-q(pq+q^2)\\]\nなので，$q$ は $p^3$ の約数である．\\\\\n$q>0$ で $p,q$ は互いに素なので，$q=1$．\\\\\nよって $a=\\pm1$ である．しかし\n\\[1^3+1+1=3\\neq0,\\qquad(-1)^3+(-1)+1=-1\\neq0\\]\nなので，矛盾する．\\\\\nよって $a$ は無理数である．"
    }
   ],
   "idea": {
@@ -1101,7 +1162,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 帰納法：$(a\\sqrt3+b\\sqrt2)(\\sqrt3+\\sqrt2)=(3a+2b)+(a+b)\\sqrt6$，$(a+b\\sqrt6)(\\sqrt3+\\sqrt2)=(a+2b)\\sqrt3+(a+3b)\\sqrt2$．\n同じ計算で $\\sqrt2\\to-\\sqrt2$ としたものが成り立つので，$(\\sqrt3-\\sqrt2)^n=\\boldsymbol{a_n\\sqrt3-b_n\\sqrt2}$（$n$ 奇数），$\\boldsymbol{a_n-b_n\\sqrt6}$（$n$ 偶数）．\n\n(2) 積をとると $(\\sqrt3+\\sqrt2)^n(\\sqrt3-\\sqrt2)^n=1$：奇数なら $3a_n^2-2b_n^2=1$，偶数なら $a_n^2-6b_n^2=1$．\n$m_n=3a_n^2$（奇数），$a_n^2$（偶数）とすれば $(\\sqrt3-\\sqrt2)^n=\\sqrt{m_n}-\\sqrt{m_n-1}$．"
+    "tex": "(1) $n$ についての数学的帰納法で示す．\\\\\n$n=1$ のとき，$(\\sqrt3+\\sqrt2)^1=1\\cdot\\sqrt3+1\\cdot\\sqrt2$ で，$a_1=b_1=1$ とすればよい．\\\\\n$n=k$ で成り立つとして，$n=k+1$ のときを考える．\n\n(i) $k$ が奇数のとき\\\\\n$(\\sqrt3+\\sqrt2)^k=a_k\\sqrt3+b_k\\sqrt2$ なので\n\\[\\begin{aligned}(\\sqrt3+\\sqrt2)^{k+1}&=(a_k\\sqrt3+b_k\\sqrt2)(\\sqrt3+\\sqrt2)\\\\&=3a_k+a_k\\sqrt6+b_k\\sqrt6+2b_k\\\\&=(3a_k+2b_k)+(a_k+b_k)\\sqrt6\\end{aligned}\\]\n$a_{k+1}=3a_k+2b_k$，$b_{k+1}=a_k+b_k$ は自然数なので，$n=k+1$（偶数）でも成り立つ．\n\n(ii) $k$ が偶数のとき\\\\\n$(\\sqrt3+\\sqrt2)^k=a_k+b_k\\sqrt6$ なので\n\\[\\begin{aligned}(\\sqrt3+\\sqrt2)^{k+1}&=(a_k+b_k\\sqrt6)(\\sqrt3+\\sqrt2)\\\\&=a_k\\sqrt3+a_k\\sqrt2+3b_k\\sqrt2+2b_k\\sqrt3\\\\&=(a_k+2b_k)\\sqrt3+(a_k+3b_k)\\sqrt2\\end{aligned}\\]\n$a_{k+1}=a_k+2b_k$，$b_{k+1}=a_k+3b_k$ は自然数なので，$n=k+1$（奇数）でも成り立つ．\n\n以上より，すべての自然数 $n$ で成り立つ．\\\\\n次に，上の計算で $\\sqrt2$ を $-\\sqrt2$ に置き換えると，$\\sqrt6$ は $-\\sqrt6$ に変わり\n\\[\\begin{aligned}(a_k\\sqrt3-b_k\\sqrt2)(\\sqrt3-\\sqrt2)&=(3a_k+2b_k)-(a_k+b_k)\\sqrt6\\\\(a_k-b_k\\sqrt6)(\\sqrt3-\\sqrt2)&=(a_k+2b_k)\\sqrt3-(a_k+3b_k)\\sqrt2\\end{aligned}\\]\nこれらは (i)(ii) と同じ漸化式なので，帰納法により\\\\\n$n$ が奇数のとき $(\\sqrt3-\\sqrt2)^n=\\boldsymbol{a_n\\sqrt3-b_n\\sqrt2}$，\\\\\n$n$ が偶数のとき $(\\sqrt3-\\sqrt2)^n=\\boldsymbol{a_n-b_n\\sqrt6}$．\n\n(2) $(\\sqrt3+\\sqrt2)(\\sqrt3-\\sqrt2)=3-2=1$ なので\n\\[(\\sqrt3+\\sqrt2)^n(\\sqrt3-\\sqrt2)^n=1\\]\n\n(i) $n$ が奇数のとき\\\\\nここで (1) より\n\\[\\begin{aligned}(a_n\\sqrt3+b_n\\sqrt2)(a_n\\sqrt3-b_n\\sqrt2)&=1\\\\3a_n^2-2b_n^2&=1\\end{aligned}\\]\n$m_n=3a_n^2$ とおくと，$m_n$ は自然数で，$m_n-1=2b_n^2$ である．\\\\\n$a_n,b_n>0$ なので，$a_n\\sqrt3=\\sqrt{m_n}$，$b_n\\sqrt2=\\sqrt{m_n-1}$ となり\n\\[(\\sqrt3-\\sqrt2)^n=\\sqrt{m_n}-\\sqrt{m_n-1}\\]\n\n(ii) $n$ が偶数のとき\\\\\nここで (1) より\n\\[\\begin{aligned}(a_n+b_n\\sqrt6)(a_n-b_n\\sqrt6)&=1\\\\a_n^2-6b_n^2&=1\\end{aligned}\\]\n$m_n=a_n^2$ とおくと，$m_n$ は自然数で，$m_n-1=6b_n^2$ である．\\\\\n$a_n,b_n>0$ なので，$a_n=\\sqrt{m_n}$，$b_n\\sqrt6=\\sqrt{m_n-1}$ となり\n\\[(\\sqrt3-\\sqrt2)^n=\\sqrt{m_n}-\\sqrt{m_n-1}\\]\n\n以上より，示された．"
    }
   ],
   "idea": {
@@ -1144,7 +1205,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $y=(\\sqrt2-1)x+3-2\\sqrt2$，$y+x-3=\\sqrt2(x-2)$．格子点なら左辺は整数で，$x=2$，$y=1$．$\\boldsymbol{(2,1)}$．\n\n(2) 格子点を通る直線の傾き（または縦）は有理数か縦．$\\tan(\\theta_1-\\theta_2)=\\frac{m_1-m_2}{1+m_1m_2}$ は有理数（縦の場合も $\\frac1{m}$ 型で有理数）．$\\tan30^\\circ=\\frac1{\\sqrt3}$ は無理数なので不可．\n$45^\\circ$ の例：$y=0$ と $y=x$．"
+    "tex": "(1) 傾きの分母を有理化すると\n\\[\\dfrac1{\\sqrt2+1}=\\sqrt2-1\\]\nなので，直線の式は\n\\[y=(\\sqrt2-1)x+3-2\\sqrt2\\]\n$\\sqrt2$ を含む項を右辺に集めると\n\\[\\begin{aligned}y&=\\sqrt2x-x+3-2\\sqrt2\\\\y+x-3&=\\sqrt2(x-2)\\end{aligned}\\]\n格子点 $(x,y)$ を通るとすると，左辺は整数である．\\\\\n$x\\neq2$ とすると\n\\[\\sqrt2=\\dfrac{y+x-3}{x-2}\\]\nとなり，右辺は有理数なので，$\\sqrt2$ が無理数であることに矛盾する．\\\\\nよって $x=2$ で，このとき $y+2-3=0$ より $y=1$．\\\\\n求める格子点は $\\boldsymbol{(2,1)}$．\n\n(2) 原点と，原点以外の格子点 $(m,n)$ を通る直線を考える．\\\\\n$m\\neq0$ のとき，傾きは $\\dfrac nm$ で有理数である．\\\\\n$m=0$ のとき，直線は $y$ 軸（縦の直線）である．\n\n$l,m$ のなす角を $\\theta$ とし，$\\tan\\theta$ を調べる．\n\n(i) $l,m$ がどちらも縦でないとき\\\\\n傾きを $m_1,m_2$（有理数）とすると，$1+m_1m_2\\neq0$ のとき\n\\[\\tan\\theta=\\left|\\dfrac{m_1-m_2}{1+m_1m_2}\\right|\\]\nで，これは有理数である．\\\\\n$1+m_1m_2=0$ のときは $\\theta=90^\\circ$ である．\n\n(ii) 一方が縦のとき\\\\\n他方の傾きを $m_2$ とすると，$m_2\\neq0$ のとき\n\\[\\tan\\theta=\\left|\\dfrac1{m_2}\\right|\\]\nで，これも有理数である．\\\\\n$m_2=0$ のときは $\\theta=90^\\circ$ である．\n\n一方，$\\theta=30^\\circ$ なら\n\\[\\tan30^\\circ=\\dfrac1{\\sqrt3}\\]\nで，$\\sqrt3$ が無理数なのでこれは無理数である．\\\\\nこれは (i)(ii) のどの場合とも合わない．\\\\\nよって，$l,m$ のなす角は $30^\\circ$ にならない．\n\n$45^\\circ$ になる例としては，格子点 $(1,0)$ を通る $y=0$ と，格子点 $(1,1)$ を通る $y=x$ がある．\\\\\nよって 例は $\\boldsymbol{y=0}$ と $\\boldsymbol{y=x}$．"
    }
   ],
   "idea": {
@@ -1191,7 +1252,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $u=\\sqrt[3]{\\sqrt{28/27}+1}$，$v=\\sqrt[3]{\\sqrt{28/27}-1}$ とすると $u^3-v^3=2$，$uv=\\sqrt[3]{\\frac{28}{27}-1}=\\frac13$．\n$c^3=u^3-v^3-3uvc=2-c$，$c^3+c-2=(c-1)(c^2+c+2)=0$．$c$ は実数なので $\\boldsymbol{c=1}$．\n\n(2) 同様に $uv=\\frac14$，$a^3=2-\\frac34a$，$\\boldsymbol{4a^3+3a-8=0}$．$a$ が有理数であると仮定し，$a=\\frac pq$（$p,q$ は互いに素な整数，$q>0$）とおくと $4p^3+3pq^2-8q^3=0$．$p$ は $8q^3$ の約数で $q$ と互いに素だから $p$ は $8$ の約数，$q$ は $4p^3$ の約数で $p$ と互いに素だから $q$ は $4$ の約数．\n一方 $f(x)=4x^3+3x-8$ は $f'(x)=12x^2+3>0$ より単調増加で，$f(1)=-1<0$，$f\\bigl(\\frac54\\bigr)=\\frac{125}{16}+\\frac{15}4-8=\\frac{57}{16}>0$ だから，実数解 $a$ はただ1つで $1<a<\\frac54$．ところが $\\frac pq$（$p\\mid8$，$q\\mid4$）の形の正の数は $\\frac14,\\frac12,1,2,4,8$ であり，いずれも $1<x<\\frac54$ に属さない．これは矛盾．よって $a$ は有理数でない．"
+    "tex": "(1) 次のようにおく．\n\\[u=\\sqrt[3]{\\sqrt{\\dfrac{28}{27}}+1},\\qquad v=\\sqrt[3]{\\sqrt{\\dfrac{28}{27}}-1}\\]\nすると $c=u-v$ で\n\\[u^3-v^3=\\Bigl(\\sqrt{\\dfrac{28}{27}}+1\\Bigr)-\\Bigl(\\sqrt{\\dfrac{28}{27}}-1\\Bigr)=2\\]\nまた\n\\[uv=\\sqrt[3]{\\dfrac{28}{27}-1}=\\sqrt[3]{\\dfrac1{27}}=\\dfrac13\\]\n$(u-v)^3=u^3-v^3-3uv(u-v)$ なので\n\\[\\begin{aligned}c^3&=2-3\\cdot\\dfrac13\\cdot c\\\\&=2-c\\end{aligned}\\]\nよって\n\\[\\begin{aligned}c^3+c-2&=0\\\\(c-1)(c^2+c+2)&=0\\end{aligned}\\]\n$c^2+c+2=0$ は判別式が $1-8<0$ で実数解をもたない．\\\\\n$c$ は実数なので $\\boldsymbol{c=1}$ で，$c$ は整数である．\n\n(2) 同様に\n\\[u=\\sqrt[3]{\\sqrt{\\dfrac{65}{64}}+1},\\qquad v=\\sqrt[3]{\\sqrt{\\dfrac{65}{64}}-1}\\]\nとおくと，$a=u-v$，$u^3-v^3=2$ で\n\\[uv=\\sqrt[3]{\\dfrac{65}{64}-1}=\\sqrt[3]{\\dfrac1{64}}=\\dfrac14\\]\nよって\n\\[\\begin{aligned}a^3&=u^3-v^3-3uv(u-v)\\\\&=2-\\dfrac34a\\end{aligned}\\]\n両辺を $4$ 倍して整理すると\n\\[\\boldsymbol{4a^3+3a-8=0}\\]\nしたがって $a$ は整数係数の3次方程式の解である．\n\n次に，$a$ が有理数であると仮定する．\\\\\n$a=\\dfrac pq$（$p,q$ は互いに素な整数，$q>0$）とおき，代入して $q^3$ を掛けると\n\\[4p^3+3pq^2-8q^3=0\\]\n$8q^3=p(4p^2+3q^2)$ なので，$p$ は $8q^3$ の約数である．\\\\\n$p$ と $q$ は互いに素なので，$p$ は $8$ の約数である．\\\\\nまた $4p^3=q(8q^2-3pq)$ なので，$q$ は $4p^3$ の約数である．\\\\\n同様に，$q$ は $4$ の約数である．\n\n一方，$f(x)=4x^3+3x-8$ とおくと\n\\[f'(x)=12x^2+3>0\\]\nなので，$f(x)$ は単調に増加する．\\\\\nさらに\n\\[\\begin{aligned}f(1)&=4+3-8=-1<0\\\\f\\Bigl(\\dfrac54\\Bigr)&=\\dfrac{125}{16}+\\dfrac{15}4-8=\\dfrac{57}{16}>0\\end{aligned}\\]\nよって，実数解 $a$ はただ1つで\n\\[1<a<\\dfrac54\\]\nところが，$p\\mid8$，$q\\mid4$ である正の数 $\\dfrac pq$ は\n\\[\\dfrac14,\\ \\dfrac12,\\ 1,\\ 2,\\ 4,\\ 8\\]\nであり，どれも $1<x<\\dfrac54$ に入らない．\\\\\nこれは矛盾である．\\\\\nよって，$a$ は有理数でない．"
    }
   ],
   "idea": {
@@ -1238,7 +1299,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$(x+y+z)(-x+y+z)=(y+z)^2-x^2$，$(x-y+z)(x+y-z)=x^2-(y-z)^2$ と組み合わせて\n与式 $=x^2\\{(y+z)^2+(y-z)^2\\}-x^4-(y^2-z^2)^2=2x^2y^2+2z^2x^2-x^4-y^4+2y^2z^2-z^4$\n$=2(x^2y^2+y^2z^2+z^2x^2)-(x^4+y^4+z^4)$．\n$p^2=q+2(x^2y^2+y^2z^2+z^2x^2)$ より，与式 $=(p^2-q)-q=\\boldsymbol{p^2-2q}$．"
+    "tex": "2つずつ組み合わせると\n\\[\\begin{aligned}(x+y+z)(-x+y+z)&=(y+z)^2-x^2\\\\(x-y+z)(x+y-z)&=x^2-(y-z)^2\\end{aligned}\\]\nこれらを掛けて展開すると\n\\[\\begin{aligned}\\text{与式}&=\\{(y+z)^2-x^2\\}\\{x^2-(y-z)^2\\}\\\\&=x^2\\{(y+z)^2+(y-z)^2\\}-x^4-(y^2-z^2)^2\\\\&=2x^2y^2+2z^2x^2-x^4-y^4+2y^2z^2-z^4\\\\&=2(x^2y^2+y^2z^2+z^2x^2)-(x^4+y^4+z^4)\\end{aligned}\\]\n一方，$p$ を2乗すると\n\\[p^2=q+2(x^2y^2+y^2z^2+z^2x^2)\\]\nなので\n\\[2(x^2y^2+y^2z^2+z^2x^2)=p^2-q\\]\nよって\n\\[\\begin{aligned}\\text{与式}&=(p^2-q)-q\\\\&=\\boldsymbol{p^2-2q}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -1285,7 +1346,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x$ について整理：$(y+z)x^2+(y+z)^2x+yz(y+z)+xyz=(y+z)x^2+(y^2+3yz+z^2)x+yz(y+z)$．\n$=\\{(y+z)x+yz\\}(x+y+z)$ より $\\boldsymbol{(x+y+z)(xy+yz+zx)}$．\n\n(2) 与式を $F$ とする．どの2文字を入れ替えても $F$ は $-1$ 倍になる（交代式）．$x=y$ とすると $F=x^4(x-z)+x^4(z-x)=0$ なので，$x$ の整式とみて因数定理より $F$ は $x-y$ で割り切れ，同様に $y-z$，$z-x$ でも割り切れる．\nよって $F=(x-y)(y-z)(z-x)G$ で，$G$ は2次の同次式．$F$ と $(x-y)(y-z)(z-x)$ はともに交代式なので $G$ は対称式で，$G=a(x^2+y^2+z^2)+b(xy+yz+zx)$ とおける．\n$(x,y,z)=(0,1,2)$：$-14=2(5a+2b)$，$(x,y,z)=(0,1,-1)$：$-2=2(2a-b)$．これより $a=b=-1$ で\n$\\boldsymbol{-(x-y)(y-z)(z-x)(x^2+y^2+z^2+xy+yz+zx)}$．"
+    "tex": "(1) $x$ について整理する．\n\\[\\begin{aligned}&(x+y)(y+z)(z+x)+xyz\\\\&=(y+z)x^2+(y+z)^2x+yz(y+z)+xyz\\\\&=(y+z)x^2+(y^2+3yz+z^2)x+yz(y+z)\\end{aligned}\\]\nたすき掛けで因数分解すると\n\\[\\begin{aligned}&=\\{(y+z)x+yz\\}(x+y+z)\\\\&=\\boldsymbol{(x+y+z)(xy+yz+zx)}\\end{aligned}\\]\n\n(2) 与式を $F$ とする．\\\\\nどの2文字を入れかえても，$F$ は $-1$ 倍になる（交代式）．\n\n$x=y$ とすると\n\\[F=x^4(x-z)+x^4(z-x)=0\\]\n$F$ を $x$ の整式とみると，因数定理より $F$ は $x-y$ で割り切れる．\\\\\n同様に，$y-z$，$z-x$ でも割り切れる．\\\\\n$F$ は5次の同次式なので\n\\[F=(x-y)(y-z)(z-x)G\\]\nとおくと，$G$ は2次の同次式である．\n\n$F$ と $(x-y)(y-z)(z-x)$ はどちらも交代式なので，$G$ は対称式である．\\\\\nよって\n\\[G=a(x^2+y^2+z^2)+b(xy+yz+zx)\\]\nとおける．\n\n$(x,y,z)=(0,1,2)$ を代入すると，$F=-14$，$(x-y)(y-z)(z-x)=2$ なので\n\\[-14=2(5a+2b)\\]\n$(x,y,z)=(0,1,-1)$ を代入すると，$F=-2$，$(x-y)(y-z)(z-x)=2$ なので\n\\[-2=2(2a-b)\\]\nこれを解くと\n\\[\\begin{aligned}5a+2b&=-7\\\\2a-b&=-1\\end{aligned}\\]\nより $a=b=-1$．\\\\\nよって\n\\[F=\\boldsymbol{-(x-y)(y-z)(z-x)(x^2+y^2+z^2+xy+yz+zx)}\\]"
    }
   ],
   "idea": {
@@ -1332,7 +1393,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\sqrt{11+6\\sqrt2}=3+\\sqrt2$，$a=4$，$b=\\sqrt2-1$．\n$\\frac ab=4(\\sqrt2+1)$，$\\frac b{a+b-1}=\\frac{\\sqrt2-1}{2+\\sqrt2}=\\frac{3\\sqrt2-4}2$．値は $\\boldsymbol{6+\\dfrac{5\\sqrt2}2}$．"
+    "tex": "根号の中を $(\\cdots)^2$ の形にすると\n\\[11+6\\sqrt2=9+6\\sqrt2+2=(3+\\sqrt2)^2\\]\nなので\n\\[\\sqrt{11+6\\sqrt2}=3+\\sqrt2\\]\n$1<\\sqrt2<2$ より，$4<3+\\sqrt2<5$ である．\\\\\nよって\n\\[a=4,\\qquad b=(3+\\sqrt2)-4=\\sqrt2-1\\]\nまず\n\\[\\begin{aligned}\\dfrac ab&=\\dfrac4{\\sqrt2-1}\\\\&=\\dfrac{4(\\sqrt2+1)}{(\\sqrt2-1)(\\sqrt2+1)}\\\\&=4\\sqrt2+4\\end{aligned}\\]\n次に，$a+b-1=2+\\sqrt2$ なので\n\\[\\begin{aligned}\\dfrac b{a+b-1}&=\\dfrac{\\sqrt2-1}{2+\\sqrt2}\\\\&=\\dfrac{(\\sqrt2-1)(2-\\sqrt2)}{(2+\\sqrt2)(2-\\sqrt2)}\\\\&=\\dfrac{3\\sqrt2-4}2\\end{aligned}\\]\nよって\n\\[\\begin{aligned}\\dfrac ab-\\dfrac b{a+b-1}&=4\\sqrt2+4-\\dfrac{3\\sqrt2-4}2\\\\&=\\dfrac{12+5\\sqrt2}2\\\\&=\\boldsymbol{6+\\dfrac{5\\sqrt2}2}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -1379,7 +1440,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\{(1+\\sqrt2)^2-3\\}\\{3-(1-\\sqrt2)^2\\}=2\\sqrt2\\cdot2\\sqrt2=\\boldsymbol8$．\n\n(2) $t=\\sqrt[3]2$ とすると $(t-1)(1+t+t^2)=t^3-1=1$．よって $\\frac1{1+t+t^2}=t-1$，$\\boldsymbol{a=-1,\\ b=1,\\ c=0}$．"
+    "tex": "(1) 2つずつ組にして，和と差の積を使う．\n\\[\\begin{aligned}(1+\\sqrt2+\\sqrt3)(1+\\sqrt2-\\sqrt3)&=(1+\\sqrt2)^2-3\\\\&=2\\sqrt2\\end{aligned}\\]\n\\[\\begin{aligned}(1-\\sqrt2+\\sqrt3)(-1+\\sqrt2+\\sqrt3)&=3-(1-\\sqrt2)^2\\\\&=2\\sqrt2\\end{aligned}\\]\nよって\n\\[\\text{与式}=2\\sqrt2\\cdot2\\sqrt2=\\boldsymbol8\\]\n\n(2) $t=\\sqrt[3]2$ とおくと，$t^3=2$ である．\\\\\n$1+t+t^2$ に $t-1$ を掛けると\n\\[\\begin{aligned}(t-1)(1+t+t^2)&=t^3-1\\\\&=1\\end{aligned}\\]\nよって\n\\[\\dfrac1{1+t+t^2}=t-1=-1+\\sqrt[3]2\\]\nしたがって $\\boldsymbol{a=-1,\\ b=1,\\ c=0}$．"
    }
   ],
   "idea": {
@@ -1426,7 +1487,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x^2-6x+7=0$．$P=(x^2-6x+7)(x^2+x+1)+9x-6$ より $P=9(3+\\sqrt2)-6=\\boldsymbol{21+9\\sqrt2}$．"
+    "tex": "$x=3+\\sqrt2$ より $x-3=\\sqrt2$．\\\\\n両辺を2乗すると\n\\[\\begin{aligned}(x-3)^2&=2\\\\x^2-6x+7&=0\\end{aligned}\\]\n$P$ を $x^2-6x+7$ で割ると\n\\[P=(x^2-6x+7)(x^2+x+1)+9x-6\\]\n$x^2-6x+7=0$ なので\n\\[\\begin{aligned}P&=9x-6\\\\&=9(3+\\sqrt2)-6\\\\&=\\boldsymbol{21+9\\sqrt2}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -1472,7 +1533,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x=\\sqrt3-\\sqrt2$，$y=\\sqrt3+\\sqrt2$，$x+y=2\\sqrt3$，$xy=1$．\n$x^3+y^3=24\\sqrt3-6\\sqrt3=\\boldsymbol{18\\sqrt3}$，$x^2+y^2=10$，$x^4+y^4=100-2=\\boldsymbol{98}$．\n\n(2) $x^2+\\frac1{x^2}=\\sqrt{47+2}=7$，$x+\\frac1x=\\sqrt{9}=\\boldsymbol3$．\n$x^3+\\frac1{x^3}=27-9=\\boldsymbol{18}$，$x^5+\\frac1{x^5}=7\\cdot18-3=\\boldsymbol{123}$．\n\n(3) $s=x+y$，$p=xy$：$s+p=11$，$sp=30$ より $(s,p)=(5,6),(6,5)$（ともに $s^2\\geqq4p$ で実数）．\n$x^2+y^2=\\boldsymbol{13,\\ 26}$，$x^3+y^3=s^3-3ps=\\boldsymbol{35,\\ 126}$（それぞれ対応）．"
+    "tex": "(1) 分母を有理化すると\n\\[x=\\sqrt3-\\sqrt2,\\qquad y=\\sqrt3+\\sqrt2\\]\nよって\n\\[x+y=2\\sqrt3,\\qquad xy=3-2=1\\]\nしたがって\n\\[\\begin{aligned}x^3+y^3&=(x+y)^3-3xy(x+y)\\\\&=24\\sqrt3-6\\sqrt3\\\\&=\\boldsymbol{18\\sqrt3}\\end{aligned}\\]\nまた\n\\[x^2+y^2=(x+y)^2-2xy=12-2=10\\]\nなので\n\\[\\begin{aligned}x^4+y^4&=(x^2+y^2)^2-2(xy)^2\\\\&=100-2\\\\&=\\boldsymbol{98}\\end{aligned}\\]\n\n(2) $x^2+\\dfrac1{x^2}>0$ なので\n\\[\\begin{aligned}x^2+\\dfrac1{x^2}&=\\sqrt{\\Bigl(x^4+\\dfrac1{x^4}\\Bigr)+2}\\\\&=\\sqrt{49}=7\\end{aligned}\\]\n$x>0$ より $x+\\dfrac1x>0$ なので\n\\[\\begin{aligned}x+\\dfrac1x&=\\sqrt{\\Bigl(x^2+\\dfrac1{x^2}\\Bigr)+2}\\\\&=\\sqrt9=\\boldsymbol3\\end{aligned}\\]\n次に\n\\[\\begin{aligned}x^3+\\dfrac1{x^3}&=\\Bigl(x+\\dfrac1x\\Bigr)^3-3\\Bigl(x+\\dfrac1x\\Bigr)\\\\&=27-9=\\boldsymbol{18}\\end{aligned}\\]\nさらに\n\\[\\Bigl(x^2+\\dfrac1{x^2}\\Bigr)\\Bigl(x^3+\\dfrac1{x^3}\\Bigr)=x^5+\\dfrac1{x^5}+x+\\dfrac1x\\]\nなので\n\\[\\begin{aligned}x^5+\\dfrac1{x^5}&=7\\cdot18-3\\\\&=\\boldsymbol{123}\\end{aligned}\\]\n\n(3) $s=x+y$，$p=xy$ とおくと，条件は\n\\[s+p=11,\\qquad sp=30\\]\nよって $s,p$ は $t^2-11t+30=0$ の2解で，$(t-5)(t-6)=0$ より\n\\[(s,p)=(5,6),\\ (6,5)\\]\n$x,y$ が実数である条件 $s^2\\geqq4p$ を確かめる．\\\\\n$(5,6)$ では $25\\geqq24$，$(6,5)$ では $36\\geqq20$ で，どちらも満たす．\n\nここで\n\\[x^2+y^2=s^2-2p,\\qquad x^3+y^3=s^3-3ps\\]\n(i) $(s,p)=(5,6)$ のとき\\\\\n$x^2+y^2=25-12=13$，$x^3+y^3=125-90=35$．\n\n(ii) $(s,p)=(6,5)$ のとき\\\\\n$x^2+y^2=36-10=26$，$x^3+y^3=216-90=126$．\n\n以上より，$x^2+y^2=\\boldsymbol{13,\\ 26}$，$x^3+y^3=\\boldsymbol{35,\\ 126}$（それぞれこの順に対応する）．"
    }
   ],
   "idea": {
@@ -1519,7 +1580,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $e_1=x+y+z=2$，$e_2=xy+yz+zx=\\frac{e_1^2-6}2=-1$，$e_3=xyz$ とする．\n$x^3+y^3+z^3-3xyz=(x+y+z)(x^2+y^2+z^2-xy-yz-zx)$ より $8-3e_3=2\\{6-(-1)\\}=14$，$xyz=\\boldsymbol{-2}$．\n$(t-x)(t-y)(t-z)=t^3-e_1t^2+e_2t-e_3=t^3-2t^2-t+2$ より $x,y,z$ は $t^3=2t^2+t-2$ をみたし，$t$ を掛けて $t^4=2t^3+t^2-2t$．$x,y,z$ について加えて\n$x^4+y^4+z^4=2\\cdot8+6-2\\cdot2=\\boldsymbol{18}$．\n\n(2) $ab+bc+ca=\\frac{9-5}2=2$．$(a+b)(b+c)(c+a)=(3-c)(3-a)(3-b)=27-9(a+b+c)+3(ab+bc+ca)-abc=27-27+6+1=\\boldsymbol7$，\n$\\frac1a+\\frac1b+\\frac1c=\\frac{ab+bc+ca}{abc}=\\boldsymbol{-2}$．"
+    "tex": "(1) 次のようにおく．\n\\[e_1=x+y+z,\\quad e_2=xy+yz+zx,\\quad e_3=xyz\\]\n$e_1=2$ で\n\\[\\begin{aligned}e_2&=\\dfrac{e_1^2-(x^2+y^2+z^2)}2\\\\&=\\dfrac{4-6}2=-1\\end{aligned}\\]\n次の恒等式を使う．\n\\[x^3+y^3+z^3-3xyz=(x+y+z)(x^2+y^2+z^2-xy-yz-zx)\\]\n値を代入すると\n\\[\\begin{aligned}8-3e_3&=2\\{6-(-1)\\}\\\\8-3e_3&=14\\\\e_3&=-2\\end{aligned}\\]\nよって $xyz=\\boldsymbol{-2}$．\n\n$x,y,z$ を解とする3次方程式を考えると\n\\[\\begin{aligned}(t-x)(t-y)(t-z)&=t^3-e_1t^2+e_2t-e_3\\\\&=t^3-2t^2-t+2\\end{aligned}\\]\nよって，$x,y,z$ はどれも\n\\[t^3=2t^2+t-2\\]\nを満たす．両辺に $t$ を掛けると\n\\[t^4=2t^3+t^2-2t\\]\n$t=x,y,z$ について辺々を加えると\n\\[\\begin{aligned}x^4+y^4+z^4&=2(x^3+y^3+z^3)+(x^2+y^2+z^2)-2(x+y+z)\\\\&=2\\cdot8+6-2\\cdot2\\\\&=\\boldsymbol{18}\\end{aligned}\\]\n\n(2) まず\n\\[\\begin{aligned}ab+bc+ca&=\\dfrac{(a+b+c)^2-(a^2+b^2+c^2)}2\\\\&=\\dfrac{9-5}2=2\\end{aligned}\\]\n$a+b+c=3$ より，$a+b=3-c$ などとなるので\n\\[\\begin{aligned}(a+b)(b+c)(c+a)&=(3-c)(3-a)(3-b)\\\\&=27-9(a+b+c)+3(ab+bc+ca)-abc\\\\&=27-27+6+1\\\\&=\\boldsymbol7\\end{aligned}\\]\nまた\n\\[\\begin{aligned}\\dfrac1a+\\dfrac1b+\\dfrac1c&=\\dfrac{ab+bc+ca}{abc}\\\\&=\\dfrac2{-1}=\\boldsymbol{-2}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -1562,7 +1623,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "共通の値を $k$ とすると，2つずつの積から $\\frac{z^2}2=k^2$，$\\frac{x^2}6=k^2$，$\\frac{y^2}3=k^2$．\n$x:y:z=\\boldsymbol{\\sqrt6:\\sqrt3:\\sqrt2}$，値は $\\boldsymbol{\\dfrac{\\sqrt6+\\sqrt3+\\sqrt2}{\\sqrt{11}}}$．"
+    "tex": "共通の値を $k$ とおく．\n\\[\\dfrac{yz}x=k,\\qquad\\dfrac{zx}{2y}=k,\\qquad\\dfrac{xy}{3z}=k\\]\n$x,y,z>0$ なので $k>0$ である．\\\\\n2つずつ掛けると\n\\[\\begin{aligned}\\dfrac{yz}x\\cdot\\dfrac{zx}{2y}&=\\dfrac{z^2}2=k^2\\\\\\dfrac{zx}{2y}\\cdot\\dfrac{xy}{3z}&=\\dfrac{x^2}6=k^2\\\\\\dfrac{xy}{3z}\\cdot\\dfrac{yz}x&=\\dfrac{y^2}3=k^2\\end{aligned}\\]\n$x,y,z>0$ より\n\\[x=\\sqrt6k,\\qquad y=\\sqrt3k,\\qquad z=\\sqrt2k\\]\nよって $x:y:z=\\boldsymbol{\\sqrt6:\\sqrt3:\\sqrt2}$．\n\nこのとき\n\\[\\begin{aligned}x^2+y^2+z^2&=(6+3+2)k^2\\\\&=11k^2\\end{aligned}\\]\nなので\n\\[\\begin{aligned}\\dfrac{x+y+z}{\\sqrt{x^2+y^2+z^2}}&=\\dfrac{(\\sqrt6+\\sqrt3+\\sqrt2)k}{\\sqrt{11}k}\\\\&=\\boldsymbol{\\dfrac{\\sqrt6+\\sqrt3+\\sqrt2}{\\sqrt{11}}}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -1604,7 +1665,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$0.\\dot1\\dot8=\\frac{18}{99}=\\boldsymbol{\\dfrac2{11}}$，$0.1\\dot6=\\frac{16-1}{90}=\\boldsymbol{\\dfrac16}$．積 $\\frac1{33}=\\boldsymbol{0.\\dot0\\dot3}$．"
+    "tex": "$x=0.\\dot1\\dot8$ とおくと，$100x=18.\\dot1\\dot8$ なので\n\\[\\begin{aligned}100x-x&=18\\\\x&=\\dfrac{18}{99}=\\boldsymbol{\\dfrac2{11}}\\end{aligned}\\]\n$y=0.1\\dot6$ とおくと\n\\[100y=16.\\dot6,\\qquad10y=1.\\dot6\\]\nなので\n\\[\\begin{aligned}100y-10y&=16-1\\\\90y&=15\\\\y&=\\dfrac{15}{90}=\\boldsymbol{\\dfrac16}\\end{aligned}\\]\n積は\n\\[\\dfrac2{11}\\cdot\\dfrac16=\\dfrac1{33}=0.0303\\cdots\\]\nよって $\\boldsymbol{0.\\dot0\\dot3}$．"
    }
   ],
   "idea": {
@@ -1646,7 +1707,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x\\geqq5$：$|x+5|=3$ は不適．$x<5$：$|3x-5|=3$ より $\\boldsymbol{x=\\dfrac23,\\ \\dfrac83}$．\n\n(2) $1-2x^2\\geqq0$ のもとで2乗：$\\frac{1-x}2=(1-2x^2)^2$，$8x^4-8x^2+x+1=0$，$(x+1)(2x-1)(4x^2-2x-1)=0$．\n$x=-1$ は $1-2x^2<0$ で不適．$x=\\frac{1+\\sqrt5}4$ も $1-2x^2<0$ で不適．$\\boldsymbol{x=\\dfrac12,\\ \\dfrac{1-\\sqrt5}4}$．\n\n(3) 右辺：$x\\leqq-2$ で $-5$，$-2\\leqq x\\leqq3$ で $2x-1$，$x\\geqq3$ で $5$．左辺 $\\geqq0$ より右辺 $>0$ が必要．\n$\\frac12<x\\leqq3$：$|x^2-4x|<2x-1$．$0\\leqq x\\leqq3$ では $4x-x^2<2x-1$ より $x>1+\\sqrt2$．$x\\geqq3$：$|x^2-4x|<5$ より $x<5$．\n$\\boldsymbol{1+\\sqrt2<x<5}$．\n\n(4) 定義域 $0\\leqq x\\leqq4$．$x<2$ なら成立．$x\\geqq2$：$4x-x^2>(x-2)^2$，$x^2-4x+2<0$，$x<2+\\sqrt2$．$\\boldsymbol{0\\leqq x<2+\\sqrt2}$．"
+    "tex": "(1) $|x-5|$ の中の符号で場合分けする．\n\n(i) $x\\geqq5$ のとき\\\\\n$|x-5|=x-5$ なので\n\\[|2x-(x-5)|=|x+5|=3\\]\n$x\\geqq5$ では $x+5\\geqq10$ なので，これを満たす $x$ はない．\n\n(ii) $x<5$ のとき\\\\\n$|x-5|=5-x$ なので\n\\[|2x-(5-x)|=|3x-5|=3\\]\n$3x-5=\\pm3$ より\n\\[x=\\dfrac83,\\ \\dfrac23\\]\nどちらも $x<5$ を満たす．\n\n以上より $\\boldsymbol{x=\\dfrac23,\\ \\dfrac83}$．\n\n(2) 左辺は $0$ 以上なので，$1-2x^2\\geqq0$ が必要である．\\\\\nこのもとで両辺を2乗すると\n\\[\\dfrac{1-x}2=(1-2x^2)^2\\]\n両辺を2倍して整理すると\n\\[\\begin{aligned}1-x&=2-8x^2+8x^4\\\\8x^4-8x^2+x+1&=0\\\\(x+1)(2x-1)(4x^2-2x-1)&=0\\end{aligned}\\]\nよって\n\\[x=-1,\\ \\dfrac12,\\ \\dfrac{1\\pm\\sqrt5}4\\]\n$1-2x^2\\geqq0$ を確かめる．\\\\\n$x=-1$ では $1-2=-1<0$ で不適．\\\\\n$x=\\dfrac{1+\\sqrt5}4$ では $x^2=\\dfrac{3+\\sqrt5}8$ より $1-2x^2=\\dfrac{1-\\sqrt5}4<0$ で不適．\\\\\n$x=\\dfrac12$ では $1-2x^2=\\dfrac12>0$，$x=\\dfrac{1-\\sqrt5}4$ では $1-2x^2=\\dfrac{1+\\sqrt5}4>0$ で適する．\\\\\nよって $\\boldsymbol{x=\\dfrac12,\\ \\dfrac{1-\\sqrt5}4}$．\n\n(3) 右辺 $g(x)=|x+2|-|x-3|$ を場合分けして表すと\n\\[g(x)=\\begin{cases}-5&(x\\leqq-2)\\\\2x-1&(-2\\leqq x\\leqq3)\\\\5&(x\\geqq3)\\end{cases}\\]\n左辺は $0$ 以上なので，$g(x)>0$ が必要である．\\\\\nよって $x>\\dfrac12$ の範囲で考える．\n\n(i) $\\dfrac12<x\\leqq3$ のとき\\\\\n$0\\leqq x\\leqq4$ では $x^2-4x\\leqq0$ なので，$|x^2-4x|=4x-x^2$．\\\\\n不等式は\n\\[\\begin{aligned}4x-x^2&<2x-1\\\\x^2-2x-1&>0\\end{aligned}\\]\nよって $x<1-\\sqrt2$ または $x>1+\\sqrt2$．\\\\\n$\\dfrac12<x\\leqq3$ と合わせて\n\\[1+\\sqrt2<x\\leqq3\\]\n\n(ii) $x\\geqq3$ のとき\\\\\n不等式は $|x^2-4x|<5$，すなわち\n\\[-5<x^2-4x<5\\]\n$x\\geqq3$ では $x^2-4x=(x-2)^2-4\\geqq-3$ なので，左側はつねに成り立つ．\\\\\n右側は\n\\[\\begin{aligned}x^2-4x-5&<0\\\\(x+1)(x-5)&<0\\end{aligned}\\]\nより $-1<x<5$．$x\\geqq3$ と合わせて\n\\[3\\leqq x<5\\]\n\n以上より $\\boldsymbol{1+\\sqrt2<x<5}$．\n\n(4) 根号の中が $0$ 以上より\n\\[4x-x^2\\geqq0\\]\nなので，$0\\leqq x\\leqq4$ で考える．\n\n(i) $0\\leqq x<2$ のとき\\\\\n右辺 $x-2<0$，左辺 $\\geqq0$ なので，つねに成り立つ．\n\n(ii) $2\\leqq x\\leqq4$ のとき\\\\\n両辺とも $0$ 以上なので，2乗してよい．\n\\[\\begin{aligned}4x-x^2&>(x-2)^2\\\\2x^2-8x+4&<0\\\\x^2-4x+2&<0\\end{aligned}\\]\nよって $2-\\sqrt2<x<2+\\sqrt2$．\\\\\n$2\\leqq x\\leqq4$ と合わせて\n\\[2\\leqq x<2+\\sqrt2\\]\n\n以上より $\\boldsymbol{0\\leqq x<2+\\sqrt2}$．"
    }
   ],
   "idea": {
@@ -1673,7 +1734,27 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "y=abs(x^2-4x)",
+     "y=abs(x+2)-abs(x-3)",
+     "(2.414,3.828)",
+     "(5,5)"
+    ],
+    "view": [
+     -3,
+     7,
+     -6,
+     8
+    ],
+    "free_aspect": true,
+    "title": "(3) $y=|x^2-4x|$ と $y=|x+2|-|x-3|$",
+    "note": "$1+\\sqrt2<x<5$ で折れ線が上にある．"
+   }
+  ]
  },
  {
   "id": "I-EXP-037",
@@ -1694,7 +1775,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$3-a-2x\\leqq4x$ より $x\\geqq\\frac{3-a}6$，$4x\\leqq2x+a$ より $x\\leqq\\frac a2$．解は $\\frac{3-a}6\\leqq x\\leqq\\frac a2$．\n$a<6$ のとき：$\\frac{3-a}6>-\\frac12$，$\\frac a2<3$ より，含まれる整数は $0,1,2$ のうちにあり3個以下．\n$6\\leqq a<8$ のとき：$-1<\\frac{3-a}6\\leqq-\\frac12$，$3\\leqq\\frac a2<4$ より，含まれる整数は $0,1,2,3$ のちょうど4個．\n$a\\geqq8$ のとき：$\\frac{3-a}6<0$，$\\frac a2\\geqq4$ より $0,1,2,3,4$ を含み5個以上．\nよって $\\boldsymbol{6\\leqq a<8}$．"
+    "tex": "左側の不等式 $3-a-2x\\leqq4x$ より\n\\[\\begin{aligned}6x&\\geqq3-a\\\\x&\\geqq\\dfrac{3-a}6\\end{aligned}\\]\n右側の不等式 $4x\\leqq2x+a$ より\n\\[\\begin{aligned}2x&\\leqq a\\\\x&\\leqq\\dfrac a2\\end{aligned}\\]\nよって，解は\n\\[\\dfrac{3-a}6\\leqq x\\leqq\\dfrac a2\\]\n$a$ が増えると，左端は小さく，右端は大きくなる．\\\\\n$a$ の値で場合分けする．\n\n(i) $a<6$ のとき\\\\\n\\[\\dfrac{3-a}6>-\\dfrac12,\\qquad\\dfrac a2<3\\]\nなので，含まれる整数は $0,1,2$ のうちにあり，3個以下である．\n\n(ii) $6\\leqq a<8$ のとき\\\\\n\\[-\\dfrac56<\\dfrac{3-a}6\\leqq-\\dfrac12,\\qquad3\\leqq\\dfrac a2<4\\]\nなので，含まれる整数は $0,1,2,3$ のちょうど4個である．\n\n(iii) $a\\geqq8$ のとき\\\\\n\\[\\dfrac{3-a}6<0,\\qquad\\dfrac a2\\geqq4\\]\nなので，$0,1,2,3,4$ を含み，5個以上である．\n\n以上より $\\boldsymbol{6\\leqq a<8}$．"
    }
   ],
   "idea": {
@@ -1741,7 +1822,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $A=\\{3,4,5,6\\}$，$B=\\{1,3,4,5\\}$．$A\\cap B=\\boldsymbol{\\{3,4,5\\}}$，$\\overline A\\cap B=\\boldsymbol{\\{1\\}}$，$n(A\\cup B)=\\boldsymbol5$．\n\n(2) $a^2+1\\leqq10$ より $|a|\\leqq3$．各 $a$ で調べると，要素が4個ずつになるのは $a=-1,2,3$ で，$A\\cap B$ はそれぞれ $\\{1,2,3\\},\\{3,4,5\\},\\{6\\}$．\n$\\boldsymbol{a=3}$，$A=\\{3,5,6,10\\}$，$B=\\{1,4,6,7\\}$，$\\overline A\\cap\\overline B=\\overline{A\\cup B}=\\boldsymbol{\\{2,8,9\\}}$．"
+    "tex": "(1) $a=2$ のとき\n\\[A=\\{3,6,4,5\\},\\qquad B=\\{1,4,5,3\\}\\]\nすなわち\n\\[A=\\{3,4,5,6\\},\\qquad B=\\{1,3,4,5\\}\\]\nよって\n\\[A\\cap B=\\boldsymbol{\\{3,4,5\\}},\\qquad\\overline A\\cap B=\\boldsymbol{\\{1\\}}\\]\nまた $A\\cup B=\\{1,3,4,5,6\\}$ なので，$n(A\\cup B)=\\boldsymbol5$．\n\n(2) $A\\subset U$ なので，$a^2+1\\leqq10$ である．\\\\\nよって $a^2\\leqq9$，すなわち $|a|\\leqq3$．\\\\\n$a=-3,-2,\\dots,3$ について，$A,B$ が $U$ の部分集合で要素がそれぞれ4個になるかを調べる．\\\\\n$a=-3$ では $a+2=-1\\notin U$，$a=-2$ では $a+2=0\\notin U$ で不適．\\\\\n$a=0$ では $B=\\{1,4,3,1\\}$，$a=1$ では $A=\\{3,6,3,2\\}$ となり，要素が4個にならないので不適．\\\\\n残りは $a=-1,2,3$ で，それぞれ\n\\[\\begin{aligned}a=-1&:\\ A=\\{1,2,3,6\\},\\ B=\\{1,2,3,4\\},\\ A\\cap B=\\{1,2,3\\}\\\\a=2&:\\ A\\cap B=\\{3,4,5\\}\\\\a=3&:\\ A=\\{3,5,6,10\\},\\ B=\\{1,4,6,7\\},\\ A\\cap B=\\{6\\}\\end{aligned}\\]\n$A\\cap B$ の要素がちょうど1個なのは $\\boldsymbol{a=3}$ のときである．\\\\\nこのとき $A\\cup B=\\{1,3,4,5,6,7,10\\}$ なので\n\\[\\overline A\\cap\\overline B=\\overline{A\\cup B}=\\boldsymbol{\\{2,8,9\\}}\\]"
    }
   ],
   "idea": {
@@ -1788,7 +1869,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 円 $x^2+y^2<a$ が半平面 $x+2y<5$ に含まれる $\\iff\\sqrt a\\leqq\\frac5{\\sqrt5}$．$\\boldsymbol{0<a\\leqq5}$．\n\n(2) 対偶「$x\\geqq1$ かつ $y\\geqq b$ ならば $x+2y\\geqq5$」が真 $\\iff1+2b\\geqq5$．$\\boldsymbol{b\\geqq2}$．"
+    "tex": "(1) $x^2+y^2<a$ は，原点中心・半径 $\\sqrt a$ の円の内部（周を含まない）である．\\\\\n$x+2y<5$ は，直線 $x+2y=5$ の原点側の半平面である．\\\\\n命題が真であるのは，円の内部が半平面に含まれるときである．\n\n原点と直線 $x+2y-5=0$ の距離は\n\\[\\dfrac{|-5|}{\\sqrt{1^2+2^2}}=\\dfrac5{\\sqrt5}=\\sqrt5\\]\n円の内部が半平面に含まれる条件は，半径がこの距離以下であることなので\n\\[\\sqrt a\\leqq\\sqrt5\\]\n$a>0$ と合わせて $\\boldsymbol{0<a\\leqq5}$．\n\n(2) 対偶をとると\n\\[\\text{「}x\\geqq1\\text{ かつ }y\\geqq b\\text{ ならば }x+2y\\geqq5\\text{」}\\]\nこれが真になる条件を求めればよい．\\\\\n$x\\geqq1$ かつ $y\\geqq b$ のとき，$x+2y$ の最小値は $x=1$，$y=b$ のときの $1+2b$ である．\\\\\nよって条件は\n\\[\\begin{aligned}1+2b&\\geqq5\\\\b&\\geqq2\\end{aligned}\\]\nしたがって $\\boldsymbol{b\\geqq2}$．"
    }
   ],
   "idea": {
@@ -1814,7 +1895,25 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "x^2+y^2=5",
+     "x+2y=5",
+     "(1,2)"
+    ],
+    "view": [
+     -4,
+     6,
+     -4,
+     4
+    ],
+    "title": "(1) 円 $x^2+y^2=5$ と直線 $x+2y=5$",
+    "note": "$a=5$ のとき円は直線に点 $(1,2)$ で接する．"
+   }
+  ]
  },
  {
   "id": "I-EXP-040",
@@ -1835,7 +1934,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) \\textbf{偽}．反例 $\\boldsymbol{a=b=-1}$（$a^2+b^2=2$，$ab=1$，$a+b=-2$）．\n\n(2) \\textbf{真}．$(a+b)^2\\leqq2(a^2+b^2)\\leqq4$ より $a+b\\leqq2$．よって $a+b=2$ かつ等号 $a=b$ が成り立ち，$a=b=1$．"
+    "tex": "(1) \\textbf{偽}である．\\\\\n$a=b=-1$ とすると\n\\[a^2+b^2=2,\\qquad ab=1\\]\nで仮定を満たすが\n\\[a+b=-2<2\\]\nよって 反例は $\\boldsymbol{a=b=-1}$．\n\n(2) \\textbf{真}である．\\\\\n次の式が成り立つ．\n\\[\\begin{aligned}2(a^2+b^2)-(a+b)^2&=a^2-2ab+b^2\\\\&=(a-b)^2\\geqq0\\end{aligned}\\]\nよって，仮定 $a^2+b^2\\leqq2$ と合わせて\n\\[(a+b)^2\\leqq2(a^2+b^2)\\leqq4\\]\nしたがって $a+b\\leqq2$ である．\\\\\n仮定 $a+b\\geqq2$ と合わせると $a+b=2$．\\\\\nこのとき上の不等式はすべて等号になり，$(a-b)^2=0$ より $a=b$．\\\\\n$a+b=2$ と合わせて，$a=b=1$ である．"
    }
   ],
   "idea": {
@@ -1882,7 +1981,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(2\\wedge5)\\vee(4\\wedge3)=2\\vee3=\\boldsymbol3$，$(2\\vee4)\\wedge(5\\vee3)=4\\wedge5=\\boldsymbol4$．\n\n(2) $a\\wedge b\\leqq a\\leqq a\\vee c$，$a\\wedge b\\leqq b\\leqq b\\vee d$ より $a\\wedge b\\leqq$ 右辺．同様に $c\\wedge d\\leqq c\\vee a$，$c\\wedge d\\leqq d\\vee b$ より $c\\wedge d\\leqq$ 右辺．よって左辺（大きい方）$\\leqq$ 右辺．\n\n(3) 成り立たない．$\\boldsymbol{a=1,b=0,c=0,d=1}$：左辺 $0$，右辺 $1$．"
+    "tex": "(1) 内側から順に計算する．\n\\[\\begin{aligned}(2\\wedge5)\\vee(4\\wedge3)&=2\\vee3\\\\&=\\boldsymbol3\\end{aligned}\\]\n\\[\\begin{aligned}(2\\vee4)\\wedge(5\\vee3)&=4\\wedge5\\\\&=\\boldsymbol4\\end{aligned}\\]\n\n(2) 右辺を $M=(a\\vee c)\\wedge(b\\vee d)$ とおく．\\\\\n$M$ は $a\\vee c$ と $b\\vee d$ の小さい方なので，ある数 $X$ が $M$ 以下であることを示すには，$X\\leqq a\\vee c$ と $X\\leqq b\\vee d$ の両方を示せばよい．\n\nまず $a\\wedge b$ について\n\\[a\\wedge b\\leqq a\\leqq a\\vee c,\\qquad a\\wedge b\\leqq b\\leqq b\\vee d\\]\nなので，$a\\wedge b\\leqq M$．\n\n同様に，$c\\wedge d$ について\n\\[c\\wedge d\\leqq c\\leqq a\\vee c,\\qquad c\\wedge d\\leqq d\\leqq b\\vee d\\]\nなので，$c\\wedge d\\leqq M$．\n\n左辺は $a\\wedge b$ と $c\\wedge d$ の大きい方なので，これも $M$ 以下である．\\\\\nよって\n\\[(a\\wedge b)\\vee(c\\wedge d)\\leqq(a\\vee c)\\wedge(b\\vee d)\\]\n\n(3) 等号はつねには成り立たない．\\\\\n$a=1,\\ b=0,\\ c=0,\\ d=1$ とすると\n\\[\\begin{aligned}\\text{左辺}&=(1\\wedge0)\\vee(0\\wedge1)=0\\vee0=0\\\\\\text{右辺}&=(1\\vee0)\\wedge(0\\vee1)=1\\wedge1=1\\end{aligned}\\]\nよって 例は $\\boldsymbol{a=1,b=0,c=0,d=1}$．"
    }
   ],
   "idea": {
@@ -1931,7 +2030,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$P:x\\geqq5$，$Q:a-2\\leqq x\\leqq a+3$，$R:9\\leqq x\\leqq12$．\n\n(1) 十分条件：$Q\\subset P\\iff a-2\\geqq5$，$\\boldsymbol{a\\geqq7}$．必要条件：$R\\subset Q\\iff a-2\\leqq9$ かつ $a+3\\geqq12$，$\\boldsymbol{9\\leqq a\\leqq11}$．\n\n(2) $\\boldsymbol{9,10,11}$．"
+    "tex": "まず，各条件を満たす $x$ の範囲を求める．\\\\\n$P$：$3x-4\\geqq x+6$ より\n\\[x\\geqq5\\]\n$Q$：左辺を因数分解すると\n\\[\\{x-(a-2)\\}\\{x-(a+3)\\}\\leqq0\\]\n$a-2<a+3$ なので\n\\[a-2\\leqq x\\leqq a+3\\]\n$R$：$9\\leqq x\\leqq12$．\n\n(1) $Q$ が $P$ であるための十分条件である条件は，$Q\\Rightarrow P$ が真であること，すなわち $Q$ の範囲が $P$ の範囲に含まれることである．\n\\[a-2\\geqq5\\]\nよって $\\boldsymbol{a\\geqq7}$．\n\n$Q$ が $R$ であるための必要条件である条件は，$R\\Rightarrow Q$ が真であること，すなわち $R$ の範囲が $Q$ の範囲に含まれることである．\n\\[a-2\\leqq9\\quad\\text{かつ}\\quad a+3\\geqq12\\]\nよって $\\boldsymbol{9\\leqq a\\leqq11}$．\n\n(2) $a\\geqq7$ と $9\\leqq a\\leqq11$ の共通部分は $9\\leqq a\\leqq11$．\\\\\nよって 整数 $a$ は $\\boldsymbol{9,10,11}$．"
    }
   ],
   "idea": {
@@ -1978,7 +2077,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "まず $\\sqrt2\\notin A$ を示す．$\\sqrt2=x+y\\sqrt3$（$x,y$ 有理数）とすると $2=x^2+3y^2+2xy\\sqrt3$ で，$\\sqrt3$ は無理数なので $xy=0$．$y=0$ なら $\\sqrt2=x$ が有理数となり矛盾．$x=0$ なら $3y^2=2$ で，$y=\\frac pq$（$p,q$ は互いに素な整数）とすると $3p^2=2q^2$ より $p$ は偶数，$p=2p'$ として $q^2=6p'^2$ より $q$ も偶数となり矛盾．よって $\\sqrt2\\notin A$，同様に $-\\sqrt2\\notin A$．\nまた $A$ は和・差・積で閉じ，$u+v\\sqrt3\\neq0$ なら $u^2-3v^2\\neq0$ で $\\frac1{u+v\\sqrt3}=\\frac{u-v\\sqrt3}{u^2-3v^2}\\in A$ なので商でも閉じている．\n\n(1) $\\boldsymbol{②}$（$a=\\sqrt2$，$b=-\\sqrt2$ は $a+b\\in A$ だが $a,b\\notin A$）．\n\n(2) $\\boldsymbol{③}$（$a=\\frac{(a+b)+(a-b)}2$ など）．\n\n(3) $\\boldsymbol{②}$（$a=b=\\sqrt2$）．\n\n(4) $\\boldsymbol{②}$（$a=b=\\sqrt2$ で $ab=2$，$\\frac ab=1$）．\n\n(5) $\\boldsymbol{①}$（$a\\in A\\Rightarrow a^2\\in A$ の対偶より必要．$a=\\sqrt2$ で $a^2=2\\in A$ より十分でない）．"
+    "tex": "はじめに，2つの準備をする．\n\nまず $\\sqrt2\\notin A$ を示す．\\\\\n$\\sqrt2=x+y\\sqrt3$（$x,y$ は有理数）と表せたとする．\\\\\n両辺を2乗すると\n\\[2=x^2+3y^2+2xy\\sqrt3\\]\n$\\sqrt3$ は無理数なので，$xy=0$ である．\\\\\n$y=0$ なら $\\sqrt2=x$ が有理数となり矛盾．\\\\\n$x=0$ なら $3y^2=2$ である．$y=\\dfrac pq$（$p,q$ は互いに素な整数）とおくと\n\\[3p^2=2q^2\\]\nよって $p$ は偶数で，$p=2p'$ とおくと $q^2=6p'^2$ となり，$q$ も偶数である．\\\\\nこれは $p,q$ が互いに素であることに矛盾する．\\\\\nよって $\\sqrt2\\notin A$ で，同様に $-\\sqrt2\\notin A$ である．\n\n次に，$A$ の要素どうしの和・差・積は $A$ に属する．\\\\\nまた $u+v\\sqrt3\\neq0$（$u,v$ は有理数）なら $u^2-3v^2\\neq0$ で\n\\[\\dfrac1{u+v\\sqrt3}=\\dfrac{u-v\\sqrt3}{u^2-3v^2}\\in A\\]\nなので，$0$ でない要素での商も $A$ に属する．\n\n(1) $a,b\\in A$ ならば $a+b\\in A$ なので，十分条件である．\\\\\n一方，$a=\\sqrt2$，$b=-\\sqrt2$ とすると，$a+b=0\\in A$ だが $a,b\\notin A$．\\\\\nよって必要条件ではなく，答えは $\\boldsymbol{②}$．\n\n(2) $a,b\\in A$ ならば $a+b\\in A$ かつ $a-b\\in A$ である．\\\\\n逆に $a+b\\in A$ かつ $a-b\\in A$ ならば\n\\[a=\\dfrac{(a+b)+(a-b)}2,\\qquad b=\\dfrac{(a+b)-(a-b)}2\\]\nはどちらも $A$ に属する．\\\\\nよって答えは $\\boldsymbol{③}$．\n\n(3) $a,b\\in A$ ならば $ab\\in A$ なので，十分条件である．\\\\\n一方，$a=b=\\sqrt2$ とすると，$ab=2\\in A$ だが $a,b\\notin A$．\\\\\nよって答えは $\\boldsymbol{②}$．\n\n(4) $a,b\\in A$（$b\\neq0$）ならば $ab\\in A$ かつ $\\dfrac ab\\in A$ なので，十分条件である．\\\\\n一方，$a=b=\\sqrt2$ とすると，$ab=2\\in A$，$\\dfrac ab=1\\in A$ だが $a,b\\notin A$．\\\\\nよって答えは $\\boldsymbol{②}$．\n\n(5) $a\\in A$ ならば $a^2\\in A$ である．\\\\\nこの対偶「$a^2\\notin A$ ならば $a\\notin A$」が真なので，必要条件である．\\\\\n一方，$a=\\sqrt2$ とすると，$a\\notin A$ だが $a^2=2\\in A$．\\\\\nよって十分条件ではなく，答えは $\\boldsymbol{①}$．"
    }
   ],
   "idea": {
@@ -2021,7 +2120,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(a-2)(b-2)(c-2)=abc-2(ab+bc+ca)+4(a+b+c)-8=abc-abc-20+28-8=0$．$\\blacksquare$\n\n(2) $a=2$ としてよい．$b+c=5$，$bc=6$ より $\\{b,c\\}=\\{2,3\\}$．このとき $ab+bc+ca=16=\\frac{12}2+10$ を満たす．\n$\\boldsymbol{(a,b,c)=(2,2,3),\\ (2,3,2),\\ (3,2,2)}$．"
+    "tex": "(1) $(a-2)(b-2)(c-2)$ を展開すると\n\\[(a-2)(b-2)(c-2)=abc-2(ab+bc+ca)+4(a+b+c)-8\\]\n条件より\n\\[ab+bc+ca=\\dfrac{abc}2+10,\\qquad a+b+c=7\\]\nを代入すると\n\\[\\begin{aligned}(a-2)(b-2)(c-2)&=abc-(abc+20)+28-8\\\\&=0\\end{aligned}\\]\nよって，$a-2,\\ b-2,\\ c-2$ の少なくとも1つは $0$ である．\\\\\nすなわち，$a,b,c$ の少なくとも1つは $2$ である．$\\blacksquare$\n\n(2) (1) より，まず $a=2$ の場合を考える．\\\\\n$a+b+c=7$ より $b+c=5$，$abc=12$ より $bc=6$．\\\\\nよって $b,c$ は $t^2-5t+6=0$ の2解で\n\\[(t-2)(t-3)=0\\]\nより $\\{b,c\\}=\\{2,3\\}$．\\\\\nこのとき\n\\[ab+bc+ca=2\\cdot5+6=16,\\qquad\\dfrac{abc}2+10=16\\]\nで，条件を満たす．\\\\\n$b=2$ や $c=2$ の場合も同様なので\n\\[\\boldsymbol{(a,b,c)=(2,2,3),\\ (2,3,2),\\ (3,2,2)}\\]"
    }
   ],
   "idea": {
@@ -2068,7 +2167,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 右辺 $-$ 左辺 $=\\frac x{1+x}-\\frac x{1+x+y}+\\frac y{1+y}-\\frac y{1+x+y}\\geqq0$．\n$\\boldsymbol{\\dfrac{x+y}{1+x+y}\\leqq\\dfrac x{1+x}+\\dfrac y{1+y}}$（等号は $x=0$ または $y=0$）．\n\n(2) $\\varphi(u)=1-\\frac1{1+u}$ は増加．$|a-c|\\leqq|a-b|+|b-c|$ と (1) より\n$\\varphi(|a-c|)\\leqq\\varphi(|a-b|+|b-c|)\\leqq\\varphi(|a-b|)+\\varphi(|b-c|)$．$\\blacksquare$\n\n(3) 2つの等号が同時に成り立つ：$|a-b|=0$ または $|b-c|=0$（このとき三角不等式も等号）．$\\boldsymbol{a=b\\text{ または }b=c}$．"
+    "tex": "(1) 右辺 $-$ 左辺を2つに分けて計算する．\n\\[\\begin{aligned}&\\dfrac x{1+x}+\\dfrac y{1+y}-\\dfrac{x+y}{1+x+y}\\\\&=\\Bigl(\\dfrac x{1+x}-\\dfrac x{1+x+y}\\Bigr)+\\Bigl(\\dfrac y{1+y}-\\dfrac y{1+x+y}\\Bigr)\\\\&=\\dfrac{xy}{(1+x)(1+x+y)}+\\dfrac{xy}{(1+y)(1+x+y)}\\end{aligned}\\]\n$x\\geqq0,\\ y\\geqq0$ なので，これは $0$ 以上である．\\\\\nよって\n\\[\\boldsymbol{\\dfrac{x+y}{1+x+y}\\leqq\\dfrac x{1+x}+\\dfrac y{1+y}}\\]\n等号は $xy=0$，すなわち $x=0$ または $y=0$ のときに成り立つ．\n\n(2) 次の関数を考える．\n\\[\\varphi(u)=\\dfrac u{1+u}=1-\\dfrac1{1+u}\\quad(u\\geqq0)\\]\n$u$ が増えると $\\dfrac1{1+u}$ は減るので，$\\varphi(u)$ は増加関数である．\\\\\n三角不等式より\n\\[|a-c|\\leqq|a-b|+|b-c|\\]\n$\\varphi$ は増加なので，これと (1) を使うと\n\\[\\begin{aligned}\\varphi(|a-c|)&\\leqq\\varphi(|a-b|+|b-c|)\\\\&\\leqq\\varphi(|a-b|)+\\varphi(|b-c|)\\end{aligned}\\]\nこれが示す不等式である．$\\blacksquare$\n\n(3) 等号が成り立つのは，(2) の2つの $\\leqq$ がどちらも等号のときである．\\\\\n2つ目の等号は，(1) より $|a-b|=0$ または $|b-c|=0$ のときである．\\\\\nこのとき三角不等式も等号になり，1つ目の等号も成り立つ．\\\\\nよって 条件は $\\boldsymbol{a=b\\text{ または }b=c}$．"
    }
   ],
   "idea": {
@@ -2116,7 +2215,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $t=xy\\leqq1$．$x^2+y^2=4-2t\\geqq2$，$x^3+y^3=8-6t\\geqq2$，$x^4+y^4=(4-2t)^2-2t^2=2(t-4)^2-16\\geqq2$（$t\\leqq1$）．\n最小値はいずれも $\\boldsymbol2$（$x=y=1$）．\n\n(2) $s=x+y$，$xy=\\frac{s^2-4}2$．実数条件 $s^2-4\\cdot\\frac{s^2-4}2\\geqq0$ より $s^2\\leqq8$．\n$\\boldsymbol{-2\\sqrt2\\leqq x+y\\leqq2\\sqrt2}$，$\\boldsymbol{-2\\leqq xy\\leqq2}$．\n\n(3) $x^3+y^3=s^3-3s\\cdot\\frac{s^2-4}2=\\frac{s(12-s^2)}2$．$|s|\\leqq2\\sqrt2$ で $s=\\pm2$ が極値 $\\pm8$，端点 $\\pm4\\sqrt2$．\n$\\boldsymbol{-8\\leqq x^3+y^3\\leqq8}$．"
+    "tex": "(1) $t=xy$ とおく．\\\\\n$x,y$ は $X^2-2X+t=0$ の2つの実数解なので，判別式より\n\\[\\begin{aligned}4-4t&\\geqq0\\\\t&\\leqq1\\end{aligned}\\]\nそれぞれを $t$ で表すと\n\\[\\begin{aligned}x^2+y^2&=(x+y)^2-2xy=4-2t\\\\x^3+y^3&=(x+y)^3-3xy(x+y)=8-6t\\end{aligned}\\]\n$t\\leqq1$ より，$x^2+y^2\\geqq2$，$x^3+y^3\\geqq2$ である．\\\\\nまた\n\\[\\begin{aligned}x^4+y^4&=(x^2+y^2)^2-2(xy)^2\\\\&=(4-2t)^2-2t^2\\\\&=2t^2-16t+16\\\\&=2(t-4)^2-16\\end{aligned}\\]\n$t\\leqq1$ ではこれは減少するので，$t=1$ で最小値 $2\\cdot9-16=2$ をとる．\\\\\nどれも $t=1$，すなわち $x=y=1$ のとき最小となる．\\\\\nよって 最小値はいずれも $\\boldsymbol2$．\n\n(2) $s=x+y$ とおくと\n\\[xy=\\dfrac{(x+y)^2-(x^2+y^2)}2=\\dfrac{s^2-4}2\\]\n$x,y$ は $X^2-sX+\\dfrac{s^2-4}2=0$ の2つの実数解なので，判別式より\n\\[\\begin{aligned}s^2-4\\cdot\\dfrac{s^2-4}2&\\geqq0\\\\8-s^2&\\geqq0\\\\s^2&\\leqq8\\end{aligned}\\]\nよって $\\boldsymbol{-2\\sqrt2\\leqq x+y\\leqq2\\sqrt2}$．\\\\\nこのとき $0\\leqq s^2\\leqq8$ なので\n\\[-2\\leqq\\dfrac{s^2-4}2\\leqq2\\]\nよって $\\boldsymbol{-2\\leqq xy\\leqq2}$．\n\n(3) (2) の記号を使うと\n\\[\\begin{aligned}x^3+y^3&=s^3-3xy\\cdot s\\\\&=s^3-\\dfrac{3s(s^2-4)}2\\\\&=\\dfrac{s(12-s^2)}2\\end{aligned}\\]\nこれを $f(s)$ とおき，$-2\\sqrt2\\leqq s\\leqq2\\sqrt2$ で値の範囲を調べる．\n\\[f'(s)=6-\\dfrac32s^2=-\\dfrac32(s+2)(s-2)\\]\n$f(s)$ は $s=-2$ で極小値 $-8$，$s=2$ で極大値 $8$ をとる．\\\\\n端点では\n\\[f(2\\sqrt2)=4\\sqrt2,\\qquad f(-2\\sqrt2)=-4\\sqrt2\\]\nで，$4\\sqrt2<8$ である．\\\\\nよって $\\boldsymbol{-8\\leqq x^3+y^3\\leqq8}$．"
    }
   ],
   "idea": {
@@ -2164,7 +2263,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 第1式×$a$ を引いて $\\{a(a+5)-6(a+1)\\}y=-2-a$，すなわち $(a-3)(a+2)y=-(a+2)$．\n$a=3$：$0=-5$ で\\textbf{解なし}，$a=-2$：$0=0$ で\\textbf{無数}．$\\boldsymbol{\\text{解なし }a=3,\\ \\text{無数 }a=-2}$．\n\n(2) $y=\\dfrac1{3-a}$，$x=1+\\dfrac{a+5}{3-a}=\\boldsymbol{\\dfrac8{3-a}}$，$\\boldsymbol{y=\\dfrac1{3-a}}$．\n\n(3) 解がただ1つ（$a\\neq3,-2$）で $y$ が整数より $3-a=\\pm1$．$a=2$：$(8,1)$，$a=4$：$(-8,-1)$．$\\boldsymbol{a=2,4}$，正の整数は $\\boldsymbol{a=2}$．"
+    "tex": "(1) 第2式から，第1式の $a$ 倍を引くと\n\\[\\begin{aligned}\\{-6(a+1)+a(a+5)\\}y&=-2-a\\\\(a^2-a-6)y&=-(a+2)\\\\(a-3)(a+2)y&=-(a+2)\\end{aligned}\\]\n\n(i) $a=3$ のとき\\\\\n$0\\cdot y=-5$ となり，\\textbf{解なし}．\n\n(ii) $a=-2$ のとき\\\\\n$0\\cdot y=0$ となる．\\\\\nもとの2式は $x-3y=1$，$-2x+6y=-2$ で，同じ式になるので，解は\\textbf{無数}にある．\n\n(iii) $a\\neq3,-2$ のとき\\\\\n$y$ がただ1つに決まり，解はただ1つである．\n\nよって $\\boldsymbol{\\text{解なし }a=3,\\ \\text{無数 }a=-2}$．\n\n(2) $a\\neq3,-2$ のとき，(1) の式を $(a-3)(a+2)$ で割ると\n\\[y=-\\dfrac1{a-3}=\\dfrac1{3-a}\\]\n第1式に代入すると\n\\[\\begin{aligned}x&=1+(a+5)y\\\\&=1+\\dfrac{a+5}{3-a}\\\\&=\\dfrac{8}{3-a}\\end{aligned}\\]\nよって $x=\\boldsymbol{\\dfrac8{3-a}}$，$\\boldsymbol{y=\\dfrac1{3-a}}$．\n\n(3) $a$ は整数で $a\\neq3,-2$ とする．\\\\\n$y=\\dfrac1{3-a}$ が整数なので\n\\[3-a=\\pm1\\]\nよって $a=2$ または $a=4$．\\\\\nこのとき $x=8y$ も整数である．\\\\\n$a=2$ のとき $(x,y)=(8,1)$，$a=4$ のとき $(x,y)=(-8,-1)$．\\\\\nよって 整数となるのは $\\boldsymbol{a=2,4}$，正の整数となるのは $\\boldsymbol{a=2}$．"
    }
   ],
   "idea": {
@@ -2208,7 +2307,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 右辺 $=\\frac23(p^2+q^2+r^2)-\\frac23(pq+qr+rp)$，$(p+q+r)^2=0$ より $pq+qr+rp=-\\frac12(p^2+q^2+r^2)$．代入して成立．$\\blacksquare$\n\n(2) 小さい順に $s\\leqq t\\leqq u$，$t-s=\\lambda,\\ u-t=\\mu$（$\\lambda,\\mu\\geqq0$，$\\lambda+\\mu\\leqq1$）．\n2乗和 $=\\frac13\\{\\lambda^2+\\mu^2+(\\lambda+\\mu)^2\\}\\leqq\\frac13\\{(\\lambda+\\mu)^2+(\\lambda+\\mu)^2\\}\\leqq\\frac23$．\n等号は $\\lambda\\mu=0$ かつ $\\lambda+\\mu=1$．最大値 $\\boldsymbol{\\dfrac23}$．\n$(s,t,u)=\\left(-\\frac23,\\frac13,\\frac13\\right)$ または $\\left(-\\frac13,-\\frac13,\\frac23\\right)$ で，$(p,q,r)$ はこれらの並べかえ（計6組）．"
+    "tex": "(1) 右辺を展開すると\n\\[\\begin{aligned}&\\dfrac13\\{(p-q)^2+(q-r)^2+(r-p)^2\\}\\\\&=\\dfrac23(p^2+q^2+r^2)-\\dfrac23(pq+qr+rp)\\end{aligned}\\]\n一方，$p+q+r=0$ より\n\\[(p+q+r)^2=p^2+q^2+r^2+2(pq+qr+rp)=0\\]\nなので\n\\[pq+qr+rp=-\\dfrac12(p^2+q^2+r^2)\\]\nこれを代入すると\n\\[\\begin{aligned}\\text{右辺}&=\\dfrac23(p^2+q^2+r^2)+\\dfrac13(p^2+q^2+r^2)\\\\&=p^2+q^2+r^2\\end{aligned}\\]\nよって等式は成り立つ．$\\blacksquare$\n\n(2) $p,q,r$ を小さい順に並べたものを $s\\leqq t\\leqq u$ とし\n\\[t-s=\\lambda,\\qquad u-t=\\mu\\quad(\\lambda,\\mu\\geqq0)\\]\nとおく．\\\\\n条件より差はどれも $1$ 以下なので，$u-s=\\lambda+\\mu\\leqq1$．\\\\\nよって，(1) より\n\\[\\begin{aligned}p^2+q^2+r^2&=\\dfrac13\\{\\lambda^2+\\mu^2+(\\lambda+\\mu)^2\\}\\\\&\\leqq\\dfrac13\\{(\\lambda+\\mu)^2+(\\lambda+\\mu)^2\\}\\\\&=\\dfrac23(\\lambda+\\mu)^2\\\\&\\leqq\\dfrac23\\end{aligned}\\]\n1つ目の等号は $\\lambda\\mu=0$，2つ目の等号は $\\lambda+\\mu=1$ のときに成り立つ．\\\\\nよって 最大値は $\\boldsymbol{\\dfrac23}$．\n\n最大値をとる $(s,t,u)$ を求める．$s+t+u=0$ に注意する．\n\n(i) $\\lambda=0,\\ \\mu=1$ のとき\\\\\n$t=s$，$u=s+1$ なので，$3s+1=0$ より $s=-\\dfrac13$．\\\\\n$(s,t,u)=\\Bigl(-\\dfrac13,-\\dfrac13,\\dfrac23\\Bigr)$．\n\n(ii) $\\lambda=1,\\ \\mu=0$ のとき\\\\\n$s=t-1$，$u=t$ なので，$3t-1=0$ より $t=\\dfrac13$．\\\\\n$(s,t,u)=\\Bigl(-\\dfrac23,\\dfrac13,\\dfrac13\\Bigr)$．\n\nよって，$(p,q,r)$ は $\\Bigl(-\\dfrac23,\\dfrac13,\\dfrac13\\Bigr)$，$\\Bigl(-\\dfrac13,-\\dfrac13,\\dfrac23\\Bigr)$ の並べかえ（計6組）である．"
    }
   ],
   "idea": {
@@ -2252,7 +2351,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 例：$a=b=2,\\ c=3,\\ d=0$．$a\\leqq c$ だが $4>3$．\n\n(2) $a=3,\\ b=0,\\ c=d=1$：$0\\leqq1$ だが $3>2$．\n\n(3) $ab=0$ なら $a^n+b^n=a^n\\leqq c^n$．$ab>0$ のとき $c>0$，$d\\geqq\\frac{ab}c$．\n$g(t)=t^n+\\left(\\frac{ab}t\\right)^n$ は $g'(t)=\\frac nt\\left\\{t^n-\\left(\\frac{ab}t\\right)^n\\right\\}$ で $t\\geqq\\sqrt{ab}$ において増加．\n$c\\geqq a\\geqq\\sqrt{ab}$ より $c^n+d^n\\geqq g(c)\\geqq g(a)=a^n+b^n$．$\\blacksquare$"
+    "tex": "(1) 反例を1つあげればよい．\\\\\n$a=b=2,\\ c=3,\\ d=0$ とすると，$a\\geqq b\\geqq0$，$c\\geqq d\\geqq0$ をみたし，$a\\leqq c$ も成り立つ．\\\\\nしかし\n\\[a+b=4,\\qquad c+d=3\\]\nなので $a+b>c+d$ である．\\\\\nよって $a+b\\leqq c+d$ は必ずしも成立しない．$\\blacksquare$\n\n(2) $a=3,\\ b=0,\\ c=d=1$ とすると，条件 $a\\geqq b\\geqq0$，$c\\geqq d\\geqq0$ をみたし\n\\[ab=0\\leqq1=cd\\]\nである．しかし\n\\[a+b=3,\\qquad c+d=2\\]\nなので $a+b>c+d$ である．\\\\\nよって $a+b\\leqq c+d$ は必ずしも成立しない．$\\blacksquare$\n\n(3) $ab=0$ かどうかで場合分けする．\n\n(i) $ab=0$ のとき\\\\\n$a\\geqq b\\geqq0$ より $b=0$ である．\\\\\n$0\\leqq a\\leqq c$ と $d\\geqq0$ より\n\\[a^n+b^n=a^n\\leqq c^n\\leqq c^n+d^n\\]\n\n(ii) $ab>0$ のとき\\\\\n$c\\geqq a>0$ なので $c>0$ である．\\\\\n$ab\\leqq cd$ を $c$ で割ると\n\\[d\\geqq\\dfrac{ab}c\\]\n$t>0$ で関数\n\\[g(t)=t^n+\\Bigl(\\dfrac{ab}t\\Bigr)^n\\]\nを考える．微分すると\n\\[\\begin{aligned}g'(t)&=nt^{n-1}-n(ab)^nt^{-n-1}\\\\&=\\dfrac nt\\left\\{t^n-\\Bigl(\\dfrac{ab}t\\Bigr)^n\\right\\}\\end{aligned}\\]\n$t\\geqq\\sqrt{ab}$ のとき $t\\geqq\\dfrac{ab}t$ なので，$g'(t)\\geqq0$ である．\\\\\nよって $g(t)$ は $t\\geqq\\sqrt{ab}$ で増加する．\\\\\nまた，$a\\geqq b$ より $a^2\\geqq ab$ なので\n\\[c\\geqq a\\geqq\\sqrt{ab}\\]\nしたがって\n\\[\\begin{aligned}c^n+d^n&\\geqq c^n+\\Bigl(\\dfrac{ab}c\\Bigr)^n=g(c)\\\\&\\geqq g(a)\\\\&=a^n+\\Bigl(\\dfrac{ab}a\\Bigr)^n=a^n+b^n\\end{aligned}\\]\n\n以上より，すべての正の整数 $n$ に対して $a^n+b^n\\leqq c^n+d^n$ である．$\\blacksquare$"
    }
   ],
   "idea": {
@@ -2297,7 +2396,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\left(\\frac{a+b}2\\right)^2-ab=\\left(\\frac{a-b}2\\right)^2\\geqq0$．$\\blacksquare$\n\n(2) $x^3y-x^2y^2=x^2\\cdot y(x-y)\\leqq x^2\\cdot\\frac{x^2}4$（(1) で $a=y,\\ b=x-y$）．$\\frac{x^4}4\\geqq4$ より $x\\geqq2$．\n等号は $y=x-y$ かつ $x=2$：$\\boldsymbol{(x,y)=(2,1)}$．$\\blacksquare$"
+    "tex": "(1) 右辺から左辺を引くと\n\\[\\begin{aligned}\\Bigl(\\dfrac{a+b}2\\Bigr)^2-ab&=\\dfrac{a^2+2ab+b^2-4ab}4\\\\&=\\Bigl(\\dfrac{a-b}2\\Bigr)^2\\geqq0\\end{aligned}\\]\nよって $ab\\leqq\\Bigl(\\dfrac{a+b}2\\Bigr)^2$ が成り立つ．$\\blacksquare$\n\n(2) 左辺を変形すると\n\\[x^3y-x^2y^2=x^2\\cdot y(x-y)\\]\n$x>y>0$ より $y>0$，$x-y>0$ である．\\\\\n小問 (1) で $a=y,\\ b=x-y$ とすると\n\\[y(x-y)\\leqq\\Bigl(\\dfrac{y+(x-y)}2\\Bigr)^2=\\dfrac{x^2}4\\]\nよって，条件と合わせて\n\\[\\begin{aligned}4&\\leqq x^3y-x^2y^2\\\\&=x^2\\cdot y(x-y)\\\\&\\leqq x^2\\cdot\\dfrac{x^2}4=\\dfrac{x^4}4\\end{aligned}\\]\nしたがって $x^4\\geqq16$ で，$x>0$ より $x\\geqq2$ である．$\\blacksquare$\n\n等号 $x=2$ が成り立つのは，上の不等式の等号がすべて成り立つときである．\\\\\n小問 (1) の等号条件から $y=x-y$，すなわち $y=\\dfrac x2=1$ である．\\\\\nこのとき $x^3y-x^2y^2=8-4=4$ で，条件をみたす．\\\\\nよって $\\boldsymbol{(x,y)=(2,1)}$．$\\blacksquare$"
    }
   ],
   "idea": {
@@ -2344,7 +2443,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$h(x)=(1-a)x+a$（$x\\geqq1$），$h(x)=(1+a)x-a$（$x<1$）．$h(1)=1$．\n(1) $x\\geqq1$：$-x+2=\\pm1$ で $x=1,3$．$x<1$：$3x-2=-1$ で $x=\\frac13$（$=1$ は範囲外）．$\\boldsymbol{x=\\dfrac13,1,3}$．\n\n(2) $a\\neq\\pm1$ のとき，$x\\geqq1$ の $h=1$：$(1-a)(x-1)=0$ より $x=1$．$x\\geqq1$ の $h=-1$：$x=\\frac{a+1}{a-1}\\geqq1\\iff a>1$．$x<1$ の $h=1$：$(1+a)(x-1)=0$ より $x=1$ で不適．$x<1$ の $h=-1$：$x=\\frac{a-1}{a+1}<1\\iff a>-1$．$x=1$ は常に解．\n$\\boldsymbol{a<-1:1\\text{ 個},\\ -1<a<1:2\\text{ 個},\\ a>1:3\\text{ 個},\\ a=\\pm1:\\text{無数}}$．\n\n(3) $a=1$ では $x\\geqq1$ で $h=1$，$a=-1$ では $x<1$ で $h=(1+a)x-a=1$ となり，いずれも解は無数．$a\\neq\\pm1$ では各区間で1次関数の傾きが0でなく，解は各方程式に高々1つずつで有限．$\\blacksquare$\n3個のとき解は $\\frac{a-1}{a+1},1,\\frac{a+1}{a-1}$ で，公比 $\\frac{a+1}{a-1}$ の等比数列．$\\blacksquare$"
+    "tex": "絶対値をはずして $h(x)$ を区間ごとに書くと\n\\[h(x)=\\begin{cases}(1-a)x+a&(x\\geqq1)\\\\(1+a)x-a&(x<1)\\end{cases}\\]\n特に $h(1)=1$ なので，$x=1$ はいつでも解である．\n\n(1) $a=2$ のとき\n\\[h(x)=\\begin{cases}-x+2&(x\\geqq1)\\\\3x-2&(x<1)\\end{cases}\\]\n$x\\geqq1$ では，$-x+2=\\pm1$ より $x=1,3$ で，どちらも $x\\geqq1$ をみたす．\\\\\n$x<1$ では，$3x-2=1$ より $x=1$ となり範囲外．\\\\\n$3x-2=-1$ より $x=\\dfrac13$ で，これは $x<1$ をみたす．\\\\\nよって $\\boldsymbol{x=\\dfrac13,1,3}$．\n\n(2) $a\\neq\\pm1$ とし，4つの方程式を順に調べる．\n\n(i) $x\\geqq1$ で $h(x)=1$ のとき\\\\\n$(1-a)x+a=1$ より $(1-a)(x-1)=0$ で，$a\\neq1$ より $x=1$ である．\n\n(ii) $x\\geqq1$ で $h(x)=-1$ のとき\\\\\n$(1-a)x=-1-a$ より $x=\\dfrac{a+1}{a-1}$ である．\\\\\nこれが $x\\geqq1$ をみたす条件は\n\\[\\dfrac{a+1}{a-1}-1=\\dfrac2{a-1}\\geqq0\\iff a>1\\]\n\n(iii) $x<1$ で $h(x)=1$ のとき\\\\\n$(1+a)x-a=1$ より $(1+a)(x-1)=0$ で，$x=1$ となり範囲外．\n\n(iv) $x<1$ で $h(x)=-1$ のとき\\\\\n$(1+a)x=a-1$ より $x=\\dfrac{a-1}{a+1}$ である．\\\\\nこれが $x<1$ をみたす条件は\n\\[\\dfrac{a-1}{a+1}-1=-\\dfrac2{a+1}<0\\iff a>-1\\]\n\n以上より，解は $x=1$ のほかに，$a>1$ なら (ii) の1個，$a>-1$ なら (iv) の1個が加わる．\\\\\nまた $a=\\pm1$ のときは，(3) で見るように解は無数にある．\\\\\nよって $\\boldsymbol{a<-1:1\\text{ 個},\\ -1<a<1:2\\text{ 個},\\ a>1:3\\text{ 個},\\ a=\\pm1:\\text{無数}}$．\n\n(3) $a=1$ のとき，$x\\geqq1$ で $h(x)=(1-a)x+a=1$ である．\\\\\nよって $x\\geqq1$ のすべての $x$ が解となり，解は無数にある．\\\\\n$a=-1$ のとき，$x<1$ で $h(x)=(1+a)x-a=1$ である．\\\\\nよって $x<1$ のすべての $x$ が解となり，解は無数にある．\\\\\n$a\\neq\\pm1$ のとき，各区間で $h(x)$ は傾きが $0$ でない1次関数である．\\\\\nよって (i)〜(iv) の各方程式の解は高々1つずつで，解は有限個である．\\\\\nしたがって，解の個数が有限 $\\iff a\\neq\\pm1$ である．$\\blacksquare$\n\n解が3個のとき，(2) より $a>1$ で，解は\n\\[\\dfrac{a-1}{a+1},\\quad1,\\quad\\dfrac{a+1}{a-1}\\]\nである．各項は正で，隣り合う項の比は\n\\[1\\div\\dfrac{a-1}{a+1}=\\dfrac{a+1}{a-1},\\qquad\\dfrac{a+1}{a-1}\\div1=\\dfrac{a+1}{a-1}\\]\nと等しい．\\\\\nよって3つの解は，公比 $\\dfrac{a+1}{a-1}$ の等比数列をなす．$\\blacksquare$"
    }
   ],
   "idea": {
@@ -2371,7 +2470,27 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "y=abs(x-2*abs(x-1))",
+     "y=1",
+     "(1/3,1)",
+     "(1,1)",
+     "(3,1)"
+    ],
+    "view": [
+     -1,
+     4,
+     -1,
+     3
+    ],
+    "title": "$a=2$ のときの $y=|h(x)|$ と $y=1$",
+    "note": "交点の $x$ 座標が解 $x=\\dfrac13,1,3$．"
+   }
+  ]
  },
  {
   "id": "I-EXP-052",
@@ -2392,7 +2511,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\sum_{i,j}(a_i-a_j)(b_i-b_j)\\geqq0$（各項は同符号の積）．展開すると $2n\\sum a_ib_i-2\\sum a_i\\sum b_i$．$\\blacksquare$\n\n(2) $x\\leqq y\\leqq z$ としてよく，$(x,y,z)$ と $(x^2,y^2,z^2)$ は同順．(1) で $n=3$．$\\blacksquare$\n\n(3) 大きい辺の対角は大きく，$(a,b,c)$ と $(A,B,C)$ は同順．$3(aA+bB+cC)\\geqq(a+b+c)(A+B+C)=(a+b+c)\\pi$．$\\blacksquare$"
+    "tex": "(1) 2つの番号 $i,j$ について\n\\[(a_i-a_j)(b_i-b_j)\\]\nを考える．$a,b$ はどちらも小さい順に並んでいるので，$a_i-a_j$ と $b_i-b_j$ は同符号（または $0$）である．\\\\\nよって各項は $0$ 以上で\n\\[\\sum_{i=1}^n\\sum_{j=1}^n(a_i-a_j)(b_i-b_j)\\geqq0\\]\n左辺を展開すると\n\\[\\begin{aligned}&\\sum_{i,j}(a_ib_i-a_ib_j-a_jb_i+a_jb_j)\\\\&=n\\sum_ia_ib_i-\\sum_ia_i\\sum_jb_j-\\sum_ja_j\\sum_ib_i+n\\sum_ja_jb_j\\\\&=2n\\sum_{i=1}^na_ib_i-2\\Bigl(\\sum_{i=1}^na_i\\Bigr)\\Bigl(\\sum_{i=1}^nb_i\\Bigr)\\end{aligned}\\]\nこれが $0$ 以上なので，$2$ で割って\n\\[n\\sum_{i=1}^na_ib_i\\geqq\\Bigl(\\sum_{i=1}^na_i\\Bigr)\\Bigl(\\sum_{i=1}^nb_i\\Bigr)\\]\n$\\blacksquare$\n\n(2) 不等式は $x,y,z$ について対称なので，$x\\leqq y\\leqq z$ としてよい．\\\\\n$x,y,z>0$ なので\n\\[x^2\\leqq y^2\\leqq z^2\\]\nよって $(x,y,z)$ と $(x^2,y^2,z^2)$ は同じ順に並ぶ．\\\\\n小問 (1) で $n=3$，$a_i$ を $x,y,z$，$b_i$ を $x^2,y^2,z^2$ とすると\n\\[3(x\\cdot x^2+y\\cdot y^2+z\\cdot z^2)\\geqq(x+y+z)(x^2+y^2+z^2)\\]\nすなわち $3(x^3+y^3+z^3)\\geqq(x+y+z)(x^2+y^2+z^2)$ である．$\\blacksquare$\n\n(3) 三角形では，大きい辺の対角ほど大きい．\\\\\nよって $a,b,c$ を小さい順に並べると，$A,B,C$ も同じ順に並ぶ．\\\\\n小問 (1) で $n=3$ とすると\n\\[\\begin{aligned}3(aA+bB+cC)&\\geqq(a+b+c)(A+B+C)\\\\&=(a+b+c)\\pi\\end{aligned}\\]\n$a+b+c>0$ で割って\n\\[\\dfrac{aA+bB+cC}{a+b+c}\\geqq\\dfrac\\pi3\\]\n$\\blacksquare$"
    }
   ],
   "idea": {
@@ -2436,7 +2555,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 差 $=(x+y)(x-y)^2\\geqq0$．$\\blacksquare$\n\n(2) (1) を $(x,y),(y,z),(z,x)$ で加える．$\\blacksquare$\n\n(3) $x^2y+yz^2\\geqq2xyz$ などの相加相乗平均3つを加える（$x(y-z)^2+y(z-x)^2+z(x-y)^2\\geqq0$ でもよい）．$\\blacksquare$\n\n(4) どちらも $\\boldsymbol{x=y=z}$．"
+    "tex": "(1) 左辺から右辺を引くと\n\\[\\begin{aligned}x^3+y^3-x^2y-xy^2&=x^2(x-y)-y^2(x-y)\\\\&=(x-y)(x^2-y^2)\\\\&=(x+y)(x-y)^2\\geqq0\\end{aligned}\\]\nよって $x^3+y^3\\geqq x^2y+xy^2$ である．$\\blacksquare$\n\n(2) (1) を $(x,y)$，$(y,z)$，$(z,x)$ にあてはめると\n\\[\\begin{aligned}x^3+y^3&\\geqq x^2y+xy^2\\\\y^3+z^3&\\geqq y^2z+yz^2\\\\z^3+x^3&\\geqq z^2x+zx^2\\end{aligned}\\]\n辺々加えると\n\\[2(x^3+y^3+z^3)\\geqq x^2y+xy^2+y^2z+yz^2+z^2x+zx^2\\]\n$\\blacksquare$\n\n(3) 相加平均と相乗平均の関係より\n\\[\\begin{aligned}x^2y+yz^2&\\geqq2\\sqrt{x^2y^2z^2}=2xyz\\\\y^2z+zx^2&\\geqq2\\sqrt{x^2y^2z^2}=2xyz\\\\z^2x+xy^2&\\geqq2\\sqrt{x^2y^2z^2}=2xyz\\end{aligned}\\]\n辺々加えると\n\\[x^2y+xy^2+y^2z+yz^2+z^2x+zx^2\\geqq6xyz\\]\n$\\blacksquare$\\\\\n（左辺 $-6xyz=x(y-z)^2+y(z-x)^2+z(x-y)^2\\geqq0$ と示してもよい．）\n\n(4) (2) の等号は，(1) の3つの等号がすべて成り立つとき，すなわち\n\\[x=y,\\quad y=z,\\quad z=x\\]\nのときである．\\\\\n小問 (3) の等号は，3つの相加相乗平均の等号がすべて成り立つとき，すなわち\n\\[x^2y=yz^2,\\quad y^2z=zx^2,\\quad z^2x=xy^2\\]\nのときである．$x,y,z>0$ なので，これは $x=z$，$y=x$，$z=y$ と同じである．\\\\\nよって，どちらも $\\boldsymbol{x=y=z}$．"
    }
   ],
   "idea": {
@@ -2484,7 +2603,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$B$ の補集合は $\\overline B=\\{x\\mid 2k<x<k^2\\}$ である．$2k<k^2\\iff k<0\\ \\text{または}\\ k>2$ なので，$0\\leqq k\\leqq2$ のとき $\\overline B=\\varnothing$（$B=\\mathbb R$）．\n\n(1) $A\\subset B\\iff A\\cap\\overline B=\\varnothing$．$0\\leqq k\\leqq2$ なら成り立つ．$k>2$ では $2k>4$ より $\\overline B\\subset(4,\\infty)$ で，$A$ と交わらないので成り立つ．$k<0$ では $2k<0<k^2$ より $0\\in\\overline B$ かつ $0\\in A$ で成り立たない．よって $\\boldsymbol{k\\geqq0}$．\n\n(2) $A\\cap B=\\varnothing\\iff A\\subset\\overline B$．$0\\in\\overline B$ が必要なので $2k<0$，すなわち $k<0$．さらに $A=[0,3)$ が開区間 $(2k,k^2)$ に含まれるには $k^2\\geqq3$（右端 $3$ は $A$ に含まれないので等号でよい）．$k<0$ とあわせて $\\boldsymbol{k\\leqq-\\sqrt3}$．\n\n(3) $A\\cup B=\\mathbb R\\iff\\overline B\\subset A$．$\\overline B=\\varnothing$（$0\\leqq k\\leqq2$）なら成り立つ．$\\overline B\\neq\\varnothing$ のときは $2k\\geqq0$ かつ $k^2\\leqq3$ が必要だが，$k\\geqq0$ で $\\overline B\\neq\\varnothing$ なのは $k>2$ のときで $k^2>4>3$ となり不適．よって $\\boldsymbol{0\\leqq k\\leqq2}$（$B$ が実数全体のときだけ）．"
+    "tex": "$B$ の補集合を考えると\n\\[\\overline B=\\{x\\mid 2k<x<k^2\\}\\]\nこれが空でない条件は\n\\[\\begin{aligned}2k&<k^2\\\\k(k-2)&>0\\end{aligned}\\]\nより，$k<0$ または $k>2$ である．\\\\\nよって $0\\leqq k\\leqq2$ のとき $\\overline B=\\varnothing$，すなわち $B=\\mathbb R$ である．\n\n(1) $A\\subset B\\iff A\\cap\\overline B=\\varnothing$ である．\n\n(i) $0\\leqq k\\leqq2$ のとき\\\\\n$B=\\mathbb R$ なので成り立つ．\n\n(ii) $k>2$ のとき\\\\\n$2k>4$ なので，$\\overline B$ は $x>4$ の範囲に含まれる．\\\\\n$A=\\{x\\mid0\\leqq x<3\\}$ と交わらないので成り立つ．\n\n(iii) $k<0$ のとき\\\\\n$2k<0<k^2$ なので $0\\in\\overline B$ である．\\\\\n$0\\in A$ でもあるので $A\\cap\\overline B\\neq\\varnothing$ となり，成り立たない．\n\n以上より $\\boldsymbol{k\\geqq0}$．\n\n(2) $A\\cap B=\\varnothing\\iff A\\subset\\overline B$ である．\\\\\n$0\\in A$ なので $0\\in\\overline B$ が必要である．\\\\\nよって $2k<0$，すなわち $k<0$ である．\\\\\nさらに $A=\\{x\\mid0\\leqq x<3\\}$ が $\\overline B=\\{x\\mid2k<x<k^2\\}$ に含まれるには\n\\[k^2\\geqq3\\]\nが必要十分である（右端 $3$ は $A$ に含まれないので，等号でよい）．\\\\\n$k<0$ とあわせて $\\boldsymbol{k\\leqq-\\sqrt3}$．\n\n(3) $A\\cup B=\\mathbb R\\iff\\overline B\\subset A$ である．\n\n(i) $\\overline B=\\varnothing$，すなわち $0\\leqq k\\leqq2$ のとき\\\\\n成り立つ．\n\n(ii) $\\overline B\\neq\\varnothing$，すなわち $k<0$ または $k>2$ のとき\\\\\n$\\overline B\\subset A$ には，両端について\n\\[2k\\geqq0\\quad\\text{かつ}\\quad k^2\\leqq3\\]\nが必要である．\\\\\n$2k\\geqq0$ と合わせると $k>2$ となるが，このとき $k^2>4>3$ で不適である．\n\n以上より $\\boldsymbol{0\\leqq k\\leqq2}$（$B$ が実数全体のときだけ）．"
    }
   ],
   "idea": {
@@ -2534,7 +2653,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) (a) $\\forall x\\,[f(x)\\leqq M]$，(b) $\\exists x\\,[f(x)=M]$，(c) $\\forall\\varepsilon\\,[\\varepsilon>0\\Rightarrow\\exists x\\,(f(x)>M-\\varepsilon)]$．\n\n(2) 「最大値が $M$」とは「$f(x)$ のとる値の中で $M$ が最も大きい」ことで，「$M$ が実際にとられる値である」（(b)）と「どの値も $M$ を超えない」（(a)）の両方を意味する．どちらかが欠けると最大値とはいえない．\n\n(3) $\\frac1{x^2+1}>0$ より $f(x)<1$ なので (a) は\\textbf{成り立ち}，(b) は\\textbf{成り立たない}．(c)：$\\varepsilon>0$ に対し，$x^2+1>\\frac1\\varepsilon$ となる $x$ をとれば $\\frac1{x^2+1}<\\varepsilon$，すなわち $f(x)>1-\\varepsilon$ なので\\textbf{成り立つ}．（$1$ は最大値ではないが，値はいくらでも $1$ に近づく．）\n\n(4) $M_1<M_2$ がともに (a) かつ (c) をみたすとする．$M_2$ について (c) を $\\varepsilon=M_2-M_1\\ (>0)$ で使うと，$f(x_0)>M_2-\\varepsilon=M_1$ となる $x_0$ がある．これは $M_1$ についての (a)（すべての $x$ で $f(x)\\leqq M_1$）に反する．よって (a) かつ (c) をみたす $M$ は高々1つである．$\\blacksquare$"
+    "tex": "(1) それぞれ次のように書ける．\\\\\n(a) $\\forall x\\,[f(x)\\leqq M]$\\\\\n(b) $\\exists x\\,[f(x)=M]$\\\\\n(c) $\\forall\\varepsilon\\,[\\varepsilon>0\\Rightarrow\\exists x\\,(f(x)>M-\\varepsilon)]$\n\n(2) 「最大値が $M$」とは，「$f(x)$ のとる値の中で $M$ が最も大きい」ことである．\\\\\nこれは次の2つの両方を意味する．\\\\\n・$M$ が実際にとられる値である．これは (b) である．\\\\\n・どの値も $M$ を超えない．これは (a) である．\\\\\nどちらかが欠けると，$M$ は最大値とはいえない．\\\\\nよって「最大値は $M$」は (a) かつ (b) と同じ意味である．\n\n(3) すべての $x$ で\n\\[\\dfrac1{x^2+1}>0\\]\nなので，$f(x)=1-\\dfrac1{x^2+1}<1$ である．\\\\\nよって (a) は\\textbf{成り立ち}，(b) は\\textbf{成り立たない}．\n\n(c) について調べる．$\\varepsilon>0$ を任意にとる．\\\\\n$x^2+1>\\dfrac1\\varepsilon$ となる $x$ をとると\n\\[\\dfrac1{x^2+1}<\\varepsilon\\]\nすなわち\n\\[f(x)=1-\\dfrac1{x^2+1}>1-\\varepsilon\\]\nとなる．よって (c) は\\textbf{成り立つ}．\\\\\n（$1$ は最大値ではないが，値はいくらでも $1$ に近づく．）\n\n(4) 異なる2つの実数 $M_1<M_2$ が，ともに (a) かつ (c) をみたすと仮定する．\\\\\n$M_2$ についての (c) を\n\\[\\varepsilon=M_2-M_1\\ (>0)\\]\nで使うと\n\\[f(x_0)>M_2-\\varepsilon=M_1\\]\nとなる $x_0$ がある．\\\\\nこれは $M_1$ についての (a)（すべての $x$ で $f(x)\\leqq M_1$）に反する．\\\\\nよって (a) かつ (c) をみたす $M$ は，存在すればただ1つである．$\\blacksquare$"
    }
   ],
   "idea": {
@@ -2582,7 +2701,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$g(m)=mx+x^2-a$ とおくと，$g$ は $m$ の1次式（または定数）で，$g(m)=\\frac{1-m}2g(-1)+\\frac{1+m}2g(1)$．$g(-1)=x^2-x-a$，$g(1)=x^2+x-a$．\n\n(1) $-1\\leqq m\\leqq1$ で $g(m)$ は $g(-1)$ と $g(1)$ の間の値をとるので，条件 $\\iff g(-1)<0$ かつ $g(1)<0$．\n$x^2-x-a<0\\iff\\frac{1-\\sqrt{1+4a}}2<x<\\frac{1+\\sqrt{1+4a}}2$，$x^2+x-a<0\\iff\\frac{-1-\\sqrt{1+4a}}2<x<\\frac{-1+\\sqrt{1+4a}}2$．\n共通部分は $-c<x<c$（$c=\\frac{\\sqrt{1+4a}-1}2$）．$a>0$ なら $c>0$ で，答えは $\\boldsymbol{-c<x<c}$．$a=0$ なら $c=0$ で\\textbf{存在しない}．\n\n(2) $-1<m<1$ で常に $g(m)<0\\iff g(-1)\\leqq0,\\ g(1)\\leqq0$ で，かつ $g(-1)=g(1)=0$ ではない．\n（一方が負なら $-1<m<1$ で $g(m)<0$．両方 $0$ なら $g\\equiv0$ で不成立．$g(-1)>0$ や $g(1)>0$ なら，$m$ を $-1$ や $1$ に十分近くとると $g(m)>0$ で不成立．）\n$g(-1)\\leqq0$ かつ $g(1)\\leqq0\\iff -c\\leqq x\\leqq c$．両方 $0$ になるのは $x^2-x-a=x^2+x-a=0$，すなわち $x=0$ かつ $a=0$ のときだけ．\nよって $a>0$ のとき $\\boldsymbol{-c\\leqq x\\leqq c}$．$a=0$ のときは $x=0$ だけが候補で，それが除かれるので\\textbf{存在しない}．\n\\textbf{(1) との違い}：$a>0$ では端点 $x=\\pm c$ が新たに含まれる．$a=0$ ではどちらも存在しない．"
+    "tex": "$x$ を固定し，左辺を $m$ の関数とみて\n\\[g(m)=mx+x^2-a\\]\nとおく．$g(m)$ は $m$ の1次式（$x=0$ なら定数）で\n\\[g(-1)=x^2-x-a,\\qquad g(1)=x^2+x-a\\]\nである．また，$g$ が1次以下なので\n\\[g(m)=\\dfrac{1-m}2g(-1)+\\dfrac{1+m}2g(1)\\]\nと書ける．\n\n(1) $-1\\leqq m\\leqq1$ では $\\dfrac{1-m}2,\\ \\dfrac{1+m}2\\geqq0$ で，和は $1$ である．\\\\\nよって $g(m)$ は $g(-1)$ と $g(1)$ の間の値をとる．\\\\\nしたがって，条件は\n\\[g(-1)<0\\quad\\text{かつ}\\quad g(1)<0\\]\nと同じである．それぞれ解くと\n\\[\\begin{aligned}x^2-x-a<0&\\iff\\dfrac{1-\\sqrt{1+4a}}2<x<\\dfrac{1+\\sqrt{1+4a}}2\\\\x^2+x-a<0&\\iff\\dfrac{-1-\\sqrt{1+4a}}2<x<\\dfrac{-1+\\sqrt{1+4a}}2\\end{aligned}\\]\n$c=\\dfrac{\\sqrt{1+4a}-1}2$ とおくと，共通部分は\n\\[-c<x<c\\]\n\n(i) $a>0$ のとき\\\\\n$\\sqrt{1+4a}>1$ より $c>0$ で，答えは $\\boldsymbol{-c<x<c}$．\n\n(ii) $a=0$ のとき\\\\\n$c=0$ なので，$-c<x<c$ をみたす $x$ は\\textbf{存在しない}．\n\n(2) $-1<m<1$ で常に $g(m)<0$ となる条件を考える．\\\\\nこれは「$g(-1)\\leqq0$ かつ $g(1)\\leqq0$ で，しかも $g(-1)=g(1)=0$ ではない」ことと同じである．\\\\\n実際，次のようになる．\\\\\n・$g(-1),g(1)\\leqq0$ で一方が負なら，$-1<m<1$ では $\\dfrac{1-m}2,\\dfrac{1+m}2>0$ なので $g(m)<0$．\\\\\n・両方 $0$ なら $g(m)$ は常に $0$ で不成立．\\\\\n・$g(-1)>0$ なら $m$ を $-1$ に十分近くとると $g(m)>0$ で不成立（$g(1)>0$ も同様）．\n\n$g(-1)\\leqq0$ かつ $g(1)\\leqq0$ を (1) と同様に解くと\n\\[-c\\leqq x\\leqq c\\]\n両方が $0$ になるのは\n\\[x^2-x-a=0\\quad\\text{かつ}\\quad x^2+x-a=0\\]\nのときで，差をとると $x=0$，さらに $a=0$ となる．\n\n(i) $a>0$ のとき\\\\\n除く点はないので $\\boldsymbol{-c\\leqq x\\leqq c}$．\n\n(ii) $a=0$ のとき\\\\\n$c=0$ なので候補は $x=0$ だけで，それが除かれるので\\textbf{存在しない}．\n\n\\textbf{(1) との違い}：$a>0$ では端点 $x=\\pm c$ が新たに含まれる．$a=0$ ではどちらも存在しない．"
    }
   ],
   "idea": {
@@ -2627,7 +2746,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $y\\in f(A\\cup B)\\iff\\exists x\\,[x\\in A\\cup B\\wedge f(x)=y]\\iff\\exists x\\,[x\\in A\\wedge f(x)=y]\\vee\\exists x\\,[x\\in B\\wedge f(x)=y]\\iff y\\in f(A)\\cup f(B)$．（$\\exists$ は「または」に分配できる．）$\\blacksquare$\n\n(2) $y\\in f(f^{-1}(C))$ なら $y=f(x)$，$x\\in f^{-1}(C)$ となる $x$ があり，$f(x)\\in C$ なので $y\\in C$．$\\blacksquare$\n例：実数から実数への $f(x)=x^2$，$C=\\{-1,1\\}$ とすると $f^{-1}(C)=\\{-1,1\\}$，$f(f^{-1}(C))=\\{1\\}\\neq C$．\n\n(3) $f$ が全射とする．$y\\in C$ に対し $f(x)=y$ となる $x$ があり，$x\\in f^{-1}(C)$ なので $y\\in f(f^{-1}(C))$．(2) とあわせて等号．\n逆に，すべての $C$ で等号が成り立つとする．$C=Y$ とすると $f^{-1}(Y)=X$ より $f(X)=Y$，すなわち $f$ は全射．$\\blacksquare$"
+    "tex": "(1) $y\\in f(A\\cup B)$ を言いかえていく．\n\\[\\begin{aligned}y\\in f(A\\cup B)&\\iff\\exists x\\,[x\\in A\\cup B\\wedge f(x)=y]\\\\&\\iff\\exists x\\,[(x\\in A\\wedge f(x)=y)\\vee(x\\in B\\wedge f(x)=y)]\\\\&\\iff\\exists x\\,[x\\in A\\wedge f(x)=y]\\vee\\exists x\\,[x\\in B\\wedge f(x)=y]\\\\&\\iff y\\in f(A)\\cup f(B)\\end{aligned}\\]\n3行目では，$\\exists$ が「または」に分配できることを使った．\\\\\nよって $f(A\\cup B)=f(A)\\cup f(B)$ である．$\\blacksquare$\n\n(2) $y\\in f(f^{-1}(C))$ とする．\\\\\nこのとき，$x\\in f^{-1}(C)$ で $y=f(x)$ となる $x$ がある．\\\\\n$x\\in f^{-1}(C)$ より $f(x)\\in C$ なので，$y\\in C$ である．\\\\\nよって $f(f^{-1}(C))\\subset C$ である．$\\blacksquare$\n\n等号が成り立たない例：実数から実数への写像 $f(x)=x^2$ と $C=\\{-1,1\\}$ を考える．\\\\\n$x^2=-1$ となる実数はなく，$x^2=1$ となるのは $x=\\pm1$ なので\n\\[f^{-1}(C)=\\{-1,1\\}\\]\nよって\n\\[f(f^{-1}(C))=\\{1\\}\\neq C\\]\n\n(3) まず，$f$ が全射であるとする．\\\\\n$y\\in C$ をとると，全射なので $f(x)=y$ となる $x\\in X$ がある．\\\\\n$f(x)=y\\in C$ より $x\\in f^{-1}(C)$ なので，$y\\in f(f^{-1}(C))$ である．\\\\\nよって $C\\subset f(f^{-1}(C))$ で，(2) とあわせて $f(f^{-1}(C))=C$ である．\n\n逆に，すべての $C$ で $f(f^{-1}(C))=C$ が成り立つとする．\\\\\n$C=Y$ とすると，$f^{-1}(Y)=X$ なので\n\\[f(X)=Y\\]\nこれは $Y$ のどの $y$ も $f(x)$ の形に書けることを意味し，$f$ は全射である．$\\blacksquare$"
    }
   ],
   "idea": {
@@ -2672,7 +2791,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) \\textbf{Q $\\Rightarrow$ P，S $\\Rightarrow$ R の2つだけ}が成り立つ．Q の $y$ を，P のどの $x$ に対しても共通に使えばよい（S $\\Rightarrow$ R も同様）．\n反例は次の3つで足りる．\n\\begin{itemize}\n  \\item 例1 $M=\\{0\\}$，$N=\\{0,2\\}$：P，Q は真（$y=0$），R，S は偽（$y=2$ に近い $x$ がない）．P$\\Rightarrow$R，P$\\Rightarrow$S，Q$\\Rightarrow$R，Q$\\Rightarrow$S を否定する．\n  \\item 例2 $M=\\{0,2\\}$，$N=\\{0\\}$：P，Q は偽，R，S は真．R$\\Rightarrow$P，R$\\Rightarrow$Q，S$\\Rightarrow$P，S$\\Rightarrow$Q を否定する．\n  \\item 例3 $M=N=\\{0,2\\}$：P，R は真，Q，S は偽（$0$ と $2$ の両方から距離 $1$ 未満の点はない）．P$\\Rightarrow$Q，R$\\Rightarrow$S を否定する．\n\\end{itemize}\n\n(2) $\\overline{\\mathrm P}$：$\\exists x\\in M\\ \\forall y\\in N\\ [\\,|x-y|\\geqq1\\,]$（$M$ のある要素は，$N$ のどの要素からも1以上離れている）．\n$\\overline{\\mathrm S}$：$\\forall x\\in M\\ \\exists y\\in N\\ [\\,|x-y|\\geqq1\\,]$（$M$ のどの要素に対しても，それから1以上離れた $N$ の要素がある）．\n\n(3) P：$y=x$ とすればよく\\textbf{真}．Q：$y=1$ とすると $0<x<2$ のすべての $x$ で $|x-1|<1$ なので\\textbf{真}．R：$y\\in[0,2]$ に対し，$x$ を $(0,2)$ の中で $y$ に十分近くとれるので\\textbf{真}．S：$y=0$ に対し $x<1$，$y=2$ に対し $x>1$ が必要で両立しないので\\textbf{偽}．"
+    "tex": "(1) \\textbf{Q $\\Rightarrow$ P，S $\\Rightarrow$ R の2つだけ}が成り立つ．\n\nQ が成り立つとき，Q の $y$ は $M$ のどの $x$ に対しても $|x-y|<1$ をみたす．\\\\\nよって P で「$x$ ごとに $y$ を選ぶ」ときも，その共通の $y$ を使えばよく，P が成り立つ．\\\\\nS $\\Rightarrow$ R も，S の $x$ を $N$ のどの $y$ に対しても使えばよく，同様である．\n\n残りの10個は，次の3つの例で反例が得られる．\n\n例1 $M=\\{0\\}$，$N=\\{0,2\\}$\\\\\nP，Q は真（$y=0$ をとる）．\\\\\nR，S は偽（$y=2$ から距離 $1$ 未満の $x\\in M$ がない）．\\\\\nよって P$\\Rightarrow$R，P$\\Rightarrow$S，Q$\\Rightarrow$R，Q$\\Rightarrow$S は成り立たない．\n\n例2 $M=\\{0,2\\}$，$N=\\{0\\}$\\\\\nP，Q は偽（$x=2$ から距離 $1$ 未満の $y\\in N$ がない）．\\\\\nR，S は真（$x=0$ をとる）．\\\\\nよって R$\\Rightarrow$P，R$\\Rightarrow$Q，S$\\Rightarrow$P，S$\\Rightarrow$Q は成り立たない．\n\n例3 $M=N=\\{0,2\\}$\\\\\nP，R は真（相手として同じ数をとる）．\\\\\nQ，S は偽（$0$ と $2$ の両方から距離 $1$ 未満の点はない）．\\\\\nよって P$\\Rightarrow$Q，R$\\Rightarrow$S は成り立たない．\n\n(2) $\\forall$ と $\\exists$ を入れかえ，最後の条件を否定する．\\\\\n$\\overline{\\mathrm P}$：$\\exists x\\in M\\ \\forall y\\in N\\ [\\,|x-y|\\geqq1\\,]$\\\\\n日常語では「$M$ のある要素は，$N$ のどの要素からも $1$ 以上離れている」．\\\\\n$\\overline{\\mathrm S}$：$\\forall x\\in M\\ \\exists y\\in N\\ [\\,|x-y|\\geqq1\\,]$\\\\\n日常語では「$M$ のどの要素に対しても，それから $1$ 以上離れた $N$ の要素がある」．\n\n(3) P：$x\\in M$ に対し $y=x$ とすると $y\\in N$ で $|x-y|=0<1$．よって\\textbf{真}．\\\\\nQ：$y=1$ とすると，$0<x<2$ のすべての $x$ で $|x-1|<1$．よって\\textbf{真}．\\\\\nR：$y\\in[0,2]$ に対し，$x$ を $0<x<2$ の中で $y$ に十分近くとれる．よって\\textbf{真}．\\\\\nS：$y=0$ に対しては $x<1$，$y=2$ に対しては $x>1$ が必要で，両立しない．よって\\textbf{偽}．"
    }
   ],
   "idea": {
@@ -2717,7 +2836,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$y=1-x$，$v=1-u$（$0\\leqq x\\leqq1$，$0\\leqq u\\leqq1$）を代入して整理すると $f=7xu-4x-4u+3$．\n\n(1) $x$ を固定すると $u$ の1次式，$u$ を固定すると $x$ の1次式なので，最大・最小は四隅でとる．$f(1,1)=2$，$f(1,0)=-1$，$f(0,1)=-1$，$f(0,0)=3$．\\textbf{最大値 $3$，最小値 $-1$}．\n\n(2) (a) $x$ を固定したときの $u$ についての最小値は $\\min(f|_{u=0},f|_{u=1})=\\min(3-4x,\\ 3x-1)$．これを最大にする $x$ は $3-4x=3x-1$ の $x=\\frac47$ で，最大値 $\\frac57$．よって (a) $\\iff k\\leqq\\frac57$．\n(b) $u$ を固定したときの $x$ についての最大値は $\\max(f|_{x=0},f|_{x=1})=\\max(3-4u,\\ 3u-1)$．これを最小にする $u$ は $u=\\frac47$ で，最小値 $\\frac57$．よって (b) $\\iff k\\geqq\\frac57$．\n以上から $\\boldsymbol{k=\\dfrac57}$．"
+    "tex": "$y=1-x$，$v=1-u$（$0\\leqq x\\leqq1$，$0\\leqq u\\leqq1$）を代入して整理すると\n\\[\\begin{aligned}f&=2xu-x(1-u)-(1-x)u+3(1-x)(1-u)\\\\&=7xu-4x-4u+3\\end{aligned}\\]\n\n(1) $x$ を固定すると $f$ は $u$ の1次式，$u$ を固定すると $x$ の1次式である．\\\\\nよって最大・最小は，$(x,u)$ の四隅でとる．\n\\[\\begin{aligned}(x,u)=(1,1)&:\\ f=2\\\\(x,u)=(1,0)&:\\ f=-1\\\\(x,u)=(0,1)&:\\ f=-1\\\\(x,u)=(0,0)&:\\ f=3\\end{aligned}\\]\nよって\\textbf{最大値 $3$，最小値 $-1$}．\n\n(2) (a) を考える．\\\\\n$x$ を固定すると $f$ は $u$ の1次式なので，$u$ についての最小値は端でとり\n\\[\\min(f|_{u=0},\\ f|_{u=1})=\\min(3-4x,\\ 3x-1)\\]\n(a) は「この最小値が $k$ 以上となる $x$ がある」ことである．\\\\\n$\\min(3-4x,\\ 3x-1)$ が最大になるのは\n\\[\\begin{aligned}3-4x&=3x-1\\\\x&=\\dfrac47\\end{aligned}\\]\nのときで，最大値は $3-4\\cdot\\dfrac47=\\dfrac57$ である．\\\\\nよって (a) $\\iff k\\leqq\\dfrac57$．\n\n(b) を考える．\\\\\n$u$ を固定すると，$x$ についての最大値は\n\\[\\max(f|_{x=0},\\ f|_{x=1})=\\max(3-4u,\\ 3u-1)\\]\nこれが最小になるのは $u=\\dfrac47$ のときで，最小値は $\\dfrac57$ である．\\\\\nよって (b) $\\iff k\\geqq\\dfrac57$．\n\n以上から $\\boldsymbol{k=\\dfrac57}$．"
    }
   ],
   "idea": {
@@ -2745,7 +2864,26 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "y=3-4x, 0<x<1",
+     "y=3x-1, 0<x<1",
+     "(4/7,5/7)"
+    ],
+    "view": [
+     -0.2,
+     1.2,
+     -1.5,
+     3.5
+    ],
+    "free_aspect": true,
+    "title": "$3-4x$ と $3x-1$ のグラフ",
+    "note": "小さい方が最大になるのは交点 $\\left(\\dfrac47,\\dfrac57\\right)$．"
+   }
+  ]
  },
  {
   "id": "I-EXP-060",
@@ -2766,7 +2904,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(\\sqrt a+2\\sqrt b)^2\\leqq(1+4)(a+b)$（コーシー・シュワルツ），等号 $b=4a$．$\\boldsymbol{\\sqrt5}$．\n\n(2) $p=\\sqrt[3]a$，$q=\\sqrt[3]b$（$p,q>0$）とおくと，条件は $(p+q)^3\\leqq k^3(p^3+q^3)$．$4(p^3+q^3)-(p+q)^3=3(p^3+q^3-p^2q-pq^2)=3(p+q)(p-q)^2\\geqq0$ より $\\frac{\\sqrt[3]a+\\sqrt[3]b}{\\sqrt[3]{a+b}}\\leqq\\sqrt[3]4$ で，等号は $p=q$（$a=b$）のとき成り立つ．よって $k$ の最小値は $\\boldsymbol{\\sqrt[3]4}$．"
+    "tex": "(1) $a,b>0$ なので，両辺は正である．\\\\\nコーシー・シュワルツの不等式より\n\\[\\begin{aligned}(\\sqrt a+2\\sqrt b)^2&=(1\\cdot\\sqrt a+2\\cdot\\sqrt b)^2\\\\&\\leqq(1^2+2^2)\\bigl((\\sqrt a)^2+(\\sqrt b)^2\\bigr)\\\\&=5(a+b)\\end{aligned}\\]\nよって\n\\[\\sqrt a+2\\sqrt b\\leqq\\sqrt5\\sqrt{a+b}\\]\n等号は $\\sqrt a:\\sqrt b=1:2$，すなわち $b=4a$ のときに成り立つ．\\\\\nしたがって $\\dfrac{\\sqrt a+2\\sqrt b}{\\sqrt{a+b}}$ の最大値は $\\sqrt5$ で，$k$ の最小値は $\\boldsymbol{\\sqrt5}$．\n\n(2) $p=\\sqrt[3]a$，$q=\\sqrt[3]b$（$p,q>0$）とおく．\\\\\n両辺を3乗すると，条件は\n\\[(p+q)^3\\leqq k^3(p^3+q^3)\\]\n$k^3=4$ のときを調べると\n\\[\\begin{aligned}4(p^3+q^3)-(p+q)^3&=3(p^3+q^3-p^2q-pq^2)\\\\&=3(p+q)(p-q)^2\\geqq0\\end{aligned}\\]\nよって\n\\[\\dfrac{\\sqrt[3]a+\\sqrt[3]b}{\\sqrt[3]{a+b}}\\leqq\\sqrt[3]4\\]\nで，等号は $p=q$（$a=b$）のとき成り立つ．\\\\\nよって $k$ の最小値は $\\boldsymbol{\\sqrt[3]4}$．"
    }
   ],
   "idea": {
@@ -2814,7 +2952,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 傾き $=\\sum_{k\\leqq m}k-\\sum_{k>m}k=m(m+1)-5050$．\n\n(2) $m(m+1)<5050$ は $m\\leqq70$，$m=71$ で $5112>5050$．$x=71$ で傾きが負から正．\n$S(71)=\\sum_{k=1}^{71}k(71-k)+\\sum_{k=72}^{100}k(k-71)=\\boldsymbol{99080}$，$\\boldsymbol{x=71}$．"
+    "tex": "(1) $m\\leqq x\\leqq m+1$ では\n\\[|x-k|=\\begin{cases}x-k&(k\\leqq m)\\\\k-x&(k\\geqq m+1)\\end{cases}\\]\nなので，$S(x)$ は1次関数で，傾きは\n\\[\\begin{aligned}\\sum_{k=1}^mk-\\sum_{k=m+1}^{100}k&=\\sum_{k=1}^mk-\\Bigl(5050-\\sum_{k=1}^mk\\Bigr)\\\\&=2\\cdot\\dfrac{m(m+1)}2-5050\\\\&=\\boldsymbol{m(m+1)-5050}\\end{aligned}\\]\nここで $\\displaystyle\\sum_{k=1}^{100}k=5050$ を使った．\n\n(2) 傾きの符号を調べる．\n\\[70\\cdot71=4970<5050,\\qquad71\\cdot72=5112>5050\\]\n$m(m+1)$ は $m$ について増加するので，傾きは $m\\leqq70$ で負，$m\\geqq71$ で正である．\\\\\nまた $x<1$ では傾き $-5050$，$x>100$ では傾き $5050$ である．\\\\\nよって $S(x)$ は $x=71$ で減少から増加に変わり，最小となる．\\\\\n最小値は\n\\[S(71)=\\sum_{k=1}^{71}k(71-k)+\\sum_{k=72}^{100}k(k-71)\\]\nである．$\\displaystyle\\sum_{k=1}^{71}k=2556$，$\\displaystyle\\sum_{k=1}^{71}k^2=121836$，$\\displaystyle\\sum_{k=1}^{100}k^2=338350$ を使うと\n\\[\\begin{aligned}\\sum_{k=1}^{71}k(71-k)&=71\\cdot2556-121836=59640\\\\\\sum_{k=72}^{100}k(k-71)&=(338350-121836)-71\\cdot(5050-2556)\\\\&=216514-177074=39440\\end{aligned}\\]\nよって\n\\[S(71)=59640+39440=99080\\]\nよって 最小値 $\\boldsymbol{99080}$，そのとき $\\boldsymbol{x=71}$．"
    }
   ],
   "idea": {
@@ -2862,7 +3000,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$u=f(1)-1=a+b$，$v=f(2)-8=4a+2b$ で $f(3)=27+9a+3b=27+3v-3u$．\n\n(1) $0\\leqq u\\leqq1$，$-6\\leqq v\\leqq-4$ は独立に動く．$\\boldsymbol{6\\leqq f(3)\\leqq15}$．\n\n(2) $a=\\frac{v-2u}2$，$b=\\frac{4u-v}2$ より $f(-1)=-1+a-b=-1-(3u-v)$．条件は $v\\geqq3u-7$．\n$(u,v)$ の領域 $0\\leqq u\\leqq1$，$-6\\leqq v\\leqq-4$，$v\\geqq3u-7$ は頂点 $(0,-6),\\left(\\tfrac13,-6\\right),(1,-4),(0,-4)$ の四角形．\n$27+3v-3u$ の値は順に $9,8,12,15$．$\\boldsymbol{8\\leqq f(3)\\leqq15}$（(1) の最小値6を与える $(u,v)=(1,-6)$ が除かれる）．"
+    "tex": "条件に出てくる量を\n\\[u=f(1)-1=a+b,\\qquad v=f(2)-8=4a+2b\\]\nとおく．$f(3)$ を $u,v$ で表すと\n\\[\\begin{aligned}f(3)&=27+9a+3b\\\\&=27+3(4a+2b)-3(a+b)\\\\&=27+3v-3u\\end{aligned}\\]\n\n(1) 条件は\n\\[0\\leqq u\\leqq1,\\qquad-6\\leqq v\\leqq-4\\]\n$u,v$ は $a,b$ と1対1に対応するので，それぞれ独立に動く．\\\\\n$27+3v-3u$ は $u=1,\\ v=-6$ で最小 $6$，$u=0,\\ v=-4$ で最大 $15$ をとる．\\\\\nよって $\\boldsymbol{6\\leqq f(3)\\leqq15}$．\n\n(2) $u=a+b$，$v=4a+2b$ を $a,b$ について解くと\n\\[a=\\dfrac{v-2u}2,\\qquad b=\\dfrac{4u-v}2\\]\nよって\n\\[\\begin{aligned}f(-1)&=-1+a-b\\\\&=-1+\\dfrac{(v-2u)-(4u-v)}2\\\\&=-1-(3u-v)\\end{aligned}\\]\n条件 $f(-1)\\geqq-8$ は\n\\[\\begin{aligned}-1-3u+v&\\geqq-8\\\\v&\\geqq3u-7\\end{aligned}\\]\n$(u,v)$ の領域\n\\[0\\leqq u\\leqq1,\\quad-6\\leqq v\\leqq-4,\\quad v\\geqq3u-7\\]\nは，頂点が\n\\[(0,-6),\\ \\Bigl(\\dfrac13,-6\\Bigr),\\ (1,-4),\\ (0,-4)\\]\nの四角形である．\\\\\n1次式 $27+3v-3u$ の最大・最小は頂点でとり，その値は順に\n\\[9,\\quad8,\\quad12,\\quad15\\]\nよって $\\boldsymbol{8\\leqq f(3)\\leqq15}$．\\\\\n（(1) の最小値 $6$ を与える $(u,v)=(1,-6)$ が除かれている．）"
    }
   ],
   "idea": {
@@ -2885,7 +3023,28 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "0<=x<=1, -6<=y<=-4, y>=3x-7",
+     "(0,-6)",
+     "(1/3,-6)",
+     "(1,-4)",
+     "(0,-4)"
+    ],
+    "view": [
+     -1,
+     2,
+     -7,
+     -3
+    ],
+    "free_aspect": true,
+    "title": "(2) の $(u,v)$ の領域（横軸 $u$，縦軸 $v$）",
+    "note": "4頂点で $27+3v-3u$ は $9,8,12,15$．"
+   }
+  ]
  },
  {
   "id": "I-EXP-063",
@@ -2906,7 +3065,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$b=1-a$，$d=2-c$．$|b|\\leqq2$ と合わせ $-1\\leqq a\\leqq2$，$|d|\\leqq2$ と合わせ $0\\leqq c\\leqq2$．\n$ac+bd=ac+(1-a)(2-c)$ は $a,c$ それぞれ1次．四隅 $(a,c)=(-1,0),(-1,2),(2,0),(2,2)$ で $4,-2,-2,4$．\n$\\boldsymbol{-2\\leqq ac+bd\\leqq4}$．"
+    "tex": "$a+b=1$，$c+d=2$ より\n\\[b=1-a,\\qquad d=2-c\\]\n$|b|\\leqq2$ は $-1\\leqq a\\leqq3$ なので，$|a|\\leqq2$ と合わせて\n\\[-1\\leqq a\\leqq2\\]\n$|d|\\leqq2$ は $0\\leqq c\\leqq4$ なので，$|c|\\leqq2$ と合わせて\n\\[0\\leqq c\\leqq2\\]\nこのとき\n\\[ac+bd=ac+(1-a)(2-c)\\]\nは，$a$ を固定すると $c$ の1次式，$c$ を固定すると $a$ の1次式である．\\\\\nよって最大・最小は四隅でとる．\n\\[\\begin{aligned}(a,c)=(-1,0)&:\\ 0+2\\cdot2=4\\\\(a,c)=(-1,2)&:\\ -2+2\\cdot0=-2\\\\(a,c)=(2,0)&:\\ 0+(-1)\\cdot2=-2\\\\(a,c)=(2,2)&:\\ 4+(-1)\\cdot0=4\\end{aligned}\\]\nよって $\\boldsymbol{-2\\leqq ac+bd\\leqq4}$．"
    }
   ],
   "idea": {
@@ -2950,7 +3109,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$A=(x+2)(x^2+4)$，$B=(x-2)(x^2+4)$．\n(1) $(x+2)^3+(x-2)^3=2x^3+24x$，$(x^2+4)^3=x^6+12x^4+48x^2+64$．\n$x^7$：$2\\cdot12+24\\cdot1=\\boldsymbol{48}$，$x^5$：$2\\cdot48+24\\cdot12=\\boldsymbol{384}$．\n\n(2) $(x+2)^3-(x-2)^3=12x^2+16$．$x^6$：$12\\cdot12+16\\cdot1=\\boldsymbol{160}$．"
+    "tex": "$A,B$ をそれぞれ因数分解すると\n\\[\\begin{aligned}A&=x^2(x+2)+4(x+2)=(x+2)(x^2+4)\\\\B&=x^2(x-2)+4(x-2)=(x-2)(x^2+4)\\end{aligned}\\]\n\n(1) $A^3+B^3$ を共通因数でくくると\n\\[A^3+B^3=\\{(x+2)^3+(x-2)^3\\}(x^2+4)^3\\]\nそれぞれ展開すると\n\\[\\begin{aligned}(x+2)^3+(x-2)^3&=2x^3+24x\\\\(x^2+4)^3&=x^6+12x^4+48x^2+64\\end{aligned}\\]\n$x^7$ の項は，$2x^3\\cdot12x^4$ と $24x\\cdot x^6$ から出るので\n\\[2\\cdot12+24\\cdot1=48\\]\n$x^5$ の項は，$2x^3\\cdot48x^2$ と $24x\\cdot12x^4$ から出るので\n\\[2\\cdot48+24\\cdot12=384\\]\nよって $x^7$ の係数は $\\boldsymbol{48}$，$x^5$ の係数は $\\boldsymbol{384}$．\n\n(2) 同様に\n\\[A^3-B^3=\\{(x+2)^3-(x-2)^3\\}(x^2+4)^3\\]\nで\n\\[(x+2)^3-(x-2)^3=12x^2+16\\]\n$x^6$ の項は，$12x^2\\cdot12x^4$ と $16\\cdot x^6$ から出るので\n\\[12\\cdot12+16\\cdot1=\\boldsymbol{160}\\]"
    }
   ],
   "idea": {
@@ -2998,7 +3157,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x=-1,-2,3,4$ を代入すると0．$\\boldsymbol{(x+1)(x+2)(x-3)(x-4)}$．\n\n(2) $(x+2y)(x-y+3)-2(x+2y)=\\boldsymbol{(x+2y)(x-y+1)}$．\n\n(3) $u=a+b-c$，$v=b+c-a$，$w=c+a-b$ で $u+v+w=a+b+c$．$(u+v+w)^3-u^3-v^3-w^3=3(u+v)(v+w)(w+u)=3\\cdot2b\\cdot2c\\cdot2a$．\nよって与式 $=\\boldsymbol{-24abc}$．\n\n(4) 交代式なので $(a-b)(b-c)(c-a)$ で割り切れ，商は2次の対称式．係数比較で\n$\\boldsymbol{-(a-b)(b-c)(c-a)(a^2+b^2+c^2+ab+bc+ca)}$．\n\n(5) $u=x+2y$，$v=z-3y$，$w=-(x-y+z)$ で $u+v+w=0$．与式 $=3uvw=\\boldsymbol{-3(x+2y)(z-3y)(x-y+z)}$．\n\n(6) 与式を $g(x)$ とおくと2次以下で，$g(a)=a$，$g(b)=b$，$g(c)=c$．$g(x)-x$ は2次以下で3つの解をもつので恒等的に0．$\\boldsymbol{x}$．"
+    "tex": "(1) $P(x)=x^4-4x^3-7x^2+22x+24$ とおく．\\\\\n$x=-1,-2,3,4$ を代入すると，どれも $P(x)=0$ となる．\\\\\n$x^4$ の係数が $1$ なので\n\\[P(x)=\\boldsymbol{(x+1)(x+2)(x-3)(x-4)}\\]\n\n(2) $-2x-4y=-2(x+2y)$ なので，$x+2y$ でくくれる．\n\\[\\begin{aligned}(x+2y)(x-y+3)-2(x+2y)&=(x+2y)\\{(x-y+3)-2\\}\\\\&=\\boldsymbol{(x+2y)(x-y+1)}\\end{aligned}\\]\n\n(3) $u=a+b-c$，$v=b+c-a$，$w=c+a-b$ とおくと\n\\[u+v+w=a+b+c\\]\n\\[u+v=2b,\\quad v+w=2c,\\quad w+u=2a\\]\n公式 $(u+v+w)^3-u^3-v^3-w^3=3(u+v)(v+w)(w+u)$ を使うと\n\\[\\begin{aligned}\\text{与式}&=-\\{(u+v+w)^3-u^3-v^3-w^3\\}\\\\&=-3(u+v)(v+w)(w+u)\\\\&=-3\\cdot2b\\cdot2c\\cdot2a\\\\&=\\boldsymbol{-24abc}\\end{aligned}\\]\n\n(4) 与式は $a,b,c$ の交代式なので，$(a-b)(b-c)(c-a)$ で割り切れる．\\\\\n与式は5次なので，商は2次の対称式で\n\\[p(a^2+b^2+c^2)+q(ab+bc+ca)\\]\nとおける．\\\\\n$a^4b$ の係数を比べる．与式では $1$ である．\\\\\n$(a-b)(b-c)(c-a)$ の展開に $a^3$ の項はなく，$a^2b$ の係数は $-1$ なので，右辺の $a^4b$ の係数は $-p$ である．\\\\\nよって $p=-1$ である．\\\\\n次に $a=0,\\ b=1,\\ c=2$ を代入すると，与式は $-14$，$(a-b)(b-c)(c-a)=2$ なので\n\\[\\begin{aligned}-14&=2\\{-(0+1+4)+q\\cdot2\\}\\\\q&=-1\\end{aligned}\\]\nよって\n\\[\\text{与式}=\\boldsymbol{-(a-b)(b-c)(c-a)(a^2+b^2+c^2+ab+bc+ca)}\\]\n\n(5) $u=x+2y$，$v=z-3y$，$w=-(x-y+z)$ とおくと\n\\[u+v+w=x+2y+z-3y-x+y-z=0\\]\n$u+v+w=0$ のとき\n\\[u^3+v^3+w^3=3uvw\\]\nが成り立つので\n\\[\\begin{aligned}\\text{与式}&=u^3+v^3+w^3\\\\&=3uvw\\\\&=\\boldsymbol{-3(x+2y)(z-3y)(x-y+z)}\\end{aligned}\\]\n\n(6) 与式を $g(x)$ とおくと，$g(x)$ は $x$ の2次以下の式である．\\\\\n$x=a$ を代入すると，第2項と第3項は $0$ になり\n\\[g(a)=\\dfrac{a(a-b)(a-c)}{(a-b)(a-c)}=a\\]\n同様に $g(b)=b$，$g(c)=c$ である．\\\\\nよって $g(x)-x$ は2次以下の式で，相異なる3つの値 $a,b,c$ で $0$ になる．\\\\\nしたがって $g(x)-x$ は恒等的に $0$ で，与式 $=\\boldsymbol{x}$．"
    }
   ],
   "idea": {
@@ -3046,7 +3205,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $P=a$，$Q=2b+3c$ とすると最初の2項は $(Q+P)^2-(Q-P)^2=4PQ$．後の2項は $R=3c-2b$ で $(a+R)^2-(a-R)^2=4aR$．\n和 $4a(2b+3c)+4a(3c-2b)=\\boldsymbol{24ac}$．\n\n(2) $A=a+b+c$，$B=-a+b+c$，$C=a-b+c$，$D=a+b-c$ で $B+C+D=A$．\n与式 $=A(BC+CD+DB)-BCD$．展開して整理すると $\\boldsymbol{8abc}$．"
+    "tex": "(1) $Q=2b+3c$ とおくと，最初の2項は\n\\[\\begin{aligned}(a+2b+3c)^2-(2b+3c-a)^2&=(Q+a)^2-(Q-a)^2\\\\&=4aQ\\end{aligned}\\]\n$R=3c-2b$ とおくと，後の2項は\n\\[\\begin{aligned}(3c+a-2b)^2-(a+2b-3c)^2&=(a+R)^2-(a-R)^2\\\\&=4aR\\end{aligned}\\]\nよって\n\\[\\begin{aligned}\\text{与式}&=4a(2b+3c)+4a(3c-2b)\\\\&=\\boldsymbol{24ac}\\end{aligned}\\]\n\n(2) 次のようにおく．\n\\[A=a+b+c,\\quad B=-a+b+c,\\quad C=a-b+c,\\quad D=a+b-c\\]\n与式は\n\\[\\text{与式}=A(BC+CD+DB)-BCD\\]\nである．\\\\\n$BC+CD+DB$ を展開すると\n\\[BC+CD+DB=-a^2-b^2-c^2+2ab+2bc+2ca\\]\nこれに $A=a+b+c$ を掛けて展開すると\n\\[\\begin{aligned}A(BC+CD+DB)&=-(a^3+b^3+c^3)+(a^2b+ab^2+b^2c+bc^2+c^2a+ca^2)\\\\&\\quad+6abc\\end{aligned}\\]\n一方\n\\[\\begin{aligned}BCD&=-(a^3+b^3+c^3)+(a^2b+ab^2+b^2c+bc^2+c^2a+ca^2)\\\\&\\quad-2abc\\end{aligned}\\]\nよって\n\\[\\text{与式}=6abc-(-2abc)=\\boldsymbol{8abc}\\]"
    }
   ],
   "idea": {
@@ -3096,7 +3255,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\boldsymbol{ab+bc+ca=\\dfrac{A^2-B}2}$，$\\boldsymbol{abc=\\dfrac{A^3-3AB+2C}6}$．\n\n(2) $e_2=ab+bc+ca$，$e_3=abc$ とおくと $a,b,c$ は $X^3-AX^2+e_2X-e_3=0$ の解なので $a^4=Aa^3-e_2a^2+e_3a$（$b,c$ も同様）．辺々加えて $a^4+b^4+c^4=AC-\\frac{A^2-B}2B+\\frac{A^3-3AB+2C}6A=\\boldsymbol{\\dfrac{A^4-6A^2B+3B^2+8AC}6}$．\n\n(3) $A=4$，$B=14$，$C=34$ で $\\frac{256-1344+588+1088}6=98$．直接計算すると $16+1+81=98$ で一致する．"
+    "tex": "(1) $A^2$ を展開すると\n\\[A^2=a^2+b^2+c^2+2(ab+bc+ca)=B+2(ab+bc+ca)\\]\nよって $\\boldsymbol{ab+bc+ca=\\dfrac{A^2-B}2}$．\n\nまた，恒等式\n\\[a^3+b^3+c^3-3abc=(a+b+c)\\{a^2+b^2+c^2-(ab+bc+ca)\\}\\]\nより\n\\[\\begin{aligned}C-3abc&=A\\Bigl(B-\\dfrac{A^2-B}2\\Bigr)\\\\&=\\dfrac{3AB-A^3}2\\end{aligned}\\]\nよって $\\boldsymbol{abc=\\dfrac{A^3-3AB+2C}6}$．\n\n(2) $e_2=ab+bc+ca$，$e_3=abc$ とおく．\\\\\n$a,b,c$ は\n\\[X^3-AX^2+e_2X-e_3=0\\]\nの解なので，両辺に $X$ を掛けた式に $X=a$ を代入して\n\\[a^4=Aa^3-e_2a^2+e_3a\\]\n$b,c$ も同様である．辺々加えると\n\\[\\begin{aligned}a^4+b^4+c^4&=AC-e_2B+e_3A\\\\&=AC-\\dfrac{A^2-B}2B+\\dfrac{A^3-3AB+2C}6A\\\\&=\\dfrac{6AC-3A^2B+3B^2+A^4-3A^2B+2AC}6\\\\&=\\boldsymbol{\\dfrac{A^4-6A^2B+3B^2+8AC}6}\\end{aligned}\\]\n\n(3) $a=2,\\ b=-1,\\ c=3$ のとき\n\\[A=4,\\quad B=4+1+9=14,\\quad C=8-1+27=34\\]\n小問 (2) の式に代入すると\n\\[\\begin{aligned}\\dfrac{4^4-6\\cdot4^2\\cdot14+3\\cdot14^2+8\\cdot4\\cdot34}6&=\\dfrac{256-1344+588+1088}6\\\\&=\\dfrac{588}6=98\\end{aligned}\\]\n一方，直接計算すると\n\\[2^4+(-1)^4+3^4=16+1+81=98\\]\nとなり，一致する．$\\blacksquare$"
    }
   ],
   "idea": {
@@ -3144,7 +3303,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $2.1\\dot3\\dot6=2+\\frac1{10}+\\frac{36}{990}=\\frac{47}{22}$，$0.\\dot8\\dot1=\\frac9{11}$．$\\boldsymbol{\\dfrac{29}{22}}$．\n\n(2) $\\frac4{11}\\times\\frac{22}9=\\boldsymbol{\\dfrac89}$．\n\n(3) $1+\\frac2{10}+\\frac{45}{990}=\\boldsymbol{\\dfrac{137}{110}}$．"
+    "tex": "循環小数 $0.\\dot{p}\\dot{q}$ は $\\dfrac{pq}{99}$ である（$pq$ は2桁の数）．\n\n(1) $2.1\\dot3\\dot6$ は，整数部分・小数第1位・循環部分に分けて\n\\[\\begin{aligned}2.1\\dot3\\dot6&=2+\\dfrac1{10}+\\dfrac{36}{990}\\\\&=2+\\dfrac1{10}+\\dfrac2{55}\\\\&=\\dfrac{220+11+4}{110}=\\dfrac{235}{110}=\\dfrac{47}{22}\\end{aligned}\\]\nまた\n\\[0.\\dot8\\dot1=\\dfrac{81}{99}=\\dfrac9{11}\\]\nよって\n\\[\\begin{aligned}2.1\\dot3\\dot6-0.\\dot8\\dot1&=\\dfrac{47}{22}-\\dfrac{18}{22}\\\\&=\\boldsymbol{\\dfrac{29}{22}}\\end{aligned}\\]\n\n(2) それぞれ分数にすると\n\\[0.\\dot3\\dot6=\\dfrac{36}{99}=\\dfrac4{11},\\qquad2.\\dot4=2+\\dfrac49=\\dfrac{22}9\\]\nよって\n\\[\\dfrac4{11}\\times\\dfrac{22}9=\\boldsymbol{\\dfrac89}\\]\n\n(3) (1) と同様に\n\\[\\begin{aligned}1.2\\dot4\\dot5&=1+\\dfrac2{10}+\\dfrac{45}{990}\\\\&=1+\\dfrac15+\\dfrac1{22}\\\\&=\\dfrac{110+22+5}{110}=\\boldsymbol{\\dfrac{137}{110}}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -3192,7 +3351,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\sqrt3\\pm\\sqrt2$ の和 $2\\sqrt3$，積 $1$．4乗和 $=(\\text{2乗和})^2-2=10^2-2=\\boldsymbol{98}$．3乗の差 $=(\\alpha-\\beta)(\\alpha^2+\\alpha\\beta+\\beta^2)=2\\sqrt2\\cdot(10+1)=\\boldsymbol{22\\sqrt2}$（$\\alpha=\\sqrt3+\\sqrt2$，$\\beta=\\sqrt3-\\sqrt2$）．\n\n(2) $(1+\\sqrt2-\\sqrt3)(1+\\sqrt2+\\sqrt3)=2\\sqrt2$ より第1項は $\\sqrt2(1+\\sqrt2+\\sqrt3)=2+\\sqrt2+\\sqrt6$．第2項 $\\sqrt3-\\sqrt2$．$\\boldsymbol{2+\\sqrt3+\\sqrt6}$．\n\n(3) 分母 $=(\\sqrt3+\\sqrt5)(1+\\sqrt3)$．$\\frac{(\\sqrt5-\\sqrt3)(\\sqrt3-1)}{2\\cdot2}=\\boldsymbol{\\dfrac{\\sqrt{15}+\\sqrt3-\\sqrt5-3}4}$．\n\n(4) 第1項と第4項，第2項と第3項を組にして通分すると，与式 $=\\boldsymbol{\\dfrac{2\\sqrt{42}}5}$．"
+    "tex": "(1) $\\alpha=\\sqrt3+\\sqrt2$，$\\beta=\\sqrt3-\\sqrt2$ とおくと\n\\[\\alpha+\\beta=2\\sqrt3,\\qquad\\alpha-\\beta=2\\sqrt2,\\qquad\\alpha\\beta=3-2=1\\]\n2乗の和は\n\\[\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta=12-2=10\\]\nよって4乗の和は\n\\[\\begin{aligned}\\alpha^4+\\beta^4&=(\\alpha^2+\\beta^2)^2-2(\\alpha\\beta)^2\\\\&=10^2-2=\\boldsymbol{98}\\end{aligned}\\]\n3乗の差は\n\\[\\begin{aligned}\\alpha^3-\\beta^3&=(\\alpha-\\beta)(\\alpha^2+\\alpha\\beta+\\beta^2)\\\\&=2\\sqrt2\\cdot(10+1)=\\boldsymbol{22\\sqrt2}\\end{aligned}\\]\n\n(2) 第1項の分母は，$1+\\sqrt2+\\sqrt3$ を掛けると\n\\[\\begin{aligned}(1+\\sqrt2-\\sqrt3)(1+\\sqrt2+\\sqrt3)&=(1+\\sqrt2)^2-3\\\\&=2\\sqrt2\\end{aligned}\\]\nよって第1項は\n\\[\\begin{aligned}\\dfrac{4(1+\\sqrt2+\\sqrt3)}{2\\sqrt2}&=\\sqrt2(1+\\sqrt2+\\sqrt3)\\\\&=2+\\sqrt2+\\sqrt6\\end{aligned}\\]\n第2項は，$5-2\\sqrt6=(\\sqrt3-\\sqrt2)^2$ より\n\\[\\sqrt{5-2\\sqrt6}=\\sqrt3-\\sqrt2\\]\nよって\n\\[\\text{与式}=2+\\sqrt2+\\sqrt6+\\sqrt3-\\sqrt2=\\boldsymbol{2+\\sqrt3+\\sqrt6}\\]\n\n(3) 分母を因数分解すると\n\\[\\begin{aligned}3+\\sqrt3+\\sqrt5+\\sqrt{15}&=\\sqrt3(\\sqrt3+1)+\\sqrt5(1+\\sqrt3)\\\\&=(\\sqrt3+\\sqrt5)(1+\\sqrt3)\\end{aligned}\\]\nそれぞれ有理化して\n\\[\\dfrac1{\\sqrt5+\\sqrt3}=\\dfrac{\\sqrt5-\\sqrt3}2,\\qquad\\dfrac1{\\sqrt3+1}=\\dfrac{\\sqrt3-1}2\\]\nよって\n\\[\\begin{aligned}\\text{与式}&=\\dfrac{(\\sqrt5-\\sqrt3)(\\sqrt3-1)}{2\\cdot2}\\\\&=\\boldsymbol{\\dfrac{\\sqrt{15}+\\sqrt3-\\sqrt5-3}4}\\end{aligned}\\]\n\n(4) 第1項と第4項を組にして通分する．\n\\[\\begin{aligned}\\dfrac1{\\sqrt2-\\sqrt3+\\sqrt7}-\\dfrac1{\\sqrt2+\\sqrt3+\\sqrt7}&=\\dfrac{2\\sqrt3}{(\\sqrt2+\\sqrt7)^2-3}\\\\&=\\dfrac{2\\sqrt3}{6+2\\sqrt{14}}=\\dfrac{\\sqrt3}{\\sqrt{14}+3}\\\\&=\\dfrac{\\sqrt3(\\sqrt{14}-3)}5=\\dfrac{\\sqrt{42}-3\\sqrt3}5\\end{aligned}\\]\n第2項と第3項を組にして通分する．\n\\[\\begin{aligned}\\dfrac1{\\sqrt2+\\sqrt3-\\sqrt7}-\\dfrac1{\\sqrt2-\\sqrt3-\\sqrt7}&=\\dfrac{-2\\sqrt3}{(\\sqrt2-\\sqrt7)^2-3}\\\\&=\\dfrac{-2\\sqrt3}{6-2\\sqrt{14}}=\\dfrac{\\sqrt3}{\\sqrt{14}-3}\\\\&=\\dfrac{\\sqrt3(\\sqrt{14}+3)}5=\\dfrac{\\sqrt{42}+3\\sqrt3}5\\end{aligned}\\]\nよって\n\\[\\text{与式}=\\dfrac{\\sqrt{42}-3\\sqrt3}5+\\dfrac{\\sqrt{42}+3\\sqrt3}5=\\boldsymbol{\\dfrac{2\\sqrt{42}}5}\\]"
    }
   ],
   "idea": {
@@ -3240,7 +3399,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$|2x-1|=2x-1$，$|3x-2|=2-3x$，$|4x-3|=3-4x$．与式 $=(2x-1)+(2-3x)-(3-4x)=\\boldsymbol{3x-2}$．"
+    "tex": "根号の中はそれぞれ平方の形になる．\n\\[\\begin{aligned}\\sqrt{4x^2-4x+1}&=\\sqrt{(2x-1)^2}=|2x-1|\\\\\\sqrt{9x^2-12x+4}&=\\sqrt{(3x-2)^2}=|3x-2|\\\\\\sqrt{16x^2-24x+9}&=\\sqrt{(4x-3)^2}=|4x-3|\\end{aligned}\\]\n$\\dfrac12<x<\\dfrac23$ のとき\n\\[2x-1>0,\\qquad3x-2<0,\\qquad4x-3<\\dfrac83-3<0\\]\nなので\n\\[|2x-1|=2x-1,\\quad|3x-2|=2-3x,\\quad|4x-3|=3-4x\\]\nよって\n\\[\\begin{aligned}\\text{与式}&=(2x-1)+(2-3x)-(3-4x)\\\\&=\\boldsymbol{3x-2}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -3288,7 +3447,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x=\\sqrt7+\\sqrt2$，$y=\\sqrt7-\\sqrt2$，$xy=5$，$x+y=2\\sqrt7$，$x-y=2\\sqrt2$．\n\n(1) $\\frac x{\\sqrt{xy}}=\\frac{\\sqrt7+\\sqrt2}{\\sqrt5}=\\boldsymbol{\\dfrac{\\sqrt{35}+\\sqrt{10}}5}$．\n\n(2) $\\frac{x+y+2\\sqrt5}{x-y}=\\frac{2\\sqrt7+2\\sqrt5}{2\\sqrt2}=\\boldsymbol{\\dfrac{\\sqrt{14}+\\sqrt{10}}2}$．"
+    "tex": "まず二重根号をはずす．\n\\[9\\pm2\\sqrt{14}=(\\sqrt7\\pm\\sqrt2)^2\\]\nなので\n\\[x=\\sqrt7+\\sqrt2,\\qquad y=\\sqrt7-\\sqrt2\\]\nこれより\n\\[xy=7-2=5,\\qquad x+y=2\\sqrt7,\\qquad x-y=2\\sqrt2\\]\n\n(1) 根号の中の分母・分子に $x$ を掛けると\n\\[\\begin{aligned}\\sqrt{\\dfrac xy}&=\\sqrt{\\dfrac{x^2}{xy}}=\\dfrac x{\\sqrt{xy}}\\\\&=\\dfrac{\\sqrt7+\\sqrt2}{\\sqrt5}\\\\&=\\boldsymbol{\\dfrac{\\sqrt{35}+\\sqrt{10}}5}\\end{aligned}\\]\n\n(2) 分母・分子に $\\sqrt x+\\sqrt y$ を掛けると\n\\[\\begin{aligned}\\dfrac{\\sqrt x+\\sqrt y}{\\sqrt x-\\sqrt y}&=\\dfrac{(\\sqrt x+\\sqrt y)^2}{x-y}\\\\&=\\dfrac{x+y+2\\sqrt{xy}}{x-y}\\\\&=\\dfrac{2\\sqrt7+2\\sqrt5}{2\\sqrt2}\\\\&=\\boldsymbol{\\dfrac{\\sqrt{14}+\\sqrt{10}}2}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -3336,7 +3495,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\frac1x$ の整数部分を $n$ とすると $\\frac1x=n+\\frac x3$，$0\\leqq\\frac x3<1$．$0<\\frac1x\\leqq4$ より $n\\in\\{0,1,2,3,4\\}$．\n$x^2+3nx-3=0$，$x>0$ より $x=\\frac{-3n+\\sqrt{9n^2+12}}2=\\frac6{3n+\\sqrt{9n^2+12}}\\leqq\\frac6{\\sqrt{12}}=\\sqrt3$．\n逆にこの $x$ は $0<\\frac x3\\leqq\\frac{\\sqrt3}3<1$ をみたすので，$\\frac1x=n+\\frac x3$ の整数部分は $n$，小数部分は $\\frac x3$ である．\n$\\frac1x\\leqq4$ について：$n\\leqq3$ なら $\\frac1x<n+1\\leqq4$ で成立，$n=4$ なら $\\frac1x=4+\\frac x3>4$ で不適．\n$n=0,1,2,3$ として $\\boldsymbol{x=\\sqrt3,\\ \\dfrac{-3+\\sqrt{21}}2,\\ -3+2\\sqrt3,\\ \\dfrac{-9+\\sqrt{93}}2}$．"
+    "tex": "$\\dfrac1x$ の整数部分を $n$ とすると，小数部分が $\\dfrac x3$ なので\n\\[\\dfrac1x=n+\\dfrac x3,\\qquad0\\leqq\\dfrac x3<1\\]\n$0<\\dfrac1x\\leqq4$ より，$n$ は $0,1,2,3,4$ のどれかである．\\\\\n$\\dfrac1x=n+\\dfrac x3$ の両辺に $3x$ を掛けて整理すると\n\\[x^2+3nx-3=0\\]\n$x>0$ より\n\\[\\begin{aligned}x&=\\dfrac{-3n+\\sqrt{9n^2+12}}2\\\\&=\\dfrac6{3n+\\sqrt{9n^2+12}}\\leqq\\dfrac6{\\sqrt{12}}=\\sqrt3\\end{aligned}\\]\n（2行目は分子を有理化した．）\n\n逆にこの $x$ は\n\\[0<\\dfrac x3\\leqq\\dfrac{\\sqrt3}3<1\\]\nをみたす．よって $\\dfrac1x=n+\\dfrac x3$ の整数部分は $n$，小数部分は $\\dfrac x3$ である．\n\n残るのは $\\dfrac1x\\leqq4$ の条件である．\n\n(i) $n\\leqq3$ のとき\\\\\n$\\dfrac1x<n+1\\leqq4$ なので成り立つ．\n\n(ii) $n=4$ のとき\\\\\n$\\dfrac1x=4+\\dfrac x3>4$ となり不適．\n\n$n=0,1,2,3$ を $x=\\dfrac{-3n+\\sqrt{9n^2+12}}2$ に代入すると\n\\[\\begin{aligned}n=0&:\\ x=\\dfrac{\\sqrt{12}}2=\\sqrt3\\\\n=1&:\\ x=\\dfrac{-3+\\sqrt{21}}2\\\\n=2&:\\ x=\\dfrac{-6+\\sqrt{48}}2=-3+2\\sqrt3\\\\n=3&:\\ x=\\dfrac{-9+\\sqrt{93}}2\\end{aligned}\\]\nよって $\\boldsymbol{x=\\sqrt3,\\ \\dfrac{-3+\\sqrt{21}}2,\\ -3+2\\sqrt3,\\ \\dfrac{-9+\\sqrt{93}}2}$．"
    }
   ],
   "idea": {
@@ -3384,7 +3543,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $ab+bc+ca=\\frac{4-6}2=\\boldsymbol{-1}$，$abc=\\frac{ab+bc+ca}{1/2}=\\boldsymbol{-2}$．\n\n(2) $\\frac{(ab+bc+ca)^2-2abc(a+b+c)}{(abc)^2}=\\frac{1+8}4=\\boldsymbol{\\dfrac94}$．\n$a^3+b^3+c^3=e_1^3-3e_1e_2+3e_3=8+6-6=\\boldsymbol8$．\n\n(3) $t^3-2t^2-t+2=(t-1)(t+1)(t-2)$．$\\boldsymbol{\\{a,b,c\\}=\\{-1,1,2\\}}$．"
+    "tex": "(1) $(a+b+c)^2=a^2+b^2+c^2+2(ab+bc+ca)$ なので\n\\[\\begin{aligned}ab+bc+ca&=\\dfrac{(a+b+c)^2-(a^2+b^2+c^2)}{2}\\\\&=\\dfrac{4-6}{2}\\\\&=\\boldsymbol{-1}\\end{aligned}\\]\nまた，通分すると\n\\[\\dfrac1a+\\dfrac1b+\\dfrac1c=\\dfrac{ab+bc+ca}{abc}\\]\nこれが $\\dfrac12$ に等しいので\n\\[\\begin{aligned}abc&=2(ab+bc+ca)\\\\&=\\boldsymbol{-2}\\end{aligned}\\]\n\n(2) 通分すると\n\\[\\dfrac1{a^2}+\\dfrac1{b^2}+\\dfrac1{c^2}=\\dfrac{a^2b^2+b^2c^2+c^2a^2}{(abc)^2}\\]\n分子は\n\\[\\begin{aligned}a^2b^2+b^2c^2+c^2a^2&=(ab+bc+ca)^2-2abc(a+b+c)\\\\&=(-1)^2-2\\cdot(-2)\\cdot2\\\\&=9\\end{aligned}\\]\n分母は $(abc)^2=4$ なので\n\\[\\dfrac1{a^2}+\\dfrac1{b^2}+\\dfrac1{c^2}=\\boldsymbol{\\dfrac94}\\]\n次に，$e_1=a+b+c$，$e_2=ab+bc+ca$，$e_3=abc$ とすると\n\\[\\begin{aligned}a^3+b^3+c^3&=e_1^3-3e_1e_2+3e_3\\\\&=2^3-3\\cdot2\\cdot(-1)+3\\cdot(-2)\\\\&=8+6-6\\\\&=\\boldsymbol8\\end{aligned}\\]\n\n(3) $a,b,c$ は，$t$ の3次方程式\n\\[t^3-e_1t^2+e_2t-e_3=0\\]\nの3つの解である．\\\\\n値を代入すると\n\\[t^3-2t^2-t+2=0\\]\n左辺を因数分解すると\n\\[\\begin{aligned}t^3-2t^2-t+2&=t^2(t-2)-(t-2)\\\\&=(t-2)(t^2-1)\\\\&=(t-1)(t+1)(t-2)\\end{aligned}\\]\nよって $\\boldsymbol{\\{a,b,c\\}=\\{-1,1,2\\}}$．"
    }
   ],
   "idea": {
@@ -3428,7 +3587,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "1つ目：$2a<x<a^2+a-1$．2つ目：$a^2-8<x<3a+7$．\n左端一致 $2a=a^2-8$，右端一致 $a^2+a-1=3a+7$．どちらも $a^2-2a-8=0$ で $a=4,-2$．\n$a=4$：$8<x<19$，$a=-2$：$-4<x<1$ でいずれも空でない．\n両方が空になるのは $a^2-a-1\\leqq0$ かつ $a^2-3a-15\\geqq0$ のときだが，$a^2-a-1\\leqq0$ なら $a\\geqq\\frac{1-\\sqrt5}2>-1$ で，$a^2-3a-15=(a^2-a-1)-2a-14<2-14<0$ となり，同時にはみたさない．\n$\\boldsymbol{a=-2,\\ 4}$．"
+    "tex": "1つ目の不等式の各辺に $a$ を加えると\n\\[2a<x<a^2+a-1\\]\n2つ目の不等式の各辺から $8$ を引くと\n\\[a^2-8<x<3a+7\\]\n\n(i) 2つの解がともに空でないとき\\\\\n解が一致するのは，左端どうし・右端どうしが等しいときである．\\\\\n左端について\n\\[\\begin{aligned}2a&=a^2-8\\\\a^2-2a-8&=0\\end{aligned}\\]\n右端について\n\\[\\begin{aligned}a^2+a-1&=3a+7\\\\a^2-2a-8&=0\\end{aligned}\\]\nどちらも同じ方程式になり\n\\[(a-4)(a+2)=0\\]\nよって $a=4,\\ -2$ である．\\\\\n$a=4$ のとき，2つの解はともに $8<x<19$ である．\\\\\n$a=-2$ のとき，2つの解はともに $-4<x<1$ である．\\\\\nどちらも空でないので，条件をみたす．\n\n(ii) 一方だけが空のとき\\\\\n解は一致しない．\n\n(iii) 2つの解がともに空のとき\\\\\n1つ目が空になる条件は\n\\[\\begin{aligned}a^2+a-1&\\leqq2a\\\\a^2-a-1&\\leqq0\\end{aligned}\\]\n2つ目が空になる条件は\n\\[\\begin{aligned}3a+7&\\leqq a^2-8\\\\a^2-3a-15&\\geqq0\\end{aligned}\\]\n$a^2-a-1\\leqq0$ のとき，$a\\geqq\\dfrac{1-\\sqrt5}2>-1$ である．\\\\\nこのとき\n\\[\\begin{aligned}a^2-3a-15&=(a^2-a-1)-2a-14\\\\&<0+2-14\\\\&<0\\end{aligned}\\]\nとなり，2つの条件を同時にはみたさない．\\\\\nよって，この場合はない．\n\n以上より $\\boldsymbol{a=-2,\\ 4}$．"
    }
   ],
   "idea": {
@@ -3476,7 +3635,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$\\frac{5-a}3\\leqq x\\leqq\\frac{5+a}3$．$a$ を大きくしていくと整数は $x=2,1,3,0,4,-1,5,\\dots$ の順に加わり（$|3x-5|=1,2,4,5,7,8,10,\\dots$），6個目の $-1$ は $a=8$ で入る．7個目の $5$ は $a=10$．\n$\\boldsymbol{8\\leqq a<10}$，\\textbf{最小値 8}．"
+    "tex": "$a>0$ なので\n\\[\\begin{aligned}|3x-5|\\leqq a&\\iff-a\\leqq3x-5\\leqq a\\\\&\\iff\\dfrac{5-a}3\\leqq x\\leqq\\dfrac{5+a}3\\end{aligned}\\]\nこの区間の中心は $\\dfrac53$ である．\\\\\n整数 $x$ が解に含まれるのは，$|3x-5|\\leqq a$ のときである．\\\\\n中心に近い整数から順に $|3x-5|$ の値を調べると\n\\[\\begin{array}{c|ccccccc}x&2&1&3&0&4&-1&5\\\\\\hline|3x-5|&1&2&4&5&7&8&10\\end{array}\\]\n$a$ を大きくしていくと，整数はこの順に解に加わる．\\\\\n6個目の $x=-1$ は $a=8$ で加わる．\\\\\n7個目の $x=5$ は $a=10$ で加わる．\\\\\nよって，整数がちょうど6個となるのは\n\\[\\boldsymbol{8\\leqq a<10}\\]\nのときで，\\textbf{最小値 8} である．"
    }
   ],
   "idea": {
@@ -3524,7 +3683,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(ii) は $\\overline{A\\cup B}=W$，すなわち $A\\cup B=\\overline W$（奇数全体）．$A=(A\\cup B)\\cap(A\\cup\\overline B)=\\overline W\\cap V$．\n\n(1) 奇数で3または5の倍数：$\\boldsymbol{A=\\{3,5,9,15,21,25,27,33,35,39\\}}$．\n\n(2) $A\\cup B=\\overline W$ より $B\\subset\\overline W$ かつ $\\overline W\\setminus A\\subset B$．このとき $\\overline B\\supset W$ で，$A\\cup\\overline B=A\\cup W\\cup(\\overline W\\setminus B)=A\\cup W$．$V=A\\cup W$ が成り立つので (i) もみたす．\nよって $B=(\\overline W\\setminus A)\\cup S$（$S\\subset A$ は任意）．$\\boldsymbol{2^{10}=1024}$ 通り．"
+    "tex": "(ii) の左辺はド・モルガンの法則より\n\\[\\overline A\\cap\\overline B=\\overline{A\\cup B}\\]\nなので，(ii) は\n\\[A\\cup B=\\overline W\\]\nと同じである．$\\overline W$ は奇数全体である．\\\\\nまた\n\\[\\begin{aligned}(A\\cup B)\\cap(A\\cup\\overline B)&=A\\cup(B\\cap\\overline B)\\\\&=A\\end{aligned}\\]\nなので，(i)(ii) より\n\\[A=\\overline W\\cap V\\]\n\n(1) $A$ は，奇数で，30 との最大公約数が1より大きいもの，すなわち3または5の倍数である奇数の全体である．\\\\\nよって\n\\[\\boldsymbol{A=\\{3,5,9,15,21,25,27,33,35,39\\}}\\]\n\n(2) $A\\cup B=\\overline W$ となる条件は\n\\[B\\subset\\overline W\\quad\\text{かつ}\\quad\\overline W\\setminus A\\subset B\\]\nである．\\\\\nこのとき $B$ は偶数を含まないので，$\\overline B\\supset W$ である．\\\\\nまた $\\overline W\\setminus B$ は $A$ の一部なので\n\\[\\begin{aligned}A\\cup\\overline B&=A\\cup W\\cup(\\overline W\\setminus B)\\\\&=A\\cup W\\end{aligned}\\]\n偶数は30との最大公約数が2以上なので $W\\subset V$ であり\n\\[\\begin{aligned}A\\cup W&=(\\overline W\\cap V)\\cup W\\\\&=V\\cup W\\\\&=V\\end{aligned}\\]\nよって (i) もみたされる．\\\\\nしたがって $B$ は\n\\[B=(\\overline W\\setminus A)\\cup S\\quad(S\\text{ は }A\\text{ の任意の部分集合})\\]\nと表され，$S$ の選び方だけ $B$ がある．\\\\\n$A$ の要素は10個なので，$B$ は $\\boldsymbol{2^{10}=1024}$ 通り．"
    }
   ],
   "idea": {
@@ -3572,7 +3731,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$p$：\\textbf{偽}．$n=k^2$，$n+2=m^2$ とすると $(m-k)(m+k)=2$．$m-k$ と $m+k$ は偶奇が同じなので積が2になれない．\n\n$q$：\\textbf{真}．$\\sqrt{n+2}-\\sqrt n=r$（有理数，$r>0$）とすると $\\sqrt{n+2}+\\sqrt n=\\frac2r$ も有理数．両式から $\\sqrt n$，$\\sqrt{n+2}$ がともに有理数となり $p$ の否定に矛盾．\n\n$r$：\\textbf{真}．$n=k^3$，$n+7=m^3$ で $(m-k)(m^2+mk+k^2)=7$．$m^2+mk+k^2\\geqq3$ より $m-k=1$，$3k^2+3k+1=7$，$k=1$．$\\boldsymbol{n=1}$ のみ．"
+    "tex": "$p$：\\textbf{偽}．\\\\\n$\\sqrt n$ と $\\sqrt{n+2}$ がともに有理数とする．\\\\\nこのとき $n$，$n+2$ は平方数なので\n\\[n=k^2,\\quad n+2=m^2\\quad(k,m\\text{ は自然数})\\]\nとおける．辺々引くと\n\\[\\begin{aligned}m^2-k^2&=2\\\\(m-k)(m+k)&=2\\end{aligned}\\]\n$(m-k)+(m+k)=2m$ は偶数なので，$m-k$ と $m+k$ は偶奇が同じである．\\\\\nともに奇数なら積は奇数，ともに偶数なら積は4の倍数である．\\\\\nどちらでも積が2にはならず，矛盾する．\\\\\nよって，そのような $n$ は存在しない．\n\n$q$：\\textbf{真}．\\\\\nある $n$ について $\\sqrt{n+2}-\\sqrt n=r$ が有理数であるとする．\\\\\n$\\sqrt{n+2}>\\sqrt n$ なので $r>0$ である．\\\\\n\\[(\\sqrt{n+2}-\\sqrt n)(\\sqrt{n+2}+\\sqrt n)=(n+2)-n=2\\]\nなので\n\\[\\sqrt{n+2}+\\sqrt n=\\dfrac2r\\]\nも有理数である．\\\\\n2式を足して2で割る，引いて2で割ると\n\\[\\sqrt{n+2}=\\dfrac12\\Bigl(r+\\dfrac2r\\Bigr),\\quad\\sqrt n=\\dfrac12\\Bigl(\\dfrac2r-r\\Bigr)\\]\nとなり，ともに有理数である．\\\\\nこれは $p$ が偽であることに矛盾する．\\\\\nよって，すべての $n$ について $\\sqrt{n+2}-\\sqrt n$ は無理数である．\n\n$r$：\\textbf{真}．\\\\\n$\\sqrt[3]n$ と $\\sqrt[3]{n+7}$ がともに有理数とすると，$n$，$n+7$ は立方数なので\n\\[n=k^3,\\quad n+7=m^3\\quad(m>k\\geqq1)\\]\nとおける．辺々引くと\n\\[(m-k)(m^2+mk+k^2)=7\\]\n$m\\geqq2$，$k\\geqq1$ より $m^2+mk+k^2\\geqq7>1$ である．\\\\\n7は素数なので\n\\[m-k=1,\\quad m^2+mk+k^2=7\\]\n$m=k+1$ を代入すると\n\\[\\begin{aligned}(k+1)^2+k(k+1)+k^2&=7\\\\3k^2+3k+1&=7\\\\k^2+k-2&=0\\\\(k+2)(k-1)&=0\\end{aligned}\\]\n$k\\geqq1$ より $k=1$ で，$n=1$ である．\\\\\n実際 $\\sqrt[3]1=1$，$\\sqrt[3]8=2$ はともに有理数である．\\\\\nよって，そのような $n$ は $\\boldsymbol{n=1}$ のみ．"
    }
   ],
   "idea": {
@@ -3616,7 +3775,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 正方形 $[-1,1]^2$ から $|p-q|>1$ の2つの直角二等辺三角形（各面積 $\\frac12$）を除く．$\\boldsymbol3$．\n\n(2) $0\\leqq p\\leqq q$ なら $M-m=q\\leqq1$．$p\\leqq0\\leqq q$ なら $q-p\\leqq1$．他も同様（6通り，どれも $|p|,|q|,|p-q|$ のどれか）．$\\blacksquare$\n\n(3) $0,p,q$ はすべて $-1$ 以上 $1$ 以下なので $M\\leqq1$，$m\\geqq-1$，また $M\\geqq0\\geqq m$．よって $-1\\leqq m\\leqq M+m\\leqq M\\leqq1$．逆に $-1\\leqq c\\leqq1$ に対し $p=q=c$ は条件をみたし，$c\\geqq0$ なら $(M,m)=(c,0)$，$c<0$ なら $(M,m)=(0,c)$ で $M+m=c$．\\textbf{$-1\\leqq M+m\\leqq1$}．"
+    "tex": "(1) 点 $(p,q)$ の範囲は，正方形 $-1\\leqq p\\leqq1$，$-1\\leqq q\\leqq1$ から，$|p-q|>1$ の部分を除いたものである．\\\\\n除く部分は\n\\[q>p+1,\\qquad q<p-1\\]\nの2つの直角二等辺三角形で，どちらも直角をはさむ辺の長さが1である．\\\\\nよって面積は\n\\[\\begin{aligned}2^2-2\\cdot\\dfrac12\\cdot1\\cdot1&=4-1\\\\&=\\boldsymbol3\\end{aligned}\\]\n\n(2) $M$ と $m$ は $0,p,q$ のうちの2つなので，$M-m$ はそのうち2つの差である．\\\\\nよって $M-m$ は\n\\[|p-0|,\\quad|q-0|,\\quad|p-q|\\]\nのどれかに等しい．\\\\\n例えば $0\\leqq p\\leqq q$ なら $M-m=q=|q|$ である．\\\\\n$p\\leqq0\\leqq q$ なら $M-m=q-p=|p-q|$ である．\\\\\n他の並び方も同様である（6通り）．\\\\\n条件より $|p|\\leqq1$，$|q|\\leqq1$，$|p-q|\\leqq1$ なので\n\\[M-m\\leqq1\\]\n$\\blacksquare$\n\n(3) $0,p,q$ はすべて $-1$ 以上 $1$ 以下なので\n\\[M\\leqq1,\\qquad m\\geqq-1\\]\nまた，$M$ は $0$ 以上，$m$ は $0$ 以下なので\n\\[M\\geqq0\\geqq m\\]\nよって\n\\[\\begin{aligned}M+m&\\leqq M\\leqq1\\\\M+m&\\geqq m\\geqq-1\\end{aligned}\\]\n逆に，$-1\\leqq c\\leqq1$ をみたす $c$ に対して $p=q=c$ とする．\\\\\nこれは条件をみたす．\\\\\n$c\\geqq0$ なら $(M,m)=(c,0)$，$c<0$ なら $(M,m)=(0,c)$ で，どちらも $M+m=c$ となる．\\\\\nよって $M+m$ は $-1$ 以上 $1$ 以下のすべての値をとり\n\\[\\boldsymbol{-1\\leqq M+m\\leqq1}\\]"
    }
   ],
   "idea": {
@@ -3643,7 +3802,23 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "y<=1, y>=-1, x<=1, x>=-1, y<=x+1, y>=x-1"
+    ],
+    "view": [
+     -1.8,
+     1.8,
+     -1.8,
+     1.8
+    ],
+    "title": "(1) 点 $(p,q)$ の範囲",
+    "note": "横軸 $p$，縦軸 $q$．正方形から2つの三角形を除いた六角形で，面積 $3$．"
+   }
+  ]
  },
  {
   "id": "I-EXP-079",
@@ -3664,7 +3839,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$a^2=30$，$b^2=15+6\\sqrt6$，$c^2=15+10\\sqrt2$，$d^2=18+8\\sqrt2$．\n$a>b\\iff15>6\\sqrt6\\iff225>216$．$d>c\\iff3>2\\sqrt2$．\n$b>d\\iff6\\sqrt6-8\\sqrt2>3\\iff216>9+48\\sqrt2+128\\iff79>48\\sqrt2\\iff6241>4608$．\n$\\boldsymbol{a>b>d>c}$．"
+    "tex": "4つの数はどれも正なので，2乗して比べる．\n\\[\\begin{aligned}a^2&=30\\\\b^2&=9+6\\sqrt6+6=15+6\\sqrt6\\\\c^2&=10+2\\sqrt{50}+5=15+10\\sqrt2\\\\d^2&=16+8\\sqrt2+2=18+8\\sqrt2\\end{aligned}\\]\n\n$a$ と $b$ を比べる．\n\\[\\begin{aligned}a>b&\\iff30>15+6\\sqrt6\\\\&\\iff15>6\\sqrt6\\\\&\\iff225>216\\end{aligned}\\]\n最後の式は正しいので，$a>b$ である．\n\n$d$ と $c$ を比べる．\n\\[\\begin{aligned}d>c&\\iff18+8\\sqrt2>15+10\\sqrt2\\\\&\\iff3>2\\sqrt2\\\\&\\iff9>8\\end{aligned}\\]\nよって $d>c$ である．\n\n$b$ と $d$ を比べる．両辺とも正なので2乗してよく\n\\[\\begin{aligned}b>d&\\iff15+6\\sqrt6>18+8\\sqrt2\\\\&\\iff6\\sqrt6>3+8\\sqrt2\\\\&\\iff216>9+48\\sqrt2+128\\\\&\\iff79>48\\sqrt2\\\\&\\iff6241>4608\\end{aligned}\\]\nよって $b>d$ である．\n\n以上より $\\boldsymbol{a>b>d>c}$．"
    }
   ],
   "idea": {
@@ -3708,7 +3883,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 条件②より $xy+yz+zx=\\frac{xyz}2$．よって $xyz-2(xy+yz+zx)=0$，$4(x+y+z)-8=0$．$\\blacksquare$\n左辺 $=\\boldsymbol{(x-2)(y-2)(z-2)}$．\n\n(2) どれか（例えば $x$）が2で，$y+z=0$．$x^5+y^5+z^5=32+y^5-y^5=\\boldsymbol{32}$．"
+    "tex": "(1) 2つ目の条件を通分すると\n\\[\\dfrac{xy+yz+zx}{xyz}=\\dfrac12\\]\nなので\n\\[xy+yz+zx=\\dfrac{xyz}2\\]\nよって\n\\[xyz-2(xy+yz+zx)=0\\]\nまた，$x+y+z=2$ より\n\\[4(x+y+z)-8=0\\]\n2式を足すと\n\\[xyz-2(xy+yz+zx)+4(x+y+z)-8=0\\]\n$\\blacksquare$\\\\\n左辺について，$(x-2)(y-2)(z-2)$ を展開すると\n\\[xyz-2(xy+yz+zx)+4(x+y+z)-8\\]\nになるので，左辺 $=\\boldsymbol{(x-2)(y-2)(z-2)}$．\n\n(2) (1) より $(x-2)(y-2)(z-2)=0$ なので，$x,y,z$ のどれかが2である．\\\\\n対称性から $x=2$ としてよい．\\\\\n$x+y+z=2$ より $y+z=0$，すなわち $z=-y$ である．\\\\\nよって\n\\[\\begin{aligned}x^5+y^5+z^5&=2^5+y^5+(-y)^5\\\\&=32+y^5-y^5\\\\&=\\boldsymbol{32}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -3756,7 +3931,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $2k+1=(k+1)^2-k^2$（$k\\geqq1$）．$1=(a-b)(a+b)$ なら $a+b=1$ で $b\\geqq1$，$a>b$ に反する．$\\blacksquare$\n\n(2) $a-b$ と $a+b$ は偶奇が同じ．偶数 $m$ なら両方偶数で $m$ は4の倍数．$m=4$ なら $(a-b,a+b)=(2,2)$ で $b=0$ となり不可．\n逆に $m=4k$（$k\\geqq2$）は $(k+1)^2-(k-1)^2$ で $k-1\\geqq1$．$\\blacksquare$"
+    "tex": "(1) 3以上の奇数は，$k\\geqq1$ を用いて $2k+1$ と書ける．\\\\\n\\[\\begin{aligned}(k+1)^2-k^2&=2k+1\\end{aligned}\\]\nで，$a=k+1$，$b=k$ は $a>b\\geqq1$ をみたす．\\\\\nよって 3以上のすべての奇数は $A$ の要素である．\n\n次に，$1\\in A$ と仮定すると\n\\[1=a^2-b^2=(a-b)(a+b)\\]\n$a-b$，$a+b$ は正の整数なので，$a+b=1$ である．\\\\\nしかし $a>b\\geqq1$ より $a+b\\geqq3$ で，矛盾する．\\\\\nよって 1 は $A$ の要素でない．$\\blacksquare$\n\n(2) $(a-b)+(a+b)=2a$ は偶数なので，$a-b$ と $a+b$ は偶奇が同じである．\n\n偶数 $m$ が $A$ の要素であるとし，$m=(a-b)(a+b)$ とする．\\\\\n$a-b$，$a+b$ がともに奇数なら積は奇数なので，ともに偶数である．\\\\\nよって $m$ は4の倍数である．\\\\\nまた $a>b$ より $m>0$ である．\\\\\n$m=4$ とすると，ともに正の偶数で積が4なので\n\\[a-b=2,\\quad a+b=2\\]\nとなり，$b=0$ で $b\\geqq1$ に反する．\\\\\nよって $m$ は4の倍数かつ $m\\geqq8$ である．\n\n逆に，$m=4k$（$k\\geqq2$）とすると\n\\[\\begin{aligned}(k+1)^2-(k-1)^2&=4k\\\\&=m\\end{aligned}\\]\n$a=k+1$，$b=k-1$ は $a>b\\geqq1$ をみたすので，$m\\in A$ である．$\\blacksquare$"
    }
   ],
   "idea": {
@@ -3800,7 +3975,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$[\\sqrt[3]n]=k$ の範囲 $k^3\\leqq n\\leqq k^3+3k^2+3k$ にある $k$ の倍数は $3k+4$ 個．$k=1,\\dots,9$ で $3\\cdot45+36=171$．\n$k=10$ は $n=1000$ のみで1個．$\\boldsymbol{172}$ 個．"
+    "tex": "$[\\sqrt[3]n]=k$ となる $n$ の範囲は\n\\[\\begin{aligned}k^3\\leqq n&\\leqq(k+1)^3-1\\\\&=k^3+3k^2+3k\\end{aligned}\\]\nこの範囲にある $k$ の倍数は\n\\[k^3,\\ k^3+k,\\ k^3+2k,\\ \\dots,\\ k^3+(3k+3)k\\]\nなので，$3k+4$ 個ある．\n\n$n\\leqq1000$ で，範囲が丸ごと入るのは $k=1,2,\\dots,9$ である（$10^3-1=999$）．\\\\\nその個数の合計は\n\\[\\begin{aligned}\\sum_{k=1}^{9}(3k+4)&=3\\cdot45+4\\cdot9\\\\&=135+36\\\\&=171\\end{aligned}\\]\n$k=10$ のときは，$n\\leqq1000$ より $n=1000$ のみである．\\\\\n$1000$ は $10$ の倍数なので，1個ある．\\\\\nよって 全部で $\\boldsymbol{172}$ 個．"
    }
   ],
   "idea": {
@@ -3848,7 +4023,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$a=0$ のとき①は $0=0$ となり，すべての $x$ が解なので「ただ1つ」に反する．$a\\neq0$ では解は1つで，$f(x)=ax+a^2-3a$ とおく．\n$f(1)=a^2-2a=a(a-2)$，$f(4)=a^2+a=a(a+1)$．\n\n(1) $f(1)f(4)=a^2(a-2)(a+1)<0$．$a^2>0$ より $(a-2)(a+1)<0$．$\\boldsymbol{-1<a<2,\\ a\\neq0}$．\n\n(2) $f(1)f(4)\\leqq0$ かつ $a\\neq0$：$(a-2)(a+1)\\leqq0$．$\\boldsymbol{-1\\leqq a\\leqq2,\\ a\\neq0}$．（$a=2$ で解 $x=1$，$a=-1$ で解 $x=4$．）"
+    "tex": "$a=0$ のとき，① は $0=0$ となる．\\\\\nすべての $x$ が解なので，「ただ1つの解」にはならない．\\\\\nよって $a\\neq0$ である．\n\n$a\\neq0$ のとき，① は1次方程式で，解はただ1つである．\\\\\n$f(x)=ax+a^2-3a$ とおくと\n\\[\\begin{aligned}f(1)&=a+a^2-3a=a(a-2)\\\\f(4)&=4a+a^2-3a=a(a+1)\\end{aligned}\\]\n$y=f(x)$ は傾きが $0$ でない直線である．\n\n(1) 解が $1<x<4$ にある条件は，両端で異符号になることで\n\\[f(1)f(4)<0\\]\nすなわち\n\\[a^2(a-2)(a+1)<0\\]\n$a\\neq0$ より $a^2>0$ なので\n\\[(a-2)(a+1)<0\\]\nよって $\\boldsymbol{-1<a<2,\\ a\\neq0}$．\n\n(2) 解が $1\\leqq x\\leqq4$ にある条件は\n\\[f(1)f(4)\\leqq0\\]\n$a\\neq0$ のもとで，これは\n\\[(a-2)(a+1)\\leqq0\\]\nよって $\\boldsymbol{-1\\leqq a\\leqq2,\\ a\\neq0}$．\\\\\n（$a=2$ のとき解は $x=1$，$a=-1$ のとき解は $x=4$ である．）"
    }
   ],
   "idea": {
@@ -3892,7 +4067,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\varphi(s)=\\frac3{s+\\sqrt{s^2-3}}$ は減少，$\\psi$ は増加．\\textbf{$\\varphi$ の最大値 $1$，$\\psi$ の最小値 $3$}（ともに $s=2$）．\n\n(2) $\\sqrt{xy}$ で割り $s=\\sqrt{\\frac xy}+\\sqrt{\\frac yx}$（$s\\geqq2$，等号は $x=y$）とすると $\\frac a{\\sqrt{xy}}=\\sqrt{s^2-3}$，$\\frac c{\\sqrt{xy}}=s$，$\\frac b{\\sqrt{xy}}=p$．\n$c>a$ なので三角形の条件は $c-a<b<c+a$，すなわち $\\varphi(s)<p<\\psi(s)$．これがすべての $s\\geqq2$ で成り立つ条件は (1) より $\\boldsymbol{1<p<3}$．"
+    "tex": "(1) 分子を有理化すると\n\\[\\begin{aligned}\\varphi(s)&=\\dfrac{\\bigl(s-\\sqrt{s^2-3}\\bigr)\\bigl(s+\\sqrt{s^2-3}\\bigr)}{s+\\sqrt{s^2-3}}\\\\&=\\dfrac{s^2-(s^2-3)}{s+\\sqrt{s^2-3}}\\\\&=\\dfrac3{s+\\sqrt{s^2-3}}\\end{aligned}\\]\n$s\\geqq2$ で $s+\\sqrt{s^2-3}=\\psi(s)$ は増加する．\\\\\nよって $\\varphi$ は減少し，$\\psi$ は増加する．\\\\\nどちらも $s=2$ で最大・最小となり\n\\[\\varphi(2)=2-1=1,\\qquad\\psi(2)=2+1=3\\]\nよって \\textbf{$\\varphi$ の最大値 $1$，$\\psi$ の最小値 $3$}．\n\n(2) $a,b,c$ を $\\sqrt{xy}$ で割る．\n\\[s=\\sqrt{\\dfrac xy}+\\sqrt{\\dfrac yx}\\]\nとおくと，相加相乗平均より $s\\geqq2$ で，等号は $x=y$ のときである．\\\\\n$s^2=\\dfrac xy+2+\\dfrac yx$ なので\n\\[\\begin{aligned}\\dfrac a{\\sqrt{xy}}&=\\sqrt{\\dfrac xy-1+\\dfrac yx}=\\sqrt{s^2-3}\\\\\\dfrac c{\\sqrt{xy}}&=\\dfrac{x+y}{\\sqrt{xy}}=s\\\\\\dfrac b{\\sqrt{xy}}&=p\\end{aligned}\\]\nまた $c^2-a^2=3xy>0$ より $c>a$ である．\\\\\nよって，三角形ができる条件 $|c-a|<b<c+a$ は\n\\[s-\\sqrt{s^2-3}<p<s+\\sqrt{s^2-3}\\]\nすなわち\n\\[\\varphi(s)<p<\\psi(s)\\]\n$x,y$ を動かすと，$s$ は $2$ 以上のすべての値をとる．\\\\\nこれがすべての $s\\geqq2$ で成り立つ条件は，(1) より\n\\[\\varphi(2)<p<\\psi(2)\\]\nよって $\\boldsymbol{1<p<3}$．"
    }
   ],
   "idea": {
@@ -3940,7 +4115,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x+y=1$ として $x^3+y^3=1-3xy$，$0<xy\\leqq\\frac14$．$\\sqrt[3]{x^3+y^3}\\in\\left[\\frac1{\\sqrt[3]4},1\\right)$．\n\\textbf{$l$ の最大値 $\\dfrac1{\\sqrt[3]4}$，$k$ の最小値 $1$}．\n\n(2) $x^2+y^2=1$，$x=\\cos\\theta$，$y=\\sin\\theta$（$0<\\theta<\\frac\\pi2$），$u=\\cos\\theta+\\sin\\theta\\in(1,\\sqrt2]$．$x^3+y^3=u\\left(1-\\frac{u^2-1}2\\right)=\\frac{u(3-u^2)}2$ は $u>1$ で減少．値域 $\\left[\\frac{\\sqrt2}2,1\\right)$．\n\\textbf{$l'$ の最大値 $2^{-\\frac16}$，$k'$ の最小値 $1$}．"
+    "tex": "(1) $(x,y)$ を $(tx,ty)$（$t>0$）にすると，3つの辺はどれも $t$ 倍になる．\\\\\nよって $x+y=1$ の場合だけ考えればよい．\\\\\nこのとき\n\\[\\begin{aligned}x^3+y^3&=(x+y)^3-3xy(x+y)\\\\&=1-3xy\\end{aligned}\\]\n$xy=x(1-x)$ は $0<x<1$ で\n\\[0<xy\\leqq\\dfrac14\\]\nの値をとる（等号は $x=\\dfrac12$）．\\\\\nよって\n\\[\\dfrac14\\leqq x^3+y^3<1\\]\n\\[\\dfrac1{\\sqrt[3]4}\\leqq\\sqrt[3]{x^3+y^3}<1\\]\n左は等号が成り立ち，右は $1$ にいくらでも近づく．\\\\\nよって \\textbf{$l$ の最大値 $\\dfrac1{\\sqrt[3]4}$，$k$ の最小値 $1$}．\n\n(2) 同じく，$x^2+y^2=1$ の場合だけ考えればよい．\\\\\n$x=\\cos\\theta$，$y=\\sin\\theta$（$0<\\theta<\\dfrac\\pi2$）とし\n\\[u=\\cos\\theta+\\sin\\theta=\\sqrt2\\sin\\Bigl(\\theta+\\dfrac\\pi4\\Bigr)\\]\nとおくと，$1<u\\leqq\\sqrt2$ である．\\\\\n$u^2=1+2xy$ より $xy=\\dfrac{u^2-1}2$ なので\n\\[\\begin{aligned}x^3+y^3&=(x+y)(x^2-xy+y^2)\\\\&=u\\Bigl(1-\\dfrac{u^2-1}2\\Bigr)\\\\&=\\dfrac{u(3-u^2)}2\\end{aligned}\\]\n$g(u)=\\dfrac{3u-u^3}2$ とおくと\n\\[g'(u)=\\dfrac{3(1-u^2)}2<0\\quad(u>1)\\]\nなので，$g$ は減少する．\\\\\n$g(\\sqrt2)=\\dfrac{\\sqrt2}2$，$g(1)=1$ より\n\\[\\dfrac{\\sqrt2}2\\leqq x^3+y^3<1\\]\n$\\sqrt[3]{\\dfrac{\\sqrt2}2}=\\sqrt[3]{2^{-\\frac12}}=2^{-\\frac16}$ なので\n\\[2^{-\\frac16}\\leqq\\sqrt[3]{x^3+y^3}<1\\]\nよって \\textbf{$l'$ の最大値 $2^{-\\frac16}$，$k'$ の最小値 $1$}．"
    }
   ],
   "idea": {
@@ -3984,7 +4159,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "\\textbf{$p$：正しい}．$n=1$ で $\\sqrt1=1$，$\\sqrt4=2$．\n\n\\textbf{$q$：正しい}．$s=\\sqrt{n+1}+\\sqrt{n-1}$ が有理数とすると $s>0$，$\\sqrt{n+1}-\\sqrt{n-1}=\\frac2s$ も有理数．よって $\\sqrt{n+1},\\sqrt{n-1}$ は有理数で，$n\\pm1$ は平方数（整数の平方根が有理数なら整数）．$u^2-v^2=2$ は $u-v,u+v$ が同じ偶奇で積が $2\\equiv2\\pmod4$ となり不可能．$\\blacksquare$\n\n\\textbf{$r$：正しくない}．$n=1$ で $1+2=3$ は有理数．"
+    "tex": "\\textbf{$p$：正しい}．\\\\\n$n=1$ のとき\n\\[\\sqrt1=1,\\qquad\\sqrt4=2\\]\nでともに有理数である．\n\n\\textbf{$q$：正しい}．\\\\\nある $n$ について $s=\\sqrt{n+1}+\\sqrt{n-1}$ が有理数であるとする．$s>0$ である．\\\\\n\\[(\\sqrt{n+1}+\\sqrt{n-1})(\\sqrt{n+1}-\\sqrt{n-1})=2\\]\nなので\n\\[\\sqrt{n+1}-\\sqrt{n-1}=\\dfrac2s\\]\nも有理数である．\\\\\n2式から\n\\[\\sqrt{n+1}=\\dfrac12\\Bigl(s+\\dfrac2s\\Bigr),\\quad\\sqrt{n-1}=\\dfrac12\\Bigl(s-\\dfrac2s\\Bigr)\\]\nはともに有理数である．\\\\\n整数の平方根が有理数なら整数なので，$n+1=u^2$，$n-1=v^2$（$u,v$ は0以上の整数）とおける．\\\\\n\\[(u-v)(u+v)=2\\]\n$u-v$ と $u+v$ は偶奇が同じである．\\\\\nともに奇数なら積は奇数，ともに偶数なら積は4の倍数で，積が2にはならない．\\\\\nこれは矛盾である．$\\blacksquare$\n\n\\textbf{$r$：正しくない}．\\\\\n$n=1$ のとき\n\\[\\sqrt1+\\sqrt4=1+2=3\\]\nは有理数なので，反例になる．"
    }
   ],
   "idea": {
@@ -4028,7 +4203,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$S=x^2+y^2+z^2$，$P=xy+yz+zx$，$T=S-P=\\frac12\\{(x-y)^2+(y-z)^2+(z-x)^2\\}\\geqq0$，$U=(x+y+z)^2=S+2P$．\n$f=aS+2(1-a)P=\\frac{2-a}3U+(2a-1)\\frac{2T}3$（係数比較：$S$ の係数 $\\frac{2-a}3+\\frac{2(2a-1)}3=a$，$P$ の係数 $\\frac{2(2-a)}3-\\frac{2(2a-1)}3=2(1-a)$）．\n\n(1) $U\\geqq0$，$T\\geqq0$ なので $2-a\\geqq0$，$2a-1\\geqq0$ なら $f\\geqq0$．逆に $(1,1,1)$ で $T=0$，$f=3(2-a)$，$(1,-1,0)$ で $U=0$，$f=2(2a-1)$ なので，この2条件は必要．\\textbf{$\\dfrac12\\leqq a\\leqq2$}．\n\n(2) $U=0$ で $f=\\frac{2(2a-1)}3T$．\\textbf{$a\\geqq\\dfrac12$}．\n\n(3) $a<0$：$(1,0,0)$ で $f=a<0$．$a>2$：$(1,1,1)$ で $f=6-3a<0$．$0\\leqq a\\leqq1$：$S,P\\geqq0$ で $f\\geqq0$．$1<a\\leqq2$：(1) より $f\\geqq0$．\\textbf{$0\\leqq a\\leqq2$}．"
+    "tex": "次のようにおく．\n\\[\\begin{aligned}S&=x^2+y^2+z^2\\\\P&=xy+yz+zx\\\\U&=(x+y+z)^2=S+2P\\\\T&=S-P=\\dfrac12\\{(x-y)^2+(y-z)^2+(z-x)^2\\}\\end{aligned}\\]\n$U\\geqq0$，$T\\geqq0$ である．\\\\\n$f=aS+2(1-a)P$ を $U$ と $T$ で表すと\n\\[f=\\dfrac{2-a}3U+\\dfrac{2(2a-1)}3T\\]\n実際，右辺の $S$ の係数は\n\\[\\dfrac{2-a}3+\\dfrac{2(2a-1)}3=a\\]\n$P$ の係数は\n\\[\\dfrac{2(2-a)}3-\\dfrac{2(2a-1)}3=2(1-a)\\]\nで，左辺と一致する．\n\n(1) $2-a\\geqq0$ かつ $2a-1\\geqq0$ なら，$U\\geqq0$，$T\\geqq0$ より $f\\geqq0$ である．\\\\\n逆に，$(x,y,z)=(1,1,1)$ では $T=0$，$U=9$ なので\n\\[f=3(2-a)\\]\n$(x,y,z)=(1,-1,0)$ では $U=0$，$T=3$ なので\n\\[f=2(2a-1)\\]\nよって $2-a\\geqq0$，$2a-1\\geqq0$ は必要である．\\\\\nしたがって $\\boldsymbol{\\dfrac12\\leqq a\\leqq2}$．\n\n(2) $x+y+z=0$ のとき $U=0$ なので\n\\[f=\\dfrac{2(2a-1)}3T\\]\n$T$ は $(1,-1,0)$ で正の値 $3$ をとるので，条件は $2a-1\\geqq0$ である．\\\\\nよって $\\boldsymbol{a\\geqq\\dfrac12}$．\n\n(3) $x,y,z\\geqq0$ では $S\\geqq0$，$P\\geqq0$ である．$a$ の範囲で場合分けする．\n\n(i) $a<0$ のとき\\\\\n$(1,0,0)$ で $f=a<0$ となり，不適．\n\n(ii) $0\\leqq a\\leqq1$ のとき\\\\\n$a\\geqq0$，$2(1-a)\\geqq0$ なので $f\\geqq0$ である．\n\n(iii) $1<a\\leqq2$ のとき\\\\\n$a$ は (1) の範囲に入るので，すべての実数で $f\\geqq0$ である．\n\n(iv) $a>2$ のとき\\\\\n$(1,1,1)$ で $f=6-3a<0$ となり，不適．\n\n以上より $\\boldsymbol{0\\leqq a\\leqq2}$．"
    }
   ],
   "idea": {
@@ -4076,7 +4251,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(\\sqrt x+\\sqrt y+\\sqrt z)^2=\\left(1\\cdot\\sqrt x+\\tfrac1{\\sqrt2}\\sqrt{2y}+\\tfrac1{\\sqrt3}\\sqrt{3z}\\right)^2\\leqq\\left(1+\\tfrac12+\\tfrac13\\right)(x+2y+3z)$．\n\\textbf{最小値 $\\sqrt{\\dfrac{11}6}$，等号 $x:y:z=36:9:4$}（等号は $(\\sqrt x,\\sqrt{2y},\\sqrt{3z})$ と $\\left(1,\\frac1{\\sqrt2},\\frac1{\\sqrt3}\\right)$ が平行なとき，すなわち $x:2y:3z=1:\\frac12:\\frac13$，$y=\\frac x4$，$z=\\frac x9$ で成立するので，$k$ の最小値はこの値）．\n\n(2) 同次なので $x=1$，$y=s^3$（$s>0$）：$k^3\\geqq\\varphi(s)=\\frac{(1+s)^3}{1+8s^3}$．$\\varphi'(s)=\\frac{3(1+s)^2\\{1+8s^3-8s^2(1+s)\\}}{(1+8s^3)^2}=\\frac{3(1+s)^2(1-8s^2)}{(1+8s^3)^2}$ で，$\\varphi$ は $0<s\\leqq\\frac{\\sqrt2}4$ で増加，$s\\geqq\\frac{\\sqrt2}4$ で減少．\n$s=\\frac{\\sqrt2}4$ で $8s^3=s$ より最大値 $\\varphi=\\frac{(1+s)^3}{1+s}=(1+s)^2$．\\textbf{最小値 $\\left(1+\\dfrac{\\sqrt2}4\\right)^{\\frac23}$}．"
+    "tex": "(1) コーシー・シュワルツの不等式を使う．\n\\[\\begin{aligned}(\\sqrt x+\\sqrt y+\\sqrt z)^2&=\\Bigl(1\\cdot\\sqrt x+\\dfrac1{\\sqrt2}\\sqrt{2y}+\\dfrac1{\\sqrt3}\\sqrt{3z}\\Bigr)^2\\\\&\\leqq\\Bigl(1+\\dfrac12+\\dfrac13\\Bigr)(x+2y+3z)\\\\&=\\dfrac{11}6(x+2y+3z)\\end{aligned}\\]\nよって\n\\[\\sqrt x+\\sqrt y+\\sqrt z\\leqq\\sqrt{\\dfrac{11}6}\\sqrt{x+2y+3z}\\]\n等号は $(\\sqrt x,\\sqrt{2y},\\sqrt{3z})$ と $\\Bigl(1,\\dfrac1{\\sqrt2},\\dfrac1{\\sqrt3}\\Bigr)$ が平行なときで\n\\[x:2y:3z=1:\\dfrac12:\\dfrac13\\]\nすなわち $y=\\dfrac x4$，$z=\\dfrac x9$ のとき成り立つ．\\\\\n等号が成り立つ $x,y,z$ があるので，$k$ はこれより小さくできない．\\\\\nよって \\textbf{最小値 $\\sqrt{\\dfrac{11}6}$，等号 $x:y:z=36:9:4$}．\n\n(2) $(x,y)$ を $(tx,ty)$ にしても両辺は同じ倍率になるので，$x=1$，$y=s^3$（$s>0$）としてよい．\\\\\n不等式は\n\\[1+s\\leqq k\\sqrt[3]{1+8s^3}\\]\n両辺を3乗して\n\\[k^3\\geqq\\varphi(s)=\\dfrac{(1+s)^3}{1+8s^3}\\]\n微分すると\n\\[\\begin{aligned}\\varphi'(s)&=\\dfrac{3(1+s)^2(1+8s^3)-(1+s)^3\\cdot24s^2}{(1+8s^3)^2}\\\\&=\\dfrac{3(1+s)^2\\{1+8s^3-8s^2(1+s)\\}}{(1+8s^3)^2}\\\\&=\\dfrac{3(1+s)^2(1-8s^2)}{(1+8s^3)^2}\\end{aligned}\\]\nよって $\\varphi$ は $0<s\\leqq\\dfrac{\\sqrt2}4$ で増加し，$s\\geqq\\dfrac{\\sqrt2}4$ で減少する．\\\\\n$s=\\dfrac{\\sqrt2}4$ のとき $s^2=\\dfrac18$ なので $8s^3=s$ で\n\\[\\begin{aligned}\\varphi\\Bigl(\\dfrac{\\sqrt2}4\\Bigr)&=\\dfrac{(1+s)^3}{1+s}\\\\&=(1+s)^2\\end{aligned}\\]\nこれが最大値なので\n\\[k^3\\geqq\\Bigl(1+\\dfrac{\\sqrt2}4\\Bigr)^2\\]\nよって \\textbf{最小値 $\\boldsymbol{\\left(1+\\dfrac{\\sqrt2}4\\right)^{\\frac23}}$}．"
    }
   ],
   "idea": {
@@ -4124,7 +4299,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$f(x)=\\sum k^2\\left|x-\\frac1k\\right|$．$\\frac1{m+1}<x<\\frac1m$ での傾きは $\\sum_{k>m}k^2-\\sum_{k\\leqq m}k^2=338350-2\\sum_{k=1}^mk^2$．\n$\\sum_{k=1}^{79}k^2=167480$，$\\sum_{k=1}^{80}k^2=173880$．$m=79$ で傾き $3390>0$，$m=80$ で $-9410<0$．\n傾きは $m$ が増えるほど（$x$ が小さいほど）減るので，$x=\\frac1{80}$ で最小．\n$f\\left(\\frac1{80}\\right)=\\sum_{k=1}^{79}k\\left(1-\\frac k{80}\\right)+\\sum_{k=81}^{100}k\\left(\\frac k{80}-1\\right)=3160-\\frac{167480}{80}+\\frac{164470}{80}-1810$．\n\\textbf{$x=\\dfrac1{80}$ で最小値 $\\dfrac{10499}8$}．"
+    "tex": "$k|kx-1|=k^2\\Bigl|x-\\dfrac1k\\Bigr|$ なので\n\\[f(x)=\\sum_{k=1}^{100}k^2\\Bigl|x-\\dfrac1k\\Bigr|\\]\n$f$ は折れ線で，傾きを調べる．\n\n$\\dfrac1{m+1}<x<\\dfrac1m$ では，$k\\geqq m+1$ のとき $\\dfrac1k<x$，$k\\leqq m$ のとき $\\dfrac1k>x$ である．\\\\\n$\\displaystyle\\sum_{k=1}^{100}k^2=338350$ なので，この区間での傾きは\n\\[\\begin{aligned}\\sum_{k=m+1}^{100}k^2-\\sum_{k=1}^{m}k^2&=338350-2\\sum_{k=1}^{m}k^2\\end{aligned}\\]\nこれは $m$ が大きいほど（$x$ が小さいほど）小さい．\\\\\nここで\n\\[\\sum_{k=1}^{79}k^2=167480,\\qquad\\sum_{k=1}^{80}k^2=173880\\]\nなので\n\\[\\begin{aligned}m=79\\ \\text{のとき}\\quad&338350-334960=3390>0\\\\m=80\\ \\text{のとき}\\quad&338350-347760=-9410<0\\end{aligned}\\]\nよって $f$ は $x=\\dfrac1{80}$ の左で減少，右で増加し，$x=\\dfrac1{80}$ で最小となる．\n\n最小値を計算する．$k=80$ の項は $0$ なので\n\\[f\\Bigl(\\dfrac1{80}\\Bigr)=\\sum_{k=1}^{79}k\\Bigl(1-\\dfrac k{80}\\Bigr)+\\sum_{k=81}^{100}k\\Bigl(\\dfrac k{80}-1\\Bigr)\\]\n\\[\\sum_{k=1}^{79}k=3160,\\quad\\sum_{k=81}^{100}k=1810,\\quad\\sum_{k=81}^{100}k^2=164470\\]\nを使うと\n\\[\\begin{aligned}f\\Bigl(\\dfrac1{80}\\Bigr)&=3160-\\dfrac{167480}{80}+\\dfrac{164470}{80}-1810\\\\&=1350-\\dfrac{3010}{80}\\\\&=\\dfrac{10499}8\\end{aligned}\\]\nよって \\textbf{$x=\\dfrac1{80}$ で最小値 $\\dfrac{10499}8$}．"
    }
   ],
   "idea": {
@@ -4168,7 +4343,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 等号が $x_1=\\dots=x_n=1$ のときに限り成り立つことも合わせて示す．\n$n=2$：$x_1+x_2-2=(\\sqrt{x_1}-\\sqrt{x_2})^2+2\\sqrt{x_1x_2}-2=(\\sqrt{x_1}-\\sqrt{x_2})^2\\geqq0$．等号は $x_1=x_2$，積が1より $x_1=x_2=1$ のとき．\n$n$ で成立とする．$n+1$ 個の積が1のとき，すべてが1より大なら積は1より大，すべてが1より小なら積は1より小となるので，1以上のものと1以下のものがある．1以上のものと1以下のものが同じ1個 $x_i$ だけなら，他の $n\\,(\\geqq2)$ 個は1以上でも1以下でもないことになり矛盾するので，番号を付け替えて $x_n\\geqq1\\geqq x_{n+1}$ としてよい．\n$(x_n-1)(x_{n+1}-1)\\leqq0$ より $x_n+x_{n+1}\\geqq1+x_nx_{n+1}$．$x_1,\\dots,x_{n-1},x_nx_{n+1}$ の $n$ 個は積が1なので仮定から和 $\\geqq n$．\n$\\sum_{i=1}^{n+1}x_i\\geqq n-x_nx_{n+1}+(1+x_nx_{n+1})=n+1$．\n等号のときは $(x_n-1)(x_{n+1}-1)=0$ かつ $x_1=\\dots=x_{n-1}=x_nx_{n+1}=1$ で，$x_n,x_{n+1}$ の一方が1なので他方も1．逆に全部1なら等号．$\\blacksquare$\n\n(2) $G=\\sqrt[m]{y_1\\cdots y_m}$ とし，$x_i=\\frac{y_i}G$（積1）に (1) を用いると $\\frac{y_1+\\dots+y_m}G\\geqq m$．$\\blacksquare$（$m=1$ は自明．）\nまた $m\\geqq2$ のとき等号は $x_1=\\dots=x_m=1$，すなわち $y_1=\\dots=y_m$ のときに限る．\n\n(3) $x_1x_2\\cdots x_n=1$ より $\\frac1{x_i}=\\prod_{j\\neq i}x_j$．\n$n=2$ のとき $\\frac1{x_1}=x_2$，$\\frac1{x_2}=x_1$ なので両辺はともに $x_1+x_2$ で，不等式は等号で常に成り立つ．\n$n\\geqq3$ のとき，(2) を $m=n-1\\,(\\geqq2)$ 個の数 $x_j^{n-1}$（$j\\neq1$）に用いて\n$\\frac1{x_1}=x_2x_3\\cdots x_n=\\sqrt[n-1]{x_2^{n-1}\\cdots x_n^{n-1}}\\leqq\\frac{x_2^{n-1}+\\dots+x_n^{n-1}}{n-1}$．\n同様の $n$ 個の不等式を加えると，各 $x_j^{n-1}$ は右辺に $n-1$ 回現れ，$\\sum\\frac1{x_i}\\leqq\\sum x_j^{n-1}$．$\\blacksquare$\n等号はこの $n$ 個の不等式がすべて等号のとき，すなわち各 $i$ について $x_j$（$j\\neq i$）がすべて等しいときである．$n\\geqq3$ なら $i=1$ から $x_2=\\dots=x_n$，$i=2$ から $x_1=x_3$ で全部等しく，積が1より \\textbf{$x_1=\\dots=x_n=1$}（逆にこのとき等号成立）．\n\\textbf{$n=2$ のときは常に等号}．"
+    "tex": "(1) 等号が $x_1=\\dots=x_n=1$ のときに限り成り立つことも合わせて，$n$ についての数学的帰納法で示す．\n\n[1] $n=2$ のとき\\\\\n$x_1x_2=1$ なので\n\\[\\begin{aligned}x_1+x_2-2&=(\\sqrt{x_1}-\\sqrt{x_2})^2+2\\sqrt{x_1x_2}-2\\\\&=(\\sqrt{x_1}-\\sqrt{x_2})^2\\\\&\\geqq0\\end{aligned}\\]\n等号は $x_1=x_2$ のときで，積が1なので $x_1=x_2=1$ のときである．\n\n[2] $n$ のとき成り立つとし，積が1の $n+1$ 個の正の数 $x_1,\\dots,x_{n+1}$ を考える．\\\\\nすべてが1より大なら積は1より大，すべてが1より小なら積は1より小になる．\\\\\nよって，1以上のものと1以下のものがある．\\\\\nそれが同じ1個 $x_i$ だけだとすると，他の $n\\ (\\geqq2)$ 個は1以上でも1以下でもないことになり，矛盾する．\\\\\nよって，番号を付け替えて\n\\[x_n\\geqq1\\geqq x_{n+1}\\]\nとしてよい．このとき $(x_n-1)(x_{n+1}-1)\\leqq0$ なので\n\\[x_n+x_{n+1}\\geqq1+x_nx_{n+1}\\]\n$x_1,\\dots,x_{n-1},x_nx_{n+1}$ の $n$ 個は積が1なので，仮定より\n\\[x_1+\\dots+x_{n-1}+x_nx_{n+1}\\geqq n\\]\n2式を足すと\n\\[\\begin{aligned}\\sum_{i=1}^{n+1}x_i&\\geqq\\bigl(n-x_nx_{n+1}\\bigr)+\\bigl(1+x_nx_{n+1}\\bigr)\\\\&=n+1\\end{aligned}\\]\n等号のときは $(x_n-1)(x_{n+1}-1)=0$ かつ $x_1=\\dots=x_{n-1}=x_nx_{n+1}=1$ である．\\\\\n$x_n,x_{n+1}$ の一方が1なので，他方も1である．\\\\\n逆に全部1なら等号が成り立つ．\n\n[1][2] より，すべての $n\\geqq2$ で成り立つ．$\\blacksquare$\n\n(2) $m=1$ のときは明らかなので，$m\\geqq2$ とする．\\\\\n$G=\\sqrt[m]{y_1\\cdots y_m}$ とし\n\\[x_i=\\dfrac{y_i}G\\quad(i=1,\\dots,m)\\]\nとおくと，$x_1x_2\\cdots x_m=1$ である．\\\\\nこれに (1) を用いると\n\\[\\dfrac{y_1+\\dots+y_m}G\\geqq m\\]\nよって\n\\[\\dfrac{y_1+\\dots+y_m}m\\geqq\\sqrt[m]{y_1\\cdots y_m}\\]\n$\\blacksquare$\\\\\nまた，等号は $x_1=\\dots=x_m=1$，すなわち $y_1=\\dots=y_m$ のときに限る．\n\n(3) $x_1x_2\\cdots x_n=1$ より\n\\[\\dfrac1{x_i}=\\prod_{j\\neq i}x_j\\]\n\n(i) $n=2$ のとき\\\\\n$\\dfrac1{x_1}=x_2$，$\\dfrac1{x_2}=x_1$ なので，両辺はともに $x_1+x_2$ である．\\\\\n不等式は等号で常に成り立つ．\n\n(ii) $n\\geqq3$ のとき\\\\\nここで，(2) を $m=n-1\\ (\\geqq2)$ 個の数 $x_j^{n-1}$（$j\\neq1$）に用いると\n\\[\\begin{aligned}\\dfrac1{x_1}&=x_2x_3\\cdots x_n\\\\&=\\sqrt[n-1]{x_2^{n-1}\\cdots x_n^{n-1}}\\\\&\\leqq\\dfrac{x_2^{n-1}+\\dots+x_n^{n-1}}{n-1}\\end{aligned}\\]\n$\\dfrac1{x_2},\\dots,\\dfrac1{x_n}$ についても同様の不等式が成り立つ．\\\\\nこの $n$ 個の不等式を加えると，各 $x_j^{n-1}$ は右辺に $n-1$ 回現れるので\n\\[\\sum_{i=1}^n\\dfrac1{x_i}\\leqq\\sum_{j=1}^nx_j^{n-1}\\]\n$\\blacksquare$\\\\\n等号は $n$ 個の不等式がすべて等号のとき，すなわち各 $i$ について $x_j$（$j\\neq i$）がすべて等しいときである．\\\\\n$i=1$ から $x_2=\\dots=x_n$，$i=2$ から $x_1=x_3$ なので，全部が等しい．\\\\\n積が1なので $x_1=\\dots=x_n=1$ である（逆にこのとき等号が成り立つ）．\n\n以上より，等号成立は\\\\\n\\textbf{$n=2$ のときは常に等号}，$n\\geqq3$ のときは \\textbf{$x_1=\\dots=x_n=1$}．"
    }
   ],
   "idea": {
@@ -4212,7 +4387,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\sum_j\\varepsilon_j=nS-2S=(n-2)S$ より $\\boldsymbol{S=\\dfrac{\\sum_j\\varepsilon_j}{n-2}}$，$\\boldsymbol{a_k=\\dfrac{S-\\varepsilon_k}2}$．\n\n(2) $a_k=\\dfrac{\\sum_{j\\neq k}\\varepsilon_j-(n-3)\\varepsilon_k}{2(n-2)}$．$|\\varepsilon_j|<1$ より\n\\[|a_k|<\\frac{(n-1)+(n-3)}{2(n-2)}=1.\\]\n$\\blacksquare$\n\n(3) $0<\\delta<1$ に対し $\\varepsilon_j=1-\\delta$（$j\\neq1$），$\\varepsilon_1=-(1-\\delta)$ とし，$S=\\frac{\\sum\\varepsilon_j}{n-2}$，$a_j=\\frac{S-\\varepsilon_j}2$ と定める．$\\sum a_j=\\frac{nS-\\sum\\varepsilon_j}2=S$ なので $S-2a_j=\\varepsilon_j$ で条件をみたし，$a_1=\\frac{(n-1)(1-\\delta)+(n-3)(1-\\delta)}{2(n-2)}=1-\\delta$．$\\delta$ はいくらでも小さくとれる．$\\blacksquare$\n\n(4) $n=2$ では $S-2a_1=a_2-a_1$，$S-2a_2=a_1-a_2$ で，条件は $|a_1-a_2|<1$ だけ．$a_1=a_2=M$ は任意の $M$ で条件をみたす．$\\blacksquare$"
+    "tex": "(1) $\\varepsilon_j=S-2a_j$ を $j=1,\\dots,n$ について加えると\n\\[\\begin{aligned}\\sum_{j=1}^n\\varepsilon_j&=nS-2(a_1+\\dots+a_n)\\\\&=nS-2S\\\\&=(n-2)S\\end{aligned}\\]\n$n\\geqq3$ より $n-2\\neq0$ なので\n\\[\\boldsymbol{S=\\dfrac{\\sum_j\\varepsilon_j}{n-2}}\\]\nまた $\\varepsilon_k=S-2a_k$ より\n\\[\\boldsymbol{a_k=\\dfrac{S-\\varepsilon_k}2}\\]\n\n(2) (1) の2式から\n\\[\\begin{aligned}a_k&=\\dfrac12\\Bigl(\\dfrac{\\sum_j\\varepsilon_j}{n-2}-\\varepsilon_k\\Bigr)\\\\&=\\dfrac{\\sum_{j\\neq k}\\varepsilon_j+\\varepsilon_k-(n-2)\\varepsilon_k}{2(n-2)}\\\\&=\\dfrac{\\sum_{j\\neq k}\\varepsilon_j-(n-3)\\varepsilon_k}{2(n-2)}\\end{aligned}\\]\n$n-3\\geqq0$ で，$|\\varepsilon_j|<1$ なので\n\\[\\begin{aligned}|a_k|&\\leqq\\dfrac{\\sum_{j\\neq k}|\\varepsilon_j|+(n-3)|\\varepsilon_k|}{2(n-2)}\\\\&<\\dfrac{(n-1)+(n-3)}{2(n-2)}\\\\&=1\\end{aligned}\\]\n$\\blacksquare$\n\n(3) $0<\\delta<1$ をとり\n\\[\\varepsilon_1=-(1-\\delta),\\qquad\\varepsilon_j=1-\\delta\\quad(j\\neq1)\\]\nとする．これに対し\n\\[S=\\dfrac{\\sum_j\\varepsilon_j}{n-2},\\qquad a_j=\\dfrac{S-\\varepsilon_j}2\\]\nと定める．このとき\n\\[\\begin{aligned}\\sum_ja_j&=\\dfrac{nS-\\sum_j\\varepsilon_j}2\\\\&=\\dfrac{nS-(n-2)S}2\\\\&=S\\end{aligned}\\]\nなので，$S$ は確かに $a_j$ の和で，$S-2a_j=\\varepsilon_j$ となる．\\\\\n$|\\varepsilon_j|<1$ なので，条件をみたす．\\\\\n$a_1$ は，(2) の式より\n\\[\\begin{aligned}a_1&=\\dfrac{(n-1)(1-\\delta)+(n-3)(1-\\delta)}{2(n-2)}\\\\&=1-\\delta\\end{aligned}\\]\n$\\delta$ はいくらでも小さくとれるので，$|a_1|$ は1にいくらでも近づく．\\\\\nよって 1 はこれより小さい数に置き換えられない．$\\blacksquare$\n\n(4) $n=2$ では\n\\[S-2a_1=a_2-a_1,\\qquad S-2a_2=a_1-a_2\\]\nなので，条件は $|a_1-a_2|<1$ だけである．\\\\\n$a_1=a_2=M$ とすると，任意の $M$ で条件をみたす．\\\\\nよって $|a_k|$ はいくらでも大きくなりうる．$\\blacksquare$"
    }
   ],
   "idea": {
@@ -4256,7 +4431,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "①：$a+3\\geqq0$ が必要で，そのとき $-3\\leqq x\\leqq2a+3$．\n②：$3a-1<0$ なら全実数，$a=\\frac13$ なら $x\\neq\\frac23$，$a>\\frac13$ なら $x<1-a$ または $x>5a-1$．\n\n(1) $-3\\leqq a\\leqq\\frac13$ では①の区間（$a=-3$ なら点 $x=-3$）がそのまま，または1点を除いて残るので存在する．\n$a>\\frac13$：$[-3,2a+3]$ と $x<1-a$ の共通部分は $1-a>-3$，すなわち $a<4$ で空でない．$x>5a-1$ との共通部分は $5a-1<2a+3$，すなわち $a<\\frac43$ で空でない．\nよって $\\boldsymbol{-3\\leqq a<4}$．\n\n(2) $a>\\frac13$ では $1-a<5a-1$ で2つの半直線は重ならず，$1-a\\leqq2a+3$ である．\n\\begin{itemize}\n  \\item $-3\\leqq a\\leqq\\frac13$：$L(a)=2a+6$（1点を除いても長さは変わらない）．\n  \\item $\\frac13<a<\\frac43$：$[-3,1-a)$ と $(5a-1,2a+3]$ で $L(a)=(4-a)+(4-3a)=8-4a$．\n  \\item $\\frac43\\leqq a<4$：$[-3,1-a)$ のみで $L(a)=4-a$．\n\\end{itemize}\n$L$ は $a\\leqq\\frac13$ で増加，$a\\geqq\\frac13$ で減少し，最大値は $L\\left(\\frac13\\right)=\\boldsymbol{\\dfrac{20}3}$（$a=\\frac13$）．"
+    "tex": "① が解をもつには，$a+3\\geqq0$ が必要である．そのとき\n\\[\\begin{aligned}-(a+3)\\leqq x-a&\\leqq a+3\\\\-3\\leqq x&\\leqq2a+3\\end{aligned}\\]\n② は右辺 $3a-1$ の符号で場合分けする．\n\n(i) $a<\\dfrac13$ のとき\\\\\n右辺が負なので，② はすべての実数でみたされる．\n\n(ii) $a=\\dfrac13$ のとき\\\\\n② は $\\Bigl|x-\\dfrac23\\Bigr|>0$ で，$x\\neq\\dfrac23$ である．\n\n(iii) $a>\\dfrac13$ のとき\\\\\n\\[x-2a>3a-1\\quad\\text{または}\\quad x-2a<-(3a-1)\\]\nすなわち\n\\[x<1-a\\quad\\text{または}\\quad x>5a-1\\]\n\n(1) $-3\\leqq a\\leqq\\dfrac13$ では，① の区間（$a=-3$ なら点 $x=-3$）がそのまま，または1点を除いて残るので，$x$ は存在する．\\\\\n$a>\\dfrac13$ のとき，$[-3,\\,2a+3]$ と $x<1-a$ の共通部分が空でない条件は\n\\[1-a>-3,\\quad\\text{すなわち}\\quad a<4\\]\n$x>5a-1$ との共通部分が空でない条件は\n\\[5a-1<2a+3,\\quad\\text{すなわち}\\quad a<\\dfrac43\\]\nどちらかが空でなければよいので，$\\dfrac13<a<4$ である．\\\\\nよって $\\boldsymbol{-3\\leqq a<4}$．\n\n(2) $a>\\dfrac13$ では $1-a<5a-1$ なので，2つの半直線は重ならない．\\\\\nまた $1-a\\leqq2a+3$ である．\\\\\n$a$ の範囲で場合分けする．\n\n(i) $-3\\leqq a\\leqq\\dfrac13$ のとき\\\\\n1点を除いても長さは変わらないので\n\\[L(a)=(2a+3)-(-3)=2a+6\\]\n\n(ii) $\\dfrac13<a<\\dfrac43$ のとき\\\\\n共通部分は $[-3,\\,1-a)$ と $(5a-1,\\,2a+3]$ なので\n\\[\\begin{aligned}L(a)&=\\{(1-a)-(-3)\\}+\\{(2a+3)-(5a-1)\\}\\\\&=(4-a)+(4-3a)\\\\&=8-4a\\end{aligned}\\]\n\n(iii) $\\dfrac43\\leqq a<4$ のとき\\\\\n共通部分は $[-3,\\,1-a)$ のみなので\n\\[L(a)=4-a\\]\n\n$L$ は $a\\leqq\\dfrac13$ で増加し，$a\\geqq\\dfrac13$ で減少する．\\\\\nよって最大値は\n\\[\\begin{aligned}L\\Bigl(\\dfrac13\\Bigr)&=\\dfrac23+6\\\\&=\\boldsymbol{\\dfrac{20}3}\\end{aligned}\\]\n（$a=\\dfrac13$ のとき）．"
    }
   ],
   "idea": {
@@ -4283,7 +4458,27 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "y=2x+6, -3<x<1/3",
+     "y=8-4x, 1/3<x<4/3",
+     "y=4-x, 4/3<x<4",
+     "(1/3,20/3)",
+     "(-3,0)"
+    ],
+    "view": [
+     -4,
+     5,
+     -1,
+     8
+    ],
+    "title": "(2) $L(a)$ のグラフ（横軸は $a$）",
+    "note": "$a=\\frac13$ で最大値 $\\frac{20}3$．$a\\to4$ で $L(a)\\to0$．"
+   }
+  ]
  },
  {
   "id": "I-EXP-123",
@@ -4304,7 +4499,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $c$ が有理数であると仮定し，$c=\\dfrac mk$（$m,k$ は互いに素な自然数）とおく．$m^3=3k^3$ より $m^3$ は3の倍数．$m$ が3の倍数でなければ $m\\equiv\\pm1\\pmod3$ で $m^3\\equiv\\pm1\\pmod 3$ となるから，$m$ は3の倍数である．$m=3m'$ とおくと $27m'^3=3k^3$，$k^3=9m'^3$ となり，同様に $k$ も3の倍数．これは $m,k$ が互いに素であることに矛盾．よって $c$ は無理数．\n\n次に $u+vc+wc^2=0$ …① とする．$c^3=3$ に注意して①に $c$ を掛けると $uc+vc^2+3w=0$ …②．①$\\times v-$②$\\times w$ より\n\\[\n(uv-3w^2)+(v^2-uw)c=0 .\n\\]\n$v^2-uw\\neq0$ なら $c=-\\dfrac{uv-3w^2}{v^2-uw}$ が有理数となり矛盾するから $v^2=uw$，したがって $uv=3w^2$．\n\\begin{itemize}\n  \\item $w=0$ のとき：$v^2=0$ より $v=0$，①より $u=0$．\n  \\item $w\\neq0$ のとき：$u=\\dfrac{v^2}w$ を $uv=3w^2$ に代入して $v^3=3w^3$．$w\\neq0$ より $\\Bigl(\\dfrac vw\\Bigr)^3=3$ で，実数の3乗根はただ1つだから $\\dfrac vw=c$ となり，$c$ が有理数になって矛盾．\n\\end{itemize}\nよって $u=v=w=0$．\n\n(2) $s=p\\sqrt2+qc+rc^2$ が有理数であるとする．$qc+rc^2-s=-p\\sqrt2$ の両辺を2乗する．$c^3=3$，$c^4=3c$ を用いると\n\\[\n(qc+rc^2-s)^2=q^2c^2+3r^2c+s^2+6qr-2qsc-2rsc^2\n\\]\nだから\n\\[\n(s^2+6qr-2p^2)+(3r^2-2qs)c+(q^2-2rs)c^2=0 .\n\\]\n係数はすべて有理数なので，(1) より\n\\[\ns^2+6qr=2p^2,\\qquad 3r^2=2qs,\\qquad q^2=2rs .\n\\]\n\\begin{itemize}\n  \\item $s=0$ のとき：$q^2=0$，$3r^2=0$ より $q=r=0$，すると $2p^2=0$ より $p=0$．\n  \\item $s\\neq0$ のとき：$r=\\dfrac{q^2}{2s}$ を $3r^2=2qs$ に代入して $3q^4=8qs^3$．$q=0$ なら $r=0$ で $s^2=2p^2$．$p=0$ なら $s=0$ となって不適，$p\\neq0$ なら $\\Bigl(\\dfrac{|s|}{|p|}\\Bigr)^2=2$ で $\\sqrt2$ が有理数となり矛盾．$q\\neq0$ なら $\\Bigl(\\dfrac{2s}q\\Bigr)^3=3$ より $\\dfrac{2s}q=c$ が有理数となり矛盾．\n\\end{itemize}\nいずれにせよ $p=q=r=0$（かつ $s=0$）である．\n\n(3) 1次方程式 $a_1\\alpha+a_0=0$（$a_1\\neq0$）の解なら $\\alpha=\\sqrt2+c$ が有理数となるが，これは (2) で $p=q=1$，$r=0$ とした場合に反する．\n\n2次方程式の解であるとし，$x^2$ の係数で割って $\\alpha^2+B\\alpha+C=0$（$B,C$ は有理数）とする．$\\alpha^2=2+2\\sqrt2\\,c+c^2$ だから，$K=2+C$ とおくと\n\\[\n\\sqrt2\\,(B+2c)=-(K+Bc+c^2).\n\\]\n両辺を2乗して，左辺 $=2B^2+8Bc+8c^2$，右辺 $=K^2+B^2c^2+c^4+2KBc+2Kc^2+2Bc^3=K^2+6B+(3+2KB)c+(B^2+2K)c^2$．よって\n\\[\n(2B^2-K^2-6B)+(8B-3-2KB)c+(8-B^2-2K)c^2=0 .\n\\]\n(1) よりすべての係数が0．第3式から $2K=8-B^2$，これを第2式に代入すると $8B=3+B(8-B^2)$，すなわち $B^3=3$．$B$ は有理数だから，(1) と同様に $B=c$ となって矛盾．\n\n以上より，$\\alpha$ は有理数係数の1次・2次方程式の解にならない．\\hfill$\\square$"
+    "tex": "(1) $c$ が有理数であると仮定し\n\\[c=\\dfrac mk\\quad(m,k\\text{ は互いに素な自然数})\\]\nとおく．$c^3=3$ より\n\\[m^3=3k^3\\]\nなので，$m^3$ は3の倍数である．\\\\\n$m$ が3の倍数でなければ $m\\equiv\\pm1\\pmod3$ で，$m^3\\equiv\\pm1\\pmod3$ となる．\\\\\nよって $m$ は3の倍数で，$m=3m'$ とおくと\n\\[\\begin{aligned}27m'^3&=3k^3\\\\k^3&=9m'^3\\end{aligned}\\]\n同様に $k$ も3の倍数となり，$m,k$ が互いに素であることに矛盾する．\\\\\nよって $c$ は無理数である．\n\n次に\n\\[u+vc+wc^2=0\\quad\\cdots\\text{①}\\]\nとする．$c^3=3$ に注意して，① に $c$ を掛けると\n\\[uc+vc^2+3w=0\\quad\\cdots\\text{②}\\]\n①$\\times v-$②$\\times w$ より\n\\[(uv-3w^2)+(v^2-uw)c=0\\]\n$v^2-uw\\neq0$ なら\n\\[c=-\\dfrac{uv-3w^2}{v^2-uw}\\]\nが有理数となり，矛盾する．\\\\\nよって $v^2=uw$ で，上の式から $uv=3w^2$ でもある．\n\n(i) $w=0$ のとき\\\\\n$v^2=0$ より $v=0$ で，① より $u=0$ である．\n\n(ii) $w\\neq0$ のとき\\\\\n$u=\\dfrac{v^2}w$ を $uv=3w^2$ に代入すると\n\\[v^3=3w^3,\\qquad\\Bigl(\\dfrac vw\\Bigr)^3=3\\]\n実数の3乗根はただ1つなので $\\dfrac vw=c$ となり，$c$ が有理数になって矛盾する．\n\nよって $u=v=w=0$ である．$\\blacksquare$\n\n(2) $s=p\\sqrt2+qc+rc^2$ が有理数であるとする．\\\\\n移項すると\n\\[qc+rc^2-s=-p\\sqrt2\\]\n両辺を2乗する．$c^3=3$，$c^4=3c$ を用いると，左辺は\n\\[\\begin{aligned}(qc+rc^2-s)^2&=q^2c^2+r^2c^4+s^2+2qrc^3-2qsc-2rsc^2\\\\&=q^2c^2+3r^2c+s^2+6qr-2qsc-2rsc^2\\end{aligned}\\]\n右辺は $2p^2$ なので，整理して\n\\[(s^2+6qr-2p^2)+(3r^2-2qs)c+(q^2-2rs)c^2=0\\]\n係数はすべて有理数なので，(1) より\n\\[s^2+6qr=2p^2,\\qquad3r^2=2qs,\\qquad q^2=2rs\\]\n\n(i) $s=0$ のとき\\\\\n$q^2=0$，$3r^2=0$ より $q=r=0$ である．\\\\\nすると $2p^2=0$ より $p=0$ である．\n\n(ii) $s\\neq0$ のとき\\\\\n$r=\\dfrac{q^2}{2s}$ を $3r^2=2qs$ に代入すると\n\\[\\begin{aligned}\\dfrac{3q^4}{4s^2}&=2qs\\\\3q^4&=8qs^3\\end{aligned}\\]\n$q=0$ なら $r=0$ で，$s^2=2p^2$ である．\\\\\n$p=0$ なら $s=0$ となって不適である．\\\\\n$p\\neq0$ なら $\\Bigl(\\dfrac{|s|}{|p|}\\Bigr)^2=2$ で，$\\sqrt2$ が有理数となり矛盾する．\\\\\n$q\\neq0$ なら $3q^3=8s^3$ より\n\\[\\Bigl(\\dfrac{2s}q\\Bigr)^3=3\\]\nよって $\\dfrac{2s}q=c$ が有理数となり矛盾する．\n\nいずれにせよ $p=q=r=0$（かつ $s=0$）である．$\\blacksquare$\n\n(3) まず1次方程式 $a_1\\alpha+a_0=0$（$a_1\\neq0$）の解であるとする．\\\\\nこのとき $\\alpha=\\sqrt2+c$ が有理数となる．\\\\\nこれは (2) で $p=q=1$，$r=0$ とした場合に反する．\n\n次に，2次方程式の解であるとする．$x^2$ の係数で割って\n\\[\\alpha^2+B\\alpha+C=0\\quad(B,C\\text{ は有理数})\\]\nとする．\n\\[\\alpha^2=2+2\\sqrt2\\,c+c^2\\]\nなので，$K=2+C$ とおくと\n\\[\\sqrt2\\,(B+2c)=-(K+Bc+c^2)\\]\n両辺を2乗する．左辺は\n\\[2(B+2c)^2=2B^2+8Bc+8c^2\\]\n右辺は\n\\[\\begin{aligned}(K+Bc+c^2)^2&=K^2+B^2c^2+c^4+2KBc+2Kc^2+2Bc^3\\\\&=K^2+6B+(3+2KB)c+(B^2+2K)c^2\\end{aligned}\\]\nよって\n\\[(2B^2-K^2-6B)+(8B-3-2KB)c+(8-B^2-2K)c^2=0\\]\n(1) より，すべての係数が0である．\\\\\n第3の係数から $2K=8-B^2$ で，これを第2の係数に代入すると\n\\[\\begin{aligned}8B-3-B(8-B^2)&=0\\\\B^3&=3\\end{aligned}\\]\n$B$ は有理数なので，(1) と同様に $B=c$ となって矛盾する．\n\n以上より，$\\alpha$ は有理数係数の1次・2次方程式の解にならない．$\\blacksquare$"
    }
   ],
   "idea": {
@@ -4349,7 +4544,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 命題「$A$ ならば $B$」とその対偶「$B$ でないならば $A$ でない」は真偽が一致する．$A$ をみたすものが存在しなければ，どんなものも「$A$ でない」をみたすので，対偶の結論「$A$ でない」は常に成り立ち，対偶は真である．よってもとの命題も真である．\\hfill$\\square$\n\n\\medskip\n(2) $f(x,y)=x^2+2xy+2y^2-2x+a$ とおく．\n\\[(x+y-1)^2+(y+1)^2=x^2+2xy+2y^2-2x+2\\]\nであるから，$u=x+y-1$，$v=y+1$ とおくと $f(x,y)=u^2+v^2+a-2$ である．$(x,y)$ と $(u,v)$ は $y=v-1$，$x=u-v+2$ によって1対1に対応し，\n\\[x+2y=(u-v+2)+2(v-1)=u+v\\]\nである．\n\n\\textbf{$a>2$ のとき．} $f(x,y)\\geqq a-2>0$ なので仮定をみたす $(x,y)$ は存在せず，(1) より $P(a,c)$ はすべての $c$ について真である．\n\n\\textbf{$a\\leqq2$ のとき．} $\\rho=\\sqrt{2-a}\\ (\\geqq0)$ とおくと，仮定は $u^2+v^2\\leqq\\rho^2$ である．このとき\n\\[(u+v)^2\\leqq(u+v)^2+(u-v)^2=2(u^2+v^2)\\leqq2\\rho^2\\]\nより $u+v\\leqq\\sqrt2\\rho$．また $u=v=\\dfrac{\\rho}{\\sqrt2}$ は $u^2+v^2=\\rho^2$ をみたし $u+v=\\sqrt2\\rho$ である．よって仮定のもとでの $x+2y$ の最大値は $\\sqrt2\\rho=\\sqrt{4-2a}$ であり，\n\\[P(a,c)\\text{ が真}\\iff\\sqrt{4-2a}\\leqq c\\iff c\\geqq0\\ \\text{かつ}\\ c^2\\geqq4-2a\\iff c\\geqq0\\ \\text{かつ}\\ a\\geqq2-\\frac{c^2}2 .\\]\n（$a\\leqq2$ のとき仮定をみたす点 $u=v=0$ が存在する．）\n\n以上より，求める範囲は\n\\[\\boldsymbol{a>2\\ \\ \\text{または}\\ \\ \\left(c\\geqq0\\ \\text{かつ}\\ a\\geqq2-\\frac{c^2}{2}\\right)}\\]\nである．$ac$ 平面（横軸 $a$，縦軸 $c$）では，$c\\geqq0$ の部分では放物線 $a=2-\\dfrac{c^2}2$（点 $(2,0)$ から左上へ伸びる曲線）およびその右側，$c<0$ の部分では直線 $a=2$ の右側をあわせた領域である．境界は放物線の $c\\geqq0$ の部分（含む）と半直線 $a=2,\\ c<0$（含まない）であり，半直線 $a=2,\\ c>0$ 上の点は領域の内部にある．仮定をみたす $(x,y)$ が存在しないのは $\\boldsymbol{a>2}$ のときである．\n\n\\medskip\n(3) $a>2$ のときは (2) よりすべての $c$ で $P(a,c)$，$P(a,-c)$ はともに真である．\n\n$a\\leqq2$ のとき，両方が真であることは $\\sqrt{4-2a}\\leqq c$ かつ $\\sqrt{4-2a}\\leqq-c$ と同値．辺々加えると $2\\sqrt{4-2a}\\leqq0$ より $a=2$，このとき $0\\leqq c$ かつ $0\\leqq-c$ より $c=0$．逆に $(a,c)=(2,0)$ は2条件をみたす．\n\nよって求める点は $\\boldsymbol{a>2}$\\textbf{（$c$ は任意）および $\\boldsymbol{(a,c)=(2,0)}$}．このうち仮定をみたす点が存在するのは $(2,0)$ のみで，このとき仮定は $u^2+v^2\\leqq0$，すなわち $u=v=0$ で，$y=-1$，$x=2$．仮定をみたす点は $\\boldsymbol{(x,y)=(2,-1)}$ のみである（実際 $f(2,-1)=4-4+2-4+2=0$，$x+2y=0\\leqq0$）．"
+    "tex": "(1) 命題「$A$ ならば $B$」と，その対偶「$B$ でないならば $A$ でない」は真偽が一致する．\\\\\n$A$ をみたすものが存在しなければ，どんなものも「$A$ でない」をみたす．\\\\\nよって対偶の結論は常に成り立ち，対偶は真である．\\\\\nしたがって，もとの命題も真である．$\\blacksquare$\n\n(2) $f(x,y)=x^2+2xy+2y^2-2x+a$ とおく．\n\\[(x+y-1)^2+(y+1)^2=x^2+2xy+2y^2-2x+2\\]\nなので，$u=x+y-1$，$v=y+1$ とおくと\n\\[f(x,y)=u^2+v^2+a-2\\]\n$(x,y)$ と $(u,v)$ は $y=v-1$，$x=u-v+2$ で1対1に対応し\n\\[\\begin{aligned}x+2y&=(u-v+2)+2(v-1)\\\\&=u+v\\end{aligned}\\]\n\n(i) $a>2$ のとき\\\\\n$f(x,y)\\geqq a-2>0$ なので，仮定をみたす $(x,y)$ は存在しない．\\\\\nよって (1) より，$P(a,c)$ はすべての $c$ について真である．\n\n(ii) $a\\leqq2$ のとき\\\\\n$\\rho=\\sqrt{2-a}\\ (\\geqq0)$ とおくと，仮定は\n\\[u^2+v^2\\leqq\\rho^2\\]\nである（$u=v=0$ がみたすので，仮定をみたす点は存在する）．このとき\n\\[\\begin{aligned}(u+v)^2&\\leqq(u+v)^2+(u-v)^2\\\\&=2(u^2+v^2)\\\\&\\leqq2\\rho^2\\end{aligned}\\]\nより $u+v\\leqq\\sqrt2\\rho$ である．\\\\\nまた $u=v=\\dfrac\\rho{\\sqrt2}$ は $u^2+v^2=\\rho^2$ をみたし，$u+v=\\sqrt2\\rho$ となる．\\\\\nよって，仮定のもとでの $x+2y$ の最大値は $\\sqrt2\\rho=\\sqrt{4-2a}$ である．\\\\\nしたがって\n\\[\\begin{aligned}P(a,c)\\text{ が真}&\\iff\\sqrt{4-2a}\\leqq c\\\\&\\iff c\\geqq0\\ \\text{かつ}\\ c^2\\geqq4-2a\\\\&\\iff c\\geqq0\\ \\text{かつ}\\ a\\geqq2-\\dfrac{c^2}2\\end{aligned}\\]\n\n以上より，求める範囲は\n\\[\\boldsymbol{a>2\\ \\ \\text{または}\\ \\ \\left(c\\geqq0\\ \\text{かつ}\\ a\\geqq2-\\frac{c^2}{2}\\right)}\\]\nである．\\\\\n$ac$ 平面（横軸 $a$，縦軸 $c$）では，$c\\geqq0$ の部分では放物線 $a=2-\\dfrac{c^2}2$（点 $(2,0)$ から左上へ伸びる曲線）とその右側，$c<0$ の部分では直線 $a=2$ の右側をあわせた領域である．\\\\\n境界は，放物線の $c\\geqq0$ の部分（含む）と半直線 $a=2,\\ c<0$（含まない）である．\\\\\n半直線 $a=2,\\ c>0$ 上の点は領域の内部にある．\\\\\n仮定をみたす $(x,y)$ が存在しないのは $\\boldsymbol{a>2}$ のときである．\n\n(3) $a>2$ のときは，(2) よりすべての $c$ で $P(a,c)$，$P(a,-c)$ はともに真である．\n\n$a\\leqq2$ のとき，両方が真であることは\n\\[\\sqrt{4-2a}\\leqq c\\quad\\text{かつ}\\quad\\sqrt{4-2a}\\leqq-c\\]\nと同値である．辺々加えると\n\\[2\\sqrt{4-2a}\\leqq0\\]\nより $a=2$ である．\\\\\nこのとき $0\\leqq c$ かつ $0\\leqq-c$ より $c=0$ である．\\\\\n逆に $(a,c)=(2,0)$ は2条件をみたす．\n\nよって求める点は $\\boldsymbol{a>2}$\\textbf{（$c$ は任意）および $\\boldsymbol{(a,c)=(2,0)}$}．\\\\\nこのうち仮定をみたす点が存在するのは $(2,0)$ のみである．\\\\\nこのとき仮定は $u^2+v^2\\leqq0$，すなわち $u=v=0$ で\n\\[y=-1,\\qquad x=2\\]\n実際\n\\[f(2,-1)=4-4+2-4+2=0,\\qquad x+2y=0\\leqq0\\]\nよって仮定をみたす点は $\\boldsymbol{(x,y)=(2,-1)}$ のみである．"
    }
   ],
   "idea": {
@@ -4414,7 +4609,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(a-b)^2=a^2-2ab+b^2$ より $(2x-3y)^2=(2x)^2-2\\cdot2x\\cdot3y+(3y)^2=\\boldsymbol{4x^{2}-12x y+9y^{2}}$．\n(2) まず $(x+2)(x-2)=x^2-4$．次に $(x^2-4)(x^2+4)=(x^2)^2-4^2=\\boldsymbol{x^{4}-16}$．"
+    "tex": "(1) $(A-B)^2=A^2-2AB+B^2$ を，$A=2x$，$B=3y$ として使う．\n\\[\\begin{aligned}(2x-3y)^2&=(2x)^2-2\\cdot2x\\cdot3y+(3y)^2\\\\&=\\boldsymbol{4x^{2}-12x y+9y^{2}}\\end{aligned}\\]\n\n(2) まず $(x+2)(x-2)$ を計算し，次に和と差の積をもう一度使う．\n\\[\\begin{aligned}(x+2)(x-2)(x^2+4)&=(x^2-4)(x^2+4)\\\\&=(x^2)^2-4^2\\\\&=\\boldsymbol{x^{4}-16}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -4462,7 +4657,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $6=2\\times3$，$-12=(-3)\\times4$ と分けると，たすきがけで $2\\cdot4+3\\cdot(-3)=-1$ となり $x$ の係数に一致する．\nよって $6x^2-x-12=\\boldsymbol{(2x-3)(3x+4)}$．\n(2) $x$ についての2次式とみる．$3=1\\times3$，$8y^2=(-2y)(-4y)$ とすると $1\\cdot(-4y)+3\\cdot(-2y)=-10y$．\nよって $3x^2-10xy+8y^2=\\boldsymbol{(x-2y)(3x-4y)}$．"
+    "tex": "(1) たすきがけで考える．\\\\\n$6=2\\times3$，$-12=(-3)\\times4$ と分けると\n\\[2\\cdot4+3\\cdot(-3)=8-9=-1\\]\nとなり，$x$ の係数に一致する．\\\\\nよって\n\\[6x^2-x-12=\\boldsymbol{(2x-3)(3x+4)}\\]\n\n(2) $x$ についての2次式とみる．\\\\\n$3=1\\times3$，$8y^2=(-2y)(-4y)$ と分けると\n\\[1\\cdot(-4y)+3\\cdot(-2y)=-10y\\]\nとなり，$x$ の係数に一致する．\\\\\nよって\n\\[3x^2-10xy+8y^2=\\boldsymbol{(x-2y)(3x-4y)}\\]"
    }
   ],
   "idea": {
@@ -4510,7 +4705,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x^2+x=A$ とおくと，与式 $=A^2-8A+12=(A-2)(A-6)$．\n$=(x^2+x-2)(x^2+x-6)=\\boldsymbol{(x-1)(x+2)(x-2)(x+3)}$．"
+    "tex": "$x^2+x$ がくり返し出てくるので，$x^2+x=A$ とおく．\\\\\n与式は\n\\[\\begin{aligned}A^2-8A+12&=(A-2)(A-6)\\end{aligned}\\]\n$A$ をもとに戻すと\n\\[\\begin{aligned}(A-2)(A-6)&=(x^2+x-2)(x^2+x-6)\\\\&=(x-1)(x+2)\\cdot(x-2)(x+3)\\end{aligned}\\]\nよって $\\boldsymbol{(x-1)(x+2)(x-2)(x+3)}$．"
    }
   ],
   "idea": {
@@ -4558,7 +4753,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 分母・分子に $\\sqrt5+\\sqrt3$ を掛けると，分母は $(\\sqrt5)^2-(\\sqrt3)^2=2$．\nよって $\\dfrac{2(\\sqrt5+\\sqrt3)}{2}=\\boldsymbol{\\sqrt5+\\sqrt3}$．\n(2) 分母・分子に $\\sqrt3+1$ を掛けると，分母は $3-1=2$，分子は $(\\sqrt3+1)^2=4+2\\sqrt3$．\nよって $\\dfrac{4+2\\sqrt3}{2}=\\boldsymbol{2+\\sqrt3}$．"
+    "tex": "(1) 分母・分子に $\\sqrt5+\\sqrt3$ を掛ける．\\\\\n分母は\n\\[\\begin{aligned}(\\sqrt5-\\sqrt3)(\\sqrt5+\\sqrt3)&=(\\sqrt5)^2-(\\sqrt3)^2\\\\&=5-3\\\\&=2\\end{aligned}\\]\nよって\n\\[\\begin{aligned}\\dfrac{2}{\\sqrt5-\\sqrt3}&=\\dfrac{2(\\sqrt5+\\sqrt3)}{2}\\\\&=\\sqrt5+\\sqrt3\\end{aligned}\\]\n答えは $\\boldsymbol{\\sqrt5+\\sqrt3}$．\n\n(2) 分母・分子に $\\sqrt3+1$ を掛ける．\\\\\n分母は\n\\[(\\sqrt3-1)(\\sqrt3+1)=3-1=2\\]\n分子は\n\\[\\begin{aligned}(\\sqrt3+1)^2&=3+2\\sqrt3+1\\\\&=4+2\\sqrt3\\end{aligned}\\]\nよって\n\\[\\begin{aligned}\\dfrac{\\sqrt3+1}{\\sqrt3-1}&=\\dfrac{4+2\\sqrt3}{2}\\\\&=2+\\sqrt3\\end{aligned}\\]\n答えは $\\boldsymbol{2+\\sqrt3}$．"
    }
   ],
   "idea": {
@@ -4606,7 +4801,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\sqrt{12}=2\\sqrt3$，$\\sqrt{27}=3\\sqrt3$，$\\sqrt{48}=4\\sqrt3$ より $2\\sqrt3+3\\sqrt3-4\\sqrt3=\\boldsymbol{\\sqrt3}$．\n(2) $(\\sqrt6)^2-2\\sqrt6\\sqrt2+(\\sqrt2)^2=6-2\\sqrt{12}+2=\\boldsymbol{8-4\\sqrt3}$．"
+    "tex": "(1) それぞれの根号を $a\\sqrt3$ の形にする．\n\\[\\sqrt{12}=2\\sqrt3,\\quad\\sqrt{27}=3\\sqrt3,\\quad\\sqrt{48}=4\\sqrt3\\]\nよって\n\\[\\begin{aligned}\\sqrt{12}+\\sqrt{27}-\\sqrt{48}&=2\\sqrt3+3\\sqrt3-4\\sqrt3\\\\&=\\sqrt3\\end{aligned}\\]\n答えは $\\boldsymbol{\\sqrt3}$．\n\n(2) $(a-b)^2=a^2-2ab+b^2$ を使う．\n\\[\\begin{aligned}(\\sqrt6-\\sqrt2)^2&=(\\sqrt6)^2-2\\sqrt6\\sqrt2+(\\sqrt2)^2\\\\&=6-2\\sqrt{12}+2\\\\&=8-4\\sqrt3\\end{aligned}\\]\n答えは $\\boldsymbol{8-4\\sqrt3}$．"
    }
   ],
   "idea": {
@@ -4654,7 +4849,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\sqrt3\\fallingdotseq1.73$ より $\\sqrt3-2<0$，$\\sqrt3-1>0$．\nよって $|\\sqrt3-2|+|\\sqrt3-1|=(2-\\sqrt3)+(\\sqrt3-1)=\\boldsymbol{1}$．\n(2) $\\sqrt{x^2-2x+1}=\\sqrt{(x-1)^2}=|x-1|$．$x<1$ より $x-1<0$ なので $|x-1|=\\boldsymbol{1-x}$．"
+    "tex": "(1) $\\sqrt3\\fallingdotseq1.73$ なので\n\\[\\sqrt3-2<0,\\qquad\\sqrt3-1>0\\]\nよって，絶対値を外すと\n\\[\\begin{aligned}|\\sqrt3-2|+|\\sqrt3-1|&=(2-\\sqrt3)+(\\sqrt3-1)\\\\&=1\\end{aligned}\\]\n答えは $\\boldsymbol{1}$．\n\n(2) 根号の中を平方の形にすると\n\\[\\begin{aligned}\\sqrt{x^2-2x+1}&=\\sqrt{(x-1)^2}\\\\&=|x-1|\\end{aligned}\\]\n$x<1$ より $x-1<0$ なので\n\\[|x-1|=-(x-1)=1-x\\]\n答えは $\\boldsymbol{1-x}$．"
    }
   ],
   "idea": {
@@ -4702,7 +4897,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 移項して $3x-5x>1+5$，$-2x>6$．負の数で割るので不等号の向きが変わり $\\boldsymbol{x<-3}$．\n(2) 両辺に $6$ を掛けて $3(x-1)-2(2x+1)\\leqq6$．\n$3x-3-4x-2\\leqq6$ より $-x\\leqq11$，よって $\\boldsymbol{x\\geqq-11}$．"
+    "tex": "(1) $x$ を含む項を左辺に，定数を右辺に移項すると\n\\[\\begin{aligned}3x-5x&>1+5\\\\-2x&>6\\end{aligned}\\]\n負の数 $-2$ で割るので，不等号の向きが変わる．\\\\\nよって $\\boldsymbol{x<-3}$．\n\n(2) 分母をはらうため，両辺に $6$ を掛けると\n\\[3(x-1)-2(2x+1)\\leqq6\\]\n左辺を展開して整理すると\n\\[\\begin{aligned}3x-3-4x-2&\\leqq6\\\\-x-5&\\leqq6\\\\-x&\\leqq11\\end{aligned}\\]\n両辺に $-1$ を掛けると，不等号の向きが変わる．\\\\\nよって $\\boldsymbol{x\\geqq-11}$．"
    }
   ],
   "idea": {
@@ -4749,7 +4944,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $2x+1>x-3$ より $x>-4$．$3x-2\\leqq x+7$ より $2x\\leqq9$，$x\\leqq\\dfrac92$．\n共通部分をとって $\\boldsymbol{-4<x\\leqq\\dfrac92}$．\n(2) $\\dfrac92=4.5$ なので，整数は $-3,-2,\\dots,4$ の $\\boldsymbol{8}$ 個．"
+    "tex": "(1) 第1式を解くと\n\\[\\begin{aligned}2x+1&>x-3\\\\x&>-4\\end{aligned}\\]\n第2式を解くと\n\\[\\begin{aligned}3x-2&\\leqq x+7\\\\2x&\\leqq9\\\\x&\\leqq\\dfrac92\\end{aligned}\\]\n2つの解の共通部分をとって $\\boldsymbol{-4<x\\leqq\\dfrac92}$．\n\n(2) $\\dfrac92=4.5$ である．\\\\\n$-4<x\\leqq4.5$ を満たす整数は\n\\[-3,\\,-2,\\,-1,\\,0,\\,1,\\,2,\\,3,\\,4\\]\nよって $\\boldsymbol{8}$ 個．"
    }
   ],
   "idea": {
@@ -4797,7 +4992,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $2x-1=\\pm5$ より $2x=6$ または $2x=-4$．よって $\\boldsymbol{x=3,\\ -2}$．\n(2) $-5\\leqq2x-3\\leqq5$ より $-2\\leqq2x\\leqq8$．よって $\\boldsymbol{-1\\leqq x\\leqq4}$．"
+    "tex": "(1) $|2x-1|=5$ より\n\\[2x-1=5\\quad\\text{または}\\quad2x-1=-5\\]\nそれぞれ解くと\n\\[2x=6\\quad\\text{または}\\quad2x=-4\\]\nよって $\\boldsymbol{x=3,\\ -2}$．\n\n(2) $|2x-3|\\leqq5$ は次と同じである．\n\\[-5\\leqq2x-3\\leqq5\\]\n各辺に $3$ を足すと\n\\[-2\\leqq2x\\leqq8\\]\n各辺を $2$ で割って $\\boldsymbol{-1\\leqq x\\leqq4}$．"
    }
   ],
   "idea": {
@@ -4846,7 +5041,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$A=\\{1,2,3,4,6,12\\}$，$B=\\{3,6,9,12\\}$．\n(1) 両方に属する要素を選んで $A\\cap B=\\boldsymbol{\\{3,6,12\\}}$．\n(2) $A\\cup B=\\{1,2,3,4,6,9,12\\}$ なので，$U$ の残りの要素で $\\overline{A\\cup B}=\\boldsymbol{\\{5,7,8,10,11\\}}$．"
+    "tex": "まず $A$，$B$ の要素を書き並べる．\n\\[\\begin{aligned}A&=\\{1,2,3,4,6,12\\}\\\\B&=\\{3,6,9,12\\}\\end{aligned}\\]\n\n(1) $A$ と $B$ の両方に属する要素を選ぶ．\\\\\nよって $A\\cap B=\\boldsymbol{\\{3,6,12\\}}$．\n\n(2) $A$ と $B$ の少なくとも一方に属する要素を集めると\n\\[A\\cup B=\\{1,2,3,4,6,9,12\\}\\]\n$\\overline{A\\cup B}$ は，$U$ のうち $A\\cup B$ に入らない要素である．\\\\\nよって $\\overline{A\\cup B}=\\boldsymbol{\\{5,7,8,10,11\\}}$．"
    }
   ],
   "idea": {
@@ -4894,7 +5089,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$3$ の倍数の集合を $A$，$5$ の倍数の集合を $B$ とする．\n$n(A)=33$，$n(B)=20$，$A\\cap B$ は $15$ の倍数で $n(A\\cap B)=6$．\n(1) $n(A\\cup B)=33+20-6=\\boldsymbol{47}$ 個．\n(2) $n(\\overline{A\\cup B})=100-47=\\boldsymbol{53}$ 個．"
+    "tex": "$1$ から $100$ までの整数のうち，$3$ の倍数の集合を $A$，$5$ の倍数の集合を $B$ とする．\\\\\n$100\\div3=33.3\\cdots$，$100\\div5=20$ なので\n\\[n(A)=33,\\qquad n(B)=20\\]\n$A\\cap B$ は $15$ の倍数の集合である．\\\\\n$100\\div15=6.6\\cdots$ なので\n\\[n(A\\cap B)=6\\]\n\n(1) 求める個数は $n(A\\cup B)$ である．\n\\[\\begin{aligned}n(A\\cup B)&=n(A)+n(B)-n(A\\cap B)\\\\&=33+20-6\\\\&=47\\end{aligned}\\]\nよって $\\boldsymbol{47}$ 個．\n\n(2) 求める個数は $n(\\overline{A\\cup B})$ である．\n\\[\\begin{aligned}n(\\overline{A\\cup B})&=100-n(A\\cup B)\\\\&=100-47\\\\&=53\\end{aligned}\\]\nよって $\\boldsymbol{53}$ 個．"
    }
   ],
   "idea": {
@@ -4942,7 +5137,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x=2\\Rightarrow x^2=4$ は真．$x^2=4\\Rightarrow x=2$ は偽（反例 $x=-2$）．よって十分条件であるが必要条件でない：$\\boldsymbol{2}$．\n(2) $x>1\\Rightarrow x>3$ は偽（反例 $x=2$）．$x>3\\Rightarrow x>1$ は真．よって必要条件であるが十分条件でない：$\\boldsymbol{3}$．"
+    "tex": "(1) $x=2\\Rightarrow x^2=4$ は真である．\\\\\n$x^2=4\\Rightarrow x=2$ は偽である（反例 $x=-2$）．\\\\\nよって，十分条件であるが必要条件でない．\\\\\n答えは $\\boldsymbol{2}$．\n\n(2) $x>1\\Rightarrow x>3$ は偽である（反例 $x=2$）．\\\\\n$x>3\\Rightarrow x>1$ は真である．\\\\\nよって，必要条件であるが十分条件でない．\\\\\n答えは $\\boldsymbol{3}$．"
    }
   ],
   "idea": {
@@ -4991,7 +5186,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$x+y=2\\sqrt3$，$xy=(\\sqrt3)^2-(\\sqrt2)^2=1$．\n(1) $x^2+y^2=(x+y)^2-2xy=12-2=\\boldsymbol{10}$．\n(2) $x^3+y^3=(x+y)^3-3xy(x+y)=24\\sqrt3-6\\sqrt3=\\boldsymbol{18\\sqrt3}$．"
+    "tex": "まず，和と積を求める．\n\\[x+y=(\\sqrt3+\\sqrt2)+(\\sqrt3-\\sqrt2)=2\\sqrt3\\]\n\\[\\begin{aligned}xy&=(\\sqrt3+\\sqrt2)(\\sqrt3-\\sqrt2)\\\\&=(\\sqrt3)^2-(\\sqrt2)^2\\\\&=1\\end{aligned}\\]\n\n(1) 和と積で表すと\n\\[\\begin{aligned}x^2+y^2&=(x+y)^2-2xy\\\\&=(2\\sqrt3)^2-2\\cdot1\\\\&=12-2\\\\&=10\\end{aligned}\\]\n答えは $\\boldsymbol{10}$．\n\n(2) 同様に\n\\[\\begin{aligned}x^3+y^3&=(x+y)^3-3xy(x+y)\\\\&=(2\\sqrt3)^3-3\\cdot1\\cdot2\\sqrt3\\\\&=24\\sqrt3-6\\sqrt3\\\\&=18\\sqrt3\\end{aligned}\\]\n答えは $\\boldsymbol{18\\sqrt3}$．"
    }
   ],
   "idea": {
@@ -5039,7 +5234,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\left(x+\\dfrac1x\\right)^2=x^2+2+\\dfrac1{x^2}$ より $x^2+\\dfrac1{x^2}=9-2=\\boldsymbol{7}$．\n(2) $\\left(x-\\dfrac1x\\right)^2=x^2-2+\\dfrac1{x^2}=7-2=\\boldsymbol{5}$．"
+    "tex": "(1) $x+\\dfrac1x=3$ の両辺を2乗する．\n\\[\\Bigl(x+\\dfrac1x\\Bigr)^2=x^2+2+\\dfrac1{x^2}\\]\nなので\n\\[\\begin{aligned}x^2+\\dfrac1{x^2}&=\\Bigl(x+\\dfrac1x\\Bigr)^2-2\\\\&=3^2-2\\\\&=7\\end{aligned}\\]\n答えは $\\boldsymbol{7}$．\n\n(2) 展開して (1) の結果を使う．\n\\[\\begin{aligned}\\Bigl(x-\\dfrac1x\\Bigr)^2&=x^2-2+\\dfrac1{x^2}\\\\&=7-2\\\\&=5\\end{aligned}\\]\n答えは $\\boldsymbol{5}$．"
    }
   ],
   "idea": {
@@ -5087,7 +5282,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "りんごを $x$ 個買うとすると，みかんは $20-x$ 個（$x$ は $0\\leqq x\\leqq20$ の整数）．\n$120x+80(20-x)\\leqq2000$ より $40x+1600\\leqq2000$，$x\\leqq10$．\nよって，りんごは最大 $\\boldsymbol{10}$ 個．"
+    "tex": "りんごを $x$ 個買うとする．\\\\\nみかんは $20-x$ 個である（$x$ は $0\\leqq x\\leqq20$ の整数）．\\\\\n代金の合計が $2000$ 円以下なので\n\\[120x+80(20-x)\\leqq2000\\]\n左辺を整理すると\n\\[\\begin{aligned}40x+1600&\\leqq2000\\\\40x&\\leqq400\\\\x&\\leqq10\\end{aligned}\\]\nこれを満たす最大の整数は $x=10$ である．\\\\\nよって，りんごは最大 $\\boldsymbol{10}$ 個．"
    }
   ],
   "idea": {
@@ -5135,7 +5330,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(x-y)^2=(x+y)^2-4xy=9-4=5$．$x>y$ より $x-y>0$ なので $x-y=\\boldsymbol{\\sqrt5}$．\n(2) $x^2-y^2=(x+y)(x-y)=\\boldsymbol{3\\sqrt5}$．\n(3) $x^3-y^3=(x-y)(x^2+xy+y^2)$．$x^2+y^2=(x+y)^2-2xy=7$ より $x^2+xy+y^2=8$．\nよって $x^3-y^3=\\boldsymbol{8\\sqrt5}$．"
+    "tex": "(1) $x-y$ の2乗を和と積で表すと\n\\[\\begin{aligned}(x-y)^2&=(x+y)^2-4xy\\\\&=9-4\\\\&=5\\end{aligned}\\]\n$x>y$ より $x-y>0$ である．\\\\\nよって $x-y=\\boldsymbol{\\sqrt5}$．\n\n(2) 因数分解して (1) を使うと\n\\[\\begin{aligned}x^2-y^2&=(x+y)(x-y)\\\\&=3\\cdot\\sqrt5\\end{aligned}\\]\n答えは $\\boldsymbol{3\\sqrt5}$．\n\n(3) 因数分解すると\n\\[x^3-y^3=(x-y)(x^2+xy+y^2)\\]\nここで\n\\[\\begin{aligned}x^2+y^2&=(x+y)^2-2xy\\\\&=9-2\\\\&=7\\end{aligned}\\]\nなので\n\\[x^2+xy+y^2=7+1=8\\]\nよって\n\\[x^3-y^3=\\sqrt5\\cdot8\\]\n答えは $\\boldsymbol{8\\sqrt5}$．"
    }
   ],
   "idea": {
@@ -5183,7 +5378,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x$ について整理すると $x^2+(3y+2)x+(2y^2+5y-3)$．\n定数項は $2y^2+5y-3=(y+3)(2y-1)$ で，$(y+3)+(2y-1)=3y+2$ が $x$ の係数に一致する．\nよって $\\boldsymbol{(x+y+3)(x+2y-1)}$．\n(2) $x$ について整理すると $2x^2-(y-1)x-(y^2-2y+1)=2x^2-(y-1)x-(y-1)^2$．\n$y-1=Y$ とおくと $2x^2-Yx-Y^2=(2x+Y)(x-Y)$．\nよって $(2x+y-1)(x-y+1)$，すなわち $\\boldsymbol{(2x+y-1)(x-y+1)}$．"
+    "tex": "(1) $x$ について整理すると\n\\[x^2+(3y+2)x+(2y^2+5y-3)\\]\n定数項を因数分解すると\n\\[2y^2+5y-3=(y+3)(2y-1)\\]\n$(y+3)+(2y-1)=3y+2$ は $x$ の係数に一致する．\\\\\nよって $\\boldsymbol{(x+y+3)(x+2y-1)}$．\n\n(2) $x$ について整理すると\n\\[\\begin{aligned}&2x^2-(y-1)x-(y^2-2y+1)\\\\&=2x^2-(y-1)x-(y-1)^2\\end{aligned}\\]\n$y-1=Y$ とおくと\n\\[2x^2-Yx-Y^2=(2x+Y)(x-Y)\\]\n$Y$ をもとに戻すと\n\\[(2x+y-1)(x-y+1)\\]\nよって $\\boldsymbol{(2x+y-1)(x-y+1)}$．"
    }
   ],
   "idea": {
@@ -5232,7 +5427,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x^2=X$ としても整数の範囲で因数分解できないので，平方の差を作る．\n$x^4-6x^2+1=(x^4-2x^2+1)-4x^2=(x^2-1)^2-(2x)^2$\n$=\\boldsymbol{(x^2+2x-1)(x^2-2x-1)}$．\n(2) $x^4+4=(x^4+4x^2+4)-4x^2=(x^2+2)^2-(2x)^2=\\boldsymbol{(x^2+2x+2)(x^2-2x+2)}$．"
+    "tex": "(1) $x^2=X$ としても，整数の範囲では因数分解できない．\\\\\nそこで，平方の差 $A^2-B^2$ の形を作る．\n\\[\\begin{aligned}x^4-6x^2+1&=(x^4-2x^2+1)-4x^2\\\\&=(x^2-1)^2-(2x)^2\\\\&=(x^2-1+2x)(x^2-1-2x)\\end{aligned}\\]\nよって $\\boldsymbol{(x^2+2x-1)(x^2-2x-1)}$．\n\n(2) 同様に，$4x^2$ を足して引く．\n\\[\\begin{aligned}x^4+4&=(x^4+4x^2+4)-4x^2\\\\&=(x^2+2)^2-(2x)^2\\\\&=(x^2+2+2x)(x^2+2-2x)\\end{aligned}\\]\nよって $\\boldsymbol{(x^2+2x+2)(x^2-2x+2)}$．"
    }
   ],
   "idea": {
@@ -5280,7 +5475,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$1+4=2+3=5$ に着目して，$(x+1)(x+4)$ と $(x+2)(x+3)$ を組にする．\n$(x+1)(x+4)=x^2+5x+4$，$(x+2)(x+3)=x^2+5x+6$．\n$x^2+5x=A$ とおくと，与式 $=(A+4)(A+6)-24=A^2+10A=A(A+10)$．\nよって $\\boldsymbol{x(x+5)(x^2+5x+10)}$．"
+    "tex": "$1+4=2+3=5$ に着目して，$(x+1)(x+4)$ と $(x+2)(x+3)$ を組にする．\n\\[\\begin{aligned}(x+1)(x+4)&=x^2+5x+4\\\\(x+2)(x+3)&=x^2+5x+6\\end{aligned}\\]\n$x^2+5x=A$ とおくと\n\\[\\begin{aligned}\\text{与式}&=(A+4)(A+6)-24\\\\&=A^2+10A\\\\&=A(A+10)\\end{aligned}\\]\n$A$ をもとに戻すと\n\\[\\begin{aligned}A(A+10)&=(x^2+5x)(x^2+5x+10)\\\\&=x(x+5)(x^2+5x+10)\\end{aligned}\\]\nよって $\\boldsymbol{x(x+5)(x^2+5x+10)}$．"
    }
   ],
   "idea": {
@@ -5328,7 +5523,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $(x^2+1+x)(x^2+1-x)=(x^2+1)^2-x^2=x^4+x^2+1$．\n次に $(x^4+1+x^2)(x^4+1-x^2)=(x^4+1)^2-x^4=\\boldsymbol{x^8+x^4+1}$．\n(2) $(x-1)(x+1)=x^2-1$，$(x^2-1)(x^2+1)=x^4-1$，$(x^4-1)(x^4+1)=\\boldsymbol{x^8-1}$．"
+    "tex": "(1) はじめの2つを，$x^2+1$ を1つのかたまりとみて掛ける．\n\\[\\begin{aligned}(x^2+1+x)(x^2+1-x)&=(x^2+1)^2-x^2\\\\&=x^4+x^2+1\\end{aligned}\\]\n次に，$x^4+1$ をかたまりとみて掛ける．\n\\[\\begin{aligned}(x^4+1+x^2)(x^4+1-x^2)&=(x^4+1)^2-x^4\\\\&=x^8+x^4+1\\end{aligned}\\]\nよって $\\boldsymbol{x^8+x^4+1}$．\n\n(2) 前から順に，和と差の積の公式を使う．\n\\[\\begin{aligned}(x-1)(x+1)&=x^2-1\\\\(x^2-1)(x^2+1)&=x^4-1\\\\(x^4-1)(x^4+1)&=x^8-1\\end{aligned}\\]\nよって $\\boldsymbol{x^8-1}$．"
    }
   ],
   "idea": {
@@ -5376,7 +5571,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$(1+\\sqrt2)+\\sqrt3$ とみて，分母・分子に $(1+\\sqrt2)-\\sqrt3$ を掛ける．\n分母 $=(1+\\sqrt2)^2-3=3+2\\sqrt2-3=2\\sqrt2$．\nよって 与式 $=\\dfrac{1+\\sqrt2-\\sqrt3}{2\\sqrt2}=\\dfrac{\\sqrt2(1+\\sqrt2-\\sqrt3)}{4}=\\boldsymbol{\\dfrac{2+\\sqrt2-\\sqrt6}{4}}$．"
+    "tex": "分母を $(1+\\sqrt2)+\\sqrt3$ とみて，分母・分子に $(1+\\sqrt2)-\\sqrt3$ を掛ける．\\\\\n分母は\n\\[\\begin{aligned}(1+\\sqrt2)^2-(\\sqrt3)^2&=3+2\\sqrt2-3\\\\&=2\\sqrt2\\end{aligned}\\]\nよって\n\\[\\text{与式}=\\dfrac{1+\\sqrt2-\\sqrt3}{2\\sqrt2}\\]\nさらに分母・分子に $\\sqrt2$ を掛けて\n\\[\\begin{aligned}\\dfrac{1+\\sqrt2-\\sqrt3}{2\\sqrt2}&=\\dfrac{\\sqrt2(1+\\sqrt2-\\sqrt3)}{4}\\\\&=\\dfrac{2+\\sqrt2-\\sqrt6}{4}\\end{aligned}\\]\n答えは $\\boldsymbol{\\dfrac{2+\\sqrt2-\\sqrt6}{4}}$．"
    }
   ],
   "idea": {
@@ -5424,7 +5619,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 和が $7$，積が $10$ の2数は $5$ と $2$．$7-2\\sqrt{10}=(\\sqrt5-\\sqrt2)^2$ で，$\\sqrt5-\\sqrt2>0$ だから\n$\\sqrt{7-2\\sqrt{10}}=\\boldsymbol{\\sqrt5-\\sqrt2}$．\n(2) 中を「$2\\sqrt{\\ }$」の形にするため分母分子に $2$ を掛ける：$4+\\sqrt{15}=\\dfrac{8+2\\sqrt{15}}{2}$．\n和 $8$，積 $15$ の2数は $5,3$ なので $\\sqrt{8+2\\sqrt{15}}=\\sqrt5+\\sqrt3$．\nよって $\\dfrac{\\sqrt5+\\sqrt3}{\\sqrt2}=\\boldsymbol{\\dfrac{\\sqrt{10}+\\sqrt6}{2}}$．"
+    "tex": "(1) 和が $7$，積が $10$ の2数は $5$ と $2$ である．\\\\\nよって\n\\[7-2\\sqrt{10}=(\\sqrt5-\\sqrt2)^2\\]\n$\\sqrt5-\\sqrt2>0$ なので\n\\[\\sqrt{7-2\\sqrt{10}}=\\sqrt5-\\sqrt2\\]\n答えは $\\boldsymbol{\\sqrt5-\\sqrt2}$．\n\n(2) 中を「$2\\sqrt{\\ }$」の形にするため，分母・分子に $2$ を掛ける．\n\\[4+\\sqrt{15}=\\dfrac{8+2\\sqrt{15}}{2}\\]\n和が $8$，積が $15$ の2数は $5$ と $3$ なので\n\\[\\sqrt{8+2\\sqrt{15}}=\\sqrt5+\\sqrt3\\]\nよって\n\\[\\begin{aligned}\\sqrt{4+\\sqrt{15}}&=\\dfrac{\\sqrt5+\\sqrt3}{\\sqrt2}\\\\&=\\dfrac{\\sqrt{10}+\\sqrt6}{2}\\end{aligned}\\]\n答えは $\\boldsymbol{\\dfrac{\\sqrt{10}+\\sqrt6}{2}}$．"
    }
   ],
   "idea": {
@@ -5472,7 +5667,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $\\dfrac{2}{3-\\sqrt5}=\\dfrac{2(3+\\sqrt5)}{9-5}=\\dfrac{3+\\sqrt5}{2}$．\n$2<\\sqrt5<3$ より $\\dfrac52<\\dfrac{3+\\sqrt5}{2}<3$ なので $a=\\boldsymbol{2}$．\n$b=\\dfrac{3+\\sqrt5}{2}-2=\\boldsymbol{\\dfrac{\\sqrt5-1}{2}}$．\n(2) $b^2=\\dfrac{6-2\\sqrt5}{4}=\\dfrac{3-\\sqrt5}{2}$ より $b^2+b=\\dfrac{3-\\sqrt5}{2}+\\dfrac{\\sqrt5-1}{2}=\\boldsymbol{1}$．"
+    "tex": "(1) まず分母を有理化する．\n\\[\\begin{aligned}\\dfrac{2}{3-\\sqrt5}&=\\dfrac{2(3+\\sqrt5)}{9-5}\\\\&=\\dfrac{3+\\sqrt5}{2}\\end{aligned}\\]\n$2<\\sqrt5<3$ なので\n\\[\\begin{aligned}5&<3+\\sqrt5<6\\\\\\dfrac52&<\\dfrac{3+\\sqrt5}{2}<3\\end{aligned}\\]\nよって $a=\\boldsymbol{2}$．\\\\\n小数部分は\n\\[\\begin{aligned}b&=\\dfrac{3+\\sqrt5}{2}-2\\\\&=\\dfrac{\\sqrt5-1}{2}\\end{aligned}\\]\n答えは $b=\\boldsymbol{\\dfrac{\\sqrt5-1}{2}}$．\n\n(2) まず $b^2$ を計算する．\n\\[\\begin{aligned}b^2&=\\dfrac{(\\sqrt5-1)^2}{4}\\\\&=\\dfrac{6-2\\sqrt5}{4}\\\\&=\\dfrac{3-\\sqrt5}{2}\\end{aligned}\\]\nよって\n\\[\\begin{aligned}b^2+b&=\\dfrac{3-\\sqrt5}{2}+\\dfrac{\\sqrt5-1}{2}\\\\&=\\dfrac{2}{2}\\\\&=1\\end{aligned}\\]\n答えは $\\boldsymbol{1}$．"
    }
   ],
   "idea": {
@@ -5521,7 +5716,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $p+2q$，$p-q$ は有理数なので，両辺の有理数部分と $\\sqrt3$ の係数を比べて $p+2q=4$，$p-q=1$．\nこれを解いて $\\boldsymbol{p=2}$，$\\boldsymbol{q=1}$．\n(2) $x^2=(2+\\sqrt3)^2=7+4\\sqrt3$ を代入すると $7+4\\sqrt3+2a+a\\sqrt3+b=0$．\n$(7+2a+b)+(4+a)\\sqrt3=0$ で，$7+2a+b$，$4+a$ は有理数．\n$4+a\\neq0$ なら $\\sqrt3=-\\dfrac{7+2a+b}{4+a}$ が有理数となり矛盾するので $4+a=0$，$7+2a+b=0$．\nよって $\\boldsymbol{a=-4}$，$\\boldsymbol{b=1}$．"
+    "tex": "(1) $p+2q$，$p-q$ は有理数である．\\\\\n$\\sqrt3$ は無理数なので，両辺の有理数部分と $\\sqrt3$ の係数を比べて\n\\[\\begin{cases}p+2q=4\\\\p-q=1\\end{cases}\\]\n上の式から下の式を引くと\n\\[3q=3\\]\nよって $q=1$，$p=2$．\\\\\n答えは $\\boldsymbol{p=2}$，$\\boldsymbol{q=1}$．\n\n(2) まず $x^2$ を計算する．\n\\[\\begin{aligned}x^2&=(2+\\sqrt3)^2\\\\&=7+4\\sqrt3\\end{aligned}\\]\nこれらを方程式に代入すると\n\\[7+4\\sqrt3+a(2+\\sqrt3)+b=0\\]\n$\\sqrt3$ を含む項をまとめると\n\\[(7+2a+b)+(4+a)\\sqrt3=0\\]\n$7+2a+b$，$4+a$ は有理数である．\\\\\n$4+a\\neq0$ とすると\n\\[\\sqrt3=-\\dfrac{7+2a+b}{4+a}\\]\nとなり，右辺は有理数なので矛盾する．\\\\\nよって $4+a=0$ であり，このとき $7+2a+b=0$ である．\\\\\nこれを解いて $\\boldsymbol{a=-4}$，$\\boldsymbol{b=1}$．"
    }
   ],
   "idea": {
@@ -5570,7 +5765,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "右辺は $a^2-4=(a-2)(a+2)$．\n・$a>2$ のとき $x<a+2$．・$a<2$ のとき $x>a+2$（負の数で割るので向きが変わる）．\n・$a=2$ のとき $0\\cdot x<0$ となり，これを満たす $x$ はない．\n(1) $a=0<2$ なので $x>0+2$，すなわち $\\boldsymbol{x>2}$．\n(2) 解が $x>\\cdots$ の形になるのは $a<2$ のときで，$a+2=-1$ より $a=-3$（$a<2$ を満たす）．よって $\\boldsymbol{a=-3}$．\n(3) 上の場合分けより $\\boldsymbol{a=2}$．"
+    "tex": "右辺を因数分解すると\n\\[a^2-4=(a-2)(a+2)\\]\nなので，① は\n\\[(a-2)x<(a-2)(a+2)\\]\nと書ける．\\\\\n$x$ の係数 $a-2$ の符号で場合分けする．\n\n(i) $a>2$ のとき\\\\\n$a-2>0$ で両辺を割ると\n\\[x<a+2\\]\n\n(ii) $a<2$ のとき\\\\\n$a-2<0$ で割るので，不等号の向きが変わり\n\\[x>a+2\\]\n\n(iii) $a=2$ のとき\\\\\n① は $0\\cdot x<0$ となり，これを満たす $x$ はない．\n\n(1) $a=0$ は (ii) の場合なので\n\\[x>0+2\\]\nよって $\\boldsymbol{x>2}$．\n\n(2) 解が $x>\\cdots$ の形になるのは，(ii) $a<2$ のときだけである．\\\\\nこのとき解は $x>a+2$ なので\n\\[\\begin{aligned}a+2&=-1\\\\a&=-3\\end{aligned}\\]\nこれは $a<2$ を満たす．\\\\\nよって $\\boldsymbol{a=-3}$．\n\n(3) (i)(ii) では解があり，(iii) では解がない．\\\\\nよって $\\boldsymbol{a=2}$．"
    }
   ],
   "idea": {
@@ -5619,7 +5814,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "第1式から $x>a+1$，第2式から $2x\\leqq6$ より $x\\leqq3$．\n(1) $a+1<x\\leqq3$ となる $x$ が存在する条件は $a+1<3$，すなわち $\\boldsymbol{a<2}$．\n(2) 解 $a+1<x\\leqq3$ に含まれる整数がちょうど3個なら，それは $3,2,1$ である．\nそのための条件は $0\\leqq a+1<1$（$a+1=0$ のとき $0$ は含まれない）．よって $\\boldsymbol{-1\\leqq a<0}$．"
+    "tex": "第1式を解くと\n\\[\\begin{aligned}2x-1&>x+a\\\\x&>a+1\\end{aligned}\\]\n第2式を解くと\n\\[\\begin{aligned}3x+2&\\leqq x+8\\\\2x&\\leqq6\\\\x&\\leqq3\\end{aligned}\\]\nよって，連立不等式の解は $a+1<x\\leqq3$ の形である．\n\n(1) $a+1<x\\leqq3$ を満たす $x$ が存在する条件は\n\\[a+1<3\\]\nよって $\\boldsymbol{a<2}$．\n\n(2) 解 $a+1<x\\leqq3$ に含まれる整数がちょうど3個なら，それは $3,2,1$ である．\\\\\nそのためには，$1$ が含まれ，$0$ が含まれなければよい．\\\\\n$a+1=0$ のとき $0$ は含まれないので，条件は\n\\[0\\leqq a+1<1\\]\n各辺から $1$ を引いて $\\boldsymbol{-1\\leqq a<0}$．"
    }
   ],
   "idea": {
@@ -5668,7 +5863,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "絶対値の中が $0$ になる $x=-1,\\ 2$ で場合分けする．$f(x)=|x+1|+|x-2|$ とおく．\n・$x<-1$ のとき $f(x)=-(x+1)-(x-2)=-2x+1$．\n・$-1\\leqq x<2$ のとき $f(x)=(x+1)-(x-2)=3$．\n・$x\\geqq2$ のとき $f(x)=(x+1)+(x-2)=2x-1$．\n(1) $x<-1$：$-2x+1<5$ より $x>-2$，よって $-2<x<-1$．$-1\\leqq x<2$：$3<5$ は常に成り立つ．$x\\geqq2$：$2x-1<5$ より $2\\leqq x<3$．\nまとめて $\\boldsymbol{-2<x<3}$．\n(2) $x<-1$ では $-2x+1>3$，$x\\geqq2$ で $f(x)=3$ となるのは $x=2$ のみ．$-1\\leqq x<2$ では常に $3$．\nよって $\\boldsymbol{-1\\leqq x\\leqq2}$．"
+    "tex": "$f(x)=|x+1|+|x-2|$ とおく．\\\\\n絶対値の中が $0$ になる $x=-1,\\ 2$ で場合分けする．\n\n(i) $x<-1$ のとき\\\\\n$x+1<0$，$x-2<0$ なので\n\\[\\begin{aligned}f(x)&=-(x+1)-(x-2)\\\\&=-2x+1\\end{aligned}\\]\n\n(ii) $-1\\leqq x<2$ のとき\\\\\n$x+1\\geqq0$，$x-2<0$ なので\n\\[\\begin{aligned}f(x)&=(x+1)-(x-2)\\\\&=3\\end{aligned}\\]\n\n(iii) $x\\geqq2$ のとき\\\\\n$x+1>0$，$x-2\\geqq0$ なので\n\\[\\begin{aligned}f(x)&=(x+1)+(x-2)\\\\&=2x-1\\end{aligned}\\]\n\n(1) 場合ごとに $f(x)<5$ を解く．\\\\\n(i) では\n\\[\\begin{aligned}-2x+1&<5\\\\x&>-2\\end{aligned}\\]\n$x<-1$ と合わせて $-2<x<-1$．\\\\\n(ii) では $3<5$ は常に成り立つので，$-1\\leqq x<2$ のすべて．\\\\\n(iii) では\n\\[\\begin{aligned}2x-1&<5\\\\x&<3\\end{aligned}\\]\n$x\\geqq2$ と合わせて $2\\leqq x<3$．\\\\\n以上をまとめて $\\boldsymbol{-2<x<3}$．\n\n(2) 場合ごとに $f(x)=3$ となる $x$ を調べる．\\\\\n(i) では $x<-1$ より $-2x+1>3$ なので，解はない．\\\\\n(ii) では常に $f(x)=3$ なので，$-1\\leqq x<2$ のすべて．\\\\\n(iii) では $2x-1=3$ より $x=2$．\\\\\n以上をまとめて $\\boldsymbol{-1\\leqq x\\leqq2}$．"
    }
   ],
   "idea": {
@@ -5695,7 +5890,25 @@
     "human": false
    },
    "verified": false
-  }
+  },
+  "answer_figures": [
+   {
+    "mode": "2d",
+    "exprs": [
+     "y=abs(x+1)+abs(x-2)",
+     "y=5",
+     "y=3"
+    ],
+    "view": [
+     -4,
+     5,
+     -1,
+     8
+    ],
+    "title": "$y=|x+1|+|x-2|$ のグラフ",
+    "note": "$y<5$ となるのは $-2<x<3$，$y=3$ となるのは $-1\\leqq x\\leqq2$．"
+   }
+  ]
  },
  {
   "id": "I-EXP-120",
@@ -5717,7 +5930,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $x\\geqq2$ のとき $x-2=2x+1$ より $x=-3$ で，$x\\geqq2$ に反する．\n$x<2$ のとき $-(x-2)=2x+1$ より $x=\\dfrac13$ で，$x<2$ を満たす．よって $\\boldsymbol{x=\\dfrac13}$．\n(2) $x\\geqq3$ のとき $x-3<2x$ より $x>-3$．$x\\geqq3$ と合わせて $x\\geqq3$．\n$x<3$ のとき $3-x<2x$ より $x>1$．$x<3$ と合わせて $1<x<3$．\n合わせて $\\boldsymbol{x>1}$．"
+    "tex": "(1) 絶対値の中身 $x-2$ の符号で場合分けする．\n\n(i) $x\\geqq2$ のとき\\\\\n$|x-2|=x-2$ なので\n\\[\\begin{aligned}x-2&=2x+1\\\\x&=-3\\end{aligned}\\]\nこれは $x\\geqq2$ に反するので，適さない．\n\n(ii) $x<2$ のとき\\\\\n$|x-2|=-(x-2)$ なので\n\\[\\begin{aligned}-(x-2)&=2x+1\\\\-3x&=-1\\\\x&=\\dfrac13\\end{aligned}\\]\nこれは $x<2$ を満たす．\n\n以上より $\\boldsymbol{x=\\dfrac13}$．\n\n(2) 絶対値の中身 $x-3$ の符号で場合分けする．\n\n(i) $x\\geqq3$ のとき\\\\\n$|x-3|=x-3$ なので\n\\[\\begin{aligned}x-3&<2x\\\\x&>-3\\end{aligned}\\]\n$x\\geqq3$ と合わせて $x\\geqq3$．\n\n(ii) $x<3$ のとき\\\\\n$|x-3|=-(x-3)$ なので\n\\[\\begin{aligned}3-x&<2x\\\\-3x&<-3\\\\x&>1\\end{aligned}\\]\n$x<3$ と合わせて $1<x<3$．\n\n以上の (i)(ii) を合わせて $\\boldsymbol{x>1}$．"
    }
   ],
   "idea": {
@@ -5767,7 +5980,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$|x-2|<3$ より $-1<x<5$ なので $A=\\{x\\mid -1<x<5\\}$．\n(1) $B\\subset A$ となる条件は $-1\\leqq a$ かつ $a+4\\leqq5$（端は両方とも含まないので等号可）．\nよって $\\boldsymbol{-1\\leqq a\\leqq1}$．\n(2) 共通部分がない条件は，$B$ が $A$ の左にあって $a+4\\leqq-1$，または右にあって $a\\geqq5$．\nよって $\\boldsymbol{a\\leqq-5,\\ 5\\leqq a}$．"
+    "tex": "まず集合 $A$ を区間で表す．\\\\\n$|x-2|<3$ より\n\\[\\begin{aligned}-3&<x-2<3\\\\-1&<x<5\\end{aligned}\\]\nよって\n\\[A=\\{x\\mid -1<x<5\\}\\]\n\n(1) $B\\subset A$ となるのは，区間 $a<x<a+4$ が $-1<x<5$ の中に入るときである．\\\\\n$A$，$B$ はどちらも端点を含まないので，端点が一致してもよい．\\\\\nよって条件は\n\\[-1\\leqq a\\quad\\text{かつ}\\quad a+4\\leqq5\\]\n$a+4\\leqq5$ より $a\\leqq1$．\\\\\nよって $\\boldsymbol{-1\\leqq a\\leqq1}$．\n\n(2) $A\\cap B=\\varnothing$ となるのは，数直線上で $B$ が $A$ の左側か右側に完全に離れているときである．\\\\\nここでも端点は含まないので，端点が一致してもよい．\n\n(i) $B$ が $A$ の左側にあるとき\\\\\n$B$ の右端が $A$ の左端以下なので\n\\[\\begin{aligned}a+4&\\leqq-1\\\\a&\\leqq-5\\end{aligned}\\]\n\n(ii) $B$ が $A$ の右側にあるとき\\\\\n$B$ の左端が $A$ の右端以上なので\n\\[a\\geqq5\\]\n\n以上より $\\boldsymbol{a\\leqq-5,\\ 5\\leqq a}$．"
    }
   ],
   "idea": {
@@ -5816,7 +6029,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "$p$：$(x-1)(x-3)<0$ より $1<x<3$．$q$：$a-2<x<a+2$．$r$：$a-1<x<a+1$．\n(1) $p\\Rightarrow q$ が真となる条件は，区間 $1<x<3$ が $a-2<x<a+2$ に含まれること．\n$a-2\\leqq1$ かつ $3\\leqq a+2$ より $\\boldsymbol{1\\leqq a\\leqq3}$．\n(2) $r\\Rightarrow p$ が真となる条件は，$a-1<x<a+1$ が $1<x<3$ に含まれること．\n$1\\leqq a-1$ かつ $a+1\\leqq3$ より $a\\geqq2$ かつ $a\\leqq2$．よって $\\boldsymbol{a=2}$．"
+    "tex": "各条件を満たす $x$ の範囲を求める．\\\\\n$p$ は\n\\[\\begin{aligned}x^2-4x+3&<0\\\\(x-1)(x-3)&<0\\end{aligned}\\]\nより $1<x<3$．\\\\\n$q$ は $-2<x-a<2$ より\n\\[a-2<x<a+2\\]\n$r$ は $-1<x-a<1$ より\n\\[a-1<x<a+1\\]\n\n(1) $p$ が $q$ の十分条件であるとは，$p\\Rightarrow q$ が真であることである．\\\\\nこれは，区間 $1<x<3$ が区間 $a-2<x<a+2$ に含まれることと同じである．\\\\\nどちらも端点を含まないので，条件は\n\\[a-2\\leqq1\\quad\\text{かつ}\\quad3\\leqq a+2\\]\nすなわち\n\\[a\\leqq3\\quad\\text{かつ}\\quad a\\geqq1\\]\nよって $\\boldsymbol{1\\leqq a\\leqq3}$．\n\n(2) $r$ が $p$ の十分条件であるとは，$r\\Rightarrow p$ が真であることである．\\\\\nこれは，区間 $a-1<x<a+1$ が区間 $1<x<3$ に含まれることと同じである．\\\\\n条件は\n\\[1\\leqq a-1\\quad\\text{かつ}\\quad a+1\\leqq3\\]\nすなわち\n\\[a\\geqq2\\quad\\text{かつ}\\quad a\\leqq2\\]\nよって $\\boldsymbol{a=2}$．"
    }
   ],
   "idea": {

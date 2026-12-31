@@ -825,6 +825,10 @@ details.checks li.ok { color: var(--good-ink); }
 .sol .solsec.cont > .sb { padding: 0 0 0 13px; }
 .sol .solsec.bekkai { margin-left: 12px; }
 .sol .solsec.bekkai > .sh { color: var(--ink-2); background: var(--sec-sub); border-bottom: 1px solid var(--sec-line); }
+.sol .caseh { font-weight: var(--fw-bold, 700); color: var(--text); margin: 10px 0 2px; }
+.sol .sb > .caseh:first-child { margin-top: 0; }
+.sol .katex-display { margin: 6px 0; }
+.sol { line-height: 1.9; }
 .sol hr.sdash { margin: 10px 32px; border: 0; border-top: 1px dashed var(--sec-line); }
 .ansrow { display: table; margin: 6px 0 8px; border: 1px solid var(--ans-line); border-collapse: collapse; line-height: 1.7; }
 .ansrow > .al { display: table-cell; width: 3em; padding: 0 6px; color: var(--ans-ink); background: var(--ans-bg); text-align: center; vertical-align: middle; border-right: 1px solid var(--ans-line); font-size: 13px; white-space: nowrap; }
