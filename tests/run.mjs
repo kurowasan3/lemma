@@ -47,6 +47,7 @@ process.exit(ok ? 0 : 1);`]],
   ['自動採点の回帰テスト', 'node', ['tests/answer.test.mjs']],
   ['計算トレーニングのテンプレート（捨てられる問題が無い・採点の答えが正しく読める）', 'node', ['tests/drill_templates.test.mjs']],
   ['計算の解答の記録 drill.log（足す・上限・合わせ方・消した印・旧版の端末との同期・点検と修復）', 'node', ['tests/drill_log.test.mjs']],
+  ['はじめの設定（回答の保存形式・未回答と未習の区別・提案・既存の利用者に出さない・同期・案内の内容）', 'node', ['tests/onboarding.test.mjs']],
   ['計算の手応え（解法カードごとの目安・しきい値の境目・混合の見分け・問題ごとのカード）', 'node', ['tests/drill_feel.test.mjs']],
   ['ホーム画面アプリのはね返り止め（端でさらに引っぱる動きだけを止める）', 'node', ['tests/page_bounce.test.mjs']],
   ['Service Worker の activate（古い Lemma のキャッシュだけを消し、同じオリジンの別アプリのものは残す）', 'node', ['tests/sw_activate.test.mjs']],
@@ -83,7 +84,7 @@ process.exit(ok ? 0 : 1);`]],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・js がすべて sw.js の FILES に・版が揃う・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['演習画面の配置とキーパッド（Chromium）', 'node', ['tests/e2e_player.mjs']], ['検索の遷移と復元・絞り込み（Phase 6）', 'node', ['tests/e2e_search.mjs']], ['定着度・日ごとの履歴・PC の配置（Phase 7）', 'node', ['tests/e2e_map.mjs']], ['U2 の e2e の準備：保存の見張りと前提', 'node', ['tests/e2e_u2_prep.mjs']], ['空間の断面：画面の操作・後片付け・データの保護 D1〜D4・44px とコントラスト・オフライン・読み込みの失敗・Worker（Chromium）', 'node', ['tests/e2e_solid.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']], ['演習画面の配置とキーパッド（Chromium）', 'node', ['tests/e2e_player.mjs']], ['検索の遷移と復元・絞り込み（Phase 6）', 'node', ['tests/e2e_search.mjs']], ['定着度・日ごとの履歴・PC の配置（Phase 7）', 'node', ['tests/e2e_map.mjs']], ['U2 の e2e の準備：保存の見張りと前提', 'node', ['tests/e2e_u2_prep.mjs']], ['はじめの設定：新しい利用者の流れ・再開・やめる・既存の利用者に出さない・記録が変わらない', 'node', ['tests/e2e_onboarding.mjs']], ['空間の断面：画面の操作・後片付け・データの保護 D1〜D4・44px とコントラスト・オフライン・読み込みの失敗・Worker（Chromium）', 'node', ['tests/e2e_solid.mjs']]);
 
 // 工程の名前：実行するファイル（tests/… や tools/… の最後の部分）。python -c などの式だけの工程は、表示名の頭
 const keyOf = ([name, , args]) => { const f = args.find(a => /\.(mjs|js|py)$/.test(a)); return f ? path.basename(f) : name; };

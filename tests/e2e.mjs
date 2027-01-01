@@ -58,6 +58,8 @@ const sheetPick = async (page, ...sels) => {
 };
 async function newPage({ state = null, raw = null, route = null, sw = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true, serviceWorkers: sw ? 'allow' : 'block' });
+  // 記録なしで開くとき：はじめの設定（v0.71.0）を「やめた」状態にして、これまでどおりホームから始める（はじめの設定は tests/e2e_onboarding.mjs）
+  if (!state && raw === null) raw = NO_ONBOARDING;
   if (state || raw !== null) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('lemma.v2', s); } }, raw !== null ? raw : JSON.stringify(state));
   const page = await ctx.newPage();
   page.errors = [];
@@ -67,6 +69,7 @@ async function newPage({ state = null, raw = null, route = null, sw = false } = 
   if (route) await route(page);
   return page;
 }
+const NO_ONBOARDING = JSON.stringify({ ...(await import('../js/store.js')).freshState(), onboarding: { v: 1, status: 'dismissed', step: 'intro', startedAt: 1, updatedAt: 1, range: {}, level: null, tour: { i: 0, done: false } } });
 const next = (page) => page.locator('button:has-text("次")').first().click();
 // 演習の上の段の「⋯」メニューの中の物（ブックマーク・問題の図・グラフ）を押す前に、メニューを開く
 const menu = async (P, sel) => { if (!(await P.locator(sel).first().isVisible()) && await P.locator('#pmenu-btn').count()) { await P.click('#pmenu-btn'); await P.waitForTimeout(150); } };

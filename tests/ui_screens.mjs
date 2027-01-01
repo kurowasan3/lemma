@@ -29,12 +29,15 @@ export async function startServer(dir = root) {
 }
 
 export const UI_STATE = fs.readFileSync(path.join(root, 'tests/fixtures/state-ui.json'), 'utf8');
+export const NO_ONBOARDING = JSON.stringify({ ...(await import('../js/store.js')).freshState(), onboarding: { v: 1, status: 'dismissed', step: 'intro', startedAt: 1, updatedAt: 1, range: {}, level: null, tour: { i: 0, done: false } } });
 export const PHONE = { width: 390, height: 844 };
 export const PC = { width: 1280, height: 860 };
 
 // 記録あり（seeded）・なしの文脈。Math.random を種の決まった乱数に替え、ルートの吹き出しの言葉や出題の順を毎回同じにする
 export async function openPage(browser, { viewport = PHONE, scheme = 'light', seeded = true } = {}) {
   const ctx = await browser.newContext({ viewport, colorScheme: scheme, deviceScaleFactor: 1, serviceWorkers: 'block', reducedMotion: 'reduce' });
+  // 記録なし：はじめの設定（v0.71.0）を「やめた」状態にして、これまでどおりホームの初めての画面を測る
+  if (!seeded) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('lemma.v2', s); } }, NO_ONBOARDING);
   if (seeded) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('lemma.v2', s); } }, UI_STATE);
   await ctx.addInitScript(() => { let x = 20261201; Math.random = () => { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; }; });
   const page = await ctx.newPage();
