@@ -32,7 +32,7 @@ import {
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 import { currentView, archivedOf, logTag, statTag, currentStat, isCurrentLog } from './revisions.js';
 
-const VERSION = '0.70.19';
+const VERSION = '0.70.20';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -752,6 +752,14 @@ function planSummary(plan) {
 }
 // 科目の表示名（数I → 数学I、融合 → 融合問題）
 const subjLabel = (name) => (name === '融合' ? '融合問題' : name.replace('数', '数学'));
+// ホームで1回押して選ぶ難易度の段階（基礎＝基礎・標準、入試＝入試基礎・入試標準、発展＝入試発展・数学探究）
+const LEVEL_PRESETS = [
+  { key: 'basic', label: '基礎', levels: () => [0, 1] },
+  { key: 'exam', label: '入試', levels: () => [2, 3] },
+  { key: 'adv', label: '発展', levels: () => [4, 5] },
+  { key: 'all', label: 'すべて', levels: () => Object.keys(LEVELS).map(Number) },
+];
+const sameLevels = (a, b) => a.length === b.length && [...a].sort().every((v, i) => v === [...b].sort()[i]);
 // 選んだ難易度の要約：続いていれば「基礎〜入試基礎」、全部なら「全難易度」
 function levelsLabel(levels) {
   const ls = [...levels].sort((x, y) => x - y);
@@ -809,7 +817,8 @@ function renderToday() {
           <b>今日の演習を始める</b>
           <span>${planText || '今は出題できる問題がありません'}。分野を混ぜて出すので、どの解法を使うかを見抜く練習になります。</span>
         </button>
-        <button class="lv-summary" id="lvopen" aria-haspopup="dialog"><span>出題の設定：<b>${levelsLabel(pr.levels)}・${pr.size}問</b></span><span class="lv-summary__go">変更 ›</span></button>
+        <div class="lv-quick" id="lvq" role="group" aria-label="難易度をすぐ選ぶ">${LEVEL_PRESETS.map(x => { const on = sameLevels(pr.levels, x.levels()); return `<button class="tog ${on ? 'on' : ''}" data-p="${x.key}" aria-pressed="${on}">${x.label}</button>`; }).join('')}</div>
+        <button class="lv-summary" id="lvopen" aria-haspopup="dialog"><span>出題の設定：<b>${levelsLabel(pr.levels)}・${pr.size}問</b></span><span class="lv-summary__go">細かく ›</span></button>
       </section>
 `;
   view.innerHTML = `
@@ -872,6 +881,12 @@ function renderToday() {
     if (st.length) startSession(st, cfg); else toast('この条件の問題はありません');
   };
   $('#random').addEventListener('click', () => go(null));
+  // ホームの難易度：4つの段階から1回押して選ぶ（v0.70.20）。細かく組み合わせるのは「出題の設定」のシートで
+  $$('#lvq .tog').forEach(b => b.addEventListener('click', () => {
+    const x = LEVEL_PRESETS.find(y => y.key === b.dataset.p);
+    pr.levels = x.levels(); save(); renderToday();
+    $(`#lvq .tog[data-p="${x.key}"]`)?.focus();
+  }));
   // ホームの「分野から選ぶ」：数と式・2次関数などの分野を1つ押せばすぐ演習（v0.70.19 で科目の格子から元に戻した）
   $$('.field-cell').forEach(b => b.addEventListener('click', () => go([b.dataset.f])));
   $('#todaygo').addEventListener('click', () => {
