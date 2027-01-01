@@ -129,7 +129,7 @@ try {
     }, first);
     if (first) scheme += '・初回';
     report.home = report.home || {}; report.home[scheme] = r;
-    console.log(`ホーム ${scheme}：最初の画面に主な操作 ${r.inFold ? 'すべて入る' : '入らない'}・吹き出し ${r.bub ? '出ている' : '出ていない'}・重なり ${r.overlap.length ? r.overlap.join(' ') : 'なし'}・高さ ${r.height}px`);
+    console.log(`ホーム ${scheme}：最初の画面に主な操作 ${r.inFold ? 'すべて入る' : '入らない'}・吹き出し ${r.bub ? '出ている' : '出ていない'}・重なり ${r.overlap.length ? r.overlap.join(' ') : 'なし'}・高さ ${r.height}px・吹き出しまでの余裕 ${r.bub && r.main.at(-1) ? Math.round(r.bub.top - r.main.at(-1).bottom) : '-'}px`);
     if (!r.inFold) bad(`ホーム ${scheme}：最初の画面に主な操作が入らない ${JSON.stringify(r.main.map(m => m && [m.sel, Math.round(m.bottom)]))}`);
     if (!r.bub) bad(`ホーム ${scheme}：あいさつの吹き出しが出ていない（重なりを測れない）`);
     if (r.overlap.length) bad(`ホーム ${scheme}：吹き出しが主な操作に重なる ${r.overlap}`);

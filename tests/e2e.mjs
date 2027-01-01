@@ -76,18 +76,18 @@ try {
   {
     const page = await newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
-    ok(await page.locator('#lv').count() === 0 && (await page.locator('#lvopen').innerText()).includes('出題の設定'), 'ホームの難易度は「出題の設定」の行にまとめる');
+    ok(await page.locator('#lv').count() === 0 && (await page.locator('#lvopen').getAttribute('aria-label')).includes('出題の設定'), 'ホームの難易度は「出題の設定」の行にまとめる');
     await page.click('#lvopen'); await page.waitForTimeout(300);
     ok(await page.locator('.c-sheet [role="dialog"]').count() === 1 && await page.evaluate(() => document.activeElement.closest('#lv') !== null), '出題の設定のシートが開き、フォーカスがシートの中へ');
     ok(await page.locator('#lv button').count() === 6, '難易度ボタンが6つ（基礎〜数学探究）');
     ok((await page.locator('#lv').innerText()).includes('数学探究') && (await page.locator('#lv').innerText()).includes('入試発展'), '新しい難易度名');
     await page.keyboard.press('Escape'); await page.waitForTimeout(200);
     ok(await page.locator('.c-sheet').count() === 0 && await page.evaluate(() => document.activeElement.id) === 'lvopen', 'Esc でシートを閉じ、フォーカスが「出題の設定」に戻る');
-    ok(await page.locator('#lvq button').count() === 4 && await page.locator('#lvq .tog.on').innerText() === 'すべて', 'ホームに難易度をすぐ選ぶボタン（基礎・入試・発展・すべて）');
+    ok(await page.locator('#lvq button[data-p]').count() === 4 && await page.locator('#lvq .tog.on').innerText() === 'すべて', 'ホームに難易度をすぐ選ぶボタン（基礎・入試・発展・すべて）');
     await page.click('#lvq [data-p="exam"]'); await page.waitForTimeout(400);
-    ok((await page.locator('#lvopen').innerText()).includes('入試基礎〜入試標準') && await page.locator('#lvq .tog.on').count() === 1, '「入試」を1回押すと入試基礎〜入試標準になる');
+    ok((await page.locator('#lvopen').getAttribute('aria-label')).includes('入試基礎〜入試標準') && await page.locator('#lvq .tog.on').count() === 1, '「入試」を1回押すと入試基礎〜入試標準になる');
     await page.click('#lvq [data-p="all"]'); await page.waitForTimeout(400);
-    ok((await page.locator('#lvopen').innerText()).includes('全難易度'), '「すべて」で全難易度に戻る');
+    ok((await page.locator('#lvopen').getAttribute('aria-label')).includes('全難易度'), '「すべて」で全難易度に戻る');
     ok(await page.locator('.banner').count() === 0, '起動時に警告が出ない');
     await page.evaluate("__lemma.open(['I-EXP-001', 'A-INT-005', 'q01'])"); await page.waitForTimeout(800);
     ok((await page.locator('.chip').allInnerTexts()).some(t => t.includes('入力して採点')), '入力して採点のチップ');
@@ -120,7 +120,7 @@ try {
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
     await page.click('#lvopen'); await page.waitForTimeout(300);
     for (const k of ['1', '2', '3', '4', '5']) await page.click(`#lv button[data-l="${k}"]`);
-    ok((await page.locator('#lvopen').innerText()).includes('基礎・'), `シートで変えるとホームの要約も変わる（${await page.locator('#lvopen').innerText()}）`);
+    ok((await page.locator('#lvopen').getAttribute('aria-label')).includes('基礎・'), `シートで変えるとホームの要約も変わる（${await page.locator('#lvopen').getAttribute('aria-label')}）`);
     await page.click('#lvdone'); await page.waitForTimeout(200);
     await page.click('#todaygo'); await page.waitForTimeout(1200);
     ok((await page.locator('.chip').allInnerTexts()).includes('基礎'), '基礎だけ選ぶと基礎の問題が出る');

@@ -32,7 +32,7 @@ import {
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 import { currentView, archivedOf, logTag, statTag, currentStat, isCurrentLog } from './revisions.js';
 
-const VERSION = '0.70.20';
+const VERSION = '0.70.21';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -817,8 +817,7 @@ function renderToday() {
           <b>今日の演習を始める</b>
           <span>${planText || '今は出題できる問題がありません'}。分野を混ぜて出すので、どの解法を使うかを見抜く練習になります。</span>
         </button>
-        <div class="lv-quick" id="lvq" role="group" aria-label="難易度をすぐ選ぶ">${LEVEL_PRESETS.map(x => { const on = sameLevels(pr.levels, x.levels()); return `<button class="tog ${on ? 'on' : ''}" data-p="${x.key}" aria-pressed="${on}">${x.label}</button>`; }).join('')}</div>
-        <button class="lv-summary" id="lvopen" aria-haspopup="dialog"><span>出題の設定：<b>${levelsLabel(pr.levels)}・${pr.size}問</b></span><span class="lv-summary__go">細かく ›</span></button>
+        <div class="lv-quick" id="lvq" role="group" aria-label="難易度をすぐ選ぶ">${LEVEL_PRESETS.map(x => { const on = sameLevels(pr.levels, x.levels()); return `<button class="tog ${on ? 'on' : ''}" data-p="${x.key}" aria-pressed="${on}">${x.label}</button>`; }).join('')}<button class="tog lv-more ${LEVEL_PRESETS.some(x => sameLevels(pr.levels, x.levels())) ? '' : 'on'}" id="lvopen" aria-haspopup="dialog" aria-label="出題の設定：${levelsLabel(pr.levels)}・${pr.size}問（細かく選ぶ）" title="出題の設定：${levelsLabel(pr.levels)}・${pr.size}問">${pr.size}問 ›</button></div>
       </section>
 `;
   view.innerHTML = `
@@ -882,7 +881,7 @@ function renderToday() {
   };
   $('#random').addEventListener('click', () => go(null));
   // ホームの難易度：4つの段階から1回押して選ぶ（v0.70.20）。細かく組み合わせるのは「出題の設定」のシートで
-  $$('#lvq .tog').forEach(b => b.addEventListener('click', () => {
+  $$('#lvq .tog[data-p]').forEach(b => b.addEventListener('click', () => {
     const x = LEVEL_PRESETS.find(y => y.key === b.dataset.p);
     pr.levels = x.levels(); save(); renderToday();
     $(`#lvq .tog[data-p="${x.key}"]`)?.focus();
