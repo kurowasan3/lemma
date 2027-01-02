@@ -18,6 +18,8 @@ import { freshState, createStore, audit, repair, makeBackup, readBackup, restore
 import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX } from './answer.js';
 import { ICON, play, setSound, applyTheme, stopPageBounce, BIRD_SVG, BIRD_NAME, birdMessage } from './ui.js';
 import { renderDrillHome } from './drill.js';
+import * as M_OB from './onboarding.js';
+import { renderOnboarding, shouldAutoOpen, endTourUI, tourActive, normalizeOnboarding, rangeSummary, rangeFields, selfLabel } from './onboarding.js';
 import { bigOps, formatSolution, solutionSections } from './solution.js';
 import * as M_REC from './records.js';
 import { resultOf, latestByProblem, fourCounts, dayHistory, RESULT_NAME } from './records.js';
@@ -32,7 +34,7 @@ import {
 import { techMastery, techCandidates, masterChecklist, makeCtx, transferTargets, transferWhy, MASTER, STATUS, TRANSFER, TRANSFER_KIND } from './mastery.js';
 import { currentView, archivedOf, logTag, statTag, currentStat, isCurrentLog } from './revisions.js';
 
-const VERSION = '0.70.22';
+const VERSION = '0.71.0';
 const KEY = 'lemma.v2';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -70,7 +72,7 @@ const SAVE_MSG = {
 };
 const BIG = 3e6;   // 保存している記録がこの文字数を超えたら1回知らせる（localStorage は多くのブラウザで約500万文字）
 let bigWarned = false;
-const lwwOf = (st) => JSON.stringify([st.settings, st.practice, st.graphExprs, st.graph3Exprs, st.graphCExprs, st.graphVExprs]);
+const lwwOf = (st) => JSON.stringify([st.settings, st.practice, st.graphExprs, st.graph3Exprs, st.graphCExprs, st.graphVExprs, st.onboarding]);
 // 今の版の記録（v0.70.14。js/revisions.js）：本質的に改題した問題の、改題前の記録を除いた見かけの記録。
 //   読む（集計・推薦・習熟度・復習の選び方）ときは cur()、書くときは state 本体。保存はしない。
 //   state を書きかえたら save() が viewRev を進めるので、次の cur() で作り直す。
@@ -143,7 +145,7 @@ async function firstSyncAfterLogin() {
       download(`lemma-この端末の記録-${dayKey()}.json`, JSON.stringify(makeBackup(state, VERSION), null, 1), 'application/json');
       // 端末の記録を空にしてから同期すると、アカウントの記録だけになる（設定は端末のまま）
       //   fence：ほかのタブに残っている古い記録が、あとで持ち込まれないようにする
-      const next = { ...freshState(), settings: state.settings, practice: state.practice, settingsAt: state.settingsAt, graphExprs: state.graphExprs, graph3Exprs: state.graph3Exprs, graphCExprs: state.graphCExprs, graphVExprs: state.graphVExprs };
+      const next = { ...freshState(), settings: state.settings, practice: state.practice, settingsAt: state.settingsAt, graphExprs: state.graphExprs, graph3Exprs: state.graph3Exprs, graphCExprs: state.graphCExprs, graphVExprs: state.graphVExprs, onboarding: state.onboarding };
       const r = store.replace(state, next, null, { fence: true });
       if (!r.ok) { toast(`${SAVE_MSG[r.reason] || SAVE_MSG.write}（切り替えていません）`); await sync.logout(); return; }
       state = r.state; lwwSig = null; session = null;
@@ -377,12 +379,14 @@ let ready = false;
 let greeted = false;
 let timer = null;
 function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
-function route() {
+function route(h) {
+  if (typeof h !== 'string') h = location.hash;   // hashchange からは Event が来る
+  if (tourActive()) endTourUI();
   stopTimer();
   flushGraphSave();
   keepSearchScroll();   // 検索の画面を離れる：スクロール位置を lemma.search.v1 に
   if (!ready) { view.innerHTML = '<p class="muted" style="padding:40px 4px">問題データを読み込んでいます…</p>'; return; }
-  let tab = (location.hash || '#today').slice(1);
+  let tab = (h || '#today').slice(1);
   let arg = '';
   if (tab.includes('=')) {
     // 壊れた % の並び（例：#search=%E0）で decodeURIComponent が例外を投げ、画面の振り分けが止まっていた（v0.56.0 で直す）。
@@ -404,6 +408,7 @@ function route() {
   document.body.classList.remove('immersive', 'kp-on');
   window.scrollTo(0, 0);
   $('#bird')?.classList.remove('talk'); // 画面を移ったら吹き出しは閉じる
+  if (tab === 'welcome') return renderOnboarding(obCtx, arg);
   if (tab === 'graph') return renderGraphPage();
   if (tab === 'solid') return renderSolidPage(arg || null);
   if (tab === 'map') return renderMap();
@@ -800,6 +805,11 @@ function renderToday() {
   const plan = todayPlan(pr, weak);
   const firstRun = !state.log.length && !resume;   // 初めて：説明と「まず8問」だけを大きく出す
   const planText = planSummary(plan);
+  // はじめの設定を終えていない人への入口（自動では開かない。既存の利用者には、自分で開いたときだけ）
+  const obNow = normalizeOnboarding(state.onboarding);
+  const obRow = obNow && !obNow.newer && obNow.status !== 'done'
+    ? `<a class="c-row" href="#welcome" id="obhome"><span class="c-row__body"><span class="c-row__title">はじめの設定を${obNow.status === 'active' ? '続ける' : '再開する'}</span><span class="c-row__desc">学んだ範囲・学力の目安（自己申告）と、使い方の案内</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>`
+    : !obNow && firstRun ? `<a class="c-row" href="#welcome" id="obhome"><span class="c-row__body"><span class="c-row__title">はじめの設定</span><span class="c-row__desc">学んだ範囲・学力の目安（自己申告）と、使い方の案内</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>` : '';
   const solved = (list) => list.filter(e => cur().problems[e.id]).length;
   const row = (attrs, title, desc = '', count = '') => `<button class="c-row" ${attrs}><span class="c-row__body"><span class="c-row__title">${title}</span>${desc ? `<span class="c-row__desc">${desc}</span>` : ''}</span>${count ? `<span class="c-row__count">${count}</span>` : ''}<span class="c-row__chev" aria-hidden="true">›</span></button>`;
   // 今日の演習のカード。初めての人は「まず8問」が主役なので、問題を探すの下に置く（最初の画面で吹き出しに隠れないように）
@@ -854,6 +864,7 @@ function renderToday() {
         ${marked.length ? row('id="bmset"', `★ ブックマーク ${marked.length}問`) : ''}
         <a class="c-row" href="#sets" id="setslink"><span class="c-row__body"><span class="c-row__title">問題セット</span><span class="c-row__desc" id="setsdesc">決まった問題を順に解く</span></span><span class="c-row__chev" aria-hidden="true">›</span></a>
         ${row('id="random"', '全分野ランダム', `${levelsLabel(pr.levels)}から${pr.size}問`)}
+        ${obRow}
       </div>
       <details class="howto">
         <summary>このアプリの学び方</summary>
@@ -3028,6 +3039,27 @@ function integrityHTML() {
       <button class="btn ghost" id="snap-clear" style="padding:2px 10px">控えを消す</button></div>` : ''}`;
 }
 
+// 設定の「はじめの設定」：回答のまとめと、変える・やり直す入口（回答は自己申告。客観的な定着度ではない）
+function onboardingPanel() {
+  const ob = normalizeOnboarding(state.onboarding);
+  if (ob && ob.newer) return '<p class="muted" style="margin:0">新しい版のアプリで作った設定です。アプリを更新すると見られます。</p>';
+  const fs = rangeFields(FIELDS);
+  const sum = ob ? rangeSummary(ob, fs) : null;
+  const answered = sum ? fs.length - sum.unanswered.length : 0;
+  const state_ = !ob ? 'まだ行っていません' : ob.status === 'done' ? '完了' : ob.status === 'active' ? '途中' : 'やめた（途中まで）';
+  const link = (h, t, d) => `<a class="c-row" href="${h}"><span class="c-row__body"><span class="c-row__title">${t}</span>${d ? `<span class="c-row__desc">${d}</span>` : ''}</span><span class="c-row__chev" aria-hidden="true">›</span></a>`;
+  return `<p class="muted small" style="margin:0 0 8px">状態：${state_}。学んだ範囲 ${answered} / ${fs.length} 分野に回答・学力の目安 ${esc(selfLabel(ob && ob.level && ob.level.v))}（どちらも自己申告です。問題の出し方を制限しません）</p>
+    <div class="c-list">
+      ${link('#welcome=range&edit', '学んだ範囲を変える', sum ? `学習済み ${sum.done.length + sum.strong.length}・学習中 ${sum.learning.length}・未習 ${sum.none.length}・判断できない ${sum.unsure.length}・未回答 ${sum.unanswered.length}` : '')}
+      ${link('#welcome=level&edit', '学力の目安を変える', '')}
+      ${link('#welcome=suggest&edit', '始める所の提案を見る', '今の回答から、最初に取り組む分野と難易度の目安を出します')}
+      ${link('#welcome=tour&edit', '使い方の案内をもう一度見る', '主な機能を、実際の画面で順に案内します（記録は変わりません）')}
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="obrestart">はじめの設定を最初から行う</button>
+      ${ob && (answered || ob.level) ? '<button class="btn ghost" id="obclearall">回答を消す</button>' : ''}
+    </div>`;
+}
 function renderSettings() {
   const since = state.csvExportedAt || 0;
   const newCount = state.log.filter(l => l.t > since).length;
@@ -3036,6 +3068,8 @@ function renderSettings() {
       <div class="kicker">v${VERSION}</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
+      <h2>はじめの設定</h2>
+      <div class="panel" id="onbset">${onboardingPanel()}</div>
       <h2>解答の形式</h2>
       <div class="panel">
         <div class="setting"><span>答え方</span>
@@ -3089,6 +3123,13 @@ function renderSettings() {
   $$('#theme button').forEach(b => b.addEventListener('click', () => {
     state.settings.theme = b.dataset.t; save(); applyTheme(b.dataset.t); renderSettings();
   }));
+  $('#obrestart')?.addEventListener('click', () => { state.onboarding = M_OB.restart(normalizeOnboarding(state.onboarding) || M_OB.emptyOnboarding()); save(); location.hash = '#welcome'; });
+  $('#obclearall')?.addEventListener('click', () => {
+    if (!confirm('学んだ範囲と学力の目安の回答を消しますか？（学習記録・解いた結果は変わりません）')) return;
+    const ob = normalizeOnboarding(state.onboarding);
+    state.onboarding = { ...ob, range: {}, level: null, suggestion: null, updatedAt: Date.now() }; save();
+    renderSettings(); toast('回答を消しました');
+  });
   $('#snd').addEventListener('click', () => {
     state.settings.sound = state.settings.sound === false; save(); setSound(state.settings.sound); if (state.settings.sound) play('correct'); renderSettings();
   });
@@ -3150,7 +3191,7 @@ function renderSettings() {
         ? [{ key: 'all', label: 'この端末とアカウントの記録を消す', cls: 'danger' }, { key: 'device', label: 'ログアウトして、この端末の記録だけ消す' }]
         : [{ key: 'all', label: '消す', cls: 'danger' }] });
     if (!k) return;
-    const keep = { settings: state.settings, practice: state.practice, settingsAt: state.settingsAt, graphExprs: state.graphExprs, graph3Exprs: state.graph3Exprs, graphCExprs: state.graphCExprs, graphVExprs: state.graphVExprs };
+    const keep = { settings: state.settings, practice: state.practice, settingsAt: state.settingsAt, graphExprs: state.graphExprs, graph3Exprs: state.graph3Exprs, graphCExprs: state.graphCExprs, graphVExprs: state.graphVExprs, onboarding: state.onboarding };
     if (k === 'device') {
       // この端末の分だけ消す：先にサーバーへ送れたことを確かめる（送れていない記録を消さない）
       if (!(await sync.syncNow())) { toast('サーバーと同期できなかったため、消していません'); return; }
@@ -3180,11 +3221,24 @@ stopPageBounce();
 setSound(state.settings.sound !== false);
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme(state.settings.theme || 'auto'));
 mountBird();
+// はじめの設定（js/onboarding.js）に渡す部品。state・FIELDS は入れ替わるので、読むたびに今のものを返す
+const hasAuth = () => { try { return !!localStorage.getItem('lemma.auth'); } catch { return false; } };
+const obCtx = {
+  get state() { return state; }, get FIELDS() { return FIELDS; }, get view() { return view; },
+  save, esc, toast, $, subjectsWithFields, subjLabel, pool, cur, pickPractice, startSession, levelsLabel,
+  entry: (pid) => entryById.get(pid),
+  entryTitle: (e) => (e ? (e.th || esc(e.id)) : ''),
+  entryDesc: (e) => (e ? `${e.id}・${(fieldByKey[e.f] || {}).name || ''}・${LEVELS[e.lv] || ''}` : ''),
+  // 使い方の案内：ハッシュを変えずに、その画面を描く（演習の途中でも、ホームはホームとして描く）
+  renderTab: (h) => { const s = session; if (h === '#today') session = null; route(h); session = s; },
+};
 const drillCtx = { state, save, math, tex, esc, toast, play, ICON, birdSay, techName: (id) => { const t = TECH && TECH.byId.get(id); return t ? t.name : null; }, setImmersive: (on) => document.body.classList.toggle('immersive', on), go: (h) => { location.hash = h; } };
 route();
 bootWarn();
 loadCatalog().then((meta) => {
   ready = true;
+  // はじめて開いた人（記録・設定の変更・ログイン・中断中の演習がない）と、はじめの設定の途中で閉じた人だけに出す。既存の利用者には出さない
+  if (['', '#'].includes(location.hash) && ['new', 'ok', 'migrated'].includes(boot.status) && shouldAutoOpen(state, { loggedIn: hasAuth(), hasSession: !!savedSession() })) history.replaceState(null, '', '#welcome');
   setTimeout(() => loadTechniques().then(t => { TECH = t; }).catch(() => {}), 800);   // 解説の解法リンク・定着度で使う
   route();
   initSync();
@@ -3194,7 +3248,7 @@ loadCatalog().then((meta) => {
 // アップロード漏れの検出：各ファイルの版が app.js と一致するか
 function staleFiles() {
   const cssV = getComputedStyle(document.documentElement).getPropertyValue('--lemma-version').replace(/['"\s]/g, '');
-  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/solution.js': M_SOL.FILE_VERSION, 'js/solid/links.js': M_LINKS.FILE_VERSION, 'js/records.js': M_REC.FILE_VERSION, 'css/style.css': cssV };
+  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/drill.js': M_DRILL.FILE_VERSION, 'js/onboarding.js': M_OB.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/mastery.js': M_MAST.FILE_VERSION, 'js/content.js': M_CONTENT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/graph.js': M_GRAPH.FILE_VERSION, 'js/plane.js': M_PLANE.FILE_VERSION, 'js/graph3d.js': M_G3.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/solution.js': M_SOL.FILE_VERSION, 'js/solid/links.js': M_LINKS.FILE_VERSION, 'js/records.js': M_REC.FILE_VERSION, 'css/style.css': cssV };
   return Object.entries(list).filter(([, v]) => v !== VERSION).map(([k]) => k);
 }
 // 起動時の記録の読み込みで起きたこと（読めない・一部壊れていた・新しい版の記録）
