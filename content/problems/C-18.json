@@ -2456,7 +2456,7 @@
    "tex": "原点 O を通り $\\vec d=(1,1,\\sqrt2)$ に平行な直線 $l$ がある．O を頂点とする直円錐 $C$ の底面の中心 H は $l$ 上にあり，OH$=2$ である．点 A$(2,0,\\sqrt2)$ は $C$ の底面の周上にある．\n\\begin{enumerate}\n  \\item H の座標を求め，$\\cos\\angle$AOH を求めよ．\n  \\item 点 P$(x,y,\\sqrt2)$ が直円錐 $C$ の側面上にあるとき，$x,y$ のみたす関係式と範囲を求め，その曲線の概形を述べよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) H$(1,1,\\sqrt2)$，$\\sqrt{\\frac23}$　(2) $5x^2-6xy+5y^2-12x-12y+4=0$，$x+y\\leqq2$"
+   "tex": "(1) H$(1,1,\\sqrt2)$，$\\sqrt{\\frac23}$　(2) $5x^2-6xy+5y^2-12x-12y+4=0$，$x+y\\leqq2$（楕円の $x+y\\leqq2$ の部分．概形は解説を参照）"
   },
   "solutions": [
    {
@@ -3476,7 +3476,7 @@
    "tex": "座標空間内の2点 A$(1,0,2)$，B$(7,6,-1)$ を通る直線を $l$ とする．点 P$(5,1,3)$ と $l$ 上の2点 Q，R を頂点とする $\\triangle$PQR が正三角形であるとする．\n\\begin{enumerate}\n  \\item P から $l$ に下ろした垂線の足 H の座標を求めよ．\n  \\item 正三角形 PQR の1辺の長さを求めよ．\n  \\item 四面体 PQRS が正四面体になるようなすべての点 S の座標を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(3,2,1)$　(2) $2\\sqrt3$　(3) $\\left(\\dfrac{11\\pm2\\sqrt2}3,\\ \\dfrac{5\\mp4\\sqrt2}3,\\ \\dfrac{5\\mp4\\sqrt2}3\\right)$"
+   "tex": "(1) $(3,2,1)$　(2) $2\\sqrt3$　(3) $\\left(\\dfrac{11\\pm2\\sqrt2}3,\\ \\dfrac{5\\mp4\\sqrt2}3,\\ \\dfrac{5\\mp4\\sqrt2}3\\right)$（複号同順）"
   },
   "solutions": [
    {
@@ -4343,7 +4343,7 @@
    "tex": "四角形ABCDに対して次の各問に答えよ．\n\\begin{enumerate}\n  \\item 点Pを $\\overrightarrow{\\mathrm{AP}}+\\overrightarrow{\\mathrm{BP}}+2\\overrightarrow{\\mathrm{CP}}+2\\overrightarrow{\\mathrm{DP}}=\\vec0$ となる点とする．$\\overrightarrow{\\mathrm{AP}}$ を $\\overrightarrow{\\mathrm{AB}},\\overrightarrow{\\mathrm{AC}},\\overrightarrow{\\mathrm{AD}}$ を用いて表せ．\n  \\item 線分ACと線分BDが交わり，その交点が (1) の点Pと一致するとき，四角形ABCDの形状を理由をつけて述べよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\overrightarrow{\\mathrm{AP}}=\\dfrac{\\overrightarrow{\\mathrm{AB}}+2\\overrightarrow{\\mathrm{AC}}+2\\overrightarrow{\\mathrm{AD}}}6$　(2) 証明"
+   "tex": "(1) $\\overrightarrow{\\mathrm{AP}}=\\dfrac{\\overrightarrow{\\mathrm{AB}}+2\\overrightarrow{\\mathrm{AC}}+2\\overrightarrow{\\mathrm{AD}}}6$　(2) $\\mathrm{AB}\\parallel\\mathrm{DC}$，$\\mathrm{AB}:\\mathrm{DC}=2:1$ の台形"
   },
   "solutions": [
    {
@@ -4855,7 +4855,7 @@
    "tex": "\\begin{enumerate}\n  \\item 四面体を4頂点を含まない平面で切った切り口としてどのような多角形が現れるか述べ，その理由を説明せよ．\n  \\item 空間内に，同一平面上にない4点 $\\mathrm A_1,\\mathrm A_2,\\mathrm A_3,\\mathrm A_4$ を頂点とする四面体 $T$ があり，原点Oは $T$ の内部にあるとする．$\\vec a_i=\\overrightarrow{\\mathrm{OA}_i}$ とする．\n  各 $i$ に対して，$\\angle\\mathrm A_i\\mathrm O\\mathrm A_j$ が鈍角となる $j$ が存在することを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明"
+   "tex": "(1) 三角形または四角形（理由は解説を参照）　(2) 証明"
   },
   "solutions": [
    {
@@ -6728,7 +6728,7 @@
    "tex": "AB$=2$，AC$=1$，$\\angle$BAC$=120^\\circ$ の$\\triangle$ABCと，$|\\overrightarrow{\\mathrm{PA}}+2\\overrightarrow{\\mathrm{PB}}+3\\overrightarrow{\\mathrm{PC}}|=3$ をみたす動点Pがある．\n\\begin{enumerate}\n  \\item 辺BCを $3:2$ に内分する点をDとするとき，$|\\overrightarrow{\\mathrm{AD}}|$ を求めよ．\n  \\item Pの描く図形を求め，$|\\overrightarrow{\\mathrm{AP}}|$ の最大値を求めよ．\n  \\item 線分APが通過してできる図形の面積 $S$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\dfrac{\\sqrt{13}}5$　(2) $\\dfrac{\\sqrt{13}}6+\\dfrac12$　(3) $S=\\dfrac16+\\dfrac14\\left(\\pi-\\varphi\\right)$（$\\varphi$ は $\\tan\\varphi=\\frac23$，$0<\\varphi<\\frac\\pi2$ をみたす角）"
+   "tex": "(1) $\\dfrac{\\sqrt{13}}5$　(2) P の描く図形は $\\overrightarrow{\\mathrm{AO}}=\\dfrac56\\overrightarrow{\\mathrm{AD}}$ となる点 O を中心とする半径 $\\dfrac12$ の円，最大値 $\\dfrac{\\sqrt{13}}6+\\dfrac12$　(3) $S=\\dfrac16+\\dfrac14\\left(\\pi-\\varphi\\right)$（$\\varphi$ は $\\tan\\varphi=\\frac23$，$0<\\varphi<\\frac\\pi2$ をみたす角）"
   },
   "solutions": [
    {
@@ -6864,7 +6864,7 @@
    "tex": "空間の3点 O$(0,0,0)$，A$(2,0,0)$，B$(1,2,2)$ と正の実数 $r$ に対し，点Rが次の (A)〜(C) をみたす．\n\\[\\text{(A)}\\ |\\overrightarrow{\\mathrm{OR}}|=r,\\quad\\text{(B)}\\ \\overrightarrow{\\mathrm{OR}}\\text{ と }\\overrightarrow{\\mathrm{OA}}\\text{ のなす角は }60^\\circ,\\quad\\text{(C)}\\ \\overrightarrow{\\mathrm{OR}}\\cdot\\overrightarrow{\\mathrm{OB}}=2r\\]\n点Rの座標を $r$ を用いて表せ．"
   },
   "answer": {
-   "tex": "$\\mathrm R\\left(\\dfrac r2,\\ \\dfrac{3\\pm\\sqrt{15}}8r,\\ \\dfrac{3\\mp\\sqrt{15}}8r\\right)$"
+   "tex": "$\\mathrm R\\left(\\dfrac r2,\\ \\dfrac{3\\pm\\sqrt{15}}8r,\\ \\dfrac{3\\mp\\sqrt{15}}8r\\right)$（複号同順）"
   },
   "solutions": [
    {
@@ -9022,7 +9022,7 @@
    "tex": "$xyz$ 空間内の直線 $l$ は点 P$(0,1,3)$ を通り，点 C$(0,0,1)$ を中心とする半径1の球面に接しながら動く．\n\\begin{enumerate}\n  \\item $l$ と $xy$ 平面の交点 Q の軌跡 $F$ を求め，$F$ で囲まれた部分の面積を求めよ．\n  \\item 三角形 PCQ が動いてできる立体の体積を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $2\\sqrt3\\pi$　(2) $\\dfrac{4\\sqrt3}3\\pi$"
+   "tex": "(1) $F$：楕円 $\\dfrac{x^2}3+\\dfrac{(y+1)^2}4=1$，$z=0$，面積 $2\\sqrt3\\pi$　(2) $\\dfrac{4\\sqrt3}3\\pi$"
   },
   "solutions": [
    {
@@ -14759,7 +14759,7 @@
    }
   ],
   "idea": {
-   "tex": "正四面体の辺上の点を経由する折れ線 $\\mathrm{PM}+\\mathrm{MQ}$ の最小は，2つの面を展開して線分にすれば求まり，最小を与える点の位置ベクトルから図形の面積を計算する．捻りでは4つの面をめぐる閉じた折れ線にして，2か所の展開で長さを $u=s+t$ の関数 $\\sqrt{u^2-u+1}+\\sqrt{u^2-3u+3}$ にし，平面ベクトルの三角不等式で最小値2と $s+t=1$ を得る．そのとき折れ線は長方形になる（$(\\vec b-\\vec a)\\cdot\\vec c=0$）．"
+   "tex": "正四面体の辺上の点を経由する折れ線 $\\mathrm{PM}+\\mathrm{MQ}$ の最小は，2つの面を展開して線分にすれば求まり，最小を与える点の位置ベクトルから図形の面積を計算する．4つの面をめぐる閉じた折れ線では，2か所の展開で長さを $u=s+t$ の関数 $\\sqrt{u^2-u+1}+\\sqrt{u^2-3u+3}$ にし，平面ベクトルの三角不等式で最小値2と $s+t=1$ を得る．そのとき折れ線は長方形になる（$(\\vec b-\\vec a)\\cdot\\vec c=0$）．"
   },
   "methods": [],
   "tags": [
@@ -14852,7 +14852,7 @@
    }
   ],
   "idea": {
-   "tex": "$\\overrightarrow{\\mathrm{OP}}\\cdot\\overrightarrow{\\mathrm{OQ}}\\geqq-|\\overrightarrow{\\mathrm{OP}}|$ は $|\\overrightarrow{\\mathrm{OP}}|$ で割ると「単位ベクトル $\\vec u$ との内積が $-1$ 以上」となり，P の位置ではなく $\\overrightarrow{\\mathrm{OP}}$ の向きだけで決まる．原点が図形の外にあると向きの範囲は弧 $\\alpha\\leqq\\varphi\\leqq\\pi-\\alpha$ に限られ，$\\vec u\\cdot\\overrightarrow{\\mathrm{OQ}}=|\\overrightarrow{\\mathrm{OQ}}|\\cos(\\varphi-\\psi)$ の弧上の最小は「Q の逆向きが弧に入るなら $-|\\overrightarrow{\\mathrm{OQ}}|$，入らなければ弧の端」となる．条件をみたす点の集合は2本の接線と単位円の弧で縁取られた凸図形になり，半径2の円との共通部分は扇形と直角三角形に分けて求まる．向きの範囲は放物線上で $x^2+c\\geqq2\\sqrt c|x|$（相加相乗）から出る．原題では原点が図形の内部にあり，答えが単位円との共通部分になっていた．"
+   "tex": "$\\overrightarrow{\\mathrm{OP}}\\cdot\\overrightarrow{\\mathrm{OQ}}\\geqq-|\\overrightarrow{\\mathrm{OP}}|$ は $|\\overrightarrow{\\mathrm{OP}}|$ で割ると「単位ベクトル $\\vec u$ との内積が $-1$ 以上」となり，P の位置ではなく $\\overrightarrow{\\mathrm{OP}}$ の向きだけで決まる．原点が図形の外にあると向きの範囲は弧 $\\alpha\\leqq\\varphi\\leqq\\pi-\\alpha$ に限られ，$\\vec u\\cdot\\overrightarrow{\\mathrm{OQ}}=|\\overrightarrow{\\mathrm{OQ}}|\\cos(\\varphi-\\psi)$ の弧上の最小は「Q の逆向きが弧に入るなら $-|\\overrightarrow{\\mathrm{OQ}}|$，入らなければ弧の端」となる．条件をみたす点の集合は2本の接線と単位円の弧で縁取られた凸図形になり，半径2の円との共通部分は扇形と直角三角形に分けて求まる．向きの範囲は放物線上で $x^2+c\\geqq2\\sqrt c|x|$（相加相乗）から出る．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -15725,7 +15725,7 @@
    }
   ],
   "idea": {
-   "tex": "2つの円板の共有点は2平面の交線 $L$ 上にしかなく，「共有点がただ1点 P で P が両方の円周上」は「$L$ 上の2本の弦が端点 P で接し反対側に伸びる」と言いかえられる．各円板が球に含まれる条件を P の位置と中心の位置で書いて，1つずつ半径を上から評価する．原題では2平面とも球の中心を通ったが，ここでは一方が中心を通らないので，P が交線上のどちら側にあるかで評価の形が変わる．"
+   "tex": "2つの円板の共有点は2平面の交線 $L$ 上にしかなく，「共有点がただ1点 P で P が両方の円周上」は「$L$ 上の2本の弦が端点 P で接し反対側に伸びる」と言いかえられる．各円板が球に含まれる条件を P の位置と中心の位置で書いて，1つずつ半径を上から評価する．平面 $z=0$ は球の中心を通るが平面 $y=7$ は通らないので，P が交線上のどちら側にあるかで評価の形が変わる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -16253,7 +16253,7 @@
    }
   ],
   "idea": {
-   "tex": "球面 $|\\vec x|=1$ の外の点 X からの接線の長さを $t_{\\mathrm X}=\\sqrt{|\\overrightarrow{\\mathrm{OX}}|^2-1}$ とすると，線分 XY 上の点 $(1-s)\\mathrm X+s\\mathrm Y$ について $|\\cdot|^2-1=t_{\\mathrm X}^2(1-s)^2+2(\\overrightarrow{\\mathrm{OX}}\\cdot\\overrightarrow{\\mathrm{OY}}-1)s(1-s)+t_{\\mathrm Y}^2s^2$ と同次式になり，「線分が球面に接する」$\\iff\\overrightarrow{\\mathrm{OX}}\\cdot\\overrightarrow{\\mathrm{OY}}=1-t_{\\mathrm X}t_{\\mathrm Y}$，このとき $\\mathrm{XY}=t_{\\mathrm X}+t_{\\mathrm Y}$．原題は辺がすべて球に接する格子点の四面体を1つ見つけさせたが，ここでは4本の位置ベクトルの1次従属な関係式とこの内積の条件を組み合わせ，接線の長さの逆数 $k_i$ が $(\\sum k_i)^2=2\\sum k_i^2+4$ をみたすこと（デカルトの円定理の類似）を導き，接線の長さの決定と存在の確認をさせる．"
+   "tex": "球面 $|\\vec x|=1$ の外の点 X からの接線の長さを $t_{\\mathrm X}=\\sqrt{|\\overrightarrow{\\mathrm{OX}}|^2-1}$ とすると，線分 XY 上の点 $(1-s)\\mathrm X+s\\mathrm Y$ について $|\\cdot|^2-1=t_{\\mathrm X}^2(1-s)^2+2(\\overrightarrow{\\mathrm{OX}}\\cdot\\overrightarrow{\\mathrm{OY}}-1)s(1-s)+t_{\\mathrm Y}^2s^2$ と同次式になり，「線分が球面に接する」$\\iff\\overrightarrow{\\mathrm{OX}}\\cdot\\overrightarrow{\\mathrm{OY}}=1-t_{\\mathrm X}t_{\\mathrm Y}$，このとき $\\mathrm{XY}=t_{\\mathrm X}+t_{\\mathrm Y}$．4本の位置ベクトルの1次従属な関係式とこの内積の条件を組み合わせると，接線の長さの逆数 $k_i$ が $(\\sum k_i)^2=2\\sum k_i^2+4$ をみたす（デカルトの円定理の類似）．これで接線の長さが決まり，存在も確かめられる．"
   },
   "methods": [],
   "tags": [
@@ -16979,7 +16979,7 @@
    }
   ],
   "idea": {
-   "tex": "$\\overrightarrow{\\mathrm{AP}}\\cdot\\overrightarrow{\\mathrm{AQ}}=|\\overrightarrow{\\mathrm{OA}}|^2+\\overrightarrow{\\mathrm{OP}}\\cdot\\overrightarrow{\\mathrm{OQ}}$ と始点を O に移すと，$\\angle\\mathrm{PAQ}$ の条件は $p=\\mathrm{OP}$，$q=\\mathrm{OQ}$ の関係式になる．原題（3辺が互いに垂直）ではこの内積が定数だったが，$\\angle\\mathrm{POQ}=60^\\circ$ にすると内積も面積も積 $pq$ に依存する．体積も $pq$ だけで決まるので，$p^2+q^2\\geqq2pq$ で $pq$ の上限を出し，$|\\mathrm{OP}|$ の範囲は $q$ の2次方程式が正の解をもつ条件で決める．"
+   "tex": "$\\overrightarrow{\\mathrm{AP}}\\cdot\\overrightarrow{\\mathrm{AQ}}=|\\overrightarrow{\\mathrm{OA}}|^2+\\overrightarrow{\\mathrm{OP}}\\cdot\\overrightarrow{\\mathrm{OQ}}$ と始点を O に移すと，$\\angle\\mathrm{PAQ}$ の条件は $p=\\mathrm{OP}$，$q=\\mathrm{OQ}$ の関係式になる．$\\angle\\mathrm{POQ}=60^\\circ$ より $\\overrightarrow{\\mathrm{OP}}\\cdot\\overrightarrow{\\mathrm{OQ}}=\\frac{pq}2$ なので，この内積も面積も積 $pq$ で表せる．体積も $pq$ だけで決まるので，$p^2+q^2\\geqq2pq$ で $pq$ の上限を出し，$|\\mathrm{OP}|$ の範囲は $q$ の2次方程式が正の解をもつ条件で決める．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -17116,7 +17116,7 @@
    "tex": "座標空間において，不等式 $|x|+|y|+|z|\\leqq1$ の表す立体（正八面体）を $D$ とする．点 A に対し，点 P が $D$ の内部および表面を動くとき，線分 AP が通過する範囲を $W$ とし，その体積を $V(\\mathrm A)$ と表す．\n\\begin{enumerate}\n  \\item $t$ を実数とし，$\\mathrm A=(t-1,\\ t,\\ t+1)$ とする．$V(\\mathrm A)$ を $t$ の式で表し，そのグラフの概形を描け．また，$V(\\mathrm A)$ の最小値と，最小値をとる $t$ の範囲を求めよ．\n  \\item 点 A が平面 $z=1$ 上を動くとき，$V(\\mathrm A)\\leqq2$ となるような点 A の範囲を図示し，その面積を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $V=\\dfrac53\\ (|t|\\leqq\\frac13)$，$\\dfrac{|t|+3}{2}\\ (\\frac13\\leqq|t|\\leqq1)$，$\\dfrac{5|t|+7}{6}\\ (1\\leqq|t|\\leqq3)$，$|t|+\\dfrac23\\ (|t|\\geqq3)$；最小値 $\\dfrac53$（$-\\frac13\\leqq t\\leqq\\frac13$）　(2) 平面 $z=1$ 上の8点 $(\\pm2,0),(0,\\pm2),(\\pm\\frac32,\\pm\\frac32)$ を頂点とする八角形（境界を含む），面積 $12$"
+   "tex": "(1) $V=\\dfrac53\\ (|t|\\leqq\\frac13)$，$\\dfrac{|t|+3}{2}\\ (\\frac13\\leqq|t|\\leqq1)$，$\\dfrac{5|t|+7}{6}\\ (1\\leqq|t|\\leqq3)$，$|t|+\\dfrac23\\ (|t|\\geqq3)$（グラフの概形は解説を参照）；最小値 $\\dfrac53$（$-\\frac13\\leqq t\\leqq\\frac13$）　(2) 平面 $z=1$ 上の8点 $(\\pm2,0),(0,\\pm2),(\\pm\\frac32,\\pm\\frac32)$ を頂点とする八角形（境界を含む，図は解説を参照），面積 $12$"
   },
   "solutions": [
    {
@@ -18214,7 +18214,7 @@
    }
   ],
   "idea": {
-   "tex": "重心 G を原点にとると $\\sum\\mathrm{PA}^2=4\\mathrm{PG}^2+\\sum\\mathrm{GA}^2$ で，最小は P$=$G．頂点 A と向かいの面の重心 $\\mathrm G_{\\mathrm A}$ を結ぶ線分（中線）の長さ $m_{\\mathrm A}$ は高さ $h_{\\mathrm A}=\\frac{3V}{S_{\\mathrm A}}$ 以上で，$\\mathrm{GA}=\\frac34m_{\\mathrm A}$．等号は「各頂点から下ろした垂線の足が向かいの面の重心」のときで，重心を原点とするベクトルで書くと $\\vec a\\cdot\\vec b=-\\frac{|\\vec a|^2}{3}$ がすべての組で成り立ち，正四面体に限られる．原題（三角形で「高さ $\\leqq$ 中線」と「中線の2乗和 $=\\frac34\\times$ 辺の2乗和」を使う不等式）を四面体に移し，等号成立条件まで決定させた．"
+   "tex": "重心 G を原点にとると $\\sum\\mathrm{PA}^2=4\\mathrm{PG}^2+\\sum\\mathrm{GA}^2$ で，最小は P$=$G．頂点 A と向かいの面の重心 $\\mathrm G_{\\mathrm A}$ を結ぶ線分（中線）の長さ $m_{\\mathrm A}$ は高さ $h_{\\mathrm A}=\\frac{3V}{S_{\\mathrm A}}$ 以上で，$\\mathrm{GA}=\\frac34m_{\\mathrm A}$．等号は「各頂点から下ろした垂線の足が向かいの面の重心」のときで，重心を原点とするベクトルで書くと $\\vec a\\cdot\\vec b=-\\frac{|\\vec a|^2}{3}$ がすべての組で成り立ち，正四面体に限られる．三角形で「高さ $\\leqq$ 中線」を使う評価を四面体で行うもので，等号条件は4つの頂点すべてで「高さ $=$ 中線」となることから決まる．"
   },
   "methods": [],
   "tags": [
@@ -18356,7 +18356,7 @@
    }
   ],
   "idea": {
-   "tex": "内部の点 P から辺 BC に下ろした垂線の向きの単位ベクトルは，$\\overrightarrow{\\mathrm{BC}}$ を $90^\\circ$ 回転して長さ $a$ で割ったものである．回転は和を保つので，$\\overrightarrow{\\mathrm{BC}}+\\overrightarrow{\\mathrm{CA}}+\\overrightarrow{\\mathrm{AB}}=\\vec0$ から $a\\vec u+b\\vec v+c\\vec w=\\vec0$ が出る（原題は P が内心で $\\vec u,\\vec v,\\vec w$ の係数が等しい長さを掛けたもの）．これと $\\overrightarrow{\\mathrm{PD}}+\\overrightarrow{\\mathrm{PE}}+\\overrightarrow{\\mathrm{PF}}=\\vec0$ を比べ，$\\vec u,\\vec v$ の1次独立性から「距離の比 $=$ 辺の比」を導いて点を決定する．"
+   "tex": "内部の点 P から辺 BC に下ろした垂線の向きの単位ベクトルは，$\\overrightarrow{\\mathrm{BC}}$ を $90^\\circ$ 回転して長さ $a$ で割ったものである．回転は和を保つので，$\\overrightarrow{\\mathrm{BC}}+\\overrightarrow{\\mathrm{CA}}+\\overrightarrow{\\mathrm{AB}}=\\vec0$ から $a\\vec u+b\\vec v+c\\vec w=\\vec0$ が出る．これと $\\overrightarrow{\\mathrm{PD}}+\\overrightarrow{\\mathrm{PE}}+\\overrightarrow{\\mathrm{PF}}=\\vec0$ を比べ，$\\vec u,\\vec v$ の1次独立性から「距離の比 $=$ 辺の比」を導いて点を決定する．"
   },
   "methods": [],
   "tags": [
@@ -19751,7 +19751,7 @@
    }
   ],
   "idea": {
-   "tex": "原題（$X^2=A$ をみたす $X$ は $X=\\alpha A+\\beta E$ と $A$ の1次式で表せる）の核を3回の合成に変える．1次の移動 $f$ について $f(f(\\mathrm P))=\\tau f(\\mathrm P)-\\delta\\mathrm P$（$\\tau$：対角和，$\\delta$：面積の倍率）が成り立つので，$f^3=(\\tau^2-\\delta)f-\\tau\\delta\\cdot\\mathrm{id}$ となり，$f$ は $g$ の1次式として $\\tau$ だけで決まる．$\\delta$ は $g$ の倍率の実数の3乗根，$\\tau$ は3次方程式 $\\tau^3-3\\delta\\tau=(g\\text{ の対角和})$ の実数解に対応し，個数は3次方程式の実数解の個数になる．"
+   "tex": "$f\\circ f\\circ f=g$ をみたす $f$ は，$g$ と恒等移動の1次式で表せることを利用する．1次の移動 $f$ について $f(f(\\mathrm P))=\\tau f(\\mathrm P)-\\delta\\mathrm P$（$\\tau$：対角和，$\\delta$：面積の倍率）が成り立つので，$f^3=(\\tau^2-\\delta)f-\\tau\\delta\\cdot\\mathrm{id}$ となり，$f$ は $g$ の1次式として $\\tau$ だけで決まる．$\\delta$ は $g$ の倍率の実数の3乗根，$\\tau$ は3次方程式 $\\tau^3-3\\delta\\tau=(g\\text{ の対角和})$ の実数解に対応し，個数は3次方程式の実数解の個数になる．"
   },
   "methods": [],
   "tags": [
@@ -19799,7 +19799,7 @@
    }
   ],
   "idea": {
-   "tex": "原題の核「面積 $S=\\frac12\\sqrt{pq-r^2}$ と，鋭角 $\\iff r>0,\\ p>r,\\ q>r$ を整数の条件として組み合わせ，$pq-r^2\\geqq(r+1)^2-r^2$ で下から評価する」を空間に移す．空間では $pq-r^2$ は平方数とは限らない（2辺のベクトルの成分 $a_i,b_i$ から作る $a_ib_j-a_jb_i$ の形の3つの数の平方和）ので最小値が変わる．正三角形を除くと，候補 $(p,q,r)$ を有限個に絞った後，$|\\vec v|^2=2,3,4$ の格子ベクトルの形と内積の偶奇で実現不可能なものを除く．"
+   "tex": "面積 $S=\\frac12\\sqrt{pq-r^2}$ と，鋭角 $\\iff r>0,\\ p>r,\\ q>r$ を整数の条件として組み合わせ，$pq-r^2\\geqq(r+1)^2-r^2$ で下から評価する．空間では $pq-r^2$ は平方数とは限らない（2辺のベクトルの成分 $a_i,b_i$ から作る $a_ib_j-a_jb_i$ の形の3つの数の平方和）ので，下限 $pq-r^2=3$ がそのまま実現できる．正三角形を除くと，候補 $(p,q,r)$ を有限個に絞った後，$|\\vec v|^2=2,3,4$ の格子ベクトルの形と内積の偶奇で実現不可能なものを除く．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -20295,7 +20295,7 @@
    }
   ],
   "idea": {
-   "tex": "隅の3面に接する球の中心は「隅から各面へ半径だけ離れた点」に決まるので，向かい合う隅の2球が外接する条件は半径の和 $u=r+s$ だけの2次方程式になる（原題は正方形・立方体で $u$ が一定）．直方体に入る条件は「各半径の2倍が短い辺以下」で，存在条件は $u$ の2次方程式が $0<u\\leqq(\\text{短い辺})$ に解をもつことに帰着し，軸の位置から端点の符号だけで判定できる．和が一定のとき $r^3+s^3=u^3-3urs$ は $rs$ の範囲で最大・最小が決まる．"
+   "tex": "隅の3面に接する球の中心は「隅から各面へ半径だけ離れた点」に決まるので，向かい合う隅の2球が外接する条件は半径の和 $u=r+s$ だけの2次方程式になる（$h=1$ の立方体なら $u$ は一定）．直方体に入る条件は「各半径の2倍が短い辺以下」で，存在条件は $u$ の2次方程式が $0<u\\leqq(\\text{短い辺})$ に解をもつことに帰着し，軸の位置から端点の符号だけで判定できる．和が一定のとき $r^3+s^3=u^3-3urs$ は $rs$ の範囲で最大・最小が決まる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -20394,7 +20394,7 @@
    }
   ],
   "idea": {
-   "tex": "正四面体 $\\mathrm A_1\\mathrm A_2\\mathrm A_3\\mathrm A_4$ の $\\vec b=\\overrightarrow{\\mathrm A_1\\mathrm A_2}$，$\\vec c=\\overrightarrow{\\mathrm A_1\\mathrm A_3}$，$\\vec d=\\overrightarrow{\\mathrm A_1\\mathrm A_4}$ から $\\vec e_1=\\frac{\\vec b+\\vec c-\\vec d}2$ などを作ると，互いに垂直で長さの等しい3つのベクトル（立方体の3辺）になり，$\\vec b=\\vec e_1+\\vec e_2$ などと表せる．平行な平面の単位法線ベクトル $\\vec n$ との内積 $x=\\vec n\\cdot\\vec e_1$ などは $x^2+y^2+z^2=(\\text{立方体の1辺})^2$ をみたし，各頂点の「高さ」は $x+y$，$x+z$，$y+z$ となる．原題は間隔の等しい4平面について正四面体を作図し体積を求めるが，捻りでは間隔を不等にして連立1次方程式から1辺の長さを決め，逆に1辺の長さから間隔を決める．"
+   "tex": "正四面体 $\\mathrm A_1\\mathrm A_2\\mathrm A_3\\mathrm A_4$ の $\\vec b=\\overrightarrow{\\mathrm A_1\\mathrm A_2}$，$\\vec c=\\overrightarrow{\\mathrm A_1\\mathrm A_3}$，$\\vec d=\\overrightarrow{\\mathrm A_1\\mathrm A_4}$ から $\\vec e_1=\\frac{\\vec b+\\vec c-\\vec d}2$ などを作ると，互いに垂直で長さの等しい3つのベクトル（立方体の3辺）になり，$\\vec b=\\vec e_1+\\vec e_2$ などと表せる．平行な平面の単位法線ベクトル $\\vec n$ との内積 $x=\\vec n\\cdot\\vec e_1$ などは $x^2+y^2+z^2=(\\text{立方体の1辺})^2$ をみたし，各頂点の「高さ」は $x+y$，$x+z$，$y+z$ となる．隣り合う平面の間隔は高さの差なので，$x,y,z$ の連立1次方程式が得られ，$x^2+y^2+z^2$ から1辺の長さが決まる．逆に1辺の長さが与えられれば，同じ関係から間隔が決まる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -20444,7 +20444,7 @@
    }
   ],
   "idea": {
-   "tex": "$\\overrightarrow{\\mathrm{AB}_i}$ が互いに垂直なとき，$\\mathrm P$ を $\\overrightarrow{\\mathrm{AP}}=\\sum\\overrightarrow{\\mathrm{AB}_i}$ で定めると，$|\\overrightarrow{\\mathrm{OB}_i}|^2$ の和から交差項が消えて $\\mathrm{OA}$ と $\\mathrm{OP}$ の間に一定の関係式が出る．原題は平面の長方形で $\\mathrm{OA}^2+\\mathrm{OP}^2=2$ を使って範囲を選ぶだけだったが，捻りでは空間の直方体にして $\\mathrm{OP}^2+2\\mathrm{OA}^2=3$ を導き，さらに「その範囲のどの値も実際に実現できる」ことを，座標を選んで2次方程式の実数解の存在から示す．"
+   "tex": "$\\overrightarrow{\\mathrm{AB}_i}$ が互いに垂直なとき，$\\mathrm P$ を $\\overrightarrow{\\mathrm{AP}}=\\sum\\overrightarrow{\\mathrm{AB}_i}$ で定めると，$|\\overrightarrow{\\mathrm{OB}_i}|^2$ の和から交差項が消えて $\\mathrm{OA}$ と $\\mathrm{OP}$ の間に一定の関係式が出る．ここでは $\\mathrm{OP}^2+2\\mathrm{OA}^2=3$ が導かれ，これから OA の範囲を絞る．さらに「その範囲のどの値も実際に実現できる」ことを，座標を選んで2次方程式の実数解の存在から示す．"
   },
   "methods": [],
   "tags": [
@@ -20491,7 +20491,7 @@
    }
   ],
   "idea": {
-   "tex": "原題は「すべての単位ベクトル $\\vec e$ で $|\\vec a\\cdot\\vec e|+|\\vec b\\cdot\\vec e|\\leqq\\sqrt6$」から，$|x|+|y|$ が $|x+y|$ と $|x-y|$ の小さくない方に等しいことを使って最大値 $\\sqrt{5+2|\\vec a\\cdot\\vec b|}$ に帰着させる．捻りでは最小値も求める．$\\vec e$ を $x$ 軸の向きにとった座標で，平行四辺形の面積 $|a_1b_2-a_2b_1|=|\\vec a||\\vec b|\\sin\\theta$ を $|a_1|$，$|b_1|$ で上から押さえると最小値 $\\sin\\theta$ が出る．最大値と最小値の比から $\\vec a\\cdot\\vec b$ を決める．"
+   "tex": "最大値は，$|x|+|y|$ が $|x+y|$ と $|x-y|$ の小さくない方に等しいことを使い，$|(\\vec a+\\vec b)\\cdot\\vec e|$，$|(\\vec a-\\vec b)\\cdot\\vec e|$ の最大を考えて $\\sqrt{5+2|\\vec a\\cdot\\vec b|}$ に帰着させる．最小値は次のように求める．$\\vec e$ を $x$ 軸の向きにとった座標で，平行四辺形の面積 $|a_1b_2-a_2b_1|=|\\vec a||\\vec b|\\sin\\theta$ を $|a_1|$，$|b_1|$ で上から押さえると最小値 $\\sin\\theta$ が出る．最大値と最小値の比から $\\vec a\\cdot\\vec b$ を決める．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -20631,7 +20631,7 @@
    }
   ],
   "idea": {
-   "tex": "原題の核は「C と A，B を分ける平面について，3点からの距離の最小値を最大にする平面」．捻りでは2本の線分を分ける平面にする．平面の法線方向の単位ベクトル $\\vec n$ をとると，点の「符号付き距離」は線分上で1次式なので，線分上の点は端点の距離の小さい方以上離れている．よって線分 AB 上の点 X と線分 CD 上の点 Y に対して $\\mathrm{XY}\\geqq\\vec n\\cdot\\overrightarrow{\\mathrm{YX}}\\geqq2d$．最も近い2点が線分の端点になる配置では，2直線の共通垂線から求めた値は誤りになる．"
+   "tex": "線分 AB と線分 CD を分ける平面について，4点からの距離の最小値を最大にする平面を考える．平面の法線方向の単位ベクトル $\\vec n$ をとると，点の「符号付き距離」は線分上で1次式なので，線分上の点は端点の距離の小さい方以上離れている．よって線分 AB 上の点 X と線分 CD 上の点 Y に対して $\\mathrm{XY}\\geqq\\vec n\\cdot\\overrightarrow{\\mathrm{YX}}\\geqq2d$．最も近い2点が線分の端点になる配置では，2直線の共通垂線から求めた値は誤りになる．"
   },
   "methods": [],
   "tags": [
@@ -20728,7 +20728,7 @@
    }
   ],
   "idea": {
-   "tex": "平面の傾き $\\theta$ をもつ平面と球の交わり（円）を $xy$ 平面に正射影すると楕円になり，その形は断面（平面の方程式を球の方程式に代入）から $\\cos\\theta$ を用いて表せる．原題は射影した楕円が与えられた領域に収まるための $\\cos\\theta$ の最大値を直線との接する条件で求めたが，ここでは各 $\\theta$ での1次式の最大値（楕円の支持関数）$M(\\theta)$ を求め，さらにそれを $\\theta$ について最大化する．$M(\\theta)$ を直接微分するのは煩雑で，鍵は「どの $\\theta$ でも射影は円板 $x^2+y^2\\leqq4$ に含まれる」こと（$4-x^2-y^2\\geqq(2-x\\tan\\theta)^2$ と平方完成できる）であり，等号の点から最大を与える $\\theta$ が逆に決まる．"
+   "tex": "平面の傾き $\\theta$ をもつ平面と球の交わり（円）を $xy$ 平面に正射影すると楕円になり，その形は断面（平面の方程式を球の方程式に代入）から $\\cos\\theta$ を用いて表せる．各 $\\theta$ での1次式の最大値（楕円の支持関数）$M(\\theta)$ を求め，さらにそれを $\\theta$ について最大化する．$M(\\theta)$ を直接微分するのは煩雑で，鍵は「どの $\\theta$ でも射影は円板 $x^2+y^2\\leqq4$ に含まれる」こと（$4-x^2-y^2\\geqq(2-x\\tan\\theta)^2$ と平方完成できる）であり，等号の点から最大を与える $\\theta$ が逆に決まる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -20796,7 +20796,7 @@
    }
   ],
   "idea": {
-   "tex": "符号の値の和が1になるのは $(1,0,0)$ か $(1,1,-1)$ の並び．平面では2本と垂直な2つの単位ベクトルは互いに逆向きなので，内積が2つ0なら残りは $-1$ で $(1,0,0)$ は起こらない．$(1,1,-1)$ では，鋭角を2つ共有するベクトルを $x$ 軸の向きにとると $S=\\cos u+\\cos v+\\cos(u+v)$（$0<u,v<\\frac\\pi2<u+v$）の値域の問題になり，和積の公式で $\\cos u+\\cos v=2\\cos\\frac{u+v}2\\cos\\frac{u-v}2$ として上下からはさむ．原題は和が0の場合だが，捻りでは和が1にして，起こりうる並びの選別と2変数の値域が中心になる．"
+   "tex": "符号の値の和が1になるのは $(1,0,0)$ か $(1,1,-1)$ の並び．平面では2本と垂直な2つの単位ベクトルは互いに逆向きなので，内積が2つ0なら残りは $-1$ で $(1,0,0)$ は起こらない．$(1,1,-1)$ では，鋭角を2つ共有するベクトルを $x$ 軸の向きにとると $S=\\cos u+\\cos v+\\cos(u+v)$（$0<u,v<\\frac\\pi2<u+v$）の値域の問題になり，和積の公式で $\\cos u+\\cos v=2\\cos\\frac{u+v}2\\cos\\frac{u-v}2$ として上下からはさむ．問題の中心は，起こりうる並びの選別と2変数の値域である．"
   },
   "methods": [],
   "tags": [

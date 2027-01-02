@@ -7,7 +7,18 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { PROBLEMS, CARDS, cardById } from '../js/content.js';
+import { parse, toTeX } from '../js/parser.js';
 
+// 入力用の答え（2sqrt(30)，5pi/32 など）を答え欄の数式に直す（v0.70.23）。読めないものは元の文字列のまま
+function ansTeX(p) {
+  if (p.ansTex) return p.ansTex;
+  const src = String(p.ans ?? '');
+  if (!src || /\$/.test(src)) return src;
+  try {
+    const parts = p.type === 'nums' ? src.split(/\s*,\s*/) : [src];
+    return parts.map(x => `$${toTeX(parse(x))}$`).join('，');
+  } catch { return src; }
+}
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const content = path.resolve(process.argv[2] || path.join(root, 'content'));
 const tax = JSON.parse(fs.readFileSync(path.join(content, 'taxonomy.json'), 'utf8'));
@@ -26,7 +37,7 @@ const problems = PROBLEMS.map((p) => {
     id: p.id, schema: 'lemma.problem/1', kind: 'interactive',
     field: unitField(cardById[p.cards[0]].unit), level: LEVEL[p.level] ?? 3,
     statement: { tex: p.q },
-    answer: { tex: p.type === 'choice' ? p.choices[0] : p.type === 'sketch' ? '（グラフの概形）' : String(p.ans ?? '') },
+    answer: { tex: p.type === 'choice' ? p.choices[0] : p.type === 'sketch' ? '（グラフの概形）' : ansTeX(p) },
     grading: g,
     hints: p.hints || [],
     solutions: [{ id: 'main', kind: 'main', tex: p.sol || '' }],

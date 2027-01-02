@@ -50,7 +50,8 @@ for (const e of index.problems) {
   if (!b) { rows.push({ id: e.id, kind: 'broken', why: '本文が無い' }); continue; }
   const n = partsOf(b.q);
   const out = solutionSections(formatSolution(b.s || ''));
-  const heads = [...out.matchAll(/<div class="sh">\((\d+)\)<\/div>/g)].map(m => +m[1]);
+  // 「(2)(3)」のようにまとめた見出しは，番号を1つずつ数える
+  const heads = [...out.matchAll(/<div class="sh">((?:\(\d+\))+)<\/div>/g)].flatMap(m => [...m[1].matchAll(/\d+/g)].map(x => +x[0]));
   const h = new Set(heads).size;
   const why = [];
   if ((b.s || '').trim() && !out.trim()) why.push('空になった');

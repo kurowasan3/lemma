@@ -352,7 +352,7 @@
    "tex": "$f(x)=-x^2+2x+3$ の $a\\leqq x\\leqq a+2$ における最大値を $M(a)$，最小値を $m(a)$ とする．\n\\begin{enumerate}\n  \\item $M(a),\\ m(a)$ を $a$ の式で表せ．\n  \\item $M(a)+m(a)$ の最大値を求めよ．\n  \\item $M(a)=2m(a)$ となる $a$ をすべて求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 解答参照（$M(a)$ は $|a|\\leqq1$ で $4$）　(2) $7$　(3) $a=\\pm(\\sqrt2-1)$"
+   "tex": "(1) $M(a)$ は $a\\leqq-1$ のとき $-(a+1)^2+4$，$-1\\leqq a\\leqq1$ のとき $4$，$a\\geqq1$ のとき $-(a-1)^2+4$．$m(a)$ は $a\\leqq0$ のとき $-(a-1)^2+4$，$a\\geqq0$ のとき $-(a+1)^2+4$　(2) $7$　(3) $a=\\pm(\\sqrt2-1)$"
   },
   "solutions": [
    {
@@ -772,7 +772,7 @@
    }
   ],
   "idea": {
-   "tex": "$a$ を含む部分を分離して「放物線と定点を通る直線」の共有点として見る．"
+   "tex": "方程式を $a$ について解き，$a=h(x)$ の形に分離する．区間内の解の個数は，直線 $y=a$ と曲線 $y=h(x)$ の共有点の個数になる．$h$ がその区間で増加することを示せば，値域から $a$ の範囲が読める．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -934,7 +934,7 @@
    }
   ],
   "idea": {
-   "tex": "区間で常に成り立つ条件は，軸が区間内なら頂点の値，区間外なら端点の値で判定．開区間の端点では等号も許される．"
+   "tex": "$f(x)=(x-2)\\{x-(2a-2)\\}$ と因数分解できるので，$f(x)\\leqq0$ となるのは2解の間（両端を含む）．この区間が与えられた区間と重ならない条件を考える．開区間なので，端点が一致してもよい．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -1932,7 +1932,7 @@
    "tex": "$a$ を正の定数とし，$y=a^2x^2-4ax+1\\ (1\\leqq x\\leqq2)$ の最大値を $M$，最小値を $m$ とする．\n\\begin{enumerate}\n  \\item $M-m$ を $a$ で表せ．\n  \\item $M-m=\\dfrac14$ となる $a$ の値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a(4-3a)$，$(a-2)^2$，$(2a-2)^2$，$a(3a-4)$　(2) $a=\\dfrac{4-\\sqrt{13}}6$"
+   "tex": "(1) $0<a<1$ のとき $a(4-3a)$，$1\\leqq a\\leqq\\dfrac43$ のとき $(a-2)^2$，$\\dfrac43\\leqq a\\leqq2$ のとき $(2a-2)^2$，$a>2$ のとき $a(3a-4)$　(2) $a=\\dfrac{4-\\sqrt{13}}6$"
   },
   "solutions": [
    {
@@ -2206,7 +2206,7 @@
    "tex": "$m$ を正の整数とする．$x$ の2次関数 $f(x)=x^2-mx+\\dfrac m2-2$ について，\n\\begin{enumerate}\n  \\item $f(x)$ の最小値 $g(m)$ を求め，$g(m)$ の最大値とそのときの $m$ を求めよ．\n  \\item $f(x)\\leqq0$ を満たす整数 $x$ がちょうど3個あるような $m$ の値を求めよ．\n  \\item 2次方程式 $f(x)=0$ が少なくとも1つの整数解をもつような $m$ の値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $m=1，\\ -\\dfrac74$　(2) $m=2$　(3) $m=4$"
+   "tex": "(1) $g(m)=-\\dfrac{m^2}4+\\dfrac m2-2$，$m=1$ のとき最大値 $-\\dfrac74$　(2) $m=2$　(3) $m=4$"
   },
   "solutions": [
    {
@@ -2663,7 +2663,7 @@
    "tex": "$f_1(x)=x^2-2ax+3$，$f_2(x)=x^2-(a+1)x+2$（$a$ は実数）とする．\n\\begin{enumerate}\n  \\item 「$x$ のある値に対して $f_1,f_2$ のどちらも値0をとる」ための $a$ の条件を求めよ．\n  \\item 「$f_1,f_2$ のどちらも，$x$ のある値に対して値0をとる」ための $a$ の条件を求めよ．\n  \\item 「$f_1,f_2$ のどちらかは，どの $x$ に対しても正の値をとる」ための $a$ の条件を求め，それが (2) の否定と一致する理由を述べよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a=2$　(2) $a\\leqq-1-2\\sqrt2\\ \\text{または}\\ a\\geqq-1+2\\sqrt2$　(3) $-1-2\\sqrt2<a<-1+2\\sqrt2$"
+   "tex": "(1) $a=2$　(2) $a\\leqq-1-2\\sqrt2\\ \\text{または}\\ a\\geqq-1+2\\sqrt2$　(3) $-1-2\\sqrt2<a<-1+2\\sqrt2$（(2) の否定と一致する理由は解説を参照）"
   },
   "solutions": [
    {
@@ -4487,7 +4487,7 @@
   "theme": "値域が決まるときの定義域の端",
   "topic": "値域が決まるときの定義域の端",
   "statement": {
-   "tex": "$f(x)=x^2-2x$ の定義域を $-1\\leqq x\\leqq a$（$a>-1$）とする．\n\\begin{enumerate}\n  \\item $k=3$ が値域に含まれるための $a$ の条件を求めよ．\n  \\item $f(x)$ の値域がちょうど $-1\\leqq y\\leqq3$ となるための $a$ の範囲を求めよ．\n\\end{enumerate}"
+   "tex": "$f(x)=x^2-2x$ の定義域を $-1\\leqq x\\leqq a$（$a>-1$）とする．\n\\begin{enumerate}\n  \\item 値 $3$ が $f(x)$ の値域に含まれるための $a$ の条件を求めよ．\n  \\item $f(x)$ の値域がちょうど $-1\\leqq y\\leqq3$ となるための $a$ の範囲を求めよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) すべての $a$（$a>-1$）　(2) $1\\leqq a\\leqq3$"
@@ -5477,7 +5477,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "\\textbf{設定．} 頂点を $(p,1)$，$d=\\dfrac{\\beta-\\alpha}2>0$ とおく．\\\\\n$C$ は $x=\\alpha,\\beta$ で $x$ 軸と交わり，軸は $x=\\dfrac{\\alpha+\\beta}2=p$ である．\\\\\n頂点の $y$ 座標は $kd^2=1$ なので\n\\[k=\\dfrac1{d^2},\\qquad \\alpha=p-d,\\qquad \\beta=p+d\\]\nよって\n\\[C:\\ y=1-\\dfrac{(x-p)^2}{d^2}\\]\n逆に，任意の実数 $p$ と $d>0$ に対して，これは条件の形の放物線である．\n\n面積は\n\\[\\begin{aligned}S&=\\int_\\alpha^\\beta k(x-\\alpha)(\\beta-x)\\,dx\\\\&=\\dfrac k6(\\beta-\\alpha)^3\\\\&=\\dfrac{8d^3}{6d^2}=\\dfrac43d\\end{aligned}\\]\n\n\\textbf{条件．} 点 $(1,-3)$ を通るので\n\\[\\begin{aligned}1-\\dfrac{(1-p)^2}{d^2}&=-3\\\\(1-p)^2&=4d^2\\\\p&=1\\pm2d\\end{aligned}\\]\n$y$ 切片 $1-\\dfrac{p^2}{d^2}$ が $-2$ 以上 $0$ 以下なので\n\\[d^2\\leqq p^2\\leqq3d^2\\iff d\\leqq|p|\\leqq\\sqrt3d\\]\n\n(i) $p=1+2d$ のとき\\\\\n\\[p^2-3d^2=d^2+4d+1>0\\]\nとなり，不適．\n\n(ii) $p=1-2d$，$0<d\\leqq\\dfrac12$ のとき\\\\\n$|p|=1-2d$ なので\n\\[d\\leqq1-2d\\iff d\\leqq\\dfrac13\\]\n\\[1-2d\\leqq\\sqrt3d\\iff d\\geqq\\dfrac1{2+\\sqrt3}=2-\\sqrt3\\]\nよって $2-\\sqrt3\\leqq d\\leqq\\dfrac13$．\n\n(iii) $p=1-2d$，$d>\\dfrac12$ のとき\\\\\n$|p|=2d-1$ なので\n\\[d\\leqq2d-1\\iff d\\geqq1\\]\n\\[2d-1\\leqq\\sqrt3d\\iff d\\leqq\\dfrac1{2-\\sqrt3}=2+\\sqrt3\\]\nよって $1\\leqq d\\leqq2+\\sqrt3$．\n\n$5<3\\sqrt3$ より $2-\\sqrt3<\\dfrac13$ なので，どちらの区間も空でない．\n\n(1) $p=1-2d$ は $d$ について減少する．\\\\\n$d$ が $\\Bigl[2-\\sqrt3,\\dfrac13\\Bigr]$ を動くとき，$p$ は $\\Bigl[\\dfrac13,\\,2\\sqrt3-3\\Bigr]$ を動く．\\\\\n$d$ が $\\bigl[1,2+\\sqrt3\\bigr]$ を動くとき，$p$ は $\\bigl[-3-2\\sqrt3,\\,-1\\bigr]$ を動く．\\\\\nよって\n\\[\\boldsymbol{-3-2\\sqrt3\\leqq p\\leqq-1\\quad\\text{または}\\quad\\dfrac13\\leqq p\\leqq2\\sqrt3-3}\\]\n\n(2) $S=\\dfrac43d$ なので，$d$ の範囲を $\\dfrac43$ 倍して\n\\[\\boldsymbol{\\dfrac{8-4\\sqrt3}{3}\\leqq S\\leqq\\dfrac49\\quad\\text{または}\\quad\\dfrac43\\leqq S\\leqq\\dfrac{8+4\\sqrt3}{3}}\\]"
+    "tex": "\\textbf{設定．} 頂点を $(p,1)$，$d=\\dfrac{\\beta-\\alpha}2>0$ とおく．\\\\\n$C$ は $x=\\alpha,\\beta$ で $x$ 軸と交わり，軸は $x=\\dfrac{\\alpha+\\beta}2=p$ である．\\\\\n頂点の $y$ 座標は $kd^2=1$ なので\n\\[k=\\dfrac1{d^2},\\qquad \\alpha=p-d,\\qquad \\beta=p+d\\]\nよって\n\\[C:\\ y=1-\\dfrac{(x-p)^2}{d^2}\\]\n逆に，任意の実数 $p$ と $d>0$ に対して，これは条件の形の放物線である．\n\n面積は\n\\[\\begin{aligned}S&=\\int_\\alpha^\\beta k(x-\\alpha)(\\beta-x)\\,dx\\\\&=\\dfrac k6(\\beta-\\alpha)^3\\\\&=\\dfrac{8d^3}{6d^2}=\\dfrac43d\\end{aligned}\\]\n\n\\textbf{条件．} 点 $(1,-3)$ を通るので\n\\[\\begin{aligned}1-\\dfrac{(1-p)^2}{d^2}&=-3\\\\(1-p)^2&=4d^2\\\\p&=1\\pm2d\\end{aligned}\\]\n$y$ 切片 $1-\\dfrac{p^2}{d^2}$ が $-2$ 以上 $0$ 以下なので\n\\[d^2\\leqq p^2\\leqq3d^2\\iff d\\leqq|p|\\leqq\\sqrt3d\\]\n\n(i) $p=1+2d$ のとき\\\\\n$d>0$ より\n\\[p^2-3d^2=d^2+4d+1>0\\]\nとなり，不適．\n\n(ii) $p=1-2d$，$0<d\\leqq\\dfrac12$ のとき\\\\\n$|p|=1-2d$ なので\n\\[d\\leqq1-2d\\iff d\\leqq\\dfrac13\\]\n\\[1-2d\\leqq\\sqrt3d\\iff d\\geqq\\dfrac1{2+\\sqrt3}=2-\\sqrt3\\]\nよって $2-\\sqrt3\\leqq d\\leqq\\dfrac13$．\n\n(iii) $p=1-2d$，$d>\\dfrac12$ のとき\\\\\n$|p|=2d-1$ なので\n\\[d\\leqq2d-1\\iff d\\geqq1\\]\n\\[2d-1\\leqq\\sqrt3d\\iff d\\leqq\\dfrac1{2-\\sqrt3}=2+\\sqrt3\\]\nよって $1\\leqq d\\leqq2+\\sqrt3$．\n\n$5<3\\sqrt3$ より $2-\\sqrt3<\\dfrac13$ なので，どちらの区間も空でない．\n\n(1) $p=1-2d$ は $d$ について減少する．\\\\\n$d$ が $\\Bigl[2-\\sqrt3,\\dfrac13\\Bigr]$ を動くとき，$p$ は $\\Bigl[\\dfrac13,\\,2\\sqrt3-3\\Bigr]$ を動く．\\\\\n$d$ が $\\bigl[1,2+\\sqrt3\\bigr]$ を動くとき，$p$ は $\\bigl[-3-2\\sqrt3,\\,-1\\bigr]$ を動く．\\\\\nよって\n\\[\\boldsymbol{-3-2\\sqrt3\\leqq p\\leqq-1\\quad\\text{または}\\quad\\dfrac13\\leqq p\\leqq2\\sqrt3-3}\\]\n\n(2) $S=\\dfrac43d$ なので，$d$ の範囲を $\\dfrac43$ 倍して\n\\[\\boldsymbol{\\dfrac{8-4\\sqrt3}{3}\\leqq S\\leqq\\dfrac49\\quad\\text{または}\\quad\\dfrac43\\leqq S\\leqq\\dfrac{8+4\\sqrt3}{3}}\\]"
    }
   ],
   "idea": {
@@ -5832,7 +5832,7 @@
    }
   ],
   "idea": {
-   "tex": "原題は $x^2+ax+b$ と $x^2+bx+a$ で，差が $(a-b)(x-1)$ となり $x=1$ を境に大小が入れ替わることを使う．捻りでは2つ目を係数の順を逆にした $bx^2+ax+1$ に変える．差は $(1-b)(x^2-1)$ で $x=\\pm1$ を境に入れ替わり，さらに $bx^2+ax+1=x^2f\\!\\left(\\frac1x\\right)$ により「$|x|\\leqq1$ での $g$ の条件」が「$|x|\\geqq1$ での $f$ の条件」に移る．両方の式が一致する $x=\\pm1$ での値の符号が必要条件となり，それが十分条件でもあることを $b$ と $1$ の大小で場合分けして示す．"
+   "tex": "$bx^2+ax+1$ は $x^2+ax+b$ の係数の順を逆にした式である．2式の差は $(1-b)(x^2-1)$ で，$x=\\pm1$ を境に大小が入れ替わる．さらにさらに $bx^2+ax+1=x^2f\\!\\left(\\frac1x\\right)$ により「$|x|\\leqq1$ での $g$ の条件」が「$|x|\\geqq1$ での $f$ の条件」に移る．両方の式が一致する $x=\\pm1$ での値の符号が必要条件となり，それが十分条件でもあることを $b$ と $1$ の大小で場合分けして示す．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -6076,7 +6076,7 @@
    }
   ],
   "idea": {
-   "tex": "2つの式の積が $x>0$ でつねに $0$ 以上であるためには，一方が負になる区間の端で他方の符号がそろっていなければならない．原題は1次式と2次式の「符号が変わる点の一致」だったが，捻りでは2つの2次式の差が $(b-a)(x+1)$ と因数分解できることを使い，$x>0$ では大小が固定されるので，「小さい方が負になる点があれば，その区間の端の近くで積が負になる」ことから「小さい方がつねに $0$ 以上」が必要十分になる．"
+   "tex": "2つの式の積が $x>0$ でつねに $0$ 以上であるためには，一方が負になる区間の端で他方の符号がそろっていなければならない．ここでは2つの2次式の差が $(b-a)(x+1)$ と因数分解できることを使う．$x>0$ では大小が固定されるので，「小さい方が負になる点があれば，その区間の端の近くで積が負になる」ことから「小さい方がつねに $0$ 以上」が必要十分になる．"
   },
   "grading": {
    "format": "lemma-input/1",

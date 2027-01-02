@@ -153,7 +153,7 @@
    "tex": "\\begin{enumerate}\n  \\item $0\\leqq x\\leqq\\frac\\pi2$ のとき，$f(x)=\\sin^2x+2\\sqrt3\\sin x\\cos x+3\\cos^2x$ の最大値・最小値とそのときの $x$ を求めよ．\n  \\item $0\\leqq\\theta\\leqq\\pi$ のとき，方程式 $\\sin\\theta+\\sqrt3\\cos\\theta=k$ の解の個数を，実数 $k$ の値によって分類せよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 最大4（$x=\\frac\\pi6$），最小1（$x=\\frac\\pi2$）　(2) 分類（解答参照）"
+   "tex": "(1) 最大4（$x=\\frac\\pi6$），最小1（$x=\\frac\\pi2$）　(2) $k<-\\sqrt3,\\ 2<k$ のとき $0$ 個，$k=2,\\ -\\sqrt3\\leqq k<\\sqrt3$ のとき $1$ 個，$\\sqrt3\\leqq k<2$ のとき $2$ 個"
   },
   "solutions": [
    {
@@ -220,7 +220,7 @@
    "tex": "$0\\leqq\\theta\\leqq\\pi$ とし，$t=\\sin\\theta+\\cos\\theta$ とおく．\n\\begin{enumerate}\n  \\item $t$ の取り得る値の範囲を求めよ．\n  \\item $y=\\sin2\\theta+2a(\\sin\\theta+\\cos\\theta)$ を $t$ と $a$ で表せ．\n  \\item $y$ の最小値を実数 $a$ の値によって場合分けして求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $-1\\leqq t\\leqq\\sqrt2$　(2) $t^2+2at-1$　(3) 場合分け（解答参照）"
+   "tex": "(1) $-1\\leqq t\\leqq\\sqrt2$　(2) $t^2+2at-1$　(3) $a<-\\sqrt2$ のとき $1+2\\sqrt2\\,a$，$-\\sqrt2\\leqq a\\leqq1$ のとき $-a^2-1$，$a>1$ のとき $-2a$"
   },
   "solutions": [
    {
@@ -542,7 +542,7 @@
    "tex": "$0\\leqq\\theta\\leqq\\pi$ とし，$f(\\theta)=a(\\sin\\theta-\\cos\\theta)+\\sin2\\theta$ とする．\n\\begin{enumerate}\n  \\item $t=\\sin\\theta-\\cos\\theta$ のとりうる値の範囲を求め，$t$ の値1つに対応する $\\theta$ の個数を調べよ．\n  \\item $\\sin2\\theta$ を $t$ で表せ．\n  \\item 方程式 $f(\\theta)=0$ が相異なる3つの解をもつような $a$ の範囲を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $-1\\leqq t\\leqq\\sqrt2$　(2) $1-t^2$　(3) $0\\leqq a<\\frac{\\sqrt2}2$"
+   "tex": "(1) $-1\\leqq t\\leqq\\sqrt2$，$\\theta$ の個数は $-1\\leqq t<1$ と $t=\\sqrt2$ のとき $1$ 個，$1\\leqq t<\\sqrt2$ のとき $2$ 個　(2) $1-t^2$　(3) $0\\leqq a<\\frac{\\sqrt2}2$"
   },
   "solutions": [
    {
@@ -4399,7 +4399,7 @@
    "tex": "点Oを中心とする半径1の円周上に相異なる3点 $\\mathrm A,\\mathrm B,\\mathrm C$ があり，$\\triangle\\mathrm{ABC}$ の内角を $A,B,C$ とする．$L=\\mathrm{AB}^2+\\mathrm{BC}^2+\\mathrm{CA}^2$ とおく．\n\\begin{enumerate}\n  \\item $L=9-|\\overrightarrow{\\mathrm{OA}}+\\overrightarrow{\\mathrm{OB}}+\\overrightarrow{\\mathrm{OC}}|^2$ を示し，$L\\leqq9$ と等号成立の条件を求めよ．\n  \\item $L=8+8\\cos A\\cos B\\cos C$ を示せ．これを用いて，$\\triangle\\mathrm{ABC}$ が鋭角三角形であることと $L>8$ が同値であることを示せ．\n  \\item $C=60^\\circ$，$L=\\dfrac{17}2$ のとき，$\\triangle\\mathrm{ABC}$ の面積を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) 証明　(3) $\\dfrac{5\\sqrt3}8$"
+   "tex": "(1) 証明，$L\\leqq9$，等号は正三角形のとき　(2) 証明　(3) $\\dfrac{5\\sqrt3}8$"
   },
   "solutions": [
    {
@@ -5538,7 +5538,7 @@
    }
   ],
   "idea": {
-   "tex": "示すべき不等式を $\\sin\\dfrac\\pi{12}<\\dfrac\\pi{12}<\\tan\\dfrac\\pi{12}$ の形に変形し，両端が三角比の値であることを見抜く（三角形 $<$ 扇形 $<$ 三角形 の面積比較）．捻りでは上からの評価を半分の角 $\\dfrac\\pi{24}$ で行い，$\\tan\\dfrac\\pi{24}=(\\sqrt2-1)(\\sqrt3-\\sqrt2)$ を半角の公式で求め，有理数による評価を2乗の比較で確かめて $3.1<\\pi<\\sqrt{10}$ を示す．"
+   "tex": "示すべき不等式を $\\sin\\dfrac\\pi{12}<\\dfrac\\pi{12}<\\tan\\dfrac\\pi{12}$ の形に変形し，両端が三角比の値であることを見抜く（三角形 $<$ 扇形 $<$ 三角形 の面積比較）．上からの評価は半分の角 $\\dfrac\\pi{24}$ で行い，$\\tan\\dfrac\\pi{24}=(\\sqrt2-1)(\\sqrt3-\\sqrt2)$ を半角の公式で求め，有理数による評価を2乗の比較で確かめて $3.1<\\pi<\\sqrt{10}$ を示す．"
   },
   "methods": [],
   "tags": [
@@ -5583,7 +5583,7 @@
    }
   ],
   "idea": {
-   "tex": "$\\sin x+\\sin2x+\\sin3x=\\cos x+\\cos2x+\\cos3x$ は和積の公式で両辺に共通因数 $2\\cos x+1$ をくくり出して解く．捻りでは $n$ 項の和にし，$2\\sin\\dfrac x2$ を掛けて積和の公式で打ち消し合わせて $\\sin\\dfrac{nx}2\\sin\\left(\\dfrac{(n+1)x}2-\\dfrac\\pi4\\right)=0$ に帰着させる．2つの解の系列の重なりは整数の条件 $4j(n+1)=n(4m+1)$ で決まり，$4\\mid n$ のときだけ $x=\\dfrac\\pi2$ が重なる．"
+   "tex": "$\\sin x+\\sin2x+\\sin3x=\\cos x+\\cos2x+\\cos3x$ の形の $n$ 項の和は，$2\\sin\\dfrac x2$ を掛けて積和の公式で打ち消し合わせて $\\sin\\dfrac{nx}2\\sin\\left(\\dfrac{(n+1)x}2-\\dfrac\\pi4\\right)=0$ に帰着させる．2つの解の系列の重なりは整数の条件 $4j(n+1)=n(4m+1)$ で決まり，$4\\mid n$ のときだけ $x=\\dfrac\\pi2$ が重なる．"
   },
   "methods": [],
   "tags": [
@@ -5727,7 +5727,7 @@
    }
   ],
   "idea": {
-   "tex": "和が一定の条件は1文字を消去して和積公式で2つずつまとめる（三角形の内角とみると一般角が扱えない）．3変数の $\\sin x+\\sin y+\\sin z=4\\cos\\frac x2\\cos\\frac y2\\cos\\frac z2$ をそのまま4変数に延ばすと反例が出るが，「和を $2\\pi$ にし，$\\cos\\frac x2$ を $\\sin\\frac{y+z}2$ と読み替える」と正しい4変数版が得られる．原題の「4変数版は成り立たない」を，正しい拡張を見つけてその零点を決定する形に変えた．"
+   "tex": "和が一定の条件は1文字を消去して和積公式で2つずつまとめる（三角形の内角とみると一般角が扱えない）．3変数の $\\sin x+\\sin y+\\sin z=4\\cos\\frac x2\\cos\\frac y2\\cos\\frac z2$ をそのまま4変数に延ばすと反例が出るが，「和を $2\\pi$ にし，$\\cos\\frac x2$ を $\\sin\\frac{y+z}2$ と読み替える」と正しい4変数版が得られる．その正しい4変数版の等式を使うと，零点が決定できる．"
   },
   "methods": [],
   "tags": [
@@ -7815,7 +7815,7 @@
    }
   ],
   "idea": {
-   "tex": "直径 CD の円周上の点 P では $\\angle\\mathrm{CPD}=90^\\circ$ なので，C を通り PD に平行な直線と D を通り PC に平行な直線で直角三角形を作ると，$\\tan\\angle\\mathrm{APC}=\\frac{\\mathrm{AC}}{\\mathrm{AD}}\\cdot\\frac{\\mathrm{PD}}{\\mathrm{PC}}$，$\\tan\\angle\\mathrm{BPD}=\\frac{\\mathrm{BD}}{\\mathrm{BC}}\\cdot\\frac{\\mathrm{PC}}{\\mathrm{PD}}$ となり，比 $\\frac{\\mathrm{PD}}{\\mathrm{PC}}$ が打ち消し合って積が P によらない．原題は AC$=$CD$=$DB で積 $\\frac14$ を示すだけだが，捻りでは分け方を不均等にして積の値を一般の比から求め，$\\angle\\mathrm{APB}=90^\\circ+\\angle\\mathrm{APC}+\\angle\\mathrm{BPD}$ と積一定の条件から，正接の加法定理と相加平均・相乗平均の関係で $\\angle\\mathrm{APB}$ の最小値と，それを与える（左右対称でない）点 P の位置を決める．"
+   "tex": "直径 CD の円周上の点 P では $\\angle\\mathrm{CPD}=90^\\circ$ なので，C を通り PD に平行な直線と D を通り PC に平行な直線で直角三角形を作ると，$\\tan\\angle\\mathrm{APC}=\\frac{\\mathrm{AC}}{\\mathrm{AD}}\\cdot\\frac{\\mathrm{PD}}{\\mathrm{PC}}$，$\\tan\\angle\\mathrm{BPD}=\\frac{\\mathrm{BD}}{\\mathrm{BC}}\\cdot\\frac{\\mathrm{PC}}{\\mathrm{PD}}$ となり，比 $\\frac{\\mathrm{PD}}{\\mathrm{PC}}$ が打ち消し合って積が P によらない．積の値は一般の比から求まる．さらに $\\angle\\mathrm{APB}=90^\\circ+\\angle\\mathrm{APC}+\\angle\\mathrm{BPD}$ と積一定の条件から，正接の加法定理と相加平均・相乗平均の関係で $\\angle\\mathrm{APB}$ の最小値と，それを与える（左右対称でない）点 P の位置を決める．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -7891,7 +7891,7 @@
    }
   ],
   "idea": {
-   "tex": "頂点 P から底面への垂線の足を H，H から辺への垂線の足を M とすると，PM も辺に垂直で，二面角は直角三角形 PHM の角 $\\angle$PMH．よって $\\mathrm{HM}\\tan(\\text{二面角})=\\mathrm{PH}$．角が等差数列 $\\alpha-d,\\ \\alpha,\\ \\alpha+d$ をなすとき，$\\sin(\\alpha-d)\\sin(\\alpha+d)=\\sin^2\\alpha-\\sin^2d$，$\\cos(\\alpha-d)\\cos(\\alpha+d)=\\cos^2\\alpha-\\sin^2d$ を使うと，等比条件は積の形の恒等式に落ちる．原題（P から辺までの距離 $=\\mathrm{PH}/\\sin$ が等比）は $\\sin^2d=0$ しか許さないが，捻り（H から辺までの距離 $=\\mathrm{PH}/\\tan$ が等比）では $\\sin^2d\\cos2\\alpha=0$ となり，真ん中の角が $\\dfrac\\pi4$ という第2の可能性が現れる．その場合が実際に起こる底面の大きさを，正三角形の内部の点から3辺までの距離の和が一定であることと相加相乗平均で決める．"
+   "tex": "頂点 P から底面への垂線の足を H，H から辺への垂線の足を M とすると，PM も辺に垂直で，二面角は直角三角形 PHM の角 $\\angle$PMH．よって $\\mathrm{HM}\\tan(\\text{二面角})=\\mathrm{PH}$．角が等差数列 $\\alpha-d,\\ \\alpha,\\ \\alpha+d$ をなすとき，$\\sin(\\alpha-d)\\sin(\\alpha+d)=\\sin^2\\alpha-\\sin^2d$，$\\cos(\\alpha-d)\\cos(\\alpha+d)=\\cos^2\\alpha-\\sin^2d$ を使うと，等比条件は積の形の恒等式に落ちる．P から辺までの距離（$=\\mathrm{PH}/\\sin$）が等比なら $\\sin^2d=0$ しか許されないが，H から辺までの距離（$=\\mathrm{PH}/\\tan$）が等比の場合は $\\sin^2d\\cos2\\alpha=0$ となり，真ん中の角が $\\dfrac\\pi4$ という第2の可能性が現れる．その場合が実際に起こる底面の大きさを，正三角形の内部の点から3辺までの距離の和が一定であることと相加相乗平均で決める．"
   },
   "methods": [],
   "tags": [
@@ -7937,7 +7937,7 @@
    }
   ],
   "idea": {
-   "tex": "$f(x)f(x+\\alpha)=\\cos4x$ では，右辺の零点 $x_0$ で $f(x_0)$ か $f(x_0+\\alpha)$ のどちらかが $0$ になり，その零点 $z$ を左右どちらの因子に入れても式が成り立つことから，$\\cos4z=0$ と $\\cos4(z-\\alpha)=0$ が同時に従う．こうして右辺の零点の間隔が $\\alpha$ を縛る．原題は $\\alpha$ と $f$ を1組設計するだけだが，捻りでは $f(x)f(x+\\alpha)=\\cos4x$ をみたす関数 $f$ が存在する $\\alpha$ をすべて決定する（必要性は零点の議論，十分性は各 $\\alpha$ ごとの関数の構成）．"
+   "tex": "$f(x)f(x+\\alpha)=\\cos4x$ では，右辺の零点 $x_0$ で $f(x_0)$ か $f(x_0+\\alpha)$ のどちらかが $0$ になり，その零点 $z$ を左右どちらの因子に入れても式が成り立つことから，$\\cos4z=0$ と $\\cos4(z-\\alpha)=0$ が同時に従う．こうして右辺の零点の間隔が $\\alpha$ を縛る．$f$ が存在する $\\alpha$ をすべて決定するには，必要性を零点の議論で，十分性を各 $\\alpha$ ごとの関数の構成で示す．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -7987,7 +7987,7 @@
    }
   ],
   "idea": {
-   "tex": "$t=\\sin x+\\cos x$ とおくと $\\sin2x=t^2-1$ で，$F(x)=0$ は $t$ の2次方程式 $t^2+at-1=0$ になる．2解の積は $-1$ なので正負1つずつで，$|t|\\leqq\\sqrt2$ に入るかどうかは端点での値の符号で決まる．原題は $t=\\sin x$ で区間の端と周期がそろうが，捻りでは $t=\\sqrt2\\sin\\left(x+\\dfrac\\pi4\\right)$ と位相がずれるため，区間 $0<x<n\\pi$ の端が周期の切れ目と一致せず，$n$ の偶奇と $t$ の値の位置で個数が変わる．"
+   "tex": "$t=\\sin x+\\cos x$ とおくと $\\sin2x=t^2-1$ で，$F(x)=0$ は $t$ の2次方程式 $t^2+at-1=0$ になる．2解の積は $-1$ なので正負1つずつで，$|t|\\leqq\\sqrt2$ に入るかどうかは端点での値の符号で決まる．$t=\\sqrt2\\sin\\left(x+\\dfrac\\pi4\\right)$ は位相がずれているため，区間 $0<x<n\\pi$ の端が周期の切れ目と一致せず，$n$ の偶奇と $t$ の値の位置で個数が変わる．"
   },
   "methods": [],
   "tags": [
@@ -8033,7 +8033,7 @@
    }
   ],
   "idea": {
-   "tex": "$x$ を幅 $2\\theta$ の区間で動かすと，高い周波数の項の角 $2x+\\varphi$ は幅 $4\\theta$ の区間を動くので，位相 $\\varphi$ をどう選んでもその項を都合のよい値から逃がすことはできない．原題は $5\\cos x-\\cos(5x+\\varphi)$ で「$\\cos y\\leqq\\cos\\theta$ となる点がある」を使うが，捻りでは低い周波数の項と同符号の $\\cos x+\\cos(2x+\\varphi)$ にし，「区間の端点のどちらかは $2\\pi$ の倍数から $\\pi-t$ 以内にある」ことから $\\cos y\\geqq-\\cos t$ を導く．最適な幅は $\\cos\\theta-\\cos2\\theta$ を最大にする $\\cos\\theta=\\frac14$ で決まる．さらに最小を与える位相がただ1つであることを，$\\cos\\varphi$ の範囲で3通りに分け，それぞれ別の2点（$x=0$，$x=\\pm\\frac\\pi3$，$\\cos x=\\frac14$ の2点）での値で示す．"
+   "tex": "$x$ を幅 $2\\theta$ の区間で動かすと，高い周波数の項の角 $2x+\\varphi$ は幅 $4\\theta$ の区間を動くので，位相 $\\varphi$ をどう選んでもその項を都合のよい値から逃がすことはできない．ここでは2つの項が同符号で足されているので，高い周波数の項を大きくしたい．そこで「区間の端点のどちらかは $2\\pi$ の倍数から $\\pi-t$ 以内にある」ことから $\\cos y\\geqq-\\cos t$ を導く．最適な幅は $\\cos\\theta-\\cos2\\theta$ を最大にする $\\cos\\theta=\\frac14$ で決まる．さらに最小を与える位相がただ1つであることを，$\\cos\\varphi$ の範囲で3通りに分け，それぞれ別の2点（$x=0$，$x=\\pm\\frac\\pi3$，$\\cos x=\\frac14$ の2点）での値で示す．"
   },
   "grading": {
    "format": "lemma-input/1",

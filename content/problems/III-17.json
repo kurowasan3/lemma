@@ -3199,7 +3199,7 @@
    "tex": "関数 $f(x)=\\displaystyle\\int_0^x(x\\cos t-\\sin t)dt\\ (0\\leqq x\\leqq3\\pi)$ について，\n\\begin{enumerate}\n  \\item $f(x)$ を計算し，$f'(x)$ を求めよ．\n  \\item $f(x)$ の最大値と最小値，およびそのときの $x$ の値を求めよ．\n  \\item 方程式 $f(x)=0$ の $0<x\\leqq3\\pi$ における実数解の個数を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $f'=x\\cos x$　(2) 最大 $\\frac{5\\pi}2-1$，最小 $-\\frac{3\\pi}2-1$　(3) 3個"
+   "tex": "(1) $f(x)=x\\sin x+\\cos x-1$，$f'(x)=x\\cos x$　(2) 最大値 $\\frac{5\\pi}2-1$（$x=\\frac{5\\pi}2$），最小値 $-\\frac{3\\pi}2-1$（$x=\\frac{3\\pi}2$）　(3) 3個"
   },
   "solutions": [
    {
@@ -4266,7 +4266,7 @@
    "tex": "$g(t)=t\\ (t\\geqq0)$，$g(t)=0\\ (t<0)$ とし，$f(x)=\\displaystyle\\int_{-2}^2g(1-t^2)\\,g(x-t)\\,dt$ とおく．\n\\begin{enumerate}\n  \\item $f(x)$ を求めよ．\n  \\item $f(x)$ はすべての $x$ で微分可能であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $0,\\ \\frac{(x+1)^3(3-x)}{12},\\ \\frac43x$　(2) 証明"
+   "tex": "(1) $x\\leqq-1$ のとき $0$，$-1\\leqq x\\leqq1$ のとき $\\frac{(x+1)^3(3-x)}{12}$，$x\\geqq1$ のとき $\\frac43x$　(2) 証明"
   },
   "solutions": [
    {
@@ -5063,16 +5063,16 @@
   "theme": "有理関数の積分",
   "topic": "有理関数の積分",
   "statement": {
-   "tex": "\\begin{enumerate}\n  \\item $\\displaystyle\\int_0^3\\frac{x^2+2}{x+1}\\,dx$ を求めよ．\n  \\item $\\dfrac1{x(x+2)^2}=\\dfrac Ax+\\dfrac B{x+2}+\\dfrac C{(x+2)^2}$ が任意の $x$ について成り立つように $A,B,C$ を定め，$\\displaystyle\\int_1^2\\frac{dx}{x(x+2)^2}$ を求めよ．\n  \\item $\\displaystyle\\int_0^{2\\sqrt3}\\frac{dx}{x^2+4}$ を求めよ．\n\\end{enumerate}"
+   "tex": "\\begin{enumerate}\n  \\item $\\displaystyle\\int_0^3\\frac{x^2+2}{x+1}\\,dx$ を求めよ．\n  \\item $\\dfrac1{x(x+2)^2}=\\dfrac Ax+\\dfrac B{x+2}+\\dfrac C{(x+2)^2}$ が $x\\neq0,\\ -2$ であるすべての $x$ について成り立つように $A,B,C$ を定め，$\\displaystyle\\int_1^2\\frac{dx}{x(x+2)^2}$ を求めよ．\n  \\item $\\displaystyle\\int_0^{2\\sqrt3}\\frac{dx}{x^2+4}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\dfrac32+6\\log2$　(2) $\\dfrac14\\log\\dfrac32-\\dfrac1{24}$　(3) $\\dfrac\\pi6$"
+   "tex": "(1) $\\dfrac32+6\\log2$　(2) $A=\\dfrac14$，$B=-\\dfrac14$，$C=-\\dfrac12$，$\\dfrac14\\log\\dfrac32-\\dfrac1{24}$　(3) $\\dfrac\\pi6$"
   },
   "solutions": [
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 分子を分母で割ると\n\\[x^2+2=(x+1)(x-1)+3\\]\nなので\n\\[\\dfrac{x^2+2}{x+1}=x-1+\\dfrac3{x+1}\\]\nよって\n\\[\\begin{aligned}\\int_0^3\\dfrac{x^2+2}{x+1}\\,dx&=\\Bigl[\\dfrac{x^2}2-x+3\\log(x+1)\\Bigr]_0^3\\\\&=\\dfrac92-3+3\\log4\\\\&=\\boldsymbol{\\dfrac32+6\\log2}\\end{aligned}\\]\n\n(2) 両辺に $x(x+2)^2$ を掛けると\n\\[1=A(x+2)^2+Bx(x+2)+Cx\\]\nこれが任意の $x$ で成り立つ．\\\\\n$x=0$ とおくと $4A=1$ なので $A=\\dfrac14$．\\\\\n$x=-2$ とおくと $-2C=1$ なので $C=-\\dfrac12$．\\\\\n$x^2$ の係数を比べると $A+B=0$ なので $B=-\\dfrac14$．\\\\\nよって $\\boldsymbol{A=\\dfrac14,\\ B=-\\dfrac14,\\ C=-\\dfrac12}$．\\\\\nこれを用いて積分すると\n\\[\\begin{aligned}\\int_1^2\\dfrac{dx}{x(x+2)^2}&=\\int_1^2\\Bigl\\{\\dfrac1{4x}-\\dfrac1{4(x+2)}-\\dfrac1{2(x+2)^2}\\Bigr\\}dx\\\\&=\\Bigl[\\dfrac14\\log\\dfrac x{x+2}+\\dfrac1{2(x+2)}\\Bigr]_1^2\\\\&=\\Bigl(\\dfrac14\\log\\dfrac12+\\dfrac18\\Bigr)-\\Bigl(\\dfrac14\\log\\dfrac13+\\dfrac16\\Bigr)\\\\&=\\boldsymbol{\\dfrac14\\log\\dfrac32-\\dfrac1{24}}\\end{aligned}\\]\n\n(3) $x=2\\tan\\theta$ とおくと\n\\[dx=\\dfrac2{\\cos^2\\theta}\\,d\\theta,\\qquad x^2+4=\\dfrac4{\\cos^2\\theta}\\]\n$x$ が $0$ から $2\\sqrt3$ まで動くとき，$\\theta$ は $0$ から $\\dfrac\\pi3$ まで動く．\\\\\nよって\n\\[\\begin{aligned}\\int_0^{2\\sqrt3}\\dfrac{dx}{x^2+4}&=\\int_0^{\\frac\\pi3}\\dfrac{\\cos^2\\theta}4\\cdot\\dfrac2{\\cos^2\\theta}\\,d\\theta\\\\&=\\int_0^{\\frac\\pi3}\\dfrac12\\,d\\theta\\\\&=\\boldsymbol{\\dfrac\\pi6}\\end{aligned}\\]"
+    "tex": "(1) 分子を分母で割ると\n\\[x^2+2=(x+1)(x-1)+3\\]\nなので\n\\[\\dfrac{x^2+2}{x+1}=x-1+\\dfrac3{x+1}\\]\nよって\n\\[\\begin{aligned}\\int_0^3\\dfrac{x^2+2}{x+1}\\,dx&=\\Bigl[\\dfrac{x^2}2-x+3\\log(x+1)\\Bigr]_0^3\\\\&=\\dfrac92-3+3\\log4\\\\&=\\boldsymbol{\\dfrac32+6\\log2}\\end{aligned}\\]\n\n(2) 両辺に $x(x+2)^2$ を掛けると\n\\[1=A(x+2)^2+Bx(x+2)+Cx\\]\nこれは $x\\neq0,\\ -2$ であるすべての $x$ で成り立つ．\\\\\n分母を払った式は整式の等式で，無限個の $x$ で成り立つので，すべての $x$ で成り立つ．\\\\\n$x=0$ とおくと $4A=1$ なので $A=\\dfrac14$．\\\\\n$x=-2$ とおくと $-2C=1$ なので $C=-\\dfrac12$．\\\\\n$x^2$ の係数を比べると $A+B=0$ なので $B=-\\dfrac14$．\\\\\nよって $\\boldsymbol{A=\\dfrac14,\\ B=-\\dfrac14,\\ C=-\\dfrac12}$．\\\\\nこれを用いて積分すると\n\\[\\begin{aligned}\\int_1^2\\dfrac{dx}{x(x+2)^2}&=\\int_1^2\\Bigl\\{\\dfrac1{4x}-\\dfrac1{4(x+2)}-\\dfrac1{2(x+2)^2}\\Bigr\\}dx\\\\&=\\Bigl[\\dfrac14\\log\\dfrac x{x+2}+\\dfrac1{2(x+2)}\\Bigr]_1^2\\\\&=\\Bigl(\\dfrac14\\log\\dfrac12+\\dfrac18\\Bigr)-\\Bigl(\\dfrac14\\log\\dfrac13+\\dfrac16\\Bigr)\\\\&=\\boldsymbol{\\dfrac14\\log\\dfrac32-\\dfrac1{24}}\\end{aligned}\\]\n\n(3) $x=2\\tan\\theta$ とおくと\n\\[dx=\\dfrac2{\\cos^2\\theta}\\,d\\theta,\\qquad x^2+4=\\dfrac4{\\cos^2\\theta}\\]\n$x$ が $0$ から $2\\sqrt3$ まで動くとき，$\\theta$ は $0$ から $\\dfrac\\pi3$ まで動く．\\\\\nよって\n\\[\\begin{aligned}\\int_0^{2\\sqrt3}\\dfrac{dx}{x^2+4}&=\\int_0^{\\frac\\pi3}\\dfrac{\\cos^2\\theta}4\\cdot\\dfrac2{\\cos^2\\theta}\\,d\\theta\\\\&=\\int_0^{\\frac\\pi3}\\dfrac12\\,d\\theta\\\\&=\\boldsymbol{\\dfrac\\pi6}\\end{aligned}\\]"
    }
   ],
   "idea": {
@@ -7207,7 +7207,7 @@
    "tex": "関数 $f(x)=\\dfrac{\\log x}x$（$x>0$）について，以下の問いに答えよ．\n\\begin{enumerate}\n  \\item $y=f(x)$ の増減を調べ，グラフの概形を描け．ただし，$\\displaystyle\\lim_{x\\to\\infty}f(x)=0$ であることは証明せずに用いてよい．\n  \\item $f(a)=f(b)$ をみたす自然数 $a,b$（$a<b$）の値を求めよ．\n  \\item (2) で求めた $a,b$ に対し，曲線 $y=f(x)$（$a\\leqq x\\leqq b$）と直線 $y=f(a)$ で囲まれた図形を $x$ 軸のまわりに1回転させてできる立体の体積を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $a=2,\\ b=4$　(3) $\\pi\\left\\{\\dfrac12-(\\log2)^2\\right\\}$"
+   "tex": "(1) $0<x\\leqq e$ で増加，$x\\geqq e$ で減少，極大値 $\\dfrac1e$（$x=e$）（概形は解説の図を参照）　(2) $a=2,\\ b=4$　(3) $\\pi\\left\\{\\dfrac12-(\\log2)^2\\right\\}$"
   },
   "solutions": [
    {
@@ -13136,7 +13136,7 @@
    "tex": "$f(x)=2\\log\\dfrac{e^{\\frac x2}+e^{-\\frac x2}}2$ とする．\n\\begin{enumerate}\n  \\item $f'(x)$ を求め，等式 $\\log\\{2f''(x)\\}=-f(x)$ を示せ．\n  \\item $\\displaystyle\\int_0^{\\log3}xe^{-f(x)}dx$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 証明　(2) $\\log\\dfrac{27}{16}$"
+   "tex": "(1) $f^{\\prime}(x)=\\dfrac{e^{\\frac x2}-e^{-\\frac x2}}{e^{\\frac x2}+e^{-\\frac x2}}$，等式は証明　(2) $\\log\\dfrac{27}{16}$"
   },
   "solutions": [
    {
@@ -14336,7 +14336,7 @@
    "tex": "関数 $f(x)=x^2e^{-|x|}$（$-\\infty<x<\\infty$）の最大値を $M$ とする．\n\\begin{enumerate}\n  \\item $f(x)$ の極値，変曲点を求め，$y=f(x)$ の概形を描け．\n  \\item 曲線 $y=f(x)$ と直線 $y=M$ で囲まれる部分を $y$ 軸のまわりに1回転してできる立体の体積を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 極大値 $\\dfrac4{e^2}$（$x=\\pm2$），極小値 $0$（$x=0$），変曲点は $x=\\pm(2\\pm\\sqrt2)$ の4点　(2) $4\\pi\\left(\\dfrac{23}{e^2}-3\\right)$"
+   "tex": "(1) 極大値 $\\dfrac4{e^2}$（$x=\\pm2$），極小値 $0$（$x=0$），変曲点は $x=\\pm(2\\pm\\sqrt2)$ の4点（概形は解説を参照）　(2) $4\\pi\\left(\\dfrac{23}{e^2}-3\\right)$"
   },
   "solutions": [
    {
@@ -17120,7 +17120,7 @@
    "tex": "$n$ を自然数とし，$p,q$ を実数として\n\\[I(p,q)=\\int_0^1\\left(x^n+px+q\\right)^2dx\\]\nを考える．\n\\begin{enumerate}\n  \\item $I(p,q)$ を $p,q,n$ で表せ．\n  \\item $I$ を最小にする $(p,q)$ がただ1組存在することを示し，その $(p,q)$ と $I$ の最小値を求めよ．\n  \\item 最小値が0となる $n$ を求め，その理由を述べよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $I=\\frac{p^2}3+pq+q^2+\\frac{2p}{n+2}+\\frac{2q}{n+1}+\\frac1{2n+1}$　(2) $(p,q)=\\left(-\\frac{6n}{(n+1)(n+2)},\\ \\frac{2(n-1)}{(n+1)(n+2)}\\right)，\\ I_{\\min}=\\frac{n^2(n-1)^2}{(n+1)^2(n+2)^2(2n+1)}$　(3) $n=1$"
+   "tex": "(1) $I=\\frac{p^2}3+pq+q^2+\\frac{2p}{n+2}+\\frac{2q}{n+1}+\\frac1{2n+1}$　(2) $(p,q)=\\left(-\\frac{6n}{(n+1)(n+2)},\\ \\frac{2(n-1)}{(n+1)(n+2)}\\right)，\\ I_{\\min}=\\frac{n^2(n-1)^2}{(n+1)^2(n+2)^2(2n+1)}$　(3) $n=1$（理由は解説を参照）"
   },
   "solutions": [
    {
@@ -20778,7 +20778,7 @@
    }
   ],
   "idea": {
-   "tex": "原題の $\\int\\{f(x)-g(x)\\}^2dx$ は「接線 $\\ell$ のまわりの回転体の体積」に現れる．$\\ell$ に沿った座標 $s$ を $x$ で表して置換すると $\\{f-g\\}^2(2-f')$ 型の積分になるが，$f'=(f-g)'+g'$ と分ければ $(f-g)^2(f-g)'$ の部分は $\\frac13(f-g)^3$ の微分で，両端で0となって消える．"
+   "tex": "接線 $\\ell$ のまわりの回転体の体積は，$\\ell$ に沿った座標 $s$ を $x$ で表して置換すると $\\{f-g\\}^2(2-f')$ 型の積分になるが，$f'=(f-g)'+g'$ と分ければ $(f-g)^2(f-g)'$ の部分は $\\frac13(f-g)^3$ の微分で，両端で0となって消える．残るのは $\\int\\{f(x)-g(x)\\}^2dx$ の定数倍で，これが正であることから (3) の不等式が出る．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -23600,7 +23600,7 @@
    }
   ],
   "idea": {
-   "tex": "三角形が通過してできる立体は，平面で切った切り口（各三角形の切り口の和集合）の面積を積分して体積を求める．原題は切り口が放物線と直線で囲まれる図形になる．捻りでは R の高さが変わるので切り口の形は高さごとに異なるが，三角形上の点を $\\alpha\\mathrm P+\\beta\\mathrm Q+\\gamma\\mathrm R$ と表すと $\\gamma=\\sqrt{x^2+y^2}$，$z-y=\\alpha-\\beta$ となり，立体全体が不等式 $\\sqrt{x^2+y^2}+|z-y|\\leqq1$ で表せる．切り口は焦点を共有する2つの放物線で囲まれ，面積は $\\dfrac43\\sqrt{1-c^2}$ である．"
+   "tex": "三角形が通過してできる立体は，平面で切った切り口（各三角形の切り口の和集合）の面積を積分して体積を求める．R の高さが $\\theta$ とともに変わるので，各三角形の切り口を直接追うのは難しい．そこで三角形上の点を $\\alpha\\mathrm P+\\beta\\mathrm Q+\\gamma\\mathrm R$ と表すと $\\gamma=\\sqrt{x^2+y^2}$，$z-y=\\alpha-\\beta$ となり，立体全体が不等式 $\\sqrt{x^2+y^2}+|z-y|\\leqq1$ で表せる．切り口は焦点を共有する2つの放物線で囲まれ，面積は $\\dfrac43\\sqrt{1-c^2}$ である．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -23947,7 +23947,7 @@
    }
   ],
   "idea": {
-   "tex": "グラム・シュミットの直交化（すでに作った直交系の方向の成分を順に引き去る）で互いに直交する系を作ると，交差項が消えて大きさの計算が三平方の定理の形で済む．原題は空間ベクトルで直交系を作り四面体の体積を求める．ここでは内積を $\\int_0^1f(x)g(x)\\,dx$ に置きかえ，多項式に直交化を行って，$\\int_0^1(x^3-ax^2-bx-c)^2dx$ の最小値（最良近似）を求める．"
+   "tex": "グラム・シュミットの直交化（すでに作った直交系の方向の成分を順に引き去る）で互いに直交する系を作ると，交差項が消えて大きさの計算が三平方の定理の形で済む．空間ベクトルと同じ考え方を，内積を $\\int_0^1f(x)g(x)\\,dx$ とした多項式に用いて直交化を行い，$\\int_0^1(x^3-ax^2-bx-c)^2dx$ の最小値（最良近似）を求める．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -25082,7 +25082,7 @@
    }
   ],
   "idea": {
-   "tex": "2乗の積分 $\\int(f'')^2$ の最小は，候補 $F$ との差 $u=f-F$ で展開して $\\int(F''+u'')^2=\\int F''^2+\\int u''^2+2\\int F''u''$ とし，交差項が条件から消える $F$ を選ぶ．部分積分で交差項は端点での $F''u'$ と $F'''u$ の値になるので，$F$ は「両端で $F''=0$，つなぎ目で $F''$ が等しい3次式」と決まる．原題は条件から $g$ が決まり $f$ も自明だったが，ここでは次数を制限しない整式の中で最小を求める．"
+   "tex": "2乗の積分 $\\int(f'')^2$ の最小は，候補 $F$ との差 $u=f-F$ で展開して $\\int(F''+u'')^2=\\int F''^2+\\int u''^2+2\\int F''u''$ とし，交差項が条件から消える $F$ を選ぶ．部分積分で交差項は端点での $F''u'$ と $F'''u$ の値になるので，$F$ は「両端で $F''=0$，つなぎ目で $F''$ が等しい3次式」と決まる．次数を制限しない整式の中での最小も，この比較で求まる．"
   },
   "methods": [],
   "tags": [
@@ -25527,7 +25527,7 @@
    }
   ],
   "idea": {
-   "tex": "多項式 $f$ に対して $\\displaystyle\\int f(x)\\cos mx\\,dx$（または $\\sin mx$）を部分積分すると，$\\dfrac1m$ のべきで並んだ有限個の項になり，各項の係数は区間の端点での $f$ の導関数の値だけで決まる．原題は，この展開の主要項を消すように係数を決める問題である．捻りでは逆に，「すべての $m$ で $\\dfrac1{m^4}$ になる」という条件から，端点での導関数の値を通して多項式 $f$ を決める．さらに $\\displaystyle\\sum_{m=1}^N\\cos mx$ を $\\sin\\dfrac{(2N+1)x}2$ を含む式にまとめる．残りの積分は部分積分でもう一度 $\\dfrac1N$ 程度におさえ，$\\displaystyle\\sum\\frac1{m^4}$ の値を求める．"
+   "tex": "多項式 $f$ に対して $\\displaystyle\\int f(x)\\cos mx\\,dx$（または $\\sin mx$）を部分積分すると，$\\dfrac1m$ のべきで並んだ有限個の項になり，各項の係数は区間の端点での $f$ の導関数の値だけで決まる．ここでは，「すべての $m$ で $\\dfrac1{m^4}$ になる」という条件から，端点での導関数の値を通して多項式 $f$ を決める．さらに $\\displaystyle\\sum_{m=1}^N\\cos mx$ を $\\sin\\dfrac{(2N+1)x}2$ を含む式にまとめる．残りの積分は部分積分でもう一度 $\\dfrac1N$ 程度におさえ，$\\displaystyle\\sum\\frac1{m^4}$ の値を求める．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -25675,7 +25675,7 @@
    }
   ],
   "idea": {
-   "tex": "曲線上の点 P から法線方向に一定の距離だけ進んだ点 Q の軌跡（平行曲線）を，P の媒介変数で表して調べる．原題は凸の外側へずらした曲線と $x$ 軸で囲まれた面積を求める．捻りでは凹の内側へ，曲率半径の最小値 $1$ より大きい距離 $2$ だけずらす．すると速度が $0$ になる点（尖点）が2つ現れ，曲線は $y$ 軸上で自分自身と交わってループを作る．$\\dfrac{dY}{dt}=-t\\dfrac{dX}{dt}$（接線は元の放物線の接線と平行）から，ループの上下2本の枝を $x$ の関数とみたときの導関数が $-s$，$-\\tau$ になる．これで上下関係を確定し，$\\displaystyle\\int Y\\frac{dX}{dt}\\,dt$ で面積を求める．"
+   "tex": "曲線上の点 P から法線方向に一定の距離だけ進んだ点 Q の軌跡（平行曲線）を，P の媒介変数で表して調べる．ここでは放物線の凹の内側へ，曲率半径の最小値 $1$ より大きい距離 $2$ だけずらす．すると速度が $0$ になる点（尖点）が2つ現れ，曲線は $y$ 軸上で自分自身と交わってループを作る．$\\dfrac{dY}{dt}=-t\\dfrac{dX}{dt}$（接線は元の放物線の接線と平行）から，ループの上下2本の枝を $x$ の関数とみたときの導関数が $-s$，$-\\tau$ になる．これで上下関係を確定し，$\\displaystyle\\int Y\\frac{dX}{dt}\\,dt$ で面積を求める．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -25725,7 +25725,7 @@
    }
   ],
   "idea": {
-   "tex": "分母 $D(\\theta)=1+a^2-2a\\cos\\theta$ に対して $2a\\cos\\theta=(1+a^2)-D(\\theta)$ と書けば，$f\\cdot D$ が定数になることから $\\cos\\theta$ を「消す」ことができる．$\\int f=1$ は，$f$ が偶関数であることと $\\theta\\to\\pi-\\theta$ の置換で $\\left[0,\\frac\\pi2\\right]$ 上の2つの積分に直し，$\\tan\\frac\\theta2$ と $b\\tan u$ の置換で角 $U_1,U_2$（$\\tan U_1=\\frac1b$，$\\tan U_2=b$，$U_1+U_2=\\frac\\pi2$）に帰着させて示す．$f(\\theta-r)$ を掛けた積分は，周期関数の積分区間をずらしてよいことと $f$ が偶関数であることから $f$ の余弦係数に帰着する．原題は $\\cos\\theta$ の係数1つだけを求めたが，ここでは $\\cos(n+1)\\theta+\\cos(n-1)\\theta=2\\cos\\theta\\cos n\\theta$ と組み合わせて係数 $I_n$ の3項間漸化式を作り，$I_n=a^n$ を導いて，2つの係数が入る積分の最大値まで求めさせる．"
+   "tex": "分母 $D(\\theta)=1+a^2-2a\\cos\\theta$ に対して $2a\\cos\\theta=(1+a^2)-D(\\theta)$ と書けば，$f\\cdot D$ が定数になることから $\\cos\\theta$ を「消す」ことができる．$\\int f=1$ は，$f$ が偶関数であることと $\\theta\\to\\pi-\\theta$ の置換で $\\left[0,\\frac\\pi2\\right]$ 上の2つの積分に直し，$\\tan\\frac\\theta2$ と $b\\tan u$ の置換で角 $U_1,U_2$（$\\tan U_1=\\frac1b$，$\\tan U_2=b$，$U_1+U_2=\\frac\\pi2$）に帰着させて示す．$f(\\theta-r)$ を掛けた積分は，周期関数の積分区間をずらしてよいことと $f$ が偶関数であることから $f$ の余弦係数に帰着する．さらに $\\cos(n+1)\\theta+\\cos(n-1)\\theta=2\\cos\\theta\\cos n\\theta$ と組み合わせて係数 $I_n$ の3項間漸化式を作り，$I_n=a^n$ を導き，2つの係数が入る積分の最大値を求める．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -25774,7 +25774,7 @@
    }
   ],
   "idea": {
-   "tex": "放物線 $y=x^2$ の弦 $\\ell$ と放物線の間の図形を $x$ 軸のまわりに回転すると，断面は外径 $\\ell(x)$，内径 $x^2$ の円環で，$\\ell^2-x^4=(\\ell-x^2)(\\ell+x^2)$．弦の中点の $x$ 座標 $c$ を中心に $x=c+s$ とずらすと $\\ell-x^2=h^2-s^2$ が $c$ によらず，体積は $\\pi\\left(\\frac83c^2h^3+\\frac85h^5\\right)$ という $c$ と半幅 $h$ の式になる．原題は幅一定（$h$ 一定）で $c=0$ が最小だったが，ここでは弦の長さを一定にして $h$ を $c$ で表すので，弦を傾けると幅が縮む効果と回転半径が大きくなる効果がせめぎ合い，最大になるのは弦が傾いた位置になる．"
+   "tex": "放物線 $y=x^2$ の弦 $\\ell$ と放物線の間の図形を $x$ 軸のまわりに回転すると，断面は外径 $\\ell(x)$，内径 $x^2$ の円環で，$\\ell^2-x^4=(\\ell-x^2)(\\ell+x^2)$．弦の中点の $x$ 座標 $c$ を中心に $x=c+s$ とずらすと $\\ell-x^2=h^2-s^2$ が $c$ によらず，体積は $\\pi\\left(\\frac83c^2h^3+\\frac85h^5\\right)$ という $c$ と半幅 $h$ の式になる．幅（$h$）が一定なら $c=0$ で最小になるが，ここでは弦の長さが一定なので $h$ を $c$ で表す．すると，弦を傾けると幅が縮む効果と回転半径が大きくなる効果がせめぎ合い，最大になるのは弦が傾いた位置になる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -26421,7 +26421,7 @@
    }
   ],
   "idea": {
-   "tex": "$mx=f(x)$ は $X=x^2$ の2次方程式 $mX^2-mX-1=0$ に帰着し，2解の和が $1$ であることから $1-X_2=X_1$．これを使うと，部分分数分解で得た原始関数 $\\frac12\\log\\frac{1-x^2}{x^2}$ の差が $\\log\\frac{X_1}{X_2}$ にまとまり，面積が $m$ だけの閉じた式になる．面積を $m$ で微分すると，端点で被積分関数が $0$ になるので $-\\frac12(\\beta^2-\\alpha^2)$ だけが残る．原題の「下端が動く広義積分と三角形の比の極限」を，「2交点の間の面積の閉じた式・その変化率・$m\\to-\\infty$ での漸近展開」に置き換えた．"
+   "tex": "$mx=f(x)$ は $X=x^2$ の2次方程式 $mX^2-mX-1=0$ に帰着し，2解の和が $1$ であることから $1-X_2=X_1$．これを使うと，部分分数分解で得た原始関数 $\\frac12\\log\\frac{1-x^2}{x^2}$ の差が $\\log\\frac{X_1}{X_2}$ にまとまり，面積が $m$ だけの閉じた式になる．面積を $m$ で微分すると，端点で被積分関数が $0$ になるので $-\\frac12(\\beta^2-\\alpha^2)$ だけが残る．$m\\to-\\infty$ での様子は，この閉じた式を漸近展開して調べる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -28794,11 +28794,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "まず一般の場合（(2)）を調べ，その結果を (1)，(3) に使う．\n\n(2) 次のようにおく．\n\\[\\varphi_x(t)=f(t)+(x-t)f'(t)\\]\n点 $(x,y)$ が $L_t$ 上にあるのは\n\\[t\\leqq x\\leqq t+1\\quad\\text{かつ}\\quad y=\\varphi_x(t)\\]\nのときである．\\\\\nよって $D$ の点の $x$ 座標は $a\\leqq x\\leqq b+1$ である．\\\\\nそのような $x$ に対し，$t$ の動く範囲は $\\alpha(x)\\leqq t\\leqq\\beta(x)$ である．\\\\\nここで $\\alpha(x)$ は $a$ と $x-1$ のうち小さくない方，$\\beta(x)$ は $b$ と $x$ のうち大きくない方である（$\\alpha(x)\\leqq\\beta(x)$）．\\\\\nこの区間を $I_x$ とかく．\\\\\n$f'$ は微分可能なので連続で，$\\varphi_x$ は $I_x$ で連続である．\\\\\nさらに\n\\[\\begin{aligned}\\varphi_x'(t)&=f'(t)-f'(t)+(x-t)f''(t)\\\\&=(x-t)f''(t)\\geqq0\\qquad(t\\leqq x)\\end{aligned}\\]\nなので，$\\varphi_x$ は $I_x$ で単調増加である．\\\\\n中間値の定理と合わせて，直線 $x=(\\text{一定})$ による $D$ の切り口は区間\n\\[\\lambda(x)\\leqq y\\leqq\\mu(x),\\qquad\\lambda(x)=\\varphi_x(\\alpha(x)),\\quad\\mu(x)=\\varphi_x(\\beta(x))\\]\nである．\\\\\n$b\\geqq a+1$ より，$x$ の範囲ごとに次のようになる．\n\\[\\begin{array}{c|c|c}x\\text{ の範囲}&\\lambda(x)&\\mu(x)\\\\\\hline a\\leqq x\\leqq a+1&f(a)+(x-a)f'(a)&f(x)\\\\a+1\\leqq x\\leqq b&f(x-1)+f'(x-1)&f(x)\\\\b\\leqq x\\leqq b+1&f(x-1)+f'(x-1)&f(b)+(x-b)f'(b)\\end{array}\\]\n$\\lambda,\\mu$ は $[a,b+1]$ で連続である（境目 $x=a+1$ で $\\lambda=f(a)+f'(a)$，$x=b$ で $\\mu=f(b)$ と一致する）．\\\\\n$D$ は2曲線 $y=\\lambda(x)$，$y=\\mu(x)$ ではさまれた図形である．\\\\\n$f$ の原始関数を $F$ として，3つの部分の面積を計算する．\n\\[\\begin{aligned}&\\int_a^{a+1}\\{f(x)-f(a)-(x-a)f'(a)\\}\\,dx\\\\&=F(a+1)-F(a)-f(a)-\\dfrac12f'(a)\\end{aligned}\\]\n\\[\\begin{aligned}&\\int_{a+1}^{b}\\{f(x)-f(x-1)-f'(x-1)\\}\\,dx\\\\&=F(b)-F(a+1)-F(b-1)+F(a)-f(b-1)+f(a)\\end{aligned}\\]\n\\[\\begin{aligned}&\\int_b^{b+1}\\{f(b)+(x-b)f'(b)-f(x-1)-f'(x-1)\\}\\,dx\\\\&=f(b)+\\dfrac12f'(b)-F(b)+F(b-1)-f(b)+f(b-1)\\end{aligned}\\]\n3つを足すと，$F$ の項と $f$ の項はすべて打ち消し合う．\\\\\nよって $\\boldsymbol{S=\\dfrac{f'(b)-f'(a)}2}$．\\hfill$\\square$\n\n(1) $f(x)=x^2$ は $f''=2>0$ をみたす．\\\\\nここで，(2) の表で $a=0$，$b=2$ とする．$f'(x)=2x$ である．\\\\\n$0\\leqq x\\leqq1$ では\n\\[\\lambda=0+x\\cdot0=0,\\qquad\\mu=x^2\\]\n$1\\leqq x\\leqq2$ では\n\\[\\begin{aligned}\\lambda&=(x-1)^2+2(x-1)=x^2-1,\\qquad\\mu=x^2\\end{aligned}\\]\n$2\\leqq x\\leqq3$ では\n\\[\\lambda=x^2-1,\\qquad\\mu=4+4(x-2)=4x-4\\]\nよって $D$ は次の3つの部分の和集合である．\n\\[\\boldsymbol{0\\leqq x\\leqq1,\\ 0\\leqq y\\leqq x^2},\\quad \\boldsymbol{1\\leqq x\\leqq2,\\ x^2-1\\leqq y\\leqq x^2},\\quad \\boldsymbol{2\\leqq x\\leqq3,\\ x^2-1\\leqq y\\leqq4x-4}\\]\n面積は\n\\[\\begin{aligned}S&=\\int_0^1x^2\\,dx+\\int_1^2 1\\,dx+\\int_2^3(-x^2+4x-3)\\,dx\\\\&=\\dfrac13+1+\\left[-\\dfrac{x^3}3+2x^2-3x\\right]_2^3\\\\&=\\dfrac13+1+\\dfrac23\\\\&=\\boldsymbol{2}\\end{aligned}\\]\n（(2) の $\\dfrac{f'(2)-f'(0)}2=\\dfrac{4-0}2$ と一致する．）\n\n(3) $f(x)=\\dfrac1x$ は，$x>0$ で $f''(x)=\\dfrac2{x^3}>0$ をみたし，$f'(x)=-\\dfrac1{x^2}$ である．\\\\\n$b\\geqq2=a+1$ なので (2) が使えて\n\\[\\begin{aligned}S(b)&=\\dfrac12\\left\\{-\\dfrac1{b^2}-(-1)\\right\\}\\\\&=\\boldsymbol{\\dfrac12\\left(1-\\dfrac1{b^2}\\right)}\\end{aligned}\\]\n$b\\to\\infty$ のとき $\\dfrac1{b^2}\\to0$ なので\n\\[\\lim_{b\\to\\infty}S(b)=\\boldsymbol{\\dfrac12}\\]"
+    "tex": "まず一般の場合（(2)）を調べ，その結果を (1)，(3) に使う．\n\n(2) 次のようにおく．\n\\[\\varphi_x(t)=f(t)+(x-t)f'(t)\\]\n点 $(x,y)$ が $L_t$ 上にあるのは\n\\[t\\leqq x\\leqq t+1\\quad\\text{かつ}\\quad y=\\varphi_x(t)\\]\nのときである．\\\\\nよって $D$ の点の $x$ 座標は $a\\leqq x\\leqq b+1$ である．\\\\\nそのような $x$ に対し，$t$ の動く範囲は $\\alpha(x)\\leqq t\\leqq\\beta(x)$ である．\\\\\nここで $\\alpha(x)$ は $a$ と $x-1$ のうち小さくない方，$\\beta(x)$ は $b$ と $x$ のうち大きくない方である（$\\alpha(x)\\leqq\\beta(x)$）．\\\\\nこの区間を $I_x$ とかく．\\\\\n$f'$ は微分可能なので連続で，$\\varphi_x$ は $I_x$ で連続である．\\\\\nさらに\n\\[\\begin{aligned}\\varphi_x'(t)&=f'(t)-f'(t)+(x-t)f''(t)\\\\&=(x-t)f''(t)\\geqq0\\qquad(t\\leqq x)\\end{aligned}\\]\nなので，$\\varphi_x$ は $I_x$ で単調増加である．\\\\\n中間値の定理と合わせて，直線 $x=(\\text{一定})$ による $D$ の切り口は区間\n\\[\\lambda(x)\\leqq y\\leqq\\mu(x),\\qquad\\lambda(x)=\\varphi_x(\\alpha(x)),\\quad\\mu(x)=\\varphi_x(\\beta(x))\\]\nである．\\\\\n$b\\geqq a+1$ より，$x$ の範囲ごとに次のようになる．\n\\[\\begin{array}{c|c|c}x\\text{ の範囲}&\\lambda(x)&\\mu(x)\\\\\\hline a\\leqq x\\leqq a+1&f(a)+(x-a)f'(a)&f(x)\\\\a+1\\leqq x\\leqq b&f(x-1)+f'(x-1)&f(x)\\\\b\\leqq x\\leqq b+1&f(x-1)+f'(x-1)&f(b)+(x-b)f'(b)\\end{array}\\]\n$\\lambda,\\mu$ は $[a,b+1]$ で連続である（境目 $x=a+1$ で $\\lambda=f(a)+f'(a)$，$x=b$ で $\\mu=f(b)$ と一致する）．\\\\\n$D$ は2曲線 $y=\\lambda(x)$，$y=\\mu(x)$ ではさまれた図形である．\\\\\n$f$ の原始関数を $F$ として，3つの部分の面積を計算する．\n\\[\\begin{aligned}&\\int_a^{a+1}\\{f(x)-f(a)-(x-a)f'(a)\\}\\,dx\\\\&=F(a+1)-F(a)-f(a)-\\dfrac12f'(a)\\end{aligned}\\]\n\\[\\begin{aligned}&\\int_{a+1}^{b}\\{f(x)-f(x-1)-f'(x-1)\\}\\,dx\\\\&=F(b)-F(a+1)-F(b-1)+F(a)-f(b-1)+f(a)\\end{aligned}\\]\n\\[\\begin{aligned}&\\int_b^{b+1}\\{f(b)+(x-b)f'(b)-f(x-1)-f'(x-1)\\}\\,dx\\\\&=f(b)+\\dfrac12f'(b)-F(b)+F(b-1)-f(b)+f(b-1)\\end{aligned}\\]\n3つを足すと，$F$ の項と $f$ の項はすべて打ち消し合う．\\\\\nよって $\\boldsymbol{S=\\dfrac{f'(b)-f'(a)}2}$．\\hfill$\\square$\n\n(1) $f(x)=x^2$ は $f''=2>0$ をみたす．\\\\\nここで，(2) の表で $a=0$，$b=2$ とする．$f'(x)=2x$ である．\\\\\n$0\\leqq x\\leqq1$ では\n\\[\\lambda=0+x\\cdot0=0,\\qquad\\mu=x^2\\]\n$1\\leqq x\\leqq2$ では\n\\[\\begin{aligned}\\lambda&=(x-1)^2+2(x-1)=x^2-1,\\qquad\\mu=x^2\\end{aligned}\\]\n$2\\leqq x\\leqq3$ では\n\\[\\lambda=x^2-1,\\qquad\\mu=4+4(x-2)=4x-4\\]\nよって $D$ は次の3つの部分の和集合である．\n\\[\\boldsymbol{0\\leqq x\\leqq1,\\ 0\\leqq y\\leqq x^2},\\quad \\boldsymbol{1\\leqq x\\leqq2,\\ x^2-1\\leqq y\\leqq x^2},\\quad \\boldsymbol{2\\leqq x\\leqq3,\\ x^2-1\\leqq y\\leqq4x-4}\\]\n面積は\n\\[\\begin{aligned}S&=\\int_0^1x^2\\,dx+\\int_1^2 1\\,dx+\\int_2^3(-x^2+4x-3)\\,dx\\\\&=\\dfrac13+1+\\left[-\\dfrac{x^3}3+2x^2-3x\\right]_2^3\\\\&=\\dfrac13+1+\\dfrac23\\\\&=\\boldsymbol{2}\\end{aligned}\\]\n（検算：(2) の $\\dfrac{f'(2)-f'(0)}2=\\dfrac{4-0}2$ と一致する．）\n\n(3) $f(x)=\\dfrac1x$ は，$x>0$ で $f''(x)=\\dfrac2{x^3}>0$ をみたし，$f'(x)=-\\dfrac1{x^2}$ である．\\\\\n$b\\geqq2=a+1$ なので (2) が使えて\n\\[\\begin{aligned}S(b)&=\\dfrac12\\left\\{-\\dfrac1{b^2}-(-1)\\right\\}\\\\&=\\boldsymbol{\\dfrac12\\left(1-\\dfrac1{b^2}\\right)}\\end{aligned}\\]\n$b\\to\\infty$ のとき $\\dfrac1{b^2}\\to0$ なので\n\\[\\lim_{b\\to\\infty}S(b)=\\boldsymbol{\\dfrac12}\\]"
    }
   ],
   "idea": {
-   "tex": "原題は一定のベクトルだけずらした線分の通過領域（接線の傾きが線分の傾きと一致する点で折り返しが起こる）．ここでは線分を「各点での接線の一部」に替える．$x$ を固定すると，$(x,y)$ を通る線分の $y$ は $\\varphi(t)=f(t)+(x-t)f'(t)$ で，$\\varphi'(t)=(x-t)f''(t)\\geqq0$ より $t$ について単調．切り口は両端の値ではさまれた区間となり，面積を計算すると $f$ と原始関数の項がすべて打ち消し合って $\\frac12\\{f'(b)-f'(a)\\}$ だけが残る．"
+   "tex": "動く線分は曲線の各点での接線の一部である．$x$ を固定すると，$(x,y)$ を通る線分の $y$ は $\\varphi(t)=f(t)+(x-t)f'(t)$ で，$\\varphi'(t)=(x-t)f''(t)\\geqq0$ より $t$ について単調．切り口は両端の値ではさまれた区間となり，面積を計算すると $f$ と原始関数の項がすべて打ち消し合って $\\frac12\\{f'(b)-f'(a)\\}$ だけが残る．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -28871,7 +28871,7 @@
    }
   ],
   "idea": {
-   "tex": "原題は放物線の切り口で，展開図の扇形ではさむ評価から面積の変化率 $\\frac{r(\\theta)^2}{2\\sqrt2}$ を出し，$\\frac1{(1+\\cos\\theta)^2}$ を積分した．ここでは切り口が閉じた楕円になる平面をとる．同じはさみうちを $xy$ 平面への正射影にも行うと，射影側の変化率は $\\frac{r^2}4$ で，側面上の面積は射影の面積のちょうど $\\sqrt2$ 倍（側面が底面と $45^\\circ$ をなすことの反映）．射影は原点を焦点とする楕円なので，面積 $\\pi\\times(\\text{半軸の積})$ から積分計算なしに答えが出る．"
+   "tex": "展開図の扇形ではさむ評価から，側面上の面積の $\\theta$ についての変化率 $\\frac{r(\\theta)^2}{2\\sqrt2}$ が出る．切り口は閉じた楕円なので，同じはさみうちを $xy$ 平面への正射影にも行うと，射影側の変化率は $\\frac{r^2}4$ で，側面上の面積は射影の面積のちょうど $\\sqrt2$ 倍（側面が底面と $45^\\circ$ をなすことの反映）．射影は原点を焦点とする楕円なので，面積 $\\pi\\times(\\text{半軸の積})$ から積分計算なしに答えが出る．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -29115,7 +29115,7 @@
    }
   ],
   "idea": {
-   "tex": "「最後に速い媒質を離れた点 R」で経路を切ると，到達可能 $\\iff$ ある R で $\\dfrac{\\mathrm{OR}}{a}+\\mathrm{RQ}\\leqq1$．到達範囲は「R を中心とする半径 $1-\\dfrac{\\mathrm{OR}}a$ の球」の和集合になる．原題の「速い媒質が半空間」を「速い媒質が1本の直線」に変え，直線に垂直な平面での断面（円板）の半径を，中心 R の位置についての2次関数の最大として求める．"
+   "tex": "「最後に速い媒質を離れた点 R」で経路を切ると，到達可能 $\\iff$ ある R で $\\dfrac{\\mathrm{OR}}{a}+\\mathrm{RQ}\\leqq1$．到達範囲は「R を中心とする半径 $1-\\dfrac{\\mathrm{OR}}a$ の球」の和集合になる．速い媒質は1本の直線なので，直線に垂直な平面での断面（円板）の半径を，中心 R の位置についての2次関数の最大として求める．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -29166,7 +29166,7 @@
    }
   ],
   "idea": {
-   "tex": "積分を含む等式の両辺を微分すると $f'$ が $f$ だけで表され，$G(y)=\\int(\\text{$f'$ の逆数})\\,dy$ とおけば $G(f(x))=x$，すなわち $f$ は $G$ の逆関数になる．原題の「$f'$ の上下からの評価と極限」を，「逆関数とみて $f(x)-x$ の極限を求め，さらに $y=f(x)$ と置換して直線からのずれの積分を計算する」に置き換えた．"
+   "tex": "積分を含む等式の両辺を微分すると $f'$ が $f$ だけで表され，$f'$ を $y=f(x)$ で表した式の逆数を積分して $G(y)=\\displaystyle\\int\\dfrac{dy}{f'}$ とおけば $G(f(x))=x$，すなわち $f$ は $G$ の逆関数になる．逆関数とみて $f(x)-x$ の極限を求め，さらに $y=f(x)$ と置換して直線からのずれの積分を計算する．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -29217,7 +29217,7 @@
    }
   ],
   "idea": {
-   "tex": "$z$ 軸のまわりに回転対称な円 $C_1,C_2$ について，点 P と円上の点の距離の最小・最大は，P と $z$ 軸を含む半平面の中で，その半平面と円の交点（またはその反対側の点）との距離になる．したがって $r=\\sqrt{x^2+y^2}$ と $z$ の平面上で「2定点からの距離」の条件になり，距離の和は楕円，差は双曲線を与える．差の条件は2乗をはずすと $rz\\geqq\\frac12$ という簡単な式になり，和の条件は $r^2-rz+z^2\\leqq\\frac32$ になる．その共通部分を回転させた立体の体積を，高さ $z$ での断面（円環）の面積で求める．原題の「和の条件だけで決まる楕円の回転体」を，「和（楕円）と差（双曲線）を同時に課した領域」に変えた．"
+   "tex": "$z$ 軸のまわりに回転対称な円 $C_1,C_2$ について，点 P と円上の点の距離の最小・最大は，P と $z$ 軸を含む半平面の中で，その半平面と円の交点（またはその反対側の点）との距離になる．したがって $r=\\sqrt{x^2+y^2}$ と $z$ の平面上で「2定点からの距離」の条件になり，距離の和は楕円，差は双曲線を与える．差の条件は2乗をはずすと $rz\\geqq\\frac12$ という簡単な式になり，和の条件は $r^2-rz+z^2\\leqq\\frac32$ になる．その共通部分を回転させた立体の体積を，高さ $z$ での断面（円環）の面積で求める．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -29269,7 +29269,7 @@
    }
   ],
   "idea": {
-   "tex": "$\\int\\frac{dt}{\\log t}$ は部分積分を繰り返すと $\\frac{t}{\\log t}+\\frac{t}{(\\log t)^2}+2\\int\\frac{dt}{(\\log t)^3}$ となり，残りの積分 $R(x)$ の大きさの評価が勝負になる．区間を $y=\\frac{x}{(\\log x)^4}$ で分けると，前半は長さ $y$ で抑えられて無視でき，後半では $\\log t$ が $\\log x-4\\log(\\log x)$ と $\\log x$ の間にあるので $\\frac{x}{(\\log x)^3}$ ではさめる．原題の「素数の個数の既知の評価と部分積分から特定の $x=e^{79}$ での不等式を示す」を，「残りの項の大きさを極限として決定する」問題に変えた．"
+   "tex": "$\\int\\frac{dt}{\\log t}$ は部分積分を繰り返すと $\\frac{t}{\\log t}+\\frac{t}{(\\log t)^2}+2\\int\\frac{dt}{(\\log t)^3}$ となり，残りの積分 $R(x)$ の大きさの評価が勝負になる．区間を $y=\\frac{x}{(\\log x)^4}$ で分けると，前半は長さ $y$ で抑えられて無視でき，後半では $\\log t$ が $\\log x-4\\log(\\log x)$ と $\\log x$ の間にあるので $\\frac{x}{(\\log x)^3}$ ではさめる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -29610,7 +29610,7 @@
    }
   ],
   "idea": {
-   "tex": "高さ $t$ の平面での切り口の楕円を $(\\sqrt3\\cos\\theta,\\ t+2\\sin\\theta)$ と表すと，$z$ 軸との距離の2乗は $s=\\sin\\theta$ の2次関数 $s^2+4ts+t^2+3$ になり，区間 $-1\\leqq s\\leqq1$ での最大・最小に帰着する．頂点 $s=-2t$ が区間の内か外かで，$z$ 軸に最も近い点が楕円の軸上から外れるかどうかが切りかわる．曲線を回すと切り口は「最小距離から最大距離までの円環」，内部を含めて回すと $z$ 軸が楕円の内部にある間は円板になる．原題の「軸の長さが変わる楕円」を「焦点の条件で定まり中心が上がっていく楕円」に変え，$z$ 軸が楕円の外に出る段階と，曲線と領域の違いを加えた．"
+   "tex": "高さ $t$ の平面での切り口の楕円を $(\\sqrt3\\cos\\theta,\\ t+2\\sin\\theta)$ と表すと，$z$ 軸との距離の2乗は $s=\\sin\\theta$ の2次関数 $s^2+4ts+t^2+3$ になり，区間 $-1\\leqq s\\leqq1$ での最大・最小に帰着する．頂点 $s=-2t$ が区間の内か外かで，$z$ 軸に最も近い点が楕円の軸上から外れるかどうかが切りかわる．曲線を回すと切り口は「最小距離から最大距離までの円環」，内部を含めて回すと $z$ 軸が楕円の内部にある間は円板になる．楕円は中心が上がっていくので，途中で $z$ 軸が楕円の外に出る．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -29660,7 +29660,7 @@
    }
   ],
   "idea": {
-   "tex": "遮るものの「開口部」を通る道を考える．まっすぐ届く点は，線分 OP が開口部を通ることで決まる錐体と球の共通部分．1回折れてよい道では，道が初めて開口部の平面に達する点 M が開口部にあり，長さは $\\mathrm{OM}+\\mathrm{MP}$ 以上．$\\mathrm{OX}+\\mathrm{XP}$ が点 $X$ の関数として線分上で凸（三角不等式）であることから，まっすぐ届かない点に対しては最小が開口部の縁でとられ，縁が円なので同じ方位角の縁の点で最小となって，問題が軸を含む半平面内の扇形に帰着する．原題の「立方体の上面を開口部とし，辺・頂点で折れる道」を，「円形の穴のあいた平面の板と，長さの上限 $L$ を文字にした場合」に置き換えた．"
+   "tex": "遮るものの「開口部」を通る道を考える．まっすぐ届く点は，線分 OP が開口部を通ることで決まる錐体と球の共通部分．1回折れてよい道では，道が初めて開口部の平面に達する点 M が開口部にあり，長さは $\\mathrm{OM}+\\mathrm{MP}$ 以上．$\\mathrm{OX}+\\mathrm{XP}$ が点 $X$ の関数として線分上で凸（三角不等式）であることから，まっすぐ届かない点に対しては最小が開口部の縁でとられ，縁が円なので同じ方位角の縁の点で最小となって，問題が軸を含む半平面内の扇形に帰着する．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -29711,7 +29711,7 @@
    }
   ],
   "idea": {
-   "tex": "3つの判別式の条件はどれも $x,y,z$ の2次の同次式なので，平面 $x+y+z=s$ による切り口は $s=1$ の切り口の相似拡大（比 $s$）になり，体積は1枚の切り口の面積に帰着する．$x+y+z=1$ の上では $y^2\\geqq4xz\\iff\\sqrt x+\\sqrt z\\leqq1$ のように平方根の和の条件に変わり，正射影した面積は $\\sqrt x$ の多項式の積分で求まる．3条件が同時に成り立つことはなく（積をとると矛盾），包除原理で和集合と「ちょうど1つ」を計算する．原題の立方体を四面体に変え，同次性による次元の引き下げを核にした．"
+   "tex": "3つの判別式の条件はどれも $x,y,z$ の2次の同次式なので，平面 $x+y+z=s$ による切り口は $s=1$ の切り口の相似拡大（比 $s$）になり，体積は1枚の切り口の面積に帰着する．$x+y+z=1$ の上では $y^2\\geqq4xz\\iff\\sqrt x+\\sqrt z\\leqq1$ のように平方根の和の条件に変わり，正射影した面積は $\\sqrt x$ の多項式の積分で求まる．3条件が同時に成り立つことはなく（積をとると矛盾），包除原理で和集合と「ちょうど1つ」を計算する．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -29762,7 +29762,7 @@
    }
   ],
   "idea": {
-   "tex": "中心が軸上で側面（を延ばした円錐面）に接する球は，中心の位置 $d$ だけで決まり半径は $d\\sin\\alpha$．円錐の内部にある部分は「底面の平面で切った球の一部」なので，球欠の体積公式（積分で導く）で $d$ の3次式になる．原題の「円の中心が辺 BC 上で最大」に対応して，導関数の因数が $(10d-9)(2d-3)$ となり中心が底面より少し A 側（内側）に来たとき最大．"
+   "tex": "中心が軸上で側面（を延ばした円錐面）に接する球は，中心の位置 $d$ だけで決まり半径は $d\\sin\\alpha$．円錐の内部にある部分は「底面の平面で切った球の一部」なので，球欠の体積公式（積分で導く）で $d$ の3次式になる．導関数の因数が $(10d-9)(2d-3)$ となり，中心が底面より少し A 側（内側）に来たとき最大になる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -29902,7 +29902,7 @@
    }
   ],
   "idea": {
-   "tex": "互いにねじれの位置にある3辺上を「同じ長さだけ」進む3点は，つねに対角線 HB に垂直な平行平面 $x-y+z=s$ 上にある．動く図形はこの平面族の中を動くので，体積は（切り口の面積）$\\times$（平面間の距離 $\\frac{ds}{\\sqrt3}$）の積分．捻りでは切り口の六角形の残り3辺上の点も使い，2つの正三角形の共通部分（六角形）の面積を「角を3つ切り落とす」形で求める．"
+   "tex": "互いにねじれの位置にある3辺上を「同じ長さだけ」進む3点は，つねに対角線 HB に垂直な平行平面 $x-y+z=s$ 上にある．動く図形はこの平面族の中を動くので，体積は（切り口の面積）$\\times$（平面間の距離 $\\frac{ds}{\\sqrt3}$）の積分．切り口の六角形の残り3辺上の点も使うと，2つの正三角形の共通部分（六角形）の面積を「角を3つ切り落とす」形で求められる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -29951,7 +29951,7 @@
    }
   ],
   "idea": {
-   "tex": "平行四辺形 KLMN の頂点の高さ（$z$ 座標）は1次式で，N だけが底面の下に出る．底面との共通部分は辺 KN，MN 上の点を結ぶ線分で，その中点と半分の長さを $t$ で表す．中点は1つの直線上を単調に動くので，通過範囲の面積は（線分の長さ）を中点の位置で積分すればよい．捻りでは L を K，M と逆向きに動かすので，中点の位置が $t$ の分数関数になり，面積に $\\log3$ が現れる．"
+   "tex": "平行四辺形 KLMN の頂点の高さ（$z$ 座標）は1次式で，N だけが底面の下に出る．底面との共通部分は辺 KN，MN 上の点を結ぶ線分で，その中点と半分の長さを $t$ で表す．中点は1つの直線上を単調に動くので，通過範囲の面積は（線分の長さ）を中点の位置で積分すればよい．L は K，M と逆向きに動くので，中点の位置が $t$ の分数関数になり，面積に $\\log3$ が現れる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -30001,7 +30001,7 @@
    }
   ],
   "idea": {
-   "tex": "正方形 $S$ は「OP 上の点を真上に $|\\mathrm{OP}|$ まで持ち上げた」もの．高さ $z=h$ の切り口は，$|\\mathrm{OP}|\\geqq h$ となる P についての線分 OP の和集合である．原題は $|\\mathrm{OP}|$ が単調で切り口が曲線で囲まれた扇形状の図形になる．捻りでは $|\\mathrm{OP}|$ が単調でないので，切り口は高さによって1つの三角形から2つの三角形に分かれ，$\\int\\sqrt{2h^2-1}\\,dh$ が現れる．"
+   "tex": "正方形 $S$ は「OP 上の点を真上に $|\\mathrm{OP}|$ まで持ち上げた」もの．高さ $z=h$ の切り口は，$|\\mathrm{OP}|\\geqq h$ となる P についての線分 OP の和集合である．$|\\mathrm{OP}|$ は P が $C$ の中点に近いほど小さく，単調でないので，切り口は高さによって1つの三角形から2つの三角形に分かれ，$\\int\\sqrt{2h^2-1}\\,dh$ が現れる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -30050,7 +30050,7 @@
    }
   ],
   "idea": {
-   "tex": "通過部分の和集合の体積は包除原理で $\\sum V_i-\\sum(V_i\\cap V_j)+V_1\\cap V_2\\cap V_3$．共通部分は「各線分までの距離 $\\leqq r$」を座標の符号で場合分けすると，正の側では円柱どうしの共通部分（断面が正方形），負の座標をもつ側では球の一部になる．原題は折れ線で $V_1\\cap V_3\\subset V_2$ を使ったが，捻りでは3本が1点から出るので3つの共通部分が実際に残り，最大の座標で3つに分けて断面が正方形になるようにして求める．"
+   "tex": "通過部分の和集合の体積は包除原理で $\\sum V_i-\\sum(V_i\\cap V_j)+V_1\\cap V_2\\cap V_3$．共通部分は「各線分までの距離 $\\leqq r$」を座標の符号で場合分けすると，正の側では円柱どうしの共通部分（断面が正方形），負の座標をもつ側では球の一部になる．3本の線分が1点 O から出ているので，3つの共通部分 $V_1\\cap V_2\\cap V_3$ も体積をもつ．その正の側は，最大の座標で3つに分けると断面が正方形になり，求められる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -30100,7 +30100,7 @@
    }
   ],
   "idea": {
-   "tex": "平面 $z=2t$ による切り口は，線分 PQ を $t:(1-t)$ に分ける点が描く曲線と $x$ 軸で囲まれた図形．原題は曲線の $x$ 座標が単調なので $\\int y\\,dx$ で面積を出す．捻りでは Q が往復するので $x$ 座標は単調でないが，$y$ 座標を固定すると $\\theta$ と $\\pi-\\theta$ の2点が対応し，その横幅 $2(1-t)\\cos\\theta$ を $y$ で積分すればよい．"
+   "tex": "平面 $z=2t$ による切り口は，線分 PQ を $t:(1-t)$ に分ける点が描く曲線と $x$ 軸で囲まれた図形．Q が往復するので曲線の $x$ 座標は単調でなく，$\\int y\\,dx$ の形では扱いにくい．そこで$y$ 座標を固定すると $\\theta$ と $\\pi-\\theta$ の2点が対応し，その横幅 $2(1-t)\\cos\\theta$ を $y$ で積分すればよい．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -31265,7 +31265,7 @@
    }
   ],
   "idea": {
-   "tex": "$\\dfrac gf$ が増加なら，累積 $G(x)$ は $F(x)$ を超えない（$G\\leqq hF$，$1-G\\geqq h(1-F)$ を組み合わせる）．$(FG)'=fG+Fg$ から2つの積分の和は1，$\\displaystyle\\int Gg=\\frac12$ と $F\\geqq G$ から $\\displaystyle\\int Fg\\geqq\\frac12$．値の範囲は，上限側を $\\displaystyle\\int(x-\\tfrac12)g$ の評価で押さえ，届くことは近似列と1との「混合」で連続的に動かして示す．原題の和（台形の面積）を積分に置き換え，さらに比に上限を課したときの値の範囲を求める．"
+   "tex": "$\\dfrac gf$ が増加なら，累積 $G(x)$ は $F(x)$ を超えない（$G\\leqq hF$，$1-G\\geqq h(1-F)$ を組み合わせる）．$(FG)'=fG+Fg$ から2つの積分の和は1，$\\displaystyle\\int Gg=\\frac12$ と $F\\geqq G$ から $\\displaystyle\\int Fg\\geqq\\frac12$．値の範囲は，上限側を $\\displaystyle\\int(x-\\tfrac12)g$ の評価で押さえ，届くことは近似列と1との「混合」で連続的に動かして示す．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -32336,7 +32336,7 @@
    }
   ],
   "idea": {
-   "tex": "頂点 P が平面から高さ1にあり底辺が $xy$ 平面上にある三角形は，高さ $h$ で切ると底辺を $(1-h)$ 倍に縮めた線分になるので，通過する立体の体積は「底辺が $xy$ 平面上で通過する領域の面積」$\\times\\frac13$．原題は1端が固定された線分（向きが単調でない）だが，捻りでは両端が動き，$x$ を固定して高さの最大を $t$ で調べる（線分が描く曲線の外側の境界）．"
+   "tex": "頂点 P が平面から高さ1にあり底辺が $xy$ 平面上にある三角形は，高さ $h$ で切ると底辺を $(1-h)$ 倍に縮めた線分になるので，通過する立体の体積は「底辺が $xy$ 平面上で通過する領域の面積」$\\times\\frac13$．底辺の線分は両端が動くので，$x$ を固定して高さの最大を $t$ で調べる（線分が描く曲線の外側の境界）．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -32434,7 +32434,7 @@
    }
   ],
   "idea": {
-   "tex": "半径1の円板が断面（正方形）を含む $\\iff$ 円板の中心が4頂点を中心とする単位円板すべてに属する．第1象限では最も遠い頂点の円だけが効くので，中心の範囲 $I$ は4本の弧で囲まれる．円板の通過部分は「$I$ から距離1以内」で，弧の外側の円環扇形と角の外側の扇形に分けて面積を出す．原題（正三角形・3つの円）に対し，4頂点では弧と角の配置が変わる．"
+   "tex": "半径1の円板が断面（正方形）を含む $\\iff$ 円板の中心が4頂点を中心とする単位円板すべてに属する．第1象限では最も遠い頂点の円だけが効くので，中心の範囲 $I$ は4本の弧で囲まれる．円板の通過部分は「$I$ から距離1以内」で，弧の外側の円環扇形と角の外側の扇形に分けて面積を出す．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -32631,7 +32631,7 @@
    }
   ],
   "idea": {
-   "tex": "$m\\leqq f\\leqq M$ なら $(f-m)(f-M)\\leqq0$，両辺を $f>0$ で割って $f+\\dfrac{mM}f\\leqq m+M$．積分して $I+mMJ\\leqq m+M$ とし，相加平均と相乗平均の関係で $IJ$ を上から抑える．原題（$IJ\\geqq1$ の証明）は下からの評価だったが，捻りでは上からの評価を扱い，等号は連続性と中間値の定理から起こらないこと，それでも値 $\\dfrac{(m+M)^2}{4mM}$ にいくらでも近づく連続関数（$m$ と $M$ を急な坂でつなぐ折れ線）があることを示す．"
+   "tex": "$m\\leqq f\\leqq M$ なら $(f-m)(f-M)\\leqq0$，両辺を $f>0$ で割って $f+\\dfrac{mM}f\\leqq m+M$．積分して $I+mMJ\\leqq m+M$ とし，相加平均と相乗平均の関係で $IJ$ を上から抑える．等号は連続性と中間値の定理から起こらないこと，それでも値 $\\dfrac{(m+M)^2}{4mM}$ にいくらでも近づく連続関数（$m$ と $M$ を急な坂でつなぐ折れ線）があることを示す．"
   },
   "methods": [],
   "tags": [
@@ -32677,7 +32677,7 @@
    }
   ],
   "idea": {
-   "tex": "$u_{k+1}=u_k^2$ で作った分点 $x=u_0>u_1>u_2>\\cdots$ は等間隔ではないが，各小区間 $[u_{k+1},u_k]$ 上の長方形の面積として和の各項を読むことができる．項 $u_k^3-u_k^4=u_{k+1}(u_k-u_{k+1})$ は高さ $u_{k+1}$ の長方形で，区間上で $y\\geqq u_{k+1}$ だから $\\int y\\,dy$ より小さく，一方 $y^2\\leqq u_k^2=u_{k+1}$ だから $\\int y^2\\,dy$ より大きい．原題は $y=x^2$ の下の長方形で上から抑えるだけだが，捻りでは和を指数の形に隠し，2つの曲線で上下からはさみ，下からの評価が $\\frac13$ に近づけることを示す．"
+   "tex": "$u_{k+1}=u_k^2$ で作った分点 $x=u_0>u_1>u_2>\\cdots$ は等間隔ではないが，各小区間 $[u_{k+1},u_k]$ 上の長方形の面積として和の各項を読むことができる．項 $u_k^3-u_k^4=u_{k+1}(u_k-u_{k+1})$ は高さ $u_{k+1}$ の長方形で，区間上で $y\\geqq u_{k+1}$ だから $\\int y\\,dy$ より小さく，一方 $y^2\\leqq u_k^2=u_{k+1}$ だから $\\int y^2\\,dy$ より大きい．こうして和を2つの曲線の下の面積で上下からはさみ，下からの評価が $\\frac13$ に近づけることを示す．"
   },
   "methods": [],
   "tags": [
@@ -32769,11 +32769,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "次のようにおく．\n\\[p(x)=\\dfrac{|f(x)|+f(x)}2,\\qquad q(x)=\\dfrac{|f(x)|-f(x)}2\\]\n$p,\\ q$ は $0\\leqq x\\leqq1$ で連続で，$p(x)\\geqq0$，$q(x)\\geqq0$ であり\n\\[f=p-q,\\qquad|f|=p+q\\]\nさらに\n\\[P(x)=\\int_0^xp(t)\\,dt,\\qquad Q(x)=\\int_0^xq(t)\\,dt\\]\nとおく．\\\\\n$P'=p$，$Q'=q$，$P(0)=Q(0)=0$，$P(x)\\geqq0$，$Q(x)\\geqq0$，$F=P+Q$ である．\\\\\nまた，条件から\n\\[P(1)=\\dfrac{3+1}2=2,\\qquad Q(1)=\\dfrac{3-1}2=1\\]\n\n\\textbf{$I$ の変形．}\n\\[\\begin{aligned}I&=\\int_0^1(p-q)(P+Q)\\,dx\\\\&=\\int_0^1(pP-qQ)\\,dx+J\\end{aligned}\\]\nここで $J=\\displaystyle\\int_0^1(pQ-qP)\\,dx$ である．\\\\\n$pP=\\Bigl(\\dfrac{P^2}2\\Bigr)'$，$qQ=\\Bigl(\\dfrac{Q^2}2\\Bigr)'$ なので\n\\[\\begin{aligned}\\int_0^1(pP-qQ)\\,dx&=\\dfrac{P(1)^2}2-\\dfrac{Q(1)^2}2\\\\&=2-\\dfrac12=\\dfrac32\\end{aligned}\\]\nまた $pQ+qP=(PQ)'$ なので\n\\[\\int_0^1(pQ+qP)\\,dx=P(1)Q(1)=2\\]\nこれを用いると，$J$ は次の2通りに書ける．\n\\[\\begin{aligned}J&=2-2\\int_0^1q(x)P(x)\\,dx\\\\J&=2\\int_0^1p(x)Q(x)\\,dx-2\\end{aligned}\\]\n$q(x)P(x)\\geqq0$，$p(x)Q(x)\\geqq0$ なので，2つの積分はどちらも $0$ 以上である．\\\\\nよって\n\\[-2\\leqq J\\leqq2\\]\n$I=\\dfrac32+J$ なので\n\\[-\\dfrac12\\leqq I\\leqq\\dfrac72\\]\n\n\\textbf{等号が成り立つ例．}\\\\\n$r=\\sqrt2-1$，$c=2(3+2\\sqrt2)$ とおき，$f_1(x)=c(x-r)$ を考える．$0<r<1$ である．\\\\\n$\\dfrac12-r=\\dfrac{3-2\\sqrt2}2$ なので\n\\[\\begin{aligned}\\int_0^1f_1\\,dx&=c\\Bigl(\\dfrac12-r\\Bigr)\\\\&=2(3+2\\sqrt2)\\cdot\\dfrac{3-2\\sqrt2}2\\\\&=1\\end{aligned}\\]\nまた $r^2=3-2\\sqrt2$，$(1-r)^2=6-4\\sqrt2$ なので\n\\[\\begin{aligned}\\int_0^1|f_1|\\,dx&=c\\Bigl(\\dfrac{r^2}2+\\dfrac{(1-r)^2}2\\Bigr)\\\\&=2(3+2\\sqrt2)\\cdot\\dfrac{3(3-2\\sqrt2)}2\\\\&=3\\end{aligned}\\]\nよって $f_1$ は条件をみたす．\\\\\n$0\\leqq x\\leqq r$ で $f_1\\leqq0$，$r\\leqq x\\leqq1$ で $f_1\\geqq0$ である．\\\\\nよって $0\\leqq x\\leqq r$ では $p=0$ より $P(x)=0$，$r\\leqq x\\leqq1$ では $q=0$ である．\\\\\nしたがって，すべての $x$ で $q(x)P(x)=0$ が成り立ち\n\\[J=2,\\quad I=\\dfrac72\\]\n\n次に $f_2(x)=f_1(1-x)=c(1-r-x)$ を考える．\\\\\n$u=1-x$ と置換すれば\n\\[\\int_0^1f_2\\,dx=\\int_0^1f_1\\,du=1,\\quad\\int_0^1|f_2|\\,dx=\\int_0^1|f_1|\\,du=3\\]\nなので，$f_2$ も条件をみたす．\\\\\n$0\\leqq x\\leqq1-r$ で $f_2\\geqq0$，$1-r\\leqq x\\leqq1$ で $f_2\\leqq0$ である．\\\\\nよって $0\\leqq x\\leqq1-r$ では $Q(x)=0$，$1-r\\leqq x\\leqq1$ では $p=0$ である．\\\\\nしたがって，すべての $x$ で $p(x)Q(x)=0$ が成り立ち\n\\[J=-2,\\quad I=-\\dfrac12\\]\n\n以上より，$I$ の最大値は $\\boldsymbol{\\dfrac72}$，最小値は $\\boldsymbol{-\\dfrac12}$．\n\n\\textbf{注．}$f$ が単調増加のとき（原題の状況）は，負の部分がすべて先にくるので，$I$ は最大値 $\\dfrac72$ をとる．"
+    "tex": "次のようにおく．\n\\[p(x)=\\dfrac{|f(x)|+f(x)}2,\\qquad q(x)=\\dfrac{|f(x)|-f(x)}2\\]\n$p,\\ q$ は $0\\leqq x\\leqq1$ で連続で，$p(x)\\geqq0$，$q(x)\\geqq0$ であり\n\\[f=p-q,\\qquad|f|=p+q\\]\nさらに\n\\[P(x)=\\int_0^xp(t)\\,dt,\\qquad Q(x)=\\int_0^xq(t)\\,dt\\]\nとおく．\\\\\n$P'=p$，$Q'=q$，$P(0)=Q(0)=0$，$P(x)\\geqq0$，$Q(x)\\geqq0$，$F=P+Q$ である．\\\\\nまた，条件から\n\\[P(1)=\\dfrac{3+1}2=2,\\qquad Q(1)=\\dfrac{3-1}2=1\\]\n\n\\textbf{$I$ の変形．}\n\\[\\begin{aligned}I&=\\int_0^1(p-q)(P+Q)\\,dx\\\\&=\\int_0^1(pP-qQ)\\,dx+J\\end{aligned}\\]\nここで $J=\\displaystyle\\int_0^1(pQ-qP)\\,dx$ である．\\\\\n$pP=\\Bigl(\\dfrac{P^2}2\\Bigr)'$，$qQ=\\Bigl(\\dfrac{Q^2}2\\Bigr)'$ なので\n\\[\\begin{aligned}\\int_0^1(pP-qQ)\\,dx&=\\dfrac{P(1)^2}2-\\dfrac{Q(1)^2}2\\\\&=2-\\dfrac12=\\dfrac32\\end{aligned}\\]\nまた $pQ+qP=(PQ)'$ なので\n\\[\\int_0^1(pQ+qP)\\,dx=P(1)Q(1)=2\\]\nこれを用いると，$J$ は次の2通りに書ける．\n\\[\\begin{aligned}J&=2-2\\int_0^1q(x)P(x)\\,dx\\\\J&=2\\int_0^1p(x)Q(x)\\,dx-2\\end{aligned}\\]\n$q(x)P(x)\\geqq0$，$p(x)Q(x)\\geqq0$ なので，2つの積分はどちらも $0$ 以上である．\\\\\nよって\n\\[-2\\leqq J\\leqq2\\]\n$I=\\dfrac32+J$ なので\n\\[-\\dfrac12\\leqq I\\leqq\\dfrac72\\]\n\n\\textbf{等号が成り立つ例．}\\\\\n$r=\\sqrt2-1$，$c=2(3+2\\sqrt2)$ とおき，$f_1(x)=c(x-r)$ を考える．$0<r<1$ である．\\\\\n$\\dfrac12-r=\\dfrac{3-2\\sqrt2}2$ なので\n\\[\\begin{aligned}\\int_0^1f_1\\,dx&=c\\Bigl(\\dfrac12-r\\Bigr)\\\\&=2(3+2\\sqrt2)\\cdot\\dfrac{3-2\\sqrt2}2\\\\&=1\\end{aligned}\\]\nまた $r^2=3-2\\sqrt2$，$(1-r)^2=6-4\\sqrt2$ なので\n\\[\\begin{aligned}\\int_0^1|f_1|\\,dx&=c\\Bigl(\\dfrac{r^2}2+\\dfrac{(1-r)^2}2\\Bigr)\\\\&=2(3+2\\sqrt2)\\cdot\\dfrac{3(3-2\\sqrt2)}2\\\\&=3\\end{aligned}\\]\nよって $f_1$ は条件をみたす．\\\\\n$0\\leqq x\\leqq r$ で $f_1\\leqq0$，$r\\leqq x\\leqq1$ で $f_1\\geqq0$ である．\\\\\nよって $0\\leqq x\\leqq r$ では $p=0$ より $P(x)=0$，$r\\leqq x\\leqq1$ では $q=0$ である．\\\\\nしたがって，すべての $x$ で $q(x)P(x)=0$ が成り立ち\n\\[J=2,\\quad I=\\dfrac72\\]\n\n次に $f_2(x)=f_1(1-x)=c(1-r-x)$ を考える．\\\\\n$u=1-x$ と置換すれば\n\\[\\int_0^1f_2\\,dx=\\int_0^1f_1\\,du=1,\\quad\\int_0^1|f_2|\\,dx=\\int_0^1|f_1|\\,du=3\\]\nなので，$f_2$ も条件をみたす．\\\\\n$0\\leqq x\\leqq1-r$ で $f_2\\geqq0$，$1-r\\leqq x\\leqq1$ で $f_2\\leqq0$ である．\\\\\nよって $0\\leqq x\\leqq1-r$ では $Q(x)=0$，$1-r\\leqq x\\leqq1$ では $p=0$ である．\\\\\nしたがって，すべての $x$ で $p(x)Q(x)=0$ が成り立ち\n\\[J=-2,\\quad I=-\\dfrac12\\]\n\n以上より，$I$ の最大値は $\\boldsymbol{\\dfrac72}$，最小値は $\\boldsymbol{-\\dfrac12}$．\n\n\\textbf{注．}$f$ が単調増加のときは，負の部分がすべて先にくるので，$I$ は最大値 $\\dfrac72$ をとる．"
    }
   ],
   "idea": {
-   "tex": "原題の核は「$F'(x)=|f(x)|$ なので，$f\\geqq0$ の部分では $fF=\\left(\\dfrac{F^2}2\\right)'$，$f<0$ の部分では $fF=-\\left(\\dfrac{F^2}2\\right)'$」．捻りでは $f$ の符号の変わり方を指定しない．$p=\\dfrac{|f|+f}2$，$q=\\dfrac{|f|-f}2$（ともに0以上の連続関数）と分け，それぞれの原始関数 $P,\\ Q$ を用いると $\\displaystyle\\int fF=\\left[\\frac{P^2-Q^2}2\\right]+\\int(pQ-qP)$．$\\displaystyle\\int(pQ+qP)=P(1)Q(1)$ と組み合わせて $\\displaystyle\\int qP\\geqq0$，$\\displaystyle\\int pQ\\geqq0$ から上下を評価する．等号は「負の部分がすべて先」「正の部分がすべて先」のとき．"
+   "tex": "核となるのは「$F'(x)=|f(x)|$ なので，$f\\geqq0$ の部分では $fF=\\left(\\dfrac{F^2}2\\right)'$，$f<0$ の部分では $fF=-\\left(\\dfrac{F^2}2\\right)'$」．$f$ の符号の変わり方は決まっていないので，$p=\\dfrac{|f|+f}2$，$q=\\dfrac{|f|-f}2$（ともに0以上の連続関数）と分け，それぞれの原始関数 $P,\\ Q$ を用いると $\\displaystyle\\int fF=\\left[\\frac{P^2-Q^2}2\\right]+\\int(pQ-qP)$．$\\displaystyle\\int(pQ+qP)=P(1)Q(1)$ と組み合わせて $\\displaystyle\\int qP\\geqq0$，$\\displaystyle\\int pQ\\geqq0$ から上下を評価する．等号は「負の部分がすべて先」「正の部分がすべて先」のとき．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -32823,7 +32823,7 @@
    }
   ],
   "idea": {
-   "tex": "原題の核は「山形の重み $1-|x-t|$ で $\\cos\\pi x$ を平均すると，積分区間の内部では $\\dfrac4{\\pi^2}\\cos\\pi t$ になり，端の近くだけ式が変わる」．$x\\leqq t$，$x\\geqq t$ の部分の原始関数 $U,\\ V$ を用意すると $g(t)=\\dfrac{2\\cos\\pi t}{\\pi^2}+(\\text{端点での }U,\\ V\\text{ の値})$ と一度に書ける．捻りでは積分区間の右端を $\\dfrac52$ にずらすので，$\\sin\\dfrac{5\\pi}2=1$ が残って1次の項 $\\dfrac{t-\\frac32}{\\pi}$ が現れ，極大点が $\\sin\\pi t=\\dfrac13$ で決まる．"
+   "tex": "核となるのは「山形の重み $1-|x-t|$ で $\\cos\\pi x$ を平均すると，積分区間の内部では $\\dfrac4{\\pi^2}\\cos\\pi t$ になり，端の近くだけ式が変わる」．$x\\leqq t$，$x\\geqq t$ の部分の原始関数 $U,\\ V$ を用意すると $g(t)=\\dfrac{2\\cos\\pi t}{\\pi^2}+(\\text{端点での }U,\\ V\\text{ の値})$ と一度に書ける．積分区間の右端が $\\dfrac52$ なので，$\\sin\\dfrac{5\\pi}2=1$ が残って1次の項 $\\dfrac{t-\\frac32}{\\pi}$ が現れ，極大点が $\\sin\\pi t=\\dfrac13$ で決まる．"
   },
   "grading": {
    "format": "lemma-input/1",

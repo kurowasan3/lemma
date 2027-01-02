@@ -9,7 +9,7 @@
 //     ・既存の利用者（記録がある・ログインしている）には自動では出さない。設定から開く
 import { LEVELS } from './catalog.js';
 
-export const FILE_VERSION = '0.71.0';
+export const FILE_VERSION = '0.71.1';
 export const OB_VERSION = 1;
 
 // 既習範囲の5つの状態。「一通り学習済み」と「得意」は別（学んだことと、解けることは違う）

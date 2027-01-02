@@ -1,5 +1,5 @@
 // 解説の表示の組み立て（DOM を使わない純粋な関数。tools/solution_stats.mjs からも読む）
-export const FILE_VERSION = '0.71.0';
+export const FILE_VERSION = '0.71.1';
 
 // 解説を読みやすく：文の終わりで改行し、∫・Σ・lim を大きく表示する
 export function bigOps(html) {
@@ -345,6 +345,10 @@ export function solutionSections(html) {
       sec = { head: num ? `(${num[1]})` : alt ? alt[1].trim() : '', kind: alt ? 'bekkai' : '', paren: !!(alt && t.startsWith('（')), lines: [] };
       secs.push(sec);
       if (num || alt) { ln.html = (num && keepB ? '<b>' : '') + t.slice((num || alt)[0].length); ln.sep = null; }
+      // 「(2)(3) …」「(2)，(3) …」のように続く番号をまとめた書き出しは，見出しも「(2)(3)」にする（v0.70.23）
+      for (let m2; num && (m2 = ln.html.match(/^[，,、\s]*[(（](\d+)[)）]\s*/)) && +m2[1] === next;) {
+        sec.head += `(${m2[1]})`; next++; ln.html = ln.html.slice(m2[0].length);
+      }
     }
     if (ln.html.trim()) sec.lines.push(ln);
     // 「（別解：…）」は閉じ括弧で枠を終え、続きは元の小問に戻す
