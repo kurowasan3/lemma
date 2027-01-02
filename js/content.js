@@ -5,7 +5,7 @@
 //       nums（数の組・順不同）/ choice（choices[0] が正解）/ sketch（概形を描いて自己評価）
 
 const T = String.raw;
-export const FILE_VERSION = '0.71.0';
+export const FILE_VERSION = '0.71.1';
 
 export const SUBJECTS = [
   { id: 'I', name: '数学I' },
@@ -277,6 +277,7 @@ $12$ を加えた6個のデータでは，和と2乗の和は
   { id: 'q07', cards: ['prob-rec'], level: 3, type: 'expr', vars: { n: [1, 15, 'int'] },
     q: T`正四面体の頂点 $A,B,C,D$ がある。点 $P$ は $A$ を出発し、1秒ごとに今いる頂点以外の3頂点のいずれかへ等確率で移る。$n$ 秒後に $P$ が $A$ にいる確率 $p_n$ を求めよ。`,
     ans: '1/4+(3/4)(-1/3)^n', prefix: 'p_n =',
+    ansTex: T`$\dfrac14+\dfrac34\left(-\dfrac13\right)^n$`,
     hints: [T`$n+1$ 秒後に $A$ にいるのは、$n$ 秒後に $A$ 以外にいて、そこから $A$ に移るとき。`, T`$p_{n+1}=\frac13(1-p_n)$。`, T`$p_{n+1}-\frac14=-\frac13\left(p_n-\frac14\right)$、$p_0=1$。`],
     sol: T`$n+1$ 秒後に $A$ にいるのは，$n$ 秒後に $A$ 以外の頂点にいて，次に $A$ へ移るときである．\\
 $A$ 以外にいる確率は $1-p_n$，そこから $A$ へ移る確率は $\dfrac13$ なので
@@ -648,6 +649,7 @@ $0\leqq a\leqq\dfrac12$ で減少，$\dfrac12\leqq a\leqq1$ で増加する．\\
   { id: 'q28', cards: ['maxmin-case'], level: 3, type: 'expr', vars: { a: [0.1, 4] },
     q: T`$0<a\le4$ とする。$f(x)=x^3-3ax\ \ (0\le x\le2)$ の最小値を $a$ の式で表せ。`,
     ans: '-2a*sqrt(a)',
+    ansTex: T`$-2a\sqrt{a}$`,
     hints: [T`$f'(x)=3(x^2-a)$。極小となる $x$ は？`, T`$x=\sqrt a$ で極小。$0<a\le4$ なら $\sqrt a\le2$。`, T`$f(\sqrt a)=a\sqrt a-3a\sqrt a$。`],
     sol: T`微分すると
 \[\begin{aligned}f'(x)&=3x^2-3a\\&=3(x+\sqrt a)(x-\sqrt a)\end{aligned}\]
@@ -1015,6 +1017,7 @@ $x$ から $x+dx$ の細い帯を回転させると，半径 $x$，高さ $\sin 
   { id: 'q51', cards: ['arc'], level: 2, type: 'num',
     q: T`曲線 $y=\dfrac{e^x+e^{-x}}{2}\ (0\le x\le1)$ の長さを求めよ。`,
     ans: '(e-1/e)/2',
+    ansTex: T`$\dfrac12\left(e-\dfrac1e\right)$`,
     hints: [T`$L=\int_0^1\sqrt{1+y'^2}\,dx$。`, T`$1+y'^2=\left(\frac{e^x+e^{-x}}{2}\right)^2$。`, T`根号が外れて $\int_0^1\frac{e^x+e^{-x}}{2}dx$。`],
     sol: T`$y=\dfrac{e^x+e^{-x}}{2}$ を微分すると
 \[y'=\dfrac{e^x-e^{-x}}{2}\]

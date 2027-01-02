@@ -940,7 +940,7 @@
    "tex": "$a$ を実数の定数とする．\n\\begin{enumerate}\n  \\item 命題 P「すべての実数 $x$ に対して，ある実数 $y$ が存在して $x^2-2axy+y^2<1$ が成り立つ」の否定を述べよ．\n  \\item 命題 P が真となる $a$ の範囲を求めよ．\n  \\item 命題 Q「ある実数 $y$ が存在して，すべての実数 $x$ に対して $x^2-2axy+y^2<1$ が成り立つ」は，どのような $a$ に対しても偽であることを示せ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 否定文　(2) $a\\leqq-1,\\ a\\geqq1$　(3) 証明"
+   "tex": "(1) 「ある実数 $x$ が存在して，すべての実数 $y$ に対して $x^2-2axy+y^2\\geqq1$ が成り立つ」　(2) $a\\leqq-1,\\ a\\geqq1$　(3) 証明"
   },
   "solutions": [
    {
@@ -1928,7 +1928,7 @@
    "tex": "実数 $a,b$ について，次の命題の真偽を答え，真なら証明し，偽なら反例を挙げよ．\n\\begin{enumerate}\n  \\item $a^2+b^2\\geqq2$ かつ $ab\\geqq1$ ならば $a+b\\geqq2$．\n  \\item $a^2+b^2\\leqq2$ かつ $a+b\\geqq2$ ならば $a=b=1$．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $a=b=-1$　(2) 証明"
+   "tex": "(1) 偽（反例 $a=b=-1$）　(2) 真（証明）"
   },
   "solutions": [
    {
@@ -2351,11 +2351,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 反例を1つあげればよい．\\\\\n$a=b=2,\\ c=3,\\ d=0$ とすると，$a\\geqq b\\geqq0$，$c\\geqq d\\geqq0$ をみたし，$a\\leqq c$ も成り立つ．\\\\\nしかし\n\\[a+b=4,\\qquad c+d=3\\]\nなので $a+b>c+d$ である．\\\\\nよって $a+b\\leqq c+d$ は必ずしも成立しない．$\\blacksquare$\n\n(2) $a=3,\\ b=0,\\ c=d=1$ とすると，条件 $a\\geqq b\\geqq0$，$c\\geqq d\\geqq0$ をみたし\n\\[ab=0\\leqq1=cd\\]\nである．しかし\n\\[a+b=3,\\qquad c+d=2\\]\nなので $a+b>c+d$ である．\\\\\nよって $a+b\\leqq c+d$ は必ずしも成立しない．$\\blacksquare$\n\n(3) $ab=0$ かどうかで場合分けする．\n\n(i) $ab=0$ のとき\\\\\n$a\\geqq b\\geqq0$ より $b=0$ である．\\\\\n$0\\leqq a\\leqq c$ と $d\\geqq0$ より\n\\[a^n+b^n=a^n\\leqq c^n\\leqq c^n+d^n\\]\n\n(ii) $ab>0$ のとき\\\\\n$c\\geqq a>0$ なので $c>0$ である．\\\\\n$ab\\leqq cd$ を $c$ で割ると\n\\[d\\geqq\\dfrac{ab}c\\]\n$t>0$ で関数\n\\[g(t)=t^n+\\Bigl(\\dfrac{ab}t\\Bigr)^n\\]\nを考える．微分すると\n\\[\\begin{aligned}g'(t)&=nt^{n-1}-n(ab)^nt^{-n-1}\\\\&=\\dfrac nt\\left\\{t^n-\\Bigl(\\dfrac{ab}t\\Bigr)^n\\right\\}\\end{aligned}\\]\n$t\\geqq\\sqrt{ab}$ のとき $t\\geqq\\dfrac{ab}t$ なので，$g'(t)\\geqq0$ である．\\\\\nよって $g(t)$ は $t\\geqq\\sqrt{ab}$ で増加する．\\\\\nまた，$a\\geqq b$ より $a^2\\geqq ab$ なので\n\\[c\\geqq a\\geqq\\sqrt{ab}\\]\nしたがって\n\\[\\begin{aligned}c^n+d^n&\\geqq c^n+\\Bigl(\\dfrac{ab}c\\Bigr)^n=g(c)\\\\&\\geqq g(a)\\\\&=a^n+\\Bigl(\\dfrac{ab}a\\Bigr)^n=a^n+b^n\\end{aligned}\\]\n\n以上より，すべての正の整数 $n$ に対して $a^n+b^n\\leqq c^n+d^n$ である．$\\blacksquare$"
+    "tex": "(1) 反例を1つあげればよい．\\\\\n$a=b=2,\\ c=3,\\ d=0$ とすると，$a\\geqq b\\geqq0$，$c\\geqq d\\geqq0$ をみたし，$a\\leqq c$ も成り立つ．\\\\\nしかし\n\\[a+b=4,\\qquad c+d=3\\]\nなので $a+b>c+d$ である．\\\\\nよって $a+b\\leqq c+d$ は必ずしも成立しない．$\\blacksquare$\n\n(2) $a=3,\\ b=0,\\ c=d=1$ とすると，条件 $a\\geqq b\\geqq0$，$c\\geqq d\\geqq0$ をみたし\n\\[ab=0\\leqq1=cd\\]\nである．しかし\n\\[a+b=3,\\qquad c+d=2\\]\nなので $a+b>c+d$ である．\\\\\nよって $a+b\\leqq c+d$ は必ずしも成立しない．$\\blacksquare$\n\n(3) $ab=0$ かどうかで場合分けする．\n\n(i) $ab=0$ のとき\\\\\n$a\\geqq b\\geqq0$ より $b=0$ である．\\\\\n$0\\leqq a\\leqq c$ と $d\\geqq0$ より\n\\[a^n+b^n=a^n\\leqq c^n\\leqq c^n+d^n\\]\n\n(ii) $ab>0$ のとき\\\\\n$c\\geqq a>0$ なので $c>0$ である．\\\\\n$ab\\leqq cd$ を $c$ で割ると\n\\[d\\geqq\\dfrac{ab}c\\]\n$d'=\\dfrac{ab}c$ とおくと，$d\\geqq d'>0$ より ${d'}^n\\leqq d^n$ である．\\\\\n$A=a^n,\\ B=b^n,\\ C=c^n$ とおくと\n\\[{d'}^n=\\dfrac{a^nb^n}{c^n}=\\dfrac{AB}C\\]\nまた $c\\geqq a\\geqq b>0$ より $C\\geqq A\\geqq B>0$ である．\\\\\nよって\n\\[\\begin{aligned}C+\\dfrac{AB}C-A-B&=\\dfrac{C^2-(A+B)C+AB}C\\\\&=\\dfrac{(C-A)(C-B)}C\\\\&\\geqq0\\end{aligned}\\]\nしたがって\n\\[\\begin{aligned}c^n+d^n&\\geqq C+{d'}^n\\\\&=C+\\dfrac{AB}C\\\\&\\geqq A+B\\\\&=a^n+b^n\\end{aligned}\\]\n\n以上より，すべての正の整数 $n$ に対して $a^n+b^n\\leqq c^n+d^n$ である．$\\blacksquare$"
    }
   ],
   "idea": {
-   "tex": "$d\\geqq\\frac{ab}c$ と下から抑え，$g(t)=t^n+\\left(\\frac{ab}t\\right)^n$ が $t\\geqq\\sqrt{ab}$ で増加することを使う．"
+   "tex": "$d\\geqq\\frac{ab}c$ と下から抑え，$C=c^n$，$A=a^n$，$B=b^n$ とおいて $C+\\frac{AB}C-A-B=\\frac{(C-A)(C-B)}C\\geqq0$ を使う．"
   },
   "methods": [],
   "tags": [
@@ -2827,7 +2827,7 @@
   "theme": "それぞれ1次の関数のマックスミン",
   "topic": "それぞれ1次の関数のマックスミン",
   "statement": {
-   "tex": "変数 $x,y,u,v$ は0以上の実数で，$x+y=1$，$u+v=1$ をみたして変化する．\n\\[f=2xu-xv-yu+3yv\\]\n\\begin{enumerate}\n  \\item $f$ のとり得る値の最大値と最小値を求めよ．\n  \\item 次の2条件がともに成り立つような $k$ の値を求めよ．\n  \\begin{enumerate}\n    \\item 適当な $x,y$ の値をとれば，$u,v$ の値をどのように決めても $f\\geqq k$ となる．\n    \\item 適当な $u,v$ の値をとれば，$x,y$ の値をどのように決めても $f\\leqq k$ となる．\n  \\end{enumerate}\n\\end{enumerate}"
+   "tex": "変数 $x,y,u,v$ は0以上の実数で，$x+y=1$，$u+v=1$ をみたして変化する．\n\\[f=2xu-xv-yu+3yv\\]\n\\begin{enumerate}\n  \\item $f$ のとり得る値の最大値と最小値を求めよ．\n  \\item 次の2条件 (a)，(b) がともに成り立つような $k$ の値を求めよ．\n  \\begin{enumerate}[label=(\\alph*)]\n    \\item 適当な $x,y$ の値をとれば，$u,v$ の値をどのように決めても $f\\geqq k$ となる．\n    \\item 適当な $u,v$ の値をとれば，$x,y$ の値をどのように決めても $f\\leqq k$ となる．\n  \\end{enumerate}\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) 最大値 $3$，最小値 $-1$　(2) $k=\\dfrac57$"

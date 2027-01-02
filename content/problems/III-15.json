@@ -528,7 +528,7 @@
    "tex": "$a_1=1$，$a_{n+1}=(3a_n$ を7で割った余り$)$ で数列 $\\{a_n\\}$ を定める．\n\\begin{enumerate}\n  \\item $a_1,\\dots,a_7$ を求め，周期を答えよ．\n  \\item $\\displaystyle\\sum_{n=1}^\\infty\\frac{a_n}{2^n}$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) 周期6　(2) $\\frac{19}9$"
+   "tex": "(1) $a_1,\\dots,a_7=1,3,2,6,4,5,1$，周期6　(2) $\\frac{19}9$"
   },
   "solutions": [
    {
@@ -1865,7 +1865,7 @@
    "tex": "次の極限を求めよ．\n\\begin{enumerate}\n  \\item $\\displaystyle\\lim_{n\\to\\infty}\\frac{3^{2n+1}+2^n}{9^n+3^{n+1}}$\n  \\item $0<\\theta<\\frac\\pi2$ のとき $\\displaystyle\\lim_{n\\to\\infty}\\frac{\\sin^n\\theta-\\cos^n\\theta}{\\sin^n\\theta+\\cos^n\\theta}$（$\\theta$ の値で場合分けせよ）\n  \\item $0\\leqq a\\leqq b\\leqq c$，$c>0$ のとき $\\displaystyle\\lim_{n\\to\\infty}(a^n+b^n+c^n)^{\\frac1n}$\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $3$　(2) $1，\\ 0，\\ -1$　(3) $c$"
+   "tex": "(1) $3$　(2) $\\frac\\pi4<\\theta<\\frac\\pi2$ のとき $1$，$\\theta=\\frac\\pi4$ のとき $0$，$0<\\theta<\\frac\\pi4$ のとき $-1$　(3) $c$"
   },
   "solutions": [
    {
@@ -2146,7 +2146,7 @@
    "tex": "次の各数列 $\\{a_n\\}$ について，極限 $\\displaystyle\\lim_{n\\to\\infty}\\frac{a_2+a_4+\\cdots+a_{2n}}{a_1+a_2+\\cdots+a_n}$ を調べよ．\n\\begin{enumerate}\n  \\item $a_n=cr^n$（$c>0,\\ r>0$）\n  \\item $a_n=\\dfrac1{n(n+1)}$（$\\displaystyle\\sum_{k=1}^\\infty\\frac{(-1)^{k-1}}k=\\log2$ は用いてよい）\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $0<r<1，\\ \\dfrac r{1+r}，\\ r=1，\\ 1，\\ r>1，\\ \\infty$　(2) $1-\\log2$"
+   "tex": "(1) $0<r<1$ のとき $\\dfrac r{1+r}$，$r=1$ のとき $1$，$r>1$ のとき $\\infty$（発散）　(2) $1-\\log2$"
   },
   "solutions": [
    {
@@ -5440,11 +5440,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $f'(x)=-\\dfrac2{x^3}$ である．\\\\\n点 $(a_n,f(a_n))$ における接線は\n\\[y=f'(a_n)(x-a_n)+f(a_n)\\]\n$y=0$ とおくと\n\\[\\begin{aligned}a_{n+1}&=a_n-\\dfrac{f(a_n)}{f'(a_n)}\\\\&=a_n-\\dfrac{\\frac1{a_n^2}-3}{-\\frac2{a_n^3}}\\\\&=a_n+\\dfrac{a_n-3a_n^3}2\\end{aligned}\\]\nよって $\\boldsymbol{a_{n+1}=\\dfrac{3a_n-3a_n^3}2}$．\n\n(2) $g(x)=\\dfrac{3x-3x^3}2$ とおく．\\\\\n$0<x<\\alpha$ では $x^2<\\dfrac13$ なので\n\\[g'(x)=\\dfrac{3-9x^2}2>0\\]\nまた $\\alpha^2=\\dfrac13$ より\n\\[g(\\alpha)=\\dfrac{3\\alpha(1-\\alpha^2)}2=\\dfrac{3\\alpha}2\\cdot\\dfrac23=\\alpha\\]\n帰納法で示す．$a_1=\\dfrac12<\\alpha$ である．\\\\\n$\\dfrac12\\leqq a_n<\\alpha$ とする．$g$ は増加なので\n\\[a_{n+1}=g(a_n)<g(\\alpha)=\\alpha\\]\nまた $1-3a_n^2>0$ なので\n\\[a_{n+1}-a_n=\\dfrac{a_n(1-3a_n^2)}2>0\\]\nよって $a_{n+1}>a_n\\geqq\\dfrac12$ である．\\\\\n以上より，すべての $n$ で $\\dfrac12\\leqq a_n<\\alpha$ かつ $a_n<a_{n+1}$ である．$\\blacksquare$\n\n$\\{a_n\\}$ は単調増加で上に有界なので収束する．\\\\\n極限を $\\beta$ とすると，$\\dfrac12\\leqq\\beta\\leqq\\alpha$ で，漸化式より $\\beta=g(\\beta)$ なので\n\\[\\begin{aligned}2\\beta&=3\\beta-3\\beta^3\\\\\\beta(3\\beta^2-1)&=0\\end{aligned}\\]\n$\\beta\\geqq\\dfrac12$ より $\\boldsymbol{\\beta=\\dfrac1{\\sqrt3}}$．\n\n(3) $d=\\alpha-a_n$ とおくと，(2) より $0<d$ である．\\\\\n$a_{n+1}=g(a_n)$，$\\alpha=g(\\alpha)$ なので\n\\[\\begin{aligned}\\alpha-a_{n+1}&=g(\\alpha)-g(a_n)\\\\&=\\dfrac32(\\alpha-a_n)-\\dfrac32(\\alpha^3-a_n^3)\\\\&=\\dfrac32(\\alpha-a_n)\\bigl\\{1-(\\alpha^2+\\alpha a_n+a_n^2)\\bigr\\}\\end{aligned}\\]\n$\\alpha^2=\\dfrac13$，$a_n=\\alpha-d$ を代入すると\n\\[\\begin{aligned}\\alpha^2+\\alpha a_n+a_n^2&=\\alpha^2+\\alpha(\\alpha-d)+(\\alpha-d)^2\\\\&=3\\alpha^2-3\\alpha d+d^2\\\\&=1-3\\alpha d+d^2\\end{aligned}\\]\nよって\n\\[\\begin{aligned}\\alpha-a_{n+1}&=\\dfrac32d(3\\alpha d-d^2)\\\\&=\\dfrac32d^2(3\\alpha-d)\\end{aligned}\\]\n$0<d<\\alpha<3\\alpha$ なので，これは正である．\\\\\nまた $3\\alpha-d<3\\alpha=\\sqrt3$ なので\n\\[0<\\alpha-a_{n+1}<\\dfrac{3\\sqrt3}2d^2=\\dfrac{3\\sqrt3}2(\\alpha-a_n)^2\\]\n$\\blacksquare$"
+    "tex": "(1) $f'(x)=-\\dfrac2{x^3}$ である．\\\\\n点 $(a_n,f(a_n))$ における接線は\n\\[y=f'(a_n)(x-a_n)+f(a_n)\\]\n$y=0$ とおくと\n\\[\\begin{aligned}a_{n+1}&=a_n-\\dfrac{f(a_n)}{f'(a_n)}\\\\&=a_n-\\dfrac{\\frac1{a_n^2}-3}{-\\frac2{a_n^3}}\\\\&=a_n+\\dfrac{a_n-3a_n^3}2\\end{aligned}\\]\nよって $\\boldsymbol{a_{n+1}=\\dfrac{3a_n-3a_n^3}2}$．\n\n(2) $g(x)=\\dfrac{3x-3x^3}2$ とおく．\\\\\n$0<x<\\alpha$ では $x^2<\\dfrac13$ なので\n\\[g'(x)=\\dfrac{3-9x^2}2>0\\]\nまた $\\alpha^2=\\dfrac13$ より\n\\[g(\\alpha)=\\dfrac{3\\alpha(1-\\alpha^2)}2=\\dfrac{3\\alpha}2\\cdot\\dfrac23=\\alpha\\]\n帰納法で示す．$a_1=\\dfrac12<\\alpha$ である．\\\\\n$\\dfrac12\\leqq a_n<\\alpha$ とする．$g$ は増加なので\n\\[a_{n+1}=g(a_n)<g(\\alpha)=\\alpha\\]\nまた $1-3a_n^2>0$ なので\n\\[a_{n+1}-a_n=\\dfrac{a_n(1-3a_n^2)}2>0\\]\nよって $a_{n+1}>a_n\\geqq\\dfrac12$ である．\\\\\n以上より，すべての $n$ で $\\dfrac12\\leqq a_n<\\alpha$ かつ $a_n<a_{n+1}$ である．$\\blacksquare$\n\n次に極限を求める．\\\\\n$g'(x)=\\dfrac{3-9x^2}2$ は $x>0$ で減少するので，$\\dfrac12\\leqq x\\leqq\\alpha$ では\n\\[0\\leqq g'(x)\\leqq g'\\Bigl(\\dfrac12\\Bigr)=\\dfrac38\\]\n平均値の定理より，$a_n<c_n<\\alpha$ をみたす $c_n$ があって\n\\[\\begin{aligned}\\alpha-a_{n+1}&=g(\\alpha)-g(a_n)\\\\&=g'(c_n)(\\alpha-a_n)\\end{aligned}\\]\n$\\dfrac12\\leqq c_n<\\alpha$ と $\\alpha-a_{n+1}>0$ より\n\\[0<\\alpha-a_{n+1}\\leqq\\dfrac38(\\alpha-a_n)\\]\nこれをくり返し用いると\n\\[0<\\alpha-a_n\\leqq\\Bigl(\\dfrac38\\Bigr)^{n-1}(\\alpha-a_1)\\]\n$n\\to\\infty$ のとき右辺は $0$ に近づくので，はさみうちの原理より\n\\[\\boldsymbol{\\lim_{n\\to\\infty}a_n=\\alpha=\\dfrac1{\\sqrt3}}\\]\n\n(3) $d=\\alpha-a_n$ とおくと，(2) より $0<d$ である．\\\\\n$a_{n+1}=g(a_n)$，$\\alpha=g(\\alpha)$ なので\n\\[\\begin{aligned}\\alpha-a_{n+1}&=g(\\alpha)-g(a_n)\\\\&=\\dfrac32(\\alpha-a_n)-\\dfrac32(\\alpha^3-a_n^3)\\\\&=\\dfrac32(\\alpha-a_n)\\bigl\\{1-(\\alpha^2+\\alpha a_n+a_n^2)\\bigr\\}\\end{aligned}\\]\n$\\alpha^2=\\dfrac13$，$a_n=\\alpha-d$ を代入すると\n\\[\\begin{aligned}\\alpha^2+\\alpha a_n+a_n^2&=\\alpha^2+\\alpha(\\alpha-d)+(\\alpha-d)^2\\\\&=3\\alpha^2-3\\alpha d+d^2\\\\&=1-3\\alpha d+d^2\\end{aligned}\\]\nよって\n\\[\\begin{aligned}\\alpha-a_{n+1}&=\\dfrac32d(3\\alpha d-d^2)\\\\&=\\dfrac32d^2(3\\alpha-d)\\end{aligned}\\]\n$0<d<\\alpha<3\\alpha$ なので，これは正である．\\\\\nまた $3\\alpha-d<3\\alpha=\\sqrt3$ なので\n\\[0<\\alpha-a_{n+1}<\\dfrac{3\\sqrt3}2d^2=\\dfrac{3\\sqrt3}2(\\alpha-a_n)^2\\]\n$\\blacksquare$"
    }
   ],
   "idea": {
-   "tex": "$f(x)=\\frac1{x^2}-3$ にニュートン法を使うと漸化式に割り算が現れない．増加・有界で収束を示し，不動点との差を因数分解して「差の2乗」でおさえる（2次収束）．"
+   "tex": "$f(x)=\\frac1{x^2}-3$ にニュートン法を使うと漸化式に割り算が現れない．不動点との差が一定の比 $\\frac38$ 以下で縮むことから収束を示し，不動点との差を因数分解して「差の2乗」でおさえる（2次収束）．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -9096,7 +9096,7 @@
    }
   ],
   "idea": {
-   "tex": "最高位の数字が1 $\\iff$ $\\log_{10}$ の小数部分が $\\log_{10}2$ 未満．$2^{\\sqrt k}$ では「$\\sqrt k\\log_{10}2\\in[j,\\,j+\\log_{10}2)$」が「$\\sqrt k\\in\\left[\\frac j c,\\,\\frac jc+1\\right)$」（$c=\\log_{10}2$）となり，$k$ の範囲は長さ $\\frac{2j}c+1$ の区間．区間内の整数の個数を $\\pm1$ の誤差でおさえて和をとり，はさみうちで極限を出す．原題の「桁数を固定した中での割合」を，$k\\leqq N$ 全体での割合（途中で切れる区間の処理が必要）に変えた．"
+   "tex": "最高位の数字が1 $\\iff$ $\\log_{10}$ の小数部分が $\\log_{10}2$ 未満．$2^{\\sqrt k}$ では「$\\sqrt k\\log_{10}2\\in[j,\\,j+\\log_{10}2)$」が「$\\sqrt k\\in\\left[\\frac j c,\\,\\frac jc+1\\right)$」（$c=\\log_{10}2$）となり，$k$ の範囲は長さ $\\frac{2j}c+1$ の区間．区間内の整数の個数を $\\pm1$ の誤差でおさえて和をとり，はさみうちで極限を出す．$k\\leqq N$ 全体での割合を考えるので，途中で切れる区間の処理が必要になる．"
   },
   "methods": [],
   "tags": [
@@ -9486,7 +9486,7 @@
    }
   ],
   "idea": {
-   "tex": "$P(x)$ が弧 $I$ に入る条件を $u=f(x)$ の小数部分の条件に直し，$x$ の長さを $u$ の積分 $\\int\\frac{du}{f'(x)}$ として周期ごとに評価する．原題の $f$ は整数係数の2次式で，区間 $[k,k+1]$ 上の $f'$ がほぼ一定であることを使ったが，ここでは $f(x)=2^x$ で区間内の $f'$ が2倍も変わるため，各周期の寄与 $\\frac{\\ell}{u\\log2}$ を足し合わせた和 $\\sum\\frac1m$ と $\\log2$ の比較が必要になる．"
+   "tex": "$P(x)$ が弧 $I$ に入る条件を $u=f(x)$ の小数部分の条件に直し，$x$ の長さを $u$ の積分 $\\int\\frac{du}{f'(x)}$ として周期ごとに評価する．$f'$ が区間 $[k,k+1]$ 上でほぼ一定なら簡単だが， $f(x)=2^x$ で区間内の $f'$ が2倍も変わるため，各周期の寄与 $\\frac{\\ell}{u\\log2}$ を足し合わせた和 $\\sum\\frac1m$ と $\\log2$ の比較が必要になる．"
   },
   "methods": [],
   "tags": [
@@ -9532,7 +9532,7 @@
    }
   ],
   "idea": {
-   "tex": "動く円板 F（半径 $r$）の中心の置ける範囲 $K$ は「$\\mathrm A$，$\\mathrm B$ からの距離がともに $1+r$ 以上」で，点 P が覆われる $\\iff$ P から $K$ の点までの距離が $r$ 以下．原題の「2円に同時に接して入り込む位置」は中心 $\\mathrm C(0,h)$ で，三角形 ABC の中の点からは $K$ への最短距離が PC に等しい（線分 PQ が辺 AC を横切る点で三角不等式）．三角形の外では A か B から放射状に押し出した点が $K$ に入る．すき間は三角形から3つの扇形を除いた形で，$r\\to0$ では $\\tan\\alpha-\\alpha$ を $\\tan$ の多項式ではさむ評価が効く．"
+   "tex": "動く円板 F（半径 $r$）の中心の置ける範囲 $K$ は「$\\mathrm A$，$\\mathrm B$ からの距離がともに $1+r$ 以上」で，点 P が覆われる $\\iff$ P から $K$ の点までの距離が $r$ 以下．F が2円に同時に接して入り込む位置の中心を $\\mathrm C(0,h)$ とすると，三角形 ABC の中の点からは $K$ への最短距離が PC に等しい（線分 PQ が辺 AC を横切る点で三角不等式）．三角形の外では A か B から放射状に押し出した点が $K$ に入る．すき間は三角形から3つの扇形を除いた形で，$r\\to0$ では $\\tan\\alpha-\\alpha$ を $\\tan$ の多項式ではさむ評価が効く．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -9835,7 +9835,7 @@
    }
   ],
   "idea": {
-   "tex": "$f_n(x)=\\dfrac1{(2-x)^n}+\\dfrac{(-1)^{n-1}}{(2+x)^n}$ に重み $(1-x)^{n-1}$ をかけた積分 $I_n$ は，$\\log3$ の級数の部分和の余りを表す．原題では $f_n'=nf_{n+1}$ を使った部分積分で漸化式を作るが，捻りでは $u=\\dfrac{1-x}{2-x}$，$v=\\dfrac{1-x}{2+x}$ と置換すると $I_n=\\displaystyle\\int_0^{1/2}u^{n-1}\\Bigl(\\frac1{1-u}+\\frac{(-1)^{n-1}}{1+u}\\Bigr)du$ になり，余りが等比数列の和の余りとして見える．$\\dfrac1{1-u^2}$ を区間の端の値 $\\dfrac43$ で近似し，その誤差を評価して，余りがどれだけ速く $0$ に近づくかを求める．"
+   "tex": "$f_n(x)=\\dfrac1{(2-x)^n}+\\dfrac{(-1)^{n-1}}{(2+x)^n}$ に重み $(1-x)^{n-1}$ をかけた積分 $I_n$ は，$\\log3$ の級数の部分和の余りを表す．$f_n'=nf_{n+1}$ を使った部分積分で漸化式を作ることもできるが， $u=\\dfrac{1-x}{2-x}$，$v=\\dfrac{1-x}{2+x}$ と置換すると $I_n=\\displaystyle\\int_0^{1/2}u^{n-1}\\Bigl(\\frac1{1-u}+\\frac{(-1)^{n-1}}{1+u}\\Bigr)du$ になり，余りが等比数列の和の余りとして見える．$\\dfrac1{1-u^2}$ を区間の端の値 $\\dfrac43$ で近似し，その誤差を評価して，余りがどれだけ速く $0$ に近づくかを求める．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -9884,7 +9884,7 @@
    }
   ],
   "idea": {
-   "tex": "複素数 $w=a+bi$ の $|a|+|b|$ は $|w|\\bigl(|\\cos\\varphi|+|\\sin\\varphi|\\bigr)$（$\\varphi$ は偏角）で，摂動 $v$ を加えたときの変化は三角不等式で $2|v|$ 以下に抑えられる．原題は主要項が純虚数で絶対値の計算が単純だったが，捻りでは主要項 $k\\gamma^k$ が回転するため，係数 $|\\cos kh|+|\\sin kh|$ が周期 $N$ で振動する．周期数列 $c_k$ の平均 $C$ からのずれの部分和が有界であることをアーベルの変形（$\\sum k(D_k-D_{k-1})$）で使えば，$\\frac1{n^2}\\sum kc_k\\to\\frac C2$ が得られる．$C$ は 積和公式で隣り合う項を打ち消し合わせて閉じた形になる．"
+   "tex": "複素数 $w=a+bi$ の $|a|+|b|$ は $|w|\\bigl(|\\cos\\varphi|+|\\sin\\varphi|\\bigr)$（$\\varphi$ は偏角）で，摂動 $v$ を加えたときの変化は三角不等式で $2|v|$ 以下に抑えられる．主要項 $k\\gamma^k$ が回転するため，係数 $|\\cos kh|+|\\sin kh|$ が周期 $N$ で振動する．周期数列 $c_k$ の平均 $C$ からのずれの部分和が有界であることをアーベルの変形（$\\sum k(D_k-D_{k-1})$）で使えば，$\\frac1{n^2}\\sum kc_k\\to\\frac C2$ が得られる．$C$ は 積和公式で隣り合う項を打ち消し合わせて閉じた形になる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -10471,7 +10471,7 @@
    }
   ],
   "idea": {
-   "tex": "$a_n=(\\alpha^n-1)(\\beta^n-1)=q^n-(\\alpha^n+\\beta^n)+1$ は $\\alpha^n+\\beta^n$ の3項間漸化式から整数．比の極限は $a_n$ の中で最も速く大きくなる項で決まり，$|\\alpha|,|\\beta|$ が1をはさむかどうかで「$q^n$」「定数1」「大きい方の解 $\\gamma$ の $n$ 乗」のどれが支配的かが分かれる．後者では $|q|=|\\gamma||\\beta|<|\\gamma|$ なので，$|\\gamma|$ の上限から $q$ の候補が有限個にしぼられ，$\\gamma\\pm\\dfrac{|q|}\\gamma$ の単調性で $p$ が決まる．原題の「絶対値の極限が黄金比となる $(p,q)$」を「符号つきの極限が整数でない値全体（$|L|<3$）」に変えた．"
+   "tex": "$a_n=(\\alpha^n-1)(\\beta^n-1)=q^n-(\\alpha^n+\\beta^n)+1$ は $\\alpha^n+\\beta^n$ の3項間漸化式から整数．比の極限は $a_n$ の中で最も速く大きくなる項で決まり，$|\\alpha|,|\\beta|$ が1をはさむかどうかで「$q^n$」「定数1」「大きい方の解 $\\gamma$ の $n$ 乗」のどれが支配的かが分かれる．後者では $|q|=|\\gamma||\\beta|<|\\gamma|$ なので，$|\\gamma|$ の上限から $q$ の候補が有限個にしぼられ，$\\gamma\\pm\\dfrac{|q|}\\gamma$ の単調性で $p$ が決まる．こうして，極限が整数でない値になる場合（$|L|<3$）をすべて求める．"
   },
   "methods": [],
   "tags": [
@@ -10861,11 +10861,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) まず一般に $q\\geqq0$ とし，下側の辺が $x$ 軸上，左側の辺が直線 $x=q$ 上にある長方形\n\\[q\\leqq x\\leqq r,\\quad 0\\leqq y\\leqq h\\qquad(r>q,\\ h>0)\\]\nを考える．\\\\\n$e^{-x^2}$ は $x\\geqq0$ で減少する．\\\\\nよって，この長方形が $D$ に含まれる条件は，$q\\leqq x\\leqq r$ のすべての $x$ で $h\\leqq e^{-x^2}$，すなわち\n\\[h\\leqq e^{-r^2}\\]\nである．\\\\\nしたがって，右端を $r$ に固定したときの面積の最大値は $(r-q)e^{-r^2}$ で，高さ $h=e^{-r^2}$ のときに限り達成される．\\\\\nそこで\n\\[\\varphi_q(r)=(r-q)e^{-r^2}\\quad(r>q)\\]\nとおくと\n\\[\\begin{aligned}\\varphi_q'(r)&=e^{-r^2}-2r(r-q)e^{-r^2}\\\\&=e^{-r^2}\\{1-2r(r-q)\\}\\\\&=-2e^{-r^2}\\left(r^2-qr-\\dfrac12\\right)\\end{aligned}\\]\n$r^2-qr-\\dfrac12=0$ の解は\n\\[r=\\dfrac{q\\pm\\sqrt{q^2+2}}2\\]\nで，1つは負である．もう1つを\n\\[\\psi(q)=\\dfrac{q+\\sqrt{q^2+2}}2\\]\nとおく．$\\sqrt{q^2+2}>q$ より $\\psi(q)>q$ である．\\\\\n$q<r<\\psi(q)$ で $\\varphi_q'(r)>0$，$r>\\psi(q)$ で $\\varphi_q'(r)<0$ となる．\\\\\nよって $\\varphi_q$ は $r=\\psi(q)$ でただ1つの最大値をとる．\\\\\nゆえに，面積最大の長方形は，右端 $r=\\psi(q)$，高さ $e^{-\\psi(q)^2}$ のものただ1つである．\n\n$R_1$ は $q=0$ の場合である（左側の辺が $y$ 軸上）．\\\\\n$n\\geqq2$ のときは，左側の辺が $R_{n-1}$ の右側の辺（$x=p_{n-1}$，$0\\leqq y\\leqq e^{-p_{n-1}^2}$）上にあることが条件である．\\\\\n$q=p_{n-1}$ として上で得た最大の長方形の高さ $e^{-\\psi(p_{n-1})^2}$ は，$\\psi(p_{n-1})>p_{n-1}$ より $e^{-p_{n-1}^2}$ より小さい．\\\\\nよって，その左側の辺は確かに $R_{n-1}$ の右側の辺上にある．\\\\\n高さの上限が加わっても，この長方形は除かれないので，面積最大のものは同じくただ1つである．\\\\\n以上の帰納的な議論により，$R_1,R_2,\\dots$ はただ1通りに定まり\n\\[\\boldsymbol{p_n=\\dfrac{p_{n-1}+\\sqrt{p_{n-1}^{\\,2}+2}}2}\\qquad(n\\geqq1,\\ p_0=0)\\]\n特に $p_n>p_{n-1}\\geqq0$，$p_1=\\dfrac{\\sqrt2}2$ で\n\\[a_n=(p_n-p_{n-1})e^{-p_n^2}\\]\n\n次に等式を示す．\\\\\n$p=p_{n-1}$，$s=\\sqrt{p^2+2}$ とおくと，$p_n=\\dfrac{p+s}2$，$s^2=p^2+2$ である．\\\\\nよって\n\\[\\begin{aligned}4p_n^{\\,2}&=p^2+2ps+s^2\\\\&=2p^2+2ps+2\\end{aligned}\\]\nなので\n\\[\\begin{aligned}p_n^{\\,2}-p^2&=\\dfrac{2p^2+2ps+2}4-p^2\\\\&=\\dfrac{ps-p^2+1}{2}\\end{aligned}\\]\n一方\n\\[\\begin{aligned}1-\\dfrac1{4p_n^{\\,2}}&=1-\\dfrac1{2(p^2+ps+1)}\\\\&=\\dfrac{2p^2+2ps+1}{2(p^2+ps+1)}\\end{aligned}\\]\nここで\n\\[\\begin{aligned}(ps-p^2+1)(p^2+ps+1)&=(ps+1)^2-p^4\\\\&=p^2s^2+2ps+1-p^4\\\\&=p^2(p^2+2)+2ps+1-p^4\\\\&=2p^2+2ps+1\\end{aligned}\\]\nなので\n\\[\\dfrac{ps-p^2+1}2=\\dfrac{2p^2+2ps+1}{2(p^2+ps+1)}\\]\nよって\n\\[p_n^{\\,2}-p_{n-1}^{\\,2}=1-\\dfrac1{4p_n^{\\,2}}\\]\n\n(2) $k\\geqq1$ に対して\n\\[d_k=p_k^{\\,2}-p_{k-1}^{\\,2}=1-\\dfrac1{4p_k^{\\,2}}\\]\nとおく．\\\\\n$p_k\\geqq p_1=\\dfrac{\\sqrt2}2$ より $4p_k^{\\,2}\\geqq2$ なので\n\\[\\dfrac12\\leqq d_k<1\\]\n$p_0=0$ だから\n\\[p_n^{\\,2}=\\sum_{k=1}^n d_k\\]\nよって\n\\[\\dfrac n2\\leqq p_n^{\\,2}<n\\]\nこれで右側の不等式が示せた．\n\n次に，$p_k^{\\,2}\\geqq\\dfrac k2$ を $d_k$ に戻す．\\\\\n$4p_k^{\\,2}\\geqq2k$ なので\n\\[d_k\\geqq1-\\dfrac1{2k}\\]\nよって\n\\[p_n^{\\,2}\\geqq\\sum_{k=1}^n\\left(1-\\dfrac1{2k}\\right)=n-\\dfrac12\\sum_{k=1}^n\\dfrac1k\\]\n$k\\geqq2$ のとき，$k-1\\leqq x\\leqq k$ で $\\dfrac1x\\geqq\\dfrac1k$ だから\n\\[\\dfrac1k\\leqq\\int_{k-1}^k\\dfrac{dx}x\\]\nしたがって\n\\[\\sum_{k=1}^n\\dfrac1k\\leqq1+\\int_1^n\\dfrac{dx}x=1+\\log n\\]\nこれは $n=1$ でも成り立つ．\\\\\n以上より\n\\[n-\\dfrac{1+\\log n}2\\leqq p_n^{\\,2}<n\\]\n\n次に極限を求める．\\\\\n$t>0$ で $(t-\\log t)'=1-\\dfrac1t$ なので，$t-\\log t$ は $t=1$ で最小値 $1$ をとる．\\\\\nよって $\\log t<t$ である．\\\\\n$t=n^{\\frac14}$ として\n\\[\\log n=4\\log n^{\\frac14}<4n^{\\frac14}\\]\nまた，示した不等式より $|p_n^{\\,2}-n|\\leqq\\dfrac{1+\\log n}2$，$p_n+\\sqrt n\\geqq\\sqrt n$ なので\n\\[\\begin{aligned}|p_n-\\sqrt n|&=\\dfrac{|p_n^{\\,2}-n|}{p_n+\\sqrt n}\\\\&\\leqq\\dfrac{1+\\log n}{2\\sqrt n}\\\\&<\\dfrac{1+4n^{\\frac14}}{2\\sqrt n}\\\\&=\\dfrac1{2\\sqrt n}+\\dfrac2{n^{\\frac14}}\\end{aligned}\\]\n$n\\to\\infty$ のとき右辺は $0$ に収束する．\\\\\nゆえに $\\displaystyle\\lim_{n\\to\\infty}(p_n-\\sqrt n)=\\boldsymbol{0}$．\n\n(3) $w_n=p_n-p_{n-1}>0$ とおくと $a_n=w_ne^{-p_n^2}$ である．\\\\\nまた $d_n=p_n^{\\,2}-p_{n-1}^{\\,2}=(p_n+p_{n-1})w_n$ なので\n\\[w_n=\\dfrac{d_n}{p_n+p_{n-1}}\\]\nよって $n\\geqq1$ で\n\\[\\begin{aligned}\\dfrac{a_{n+1}}{a_n}&=\\dfrac{w_{n+1}}{w_n}\\,e^{-(p_{n+1}^2-p_n^2)}\\\\&=\\dfrac{d_{n+1}}{d_n}\\cdot\\dfrac{p_n+p_{n-1}}{p_{n+1}+p_n}\\cdot e^{-d_{n+1}}\\\\&=\\dfrac{d_{n+1}}{d_n}\\cdot\\dfrac{1+\\dfrac{p_{n-1}}{p_n}}{\\dfrac{p_{n+1}}{p_n}+1}\\cdot e^{-d_{n+1}}\\end{aligned}\\]\nここで，$p_k^{\\,2}\\geqq\\dfrac k2$ より\n\\[0<1-d_k=\\dfrac1{4p_k^{\\,2}}\\leqq\\dfrac1{2k}\\]\nなので $d_k\\to1$ である．\\\\\nまた\n\\[\\left(\\dfrac{p_{n+1}}{p_n}\\right)^2=1+\\dfrac{d_{n+1}}{p_n^{\\,2}}\\]\nで，$0<d_{n+1}<1$，$p_n^{\\,2}\\geqq\\dfrac n2$ より\n\\[1\\leqq1+\\dfrac{d_{n+1}}{p_n^{\\,2}}\\leqq1+\\dfrac2n\\]\nよって $\\dfrac{p_{n+1}}{p_n}\\to1$ である．\\\\\n同様に，$n\\geqq2$ で\n\\[\\left(\\dfrac{p_{n-1}}{p_n}\\right)^2=1-\\dfrac{d_n}{p_n^{\\,2}},\\qquad 0\\leqq\\dfrac{d_n}{p_n^{\\,2}}\\leqq\\dfrac2n\\]\nより $\\dfrac{p_{n-1}}{p_n}\\to1$ である．\\\\\nさらに，指数関数の連続性から $e^{-d_{n+1}}\\to e^{-1}$ である．\\\\\n以上より\n\\[\\lim_{n\\to\\infty}\\dfrac{a_{n+1}}{a_n}=1\\cdot\\dfrac{1+1}{1+1}\\cdot e^{-1}=\\boldsymbol{\\dfrac1e}\\]\n（注：原題の $y=e^{-x}$ では，$\\dfrac{a_{n+1}}{a_n}$ はすべての $n$ で正確に $\\dfrac1e$ である．$y=e^{-x^2}$ では幅が $\\dfrac1{2\\sqrt n}$ 程度に縮んでいくが，比は極限で同じ値になる．）"
+    "tex": "(1) まず一般に $q\\geqq0$ とし，下側の辺が $x$ 軸上，左側の辺が直線 $x=q$ 上にある長方形\n\\[q\\leqq x\\leqq r,\\quad 0\\leqq y\\leqq h\\qquad(r>q,\\ h>0)\\]\nを考える．\\\\\n$e^{-x^2}$ は $x\\geqq0$ で減少する．\\\\\nよって，この長方形が $D$ に含まれる条件は，$q\\leqq x\\leqq r$ のすべての $x$ で $h\\leqq e^{-x^2}$，すなわち\n\\[h\\leqq e^{-r^2}\\]\nである．\\\\\nしたがって，右端を $r$ に固定したときの面積の最大値は $(r-q)e^{-r^2}$ で，高さ $h=e^{-r^2}$ のときに限り達成される．\\\\\nそこで\n\\[\\varphi_q(r)=(r-q)e^{-r^2}\\quad(r>q)\\]\nとおくと\n\\[\\begin{aligned}\\varphi_q'(r)&=e^{-r^2}-2r(r-q)e^{-r^2}\\\\&=e^{-r^2}\\{1-2r(r-q)\\}\\\\&=-2e^{-r^2}\\left(r^2-qr-\\dfrac12\\right)\\end{aligned}\\]\n$r^2-qr-\\dfrac12=0$ の解は\n\\[r=\\dfrac{q\\pm\\sqrt{q^2+2}}2\\]\nで，1つは負である．もう1つを\n\\[\\psi(q)=\\dfrac{q+\\sqrt{q^2+2}}2\\]\nとおく．$\\sqrt{q^2+2}>q$ より $\\psi(q)>q$ である．\\\\\n$q<r<\\psi(q)$ で $\\varphi_q'(r)>0$，$r>\\psi(q)$ で $\\varphi_q'(r)<0$ となる．\\\\\nよって $\\varphi_q$ は $r=\\psi(q)$ でただ1つの最大値をとる．\\\\\nゆえに，面積最大の長方形は，右端 $r=\\psi(q)$，高さ $e^{-\\psi(q)^2}$ のものただ1つである．\n\n$R_1$ は $q=0$ の場合である（左側の辺が $y$ 軸上）．\\\\\n$n\\geqq2$ のときは，左側の辺が $R_{n-1}$ の右側の辺（$x=p_{n-1}$，$0\\leqq y\\leqq e^{-p_{n-1}^2}$）上にあることが条件である．\\\\\n$q=p_{n-1}$ として上で得た最大の長方形の高さ $e^{-\\psi(p_{n-1})^2}$ は，$\\psi(p_{n-1})>p_{n-1}$ より $e^{-p_{n-1}^2}$ より小さい．\\\\\nよって，その左側の辺は確かに $R_{n-1}$ の右側の辺上にある．\\\\\n高さの上限が加わっても，この長方形は除かれないので，面積最大のものは同じくただ1つである．\\\\\n以上の帰納的な議論により，$R_1,R_2,\\dots$ はただ1通りに定まり\n\\[\\boldsymbol{p_n=\\dfrac{p_{n-1}+\\sqrt{p_{n-1}^{\\,2}+2}}2}\\qquad(n\\geqq1,\\ p_0=0)\\]\n特に $p_n>p_{n-1}\\geqq0$，$p_1=\\dfrac{\\sqrt2}2$ で\n\\[a_n=(p_n-p_{n-1})e^{-p_n^2}\\]\n\n次に等式を示す．\\\\\n$p=p_{n-1}$，$s=\\sqrt{p^2+2}$ とおくと，$p_n=\\dfrac{p+s}2$，$s^2=p^2+2$ である．\\\\\nよって\n\\[\\begin{aligned}4p_n^{\\,2}&=p^2+2ps+s^2\\\\&=2p^2+2ps+2\\end{aligned}\\]\nなので\n\\[\\begin{aligned}p_n^{\\,2}-p^2&=\\dfrac{2p^2+2ps+2}4-p^2\\\\&=\\dfrac{ps-p^2+1}{2}\\end{aligned}\\]\n一方\n\\[\\begin{aligned}1-\\dfrac1{4p_n^{\\,2}}&=1-\\dfrac1{2(p^2+ps+1)}\\\\&=\\dfrac{2p^2+2ps+1}{2(p^2+ps+1)}\\end{aligned}\\]\nここで\n\\[\\begin{aligned}(ps-p^2+1)(p^2+ps+1)&=(ps+1)^2-p^4\\\\&=p^2s^2+2ps+1-p^4\\\\&=p^2(p^2+2)+2ps+1-p^4\\\\&=2p^2+2ps+1\\end{aligned}\\]\nなので\n\\[\\dfrac{ps-p^2+1}2=\\dfrac{2p^2+2ps+1}{2(p^2+ps+1)}\\]\nよって\n\\[p_n^{\\,2}-p_{n-1}^{\\,2}=1-\\dfrac1{4p_n^{\\,2}}\\]\n\n(2) $k\\geqq1$ に対して\n\\[d_k=p_k^{\\,2}-p_{k-1}^{\\,2}=1-\\dfrac1{4p_k^{\\,2}}\\]\nとおく．\\\\\n$p_k\\geqq p_1=\\dfrac{\\sqrt2}2$ より $4p_k^{\\,2}\\geqq2$ なので\n\\[\\dfrac12\\leqq d_k<1\\]\n$p_0=0$ だから\n\\[p_n^{\\,2}=\\sum_{k=1}^n d_k\\]\nよって\n\\[\\dfrac n2\\leqq p_n^{\\,2}<n\\]\nこれで右側の不等式が示せた．\n\n次に，$p_k^{\\,2}\\geqq\\dfrac k2$ を $d_k$ に戻す．\\\\\n$4p_k^{\\,2}\\geqq2k$ なので\n\\[d_k\\geqq1-\\dfrac1{2k}\\]\nよって\n\\[p_n^{\\,2}\\geqq\\sum_{k=1}^n\\left(1-\\dfrac1{2k}\\right)=n-\\dfrac12\\sum_{k=1}^n\\dfrac1k\\]\n$k\\geqq2$ のとき，$k-1\\leqq x\\leqq k$ で $\\dfrac1x\\geqq\\dfrac1k$ だから\n\\[\\dfrac1k\\leqq\\int_{k-1}^k\\dfrac{dx}x\\]\nしたがって\n\\[\\sum_{k=1}^n\\dfrac1k\\leqq1+\\int_1^n\\dfrac{dx}x=1+\\log n\\]\nこれは $n=1$ でも成り立つ．\\\\\n以上より\n\\[n-\\dfrac{1+\\log n}2\\leqq p_n^{\\,2}<n\\]\n\n次に極限を求める．\\\\\n$t>0$ で $(t-\\log t)'=1-\\dfrac1t$ なので，$t-\\log t$ は $t=1$ で最小値 $1$ をとる．\\\\\nよって $\\log t<t$ である．\\\\\n$t=n^{\\frac14}$ として\n\\[\\log n=4\\log n^{\\frac14}<4n^{\\frac14}\\]\nまた，示した不等式より $|p_n^{\\,2}-n|\\leqq\\dfrac{1+\\log n}2$，$p_n+\\sqrt n\\geqq\\sqrt n$ なので\n\\[\\begin{aligned}|p_n-\\sqrt n|&=\\dfrac{|p_n^{\\,2}-n|}{p_n+\\sqrt n}\\\\&\\leqq\\dfrac{1+\\log n}{2\\sqrt n}\\\\&<\\dfrac{1+4n^{\\frac14}}{2\\sqrt n}\\\\&=\\dfrac1{2\\sqrt n}+\\dfrac2{n^{\\frac14}}\\end{aligned}\\]\n$n\\to\\infty$ のとき右辺は $0$ に収束する．\\\\\nゆえに $\\displaystyle\\lim_{n\\to\\infty}(p_n-\\sqrt n)=\\boldsymbol{0}$．\n\n(3) $w_n=p_n-p_{n-1}>0$ とおくと $a_n=w_ne^{-p_n^2}$ である．\\\\\nまた $d_n=p_n^{\\,2}-p_{n-1}^{\\,2}=(p_n+p_{n-1})w_n$ なので\n\\[w_n=\\dfrac{d_n}{p_n+p_{n-1}}\\]\nよって $n\\geqq1$ で\n\\[\\begin{aligned}\\dfrac{a_{n+1}}{a_n}&=\\dfrac{w_{n+1}}{w_n}\\,e^{-(p_{n+1}^2-p_n^2)}\\\\&=\\dfrac{d_{n+1}}{d_n}\\cdot\\dfrac{p_n+p_{n-1}}{p_{n+1}+p_n}\\cdot e^{-d_{n+1}}\\\\&=\\dfrac{d_{n+1}}{d_n}\\cdot\\dfrac{1+\\dfrac{p_{n-1}}{p_n}}{\\dfrac{p_{n+1}}{p_n}+1}\\cdot e^{-d_{n+1}}\\end{aligned}\\]\nここで，$p_k^{\\,2}\\geqq\\dfrac k2$ より\n\\[0<1-d_k=\\dfrac1{4p_k^{\\,2}}\\leqq\\dfrac1{2k}\\]\nなので $d_k\\to1$ である．\\\\\nまた\n\\[\\left(\\dfrac{p_{n+1}}{p_n}\\right)^2=1+\\dfrac{d_{n+1}}{p_n^{\\,2}}\\]\nで，$0<d_{n+1}<1$，$p_n^{\\,2}\\geqq\\dfrac n2$ より\n\\[1\\leqq1+\\dfrac{d_{n+1}}{p_n^{\\,2}}\\leqq1+\\dfrac2n\\]\nよって $\\dfrac{p_{n+1}}{p_n}\\to1$ である．\\\\\n同様に，$n\\geqq2$ で\n\\[\\left(\\dfrac{p_{n-1}}{p_n}\\right)^2=1-\\dfrac{d_n}{p_n^{\\,2}},\\qquad 0\\leqq\\dfrac{d_n}{p_n^{\\,2}}\\leqq\\dfrac2n\\]\nより $\\dfrac{p_{n-1}}{p_n}\\to1$ である．\\\\\nさらに，指数関数の連続性から $e^{-d_{n+1}}\\to e^{-1}$ である．\\\\\n以上より\n\\[\\lim_{n\\to\\infty}\\dfrac{a_{n+1}}{a_n}=1\\cdot\\dfrac{1+1}{1+1}\\cdot e^{-1}=\\boldsymbol{\\dfrac1e}\\]\n（注：$y=e^{-x}$ で同じように長方形を作ると，$\\dfrac{a_{n+1}}{a_n}$ はすべての $n$ で正確に $\\dfrac1e$ である．$y=e^{-x^2}$ では幅が $\\dfrac1{2\\sqrt n}$ 程度に縮んでいくが，比は極限で同じ値になる．）"
    }
   ],
   "idea": {
-   "tex": "原題の $e^{-bx}$ では平行移動で状況が変わらないので長方形の幅は一定，面積は等比数列になる．$e^{-x^2}$ では右端 $p_n$ が非線形な漸化式で決まるが，$p_n^2$ の差が $1-\\dfrac1{4p_n^2}$ ときれいに表せる．まず粗い評価 $p_n^2\\geqq\\dfrac n2$ を出し，それを差に戻して $p_n^2\\geqq n-\\dfrac12\\sum\\dfrac1k$ と精密化する（2段階のはさみうち）．面積の比は「幅の比」と「$e^{-(p_{n+1}^2-p_n^2)}$」に分かれ，極限で原題と同じ $\\dfrac1e$ が現れる．"
+   "tex": "$y=e^{-x}$ のように平行移動で状況が変わらない関数なら，長方形の幅は一定で，面積は等比数列になる．$e^{-x^2}$ では右端 $p_n$ が非線形な漸化式で決まるが，$p_n^2$ の差が $1-\\dfrac1{4p_n^2}$ ときれいに表せる．まず粗い評価 $p_n^2\\geqq\\dfrac n2$ を出し，それを差に戻して $p_n^2\\geqq n-\\dfrac12\\sum\\dfrac1k$ と精密化する（2段階のはさみうち）．面積の比は「幅の比」と「$e^{-(p_{n+1}^2-p_n^2)}$」に分かれ，極限で $y=e^{-x}$ の場合と同じ $\\dfrac1e$ が現れる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -11160,7 +11160,7 @@
    }
   ],
   "idea": {
-   "tex": "$p=\\frac kN$ の二項分布の各項 $a_j={}_N\\mathrm C_jp^j(1-p)^{N-j}$ は隣り合う項の比から $j=k$ で最大．全確率 $\\sum a_j=1$ と「最大項 $\\leqq$ 和 $\\leqq$ 項数 $\\times$ 最大項」から ${}_N\\mathrm C_k$ を $\\dfrac{N^N}{k^k(N-k)^{N-k}}$ とその $\\frac1{N+1}$ 倍ではさむ（原題の「積分 $<$ 最大値」の代わりに離散の和を使う）．"
+   "tex": "$p=\\frac kN$ の二項分布の各項 $a_j={}_N\\mathrm C_jp^j(1-p)^{N-j}$ は隣り合う項の比から $j=k$ で最大．全確率 $\\sum a_j=1$ と「最大項 $\\leqq$ 和 $\\leqq$ 項数 $\\times$ 最大項」から ${}_N\\mathrm C_k$ を $\\dfrac{N^N}{k^k(N-k)^{N-k}}$ とその $\\frac1{N+1}$ 倍ではさむ（「積分 $<$ 最大値」と同じ考え方を，離散の和で使う）．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -11502,7 +11502,7 @@
    }
   ],
   "idea": {
-   "tex": "$x_n=2^n\\sin\\frac{\\pi}{2^n}$（半径 $1$ の円に内接する正 $2^n$ 角形の周の半分）では，隣り合う2項の比が $\\frac{x_n}{x_{n+1}}=\\cos\\frac{\\pi}{2^{n+1}}$ となり，半角の公式 $\\cos^2\\frac\\varphi2=\\frac{1+\\cos\\varphi}2$ が「3項の関係式」に化ける．漸化式からこの形を見抜いて帰納法で示し，極限は $\\frac{\\sin\\theta}\\theta\\to1$．さらに $\\theta-\\frac{\\theta^3}6<\\sin\\theta<\\theta-\\frac{\\theta^3}6+\\frac{\\theta^5}{120}$ を微分で示して $\\pi-x_n$ が $4^{-n}$ の速さで $0$ に近づくことを定量化する．原題の「正接（外接多角形）と根号の漸化式の極限」を，「正弦（内接多角形）と比の漸化式」に変え，誤差の大きさまで問うた．"
+   "tex": "$x_n=2^n\\sin\\frac{\\pi}{2^n}$（半径 $1$ の円に内接する正 $2^n$ 角形の周の半分）では，隣り合う2項の比が $\\frac{x_n}{x_{n+1}}=\\cos\\frac{\\pi}{2^{n+1}}$ となり，半角の公式 $\\cos^2\\frac\\varphi2=\\frac{1+\\cos\\varphi}2$ が「3項の関係式」に化ける．漸化式からこの形を見抜いて帰納法で示し，極限は $\\frac{\\sin\\theta}\\theta\\to1$．さらに $\\theta-\\frac{\\theta^3}6<\\sin\\theta<\\theta-\\frac{\\theta^3}6+\\frac{\\theta^5}{120}$ を微分で示して $\\pi-x_n$ が $4^{-n}$ の速さで $0$ に近づくことを定量化する．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -11643,7 +11643,7 @@
    }
   ],
   "idea": {
-   "tex": "被積分関数 $g(x)=\\frac{2x}{\\pi}\\sin x$ は区間の右端でだけ最大値1をとるので，$g^n$ の積分は右端のごく近くで決まる．$x=\\frac\\pi2-t$ とおき，$1-\\frac{t^2}2\\leqq\\cos t\\leqq1$ により $g$ を1次関数 $1-ct$ で上下からはさむと，$n\\int(1-ct)^n\\,dt$ はほぼ $\\frac1c$．下からの評価では区間を $0\\leqq t\\leqq\\frac1{\\sqrt n}$ に制限し，はみ出した部分 $(1-u)^{N}$ を $\\frac1{1+Nu}$ で消す．極限は $\\frac1{g'(\\pi/2)}=\\frac\\pi2$．原題の「最大値が1未満なので0に収束」を，最大値がちょうど1になる場合の収束の速さに変えた．"
+   "tex": "被積分関数 $g(x)=\\frac{2x}{\\pi}\\sin x$ は区間の右端でだけ最大値1をとるので，$g^n$ の積分は右端のごく近くで決まる．$x=\\frac\\pi2-t$ とおき，$1-\\frac{t^2}2\\leqq\\cos t\\leqq1$ により $g$ を1次関数 $1-ct$ で上下からはさむと，$n\\int(1-ct)^n\\,dt$ はほぼ $\\frac1c$．下からの評価では区間を $0\\leqq t\\leqq\\frac1{\\sqrt n}$ に制限し，はみ出した部分 $(1-u)^{N}$ を $\\frac1{1+Nu}$ で消す．極限は $\\frac1{g'(\\pi/2)}=\\frac\\pi2$．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -11693,7 +11693,7 @@
    }
   ],
   "idea": {
-   "tex": "半径 $R$ の円で長さ $a_k$ の弦の中心角の半分 $t_k$ は $\\sin t_k=\\frac{a_k}{2R}$ で，$Rt_k\\to\\frac{a_k}2$．弦の和と「まとめた弦」の差は $2R\\{(T-\\sin T)-\\sum(t_k-\\sin t_k)\\}$（$T=\\sum t_k$）と書け，$\\frac{u-\\sin u}{u^3}\\to\\frac16$ から3次の主要項 $\\frac{A^3-\\sum a_k^3}{24}$ が出る．内接多角形の面積も $\\frac{R^2}2\\{\\sum\\sin2t_k-\\sin2T\\}$ と同じ形で，主要項がちょうど2倍になる．原題の「3本の弦と2つの極限」を「$n$ 本の弦の折れ線の長さと面積」に一般化し，最大化では3乗和の最小を $(x-\\frac1n)^2(x+\\frac2n)\\geqq0$ で処理する．"
+   "tex": "半径 $R$ の円で長さ $a_k$ の弦の中心角の半分 $t_k$ は $\\sin t_k=\\frac{a_k}{2R}$ で，$Rt_k\\to\\frac{a_k}2$．弦の和と「まとめた弦」の差は $2R\\{(T-\\sin T)-\\sum(t_k-\\sin t_k)\\}$（$T=\\sum t_k$）と書け，$\\frac{u-\\sin u}{u^3}\\to\\frac16$ から3次の主要項 $\\frac{A^3-\\sum a_k^3}{24}$ が出る．内接多角形の面積も $\\frac{R^2}2\\{\\sum\\sin2t_k-\\sin2T\\}$ と同じ形で，主要項がちょうど2倍になる．最大化では3乗和の最小を $(x-\\frac1n)^2(x+\\frac2n)\\geqq0$ で処理する．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -11743,7 +11743,7 @@
    }
   ],
   "idea": {
-   "tex": "「すべての $n$ で等しい」から，$n\\to\\infty$ での増え方（区分求積で $\\sum_{k=1}^nk^p\\sim\\frac{n^{p+1}}{p+1}$）の比較で指数と係数の関係が決まり，さらに $n=2$ を代入して残りの指数が決まる．最後に，得られた候補で本当に恒等式が成り立つことを $T_n=\\frac{n(n+1)}2$ の差 $T_n^4-T_{n-1}^4$ を因数分解して確かめる（十分性）．原題の「$\\left(\\sum k^\\alpha\\right)^2=\\sum k^\\beta$」を，左辺が2つのべき乗和の和で右辺が4乗・2乗になる形に変え，2通りの答えが同じ恒等式 $\\sum k^5+\\sum k^7=2\\left(\\sum k\\right)^4=2\\left(\\sum k^3\\right)^2$ から出るようにした．"
+   "tex": "「すべての $n$ で等しい」から，$n\\to\\infty$ での増え方（区分求積で $\\sum_{k=1}^nk^p\\sim\\frac{n^{p+1}}{p+1}$）の比較で指数と係数の関係が決まり，さらに $n=2$ を代入して残りの指数が決まる．最後に，得られた候補で本当に恒等式が成り立つことを $T_n=\\frac{n(n+1)}2$ の差 $T_n^4-T_{n-1}^4$ を因数分解して確かめる（十分性）．2通りの答えは，どちらも同じ恒等式 $\\sum k^5+\\sum k^7=2\\left(\\sum k\\right)^4=2\\left(\\sum k^3\\right)^2$ から出る．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -12590,7 +12590,7 @@
    }
   ],
   "idea": {
-   "tex": "差分方程式 $\\dfrac{x_{k+1}-x_k}{h}=x_{k+1}(x_k-1)$ を $x_kx_{k+1}$ で割ると，逆数 $p_k=\\dfrac1{x_k}$ が1次の漸化式 $p_{k+1}-1=(1+h)(p_k-1)$ をみたす．$(1+\\frac an)^n$ は $e^a$ に収束し，しかもつねに $e^a$ より小さい．原題（ロジスティック型で解が有界）と異なり，ここでは解が有限時間で爆発し，「各 $n$ で近似列が正のまま定まるか」が $(1+\\frac an)^n<\\frac c{c-1}$ と同値になる．端点 $a=\\log\\frac{c}{c-1}$ では毎回定まるのに極限は発散する．"
+   "tex": "差分方程式 $\\dfrac{x_{k+1}-x_k}{h}=x_{k+1}(x_k-1)$ を $x_kx_{k+1}$ で割ると，逆数 $p_k=\\dfrac1{x_k}$ が1次の漸化式 $p_{k+1}-1=(1+h)(p_k-1)$ をみたす．$(1+\\frac an)^n$ は $e^a$ に収束し，しかもつねに $e^a$ より小さい．この差分方程式の解は有限時間で爆発するので，「各 $n$ で近似列が正のまま定まるか」が $(1+\\frac an)^n<\\frac c{c-1}$ と同値になる．端点 $a=\\log\\frac{c}{c-1}$ では毎回定まるのに極限は発散する．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -12840,7 +12840,7 @@
    }
   ],
   "idea": {
-   "tex": "原題の核「$|a_n-1|+a_n-1$ は $a_n\\geqq1$ で $2(a_n-1)$ となり，不動点からのずれが毎回2倍になるので，不動点にちょうど乗らない限り離れていく」を，両側とも傾きが $\\pm2$ の折れ線 $2|x-1|$ に変える．$[0,2]$ は外に出ない区間で，そこでは収束 $\\iff$ 有限回で不動点に乗る．各値の逆像は2点（0だけ1点）なので，不動点に乗る初項の個数は漸化式で数えられる．"
+   "tex": "$2|x-1|$ は両側とも傾きが $\\pm2$ の折れ線で，不動点からのずれが毎回2倍になるので，不動点にちょうど乗らない限り離れていく．$[0,2]$ は外に出ない区間で，そこでは収束 $\\iff$ 有限回で不動点に乗る．各値の逆像は2点（0だけ1点）なので，不動点に乗る初項の個数は漸化式で数えられる．"
   },
   "methods": [],
   "tags": [
@@ -12988,7 +12988,7 @@
    }
   ],
   "idea": {
-   "tex": "次の項が方程式の解として陰に定まる漸化式．原題（$x_n=x_{n+1}+\\log(1+x_{n+1})$）は1次の評価で等比的にはさむが，$x_n=x_{n+1}e^{x_{n+1}}$ では $\\dfrac1{x_{n+1}}-\\dfrac1{x_n}=\\dfrac{1-e^{-y}}{y}$（$y=x_{n+1}$）となり，逆数の階差がほぼ1．$y-\\dfrac{y^2}2<1-e^{-y}<y$ で階差をはさみ，粗い評価を1回代入し直してから和をとる．"
+   "tex": "次の項が方程式の解として陰に定まる漸化式．$x_n=x_{n+1}e^{x_{n+1}}$ では $\\dfrac1{x_{n+1}}-\\dfrac1{x_n}=\\dfrac{1-e^{-y}}{y}$（$y=x_{n+1}$）となり，逆数の階差がほぼ1．$y-\\dfrac{y^2}2<1-e^{-y}<y$ で階差をはさみ，粗い評価を1回代入し直してから和をとる．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -13128,7 +13128,7 @@
    }
   ],
   "idea": {
-   "tex": "グラフの2つの対称性（原点対称と直線 $x=1$ に関する対称）を合成すると平行移動 $f(x+2)=-f(x)$ が得られ，周期4が出る．短い区間 $\\left[0,\\dfrac12\\right]$ だけで成り立つ関数方程式からは「半分に分ける」ことで $\\dfrac{j}{2^n}$ の形の点での値がすべて決まり，単調性による挟み込みで区間全体の値が決まる．原題は乗法型 $f(x_1+x_2)=f(x_1)f(x_2)$ と偶関数で周期2を示すが，捻りでは加法型と奇関数にして周期4の折れ線を決定し，方程式の解の個数を数える．"
+   "tex": "グラフの2つの対称性（原点対称と直線 $x=1$ に関する対称）を合成すると平行移動 $f(x+2)=-f(x)$ が得られ，周期4が出る．短い区間 $\\left[0,\\dfrac12\\right]$ だけで成り立つ関数方程式からは「半分に分ける」ことで $\\dfrac{j}{2^n}$ の形の点での値がすべて決まり，単調性による挟み込みで区間全体の値が決まる．こうして周期4の折れ線を決定し，方程式の解の個数を数える．"
   },
   "methods": [],
   "tags": [
@@ -13176,7 +13176,7 @@
    }
   ],
   "idea": {
-   "tex": "「点 $(x_{n+1},f(x_{n+1}))$ での接線が，原点と点 $(x_n,f(x_n))$ を結ぶ直線に平行」は $f'(x_{n+1})=\\dfrac{f(x_n)}{x_n}$ という陰に定まる漸化式になり，左辺の増加関数 $g(t)=f'(t)$ との大小比較で比 $\\dfrac{x_{n+1}}{x_n}$ を上下からはさめる．原題は $f(x)=x^3+x^2$ で $x_n$ を2つの等比数列ではさむだけだが，捻りでは4次式にして上からの比を $x_2$ の評価から自分で作り，さらに関係式を $n$ について足し合わせると両辺の和がずれて打ち消し合い，$x_n$ と $x_n^3$ の重みつきの和の極限が厳密に求まることを見る．"
+   "tex": "「点 $(x_{n+1},f(x_{n+1}))$ での接線が，原点と点 $(x_n,f(x_n))$ を結ぶ直線に平行」は $f'(x_{n+1})=\\dfrac{f(x_n)}{x_n}$ という陰に定まる漸化式になり，左辺の増加関数 $g(t)=f'(t)$ との大小比較で比 $\\dfrac{x_{n+1}}{x_n}$ を上下からはさめる．上からの比は $x_2$ の評価から作る．さらに関係式を $n$ について足し合わせると両辺の和がずれて打ち消し合い，$x_n$ と $x_n^3$ の重みつきの和の極限が厳密に求まることを見る．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -13222,11 +13222,11 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) 展開すると\n\\[\\begin{aligned}F(s)F(t)&=(e^s+e^{-s})(e^t+e^{-t})\\\\&=e^{s+t}+e^{-(s+t)}+e^{s-t}+e^{-(s-t)}\\\\&=F(s+t)+F(s-t)\\end{aligned}\\]\nとくに $s=t=\\dfrac w2$ とおくと\n\\[\\begin{aligned}\\Bigl\\{F\\Bigl(\\dfrac w2\\Bigr)\\Bigr\\}^2&=F(w)+F(0)\\\\&=F(w)+2\\end{aligned}\\]\n$w=s+t$ としてこれを使うと\n\\[\\begin{aligned}F(s)F(t)-\\Bigl\\{F\\Bigl(\\dfrac{s+t}2\\Bigr)\\Bigr\\}^2&=F(s+t)+F(s-t)-F(s+t)-2\\\\&=F(s-t)-2\\end{aligned}\\]\nここで $F(-x)=F(x)$ であり，$x>0$ で\n\\[F'(x)=e^x-e^{-x}>0\\]\nなので，$F(x)$ は $|x|$ について狭義に増加する．\\\\\nよって $F(x)\\geqq F(0)=2$ で，等号は $x=0$ のときに限る．\\\\\nしたがって\n\\[F(s)F(t)\\geqq\\Bigl\\{F\\Bigl(\\dfrac{s+t}2\\Bigr)\\Bigr\\}^2\\]\nで，等号は $\\boldsymbol{s=t}$ のときに限る．\\hfill$\\square$\n\n(2) $P_n>0$ である．積の順序を逆にしたものを掛けると\n\\[P_n{}^2=\\{F(1)F(n)\\}\\{F(2)F(n-1)\\}\\cdots\\{F(n)F(1)\\}\\]\n右辺は，$k=1,2,\\cdots,n$ についての $n$ 個の因数 $F(k)F(n+1-k)$ の積である．\\\\\nここで，(1) より\n\\[F(k)F(n+1-k)=F(n+1)+F(2k-n-1)\\]\n\n\\textbf{下からの評価．}$F(2k-n-1)\\geqq2$ なので，各因数は\n\\[F(n+1)+2=\\Bigl\\{F\\Bigl(\\dfrac{n+1}2\\Bigr)\\Bigr\\}^2\\]\n以上である．\\\\\n$k=1$ では $2k-n-1=1-n\\neq0$（$n\\geqq2$）なので，この因数については真の不等号が成り立つ．\\\\\nよって\n\\[P_n{}^2>\\Bigl\\{F\\Bigl(\\dfrac{n+1}2\\Bigr)\\Bigr\\}^{2n}\\]\n両辺は正なので\n\\[P_n>\\Bigl\\{F\\Bigl(\\dfrac{n+1}2\\Bigr)\\Bigr\\}^n\\]\n\n\\textbf{上からの評価．}$1\\leqq k\\leqq n$ より\n\\[-(n-1)\\leqq2k-n-1\\leqq n-1\\]\nつまり $|2k-n-1|\\leqq n-1$ である．\\\\\n$F$ は $|x|$ について増加するので $F(2k-n-1)\\leqq F(n-1)$ である．\\\\\nよって，(1) で $s=n$，$t=1$ として，各因数は\n\\[F(n+1)+F(n-1)=F(1)F(n)\\]\n以下である．したがって\n\\[P_n{}^2\\leqq\\{F(1)F(n)\\}^n,\\qquad P_n\\leqq\\{F(1)F(n)\\}^{\\frac n2}\\]\n\\hfill$\\square$\n\n\\textbf{等号．}等号が成り立つのは，すべての $k$ で $|2k-n-1|=n-1$，すなわち各 $k$ が $1$ か $n$ のときに限る．\\\\\n$n\\geqq3$ では $k=2$ がこれをみたさないので，真の不等号である．\\\\\n$n=2$ では $k=1,2$ がともにみたすので，等号が成り立つ．\\\\\n実際 $P_2=F(1)F(2)=\\{F(1)F(2)\\}^{\\frac22}$ である．\\\\\nよって，等号が成り立つのは $\\boldsymbol{n=2}$ のときに限る．\n\n（なお\n\\[\\Bigl\\{F\\Bigl(\\dfrac{n+1}2\\Bigr)\\Bigr\\}^2=e^{n+1}+2+e^{-(n+1)}>e^{n+1}+2\\]\nなので，原題の評価 $P_n>(e^{n+1}+2)^{\\frac n2}$ も従う．）\n\n(3) $n\\geqq2$ とする．\\\\\n下からは，$F\\Bigl(\\dfrac{n+1}2\\Bigr)>e^{\\frac{n+1}2}$ なので\n\\[\\begin{aligned}\\log P_n&>n\\log F\\Bigl(\\dfrac{n+1}2\\Bigr)\\\\&>\\dfrac{n(n+1)}2\\end{aligned}\\]\n上からは，$F(n)=e^n+e^{-n}<2e^n$，$F(1)=e+e^{-1}<3+1=4$ なので\n\\[\\begin{aligned}\\log P_n&\\leqq\\dfrac n2\\{\\log F(1)+\\log F(n)\\}\\\\&<\\dfrac n2(\\log4+\\log2+n)\\\\&=\\dfrac n2(n+\\log8)\\end{aligned}\\]\n$n^2$ で割って\n\\[\\dfrac{n+1}{2n}<\\dfrac{\\log P_n}{n^2}<\\dfrac{n+\\log8}{2n}\\]\n$n\\to\\infty$ のとき，両端はともに $\\dfrac12$ に近づく．\\\\\nはさみうちの原理により\n\\[\\lim_{n\\to\\infty}\\dfrac{\\log P_n}{n^2}=\\boldsymbol{\\dfrac12}\\]"
+    "tex": "(1) 展開すると\n\\[\\begin{aligned}F(s)F(t)&=(e^s+e^{-s})(e^t+e^{-t})\\\\&=e^{s+t}+e^{-(s+t)}+e^{s-t}+e^{-(s-t)}\\\\&=F(s+t)+F(s-t)\\end{aligned}\\]\nとくに $s=t=\\dfrac w2$ とおくと\n\\[\\begin{aligned}\\Bigl\\{F\\Bigl(\\dfrac w2\\Bigr)\\Bigr\\}^2&=F(w)+F(0)\\\\&=F(w)+2\\end{aligned}\\]\n$w=s+t$ としてこれを使うと\n\\[\\begin{aligned}F(s)F(t)-\\Bigl\\{F\\Bigl(\\dfrac{s+t}2\\Bigr)\\Bigr\\}^2&=F(s+t)+F(s-t)-F(s+t)-2\\\\&=F(s-t)-2\\end{aligned}\\]\nここで $F(-x)=F(x)$ であり，$x>0$ で\n\\[F'(x)=e^x-e^{-x}>0\\]\nなので，$F(x)$ は $|x|$ について狭義に増加する．\\\\\nよって $F(x)\\geqq F(0)=2$ で，等号は $x=0$ のときに限る．\\\\\nしたがって\n\\[F(s)F(t)\\geqq\\Bigl\\{F\\Bigl(\\dfrac{s+t}2\\Bigr)\\Bigr\\}^2\\]\nで，等号は $\\boldsymbol{s=t}$ のときに限る．\\hfill$\\square$\n\n(2) $P_n>0$ である．積の順序を逆にしたものを掛けると\n\\[P_n{}^2=\\{F(1)F(n)\\}\\{F(2)F(n-1)\\}\\cdots\\{F(n)F(1)\\}\\]\n右辺は，$k=1,2,\\cdots,n$ についての $n$ 個の因数 $F(k)F(n+1-k)$ の積である．\\\\\nここで，(1) より\n\\[F(k)F(n+1-k)=F(n+1)+F(2k-n-1)\\]\n\n\\textbf{下からの評価．}$F(2k-n-1)\\geqq2$ なので，各因数は\n\\[F(n+1)+2=\\Bigl\\{F\\Bigl(\\dfrac{n+1}2\\Bigr)\\Bigr\\}^2\\]\n以上である．\\\\\n$k=1$ では $2k-n-1=1-n\\neq0$（$n\\geqq2$）なので，この因数については真の不等号が成り立つ．\\\\\nよって\n\\[P_n{}^2>\\Bigl\\{F\\Bigl(\\dfrac{n+1}2\\Bigr)\\Bigr\\}^{2n}\\]\n両辺は正なので\n\\[P_n>\\Bigl\\{F\\Bigl(\\dfrac{n+1}2\\Bigr)\\Bigr\\}^n\\]\n\n\\textbf{上からの評価．}$1\\leqq k\\leqq n$ より\n\\[-(n-1)\\leqq2k-n-1\\leqq n-1\\]\nつまり $|2k-n-1|\\leqq n-1$ である．\\\\\n$F$ は $|x|$ について増加するので $F(2k-n-1)\\leqq F(n-1)$ である．\\\\\nよって，(1) で $s=n$，$t=1$ として，各因数は\n\\[F(n+1)+F(n-1)=F(1)F(n)\\]\n以下である．したがって\n\\[P_n{}^2\\leqq\\{F(1)F(n)\\}^n,\\qquad P_n\\leqq\\{F(1)F(n)\\}^{\\frac n2}\\]\n\\hfill$\\square$\n\n\\textbf{等号．}等号が成り立つのは，すべての $k$ で $|2k-n-1|=n-1$，すなわち各 $k$ が $1$ か $n$ のときに限る．\\\\\n$n\\geqq3$ では $k=2$ がこれをみたさないので，真の不等号である．\\\\\n$n=2$ では $k=1,2$ がともにみたすので，等号が成り立つ．\\\\\n実際 $P_2=F(1)F(2)=\\{F(1)F(2)\\}^{\\frac22}$ である．\\\\\nよって，等号が成り立つのは $\\boldsymbol{n=2}$ のときに限る．\n\n（なお\n\\[\\Bigl\\{F\\Bigl(\\dfrac{n+1}2\\Bigr)\\Bigr\\}^2=e^{n+1}+2+e^{-(n+1)}>e^{n+1}+2\\]\nなので，より粗い評価 $P_n>(e^{n+1}+2)^{\\frac n2}$ も従う．）\n\n(3) $n\\geqq2$ とする．\\\\\n下からは，$F\\Bigl(\\dfrac{n+1}2\\Bigr)>e^{\\frac{n+1}2}$ なので\n\\[\\begin{aligned}\\log P_n&>n\\log F\\Bigl(\\dfrac{n+1}2\\Bigr)\\\\&>\\dfrac{n(n+1)}2\\end{aligned}\\]\n上からは，$F(n)=e^n+e^{-n}<2e^n$，$F(1)=e+e^{-1}<3+1=4$ なので\n\\[\\begin{aligned}\\log P_n&\\leqq\\dfrac n2\\{\\log F(1)+\\log F(n)\\}\\\\&<\\dfrac n2(\\log4+\\log2+n)\\\\&=\\dfrac n2(n+\\log8)\\end{aligned}\\]\n$n^2$ で割って\n\\[\\dfrac{n+1}{2n}<\\dfrac{\\log P_n}{n^2}<\\dfrac{n+\\log8}{2n}\\]\n$n\\to\\infty$ のとき，両端はともに $\\dfrac12$ に近づく．\\\\\nはさみうちの原理により\n\\[\\lim_{n\\to\\infty}\\dfrac{\\log P_n}{n^2}=\\boldsymbol{\\dfrac12}\\]"
    }
   ],
   "idea": {
-   "tex": "$F(x)=e^x+e^{-x}$ は $F(s)F(t)=F(s+t)+F(s-t)$ をみたす．積 $F(1)F(2)\\cdots F(n)$ を2回並べて $k$ 番目と $n+1-k$ 番目を組にすると，各組は $F(n+1)+F(2k-n-1)$ となり，和 $s+t$ が一定のもとでは $|s-t|$ が小さいほど積が小さい．原題は $F(2k-n-1)\\geqq2$ から下からの評価 $(e^{n+1}+2)^{\\frac n2}$ を示すだけだが，捻りでは上からの評価も同じ組み方で作り，両側の評価から $\\dfrac1{n^2}\\log\\{F(1)\\cdots F(n)\\}$ の極限を求める．"
+   "tex": "$F(x)=e^x+e^{-x}$ は $F(s)F(t)=F(s+t)+F(s-t)$ をみたす．積 $F(1)F(2)\\cdots F(n)$ を2回並べて $k$ 番目と $n+1-k$ 番目を組にすると，各組は $F(n+1)+F(2k-n-1)$ となり，和 $s+t$ が一定のもとでは $|s-t|$ が小さいほど積が小さい．$F(2k-n-1)\\geqq2$ からは下からの評価が，$|2k-n-1|\\leqq n-1$ からは同じ組み方で上からの評価が得られ，両側の評価から $\\dfrac1{n^2}\\log\\{F(1)\\cdots F(n)\\}$ の極限を求める．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -13275,7 +13275,7 @@
    }
   ],
   "idea": {
-   "tex": "部分和 $f_n(x)$ の解 $x_n$ は，$f_{n+1}(x_n)=f_n(x_n)+(\\text{正の項})$ から単調に減少する．原題は $\\sum\\frac1{k^2}$ の残りの評価で $x_n-x_{n+p}<\\frac1n$ を示すが，捻りでは係数を $\\frac1k$ にし，等比数列の和を積分して $\\sum_{k\\leqq n}\\frac{x^k}k=-\\log(1-x)-\\int_0^x\\frac{t^n}{1-t}dt$ と表すことで極限 $\\alpha=1-\\frac1e$ を特定する．$f_n(\\alpha)=-(\\text{残りの積分})$ と平均値の定理から $x_n-\\alpha$ を上下から $\\frac{\\alpha^{n+1}}{n+1}$ の定数倍ではさみ，さらに残りの積分の集中を評価して近づき方の正確な比を求める．"
+   "tex": "部分和 $f_n(x)$ の解 $x_n$ は，$f_{n+1}(x_n)=f_n(x_n)+(\\text{正の項})$ から単調に減少する．係数が $\\frac1k$ なので，等比数列の和を積分して $\\sum_{k\\leqq n}\\frac{x^k}k=-\\log(1-x)-\\int_0^x\\frac{t^n}{1-t}dt$ と表すことで極限 $\\alpha=1-\\frac1e$ を特定する．$f_n(\\alpha)=-(\\text{残りの積分})$ と平均値の定理から $x_n-\\alpha$ を上下から $\\frac{\\alpha^{n+1}}{n+1}$ の定数倍ではさみ，さらに残りの積分の集中を評価して近づき方の正確な比を求める．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -13325,7 +13325,7 @@
    }
   ],
   "idea": {
-   "tex": "第 $n$ 世代までに家系が絶える確率 $q_n$ は，第1世代の個体数で場合分けすると $q_{n+1}=\\varphi(q_n)$（$\\varphi$ は子の数の確率から作る多項式）となる．$\\varphi(x)=x$ の $1$ より小さい正の解 $r$ があれば，$q_n<r$ と $r-q_{n+1}\\leqq c\\,(r-q_n)$（$c<1$）で $q_n\\to r$．境目の場合は $e_n=1-q_n$ について $\\dfrac1{e_{n+1}}-\\dfrac1{e_n}$ が正の定数以上になることで $e_n\\to0$ を示す．原題は子の数の期待値が1以下なら絶滅確率が1，1を超えれば1未満となることの証明．"
+   "tex": "第 $n$ 世代までに家系が絶える確率 $q_n$ は，第1世代の個体数で場合分けすると $q_{n+1}=\\varphi(q_n)$（$\\varphi$ は子の数の確率から作る多項式）となる．$\\varphi(x)=x$ の $1$ より小さい正の解 $r$ があれば，$q_n<r$ と $r-q_{n+1}\\leqq c\\,(r-q_n)$（$c<1$）で $q_n\\to r$．境目の場合は $e_n=1-q_n$ について $\\dfrac1{e_{n+1}}-\\dfrac1{e_n}$ が正の定数以上になることで $e_n\\to0$ を示す．(2) は子の数の期待値が $\\frac32>1$ で絶える確率が1未満，(3) は期待値がちょうど1で絶える確率が1となる場合である．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -13374,7 +13374,7 @@
    }
   ],
   "idea": {
-   "tex": "$y=\\log x$ の点 $(a,\\log a)$ での接線と $x$ 軸の交点は $\\psi(a)=a(1-\\log a)$．隣り合う項の差は $a_{n+1}-a_n=-h(a_n)$，$h(x)=x\\log x$ なので，3項が等差数列 $\\iff h(a_1)=h(a_2)$．$h$ は $0<x<1$ で「減少してから増加」するので同じ値を高々2回しかとらず，4項以上の等差数列は不可能．原題は $y$ 軸との交点（$a_{n}=\\log a_{n-1}-1$）で項が減り続ける場合だが，捻りでは $x$ 軸との交点にして不動点 $1$ があり，数列が $1$ に近づく場合に変え，3項の場合は方程式 $\\log(1+w)=\\dfrac{w^2}{1+w}$ の解の存在で示す．"
+   "tex": "$y=\\log x$ の点 $(a,\\log a)$ での接線と $x$ 軸の交点は $\\psi(a)=a(1-\\log a)$．隣り合う項の差は $a_{n+1}-a_n=-h(a_n)$，$h(x)=x\\log x$ なので，3項が等差数列 $\\iff h(a_1)=h(a_2)$．$h$ は $0<x<1$ で「減少してから増加」するので同じ値を高々2回しかとらず，4項以上の等差数列は不可能．$x$ 軸との交点をとるので $\\psi$ には不動点 $1$ があり，数列は $1$ に近づく．3項の等差数列が実際にできることは方程式 $\\log(1+w)=\\dfrac{w^2}{1+w}$ の解の存在で示す．"
   },
   "grading": {
    "format": "lemma-input/1",
@@ -13524,7 +13524,7 @@
    }
   ],
   "idea": {
-   "tex": "$f(x)\\pm f(2x)$ が多項式で与えられる関数方程式は，特殊解（$x^2$ や $-x$）を引くと $g(2x)=\\pm g(x)$ になる．$x=0$ で連続なら $g(x)=\\pm g\\left(\\frac x{2^n}\\right)\\to g(0)$ で $g$ が定まる．連続性がない場合でも単調性があれば，$u<v$ での不等式を $\\frac1{2^n}$ 倍に縮めて「$g$ は単調」が出て，$g(x)=g(2x)$ と合わせると $x>0$，$x<0$ のそれぞれで定数になる．原題は存在・非存在の判定（穴埋め）だったが，捻りでは解をすべて決定させる．"
+   "tex": "$f(x)\\pm f(2x)$ が多項式で与えられる関数方程式は，特殊解（$x^2$ や $-x$）を引くと $g(2x)=\\pm g(x)$ になる．$x=0$ で連続なら $g(x)=\\pm g\\left(\\frac x{2^n}\\right)\\to g(0)$ で $g$ が定まる．連続性がない場合でも単調性があれば，$u<v$ での不等式を $\\frac1{2^n}$ 倍に縮めて「$g$ は単調」が出て，$g(x)=g(2x)$ と合わせると $x>0$，$x<0$ のそれぞれで定数になる．最後に，減少の条件から定数どうしの大小関係を決め，解をすべて求める．"
   },
   "grading": {
    "format": "lemma-input/1",

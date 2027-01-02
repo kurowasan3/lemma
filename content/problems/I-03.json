@@ -539,7 +539,7 @@
   "theme": "内接円と，2辺および内接円に接する円",
   "topic": "内接円と，2辺および内接円に接する円",
   "statement": {
-   "tex": "3辺 AB，BC，CA の長さがそれぞれ $5,\\ 8,\\ 7$ の三角形 ABC について，\n\\begin{enumerate}\n  \\item $\\cos B$，面積 $S$，内接円 $I$ の半径 $r$ を求めよ．\n  \\item 2辺 AB，BC（またはその延長）および内接円 $I$ に接する円で，$I$ と異なるものは2つある．それらの半径をすべて求めよ．\n  \\item 一般の三角形で，(2) の小さいほうの円の半径を $r_1$ とするとき，$\\dfrac{r_1}{r}$ を $\\sin\\dfrac B2$ で表せ．\n\\end{enumerate}"
+   "tex": "3辺 AB，BC，CA の長さがそれぞれ $5,\\ 8,\\ 7$ の三角形 ABC について，\n\\begin{enumerate}\n  \\item $\\cos B$，面積 $S$，内接円 $I$ の半径 $r$ を求めよ．\n  \\item 半直線 BA，BC および内接円 $I$ に接する円で，$I$ と異なるものは2つある．それらの半径をすべて求めよ．\n  \\item 一般の三角形で，(2) の小さいほうの円の半径を $r_1$ とするとき，$\\dfrac{r_1}{r}$ を $\\sin\\dfrac B2$ で表せ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $\\cos B=\\frac12$，$S=10\\sqrt3$，$r=\\sqrt3$　(2) $\\frac{\\sqrt3}3,\\ 3\\sqrt3$　(3) $\\frac{1-\\sin\\frac B2}{1+\\sin\\frac B2}$"
@@ -548,7 +548,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $AB=5,\\ BC=8,\\ CA=7$ なので，余弦定理より\n\\[\\cos B=\\dfrac{5^2+8^2-7^2}{2\\cdot5\\cdot8}=\\dfrac{40}{80}=\\boldsymbol{\\dfrac12}\\]\nよって $B=60^\\circ$ である．\n\\[S=\\dfrac12\\cdot5\\cdot8\\cdot\\dfrac{\\sqrt3}2=\\boldsymbol{10\\sqrt3}\\]\n半周は $s=\\dfrac{5+8+7}{2}=10$ なので\n\\[r=\\dfrac Ss=\\boldsymbol{\\sqrt3}\\]\n\n(2) 2辺 AB，BC に接する円の中心は，$\\angle B$ の二等分線上にある．\\\\\n半径 $\\rho$ の円の中心と B の距離は\n\\[\\dfrac{\\rho}{\\sin30^\\circ}=2\\rho\\]\n内接円 $I$ の中心は B から $2\\sqrt3$ の位置にある．\n\n(i) $I$ より B に近い円（半径 $r_1$）のとき\\\\\n$I$ と外側で接するので，中心間の距離は $\\sqrt3+r_1$ である．\n\\[\\begin{aligned}2\\sqrt3-2r_1&=\\sqrt3+r_1\\\\r_1&=\\dfrac{\\sqrt3}3\\end{aligned}\\]\n\n(ii) $I$ より B から遠い円（半径 $r_2$）のとき\n\\[\\begin{aligned}2r_2-2\\sqrt3&=\\sqrt3+r_2\\\\r_2&=3\\sqrt3\\end{aligned}\\]\n\nよって半径は $\\boldsymbol{\\dfrac{\\sqrt3}3,\\ 3\\sqrt3}$．\n\n(3) $k=\\sin\\dfrac B2$ とおく．\\\\\n小問 (2) と同じく，半径 $\\rho$ の円の中心と B の距離は $\\dfrac{\\rho}{k}$ である．\\\\\n小さいほうの円は $I$ と外側で接するので\n\\[\\dfrac rk-\\dfrac{r_1}k=r+r_1\\]\n両辺に $k$ を掛けて整理すると\n\\[\\begin{aligned}r-r_1&=k(r+r_1)\\\\r(1-k)&=r_1(1+k)\\end{aligned}\\]\nよって\n\\[\\boldsymbol{\\dfrac{r_1}{r}=\\dfrac{1-\\sin\\frac B2}{1+\\sin\\frac B2}}\\]\n（(2) では $\\sin30^\\circ=\\dfrac12$ で，$\\dfrac{r_1}{r}=\\dfrac13$ となり一致する．）"
+    "tex": "(1) $AB=5,\\ BC=8,\\ CA=7$ なので，余弦定理より\n\\[\\cos B=\\dfrac{5^2+8^2-7^2}{2\\cdot5\\cdot8}=\\dfrac{40}{80}=\\boldsymbol{\\dfrac12}\\]\nよって $B=60^\\circ$ である．\n\\[S=\\dfrac12\\cdot5\\cdot8\\cdot\\dfrac{\\sqrt3}2=\\boldsymbol{10\\sqrt3}\\]\n半周は $s=\\dfrac{5+8+7}{2}=10$ なので\n\\[r=\\dfrac Ss=\\boldsymbol{\\sqrt3}\\]\n\n(2) 半直線 BA，BC に接する円の中心は，2本の半直線から等距離にあり，$\\angle B$ の内部にある．\\\\\nよって中心は $\\angle B$ の二等分線上にある．\\\\\n半径 $\\rho$ の円の中心と B の距離は\n\\[\\dfrac{\\rho}{\\sin30^\\circ}=2\\rho\\]\n内接円 $I$ の中心は B から $2\\sqrt3$ の位置にある．\n\n(i) $I$ より B に近い円（半径 $r_1$）のとき\\\\\n$I$ と外側で接するので，中心間の距離は $\\sqrt3+r_1$ である．\n\\[\\begin{aligned}2\\sqrt3-2r_1&=\\sqrt3+r_1\\\\r_1&=\\dfrac{\\sqrt3}3\\end{aligned}\\]\n\n(ii) $I$ より B から遠い円（半径 $r_2$）のとき\n\\[\\begin{aligned}2r_2-2\\sqrt3&=\\sqrt3+r_2\\\\r_2&=3\\sqrt3\\end{aligned}\\]\n\nよって半径は $\\boldsymbol{\\dfrac{\\sqrt3}3,\\ 3\\sqrt3}$．\n\n(3) $k=\\sin\\dfrac B2$ とおく．\\\\\n小問 (2) と同じく，半径 $\\rho$ の円の中心と B の距離は $\\dfrac{\\rho}{k}$ である．\\\\\n小さいほうの円は $I$ と外側で接するので\n\\[\\dfrac rk-\\dfrac{r_1}k=r+r_1\\]\n両辺に $k$ を掛けて整理すると\n\\[\\begin{aligned}r-r_1&=k(r+r_1)\\\\r(1-k)&=r_1(1+k)\\end{aligned}\\]\nよって\n\\[\\boldsymbol{\\dfrac{r_1}{r}=\\dfrac{1-\\sin\\frac B2}{1+\\sin\\frac B2}}\\]\n（(2) では $\\sin30^\\circ=\\dfrac12$ で，$\\dfrac{r_1}{r}=\\dfrac13$ となり一致する．）"
    }
   ],
   "idea": {
@@ -872,7 +872,7 @@
    "tex": "三角形 ABC の辺 AB，BC，CA 上（端点を含む）に点 P，Q，R を $\\dfrac{\\mathrm{AP}}{\\mathrm{AB}}=x$，$\\dfrac{\\mathrm{BQ}}{\\mathrm{BC}}=y$，$\\dfrac{\\mathrm{CR}}{\\mathrm{CA}}=z$，$x+y+z=t\\ (0<t<3)$ をみたすようにとる．$\\triangle$ABC の面積を $S$ とする．\n\\begin{enumerate}\n  \\item $\\triangle$PQR の面積を $x,y,z,S$ で表せ．\n  \\item $\\triangle$PQR の面積の最大値 $M(t)$ と最小値 $m(t)$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $\\{1-t+xy+yz+zx\\}S$　(2) $M=(1-t+\\frac{t^2}3)S$，$m=(1-t)S,\\ 0,\\ (t-2)S$"
+   "tex": "(1) $\\{1-t+xy+yz+zx\\}S$　(2) $M(t)=(1-t+\\frac{t^2}3)S$，$m(t)$ は $0<t\\leqq1$ のとき $(1-t)S$，$1\\leqq t\\leqq2$ のとき $0$，$2\\leqq t<3$ のとき $(t-2)S$"
   },
   "solutions": [
    {
@@ -1374,7 +1374,7 @@
    "tex": "$\\triangle$ABC において AB$=3$，AC$=5$，$\\angle$A$=120^\\circ$ とする．辺 BC の中点を M とするとき，BM と AM の長さを求めよ．また $\\cos\\angle$AMB を求めよ．"
   },
   "answer": {
-   "tex": "$\\dfrac72，\\ \\dfrac{\\sqrt{19}}2，\\ \\dfrac{16\\sqrt{19}}{133}$"
+   "tex": "$\\mathrm{BM}=\\dfrac72，\\ \\mathrm{AM}=\\dfrac{\\sqrt{19}}2，\\ \\cos\\angle\\mathrm{AMB}=\\dfrac{16\\sqrt{19}}{133}$"
   },
   "solutions": [
    {
@@ -1784,7 +1784,7 @@
    "tex": "O を原点とし，$x$ 軸，$y$ 軸，$z$ 軸上に辺がある1辺の長さ1の立方体 ABCO-DEFG（A$(1,0,0)$，C$(0,1,0)$，G$(0,0,1)$ とし，D，E，F はそれぞれ A，B，C の真上）がある．正の実数 $k$ に対して3点 $(k,0,0)$，$(0,2k,0)$，$(0,0,2k)$ を通る平面を $\\alpha$ とする．\n\\begin{enumerate}\n  \\item $k=1$ のとき，平面 $\\alpha$ による立方体の切り口の多角形のすべての頂点の座標を求めよ．\n  \\item $\\frac12\\leqq k\\leqq\\frac32$ のとき，切り口の面積 $S$ を $k$ で表せ．\n  \\item $\\frac12\\leqq k\\leqq\\frac32$ における $S$ の最大値を求めよ．\n\\end{enumerate}"
   },
   "answer": {
-   "tex": "(1) $(1,0,0),\\ \\left(\\dfrac12,1,0\\right),\\ (0,1,1),\\ \\left(\\dfrac12,0,1\\right)$　(2) $S=\\dfrac{\\sqrt6}2\\{1-2(1-k)^2\\}，\\ S=\\dfrac{\\sqrt6}2\\{1-2(k-1)^2\\}$　(3) $\\dfrac{\\sqrt6}2$"
+   "tex": "(1) $(1,0,0),\\ \\left(\\dfrac12,1,0\\right),\\ (0,1,1),\\ \\left(\\dfrac12,0,1\\right)$　(2) $S=\\dfrac{\\sqrt6}2\\{1-2(k-1)^2\\}$　(3) $\\dfrac{\\sqrt6}2$"
   },
   "solutions": [
    {
@@ -3506,7 +3506,7 @@
   "theme": "正八面体の計量",
   "topic": "正八面体の計量",
   "statement": {
-   "tex": "1辺の長さが4である正八面体について考える．\n\\begin{enumerate}\n  \\item 表面積と体積を求めよ．\n  \\item すべての面に接する球の半径と，すべての頂点を通る球の半径を求めよ．\n  \\item 1つの頂点をA，Aから最も離れた頂点をBとする．A，Bを端点としない辺上に点Cをとるとき，AC$+$CB の最小値と，そのときの $\\cos\\angle$ACB を求めよ．\n  \\item 隣り合う2つの面のなす角を $\\varphi$ とするとき，$\\cos\\varphi$ を求めよ．\n\\end{enumerate}"
+   "tex": "1辺の長さが4である正八面体について考える．\n\\begin{enumerate}\n  \\item 表面積と体積を求めよ．\n  \\item すべての面に接する球の半径と，すべての頂点を通る球の半径を求めよ．\n  \\item 1つの頂点をA，Aから最も離れた頂点をBとする．A，Bを端点としない辺上に点Cをとるとき，AC$+$CB の最小値と，そのときの $\\cos\\angle$ACB を求めよ．\n  \\item 隣り合う2つの面がつくる，正八面体の内側の角（二面角）を $\\varphi$ とするとき，$\\cos\\varphi$ を求めよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $32\\sqrt3，\\ \\dfrac{64\\sqrt2}3$　(2) 内接球 $\\dfrac{2\\sqrt6}3$，外接球 $2\\sqrt2$　(3) 最小値 $4\\sqrt3$，$\\cos\\angle\\mathrm{ACB}=-\\dfrac13$　(4) $\\cos\\varphi=-\\dfrac13$"
@@ -5177,7 +5177,7 @@
    }
   ],
   "idea": {
-   "tex": "$a^2,b^2,c^2$ が等差数列，すなわち $a^2+c^2=2b^2$ は，$u=\\dfrac{c+a}2$，$v=\\dfrac{c-a}2$ とおくと $u^2+v^2=b^2$ となり，三平方の定理の整数解の問題に帰着する．原題は等差数列の条件が最初から与えられ，解の存在と無限性を示すだけだが，捻りでは「3本の中線の長さを3辺とする三角形がもとの三角形と相似」という図形の条件から中線定理で $a^2+c^2=2b^2$ を導き，三角形の成立条件を $u>\\sqrt3\\,v$ に言い換えたうえで，$v^2=(b-u)(b+u)$ の因数の偶奇と互いに素な平方への分解によって，条件をみたす整数辺の三角形を完全に決定する．"
+   "tex": "$a^2,b^2,c^2$ が等差数列，すなわち $a^2+c^2=2b^2$ は，$u=\\dfrac{c+a}2$，$v=\\dfrac{c-a}2$ とおくと $u^2+v^2=b^2$ となり，三平方の定理の整数解の問題に帰着する．「3本の中線の長さを3辺とする三角形がもとの三角形と相似」という図形の条件は，中線定理により $a^2+c^2=2b^2$ と言い換えられる．三角形の成立条件を $u>\\sqrt3\\,v$ に言い換えたうえで，$v^2=(b-u)(b+u)$ の因数の偶奇と互いに素な平方への分解によって，条件をみたす整数辺の三角形を完全に決定する．"
   },
   "grading": {
    "format": "lemma-input/1",

@@ -66,7 +66,7 @@
    "tex": "$0\\le x\\le2$ における $f(x)=x^2-2ax+a$ の最小値を $m(a)$ とする。$a$ が実数全体を動くとき、$m(a)$ の最大値を求めよ。"
   },
   "answer": {
-   "tex": "1/4"
+   "tex": "$\\frac{1}{4}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -118,7 +118,7 @@
    "tex": "$\\triangle ABC$ において $AB=5,\\ AC=3,\\ \\angle A=120^\\circ$ とする。$\\angle A$ の二等分線と辺 $BC$ の交点を $D$ とするとき、$AD$ の長さを求めよ。"
   },
   "answer": {
-   "tex": "15/8"
+   "tex": "$\\frac{15}{8}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -162,7 +162,7 @@
    "tex": "円に内接する四角形 $ABCD$ において $AB=2,\\ BC=3,\\ CD=4,\\ DA=5$ である。四角形 $ABCD$ の面積を求めよ。"
   },
   "answer": {
-   "tex": "2sqrt(30)"
+   "tex": "$2\\sqrt{30}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -206,7 +206,7 @@
    "tex": "5個のデータの平均値が $6$、分散が $4$ である。ここに値 $12$ のデータを1個加えた6個のデータの分散を求めよ。"
   },
   "answer": {
-   "tex": "25/3"
+   "tex": "$\\frac{25}{3}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -250,7 +250,7 @@
    "tex": "さいころを $n$ 回投げるとき、出た目の積が $4$ の倍数となる確率を $n$ の式で表せ。"
   },
   "answer": {
-   "tex": "1-(2n+3)/(3*2^n)"
+   "tex": "$1-\\frac{2n+3}{3\\cdot {2}^{n}}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -301,7 +301,7 @@
    "tex": "正四面体の頂点 $A,B,C,D$ がある。点 $P$ は $A$ を出発し、1秒ごとに今いる頂点以外の3頂点のいずれかへ等確率で移る。$n$ 秒後に $P$ が $A$ にいる確率 $p_n$ を求めよ。"
   },
   "answer": {
-   "tex": "1/4+(3/4)(-1/3)^n"
+   "tex": "$\\dfrac14+\\dfrac34\\left(-\\dfrac13\\right)^n$"
   },
   "grading": {
    "format": "builtin/1",
@@ -353,7 +353,7 @@
    "tex": "赤玉4個と白玉6個が入った袋から、玉を1個ずつ戻さずに取り出していく。赤玉をすべて取り出し終えるのが、ちょうど7回目である確率を求めよ。"
   },
   "answer": {
-   "tex": "2/21"
+   "tex": "$\\frac{2}{21}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -397,7 +397,7 @@
    "tex": "5人がプレゼントを1つずつ持ち寄り、無作為に1つずつ受け取る。全員が自分以外の人のプレゼントを受け取る確率を求めよ。"
   },
   "answer": {
-   "tex": "11/30"
+   "tex": "$\\frac{11}{30}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -441,7 +441,7 @@
    "tex": "$\\dfrac1x+\\dfrac1y+\\dfrac1z=1$ を満たす正の整数の組 $(x,y,z)$ のうち、$x\\le y\\le z$ を満たすものは何組あるか。"
   },
   "answer": {
-   "tex": "3"
+   "tex": "$3$"
   },
   "grading": {
    "format": "builtin/1",
@@ -485,7 +485,7 @@
    "tex": "$n^2+2024$ が平方数となるような正の整数 $n$ をすべて求めよ（カンマ区切り）。"
   },
   "answer": {
-   "tex": "1, 35, 251, 505"
+   "tex": "$1$，$35$，$251$，$505$"
   },
   "grading": {
    "format": "builtin/1",
@@ -529,7 +529,7 @@
    "tex": "$7^{2026}$ を $100$ で割った余りを求めよ。"
   },
   "answer": {
-   "tex": "49"
+   "tex": "$49$"
   },
   "grading": {
    "format": "builtin/1",
@@ -573,7 +573,7 @@
    "tex": "すべての正の整数 $n$ に対して $n^5-n$ を割り切る正の整数のうち、最大のものを求めよ。"
   },
   "answer": {
-   "tex": "30"
+   "tex": "$30$"
   },
   "grading": {
    "format": "builtin/1",
@@ -617,7 +617,7 @@
    "tex": "$\\triangle ABC$ で $AB=6,\\ BC=7,\\ CA=5$ とし、内心を $I$、直線 $AI$ と辺 $BC$ の交点を $D$ とする。$\\dfrac{AI}{ID}$ を求めよ。"
   },
   "answer": {
-   "tex": "11/7"
+   "tex": "$\\frac{11}{7}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -661,7 +661,7 @@
    "tex": "$\\triangle ABC$ の辺 $AB$ を $2:1$ に内分する点を $P$、辺 $AC$ を $3:1$ に内分する点を $Q$ とし、$BQ$ と $CP$ の交点を $R$ とする。$\\dfrac{\\triangle RBC}{\\triangle ABC}$ を求めよ。"
   },
   "answer": {
-   "tex": "1/6"
+   "tex": "$\\frac{1}{6}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -706,7 +706,7 @@
    "tex": "$x^{100}$ を $x^2-3x+2$ で割った余りを求めよ。"
   },
   "answer": {
-   "tex": "(2^100-1)x+2-2^100"
+   "tex": "$\\left({2}^{100}-1\\right)x+2-{2}^{100}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -756,7 +756,7 @@
    "tex": "実数 $a,b$ に対し、3次方程式 $x^3+ax^2+bx+10=0$ が $1+2i$ を解にもつ。残りの実数解を求めよ。"
   },
   "answer": {
-   "tex": "-2"
+   "tex": "$-2$"
   },
   "grading": {
    "format": "builtin/1",
@@ -800,7 +800,7 @@
    "tex": "$x>0,\\ y>0,\\ x+y=1$ のとき、$\\left(1+\\dfrac1x\\right)\\left(1+\\dfrac1y\\right)$ の最小値を求めよ。"
   },
   "answer": {
-   "tex": "9"
+   "tex": "$9$"
   },
   "grading": {
    "format": "builtin/1",
@@ -844,7 +844,7 @@
    "tex": "放物線 $y=x^2$ 上の点と直線 $y=x-2$ との距離の最小値を求めよ。"
   },
   "answer": {
-   "tex": "7sqrt(2)/8"
+   "tex": "$\\frac{7\\sqrt{2}}{8}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -895,7 +895,7 @@
    "tex": "実数 $t$ が $0\\le t\\le1$ の範囲を動くとき、直線 $y=2tx-t^2$ が通過する領域のうち、$0\\le x\\le1$ の部分の面積を求めよ。"
   },
   "answer": {
-   "tex": "7/12"
+   "tex": "$\\frac{7}{12}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -947,7 +947,7 @@
    "tex": "$\\cos5\\theta=f(\\cos\\theta)$ がすべての $\\theta$ で成り立つような多項式 $f(x)$ を求めよ。"
   },
   "answer": {
-   "tex": "16x^5-20x^3+5x"
+   "tex": "$16{x}^{5}-20{x}^{3}+5x$"
   },
   "grading": {
    "format": "builtin/1",
@@ -998,7 +998,7 @@
    "tex": "$\\cos\\dfrac{2\\pi}{5}$ の値を求めよ。"
   },
   "answer": {
-   "tex": "(sqrt(5)-1)/4"
+   "tex": "$\\frac{\\sqrt{5}-1}{4}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1042,7 +1042,7 @@
    "tex": "$\\sin\\theta+\\cos\\theta+\\sin\\theta\\cos\\theta$ の最大値を求めよ。"
   },
   "answer": {
-   "tex": "sqrt(2)+1/2"
+   "tex": "$\\sqrt{2}+\\frac{1}{2}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1135,7 +1135,7 @@
    "tex": "$\\log_{10}2=0.3010,\\ \\log_{10}3=0.4771$ とする。$3^{100}$ の最高位の数字を求めよ。"
   },
   "answer": {
-   "tex": "5"
+   "tex": "$5$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1235,7 +1235,7 @@
    "tex": "$a\\ge0$ に対して $f(a)=\\displaystyle\\int_0^1|x^2-a^2|\\,dx$ とする。$f(a)$ の最小値を求めよ。"
   },
   "answer": {
-   "tex": "1/4"
+   "tex": "$\\frac{1}{4}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1279,7 +1279,7 @@
    "tex": "$0<a\\le4$ とする。$f(x)=x^3-3ax\\ \\ (0\\le x\\le2)$ の最小値を $a$ の式で表せ。"
   },
   "answer": {
-   "tex": "-2a*sqrt(a)"
+   "tex": "$-2a\\sqrt{a}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1336,7 +1336,7 @@
    "tex": "放物線 $y=x^2$ と直線 $y=mx+1$ で囲まれた部分の面積 $S$ の最小値を求めよ。"
   },
   "answer": {
-   "tex": "4/3"
+   "tex": "$\\frac{4}{3}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1388,7 +1388,7 @@
    "tex": "$a_1=1,\\ a_{n+1}=2a_n+n$ で定まる数列の一般項を求めよ。"
   },
   "answer": {
-   "tex": "3*2^(n-1)-n-1"
+   "tex": "$3\\cdot {2}^{n-1}-n-1$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1440,7 +1440,7 @@
    "tex": "$\\displaystyle\\sum_{k=1}^{n}k\\cdot2^k$ を求めよ。"
   },
   "answer": {
-   "tex": "(n-1)*2^(n+1)+2"
+   "tex": "$\\left(n-1\\right)\\cdot {2}^{n+1}+2$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1491,7 +1491,7 @@
    "tex": "数列 $1\\,|\\,1,2\\,|\\,1,2,3\\,|\\,1,2,3,4\\,|\\,\\cdots$ の初項から第100項までの和を求めよ。"
   },
   "answer": {
-   "tex": "500"
+   "tex": "$500$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1535,7 +1535,7 @@
    "tex": "$a_1=2,\\ a_{n+1}=\\dfrac{3a_n+1}{a_n+3}$ で定まる数列の一般項を求めよ。"
   },
   "answer": {
-   "tex": "(3*2^(n-1)+1)/(3*2^(n-1)-1)"
+   "tex": "$\\frac{3\\cdot {2}^{n-1}+1}{3\\cdot {2}^{n-1}-1}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1587,7 +1587,7 @@
    "tex": "確率変数 $X$ が二項分布 $B\\!\\left(100,\\,\\frac15\\right)$ に従うとき、$E(X^2)$ を求めよ。"
   },
   "answer": {
-   "tex": "416"
+   "tex": "$416$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1680,7 +1680,7 @@
    "tex": "$\\displaystyle\\lim_{n\\to\\infty}(3^n+5^n)^{\\frac1n}$ を求めよ。"
   },
   "answer": {
-   "tex": "5"
+   "tex": "$5$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1724,7 +1724,7 @@
    "tex": "$\\displaystyle\\lim_{x\\to0}\\frac{e^x-1-x}{x^2}$ を求めよ。"
   },
   "answer": {
-   "tex": "1/2"
+   "tex": "$\\frac{1}{2}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1775,7 +1775,7 @@
    "tex": "$\\displaystyle\\lim_{n\\to\\infty}\\frac{\\sqrt[n]{n!}}{n}$ を求めよ。"
   },
   "answer": {
-   "tex": "1/e"
+   "tex": "$\\frac{1}{e}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1820,7 +1820,7 @@
    "tex": "すべての正の実数 $x$ に対して $\\log x\\le ax$ が成り立つような定数 $a$ の最小値を求めよ。"
   },
   "answer": {
-   "tex": "1/e"
+   "tex": "$\\frac{1}{e}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -1928,7 +1928,7 @@
    "tex": "すべての正の実数 $x$ に対して $e^x\\ge ax^2$ が成り立つような定数 $a$ の最大値を求めよ。"
   },
   "answer": {
-   "tex": "e^2/4"
+   "tex": "$\\frac{{e}^{2}}{4}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2143,7 +2143,7 @@
    "tex": "曲線 $y=x^2$ と直線 $y=x$ で囲まれた部分を、$x$ 軸のまわりに1回転してできる立体の体積を求めよ。"
   },
   "answer": {
-   "tex": "2pi/15"
+   "tex": "$\\frac{2\\pi}{15}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2194,7 +2194,7 @@
    "tex": "$\\displaystyle\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{n}{n^2+k^2}$ を求めよ。"
   },
   "answer": {
-   "tex": "pi/4"
+   "tex": "$\\frac{\\pi}{4}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2245,7 +2245,7 @@
    "tex": "$\\displaystyle\\int_0^{\\frac\\pi2}\\frac{\\sin x}{\\sin x+\\cos x}\\,dx$ を求めよ。"
   },
   "answer": {
-   "tex": "pi/4"
+   "tex": "$\\frac{\\pi}{4}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2289,7 +2289,7 @@
    "tex": "$\\displaystyle\\int_0^{\\pi}\\frac{x\\sin x}{1+\\cos^2x}\\,dx$ を求めよ。"
   },
   "answer": {
-   "tex": "pi^2/4"
+   "tex": "$\\frac{{\\pi}^{2}}{4}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2333,7 +2333,7 @@
    "tex": "$\\displaystyle\\int_0^{\\frac\\pi2}\\sin^6x\\,dx$ を求めよ。"
   },
   "answer": {
-   "tex": "5pi/32"
+   "tex": "$\\frac{5\\pi}{32}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2377,7 +2377,7 @@
    "tex": "曲線 $y=\\sin x\\ (0\\le x\\le\\pi)$ と $x$ 軸で囲まれた部分を、$y$ 軸のまわりに1回転してできる立体の体積を求めよ。"
   },
   "answer": {
-   "tex": "2pi^2"
+   "tex": "$2{\\pi}^{2}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2427,7 +2427,7 @@
    "tex": "曲線 $y=\\dfrac{e^x+e^{-x}}{2}\\ (0\\le x\\le1)$ の長さを求めよ。"
   },
   "answer": {
-   "tex": "(e-1/e)/2"
+   "tex": "$\\dfrac12\\left(e-\\dfrac1e\\right)$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2471,7 +2471,7 @@
    "tex": "$\\triangle OAB$ で $|\\overrightarrow{OA}|=2,\\ |\\overrightarrow{OB}|=3,\\ \\overrightarrow{OA}\\cdot\\overrightarrow{OB}=2$ とする。$O$ から直線 $AB$ に下ろした垂線の足を $H$ とするとき、$|\\overrightarrow{OH}|^2$ を求めよ。"
   },
   "answer": {
-   "tex": "32/9"
+   "tex": "$\\frac{32}{9}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2515,7 +2515,7 @@
    "tex": "3点 $A(1,0,0),\\ B(0,2,0),\\ C(0,0,3)$ を通る平面と原点 $O$ との距離を求めよ。"
   },
   "answer": {
-   "tex": "6/7"
+   "tex": "$\\frac{6}{7}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2569,7 +2569,7 @@
    "tex": "1辺の長さが1の正四面体 $OABC$ において、辺 $OA$ の中点を $M$、辺 $BC$ 上の点を $P$ とする。$MP$ の長さの最小値を求めよ。"
   },
   "answer": {
-   "tex": "sqrt(2)/2"
+   "tex": "$\\frac{\\sqrt{2}}{2}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2624,7 +2624,7 @@
    "tex": "$\\omega=\\cos\\dfrac{2\\pi}{7}+i\\sin\\dfrac{2\\pi}{7}$ とするとき、$(1-\\omega)(1-\\omega^2)(1-\\omega^3)(1-\\omega^4)(1-\\omega^5)(1-\\omega^6)$ の値を求めよ。"
   },
   "answer": {
-   "tex": "7"
+   "tex": "$7$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2717,7 +2717,7 @@
    "tex": "$|z|=1$ を満たす複素数 $z$ に対して、$|z^2-z+1|$ の最大値を求めよ。"
   },
   "answer": {
-   "tex": "3"
+   "tex": "$3$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2761,7 +2761,7 @@
    "tex": "楕円 $\\dfrac{x^2}{4}+y^2=1$ 上の点と直線 $x+2y=4$ との距離の最大値を求めよ。"
   },
   "answer": {
-   "tex": "(4+2sqrt(2))/sqrt(5)"
+   "tex": "$\\frac{4+2\\sqrt{2}}{\\sqrt{5}}$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2811,7 +2811,7 @@
    "tex": "楕円 $\\dfrac{x^2}{4}+y^2=1$ に外接する長方形（4辺がすべて楕円に接する）の面積の最大値を求めよ。"
   },
   "answer": {
-   "tex": "10"
+   "tex": "$10$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2861,7 +2861,7 @@
    "tex": "双曲線 $x^2-y^2=1$ 上の点 $P$ における接線と、2本の漸近線との交点を $A,B$ とする。$\\triangle OAB$ の面積を求めよ（$O$ は原点）。"
   },
   "answer": {
-   "tex": "1"
+   "tex": "$1$"
   },
   "grading": {
    "format": "builtin/1",
@@ -2912,7 +2912,7 @@
    "tex": "極方程式 $r=1+\\cos\\theta$ で表される曲線（カージオイド）で囲まれた部分の面積を求めよ。"
   },
   "answer": {
-   "tex": "3pi/2"
+   "tex": "$\\frac{3\\pi}{2}$"
   },
   "grading": {
    "format": "builtin/1",
